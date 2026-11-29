@@ -1,0 +1,98 @@
+{
+ "slug": "csf-49_reel-mito-paga-extra-regalo",
+ "music_seed": 37,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Mito en 20 segundos (+ Haz la cuenta): 'La paga extra es un regalo' + MITO en el fotograma 0 → la cuenta con el salario mínimo: 17.094 € al año → 14 × 1.221 € o 12 × 1.424,50 € → al año, lo mismo (respuesta al 40 %) → Hacienda también calcula sobre el anual → lo único que cambia: dos meses cobras doble → envío.",
+  "idea": "Llega la paga extra de diciembre. El art. 31 del Estatuto de los Trabajadores da derecho a dos pagas extraordinarias al año (una en Navidad) y permite prorratearlas en 12 si lo dice el convenio. No es un plus: el sueldo anual es el mismo y solo cambia el reparto. Ejemplo con el SMI 2026 (RD 126/2026): 1.221 € × 14 = 17.094 € = 1.424,50 € × 12. La retención del IRPF se calcula sobre la retribución anual (algoritmo de retenciones 2026 de la AEAT), así que el neto anual tampoco cambia.",
+  "por_que_se_comparte": "Diciembre: medio país está esperando la paga extra y casi nadie sabe que ya era suya; es el dato perfecto para el grupo del trabajo o para el amigo con su primer contrato.",
+  "palabra_clave": "paga extra",
+  "ganchos": [
+   "La paga extra es un regalo de la empresa. Mito. Es tu sueldo, guardado para diciembre. (claridad 5, curiosidad 4, relevancia 5, concreción 4)",
+   "Con doce o con catorce pagas cobras exactamente lo mismo. (4, 4, 5, 4)",
+   "Tu paga extra de diciembre ya la habías ganado en enero. (4, 5, 4, 3)"
+  ],
+  "gancho": "La paga extra es un regalo de la empresa. Mito. Es tu sueldo, guardado para diciembre.",
+  "bucle": "¿Por qué es mito? → la cuenta con el salario mínimo (escenas 2-4) → ¿entonces da igual? (escena 5) → ¿y Hacienda? (escena 6) → lo que sí cambia (escena 7).",
+  "re_ganchos": [
+   "~5 s: Haz la cuenta",
+   "~13 s: ¿El resultado?",
+   "~19 s: Lo único que cambia"
+  ],
+  "recompensa": "Con 12 o con 14 pagas cobras lo mismo al año (17.094 € con el salario mínimo); solo cambia cuándo llega el dinero.",
+  "cta": "Envíaselo a quien cree que la paga extra es un regalo.",
+  "estadisticas": "Sin estadísticas nuevas desde el 26-11 (token de Instagram caducado). Lo que retenía más: formato corto (~27 s) y mito con cifra (csf-35, 34 % visto)."
+ },
+ "scenes": [
+  {
+   "voz": "La paga extra es un regalo de la empresa. Mito. Es tu sueldo, guardado para diciembre.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">MITO</div><div class=\"col center\"><div class=\"chip gold\">Paga extra de diciembre</div><h2 style=\"margin-top:40px\">«Es un regalo de la empresa»</h2><div class=\"big2\" style=\"font-size:230px;white-space:nowrap;margin-top:30px;color:#0A0A0A;background:#F4C542;padding:10px 50px 24px;border-radius:28px;transform:rotate(-4deg)\">MITO</div></div>"
+  },
+  {
+   "voz": "Haz la cuenta con el salario mínimo: diecisiete mil noventa y cuatro euros al año.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.45
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Haz la cuenta · salario mínimo 2026</div><div class=\"big2\" style=\"font-size:210px;white-space:nowrap\" data-in=\"0.3\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"17094\" data-suf=\" €\" data-sfx=\"tick\"></div><h2 data-in=\"1.0\" data-a=\"up\">al año</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Real Decreto 126/2026: 1.221 €/mes en 14 pagas, 17.094 € al año.</div></div>"
+  },
+  {
+   "voz": "En catorce pagas, mil doscientos veintiuno al mes.",
+   "trans": "slide",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Opción A</div><h1 data-in=\"0.1\" data-a=\"pop\" data-sfx=\"pop\">14 pagas de</h1><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap;margin-top:20px\" data-in=\"0.4\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"1221\" data-suf=\" €\" data-sfx=\"caja\"></div></div>"
+  },
+  {
+   "voz": "En doce, mil cuatrocientos veinticuatro con cincuenta.",
+   "trans": "slide",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Opción B · pagas prorrateadas</div><h1 data-in=\"0.1\" data-a=\"pop\" data-sfx=\"pop\">12 pagas de</h1><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;margin-top:20px\" data-in=\"0.4\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"1424.5\" data-dec=\"2\" data-suf=\" €\" data-sfx=\"caja\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Se puede prorratear si lo dice el convenio (art. 31 del Estatuto de los Trabajadores).</div></div>"
+  },
+  {
+   "voz": "¿El resultado? Al año cobras exactamente lo mismo.",
+   "trans": "cut",
+   "html": "<div class=\"bgword\">14 = 12</div><div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Al año</div><h2 style=\"font-size:60px;white-space:nowrap\" data-in=\"0.1\" data-a=\"fade\">14 × 1.221 € = 12 × 1.424,50 €</h2><div data-in=\"0.8\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap;margin-top:30px\">17.094 €</div></div><h2 data-in=\"1.4\" data-a=\"up\">en los dos casos</h2></div>"
+  },
+  {
+   "voz": "Y la retención de Hacienda se calcula sobre el sueldo anual.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:receipt-text\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"spin\" data-sfx=\"swipe\"></i><h1 style=\"margin-top:30px\" data-in=\"0.2\" data-a=\"words\">El IRPF mira el sueldo del año</h1><p data-in=\"1.4\" data-a=\"fade\">Con 12 o con 14 pagas, el neto anual es el mismo.</p><div class=\"src\" data-in=\"0.6\" data-a=\"fade\">Algoritmo de retenciones 2026, Agencia Tributaria. Tu resultado final depende de tu declaración.</div></div>"
+  },
+  {
+   "voz": "Lo único que cambia es cuándo llega. Con catorce pagas, dos meses cobras doble.",
+   "trans": "slide",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"bgword\">DOBLE</div><div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">14 pagas · cada mes (miles de €)</div><div data-chart='{\"type\": \"bar\", \"data\": [1.2, 1.2, 1.2, 1.2, 1.2, 2.4, 1.2, 1.2, 1.2, 1.2, 1.2, 2.4], \"dec\": 1, \"labels\": [\"E\", \"F\", \"M\", \"A\", \"M\", \"J\", \"J\", \"A\", \"S\", \"O\", \"N\", \"D\"], \"unit\": \"\", \"colors\": [\"#5E5E5A\", \"#5E5E5A\", \"#5E5E5A\", \"#5E5E5A\", \"#5E5E5A\", \"#F4C542\", \"#5E5E5A\", \"#5E5E5A\", \"#5E5E5A\", \"#5E5E5A\", \"#5E5E5A\", \"#F4C542\"], \"in\": 0.3, \"d\": 1.3, \"sfx\": \"riser\"}'></div><div class=\"src\" data-in=\"0.6\" data-a=\"fade\">Ejemplo con el salario mínimo (1.221 € y 2.442 € los meses con paga extra). Una es en Navidad; el mes de la otra lo fija el convenio.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien cree que la paga extra es un regalo.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien cree que la paga extra es un regalo</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
