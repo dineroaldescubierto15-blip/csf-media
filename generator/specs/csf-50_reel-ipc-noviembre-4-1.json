@@ -1,0 +1,68 @@
+{
+ "slug": "csf-50_reel-ipc-noviembre-4-1",
+ "music_seed": 41,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Actualidad en 30 s: 'La inflación baja al 4,1 %… y todo cuesta más que hace un año' en el fotograma 0 → del 4,9 % al 4,1 % (gráfico) → ojo: inflación más baja ≠ precios más bajos (respuesta antes del 40 %) → la cuenta: 100 € de hace un año son 104,10 € → giro: ¿y tu sueldo? → envío.",
+  "idea": "El INE publicó el 27-11-2026 el IPC adelantado de noviembre: 4,1 % interanual (octubre: 4,9 %), subyacente 2,6 %; en el mes, −0,6 %, sobre todo por los carburantes. Mucha gente oye 'baja la inflación' y entiende 'bajan los precios'. Lo que baja es el ritmo de subida: frente a hace un año, los precios siguen un 4,1 % más altos (100 € → 104,10 €). Si el sueldo no ha subido al menos eso, se pierde poder de compra.",
+  "por_que_se_comparte": "Desmonta una confusión muy común con la noticia de la semana y deja una cuenta fácil (100 € → 104,10 €) y una pregunta incómoda (¿te han subido el sueldo un 4,1 %?) que se manda al grupo.",
+  "palabra_clave": "IPC",
+  "ganchos": [
+   "La inflación baja al cuatro coma uno por ciento. Y aun así, todo cuesta más que hace un año. (claridad 5, curiosidad 4, relevancia 5, concreción 5)",
+   "Lo que costaba cien euros hace un año, hoy cuesta ciento cuatro con diez. (5, 4, 5, 5)",
+   "Si tu sueldo no ha subido un cuatro coma uno por ciento este año, eres más pobre. (4, 5, 5, 4)"
+  ],
+  "gancho": "La inflación baja al cuatro coma uno por ciento. Y aun así, todo cuesta más que hace un año.",
+  "bucle": "¿Cómo puede bajar la inflación y subir los precios? → la explicación (escenas 3-4) → la cuenta (escena 5) → ¿y tu sueldo? (escena 6).",
+  "re_ganchos": [
+   "~6 s: Pero ojo",
+   "~12 s: Haz la cuenta",
+   "~18 s: ¿Y tu sueldo?"
+  ],
+  "recompensa": "Baja el ritmo de subida, no los precios: lo que costaba 100 € hace un año hoy cuesta 104,10 €, y si tu sueldo no ha subido un 4,1 %, compras menos.",
+  "cta": "Envíaselo a quien cree que ahora los precios bajan.",
+  "estadisticas": "Sin estadísticas nuevas desde el 26-11 (token caducado). Actualidad corta con cifra en el gancho (csf-35, 27,5 s) fue la que más retuvo."
+ },
+ "scenes": [
+  {
+   "voz": "La inflación baja al cuatro coma uno por ciento. Y aun así, todo cuesta más que hace un año.",
+   "sfx": [{"t": 0.02, "s": "boom", "v": 0.9}],
+   "html": "<div class=\"bgword\">IPC</div><div class=\"col center\"><div class=\"chip gold\">IPC de noviembre · INE</div><div class=\"big2 g\" style=\"font-size:290px;white-space:nowrap;margin-top:30px\">4,1 %</div><h2 style=\"margin-top:20px\">y todo sigue más caro que hace un año</h2></div>"
+  },
+  {
+   "voz": "Lo dijo el INE el viernes: del cuatro coma nueve al cuatro coma uno.",
+   "trans": "whip",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Inflación en España (interanual, %)</div><div data-chart='{\"type\":\"bar\",\"data\":[4.9,4.1],\"dec\":1,\"labels\":[\"Octubre\",\"Noviembre\"],\"unit\":\" %\",\"mark\":1,\"in\":0.2,\"d\":1.0,\"sfx\":\"riser\"}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">IPC adelantado de noviembre, INE, 27/11/2026. Subyacente: 2,6 %.</div></div>"
+  },
+  {
+   "voz": "Pero ojo. Inflación más baja no significa precios más bajos.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "scratch", "v": 0.5}],
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"words\">Inflación más baja</h2><div data-in=\"1.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\">≠</div></div><h2 data-in=\"1.6\" data-a=\"up\">precios más bajos</h2></div>"
+  },
+  {
+   "voz": "Significa que, en un año, han subido algo menos.",
+   "trans": "slide",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:trending-up\" data-size=\"180\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h1 style=\"margin-top:30px\" data-in=\"0.2\" data-a=\"words\">Siguen subiendo, más despacio</h1><div class=\"src\" data-in=\"0.6\" data-a=\"fade\">En noviembre bajaron un 0,6 % frente a octubre, sobre todo por los carburantes. Frente a hace un año, siguen un 4,1 % más altos.</div></div>"
+  },
+  {
+   "voz": "Haz la cuenta. Lo que hace un año costaba cien euros, hoy cuesta ciento cuatro con diez.",
+   "trans": "zoom",
+   "html": "<div class=\"bgword\">104</div><div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Haz la cuenta</div><h1 data-in=\"0.1\" data-a=\"type\">100 € hace un año</h1><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap;margin-top:30px\" data-in=\"1.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"104.1\" data-dec=\"2\" data-suf=\" €\" data-sfx=\"caja\"></div><h2 data-in=\"2.4\" data-a=\"up\">hoy</h2><div class=\"src\" data-in=\"0.6\" data-a=\"fade\">100 € × 1,041. Es la media: tu compra puede haber subido más o menos.</div></div>"
+  },
+  {
+   "voz": "¿Y tu sueldo? Si no ha subido un cuatro coma uno por ciento, con lo mismo compras menos.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:wallet\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"spin\" data-sfx=\"swipe\"></i><div class=\"k\" style=\"margin-top:24px\" data-in=\"0.2\" data-a=\"fade\">Tu sueldo, al menos</div><div data-in=\"1.0\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"impact\"><div class=\"big2\" style=\"font-size:260px;white-space:nowrap\">+4,1 %</div></div><h2 style=\"font-size:64px\" data-in=\"1.8\" data-a=\"up\">para comprar lo mismo</h2></div>"
+  },
+  {
+   "voz": "Envíaselo a quien cree que ahora los precios bajan.",
+   "trans": "fade",
+   "sfx": [{"t": 0.2, "s": "success", "v": 0.5}],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien cree que ahora los precios bajan</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Dato adelantado del INE (27/11/2026); el definitivo se publica en diciembre. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
