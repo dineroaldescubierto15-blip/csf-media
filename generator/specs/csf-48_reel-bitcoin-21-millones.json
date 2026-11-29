@@ -29,7 +29,13 @@
  "scenes": [
   {
    "voz": "Ya existen más de veinte millones de bitcoins. Nunca habrá más de veintiún millones.",
-   "sfx": [{"t": 0.02, "s": "boom", "v": 0.9}],
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
    "html": "<div class=\"bgword\">21.000.000</div><div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"170\" class=\"g\"></i><div class=\"k\" style=\"margin:20px 0 0\">Bitcoins que ya existen</div><div class=\"big2 g\" style=\"font-size:170px;white-space:nowrap\">20.117.925</div><h2 style=\"margin-top:20px\">Máximo: <span class=\"g\">21 millones</span></h2></div>"
   },
   {
@@ -45,29 +51,47 @@
   {
    "voz": "¿Y el último? Saldrá hacia el año dos mil ciento cuarenta.",
    "trans": "slide",
-   "html": "<div class=\"col center\"><i data-icon=\"lucide:hourglass\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"spin\" data-sfx=\"swipe\"></i><div class=\"k\" style=\"margin-top:24px\" data-in=\"0.2\" data-a=\"fade\">El último bitcoin, hacia</div><div class=\"big2 g\" style=\"font-size:280px;white-space:nowrap\" data-in=\"0.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"2140\" data-sfx=\"tick\"></div><div class=\"src\" data-in=\"0.8\" data-a=\"fade\">Estimación según el calendario fijado en el código de bitcoin.</div></div>"
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:hourglass\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"spin\" data-sfx=\"swipe\"></i><div class=\"k\" style=\"margin-top:24px\" data-in=\"0.2\" data-a=\"fade\">El último bitcoin, hacia</div><div class=\"big2 g\" style=\"font-size:280px;white-space:nowrap\" data-in=\"0.6\" data-d=\"0.5\" data-a=\"stamp\" data-sfx=\"tick\">2140</div><div class=\"src\" data-in=\"0.8\" data-a=\"fade\">Estimación según el calendario fijado en el código de bitcoin.</div></div>"
   },
   {
    "voz": "Hoy se crean unos cuatrocientos cincuenta al día.",
    "trans": "zoom",
-   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Nuevos bitcoins al día</div><h1 data-in=\"0.1\" data-a=\"type\">3,125 × 144 bloques</h1><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap;margin-top:20px\" data-in=\"1.0\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"450\" data-pre=\"= \" data-sfx=\"caja\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Recompensa por bloque desde el halving de abril de 2024: 3,125 BTC. Un bloque cada ~10 minutos.</div></div>"
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Nuevos bitcoins al día</div><h1 style=\"font-size:80px;white-space:nowrap\" data-in=\"0.1\" data-a=\"type\">3,125 × 144 bloques</h1><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap;margin-top:20px\" data-in=\"1.0\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"450\" data-pre=\"= \" data-sfx=\"caja\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Recompensa por bloque desde el halving de abril de 2024: 3,125 BTC. Un bloque cada ~10 minutos.</div></div>"
   },
   {
    "voz": "Y en dos mil veintiocho, la mitad.",
    "trans": "slide",
-   "sfx": [{"t": 0.05, "s": "aire", "v": 0.6}],
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
    "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Bitcoins nuevos al día</div><div data-chart='{\"type\":\"bar\",\"data\":[900,450,225],\"labels\":[\"2020-2024\",\"Hoy\",\"Desde 2028\"],\"unit\":\"\",\"mark\":2,\"in\":0.2,\"d\":1.2,\"sfx\":\"riser\"}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Halving: cada 210.000 bloques la recompensa se divide entre 2. Próximo, estimado para el 12/04/2028 (The Block).</div></div>"
   },
   {
    "voz": "Pero ojo. Escaso no significa que suba. Este mes ha caído un veintiséis por ciento.",
    "trans": "cut",
-   "sfx": [{"t": 0.05, "s": "scratch", "v": 0.5}],
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
    "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"words\">Escaso ≠ que suba</h2><div data-in=\"1.6\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"impact\"><div class=\"big2\" style=\"font-size:300px;white-space:nowrap\">−26 %</div></div><h2 data-in=\"2.2\" data-a=\"up\">en un mes</h2><div class=\"src\" data-in=\"0.6\" data-a=\"fade\">Cierre 28/10: 81.255 $ · 27/11: 59.857 $ (crypto.news). Hoy, ~54.300 € (Bit2Me, 28/11/2026, 23:18). Cambia cada minuto.</div></div>"
   },
   {
    "voz": "Envíaselo a quien cree que se pueden imprimir más bitcoins.",
    "trans": "fade",
-   "sfx": [{"t": 0.2, "s": "success", "v": 0.5}],
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
    "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien cree que se pueden imprimir más bitcoins</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Explicación, no recomendación de compra ni predicción. Bitcoin es muy volátil: puedes perder buena parte de lo que pongas. Contenido informativo, no es asesoramiento financiero.</div>"
   }
  ]
