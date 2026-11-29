@@ -1,0 +1,74 @@
+{
+ "slug": "csf-48_reel-bitcoin-21-millones",
+ "music_seed": 31,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Bitcoin del día (Haz la cuenta / explicado): más de 20 millones de bitcoins y nunca habrá más de 21 (fotograma 0) → el 96 % ya creado → quedan unos 882.000 → el último, hacia 2140 → hoy se crean 450 al día y en 2028 la mitad → giro: escaso no significa que suba (−26 % este mes) → envío.",
+  "idea": "Tema 3 del banco de docs/bitcoin.md con el momento de hoy. Oferta en circulación: 20.117.925 BTC (CryptoTicker y Bit2Me, 28-11-2026), el 95,8 % del máximo de 21 millones; quedan 882.075. El bitcoin 20 millones se minó en el bloque 940.000 (9-10/03/2026, Bit2Me News). Recompensa: 3,125 BTC por bloque desde el halving de abril de 2024, ~144 bloques al día = 450 BTC/día; el próximo halving (bloque 1.050.000) se estima para el 12/04/2028 (The Block): 225/día. El último, hacia 2140. Precio hoy ~54.300 € (Bit2Me, 28/11/2026 23:18; CoinMarketCap 54.213 €). Cierre 28/10: 81.255 $; 27/11: 59.857 $ → −26 % en un mes (crypto.news, 28/11/2026).",
+  "por_que_se_comparte": "Rompe la idea de que se pueden 'imprimir' más bitcoins y da tres cifras fáciles de repetir (21 millones, 96 %, 2140); el giro final (escaso no es sinónimo de que suba) es el matiz que la gente discute.",
+  "palabra_clave": "bitcoin",
+  "ganchos": [
+   "Ya existen más de veinte millones de bitcoins. Nunca habrá más de veintiún millones. (claridad 5, curiosidad 4, relevancia 4, concreción 5)",
+   "El último bitcoin saldrá en el año dos mil ciento cuarenta. (4, 5, 3, 5)",
+   "Bitcoin ha caído un veintiséis por ciento en un mes, pero se siguen creando cuatrocientos cincuenta al día. (3, 4, 4, 4)"
+  ],
+  "gancho": "Ya existen más de veinte millones de bitcoins. Nunca habrá más de veintiún millones.",
+  "bucle": "¿Cuántos quedan? (escena 3) → ¿cuándo sale el último? (escena 4) → ¿entonces sube seguro? No (escena 7).",
+  "re_ganchos": [
+   "~5 s: ¿Cuántos quedan?",
+   "~10 s: ¿Y el último?",
+   "~17 s: Pero ojo"
+  ],
+  "recompensa": "Queda menos del 5 % por crear y saldrá a cuentagotas hasta ~2140, pero la escasez no garantiza nada: este mes, −26 %.",
+  "cta": "Envíaselo a quien cree que se pueden imprimir más bitcoins.",
+  "estadisticas": "Las estadísticas siguen sin actualizarse desde el 26-11 (token de Instagram caducado, error 190). Con lo que hay: bitcoin (csf-14) es el de más alcance y los Reels de ~27 s (csf-35) los de más % visto: ~25 s, cifra grande en el fotograma 0."
+ },
+ "scenes": [
+  {
+   "voz": "Ya existen más de veinte millones de bitcoins. Nunca habrá más de veintiún millones.",
+   "sfx": [{"t": 0.02, "s": "boom", "v": 0.9}],
+   "html": "<div class=\"bgword\">21.000.000</div><div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"170\" class=\"g\"></i><div class=\"k\" style=\"margin:20px 0 0\">Bitcoins que ya existen</div><div class=\"big2 g\" style=\"font-size:170px;white-space:nowrap\">20.117.925</div><h2 style=\"margin-top:20px\">Máximo: <span class=\"g\">21 millones</span></h2></div>"
+  },
+  {
+   "voz": "Casi el noventa y seis por ciento ya está creado.",
+   "trans": "whip",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Ya creado</div><div class=\"big2\" style=\"font-size:280px;white-space:nowrap\" data-in=\"0.15\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"95.8\" data-dec=\"1\" data-suf=\" %\" data-sfx=\"tick\"></div><div style=\"width:860px;height:48px;border-radius:24px;background:#1C1C1A;border:2px solid #2E2E2B;margin-top:40px;overflow:hidden\"><div style=\"width:95.8%;height:100%;background:#F4C542\" data-in=\"0.3\" data-d=\"1.0\" data-a=\"grow\"></div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">20.117.925 de 21.000.000 BTC. CryptoTicker y Bit2Me, 28/11/2026.</div></div>"
+  },
+  {
+   "voz": "¿Cuántos quedan? Unos ochocientos ochenta mil.",
+   "trans": "cut",
+   "html": "<div class=\"bgword\">QUEDAN</div><div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Quedan por crear</div><div data-in=\"0.5\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:210px;white-space:nowrap\">882.075</div></div><h2 data-in=\"1.1\" data-a=\"up\">bitcoins</h2></div>"
+  },
+  {
+   "voz": "¿Y el último? Saldrá hacia el año dos mil ciento cuarenta.",
+   "trans": "slide",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:hourglass\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"spin\" data-sfx=\"swipe\"></i><div class=\"k\" style=\"margin-top:24px\" data-in=\"0.2\" data-a=\"fade\">El último bitcoin, hacia</div><div class=\"big2 g\" style=\"font-size:280px;white-space:nowrap\" data-in=\"0.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"2140\" data-sfx=\"tick\"></div><div class=\"src\" data-in=\"0.8\" data-a=\"fade\">Estimación según el calendario fijado en el código de bitcoin.</div></div>"
+  },
+  {
+   "voz": "Hoy se crean unos cuatrocientos cincuenta al día.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Nuevos bitcoins al día</div><h1 data-in=\"0.1\" data-a=\"type\">3,125 × 144 bloques</h1><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap;margin-top:20px\" data-in=\"1.0\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"450\" data-pre=\"= \" data-sfx=\"caja\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Recompensa por bloque desde el halving de abril de 2024: 3,125 BTC. Un bloque cada ~10 minutos.</div></div>"
+  },
+  {
+   "voz": "Y en dos mil veintiocho, la mitad.",
+   "trans": "slide",
+   "sfx": [{"t": 0.05, "s": "aire", "v": 0.6}],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Bitcoins nuevos al día</div><div data-chart='{\"type\":\"bar\",\"data\":[900,450,225],\"labels\":[\"2020-2024\",\"Hoy\",\"Desde 2028\"],\"unit\":\"\",\"mark\":2,\"in\":0.2,\"d\":1.2,\"sfx\":\"riser\"}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Halving: cada 210.000 bloques la recompensa se divide entre 2. Próximo, estimado para el 12/04/2028 (The Block).</div></div>"
+  },
+  {
+   "voz": "Pero ojo. Escaso no significa que suba. Este mes ha caído un veintiséis por ciento.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "scratch", "v": 0.5}],
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"words\">Escaso ≠ que suba</h2><div data-in=\"1.6\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"impact\"><div class=\"big2\" style=\"font-size:300px;white-space:nowrap\">−26 %</div></div><h2 data-in=\"2.2\" data-a=\"up\">en un mes</h2><div class=\"src\" data-in=\"0.6\" data-a=\"fade\">Cierre 28/10: 81.255 $ · 27/11: 59.857 $ (crypto.news). Hoy, ~54.300 € (Bit2Me, 28/11/2026, 23:18). Cambia cada minuto.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien cree que se pueden imprimir más bitcoins.",
+   "trans": "fade",
+   "sfx": [{"t": 0.2, "s": "success", "v": 0.5}],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien cree que se pueden imprimir más bitcoins</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Explicación, no recomendación de compra ni predicción. Bitcoin es muy volátil: puedes perder buena parte de lo que pongas. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
