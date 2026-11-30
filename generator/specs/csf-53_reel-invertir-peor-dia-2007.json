@@ -1,0 +1,70 @@
+{
+ "slug": "csf-53_reel-invertir-peor-dia-2007",
+ "music_seed": 23,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Haz la cuenta (docs/viralidad.md): 1.000 € invertidos en el peor día de 2007 se quedan en 432 € (fotograma 0) → era el máximo justo antes de la crisis → gráfico de la caída y la vuelta → si no vendías, en 2013 estabas igual → giro: 5,5 años en pérdidas y nadie garantiza que se repita → envío.",
+  "idea": "Banco de temas de inversión ('Qué pasa si inviertes justo antes de una caída'). S&P 500 (precio, sin dividendos): cierre máximo del 9-10-2007, 1.565,15; mínimo del 9-3-2009, 676,53 (−56,8 %; 1.000 € → 432 €, 17 meses después); el 28-3-2013 cerró en 1.569,19, por encima del máximo de 2007 (NPR, 28-3-2013). De máximo a máximo: 5,5 años. Cifras calculadas con Python. Sin divisa ni comisiones (en euros el resultado cambia por el tipo de cambio): se dice en la fuente.",
+  "por_que_se_comparte": "El miedo a 'entrar justo antes de una caída' es lo que más frena a la gente joven; el peor caso real con números y el giro honesto (aguantar 5 años en pérdidas no es fácil) se manda a quien espera el momento perfecto.",
+  "palabra_clave": "invertir antes de una caída",
+  "ganchos": [
+   "Mil euros invertidos en el peor día de dos mil siete. Diecisiete meses después, cuatrocientos treinta y dos. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
+   "Invertir justo antes de la crisis de dos mil ocho. Esto es lo que habría pasado. (4, 4, 4, 3)",
+   "El peor momento de la historia reciente para invertir: octubre de dos mil siete. (4, 4, 3, 3)"
+  ],
+  "gancho": "Mil euros invertidos en el peor día de dos mil siete. Diecisiete meses después, cuatrocientos treinta y dos.",
+  "bucle": "¿Lo perdiste todo? (escena 3) → ¿cuándo volviste? (escena 4) → ¿a qué precio? (escena 5).",
+  "re_ganchos": [
+   "~6 s: Era el máximo",
+   "~11 s: ¿Y si no vendías?",
+   "~17 s: Pero ojo"
+  ],
+  "recompensa": "Sin vender, en marzo de 2013 volvías a estar como al principio; pero fueron cinco años y medio en pérdidas, y el pasado no garantiza nada.",
+  "cta": "Envíaselo a quien espera el momento perfecto para invertir.",
+  "estadisticas": "Sin estadísticas nuevas desde el 26-11 (token caducado). Inversión (csf-07) tuvo buen alcance (123 reproducciones) pero era largo: aquí, 25 s y cifra de choque en el fotograma 0."
+ },
+ "scenes": [
+  {
+   "voz": "Mil euros invertidos en el peor día de dos mil siete. Diecisiete meses después, cuatrocientos treinta y dos.",
+   "sfx": [{"t": 0.02, "s": "boom", "v": 0.9}],
+   "html": "<div class=\"bgword\">2007</div><div class=\"col center\" style=\"padding-top:80px\"><div class=\"k\">Invertidos en el peor día de 2007</div><div class=\"big2\" style=\"font-size:120px;white-space:nowrap\">1.000 €</div><i data-icon=\"lucide:arrow-down\" data-size=\"90\" class=\"g\"></i><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap\">432 €</div><h2 style=\"margin-top:10px\">17 meses después</h2><div class=\"src\">Bolsa de EE. UU. (S&amp;P 500), del 9/10/2007 al 9/3/2009.</div></div>"
+  },
+  {
+   "voz": "Era el máximo de la bolsa americana. Justo antes de la crisis.",
+   "trans": "whip",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">S&amp;P 500 (puntos)</div><div data-chart='{\"type\":\"line\",\"data\":[1565,677,1569],\"labels\":[\"Oct. 2007\",\"Mar. 2009\",\"Mar. 2013\"],\"unit\":\"\",\"in\":0.2,\"d\":1.8,\"sfx\":\"riser\"}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Cierres: 1.565 (9/10/2007), 677 (9/3/2009), 1.569 (28/3/2013). Precio sin dividendos (NPR, 28/03/2013).</div></div>"
+  },
+  {
+   "voz": "Caída del cincuenta y siete por ciento.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:trending-down\" data-size=\"160\" class=\"w\" data-in=\"0\" data-a=\"pop\"></i><div data-in=\"0.4\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px;white-space:nowrap\">−57 %</div></div></div>"
+  },
+  {
+   "voz": "¿Y si no vendías? En marzo de dos mil trece estabas como al principio.",
+   "trans": "slide",
+   "sfx": [{"t": 0.05, "s": "swipe", "v": 0.6}],
+   "html": "<div class=\"bgword\">AGUANTAR</div><div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Sin vender, de vuelta a 1.000 € en</div><div class=\"big2 g\" style=\"font-size:280px;white-space:nowrap\" data-in=\"1.2\" data-d=\"0.5\" data-a=\"stamp\" data-sfx=\"caja\">2013</div><h2 data-in=\"1.6\" data-a=\"up\">28 de marzo</h2></div>"
+  },
+  {
+   "voz": "Pero ojo. Fueron cinco años y medio en pérdidas.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "scratch", "v": 0.5}],
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><i data-icon=\"lucide:hourglass\" data-size=\"150\" class=\"w\" data-in=\"0\" data-a=\"spin\"></i><div class=\"k\" style=\"margin-top:20px\" data-in=\"0.2\" data-a=\"fade\">En pérdidas durante</div><div data-in=\"0.9\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"impact\"><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap\">5,5 años</div></div></div>"
+  },
+  {
+   "voz": "Y nadie garantiza que la próxima vez sea igual.",
+   "trans": "zoom",
+   "sfx": [{"t": 0.05, "s": "aire", "v": 0.6}],
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:circle-help\" data-size=\"170\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h1 style=\"font-size:110px;margin-top:30px\" data-in=\"0.2\" data-a=\"words\">El pasado no garantiza <span class=\"g\">el futuro</span></h1></div>"
+  },
+  {
+   "voz": "Envíaselo a quien espera el momento perfecto para invertir.",
+   "trans": "fade",
+   "sfx": [{"t": 0.2, "s": "success", "v": 0.5}],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien espera el momento perfecto para invertir</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Índice en dólares, sin dividendos, comisiones ni tipo de cambio. Rentabilidades pasadas no garantizan rentabilidades futuras. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
