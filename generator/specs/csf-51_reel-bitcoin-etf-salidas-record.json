@@ -1,0 +1,93 @@
+{
+ "slug": "csf-51_reel-bitcoin-etf-salidas-record",
+ "music_seed": 37,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Bitcoin del día (Actualidad en 30 s + explicado): más de 5.000 millones de dólares han salido de los ETF de bitcoin en noviembre (fotograma 0) → qué es un ETF → por qué mueve el precio → −22 % en noviembre → −52 % desde el máximo → giro: un ETF no te protege de la caída → envío.",
+  "idea": "Tema 15 del banco de docs/bitcoin.md con el momento de hoy. Salidas netas de los ETF de bitcoin al contado de EE. UU. en noviembre: 5.780 M$ hasta el 27-11 (CryptoTicker, 30-11-2026; también CEO Economy/BigGo); otras fuentes con cortes anteriores dan 5.390-5.500 M$: en pantalla, 'más de 5.000 millones'. Récord mensual desde su lanzamiento (enero de 2024). Precio: ~60.500 $ (KuCoin, 30-11-2026, 02:43). Apertura de noviembre 77.425 $ (Bitstamp, CryptoTicker) → −21,9 % ≈ −22 %. Máximo 126.080 $ (octubre de 2025) → −52,0 %.",
+  "por_que_se_comparte": "Mucha gente invierte en bitcoin a través de un ETF o lo ha oído en las noticias sin saber qué es; el dato récord y el giro ('el ETF cae igual') son fáciles de mandar a quien cree que así está más protegido.",
+  "palabra_clave": "bitcoin ETF",
+  "ganchos": [
+   "Han salido más de cinco mil millones de dólares de los ETF de bitcoin. Es récord. (claridad 4, curiosidad 4, relevancia 4, concreción 5)",
+   "Bitcoin ha caído un veintidós por ciento en noviembre. Y tiene que ver con los ETF. (4, 4, 4, 4)",
+   "¿Qué es un ETF de bitcoin? Este mes ha perdido cinco mil millones. (3, 3, 3, 4)"
+  ],
+  "gancho": "Han salido más de cinco mil millones de dólares de los ETF de bitcoin. Es récord.",
+  "bucle": "¿Qué es un ETF? (escena 2) → ¿por qué importa? (escena 3) → ¿y si tienes uno? (escena 6).",
+  "re_ganchos": [
+   "~5 s: ¿Qué es un ETF?",
+   "~11 s: ¿El resultado?",
+   "~19 s: Pero ojo"
+  ],
+  "recompensa": "Las salidas de los ETF empujan el precio (−22 % en noviembre) y tener un ETF no te libra de la caída: sigue al precio de bitcoin.",
+  "cta": "Envíaselo a quien cree que con un ETF no le afectan las caídas.",
+  "estadisticas": "Estadísticas sin actualizar desde el 26-11 (token de Instagram caducado, error 190). Con lo que hay: bitcoin (csf-14) es lo de más alcance y los Reels de ~27 s (csf-35) los de más % visto: ~25 s, cifra grande en el fotograma 0."
+ },
+ "scenes": [
+  {
+   "voz": "Han salido más de cinco mil millones de dólares de los ETF de bitcoin. Es récord.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">RÉCORD</div><div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"150\" class=\"g\"></i><div class=\"k\" style=\"margin:20px 0 0\">Han salido de los ETF de bitcoin</div><div class=\"big2 g\" style=\"font-size:170px;white-space:nowrap\">5.780 M$</div><h2 style=\"margin-top:16px\">en noviembre. <span class=\"g\">Récord.</span></h2><div class=\"src\">Salidas netas de los ETF de EE. UU. hasta el 27/11/2026: 5.780 M$ (CryptoTicker).</div></div>"
+  },
+  {
+   "voz": "¿Qué es un ETF? Un fondo que cotiza en bolsa y compra bitcoin por ti.",
+   "trans": "whip",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">ETF = fondo que cotiza en bolsa</div><div class=\"row\" style=\"gap:40px;margin-top:40px\"><i data-icon=\"lucide:user\" data-size=\"150\" class=\"w\" data-in=\"0.2\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"110\" class=\"w\" data-in=\"0.6\" data-a=\"fade\"></i><i data-icon=\"lucide:landmark\" data-size=\"150\" class=\"w\" data-in=\"1.0\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"110\" class=\"w\" data-in=\"1.4\" data-a=\"fade\"></i><i data-icon=\"si:bitcoin\" data-size=\"150\" class=\"g\" data-in=\"1.8\" data-a=\"pop\" data-sfx=\"pop\"></i></div><h2 style=\"margin-top:40px;white-space:nowrap;font-size:76px\" data-in=\"2.0\" data-a=\"up\">Compra el bitcoin <span class=\"g\">por ti</span></h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">En EE. UU. existen ETF de bitcoin al contado desde enero de 2024.</div></div>"
+  },
+  {
+   "voz": "Si la gente vende, salen bitcoins del fondo. Y eso presiona el precio.",
+   "trans": "slide",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"bgword\">VENTAS</div><div class=\"col center\"><i data-icon=\"lucide:trending-down\" data-size=\"200\" class=\"g\" data-in=\"0\" data-a=\"pop\"></i><h1 style=\"font-size:96px;margin-top:30px\" data-in=\"0.3\" data-a=\"words\">La gente vende</h1><h1 style=\"font-size:96px\" data-in=\"1.3\" data-a=\"words\">→ salen bitcoins</h1><h2 style=\"margin-top:30px\" data-in=\"2.6\" data-a=\"up\">→ presión sobre el <span class=\"g\">precio</span></h2></div>"
+  },
+  {
+   "voz": "¿El resultado? Bitcoin ha caído un veintidós por ciento en noviembre.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Bitcoin en noviembre</div><div data-in=\"0.7\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px;white-space:nowrap\">−22 %</div></div><div class=\"src\" data-in=\"0.8\" data-a=\"fade\">Apertura de noviembre: 77.425 $ (Bitstamp) · Hoy: ~60.500 $ (KuCoin, 30/11/2026, 02:43). Cambia cada minuto.</div></div>"
+  },
+  {
+   "voz": "Y está un cincuenta y dos por ciento por debajo de su máximo.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Precio de bitcoin (dólares)</div><div data-chart='{\"type\":\"bar\",\"data\":[126080,60500],\"labels\":[\"Máximo oct. 2025\",\"Hoy\"],\"unit\":\" $\",\"mark\":1,\"in\":0.2,\"d\":1.1,\"sfx\":\"riser\"}'></div><div class=\"big2 g\" style=\"font-size:170px;white-space:nowrap\" data-in=\"1.3\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"52\" data-pre=\"−\" data-suf=\" %\" data-sfx=\"tick\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Máximo histórico: 126.080 $ (octubre de 2025, CryptoTicker).</div></div>"
+  },
+  {
+   "voz": "Pero ojo. Un ETF sigue al precio. Si bitcoin cae, tu ETF cae igual.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><i data-icon=\"lucide:link\" data-size=\"150\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 style=\"margin-top:24px\" data-in=\"0.4\" data-a=\"words\">Sigue al precio de bitcoin</h2><div data-in=\"2.0\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"impact\"><h1 style=\"font-size:130px;white-space:nowrap;margin-top:30px\">Cae <span class=\"g\">igual</span></h1></div><div class=\"src\" data-in=\"0.8\" data-a=\"fade\">Un ETF de bitcoin sigue el precio de bitcoin, en las subidas y en las bajadas.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien cree que con un ETF no le afectan las caídas.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien cree que con un ETF no le afectan las caídas</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Explicación, no recomendación de compra ni predicción. Bitcoin es muy volátil: puedes perder buena parte de lo que pongas. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
