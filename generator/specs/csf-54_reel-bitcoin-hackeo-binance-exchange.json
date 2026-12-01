@@ -1,0 +1,70 @@
+{
+ "slug": "csf-54_reel-bitcoin-hackeo-binance-exchange",
+ "music_seed": 41,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Bitcoin del día (A vs B explicado, tema 13 de docs/bitcoin.md: exchange frente a monedero propio) enganchado a la noticia: el hackeo de 6.300 M$ a Binance (29-10-2026) y las retiradas paradas hasta el 26-11.",
+  "idea": "Hackeo de Binance del 29-10-2026: ~6.300 M$ robados, 'el mayor hackeo cripto de la historia' (Infobae, 12-11-2026); retiradas suspendidas y restablecidas del todo el 26-11 (CoinDesk, 27-11-2026; Merca2, 27-11-2026). Binance lo cubrió con más de 6.340 M$ de fondos propios. Explicación: si tu bitcoin está en un exchange, la llave privada la tiene el exchange; tú tienes un saldo (una promesa). Contraste: FTX (noviembre de 2022) congeló las retiradas y quebró. Alternativa: monedero propio, con el riesgo de perder la clave. Solo explicativo, sin recomendar ninguna opción.",
+  "por_que_se_comparte": "Mucha gente joven tiene cripto en un exchange y no sabe que no controla la llave; la noticia es reciente y el giro ('tienes una promesa, no el bitcoin') es fácil de mandar a un amigo que tiene cripto.",
+  "palabra_clave": "Bitcoin Binance hackeo",
+  "ganchos": [
+   "Han robado seis mil trescientos millones de dólares a Binance. Es el mayor hackeo cripto. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
+   "Si tu bitcoin está en un exchange, técnicamente no es tuyo. (4, 5, 4, 3)",
+   "Durante cuatro semanas, mucha gente no pudo sacar su bitcoin de Binance. (4, 4, 4, 4)"
+  ],
+  "gancho": "Han robado seis mil trescientos millones de dólares a Binance. Es el mayor hackeo cripto.",
+  "bucle": "¿Qué pasó con los clientes? (escena 2) → ¿por qué no podían sacar su dinero? (escena 3) → ¿y la alternativa? (escena 6).",
+  "re_ganchos": [
+   "~5 s: ¿Por qué?",
+   "~13 s: Ojo",
+   "~19 s: Pero"
+  ],
+  "recompensa": "En un exchange no tienes la llave de tu bitcoin, solo un saldo: si el exchange para, tú esperas. El monedero propio te da la llave, pero también toda la responsabilidad.",
+  "cta": "Envíaselo a quien tiene todo su bitcoin en un exchange.",
+  "estadisticas": "Estadísticas sin actualizar desde el 26-11 (token de Instagram no válido, error 190). Con lo que hay: bitcoin (csf-14) es lo de más alcance y el Reel de ~27 s (csf-35) el de más % visto: ~25 s, cifra grande en el fotograma 0. csf-51 (hoy 13:30) ya cuenta la caída de noviembre: este va de otra cosa (explicación)."
+ },
+ "scenes": [
+  {
+   "voz": "Han robado seis mil trescientos millones de dólares a Binance. Es el mayor hackeo cripto.",
+   "sfx": [{"t": 0.02, "s": "boom", "v": 0.9}],
+   "html": "<div class=\"bgword\">HACKEO</div><div class=\"col center\"><i data-icon=\"lucide:lock-open\" data-size=\"150\" class=\"g\"></i><div class=\"k\" style=\"margin:20px 0 0\">Robados a Binance</div><div class=\"big2 g\" style=\"font-size:180px;white-space:nowrap\">6.300 M$</div><h2 style=\"margin-top:16px\">El mayor hackeo <span class=\"g\">cripto</span></h2><div class=\"src\">Hackeo del 29/10/2026. Infobae (12/11/2026) y CoinDesk (27/11/2026).</div></div>"
+  },
+  {
+   "voz": "Durante semanas, mucha gente no pudo sacar su dinero.",
+   "trans": "whip",
+   "html": "<div class=\"col center\"><div data-news='{\"medio\":\"CoinDesk\",\"fecha\":\"27/11/2026\",\"titular\":\"Binance declara que los retiros de clientes están **completamente restaurados**\",\"in\":0}'></div><div class=\"row\" style=\"gap:30px;margin-top:40px\" data-in=\"1.0\" data-a=\"up\" data-sfx=\"pop\"><i data-icon=\"lucide:calendar-x\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0;white-space:nowrap\">29 oct → 26 nov</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Retiradas paradas el 29/10 y reabiertas por etapas; Binance las dio por restablecidas el 26/11 (CoinDesk).</div></div>"
+  },
+  {
+   "voz": "¿Por qué? Si tu bitcoin está en un exchange, la llave la tiene él.",
+   "trans": "slide",
+   "sfx": [{"t": 0.05, "s": "swipe", "v": 0.6}],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Bitcoin en un exchange</div><div class=\"row\" style=\"gap:46px;margin-top:40px\"><i data-icon=\"lucide:user\" data-size=\"150\" class=\"m\" data-in=\"0.2\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"100\" class=\"w\" data-in=\"0.6\" data-a=\"fade\"></i><i data-icon=\"lucide:building-2\" data-size=\"150\" class=\"w\" data-in=\"1.0\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:key-round\" data-size=\"150\" class=\"g\" data-in=\"1.6\" data-a=\"spin\" data-sfx=\"pop\"></i></div><h2 style=\"margin-top:40px\" data-in=\"2.0\" data-a=\"up\">La llave la tiene <span class=\"g\">el exchange</span></h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Exchange: plataforma donde compras y guardas cripto (Binance, Coinbase…). Sin relación comercial con ninguna.</div></div>"
+  },
+  {
+   "voz": "Ojo. Tú tienes una promesa. No el bitcoin.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "scratch", "v": 0.5}],
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\">Lo que tienes es</h2><div data-in=\"0.5\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><h1 style=\"font-size:150px;white-space:nowrap;margin-top:20px\">una <span class=\"g\">promesa</span></h1></div><h2 style=\"margin-top:20px\" data-in=\"1.6\" data-a=\"up\">no el bitcoin</h2></div>"
+  },
+  {
+   "voz": "Esta vez Binance lo cubrió con su dinero. Con FTX, en dos mil veintidós, los clientes se quedaron atrapados.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"row\" style=\"gap:30px\" data-in=\"0\" data-a=\"left\"><i data-icon=\"lucide:shield-check\" data-size=\"120\" class=\"w\"></i><div><div class=\"k\" style=\"margin:0\">Binance, 2026</div><h2 style=\"margin:0;white-space:nowrap\">Cubierto con <span class=\"g\">6.340 M$</span></h2></div></div><div class=\"row\" style=\"gap:30px;margin-top:30px\" data-in=\"2.4\" data-a=\"slide\" data-sfx=\"impact\"><i data-icon=\"lucide:ban\" data-size=\"120\" class=\"g\"></i><div><div class=\"k\" style=\"margin:0\">FTX, 2022</div><h2 style=\"margin:0;white-space:nowrap\">Retiradas <span class=\"g\">congeladas</span></h2></div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Binance usó fondos propios y su fondo SAFU (Merca2, 27/11/2026). FTX paró las retiradas y quebró en noviembre de 2022.</div></div>"
+  },
+  {
+   "voz": "La alternativa es un monedero propio. Pero si pierdes la clave, nadie te la recupera.",
+   "trans": "slide",
+   "sfx": [{"t": 0.05, "s": "aire", "v": 0.6}],
+   "html": "<div class=\"bgword\">CLAVE</div><div class=\"col center\"><i data-icon=\"lucide:wallet\" data-size=\"170\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 style=\"margin-top:24px\" data-in=\"0.3\" data-a=\"words\">Monedero propio: la llave es tuya</h2><div data-in=\"2.4\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"impact\"><h1 style=\"font-size:110px;white-space:nowrap;margin-top:30px\">Y el riesgo <span class=\"g\">también</span></h1></div><div class=\"src\" data-in=\"0.8\" data-a=\"fade\">Si pierdes la frase de recuperación, nadie puede devolverte el acceso.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien tiene todo su bitcoin en un exchange.",
+   "trans": "fade",
+   "sfx": [{"t": 0.2, "s": "success", "v": 0.5}],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien tiene todo su bitcoin en un exchange</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Explicación, no recomendación de compra ni de ninguna plataforma. Bitcoin es muy volátil: puedes perder buena parte de lo que pongas. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
