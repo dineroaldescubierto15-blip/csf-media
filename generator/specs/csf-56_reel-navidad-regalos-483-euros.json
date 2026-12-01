@@ -1,0 +1,70 @@
+{
+ "slug": "csf-56_reel-navidad-regalos-483-euros",
+ "music_seed": 47,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Haz la cuenta (Ahorro y hábitos): 483 € por hogar solo en regalos de Navidad → sube un 4,5 % → la generación Z, 395 € → giro: el problema es que llega de golpe → la cuenta: 40 € al mes → más de la mitad ya lo reparte en varias nóminas → envío.",
+  "idea": "Estudio 'Navidad 2026. Perspectivas del Consumidor Español' de Sensormatic Solutions (más de 1.000 consumidores), publicado en prensa (Diario de Gastronomía, 25-10-2026; Castilla y León Económica, 31-10-2026): presupuesto medio de regalos por hogar 482,90 €, +4,5 % frente a 2025; España es el único de los cinco mercados europeos del estudio donde sube; generación Z 395,50 €; el 54 % adelanta compras para repartirlas en varias nóminas. Cálculo con Python: 482,90 / 12 = 40,24 €/mes; 395,50 / 12 = 32,96 €/mes. Hábito neutro: repartir el gasto en el año en vez de pagarlo de golpe (sin recomendar productos).",
+  "por_que_se_comparte": "Es diciembre y todo el mundo está comprando regalos; la cifra por hogar da para comparar ('¿tú gastas más o menos?') y el giro de los 40 € al mes es fácil de mandar a quien siempre llega a enero sin dinero.",
+  "palabra_clave": "regalos de Navidad gasto",
+  "ganchos": [
+   "Esta Navidad, cada hogar gastará cuatrocientos ochenta y tres euros solo en regalos. (claridad 5, curiosidad 4, relevancia 5, concreción 5)",
+   "Cuatrocientos ochenta y tres euros. Es lo que te cuestan los regalos de Navidad. (4, 4, 4, 5)",
+   "España es el único país de Europa que gastará más esta Navidad. (4, 4, 3, 3)"
+  ],
+  "gancho": "Esta Navidad, cada hogar gastará cuatrocientos ochenta y tres euros solo en regalos.",
+  "bucle": "¿Y los jóvenes? (escena 3) → ¿dónde está el problema? (escena 4) → la cuenta (escena 5).",
+  "re_ganchos": [
+   "~8 s: ¿Y la generación Z?",
+   "~12 s: Pero",
+   "~15 s: Haz la cuenta"
+  ],
+  "recompensa": "Repartido en doce meses, el gasto de regalos son unos 40 € al mes (33 € para la generación Z): lo que duele es pagarlo de golpe en diciembre.",
+  "cta": "Envíaselo a quien llega a enero sin un euro.",
+  "estadisticas": "Estadísticas sin actualizar desde el 26-11 (token de Instagram no válido). Lo que más retuvo fue un Reel corto de compras de temporada (csf-35, Black Friday, 27 s, 34 % visto): tema de temporada, ~25 s, cifra en el fotograma 0."
+ },
+ "scenes": [
+  {
+   "voz": "Esta Navidad, cada hogar gastará cuatrocientos ochenta y tres euros solo en regalos.",
+   "sfx": [{"t": 0.02, "s": "boom", "v": 0.9}],
+   "html": "<div class=\"bgword\">REGALOS</div><div class=\"col center\"><i data-icon=\"lucide:gift\" data-size=\"150\" class=\"g\"></i><div class=\"k\" style=\"margin:20px 0 0\">Regalos de Navidad por hogar</div><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap\">483 €</div><h2 style=\"margin-top:16px\">solo en <span class=\"g\">regalos</span></h2><div class=\"src\">Presupuesto medio 2026: 482,90 €. Sensormatic Solutions, encuesta a más de 1.000 consumidores (oct. 2026).</div></div>"
+  },
+  {
+   "voz": "Un cuatro y medio por ciento más que el año pasado.",
+   "trans": "whip",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Frente a la Navidad de 2025</div><i data-icon=\"lucide:trending-up\" data-size=\"170\" class=\"w\" data-in=\"0.1\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"big2 g\" style=\"font-size:210px;white-space:nowrap\" data-in=\"0.5\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"4.5\" data-dec=\"1\" data-pre=\"+\" data-suf=\" %\" data-sfx=\"tick\"></div><h2 data-in=\"1.5\" data-a=\"up\">El único país del estudio <span class=\"g\">que sube</span></h2><div class=\"src\" data-in=\"0.6\" data-a=\"fade\">Estudio en España, Francia, Alemania, Italia y Reino Unido (Sensormatic, oct. 2026).</div></div>"
+  },
+  {
+   "voz": "¿Y la generación Z? Unos trescientos noventa y cinco.",
+   "trans": "slide",
+   "sfx": [{"t": 0.05, "s": "swipe", "v": 0.6}],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Presupuesto de regalos</div><div data-chart='{\"type\":\"bar\",\"data\":[549,482.9,395.5],\"labels\":[\"Baby boomers\",\"Media\",\"Generación Z\"],\"unit\":\" €\",\"mark\":2,\"in\":0.2,\"d\":1.2,\"sfx\":\"riser\"}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">549 € · 482,90 € · 395,50 €. Sensormatic Solutions, Navidad 2026.</div></div>"
+  },
+  {
+   "voz": "Pero el problema no es la cifra. Es que llega de golpe.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "scratch", "v": 0.45}],
+   "html": "<div class=\"bgword\">DE GOLPE</div><div class=\"col center\"><i data-icon=\"lucide:calendar-days\" data-size=\"150\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 style=\"margin-top:24px\" data-in=\"0.2\" data-a=\"words\">Todo en diciembre</h2><div data-in=\"1.6\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"impact\"><h1 style=\"font-size:140px;white-space:nowrap;margin-top:24px\">De <span class=\"g\">golpe</span></h1></div></div>"
+  },
+  {
+   "voz": "Haz la cuenta. Entre doce meses, son cuarenta euros al mes.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "caja", "v": 0.6}],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">482,90 € ÷ 12 meses</div><div data-in=\"1.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap\">40 €</div></div><h2 data-in=\"1.6\" data-a=\"up\">al mes</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Generación Z: 395,50 € ÷ 12 ≈ 33 € al mes. Cálculo de Capital Sin Filtros.</div></div>"
+  },
+  {
+   "voz": "Y más de la mitad ya reparte las compras en varias nóminas.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:wallet\" data-size=\"150\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;margin-top:20px\" data-in=\"0.4\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"54\" data-suf=\" %\" data-sfx=\"tick\"></div><h2 data-in=\"1.3\" data-a=\"up\">reparte las compras <span class=\"g\">en varias nóminas</span></h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">El 54 % adelanta compras para repartir el gasto (Sensormatic, Navidad 2026).</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien llega a enero sin un euro.",
+   "trans": "fade",
+   "sfx": [{"t": 0.2, "s": "success", "v": 0.5}],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien llega a enero sin un euro</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Datos: Sensormatic Solutions, 'Navidad 2026. Perspectivas del Consumidor Español'. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
