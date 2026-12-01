@@ -33,7 +33,7 @@ el alcance y los envíos de los Reels de bitcoin frente al resto, y cuéntaselo 
 | 10 | Caídas históricas: -80 % en 2018, -75 % en 2022, ahora | Gráfico | "Bitcoin ya ha caído más de un 75 % dos veces." |
 | 11 | Impuestos en España: las ganancias tributan en la base del ahorro (tramos 19-30 %) | Tu bolsillo | "Si ganas mil euros con bitcoin, Hacienda se queda…" |
 | 12 | Modelo 721 y cripto en exchanges extranjeros; DAC8 (Hacienda ya ve tus movimientos) | Actualidad | "Desde 2026, Hacienda recibe datos de tus exchanges." |
-| 13 | Exchange frente a monedero propio ("not your keys, not your coins"; casos FTX, Mt. Gox) | A vs B | "Si tu bitcoin está en un exchange, técnicamente no es tuyo." |
+| 13 | Exchange frente a monedero propio ("not your keys, not your coins"; casos FTX, Mt. Gox) (hecho: csf-54, con el hackeo de Binance de oct. 2026) | A vs B | "Si tu bitcoin está en un exchange, técnicamente no es tuyo." |
 | 14 | Estafas con cripto: falsos asesores, "inversiones garantizadas", romance | Error común | "Nadie te garantiza un 10 % al mes. Si lo hacen, es estafa." |
 | 15 | ETF de bitcoin (EE. UU., enero 2024): qué son y por qué mueven el precio (hecho: csf-51) | Actualidad | "Los ETF de bitcoin perdieron X millones en un mes. ¿Qué son?" |
 | 16 | El Salvador y bitcoin como moneda (2021) y su marcha atrás (2025) | Historia | "Un país hizo de bitcoin su moneda. Esto pasó después." |
