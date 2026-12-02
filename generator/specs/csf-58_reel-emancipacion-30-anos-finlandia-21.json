@@ -1,0 +1,101 @@
+{
+ "slug": "csf-58_reel-emancipacion-30-anos-finlandia-21",
+ "music_seed": 58,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Comparación con fuera (pilar Vivienda / generacional, tema 'edad media de emancipación' del banco de viralidad.md).",
+  "idea": "Eurostat 2025: en España la gente joven se va de casa a los 30,2 años; en Finlandia a los 21,3 (8,9 años menos) y la media de la UE es 26,3. El motivo: un piso entero cuesta de media 1.176 €/mes, el 98,7 % del salario joven medio, y solo el 14,5 % de 16-29 años está emancipado (mínimo histórico, CJE 2026). Una sola idea: nos vamos tarde de casa por dinero, no por pereza.",
+  "por_que_se_comparte": "Es una conversación de cada familia y cada grupo de amigos ('¿cuándo te vas de casa?'); el dato desmonta el tópico de la pereza y es fácil de mandar como respuesta.",
+  "palabra_clave": "Emancipación edad España",
+  "ganchos": [
+   "En España te vas de casa a los treinta. En Finlandia, a los veintiuno. (claridad 5, curiosidad 5, relevancia 5, concreción 5)",
+   "Nueve años más en casa de tus padres que un finlandés. (4, 4, 5, 4)",
+   "El alquiler se lleva el noventa y nueve por ciento de un sueldo joven. (4, 4, 5, 5)"
+  ],
+  "gancho": "En España te vas de casa a los treinta. En Finlandia, a los veintiuno.",
+  "bucle": "¿Por qué tanta diferencia? (escena 1-3) → no es pereza, es dinero (4) → la cifra (5).",
+  "re_ganchos": [
+   "~4 s: Casi nueve años",
+   "~7 s: ¿Y la media europea?",
+   "~12 s: Y no es por pereza",
+   "~19 s: Por eso"
+  ],
+  "recompensa": "El alquiler de un piso entero equivale al 98,7 % del sueldo joven medio: solo 1 de cada 7 jóvenes vive por su cuenta.",
+  "cta": "Envíaselo a quien te pregunta cuándo te vas de casa.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido). Vivienda (csf-34) tuvo buen alcance pero 20 % visto con 35 s: este dura ~25 s y da la respuesta en el fotograma 0."
+ },
+ "scenes": [
+  {
+   "voz": "En España te vas de casa a los treinta. En Finlandia, a los veintiuno.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">CASA</div><div class=\"col center\"><i data-icon=\"lucide:house\" data-size=\"130\" class=\"g\"></i><div class=\"k\" style=\"margin:10px 0 0\">Edad media para irse de casa</div><div class=\"row\" style=\"gap:60px;margin-top:10px\"><div class=\"col center\" style=\"gap:0\"><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap\">30,2</div><h2 style=\"margin:0\">España</h2></div><div class=\"col center\" style=\"gap:0\"><div class=\"big2\" style=\"font-size:200px;white-space:nowrap\">21,3</div><h2 style=\"margin:0\">Finlandia</h2></div></div><div class=\"src\">Eurostat, edad media de salida del hogar familiar, 2025 (vía pisos.com e Infoconstrucción, 16/10/2026).</div></div>"
+  },
+  {
+   "voz": "Casi nueve años de diferencia.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Diferencia</div><div data-in=\"0.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"impact\"><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap\">8,9 años</div></div><p data-in=\"1.2\" data-a=\"up\">más en casa de tus padres</p></div>"
+  },
+  {
+   "voz": "¿Y la media europea? Veintiséis. España es de las últimas.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Años al irse de casa</div><div data-chart='{\"type\": \"bar\", \"data\": [21.3, 21.8, 23.1, 26.3, 30.2, 31.5], \"labels\": [\"Finlandia\", \"Dinamarca\", \"Suecia\", \"Media UE\", \"Espa\\u00f1a\", \"Croacia\"], \"dec\": 1, \"mark\": 4, \"in\": 0.6, \"d\": 1.6, \"sfx\": \"pop\", \"w\": 880, \"h\": 560}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Eurostat, edad media de salida del hogar familiar, 2025 (vía pisos.com e Infoconstrucción, 16/10/2026).</div></div>"
+  },
+  {
+   "voz": "Y no es por pereza. Es por dinero.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">DINERO</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" class=\"m\">No es pereza</h2><div data-in=\"0.9\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:230px\">Es dinero</div></div></div>"
+  },
+  {
+   "voz": "Un piso para ti solo cuesta casi todo el sueldo de un joven.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:key-round\" data-size=\"130\" class=\"g\" data-in=\"0\" data-a=\"spin\" data-sfx=\"pop\"></i><div class=\"k\" data-in=\"0.2\" data-a=\"fade\" style=\"margin-top:16px\">Alquiler de un piso entero</div><div class=\"big2\" style=\"font-size:230px\" data-in=\"0.5\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"98.7\" data-dec=\"1\" data-suf=\" %\" data-sfx=\"caja\"></div><h2 data-in=\"1.8\" data-a=\"up\">del sueldo medio joven</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">1.176 €/mes de alquiler medio frente a un salario joven medio de 14.292 €/año. Consejo de la Juventud de España, Observatorio de Emancipación (mayo de 2026).</div></div>"
+  },
+  {
+   "voz": "Por eso solo uno de cada siete jóvenes vive por su cuenta.",
+   "trans": "slide",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"row\" style=\"gap:18px\"><i data-icon=\"lucide:user\" data-size=\"105\" class=\"g\" data-in=\"0.20\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:user\" data-size=\"105\" class=\"m\" data-in=\"0.38\" data-a=\"pop\"></i><i data-icon=\"lucide:user\" data-size=\"105\" class=\"m\" data-in=\"0.56\" data-a=\"pop\"></i><i data-icon=\"lucide:user\" data-size=\"105\" class=\"m\" data-in=\"0.74\" data-a=\"pop\"></i><i data-icon=\"lucide:user\" data-size=\"105\" class=\"m\" data-in=\"0.92\" data-a=\"pop\"></i><i data-icon=\"lucide:user\" data-size=\"105\" class=\"m\" data-in=\"1.10\" data-a=\"pop\"></i><i data-icon=\"lucide:user\" data-size=\"105\" class=\"m\" data-in=\"1.28\" data-a=\"pop\" data-sfx=\"pop\"></i></div><h2 data-in=\"1.8\" data-a=\"up\" style=\"margin-top:30px\">Solo <span class=\"g\">1 de cada 7</span> vive por su cuenta</h2><div class=\"big2 g\" style=\"font-size:150px\" data-in=\"2.4\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"14.5\" data-dec=\"1\" data-suf=\" %\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Tasa de emancipación de 16 a 29 años: 14,5 %, mínimo histórico. Consejo de la Juventud de España (2026).</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien te pregunta cuándo te vas de casa.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien te pregunta cuándo te vas de casa</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Medias nacionales: cada caso y cada ciudad es distinto. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
