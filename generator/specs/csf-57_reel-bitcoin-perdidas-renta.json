@@ -1,0 +1,114 @@
+{
+ "slug": "csf-57_reel-bitcoin-perdidas-renta",
+ "music_seed": 57,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Bitcoin del día, tipo 'tu bolsillo' (tema 11 de docs/bitcoin.md, impuestos) enganchado al momento: bitcoin ≈ 59.700 $ (KuCoin, 02/12/2026), −52 % desde su máximo, y diciembre es cuando se cierra el año fiscal. Formato Haz la cuenta.",
+  "idea": "Con bitcoin a menos de la mitad de su máximo, mucha gente joven tiene pérdidas. Explicar cómo funciona la pérdida en el IRPF: solo existe si vendes (o permutas por otra cripto), se compensa con ganancias de la base del ahorro (acciones, fondos, otra cripto), el sobrante se usa 4 años y hasta el 25 % contra intereses/dividendos. Ejemplo: +1.000 € acciones −1.000 € bitcoin = 0 € de impuesto frente a 190 € (19 %). Remate honesto: ahorras impuestos, no recuperas dinero. Sin recomendar vender ni comprar.",
+  "por_que_se_comparte": "Muchos del público tienen o conocen a alguien con cripto en pérdidas y no saben que la pérdida cuenta en la renta (ni que permutar ya es vender). Es útil, concreto y del momento (cierre del año).",
+  "palabra_clave": "Bitcoin pérdidas renta",
+  "ganchos": [
+   "Bitcoin ha caído más de la mitad. Y esa pérdida puede bajar tus impuestos. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
+   "Si tienes bitcoin en pérdidas, Hacienda tiene algo que contarte. (3, 4, 4, 2)",
+   "Pierdes mil euros con bitcoin y ganas mil con acciones: pagas cero. (4, 4, 3, 5)"
+  ],
+  "gancho": "Bitcoin ha caído más de la mitad. Y esa pérdida puede bajar tus impuestos.",
+  "bucle": "¿Cómo puede bajar tus impuestos? (escena 1) → solo si vendes (2) → ¿para qué sirve? (3) → la cuenta (4-5).",
+  "re_ganchos": [
+   "~4 s: Pero",
+   "~9 s: ¿Para qué sirve?",
+   "~13 s: Haz la cuenta",
+   "~22 s: ¿Y si te sobra?",
+   "~26 s: Pero perder sigue siendo perder"
+  ],
+  "recompensa": "+1.000 € − 1.000 € = 0 € de impuesto (frente a 190 €), y el sobrante dura 4 años. Pero no recuperas el dinero.",
+  "cta": "Envíaselo a quien tiene bitcoin en pérdidas.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido, error 190 desde el 27-11). Con lo que hay: bitcoin (csf-14) da más alcance y ~27 s (csf-35) es lo que más % visto tiene. Tras dos de actualidad del precio/noticias (csf-51 ETF, csf-54 hackeo), toca 'tu bolsillo'."
+ },
+ "scenes": [
+  {
+   "voz": "Bitcoin ha caído más de la mitad. Y esa pérdida puede bajar tus impuestos.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">RENTA</div><div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"150\" class=\"g\"></i><div class=\"k\" style=\"margin:16px 0 0\">Bitcoin desde su máximo</div><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap\">−52 %</div><h2 style=\"margin-top:10px\">Y esa pérdida puede <span class=\"g\">bajar tus impuestos</span></h2><div class=\"src\">Bitcoin ≈ 59.700 $ (KuCoin, 02/12/2026, 00:00 UTC) frente a su máximo de ≈ 126.000 $ (06/10/2025). Cambia cada minuto.</div></div>"
+  },
+  {
+   "voz": "Pero solo cuenta si vendes. Y cambiar bitcoin por otra cripto también es vender.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\"><div data-in=\"0\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><h1 style=\"font-size:150px;white-space:nowrap\">Solo si <span class=\"g\">vendes</span></h1></div><p data-in=\"0.9\" data-a=\"up\">Sin vender, para Hacienda no hay pérdida</p><div class=\"row\" style=\"gap:36px;margin-top:30px\"><i data-icon=\"si:bitcoin\" data-size=\"120\" class=\"w\" data-in=\"2.0\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right-left\" data-size=\"90\" class=\"m\" data-in=\"2.3\" data-a=\"fade\"></i><i data-icon=\"si:ethereum\" data-size=\"120\" class=\"w\" data-in=\"2.6\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 style=\"margin:0;white-space:nowrap\" data-in=\"3.0\" data-a=\"up\">= <span class=\"g\">vender</span></h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Cambiar una cripto por otra (permuta) también genera ganancia o pérdida en el IRPF.</div></div>"
+  },
+  {
+   "voz": "¿Para qué sirve? Se resta de lo que ganes con otras inversiones.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Se resta de lo que ganes con</div><div class=\"row\" style=\"gap:24px;margin-top:20px;flex-wrap:wrap;justify-content:center\"><div class=\"chip\" style=\"font-size:56px;padding:18px 36px\" data-in=\"1.2\" data-a=\"pop\" data-sfx=\"pop\">Acciones</div><div class=\"chip\" style=\"font-size:56px;padding:18px 36px\" data-in=\"1.5\" data-a=\"pop\" data-sfx=\"pop\">Fondos</div><div class=\"chip\" style=\"font-size:56px;padding:18px 36px\" data-in=\"1.8\" data-a=\"pop\" data-sfx=\"pop\">Otra cripto</div></div><i data-icon=\"lucide:scale\" data-size=\"170\" class=\"g\" data-in=\"0.3\" data-a=\"spin\" style=\"margin-top:30px\"></i><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Base del ahorro del IRPF: ganancias y pérdidas patrimoniales se compensan entre sí (Agencia Tributaria, manual IRPF 2025).</div></div>"
+  },
+  {
+   "voz": "Haz la cuenta. Ganas mil euros con acciones. Pierdes mil con bitcoin. Impuesto: cero.",
+   "trans": "zoom",
+   "html": "<div class=\"bgword\">CUENTA</div><div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Haz la cuenta</div><div class=\"big2\" style=\"font-size:140px;white-space:nowrap\" data-in=\"0.8\" data-a=\"left\" data-sfx=\"caja\">+1.000 € <span style=\"font-size:60px\" class=\"m\">acciones</span></div><div class=\"big2\" style=\"font-size:140px;white-space:nowrap\" data-in=\"2.0\" data-a=\"slide\" data-sfx=\"swipe\">−1.000 € <span style=\"font-size:60px\" class=\"m\">bitcoin</span></div><div data-in=\"3.4\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"impact\"><div class=\"big2 g\" style=\"font-size:130px;white-space:nowrap;margin-top:10px\">Impuesto: 0 €</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Ejemplo ilustrativo con ganancia y pérdida del mismo año.</div></div>"
+  },
+  {
+   "voz": "Sin esa pérdida, pagarías ciento noventa euros.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\">Sin esa pérdida, pagarías</h2><div class=\"big2 g\" style=\"font-size:250px\" data-in=\"0.4\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"190\" data-suf=\" €\" data-sfx=\"tick\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">19 % de 1.000 €: tipo de los primeros 6.000 € de la base del ahorro (IRPF).</div></div>"
+  },
+  {
+   "voz": "¿Y si te sobra pérdida? La puedes usar durante cuatro años más.",
+   "trans": "slide",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:calendar-clock\" data-size=\"160\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"k\" data-in=\"0.3\" data-a=\"fade\" style=\"margin-top:20px\">La pérdida que sobra se usa</div><div class=\"big2\" style=\"font-size:160px;white-space:nowrap\" data-in=\"1.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"4\" data-suf=\" años más\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Saldos negativos: se compensan en los 4 ejercicios siguientes; también hasta el 25 % de intereses y dividendos (Agencia Tributaria).</div></div>"
+  },
+  {
+   "voz": "Pero perder sigue siendo perder. Ahorras impuestos, no recuperas el dinero.",
+   "trans": "zoom",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "riser",
+     "v": 0.4
+    }
+   ],
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><div data-in=\"0.1\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"right\" data-sfx=\"boom\"><h1 style=\"font-size:130px\">Perder sigue siendo <span class=\"g\">perder</span></h1></div><h2 data-in=\"2.0\" data-a=\"words\" style=\"margin-top:20px\">Ahorras impuestos, no recuperas el dinero</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">No es una recomendación de vender ni de comprar. Guarda los extractos del exchange: sin ellos no puedes justificar la pérdida.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien tiene bitcoin en pérdidas.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien tiene bitcoin en pérdidas</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Explicación general, no asesoramiento fiscal: cada caso depende de tus otras ganancias. Bitcoin es muy volátil: puedes perder buena parte de lo que pongas. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
