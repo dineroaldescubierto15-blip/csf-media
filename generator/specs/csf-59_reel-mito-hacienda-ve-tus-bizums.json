@@ -1,0 +1,101 @@
+{
+ "slug": "csf-59_reel-mito-hacienda-ve-tus-bizums",
+ "music_seed": 59,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Mito en 20 segundos (pilar Mitos y errores; serie 'Mito o realidad').",
+  "idea": "Desde enero de 2026 (RD 253/2025, modelo 196) bancos y entidades de pago informan a Hacienda cada mes, pero solo de los cobros de cuentas profesionales (autónomos y empresas). Los Bizum entre particulares (cenas, regalos, el compañero de piso) no entran. Giro: cobrar trabajos sí es un ingreso que se declara, se pague como se pague. Remate: el problema no es Bizum, es no declarar.",
+  "por_que_se_comparte": "El bulo 'Hacienda ve tus Bizums' circula mucho; todo el mundo usa Bizum con amigos y familia, y el vídeo tranquiliza con datos y a la vez avisa a quien cobra trabajos por Bizum.",
+  "palabra_clave": "Bizum Hacienda",
+  "ganchos": [
+   "Hacienda ve todos tus Bizums. Mito. (claridad 5, curiosidad 5, relevancia 5, concreción 4)",
+   "Desde enero, tu banco informa a Hacienda cada mes. Pero no de lo que crees. (4, 5, 5, 3)",
+   "¿El Bizum de la cena le llega a Hacienda? (4, 4, 5, 2: pregunta de sí/no, descartado)"
+  ],
+  "gancho": "Hacienda ve todos tus Bizums. Mito.",
+  "bucle": "¿Entonces qué ve? (escena 1) → cada mes, solo profesionales (2) → lo tuyo no (3) → pero ojo (4).",
+  "re_ganchos": [
+   "~4 s: Pero solo",
+   "~10 s: eso no se informa",
+   "~16 s: Ojo",
+   "~21 s: El problema no es Bizum"
+  ],
+  "recompensa": "Los Bizum entre particulares no se informan; los cobros por trabajos son ingresos y se declaran igual.",
+  "cta": "Envíaselo a quien se asusta cada vez que le hacen un Bizum.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11. 'Mito o realidad' (csf-36, csf-43) es una serie reconocible; este es corto (~25 s) con la respuesta en el fotograma 0."
+ },
+ "scenes": [
+  {
+   "voz": "Hacienda ve todos tus Bizums. Mito. Y te lo explico en veinte segundos.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    },
+    {
+     "t": 1.4,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">MITO</div><div class=\"col center\"><div class=\"chip gold\">Mito o realidad</div><h1 style=\"margin-top:20px;font-size:100px\">«Hacienda ve todos tus Bizums»</h1><div class=\"big2 g\" style=\"font-size:230px;margin-top:10px;transform:rotate(-6deg)\">MITO</div></div>"
+  },
+  {
+   "voz": "Desde enero, los bancos informan cada mes. Pero solo de los cobros de autónomos y empresas.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\" data-sfx=\"pop\">Informes al año a Hacienda</div><div class=\"row\" style=\"gap:50px\"><div class=\"col center\" style=\"gap:0\" data-in=\"0.5\" data-a=\"left\"><div class=\"big2 m\" style=\"font-size:150px\">1</div><p style=\"margin:0\">antes</p></div><i data-icon=\"lucide:arrow-right\" data-size=\"90\" class=\"m\" data-in=\"1.0\" data-a=\"fade\"></i><div class=\"col center\" style=\"gap:0\"><div class=\"big2 g\" style=\"font-size:190px\" data-in=\"1.2\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"12\"></div><p style=\"margin:0\" data-in=\"1.4\" data-a=\"fade\">desde 2026</p></div></div><h2 data-in=\"3.0\" data-a=\"up\" style=\"margin-top:24px\">Solo cobros de <span class=\"hl\" data-in=\"3.4\" data-a=\"hl\" data-d=\"0.4\">autónomos y empresas</span></h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Real Decreto 253/2025 y Orden HAC/747/2025 (modelo 196): informe mensual desde enero de 2026.</div></div>"
+  },
+  {
+   "voz": "La cena con amigos, el regalo de tu madre, lo que te paga tu compañero de piso: eso no se informa.",
+   "trans": "slide",
+   "html": "<div class=\"col center\"><div class=\"row\" style=\"gap:60px\"><div class=\"col center\" style=\"gap:8px\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"><i data-icon=\"lucide:utensils\" data-size=\"130\" class=\"w\"></i><p style=\"margin:0\">Cena</p></div><div class=\"col center\" style=\"gap:8px\" data-in=\"1.1\" data-a=\"pop\" data-sfx=\"pop\"><i data-icon=\"lucide:gift\" data-size=\"130\" class=\"w\"></i><p style=\"margin:0\">Regalo</p></div><div class=\"col center\" style=\"gap:8px\" data-in=\"2.2\" data-a=\"pop\" data-sfx=\"pop\"><i data-icon=\"lucide:house\" data-size=\"130\" class=\"w\"></i><p style=\"margin:0\">Piso</p></div></div><div data-in=\"4.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"impact\"><div class=\"big2 g\" style=\"font-size:140px;white-space:nowrap;margin-top:40px\">No se informa</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Los Bizum entre particulares quedan fuera del informe mensual (nota aclaratoria del Ministerio de Hacienda, diciembre de 2025).</div></div>"
+  },
+  {
+   "voz": "Ojo. Si cobras trabajos por Bizum, eso es un ingreso. Y se declara igual.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><i data-icon=\"lucide:briefcase\" data-size=\"150\" class=\"g\" data-in=\"0\" data-a=\"spin\" data-sfx=\"pop\"></i><h1 data-in=\"0.4\" data-a=\"up\" style=\"font-size:110px;margin-top:20px\">Cobrar trabajos</h1><h2 data-in=\"1.6\" data-a=\"words\">= un ingreso que se declara</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Con Bizum, en efectivo o por transferencia: lo que cuenta es el ingreso, no cómo se paga.</div></div>"
+  },
+  {
+   "voz": "El problema no es Bizum. Es no declarar lo que cobras.",
+   "trans": "zoom",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "riser",
+     "v": 0.4
+    }
+   ],
+   "html": "<div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" class=\"m\">El problema no es Bizum</h2><div data-in=\"1.2\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"right\" data-sfx=\"boom\"><h1 style=\"font-size:120px;margin-top:20px\">Es <span class=\"g\">no declarar</span> lo que cobras</h1></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Además, en una comprobación Hacienda puede pedir los movimientos de cualquier cuenta.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien se asusta cada vez que le hacen un Bizum.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien se asusta cada vez que le hacen un Bizum</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Explicación general a 02/12/2026; cada caso fiscal es distinto. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
