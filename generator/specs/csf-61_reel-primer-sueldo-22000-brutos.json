@@ -1,0 +1,72 @@
+{
+ "slug": "csf-61_reel-primer-sueldo-22000-brutos",
+ "music_seed": 61,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Sueldo real (docs/viralidad.md): 'Te ofrecen 22.000 € brutos' → lo que llega (respuesta en el fotograma 0) → dónde están los 4.063 € que faltan (barra) → Seguridad Social → retención de IRPF → al mes en 14 pagas → matiz: la retención es un adelanto → envío. Adapta a Reel el carrusel csf-16 (aprobado, nunca publicado), con la retención calculada con el algoritmo oficial 2026 en vez de un supuesto.",
+  "idea": "Una sola idea: bruto no es neto. Con 22.000 € brutos (soltero, sin hijos, indefinido, 2026): Seguridad Social del trabajador 6,50 % = 1.430 €; retención de IRPF 11,97 % = 2.633 € (algoritmo de retenciones 2026 de la AEAT: base 18.570 €, cuota 2.779,80 € limitada al 43 % de lo que supera 15.876 € = 2.633,32 €); neto 17.937 € al año = 1.264 € al mes en 14 pagas (extras de 1.383 €).",
+  "por_que_se_comparte": "Es la primera pregunta de quien recibe su primera oferta ('¿y eso cuánto es al mes?'). Una cifra concreta y redonda (22.000 €, muy típica de un primer empleo) que se manda al amigo que está a punto de firmar.",
+  "palabra_clave": "Sueldo neto",
+  "ganchos": [
+   "Te ofrecen veintidós mil euros brutos. A tu cuenta llegan casi dieciocho mil. (claridad 5, curiosidad 4, relevancia 5, concreción 5)",
+   "Veintidós mil euros brutos son mil doscientos sesenta y cuatro al mes. (5, 3, 5, 5)",
+   "Más de cuatro mil euros de tu sueldo no los vas a ver nunca. (3, 5, 4, 3)"
+  ],
+  "gancho": "Te ofrecen veintidós mil euros brutos. A tu cuenta llegan casi dieciocho mil.",
+  "bucle": "¿Dónde están los 4.063 € que faltan? (2) → Seguridad Social (3) → Hacienda (4) → ¿y al mes? (5).",
+  "re_ganchos": [
+   "~4 s: ¿Dónde están los más de cuatro mil?",
+   "~9 s: Primero…",
+   "~13 s: Después, Hacienda",
+   "~18 s: ¿Y al mes?",
+   "~22 s: Ojo"
+  ],
+  "recompensa": "1.264 € al mes en 14 pagas (y 1.383 € en junio y diciembre).",
+  "cta": "Envíaselo a quien va a firmar su primer contrato.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido). csf-34 (sueldo para alquilar, 34,6 s) se quedó en 20 % visto: aquí la respuesta va en el fotograma 0 y el guion baja a ~85 palabras. Pol rechazó csf-38 por poco claro: una sola idea (bruto ≠ neto) y un único sueldo de ejemplo."
+ },
+ "scenes": [
+  {
+   "voz": "Te ofrecen veintidós mil euros brutos. A tu cuenta llegan casi dieciocho mil.",
+   "sfx": [{"t": 0.02, "s": "boom", "v": 0.9}],
+   "html": "<div class=\"bgword\">NETO</div><div class=\"col center\"><div class=\"k\">Tu primer sueldo</div><div class=\"big2 m\" style=\"font-size:120px;white-space:nowrap;text-decoration:line-through;text-decoration-thickness:10px\">22.000 € <span style=\"font-size:60px\">brutos</span></div><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap;margin-top:10px\">17.937 €</div><h2 style=\"margin-top:0;white-space:nowrap\">netos al año</h2><div class=\"src\">Soltero, sin hijos, contrato indefinido, 2026. Cálculo propio con los tipos de cotización 2026 y el algoritmo de retenciones 2026 de la Agencia Tributaria.</div></div>"
+  },
+  {
+   "voz": "¿Dónde están los más de cuatro mil que faltan? Haz la cuenta.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "swipe", "v": 0.6}],
+   "html": "<div class=\"col center\" style=\"width:860px\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Faltan</div><div data-in=\"0.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"impact\"><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap\">4.063 €</div></div><div data-in=\"0.9\" data-a=\"left\" style=\"display:flex;width:860px;height:110px;border-radius:24px;overflow:hidden;margin-top:30px\"><div style=\"width:81.5%;background:#F5F5F2\"></div><div style=\"width:6.5%;background:#8A8A85\"></div><div style=\"width:12%;background:#F4C542\"></div></div><div class=\"row\" style=\"justify-content:center;gap:36px;width:860px;margin-top:10px\"><div class=\"k\" style=\"margin:0;white-space:nowrap\" data-in=\"1.2\" data-a=\"fade\"><span style=\"color:#F5F5F2\">■</span> Para ti</div><div class=\"k\" style=\"margin:0;white-space:nowrap\" data-in=\"1.5\" data-a=\"fade\"><span class=\"m\">■</span> S. Social</div><div class=\"k\" style=\"margin:0;white-space:nowrap\" data-in=\"1.8\" data-a=\"fade\" data-sfx=\"pop\"><span class=\"g\">■</span> IRPF</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">22.000 € − 17.937 € = 4.063 €. Barra a escala: 81,5 % para ti, 6,5 % Seguridad Social, 12 % retención de IRPF.</div></div>"
+  },
+  {
+   "voz": "Primero, la Seguridad Social. Un seis coma cinco por ciento: mil cuatrocientos treinta al año.",
+   "trans": "whip",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:landmark\" data-size=\"160\" class=\"m\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"k\" data-in=\"0.2\" data-a=\"fade\" style=\"margin-top:16px\">Seguridad Social · 6,5 %</div><div class=\"big2\" style=\"font-size:200px;white-space:nowrap\" data-in=\"2.4\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"1430\" data-pre=\"−\" data-suf=\" €\" data-sfx=\"tick\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Tipos del trabajador 2026: contingencias comunes 4,70 % + desempleo 1,55 % + formación 0,10 % + MEI 0,15 % = 6,50 % (contrato indefinido).</div></div>"
+  },
+  {
+   "voz": "Después, Hacienda. Te retiene casi un doce por ciento: dos mil seiscientos treinta y tres.",
+   "trans": "slide",
+   "sfx": [{"t": 0.05, "s": "aire", "v": 0.6}],
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:receipt\" data-size=\"160\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"k\" data-in=\"0.2\" data-a=\"fade\" style=\"margin-top:16px\">Retención de IRPF · 11,97 %</div><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap\" data-in=\"2.4\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"2633\" data-pre=\"−\" data-suf=\" €\" data-sfx=\"caja\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Algoritmo de retenciones 2026 (AEAT): base 18.570 €; cuota limitada al 43 % de lo que pasa de 15.876 € = 2.633 €. Depende de tu situación: tu tipo sale en tu nómina.</div></div>"
+  },
+  {
+   "voz": "¿Y al mes? Mil doscientos sesenta y cuatro euros, en catorce pagas.",
+   "trans": "zoom",
+   "html": "<div class=\"bgword\">MES</div><div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Cada mes cobras</div><div data-in=\"0.9\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"right\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap\">1.264 €</div></div><div class=\"col center\" style=\"gap:18px;margin-top:20px\" data-in=\"2.4\" data-a=\"up\"><div class=\"chip\" style=\"font-size:46px;white-space:nowrap\">14 pagas</div><div class=\"chip gold\" style=\"font-size:46px;white-space:nowrap\">Junio y diciembre: 1.383 €</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Nómina: 1.571,43 € brutos − 119,17 € de Seguridad Social (extras prorrateadas) − 188,10 € de IRPF = 1.264,16 €. Las extras solo llevan IRPF.</div></div>"
+  },
+  {
+   "voz": "Ojo. Lo que te retienen es un adelanto. En la renta se ajusta.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "scratch", "v": 0.5}],
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><h1 data-in=\"0\" data-a=\"stamp\" style=\"font-size:140px\">Es un <span class=\"g\">adelanto</span></h1><div class=\"row\" style=\"gap:30px;margin-top:30px\" data-in=\"2.2\" data-a=\"up\" data-sfx=\"pop\"><i data-icon=\"lucide:calendar-days\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">En la renta se ajusta</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Si te retuvieron de más, te devuelven; si fue de menos, pagas la diferencia.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien va a firmar su primer contrato.",
+   "trans": "fade",
+   "sfx": [{"t": 0.2, "s": "success", "v": 0.5}],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien va a firmar su primer contrato</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo ilustrativo: con hijos o contrato temporal la retención cambia; el impuesto final depende también de tu comunidad. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
