@@ -41,5 +41,6 @@ el alcance y los envíos de los Reels de bitcoin frente al resto, y cuéntaselo 
 | 18 | Blockchain explicada con un cuaderno compartido | Explicado | "Imagina un cuaderno que tiene todo el mundo y nadie puede borrar." |
 | 19 | Comisiones al comprar cripto (diferencial, comisión, retirada) | Lo que cuesta de verdad | "Compras cien euros de bitcoin. Recibes noventa y siete." (verificar) |
 | 20 | Memecoins como fenómeno (no recomendación): por qué el 90 % se hunden | Mito | "Una memecoin subió un mil por ciento. Y luego…" |
+| 21 | Índice de miedo y codicia: qué mide y por qué no predice (hecho: csf-60, con 13/100 el 03-12-2026) | Explicado | "El termómetro de bitcoin marca trece sobre cien. Miedo extremo." |
 
 Cuando uses un tema, márcalo como hecho con el slug. Si Pol manda feedback, ajusta el banco.

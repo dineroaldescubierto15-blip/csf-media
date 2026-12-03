@@ -1,0 +1,70 @@
+{
+ "slug": "csf-60_reel-bitcoin-miedo-extremo-13",
+ "music_seed": 60,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Bitcoin del día, tipo explicación enganchada al momento (tema nuevo del banco: el índice de miedo y codicia). Formato 'Explicado' corto: cifra del momento en el fotograma 0 → qué significa la escala (respuesta antes del 40 %) → qué mide → por qué ahora (precio) → giro: termómetro, no bola de cristal → envío.",
+  "idea": "El índice cripto de miedo y codicia marca 13/100 (miedo extremo) el 03/12/2026 con bitcoin ≈ 58.937 $ (−1,3 % en 24 h), menos de la mitad que su máximo (≈ 126.000 $, 06/10/2025). Mucha gente lo ve en titulares sin saber qué es: mide el ánimo del mercado (volatilidad, volumen, redes, búsquedas). Remate honesto: describe cómo se siente el mercado hoy, no predice nada. Sin recomendar comprar ni vender (nada de 'compra cuando hay miedo').",
+  "por_que_se_comparte": "'Miedo extremo' sale en todos los titulares cripto esta semana; el Reel da una explicación de 30 s que se manda al amigo que mira bitcoin cada mañana.",
+  "palabra_clave": "Bitcoin miedo extremo",
+  "ganchos": [
+   "El termómetro de bitcoin marca trece sobre cien. Miedo extremo. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
+   "Bitcoin está en 'miedo extremo'. ¿Quién lo mide y cómo? (4, 4, 4, 2)",
+   "Trece sobre cien: así de asustado está el mercado de bitcoin. (4, 4, 4, 4)"
+  ],
+  "gancho": "El termómetro de bitcoin marca trece sobre cien. Miedo extremo.",
+  "bucle": "¿Qué es ese 13? (1) → la escala (2) → qué mide (3) → por qué ahora (4) → ¿sirve para adivinar? no (5-6). El cierre 'quien mira bitcoin cada mañana' empalma con 'el termómetro de bitcoin marca…'.",
+  "re_ganchos": [
+   "~4 s: Cero es pánico, cien es euforia",
+   "~8 s: ¿Qué mide?",
+   "~14 s: ¿Por qué ahora?",
+   "~20 s: Ojo"
+  ],
+  "recompensa": "Es un termómetro, no una bola de cristal: dice cómo se siente el mercado hoy, no lo que hará mañana.",
+  "cta": "Envíaselo a quien mira bitcoin cada mañana.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido, error 190). Con lo que hay: bitcoin (csf-14) da más alcance y ~27 s (csf-35) es lo que más % visto tiene: guion de ~85 palabras. Tras 'tu bolsillo' (csf-57) y actualidad (csf-54), toca explicación."
+ },
+ "scenes": [
+  {
+   "voz": "El termómetro de bitcoin marca trece sobre cien. Miedo extremo.",
+   "sfx": [{"t": 0.02, "s": "boom", "v": 0.9}],
+   "html": "<div class=\"bgword\">MIEDO</div><div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"130\" class=\"g\"></i><div class=\"k\" style=\"margin:10px 0 0\">Índice de miedo y codicia</div><div class=\"big2\" style=\"font-size:300px;white-space:nowrap\"><span class=\"g\">13</span><span class=\"m\" style=\"font-size:120px\">/100</span></div><h1 style=\"font-size:120px;margin-top:0;white-space:nowrap\">Miedo extremo</h1><div class=\"src\">Índice cripto de miedo y codicia: 13/100 (informe diario de KuCoin, 03/12/2026, 00:00 UTC).</div></div>"
+  },
+  {
+   "voz": "Cero es pánico. Cien es euforia. Hoy está casi en el suelo.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "swipe", "v": 0.6}],
+   "html": "<div class=\"col center\" style=\"width:860px\"><div class=\"row\" style=\"justify-content:space-between;width:860px\"><div class=\"col\" style=\"gap:4px;align-items:flex-start\" data-in=\"0\" data-a=\"left\"><div class=\"big2\" style=\"font-size:110px\">0</div><div class=\"k\" style=\"margin:0\">pánico</div></div><div class=\"col\" style=\"gap:4px;align-items:flex-end\" data-in=\"0.9\" data-a=\"slide\" data-sfx=\"pop\"><div class=\"big2\" style=\"font-size:110px\">100</div><div class=\"k\" style=\"margin:0\">euforia</div></div></div><div style=\"position:relative;width:860px;height:60px;border-radius:30px;background:linear-gradient(90deg,#8A8A85,#2E2E2B 50%,#F4C542);margin-top:20px\"><div data-in=\"2.0\" data-a=\"pop\" data-sfx=\"pop\" style=\"position:absolute;left:calc(13% - 30px);top:-30px;width:60px;height:120px;border-radius:30px;background:#F5F5F2;box-shadow:0 0 0 8px #0A0A0A\"></div></div><div data-in=\"2.4\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"impact\" style=\"align-self:flex-start;margin-top:30px\"><div class=\"big2 g\" style=\"font-size:150px\">13</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">0 = miedo máximo; 100 = codicia máxima. El informe de KuCoin lo califica de miedo extremo.</div></div>"
+  },
+  {
+   "voz": "¿Qué mide? Cuánto se mueve el precio, cuánto se compra y vende, y lo que se dice en redes.",
+   "trans": "whip",
+   "html": "<div class=\"col center\"><h1 data-in=\"0\" data-a=\"fade\" style=\"font-size:130px\">¿Qué <span class=\"g\">mide</span>?</h1><div class=\"row\" style=\"gap:60px;margin-top:30px\"><div class=\"col center\" style=\"gap:14px\" data-in=\"0.9\" data-a=\"pop\" data-sfx=\"pop\"><i data-icon=\"lucide:activity\" data-size=\"150\" class=\"g\"></i><div class=\"k\" style=\"margin:0\">Vaivenes</div></div><div class=\"col center\" style=\"gap:14px\" data-in=\"1.8\" data-a=\"pop\" data-sfx=\"pop\"><i data-icon=\"lucide:chart-column\" data-size=\"150\" class=\"g\"></i><div class=\"k\" style=\"margin:0\">Volumen</div></div><div class=\"col center\" style=\"gap:14px\" data-in=\"3.0\" data-a=\"pop\" data-sfx=\"pop\"><i data-icon=\"lucide:message-circle\" data-size=\"150\" class=\"g\"></i><div class=\"k\" style=\"margin:0\">Redes</div></div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Combina datos como la volatilidad, el volumen de compraventa y el tono en redes. Cada proveedor usa su fórmula (CoinMarketCap marcaba 11 el 02/12/2026).</div></div>"
+  },
+  {
+   "voz": "¿Por qué ahora? Bitcoin ronda los cincuenta y nueve mil dólares. Menos de la mitad que en su máximo.",
+   "trans": "zoom",
+   "sfx": [{"t": 0.05, "s": "aire", "v": 0.6}],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Bitcoin hoy</div><div class=\"big2\" style=\"font-size:180px\" data-in=\"0.8\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"58937\" data-suf=\" $\" data-sfx=\"tick\"></div><div data-chart='{\"type\":\"bar\",\"data\":[126000,58937],\"labels\":[\"Máximo (oct. 2025)\",\"Hoy\"],\"unit\":\" $\",\"in\":2.6,\"d\":1.2,\"mark\":1,\"sfx\":\"swipe\"}' style=\"width:820px;height:400px;margin-top:10px;margin-bottom:70px\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Bitcoin ≈ 58.937 $ (KuCoin, 03/12/2026, 00:00 UTC; −1,3 % en 24 h) frente a su máximo de ≈ 126.000 $ (06/10/2025). Cambia cada minuto.</div></div>"
+  },
+  {
+   "voz": "Ojo. Es un termómetro, no una bola de cristal.",
+   "trans": "cut",
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><i data-icon=\"lucide:thermometer\" data-size=\"170\" class=\"g\" data-in=\"0\" data-a=\"pop\"></i><div data-in=\"0.5\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><h1 style=\"font-size:130px;white-space:nowrap\">Termómetro</h1></div><h2 data-in=\"1.6\" data-a=\"words\" style=\"margin-top:10px\">no una <span class=\"g\">bola de cristal</span></h2></div>"
+  },
+  {
+   "voz": "Dice cómo se siente el mercado hoy. No lo que hará mañana.",
+   "trans": "slide",
+   "html": "<div class=\"col\" style=\"gap:50px;width:860px\"><div class=\"row\" data-in=\"0\" data-a=\"left\"><i data-icon=\"lucide:circle-check\" data-size=\"130\" class=\"g\"></i><h2 style=\"margin:0;font-size:84px\">Cómo se siente <span class=\"g\">hoy</span></h2></div><div class=\"row\" data-in=\"2.0\" data-a=\"left\" data-sfx=\"scratch\"><i data-icon=\"lucide:circle-x\" data-size=\"130\" class=\"m\"></i><h2 style=\"margin:0;font-size:84px\" class=\"m\">Qué hará mañana</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">No es una señal de compra ni de venta. Bitcoin es muy volátil: puedes perder buena parte de lo que pongas.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien mira bitcoin cada mañana.",
+   "trans": "fade",
+   "sfx": [{"t": 0.2, "s": "success", "v": 0.5}],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien mira bitcoin cada mañana</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Índice y precio a 03/12/2026: cambian cada día. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
