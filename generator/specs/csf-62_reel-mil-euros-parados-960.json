@@ -1,0 +1,71 @@
+{
+ "slug": "csf-62_reel-mil-euros-parados-960",
+ "music_seed": 62,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Haz la cuenta (docs/viralidad.md): cifra gancho en el fotograma 0 (1.000 € → 960 €) → quién se lo lleva: la inflación (respuesta antes del 40 %) → el dato del INE → siguen siendo 1.000 € pero compran menos → la cuenta con 0 %, 2 % y 4,1 % → matiz (el colchón tiene que estar a mano) → envío. Adapta a Reel el carrusel csf-06 (aprobado, nunca publicado) con el IPC de noviembre.",
+  "idea": "Con el IPC adelantado de noviembre (INE, 27/11/2026: 4,1 % interanual), 1.000 € que llevan un año parados al 0 % compran hoy lo que 960,61 € hace un año (1.000 / 1,041): se pierden 39,39 € de poder de compra. Si te pagan un 2 %, sigues perdiendo unos 20 € (1,02 / 1,041 − 1 = −2,02 %). A partir del 4,1 % empatas. Matiz honesto: el fondo de emergencia tiene que estar disponible aunque pierda algo; el IPC es una media.",
+  "por_que_se_comparte": "Casi todo el mundo joven tiene sus ahorros en la cuenta corriente al 0 % y piensa que 'ahí no pierde nada'. Una cifra redonda (1.000 € → 960 €) que se manda a quien lo guarda todo en la cuenta.",
+  "palabra_clave": "Inflación ahorros",
+  "ganchos": [
+   "Mil euros parados en tu cuenta desde hace un año. Hoy compran como novecientos sesenta. (claridad 5, curiosidad 5, relevancia 5, concreción 5)",
+   "Tu dinero en la cuenta no se mueve. Y aun así pierdes cuarenta euros por cada mil. (4, 5, 5, 4)",
+   "'En la cuenta no pierdo nada.' Mito: pierdes un cuatro por ciento. (4, 4, 4, 4)"
+  ],
+  "gancho": "Mil euros parados en tu cuenta desde hace un año. Hoy compran como novecientos sesenta.",
+  "bucle": "¿Quién se ha llevado los 40 €? (2) → la inflación, 4,1 % (3) → ¿y si me pagan algo? (5) → ¿entonces lo saco todo? no (6).",
+  "re_ganchos": [
+   "~4 s: ¿Quién se ha llevado los cuarenta euros?",
+   "~8 s: dato del INE",
+   "~14 s: Haz la cuenta",
+   "~20 s: Ojo"
+  ],
+  "recompensa": "Al 0 % pierdes 39 € por cada 1.000; al 2 %, unos 20; solo empatas si te pagan el 4,1 %.",
+  "cta": "Envíaselo a quien lo guarda todo en la cuenta corriente.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido). Lo que más retuvo con datos (csf-35, 34 %) fue un 'Haz la cuenta' de ~27 s con una cifra redonda: se repite el esqueleto. El IPC ya salió como noticia (csf-50, 01-12): aquí el ángulo es tu dinero parado, no la noticia."
+ },
+ "scenes": [
+  {
+   "voz": "Mil euros parados en tu cuenta desde hace un año. Hoy compran como novecientos sesenta.",
+   "sfx": [{"t": 0.02, "s": "boom", "v": 0.9}],
+   "html": "<div class=\"bgword\">PARADO</div><div class=\"col center\"><i data-icon=\"lucide:piggy-bank\" data-size=\"130\" class=\"g\"></i><div class=\"big2 m\" style=\"font-size:130px;white-space:nowrap;text-decoration:line-through;text-decoration-thickness:10px;margin-top:10px\">1.000 €</div><div class=\"big2 g\" style=\"font-size:270px;white-space:nowrap\">960 €</div><h2 style=\"margin-top:0;white-space:nowrap\">es lo que compran hoy</h2><div class=\"src\">1.000 € al 0 % durante un año, con el IPC adelantado de noviembre (4,1 %, INE, 27/11/2026): 1.000 / 1,041 = 960,61 €.</div></div>"
+  },
+  {
+   "voz": "¿Quién se ha llevado los cuarenta euros? La inflación.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "swipe", "v": 0.6}],
+   "html": "<div class=\"col center\"><div class=\"big2\" style=\"font-size:170px;white-space:nowrap\" data-in=\"0\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"39\" data-pre=\"−\" data-suf=\" €\" data-sfx=\"tick\"></div><i data-icon=\"lucide:shopping-cart\" data-size=\"140\" class=\"m\" data-in=\"1.2\" data-a=\"pop\" style=\"margin-top:20px\"></i><div data-in=\"1.9\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><h1 class=\"g\" style=\"font-size:150px;white-space:nowrap\">Inflación</h1></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">1.000 € − 960,61 € = 39,39 € de poder de compra.</div></div>"
+  },
+  {
+   "voz": "Los precios suben un cuatro coma uno por ciento al año, según el INE.",
+   "trans": "whip",
+   "html": "<div class=\"col center\"><div class=\"big2 g\" style=\"font-size:190px;white-space:nowrap\" data-in=\"0.6\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"4.1\" data-dec=\"1\" data-pre=\"+\" data-suf=\" %\" data-sfx=\"tick\"></div><div data-news='{\"medio\":\"El Diario de Madrid\",\"fecha\":\"27/11/2026\",\"titular\":\"IPC de noviembre de 2026: por qué baja un 0,6 % mientras la inflación anual sigue en el **4,1 %**\",\"in\":2.0}' style=\"width:820px;margin-top:10px\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">INE, IPC adelantado de noviembre 2026 (27/11/2026). El definitivo sale en diciembre.</div></div>"
+  },
+  {
+   "voz": "Siguen siendo mil euros. Pero llenan menos el carro.",
+   "trans": "slide",
+   "sfx": [{"t": 0.05, "s": "aire", "v": 0.6}],
+   "html": "<div class=\"col center\" style=\"gap:40px\"><div class=\"row\" data-in=\"0\" data-a=\"left\"><i data-icon=\"lucide:banknote\" data-size=\"150\" class=\"w\"></i><h2 style=\"margin:0;font-size:90px;white-space:nowrap\">1.000 €</h2></div><div class=\"row\" data-in=\"1.6\" data-a=\"slide\" data-sfx=\"caja\"><i data-icon=\"lucide:shopping-cart\" data-size=\"150\" class=\"g\"></i><h2 style=\"margin:0;font-size:90px;white-space:nowrap\">menos <span class=\"g\">carro</span></h2></div></div>"
+  },
+  {
+   "voz": "Haz la cuenta. Si el banco te paga un dos por ciento, sigues perdiendo unos veinte.",
+   "trans": "zoom",
+   "html": "<div class=\"bgword\">CUENTA</div><div class=\"col\" style=\"width:860px;gap:30px\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Haz la cuenta · por cada 1.000 € en un año</div><div class=\"row\" style=\"justify-content:space-between\" data-in=\"0.6\" data-a=\"left\" data-sfx=\"pop\"><h2 style=\"margin:0;font-size:80px\">Al 0 %</h2><div class=\"big2 m\" style=\"font-size:110px\">−39 €</div></div><div class=\"row\" style=\"justify-content:space-between\" data-in=\"1.8\" data-a=\"left\" data-sfx=\"pop\"><h2 style=\"margin:0;font-size:80px\">Al 2 %</h2><div data-in=\"2.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"impact\"><div class=\"big2 g\" style=\"font-size:110px\">−20 €</div></div></div><div class=\"row\" style=\"justify-content:space-between\" data-in=\"3.4\" data-a=\"left\" data-sfx=\"pop\"><h2 style=\"margin:0;font-size:80px\">Al 4,1 %</h2><div class=\"big2\" style=\"font-size:110px\">0 €</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Poder de compra: 1.000 × (1 + interés) / 1,041 − 1.000. Al 2 %: −20,17 €. Antes de impuestos. Ejemplo ilustrativo, no una oferta concreta.</div></div>"
+  },
+  {
+   "voz": "Ojo. El dinero para imprevistos tiene que estar a mano, aunque pierda un poco.",
+   "trans": "cut",
+   "sfx": [{"t": 0.05, "s": "scratch", "v": 0.5}],
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><i data-icon=\"lucide:umbrella\" data-size=\"170\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h1 data-in=\"0.6\" data-a=\"stamp\" style=\"font-size:96px\">Lo de imprevistos, <span class=\"g\">a mano</span></h1><h2 data-in=\"2.4\" data-a=\"words\" class=\"m\">aunque pierda un poco</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">El IPC es una media: tu inflación depende de en qué gastas. Ninguna opción con más rentabilidad está libre de riesgo.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien lo guarda todo en la cuenta corriente.",
+   "trans": "fade",
+   "sfx": [{"t": 0.2, "s": "success", "v": 0.5}],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien lo guarda todo en la cuenta corriente</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Datos: INE, IPC adelantado de noviembre 2026. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
