@@ -1,0 +1,94 @@
+{
+ "slug": "csf-65_reel-reto-52-semanas-1378",
+ "music_seed": 65,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Haz la cuenta (pilar Ahorro y hábitos): cifra final en el fotograma 0 (1.378 €) → qué es el reto (1 € la semana 1, 2 € la semana 2…) → la cuenta en pantalla (respuesta antes del 40 %) → media al mes (≈ 115 €) → giro: la semana 52 toca 52 € en plena Navidad → truco neutro: hacerlo al revés → envío.",
+  "idea": "El reto de las 52 semanas: apartar 1 € la primera semana y 1 € más cada semana. Suma 1 + 2 + … + 52 = 1.378 € (calculado con Python), unos 115 € al mes de media (114,83 €). El problema: las semanas más caras (50-52 € a la semana) caen en diciembre, el mes de los regalos. Versión inversa: empezar con 52 € en enero y acabar con 1 € en Navidad. Mismo total. Sin productos ni promesas.",
+  "por_que_se_comparte": "Diciembre es el mes de los propósitos para el año nuevo: es un reto fácil de proponer a un amigo o pareja ('¿lo hacemos?'), con una cifra redonda y un giro útil.",
+  "palabra_clave": "Reto de las 52 semanas",
+  "ganchos": [
+   "Un euro más cada semana. En un año, mil trescientos setenta y ocho euros. (claridad 5, curiosidad 4, relevancia 5, concreción 5)",
+   "El reto de ahorro más fácil tiene una trampa en diciembre. (4, 5, 4, 2)",
+   "Mil trescientos setenta y ocho euros empezando con un euro. (4, 4, 4, 4)"
+  ],
+  "gancho": "Un euro más cada semana. En un año, mil trescientos setenta y ocho euros.",
+  "bucle": "¿Cómo salen 1.378 € de un euro? (1) → el reto (2) → la cuenta (3) → al mes (4) → pero ojo: la semana 52 (5) → el truco (6). El cierre 'quien dice que en 2027 sí ahorra' empalma con 'un euro más cada semana'.",
+  "re_ganchos": [
+   "~4 s: Semana uno, un euro",
+   "~8 s: Haz la cuenta",
+   "~15 s: Pero ojo",
+   "~20 s: El truco"
+  ],
+  "recompensa": "Al revés (52 € en enero, 1 € en diciembre) el total es el mismo, 1.378 €, y la parte cara no coincide con la Navidad.",
+  "cta": "Envíaselo a quien dice que en 2027 sí ahorra.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido). Formato corto de cifra (como csf-35, el de más % visto) y tema de hábitos que no se ha tocado en Reels desde csf-27."
+ },
+ "scenes": [
+  {
+   "voz": "Un euro más cada semana. En un año, mil trescientos setenta y ocho euros.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">AHORRO</div><div class=\"col center\"><i data-icon=\"lucide:piggy-bank\" data-size=\"150\" class=\"g\"></i><h2 style=\"margin:10px 0 0;font-size:80px;white-space:nowrap\">+1 € cada semana</h2><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\">1.378 €</div><h1 style=\"font-size:110px;margin-top:0;white-space:nowrap\">en un año</h1><div class=\"src\">Reto de las 52 semanas: 1 + 2 + … + 52 €. Cálculo de Capital Sin Filtros.</div></div>"
+  },
+  {
+   "voz": "Es el reto de las cincuenta y dos semanas. Semana uno, un euro. Semana dos, dos.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"width:880px\"><h1 data-in=\"0\" data-a=\"fade\" style=\"font-size:110px;white-space:nowrap\">Reto <span class=\"g\">52 semanas</span></h1><div class=\"row\" style=\"gap:22px;margin-top:50px;justify-content:center;width:880px\"><div class=\"col center\" style=\"gap:6px;padding:20px 22px;border:4px solid #F5F5F2;border-radius:24px\" data-in=\"1.6\" data-a=\"pop\" data-sfx=\"coin\"><div class=\"k\" style=\"margin:0;white-space:nowrap\">Semana 1</div><div class=\"big2\" style=\"font-size:90px\">1 €</div></div><div class=\"col center\" style=\"gap:6px;padding:20px 22px;border:4px solid #F5F5F2;border-radius:24px\" data-in=\"2.6\" data-a=\"pop\" data-sfx=\"coin\"><div class=\"k\" style=\"margin:0;white-space:nowrap\">Semana 2</div><div class=\"big2\" style=\"font-size:90px\">2 €</div></div><div class=\"col center\" style=\"gap:6px;padding:20px 22px;border:4px solid #F4C542;border-radius:24px\" data-in=\"3.3\" data-a=\"pop\" data-sfx=\"pop\"><div class=\"k\" style=\"margin:0;white-space:nowrap\">Semana 52</div><div class=\"big2 g\" style=\"font-size:90px\">52 €</div></div></div></div>"
+  },
+  {
+   "voz": "Haz la cuenta: uno más dos más tres, hasta cincuenta y dos.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Haz la cuenta</div><h2 data-in=\"0.4\" data-a=\"type\" style=\"font-size:90px;white-space:nowrap;margin-top:20px\">1 + 2 + 3 + … + 52</h2><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap;margin-top:30px\" data-in=\"2.0\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"1378\" data-suf=\" €\" data-sfx=\"caja\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Suma de 1 a 52 = 52 × 53 / 2 = 1.378.</div></div>"
+  },
+  {
+   "voz": "De media, unos ciento quince euros al mes.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:calendar-days\" data-size=\"150\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"big2\" style=\"font-size:220px;white-space:nowrap;margin-top:20px\" data-in=\"0.5\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"115\" data-suf=\" €\" data-sfx=\"tick\"></div><h2 data-in=\"1.6\" data-a=\"up\" style=\"margin-top:0;font-size:90px\">al mes, de media</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">1.378 € / 12 meses = 114,83 €.</div></div>"
+  },
+  {
+   "voz": "Pero ojo. La última semana toca apartar cincuenta y dos euros. Justo en Navidad.",
+   "trans": "cut",
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Semana 52</div><div data-in=\"1.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px;white-space:nowrap\">52 €</div></div><div class=\"row\" data-in=\"2.6\" data-a=\"left\" data-sfx=\"scratch\" style=\"gap:24px;margin-top:20px\"><i data-icon=\"lucide:gift\" data-size=\"120\" class=\"w\"></i><h2 style=\"margin:0;font-size:90px\">en plena Navidad</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Si empiezas en enero, las semanas de 50, 51 y 52 € caen en diciembre: 153 € en el mes de los regalos.</div></div>"
+  },
+  {
+   "voz": "El truco: hazlo al revés. Empieza con cincuenta y dos en enero y acaba con uno.",
+   "trans": "slide",
+   "html": "<div class=\"col\" style=\"gap:50px;width:860px\"><h1 data-in=\"0\" data-a=\"fade\" style=\"font-size:120px;white-space:nowrap\">Al <span class=\"g\">revés</span></h1><div class=\"row\" data-in=\"1.4\" data-a=\"left\" data-sfx=\"pop\"><i data-icon=\"lucide:snowflake\" data-size=\"120\" class=\"g\"></i><h2 style=\"margin:0;font-size:84px\">Enero: <span class=\"g\">52 €</span></h2></div><div class=\"row\" data-in=\"2.8\" data-a=\"left\" data-sfx=\"pop\"><i data-icon=\"lucide:gift\" data-size=\"120\" class=\"w\"></i><h2 style=\"margin:0;font-size:84px\">Diciembre: 1 €</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Mismo total: 1.378 €. La parte cara la haces cuando tienes más ganas.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien dice que en dos mil veintisiete sí ahorra.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien dice que en 2027 sí ahorra</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
