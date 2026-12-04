@@ -1,0 +1,94 @@
+{
+ "slug": "csf-63_reel-bitcoin-alerta-cuantica",
+ "music_seed": 63,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Bitcoin del día, tipo actualidad del precio con noticia gorda (Actualidad en 30 s): caída del 10 % en 24 h en el fotograma 0 → dónde está (mínimo en 2 años) → qué ha pasado (titular citado, respuesta antes del 40 %) → por qué le afecta → ojo: no hay ataque demostrado, pero el miedo marca 6/100 → qué falta por saber → envío.",
+  "idea": "El 03/12/2026 la NSA (agencia de seguridad de EE. UU.) avisó de que hallazgos de empresas de IA, junto con la computación cuántica, amenazan parte del cifrado actual y pidió acelerar el paso a criptografía poscuántica. Bitcoin firma sus transacciones con ese tipo de cifrado (curva elíptica) y cayó más de un 10 % en 24 h, hasta ≈ 52.850 $ (≈ 49.400 €), su nivel más bajo en más de dos años. No se ha demostrado ningún ataque. El índice de miedo y codicia baja de 13 a 6. Solo explicar: sin predecir ni recomendar.",
+  "por_que_se_comparte": "Es la noticia cripto del día y mucha gente ve 'bitcoin se desploma' sin entender qué tiene que ver la cuántica: el Reel lo explica en 30 s y se manda al amigo que tiene bitcoin.",
+  "palabra_clave": "Bitcoin cuántica",
+  "ganchos": [
+   "Bitcoin ha caído un diez por ciento en un día. La culpa: un aviso cuántico. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
+   "Bitcoin, en mínimos de dos años por un aviso de la NSA. (4, 4, 4, 4)",
+   "¿Puede un ordenador cuántico romper bitcoin? Hoy el mercado se ha asustado. (3, 5, 4, 2)"
+  ],
+  "gancho": "Bitcoin ha caído un diez por ciento en un día. La culpa: un aviso cuántico.",
+  "bucle": "¿Qué aviso? (1) → dónde está el precio (2) → qué dijo la NSA (3) → por qué le afecta (4) → ¿hay ataque? no, pero miedo 6/100 (5) → la duda que queda (6). El cierre 'quien tiene bitcoin y no sabe por qué cae' remite al 'ha caído' del principio.",
+  "re_ganchos": [
+   "~5 s: Lo más bajo en dos años",
+   "~9 s: ¿Qué ha pasado?",
+   "~15 s: ¿Y por qué le afecta?",
+   "~20 s: Ojo"
+  ],
+  "recompensa": "No hay ningún ataque demostrado: lo que ha caído es la confianza (miedo 6/100). La duda real es cuánto tardará bitcoin en pasarse a un cifrado preparado para la cuántica.",
+  "cta": "Envíaselo a quien tiene bitcoin y no sabe por qué cae.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido, error 190). Bitcoin (csf-14) sigue siendo lo que más alcance tiene; csf-35 (~27 s) el mejor % visto: guion de ~85 palabras. Hay noticia gorda, así que toca actualidad aunque csf-60 fue del precio."
+ },
+ "scenes": [
+  {
+   "voz": "Bitcoin ha caído un diez por ciento en un día. La culpa: un aviso cuántico.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">CUÁNTICA</div><div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"140\" class=\"g\"></i><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\">−10 %</div><h1 style=\"font-size:110px;margin-top:0;white-space:nowrap\">en un día</h1><div class=\"row\" style=\"gap:24px;margin-top:20px\"><i data-icon=\"lucide:atom\" data-size=\"90\" class=\"w\"></i><h2 style=\"margin:0;font-size:80px\">Aviso <span class=\"g\">cuántico</span></h2></div><div class=\"src\">Bitcoin: −10,3 % en 24 h (informe diario de KuCoin, 04/12/2026, 00:00 UTC).</div></div>"
+  },
+  {
+   "voz": "Ronda los cincuenta y tres mil dólares. Lo más bajo en dos años.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Bitcoin hoy</div><div class=\"big2\" style=\"font-size:190px;white-space:nowrap\" data-in=\"0.3\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"52855\" data-suf=\" $\" data-sfx=\"tick\"></div><div class=\"m\" data-in=\"1.2\" data-a=\"fade\" style=\"font-size:64px\">≈ 49.400 €</div><div data-in=\"2.0\" data-a=\"stamp\" data-sfx=\"impact\" style=\"margin-top:40px;padding:18px 40px;border:6px solid #F4C542;border-radius:18px;transform:rotate(-4deg)\"><h2 class=\"g\" style=\"margin:0;font-size:90px;white-space:nowrap\">MÍNIMO EN 2 AÑOS</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">52.855 $ (KuCoin, 04/12/2026, 00:00 UTC); ≈ 49.400 € (Euronews, 03/12/2026). Nivel más bajo desde agosto de 2024. Cambia cada minuto.</div></div>"
+  },
+  {
+   "voz": "¿Qué ha pasado? Estados Unidos avisó: parte del cifrado actual tiene que cambiar.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"width:880px\"><h1 data-in=\"0\" data-a=\"fade\" style=\"font-size:120px\">¿Qué ha <span class=\"g\">pasado</span>?</h1><div data-news='{\"medio\":\"Euronews\",\"fecha\":\"03/12/2026\",\"titular\":\"Bitcoin cae a mínimo de 2 años tras **alerta de la NSA** por hallazgos de IA\",\"in\":1.0}' style=\"margin-top:30px\"></div><div class=\"src\" data-in=\"1.2\" data-a=\"fade\">La NSA pidió acelerar el paso a cifrados «poscuánticos». Después, con la Casa Blanca, aclaró que no es una amenaza inmediata.</div></div>"
+  },
+  {
+   "voz": "¿Por qué le afecta? Bitcoin usa ese cifrado para demostrar de quién es cada moneda.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\"><h1 data-in=\"0\" data-a=\"fade\" style=\"font-size:110px\">¿Por qué le <span class=\"g\">afecta</span>?</h1><div class=\"row\" style=\"gap:50px;margin-top:40px;align-items:center\"><i data-icon=\"lucide:key-round\" data-size=\"170\" class=\"g\" data-in=\"1.0\" data-a=\"spin\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"110\" class=\"m\" data-in=\"1.8\" data-a=\"left\"></i><i data-icon=\"si:bitcoin\" data-size=\"170\" class=\"w\" data-in=\"2.4\" data-a=\"pop\" data-sfx=\"pop\"></i></div><h2 data-in=\"2.9\" data-a=\"words\" style=\"margin-top:40px\">Tu clave = <span class=\"g\">tus monedas</span></h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Firma con curva elíptica: un ordenador cuántico muy potente podría, en teoría, sacar la clave (Euronews, 03/12/2026).</div></div>"
+  },
+  {
+   "voz": "Ojo. Nadie ha demostrado ningún ataque. Pero el índice de miedo marca seis sobre cien.",
+   "trans": "cut",
+   "html": "<div class=\"bgword\">MIEDO</div><div class=\"col center\"><div class=\"row\" data-in=\"0\" data-a=\"left\" style=\"gap:24px\"><i data-icon=\"lucide:shield-check\" data-size=\"110\" class=\"w\"></i><h2 style=\"margin:0;font-size:76px\">0 ataques demostrados</h2></div><div class=\"k\" data-in=\"2.0\" data-a=\"fade\" style=\"margin-top:60px\">Índice de miedo y codicia</div><div data-in=\"2.6\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2\" style=\"font-size:280px;white-space:nowrap\"><span class=\"g\">6</span><span class=\"m\" style=\"font-size:120px\">/100</span></div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Sin ataques demostrados en público (Euronews, 03/12/2026). Índice: 6/100, desde 13 (KuCoin, 04/12/2026).</div></div>"
+  },
+  {
+   "voz": "Hay cifrados nuevos preparados para esto. La duda es cuánto tardará bitcoin en cambiar.",
+   "trans": "slide",
+   "html": "<div class=\"col\" style=\"gap:50px;width:860px\"><div class=\"row\" data-in=\"0\" data-a=\"left\"><i data-icon=\"lucide:lock-keyhole\" data-size=\"130\" class=\"g\"></i><h2 style=\"margin:0;font-size:80px\">Cifrados <span class=\"g\">poscuánticos</span>: ya existen</h2></div><div class=\"row\" data-in=\"2.3\" data-a=\"left\" data-sfx=\"scratch\"><i data-icon=\"lucide:hourglass\" data-size=\"130\" class=\"m\"></i><h2 style=\"margin:0;font-size:80px\">¿Cuánto tardará bitcoin?</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Estados Unidos aprobó estándares de criptografía poscuántica en 2024 (NIST). Cambiar bitcoin exige el acuerdo de su red. No es una recomendación: bitcoin es muy volátil.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien tiene bitcoin y no sabe por qué cae.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien tiene bitcoin y no sabe por qué cae</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Datos a 03-04/12/2026: cambian cada minuto. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
