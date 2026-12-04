@@ -1,0 +1,94 @@
+{
+ "slug": "csf-64_reel-comisiones-fondo-19000",
+ "music_seed": 64,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "A vs B (pilar Inversión, tema del banco 'Comisiones de un fondo en 30 años'): resultado en el fotograma 0 (−19.037 €) → mismas aportaciones → la única diferencia, la comisión → A llega a 79.031 € → B a 59.994 € (respuesta antes del 40 % ya en el gancho; el giro es ver las dos cifras) → por qué un 1,8 % pesa tanto → envío.",
+  "idea": "Dos personas meten 100 € al mes durante 30 años (36.000 €) en fondos de bolsa que rinden lo mismo antes de comisiones (5 % anual, supuesto, no garantizado). A paga un 0,2 % al año (rango de los fondos indexados: 0,10-0,30 %); B, un 1,8 % (media de los fondos de renta variable en España: 1,83 %, Morningstar). Calculado con Python (aportación mensual, capitalización mensual, rentabilidad neta = 5 % − comisión): A 79.031 €, B 59.994 €, diferencia 19.037 €. Sin recomendar productos ni gestoras: solo mirar la comisión.",
+  "por_que_se_comparte": "Casi nadie sabe cuánto cobra su fondo (o el del banco de sus padres); una cifra de 19.000 € con la misma aportación es fácil de mandar con un 'mira lo que pagas'.",
+  "palabra_clave": "Comisiones fondos de inversión",
+  "ganchos": [
+   "Mismo dinero, mismo mercado. Uno acaba con diecinueve mil euros menos. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
+   "Un uno coma ocho por ciento parece poco. En treinta años son diecinueve mil euros. (4, 4, 4, 5)",
+   "El error de inversión que cuesta diecinueve mil euros. (3, 5, 4, 3)"
+  ],
+  "gancho": "Mismo dinero, mismo mercado. Uno acaba con diecinueve mil euros menos.",
+  "bucle": "¿Por qué uno acaba con menos? (1) → mismas aportaciones (2) → la comisión (3) → A (4) → B y la diferencia (5) → por qué pesa (6). El cierre 'quien no sabe cuánto cobra su fondo' vuelve a la pregunta del principio.",
+  "re_ganchos": [
+   "~4 s: Los dos meten lo mismo",
+   "~8 s: La única diferencia",
+   "~15 s: ¿La diferencia?",
+   "~19 s: Ojo"
+  ],
+  "recompensa": "Con las mismas aportaciones, la comisión del 1,8 % se come 19.037 €: más de la mitad de lo aportado (36.000 €).",
+  "cta": "Envíaselo a quien no sabe cuánto cobra su fondo.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido). Lo que mejor retuvo fue un Reel corto de cifra (csf-35, 27 s, 34 %): ~80 palabras y una cifra por escena."
+ },
+ "scenes": [
+  {
+   "voz": "Mismo dinero, mismo mercado. Uno acaba con diecinueve mil euros menos.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">COMISIÓN</div><div class=\"col center\"><h2 style=\"margin:0;font-size:76px\">Mismo dinero.<br>Mismo mercado.</h2><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;margin-top:20px\">−19.037 €</div><h1 style=\"font-size:110px;margin-top:0;white-space:nowrap\">por la <span class=\"g\">comisión</span></h1><div class=\"src\">100 €/mes durante 30 años con un 5 % anual supuesto antes de comisiones: 0,2 % frente a 1,8 % al año. Cálculo de Capital Sin Filtros.</div></div>"
+  },
+  {
+   "voz": "Los dos meten cien euros al mes durante treinta años.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"row\" style=\"gap:120px\"><div class=\"col center\" style=\"gap:10px\" data-in=\"0\" data-a=\"left\"><i data-icon=\"lucide:user-round\" data-size=\"170\" class=\"w\"></i><h2 style=\"margin:0;font-size:90px\">A</h2></div><div class=\"col center\" style=\"gap:10px\" data-in=\"0.4\" data-a=\"slide\"><i data-icon=\"lucide:user-round\" data-size=\"170\" class=\"w\"></i><h2 style=\"margin:0;font-size:90px\">B</h2></div></div><div class=\"big2\" style=\"font-size:150px;white-space:nowrap;margin-top:40px\" data-in=\"1.0\" data-a=\"pop\" data-sfx=\"coin\">100 €<span class=\"m\" style=\"font-size:80px\">/mes</span></div><h2 data-in=\"2.0\" data-a=\"words\" style=\"margin-top:10px\">× 30 años = <span class=\"g\">36.000 €</span></h2></div>"
+  },
+  {
+   "voz": "La única diferencia: A paga un cero coma dos por ciento al año. B, un uno coma ocho.",
+   "trans": "whip",
+   "html": "<div class=\"col center\" style=\"width:880px\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Comisión al año</div><div class=\"row\" style=\"gap:60px;margin-top:30px;align-items:flex-start\"><div class=\"col center\" style=\"gap:10px;width:400px\" data-in=\"0.6\" data-a=\"pop\" data-sfx=\"pop\"><h2 style=\"margin:0;font-size:80px\">A</h2><div class=\"big2\" style=\"font-size:150px;white-space:nowrap\">0,2 %</div><div class=\"k\" style=\"margin:0\">tipo indexado</div></div><div class=\"col center\" style=\"gap:10px;width:400px\" data-in=\"2.6\" data-a=\"pop\" data-sfx=\"pop\"><h2 style=\"margin:0;font-size:80px\">B</h2><div class=\"big2 g\" style=\"font-size:150px;white-space:nowrap\">1,8 %</div><div class=\"k\" style=\"margin:0\">media en España</div></div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Indexados: 0,10-0,30 % (folletos de 2026). Media de los fondos de bolsa en España: 1,83 % (Morningstar, recogido por carlosgalan.net, 2026).</div></div>"
+  },
+  {
+   "voz": "Con un cinco por ciento anual antes de comisiones, A llega a setenta y nueve mil euros.",
+   "trans": "zoom",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">A, a los 30 años</div><div class=\"big2\" style=\"font-size:210px;white-space:nowrap\" data-in=\"0.6\" data-d=\"1.2\" data-a=\"wheel\" data-to=\"79031\" data-suf=\" €\" data-sfx=\"tick\"></div><div class=\"row\" data-in=\"2.2\" data-a=\"up\" style=\"gap:20px;margin-top:20px\"><i data-icon=\"lucide:trending-up\" data-size=\"90\" class=\"g\"></i><h2 style=\"margin:0;font-size:70px\">aportó 36.000 €</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Supuesto: 5 % anual antes de comisiones, aportación y capitalización mensual. Rentabilidad no garantizada: la bolsa puede bajar.</div></div>"
+  },
+  {
+   "voz": "Y B, a sesenta mil. ¿La diferencia? Diecinueve mil euros.",
+   "trans": "cut",
+   "html": "<div class=\"col center\" style=\"width:880px\"><div data-chart='{\"type\":\"bar\",\"data\":[79031,59994],\"labels\":[\"A (0,2 %)\",\"B (1,8 %)\"],\"unit\":\" €\",\"in\":0.1,\"d\":1.0,\"mark\":1,\"sfx\":\"swipe\"}' style=\"width:820px;height:440px\"></div><div data-in=\"2.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\" style=\"margin-top:20px\"><div class=\"big2 g\" style=\"font-size:190px;white-space:nowrap\">−19.037 €</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">A: 79.031 €. B: 59.994 €. Cálculo con Python.</div></div>"
+  },
+  {
+   "voz": "Ojo. Un uno coma ocho parece poco. Pero se cobra cada año, sobre el total que llevas.",
+   "trans": "slide",
+   "html": "<div class=\"bgword\">OJO</div><div class=\"col center\"><i data-icon=\"lucide:repeat\" data-size=\"170\" class=\"g\" data-in=\"0\" data-a=\"spin\"></i><h1 data-in=\"0.6\" data-a=\"fade\" style=\"font-size:120px;white-space:nowrap\">Cada año</h1><h2 data-in=\"2.4\" data-a=\"words\" style=\"margin-top:10px\">sobre el <span class=\"g\">total</span> que llevas</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">La comisión de gestión se cobra sobre el patrimonio acumulado, no solo sobre lo que aportas cada mes.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien no sabe cuánto cobra su fondo.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien no sabe cuánto cobra su fondo</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo con rentabilidad supuesta: no es una previsión. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
