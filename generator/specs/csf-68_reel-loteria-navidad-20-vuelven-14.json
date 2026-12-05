@@ -1,0 +1,113 @@
+{
+ "slug": "csf-68_reel-loteria-navidad-20-vuelven-14",
+ "music_seed": 68,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Haz la cuenta: '20 € → 14 €' en el fotograma 0 → el 70 % en premios (respuesta antes del 40 %) → el gasto medio de cada español (76,49 €) → lo que vuelve y lo que se queda por el camino → giro: la probabilidad del Gordo → ojo neutro (tradición sí, ahorro no) → envío.",
+  "idea": "Loterías y Apuestas del Estado: el Sorteo de Navidad del 22/12/2026 emite 4.100 millones de euros (205 series de 100.000 números) y reparte 2.870 millones en premios, el 70 %. Cada español gastará de media 76,49 €. De media, de cada 20 € vuelven 14; de 76,49 €, 53,54 € (se pierden 22,95 €). Probabilidad del Gordo por décimo: 1 entre 100.000. Sin moralizar: es una tradición, pero no una forma de ahorrar.",
+  "por_que_se_comparte": "En diciembre todo el mundo compra décimos (trabajo, bar, familia). El '20 → 14' es un dato que se comenta en la comida de empresa y se manda al grupo con el que se comparte décimo.",
+  "palabra_clave": "Lotería de Navidad",
+  "ganchos": [
+   "Juegas veinte euros a la Lotería de Navidad. De media, vuelven catorce. (claridad 5, curiosidad 5, relevancia 5, concreción 5)",
+   "De cada décimo que compras, seis euros no vuelven nunca. (4, 5, 4, 4)",
+   "Setenta y seis euros en lotería este año. Haz la cuenta. (4, 3, 4, 4)"
+  ],
+  "gancho": "Juegas veinte euros a la Lotería de Navidad. De media, vuelven catorce.",
+  "bucle": "¿Por qué catorce? (1) → el 70 % (2-3) → tus 76 € (4-5) → ¿y el Gordo? (6) → ojo (7). El CTA vuelve al décimo del principio.",
+  "re_ganchos": [
+   "~4 s: Haz la cuenta",
+   "~13 s: De esos…",
+   "~18 s: ¿Y el Gordo?",
+   "~22 s: Ojo"
+  ],
+  "recompensa": "El 70 % es una media: la mayoría no recupera nada y unos pocos ganan mucho. Una posibilidad entre cien mil de que te toque el Gordo con un décimo.",
+  "cta": "Envíaselo a quien compra décimos en cada bar.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido). csf-47 (el Gordo y Hacienda) se publicó el 30-11; este va con otro ángulo (lo que vuelve de media) y en formato Haz la cuenta corto (~85 palabras, como csf-35, el mejor % visto)."
+ },
+ "scenes": [
+  {
+   "voz": "Juegas veinte euros a la Lotería de Navidad. De media, vuelven catorce.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">LOTERÍA</div><div class=\"col center\"><i data-icon=\"lucide:ticket\" data-size=\"140\" class=\"g\"></i><div class=\"row\" style=\"gap:30px;justify-content:center\"><div class=\"big2 w\" style=\"font-size:160px;white-space:nowrap\">20 €</div><i data-icon=\"lucide:arrow-right\" data-size=\"120\" class=\"m\"></i><div class=\"big2 g\" style=\"font-size:160px;white-space:nowrap\">14 €</div></div><h1 style=\"font-size:96px;margin-top:10px;line-height:1.05\">Lotería de Navidad</h1><div class=\"src\">De media: el sorteo reparte en premios el 70 % de lo emitido (Loterías y Apuestas del Estado, sorteo del 22/12/2026).</div></div>"
+  },
+  {
+   "voz": "Haz la cuenta. En premios se reparte el setenta por ciento de lo que se emite.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Haz la cuenta</div><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\" data-in=\"0.6\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"70\" data-suf=\" %\" data-sfx=\"tick\"></div><h2 data-in=\"1.6\" data-a=\"words\" style=\"font-size:80px;margin-top:0\">vuelve en premios</h2><div class=\"m\" data-in=\"2.6\" data-a=\"fade\" style=\"font-size:52px\">2.870 de 4.100 millones de euros</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Emisión 2026: 205 millones de décimos de 20 €. Premios: 2.870 millones (Loterías y Apuestas del Estado, vía Infobae, 06/11/2026).</div></div>"
+  },
+  {
+   "voz": "El otro treinta no vuelve a los jugadores.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div data-in=\"0.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 w\" style=\"font-size:240px;white-space:nowrap\">30 %</div></div><h2 data-in=\"1.0\" data-a=\"words\" style=\"font-size:84px;margin-top:10px\">no <span class=\"g\">vuelve</span></h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Va a gastos, a los puntos de venta y al Tesoro Público.</div></div>"
+  },
+  {
+   "voz": "Cada español se gastará, de media, setenta y seis euros.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\"><div class=\"row\" data-in=\"0\" data-a=\"fade\" style=\"gap:20px;justify-content:center\"><i data-icon=\"lucide:user\" data-size=\"100\" class=\"w\"></i><div class=\"k\" style=\"margin:0\">Gasto medio por persona</div></div><div class=\"big2\" style=\"font-size:220px;white-space:nowrap\" data-in=\"0.5\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"76.49\" data-dec=\"2\" data-suf=\" €\" data-sfx=\"tick\"></div><div class=\"chip gold\" data-in=\"1.8\" data-a=\"stamp\" data-sfx=\"caja\" style=\"font-size:48px;margin-top:20px\">2025: 76,08 €</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Loterías y Apuestas del Estado, Sorteo de Navidad 2026 (Infobae, 06/11/2026).</div></div>"
+  },
+  {
+   "voz": "De esos, vuelven cincuenta y tres. Veintitrés se quedan por el camino.",
+   "trans": "slide",
+   "html": "<div class=\"col\" style=\"gap:36px;width:860px\"><div class=\"card row\" data-in=\"0.2\" data-a=\"up\" style=\"width:820px;padding:36px 44px;justify-content:space-between\"><div class=\"k\">Vuelven</div><div class=\"big2 w\" style=\"font-size:130px;white-space:nowrap\">53,54 €</div></div><div class=\"card row\" data-in=\"2.0\" data-a=\"up\" data-sfx=\"pop\" style=\"width:820px;padding:36px 44px;justify-content:space-between;border-color:#F4C542\"><div class=\"k\">Se pierden</div><div class=\"big2 g\" style=\"font-size:130px;white-space:nowrap\">22,95 €</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">76,49 € × 70 % = 53,54 €. Es una media: la mayoría no recupera nada y unos pocos ganan mucho.</div></div>"
+  },
+  {
+   "voz": "¿Y el Gordo? Una posibilidad entre cien mil por décimo.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">GORDO</div><div class=\"col center\"><h1 data-in=\"0\" data-a=\"fade\" style=\"font-size:110px\">¿Y el <span class=\"g\">Gordo</span>?</h1><div data-in=\"1.3\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2\" style=\"font-size:128px;white-space:nowrap\">1 <span class=\"m\" style=\"font-size:84px\">entre</span> <span class=\"g\">100.000</span></div></div><div class=\"m\" data-in=\"2.2\" data-a=\"fade\" style=\"font-size:54px\">por décimo</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Cada serie tiene 100.000 números. Y de los premios de más de 40.000 €, Hacienda retiene el 20 % del exceso.</div></div>"
+  },
+  {
+   "voz": "Ojo. Jugar puede ser tradición. Pero no es una forma de ahorrar.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 1.6,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col\" style=\"gap:50px;width:860px\"><div class=\"row\" data-in=\"0\" data-a=\"left\"><i data-icon=\"lucide:gift\" data-size=\"130\" class=\"w\"></i><h2 style=\"margin:0;font-size:84px\">Tradición: <span class=\"g\">sí</span></h2></div><div class=\"row\" data-in=\"1.6\" data-a=\"left\"><i data-icon=\"lucide:piggy-bank\" data-size=\"130\" class=\"m\"></i><h2 style=\"margin:0;font-size:84px\">Ahorro: <span class=\"g\">no</span></h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">De media, cada euro jugado devuelve 70 céntimos.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien compra décimos en cada bar.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien compra décimos en cada bar</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Datos del Sorteo de Navidad 2026. Contenido informativo, no es asesoramiento financiero. Juega con responsabilidad.</div>"
+  }
+ ]
+}
