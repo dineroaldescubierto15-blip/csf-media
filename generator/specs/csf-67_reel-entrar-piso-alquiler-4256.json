@@ -1,0 +1,112 @@
+{
+ "slug": "csf-67_reel-entrar-piso-alquiler-4256",
+ "music_seed": 67,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Lo que cuesta de verdad: la cifra de entrada (4.256 €) en el fotograma 0 → el alquiler medio de 70 m² → la cuenta (primer mes + fianza + 2 de garantía; respuesta antes del 40 %) → el total con golpe → giro: Madrid capital → ojo: la agencia no la pagas tú y más de 2 meses de garantía no es legal → envío.",
+  "idea": "Idealista (01/12/2026): el alquiler de oferta en España marca 15,2 €/m² en noviembre (+6 % en un año); 70 m² = 1.064 €/mes. Al firmar te pueden pedir el primer mes, la fianza legal (1 mes) y una garantía adicional de hasta 2 meses (LAU art. 36): 4 meses = 4.256 €. En Madrid capital (23,5 €/m²), 6.580 €. Desde la Ley de Vivienda (Ley 12/2023), los gastos de la inmobiliaria los paga el propietario.",
+  "por_que_se_comparte": "Quien busca su primer piso no suele saber cuánto dinero necesita el día de la firma ni qué le pueden pedir legalmente. Dato útil y defensivo: se manda al amigo o la pareja con quien se busca piso.",
+  "palabra_clave": "Alquiler fianza",
+  "ganchos": [
+   "Para entrar en un piso de alquiler normal te pueden pedir cuatro mil doscientos euros. (claridad 5, curiosidad 5, relevancia 5, concreción 5)",
+   "Antes de pagar el primer alquiler, ya has pagado cuatro. (4, 5, 5, 3)",
+   "Alquilar un piso de mil euros cuesta cuatro mil el primer día. (5, 4, 5, 4)"
+  ],
+  "gancho": "Para entrar en un piso de alquiler normal te pueden pedir cuatro mil doscientos euros.",
+  "bucle": "¿Por qué cuatro mil? (1) → el alquiler medio (2) → la cuenta de los cuatro meses (3-4) → Madrid (5) → lo que NO te pueden cobrar (6-7). El CTA remite al que busca piso del gancho.",
+  "re_ganchos": [
+   "~6 s: Haz la cuenta",
+   "~14 s: ¿Y en Madrid capital?",
+   "~18 s: Ojo"
+  ],
+  "recompensa": "La cuenta completa (4 meses) y dos cosas que te ahorran dinero: la agencia la paga el propietario y no te pueden pedir más de dos meses de garantía.",
+  "cta": "Envíaselo a quien está buscando piso.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido). csf-34 (sueldo para alquilar, 54 de alcance) fue de lo que más se movió entre los temas no bitcoin; vivienda + cifra concreta en el fotograma 0 y ~90 palabras (como csf-35, el mejor % visto)."
+ },
+ "scenes": [
+  {
+   "voz": "Para entrar en un piso de alquiler normal te pueden pedir cuatro mil doscientos euros.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">ALQUILER</div><div class=\"col center\"><i data-icon=\"lucide:key-round\" data-size=\"140\" class=\"g\"></i><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap\">4.256 €</div><h1 style=\"font-size:96px;margin-top:0;line-height:1.05\">para entrar<br>en un piso</h1><div class=\"src\">Piso de 70 m² al precio medio de oferta en España (idealista, noviembre de 2026).</div></div>"
+  },
+  {
+   "voz": "El alquiler medio de setenta metros ya cuesta mil sesenta y cuatro al mes.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"row\" data-in=\"0\" data-a=\"fade\" style=\"gap:20px;justify-content:center\"><i data-icon=\"lucide:house\" data-size=\"100\" class=\"w\"></i><div class=\"k\" style=\"margin:0\">Piso de 70 m²</div></div><div class=\"big2\" style=\"font-size:210px;white-space:nowrap\" data-in=\"0.4\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"1064\" data-suf=\" €\" data-sfx=\"tick\"></div><div class=\"m\" data-in=\"1.4\" data-a=\"fade\" style=\"font-size:64px\">al mes</div><div class=\"chip gold\" data-in=\"2.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px;margin-top:20px\">+6 % en un año</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">15,2 €/m² × 70 m². Precio de oferta, España, noviembre de 2026 (idealista, 01/12/2026).</div></div>"
+  },
+  {
+   "voz": "Haz la cuenta. El primer mes. Un mes de fianza. Y hasta dos más de garantía.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col\" style=\"gap:34px;width:860px\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Haz la cuenta</div><div class=\"row\" data-in=\"0.9\" data-a=\"left\" data-sfx=\"pop\" style=\"gap:30px\"><i data-icon=\"lucide:calendar\" data-size=\"100\" class=\"g\"></i><h2 style=\"margin:0;font-size:76px\">1 mes de alquiler</h2></div><div class=\"row\" data-in=\"1.9\" data-a=\"left\" data-sfx=\"pop\" style=\"gap:30px\"><i data-icon=\"lucide:lock\" data-size=\"100\" class=\"g\"></i><h2 style=\"margin:0;font-size:76px\">1 mes de fianza</h2></div><div class=\"row\" data-in=\"3.0\" data-a=\"left\" data-sfx=\"pop\" style=\"gap:30px\"><i data-icon=\"lucide:shield\" data-size=\"100\" class=\"g\"></i><h2 style=\"margin:0;font-size:76px\">hasta 2 de garantía</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Ley de Arrendamientos Urbanos, art. 36: fianza legal de 1 mensualidad y garantía adicional de hasta 2 (vivienda habitual).</div></div>"
+  },
+  {
+   "voz": "Cuatro meses de golpe. Cuatro mil doscientos cincuenta y seis euros.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><h1 data-in=\"0\" data-a=\"fade\" style=\"font-size:110px;white-space:nowrap\">1.064 € <span class=\"g\">× 4</span></h1><i data-icon=\"lucide:arrow-down\" data-size=\"110\" class=\"m\" data-in=\"0.9\" data-a=\"up\"></i><div data-in=\"1.6\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"caja\"><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap\">4.256 €</div></div><div class=\"m\" data-in=\"2.4\" data-a=\"fade\" style=\"font-size:56px\">el día de la firma</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Si te piden el máximo legal. La fianza y la garantía se devuelven al final si no hay daños ni deudas.</div></div>"
+  },
+  {
+   "voz": "¿Y en Madrid capital? Seis mil quinientos ochenta.",
+   "trans": "zoom",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">MADRID</div><div class=\"col center\"><div class=\"row\" data-in=\"0\" data-a=\"fade\" style=\"gap:20px;justify-content:center\"><i data-icon=\"lucide:map-pin\" data-size=\"100\" class=\"g\"></i><h2 style=\"margin:0;font-size:84px\">Madrid capital</h2></div><div class=\"big2\" style=\"font-size:230px;white-space:nowrap\" data-in=\"1.2\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"6580\" data-suf=\" €\" data-sfx=\"tick\"></div><div class=\"m\" data-in=\"2.0\" data-a=\"fade\" style=\"font-size:56px\">1.645 €/mes × 4</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">23,5 €/m² × 70 m², precio de oferta en noviembre de 2026 (idealista, 01/12/2026).</div></div>"
+  },
+  {
+   "voz": "Ojo. La agencia no te la pueden cobrar. Desde dos mil veintitrés, la paga el propietario.",
+   "trans": "slide",
+   "html": "<div class=\"col center\" style=\"width:880px\"><h1 data-in=\"0\" data-a=\"fade\" style=\"font-size:110px\">Ojo</h1><div class=\"row\" data-in=\"0.7\" data-a=\"left\" style=\"gap:24px;justify-content:center\"><i data-icon=\"lucide:building-2\" data-size=\"110\" class=\"w\"></i><h2 style=\"margin:0;font-size:84px;white-space:nowrap\">Agencia, para ti:</h2></div><div data-in=\"1.8\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"right\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\">0 €</div></div><div class=\"m\" data-in=\"3.2\" data-a=\"fade\" style=\"font-size:54px\">la paga el propietario</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Ley 12/2023 de Vivienda (modifica el art. 20 de la LAU): los gastos de gestión inmobiliaria y de formalizar el contrato corren a cargo del arrendador.</div></div>"
+  },
+  {
+   "voz": "Y más de dos meses de garantía no te pueden pedir.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.6,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"row\" data-in=\"0\" data-a=\"left\" style=\"gap:24px;justify-content:center\"><i data-icon=\"lucide:shield-x\" data-size=\"120\" class=\"g\"></i><h2 style=\"margin:0;font-size:90px;white-space:nowrap\">Garantía</h2></div><div class=\"big2\" style=\"font-size:126px;white-space:nowrap;margin-top:20px\" data-in=\"0.6\" data-a=\"stamp\">máx. <span class=\"g\">2</span> meses</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">LAU art. 36.5: en contratos de vivienda habitual de hasta 5 años (7 si el casero es empresa). Lo que pase de ahí es nulo.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien está buscando piso.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien está buscando piso</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Datos a 05/12/2026. Contenido informativo, no es asesoramiento financiero ni jurídico.</div>"
+  }
+ ]
+}
