@@ -43,5 +43,6 @@ el alcance y los envíos de los Reels de bitcoin frente al resto, y cuéntaselo 
 | 20 | Memecoins como fenómeno (no recomendación): por qué el 90 % se hunden | Mito | "Una memecoin subió un mil por ciento. Y luego…" |
 | 21 | Índice de miedo y codicia: qué mide y por qué no predice (hecho: csf-60, con 13/100 el 03-12-2026) | Explicado | "El termómetro de bitcoin marca trece sobre cien. Miedo extremo." |
 | 22 | Computación cuántica y la firma de bitcoin (curva elíptica, criptografía poscuántica) (hecho: csf-63, caída del 10 % por la alerta de la NSA del 02/03-12-2026) | Actualidad | "Bitcoin ha caído un diez por ciento en un día. La culpa: un aviso cuántico." |
+| 23 | Apalancamiento y liquidaciones: por qué una caída del 10 % borra una apuesta a diez por uno (hecho: csf-66, con −15 % y 3.620 M$ liquidados el 04/05-12-2026) | Haz la cuenta | "Bitcoin cae un quince por ciento en un día. Y casi medio millón de personas, liquidadas." |
 
 Cuando uses un tema, márcalo como hecho con el slug. Si Pol manda feedback, ajusta el banco.

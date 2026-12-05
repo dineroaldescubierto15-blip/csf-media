@@ -1,0 +1,106 @@
+{
+ "slug": "csf-66_reel-bitcoin-liquidados-apalancamiento",
+ "music_seed": 66,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Bitcoin del día, tipo tu bolsillo/riesgos enganchado a la noticia (Haz la cuenta): caída del 15 % y medio millón de liquidados en el fotograma 0 → dónde está el precio → qué es estar liquidado (respuesta antes del 40 %) → la cuenta del 10x → total liquidado → ojo: sin deuda pierdes un 15 %, a diez por uno todo → envío.",
+  "idea": "Entre el 4 y el 5 de diciembre de 2026 bitcoin cayó un 15,3 % en 24 h (CoinGlass: ≈ 44.300 $, mínimo 41.690 $), por debajo de 45.000 $ por primera vez desde 2024. Se liquidaron 3.620 millones de dólares en posiciones cripto en 24 h, el 87 % apuestas al alza, de 497.530 traders (CoinGlass vía Bitcoin.com). El Reel explica con una cuenta sencilla qué es el apalancamiento y por qué una caída del 10 % borra una apuesta a diez por uno. Solo explicar: sin predecir ni recomendar.",
+  "por_que_se_comparte": "Todo el mundo ve 'bitcoin se hunde' y 'medio millón de liquidados' sin saber qué significa. La cuenta de los cien euros a diez por uno se entiende a la primera y se manda al amigo que hace trading con apalancamiento.",
+  "palabra_clave": "Bitcoin apalancamiento",
+  "ganchos": [
+   "Bitcoin cae un quince por ciento en un día. Y casi medio millón de personas, liquidadas. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
+   "Con una caída del diez por ciento, esta gente lo ha perdido todo. (4, 5, 4, 3)",
+   "Tres mil seiscientos millones de dólares, liquidados en un día. (4, 4, 3, 5)"
+  ],
+  "gancho": "Bitcoin cae un quince por ciento en un día. Y casi medio millón de personas, liquidadas.",
+  "bucle": "¿Qué es estar liquidado? (2) → perder lo que pusiste por apostar con dinero prestado (3) → la cuenta (4-5) → el total (6) → sin deuda frente a diez por uno (7). El 'todo' final vuelve a los liquidados del principio.",
+  "re_ganchos": [
+   "~4 s: ¿Qué es estar liquidado?",
+   "~9 s: Haz la cuenta",
+   "~16 s: Tus cien. Fuera.",
+   "~22 s: Ojo"
+  ],
+  "recompensa": "Sin deuda, una caída del 15 % es perder un 15 %. A diez por uno, ese mismo 15 % se lleva todo lo que pusiste.",
+  "cta": "Envíaselo a quien opera con apalancamiento.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido, error 190). Bitcoin (csf-14) sigue siendo lo que más alcance tiene; csf-35 (~27 s) el mejor % visto: guion de ~90 palabras. Noticia gorda (−15 % y 3.620 M$ liquidados), así que toca bitcoin de actualidad aunque csf-63 fue del precio, pero con un ángulo de explicación (apalancamiento)."
+ },
+ "scenes": [
+  {
+   "voz": "Bitcoin cae un quince por ciento en un día. Y casi medio millón de personas, liquidadas.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">LIQUIDADOS</div><div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"130\" class=\"g\"></i><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\">−15 %</div><h1 style=\"font-size:100px;margin-top:0;white-space:nowrap\">en un día</h1><div class=\"row\" style=\"gap:24px;margin-top:20px\"><i data-icon=\"lucide:user-x\" data-size=\"90\" class=\"w\"></i><h2 style=\"margin:0;font-size:76px;white-space:nowrap\"><span class=\"g\">497.530</span> liquidados</h2></div><div class=\"src\">Bitcoin: −15,3 % en 24 h (CoinGlass, 05/12/2026, 03:49 UTC). Liquidados en cripto en 24 h: CoinGlass vía Bitcoin.com (04/12/2026).</div></div>"
+  },
+  {
+   "voz": "Está por debajo de cuarenta y cinco mil dólares. Pero, ¿qué es estar liquidado?",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Bitcoin hoy</div><div class=\"big2\" style=\"font-size:190px;white-space:nowrap\" data-in=\"0.3\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"44304\" data-suf=\" $\" data-sfx=\"tick\"></div><div class=\"m\" data-in=\"1.2\" data-a=\"fade\" style=\"font-size:56px\">Máximo: 126.198 $ (oct. 2025)</div><h1 data-in=\"2.4\" data-a=\"stamp\" data-sfx=\"impact\" style=\"margin-top:50px;font-size:110px;white-space:nowrap\">¿<span class=\"g\">Liquidado</span>?</h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">44.304 $ (CoinGlass, 05/12/2026, 03:49 UTC). Mínimo del día: 41.690 $. Cambia cada minuto.</div></div>"
+  },
+  {
+   "voz": "Es perder lo que pusiste. Apostaban con dinero prestado: apalancamiento.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"width:880px\"><h1 data-in=\"0\" data-a=\"fade\" style=\"font-size:96px\">Pierdes <span class=\"g\">lo que pusiste</span></h1><div class=\"row\" style=\"gap:40px;margin-top:40px;justify-content:center\"><i data-icon=\"lucide:hand-coins\" data-size=\"170\" class=\"w\" data-in=\"1.3\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:plus\" data-size=\"90\" class=\"m\" data-in=\"1.7\" data-a=\"fade\"></i><i data-icon=\"lucide:landmark\" data-size=\"170\" class=\"g\" data-in=\"2.0\" data-a=\"pop\" data-sfx=\"pop\"></i></div><h2 data-in=\"2.6\" data-a=\"words\" style=\"margin-top:30px;font-size:80px\">= <span class=\"g\">apalancamiento</span></h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Apalancamiento: el exchange te presta para apostar más de lo que tienes. Si el precio va en tu contra, cierra tu apuesta.</div></div>"
+  },
+  {
+   "voz": "Haz la cuenta. Pones cien euros a diez por uno. Apuestas mil.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Haz la cuenta</div><div class=\"row\" style=\"gap:30px;margin-top:20px;justify-content:center\"><div class=\"big2\" style=\"font-size:150px;white-space:nowrap\" data-in=\"0.6\" data-a=\"pop\" data-sfx=\"caja\">100 €</div><div class=\"big2 m\" style=\"font-size:110px;white-space:nowrap\" data-in=\"1.5\" data-a=\"stamp\" data-sfx=\"pop\">×10</div></div><i data-icon=\"lucide:arrow-down\" data-size=\"110\" class=\"m\" data-in=\"2.2\" data-a=\"up\"></i><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap\" data-in=\"2.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"1000\" data-suf=\" €\" data-sfx=\"tick\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Ejemplo: 100 € propios × 10 = 1.000 € de posición (900 € prestados).</div></div>"
+  },
+  {
+   "voz": "Bitcoin baja un diez por ciento. Tus mil pierden cien. Tus cien. Fuera.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><div class=\"row\" data-in=\"0\" data-a=\"left\" style=\"gap:24px;justify-content:center\"><i data-icon=\"lucide:trending-down\" data-size=\"120\" class=\"g\"></i><h2 style=\"margin:0;font-size:96px;white-space:nowrap\">Baja un <span class=\"g\">10 %</span></h2></div><div class=\"big2\" style=\"font-size:180px;white-space:nowrap;margin-top:30px\" data-in=\"1.4\" data-a=\"pop\" data-sfx=\"pop\">1.000 € <span class=\"m\" style=\"font-size:120px\">−100 €</span></div><div data-in=\"2.9\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\" style=\"margin-top:50px;padding:18px 44px;border:6px solid #F4C542;border-radius:18px;transform:rotate(-4deg)\"><h2 class=\"g\" style=\"margin:0;font-size:110px;white-space:nowrap\">LIQUIDADO</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Ejemplo simplificado, sin comisiones. En la práctica el exchange suele cerrar antes, por el margen de mantenimiento.</div></div>"
+  },
+  {
+   "voz": "En total, tres mil seiscientos millones de dólares liquidados en un día.",
+   "trans": "slide",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">24 H</div><div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Liquidado en 24 h</div><div class=\"big2 g\" style=\"font-size:210px;white-space:nowrap\" data-in=\"0.3\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"3620\" data-suf=\" M$\" data-sfx=\"tick\"></div><div class=\"row\" data-in=\"1.8\" data-a=\"up\" style=\"gap:20px;justify-content:center;margin-top:30px\"><i data-icon=\"lucide:trending-up\" data-size=\"90\" class=\"w\"></i><h2 style=\"margin:0;font-size:72px;white-space:nowrap\"><span class=\"g\">87 %</span>, apuestas al alza</h2></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">3.620 millones de dólares en todo el mercado cripto; 3.150 millones eran apuestas a que subía (CoinGlass vía Bitcoin.com, 04/12/2026).</div></div>"
+  },
+  {
+   "voz": "Ojo. Sin deuda, has perdido un quince por ciento. A diez por uno, todo.",
+   "trans": "cut",
+   "html": "<div class=\"col center\" style=\"gap:36px;width:860px\"><div class=\"card row\" data-in=\"0.3\" data-a=\"up\" style=\"width:820px;padding:36px 44px;justify-content:space-between\"><div class=\"col\" style=\"gap:8px;text-align:left\"><div class=\"k\">Sin deuda</div><div class=\"m\" style=\"font-size:40px\">sigues con tu bitcoin</div></div><div class=\"big2 w\" style=\"font-size:130px;white-space:nowrap\">−15 %</div></div><div class=\"card row\" data-in=\"2.4\" data-a=\"up\" style=\"width:820px;padding:36px 44px;justify-content:space-between;border-color:#F4C542\"><div class=\"col\" style=\"gap:8px;text-align:left\"><div class=\"k\">A diez por uno</div><div class=\"m\" style=\"font-size:40px\">de lo que pusiste</div></div><div data-in=\"2.9\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:130px;white-space:nowrap\">−100 %</div></div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Con ×10, una caída del 10 % ya borra lo aportado. No es una recomendación: bitcoin es muy volátil.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien opera con apalancamiento.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien opera con apalancamiento</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Datos a 04-05/12/2026: cambian cada minuto. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
