@@ -1,0 +1,97 @@
+{
+ "slug": "csf-71_reel-cena-navidad-sube-8-6",
+ "music_seed": 71,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Lo que cuesta de verdad / Actualidad en 30 s: subida de la cena de Navidad en el fotograma 0 → la mayor desde 2018 → el doble que el IPC → lo que más sube (pularda, almejas) → giro: no todo sube (besugo) → consejo de la OCU → envío.",
+  "idea": "El observatorio de la OCU (03/12/2026) detecta que los alimentos frescos navideños cuestan un 8,6 % más que hace un año, la mayor subida desde 2018 (5,2 % en 2024 y 5,1 % en 2025), más del doble que el IPC adelantado de noviembre (4,1 %, INE). Pularda +72 %, almejas +27 %; bajan el besugo (−27 %) y las ostras (−20 %). Consejo: comprar el marisco ya y congelarlo.",
+  "por_que_se_comparte": "Toda familia está planeando la cena de Nochebuena: el dato y el consejo de congelar se mandan al grupo de la familia o a quien hace la compra.",
+  "palabra_clave": "cena de Navidad precios",
+  "ganchos": [
+   "La cena de Navidad sale un ocho coma seis por ciento más cara. (claridad 5, curiosidad 4, relevancia 5, concreción 5)",
+   "La pularda cuesta un setenta y dos por ciento más que hace un año. (3, 5, 3, 5)",
+   "Este año, la cena de Navidad sube el doble que todo lo demás. (5, 4, 5, 4)"
+  ],
+  "gancho": "La cena de Navidad sale un ocho coma seis por ciento más cara.",
+  "bucle": "¿Qué es lo que más sube? (4) → pularda y almejas (4-5) → ¿y qué baja? (6) → qué hacer (7).",
+  "re_ganchos": [
+   "~7 s: más del doble que la inflación",
+   "~11 s: ¿Lo que más sube?",
+   "~17 s: Pero ojo",
+   "~21 s: consejo"
+  ],
+  "recompensa": "Qué productos suben y bajan y el consejo práctico de la OCU: comprar el marisco ahora y congelarlo.",
+  "cta": "Envíaselo a quien prepara la cena de Nochebuena.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11. Tema de temporada con dato fresco (OCU, 03/12) y CTA de envío muy claro; ~80 palabras."
+ },
+ "scenes": [
+  {
+   "voz": "La cena de Navidad sale un ocho coma seis por ciento más cara.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    },
+    {
+     "t": 1.2,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">NAVIDAD</div><div class=\"col center\"><i data-icon=\"lucide:utensils-crossed\" data-size=\"130\" class=\"g\"></i><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap\">+8,6 %</div><h1 style=\"font-size:96px;margin-top:0;white-space:nowrap\">cena de Navidad</h1><h2 style=\"font-size:72px;white-space:nowrap\">frente a hace un año</h2><div class=\"src\">Observatorio de precios de Navidad de la OCU, 1.ª toma (03/12/2026): 17 alimentos frescos en mercados y supermercados de 7 ciudades, frente a hace un año.</div></div>"
+  },
+  {
+   "voz": "Es la mayor subida desde dos mil dieciocho, según la OCU.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">La mayor subida desde</div><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\" data-in=\"0.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\">2018</div><div class=\"row\" data-in=\"1.6\" data-a=\"up\" style=\"gap:30px;justify-content:center;margin-top:20px\"><div class=\"col center\"><div class=\"big2 m\" style=\"font-size:90px\">5,2 %</div><p style=\"margin:0\">2024</p></div><div class=\"col center\"><div class=\"big2 m\" style=\"font-size:90px\">5,1 %</div><p style=\"margin:0\">2025</p></div><div class=\"col center\"><div class=\"big2 g\" style=\"font-size:90px\">8,6 %</div><p style=\"margin:0\">2026</p></div></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Subida interanual de los alimentos frescos navideños según la OCU (03/12/2026).</div></div>"
+  },
+  {
+   "voz": "Más del doble que la inflación, que está en el cuatro coma uno.",
+   "trans": "whip",
+   "html": "<div class=\"col center\" style=\"width:860px\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Cuánto suben en un año</div><div data-chart='{\"type\":\"bar\",\"data\":[8.6,4.1],\"labels\":[\"Cena de Navidad\",\"IPC (todo)\"],\"unit\":\" %\",\"mark\":0,\"dec\":1,\"in\":0.3,\"d\":1.2,\"sfx\":\"riser\"}'></div><div data-in=\"1.8\" data-d=\"0.4\" data-a=\"punch\" data-sfx=\"impact\"><h2 class=\"g\" style=\"font-size:96px;margin-top:20px;white-space:nowrap\">× 2</h2></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">IPC adelantado de noviembre: 4,1 % (INE, 27/11/2026). Navidad: OCU (03/12/2026).</div></div>"
+  },
+  {
+   "voz": "¿Lo que más sube? La pularda, un setenta y dos por ciento.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><h1 data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:100px;white-space:nowrap\">¿Lo que <span class=\"g\">más sube</span>?</h1><i data-icon=\"lucide:drumstick\" data-size=\"170\" class=\"w\" data-in=\"1.0\" data-a=\"spin\" data-sfx=\"swipe\" style=\"margin-top:20px\"></i><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap\" data-in=\"1.6\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"72\" data-pre=\"+\" data-suf=\" %\"></div><h2 data-in=\"2.4\" data-a=\"up\" style=\"font-size:80px\">pularda entera</h2><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">OCU, 03/12/2026. Pularda: pollo hembra cebado, típico en Navidad.</div></div>"
+  },
+  {
+   "voz": "Las almejas, un veintisiete.",
+   "trans": "slide",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:shell\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap\" data-in=\"0.3\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"27\" data-pre=\"+\" data-suf=\" %\"></div><h2 data-in=\"1.0\" data-a=\"up\" style=\"font-size:80px\">almejas</h2><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">OCU, 03/12/2026: 31 €/kg, tras las mortandades de febrero por la baja salinidad del agua.</div></div>"
+  },
+  {
+   "voz": "Pero ojo, no todo sube. El besugo baja un veintisiete por ciento.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">BAJA</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"words\" style=\"font-size:90px\">No todo <span class=\"g\">sube</span></h2><i data-icon=\"lucide:fish\" data-size=\"170\" class=\"w\" data-in=\"1.2\" data-a=\"left\" data-sfx=\"swipe\" style=\"margin-top:20px\"></i><div data-in=\"1.8\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"right\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap\">−27 %</div></div><h2 data-in=\"2.6\" data-a=\"up\" style=\"font-size:80px\">besugo</h2><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">OCU, 03/12/2026: bajan el besugo (−27 %) y las ostras (−20 %). Suben 15 de los 17 productos.</div></div>"
+  },
+  {
+   "voz": "Consejo de la OCU: compra el marisco ahora y congélalo.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\" style=\"width:880px\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Consejo de la OCU</div><i data-icon=\"lucide:snowflake\" data-size=\"200\" class=\"g\" data-in=\"0.2\" data-a=\"spin\" data-sfx=\"aire\"></i><h1 data-in=\"1.0\" data-a=\"up\" style=\"font-size:96px;margin-top:20px\">Compra <span class=\"g\">ahora</span></h1><h2 data-in=\"2.0\" data-a=\"words\" style=\"font-size:80px\">y <span class=\"hl\" data-in=\"2.4\" data-a=\"hl\" data-d=\"0.4\">congela</span></h2><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">La OCU recomienda planificar, aprovechar ofertas, mirar alternativas como el pollo y congelar el marisco fresco. Repetirá la toma de precios antes de Nochebuena.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien prepara la cena de Nochebuena.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien prepara la cena de Nochebuena</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Fuente: OCU (03/12/2026). Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
