@@ -26,7 +26,7 @@ el alcance y los envíos de los Reels de bitcoin frente al resto, y cuéntaselo 
 | 3 | Solo habrá 21 millones (y cuántos quedan por crear) (hecho: csf-48) | Haz la cuenta | "Solo existirán veintiún millones de bitcoins. Ya hay casi veinte." |
 | 4 | El halving: cada ~4 años se crean la mitad (abril 2024: 3,125 BTC por bloque; el próximo, hacia 2028) | Explicado | "Cada cuatro años, bitcoin se reduce a la mitad. Así funciona." |
 | 5 | La pizza de 10.000 bitcoins (22-5-2010) y lo que valdrían hoy (hecho: csf-45) | Historia | "Alguien pagó dos pizzas con diez mil bitcoins." |
-| 6 | Satoshi Nakamoto: nadie sabe quién es y no ha movido su ~1 millón de BTC | Historia | "El creador de bitcoin tiene un millón de bitcoins. Y nadie sabe quién es." |
+| 6 | Satoshi Nakamoto: nadie sabe quién es y no ha movido su ~1 millón de BTC (usado de giro en csf-69) | Historia | "El creador de bitcoin tiene un millón de bitcoins. Y nadie sabe quién es." |
 | 7 | Bitcoins perdidos para siempre (claves olvidadas; estimaciones de millones) | Curiosidad | "Millones de bitcoins están perdidos para siempre." |
 | 8 | Qué es un satoshi: puedes tener 0,0001 BTC | Mito | "'Bitcoin es muy caro para mí.' Mito: se divide en cien millones." |
 | 9 | Cómo funciona la minería y cuánta energía gasta | Explicado | "Bitcoin gasta tanta electricidad como un país entero." (verificar país y cifra) |
@@ -42,7 +42,7 @@ el alcance y los envíos de los Reels de bitcoin frente al resto, y cuéntaselo 
 | 19 | Comisiones al comprar cripto (diferencial, comisión, retirada) | Lo que cuesta de verdad | "Compras cien euros de bitcoin. Recibes noventa y siete." (verificar) |
 | 20 | Memecoins como fenómeno (no recomendación): por qué el 90 % se hunden | Mito | "Una memecoin subió un mil por ciento. Y luego…" |
 | 21 | Índice de miedo y codicia: qué mide y por qué no predice (hecho: csf-60, con 13/100 el 03-12-2026) | Explicado | "El termómetro de bitcoin marca trece sobre cien. Miedo extremo." |
-| 22 | Computación cuántica y la firma de bitcoin (curva elíptica, criptografía poscuántica) (hecho: csf-63, caída del 10 % por la alerta de la NSA del 02/03-12-2026) | Actualidad | "Bitcoin ha caído un diez por ciento en un día. La culpa: un aviso cuántico." |
+| 22 | Computación cuántica y la firma de bitcoin (curva elíptica, criptografía poscuántica) (hecho: csf-69, 9.000 BTC de 2009-2010 movidos del 3 al 5-12-2026 por miedo cuántico: claves públicas a la vista en P2PK; antes csf-63, caída del 10 % por la alerta de la NSA del 02/03-12-2026) | Actualidad | "Bitcoin ha caído un diez por ciento en un día. La culpa: un aviso cuántico." |
 | 23 | Apalancamiento y liquidaciones: por qué una caída del 10 % borra una apuesta a diez por uno (hecho: csf-66, con −15 % y 3.620 M$ liquidados el 04/05-12-2026) | Haz la cuenta | "Bitcoin cae un quince por ciento en un día. Y casi medio millón de personas, liquidadas." |
 
 Cuando uses un tema, márcalo como hecho con el slug. Si Pol manda feedback, ajusta el banco.
