@@ -45,3 +45,13 @@ Las tomas 3D van detrás del texto (oscurecidas con `dim`), no en lugar del dato
 3. ¿Los rótulos son cortos (chips) y el dato es enorme?
 4. ¿Se ha mirado cada toma 3D en fotogramas antes del render final?
 5. ¿Está en el `plan` del spec el campo `"skills"`?
+
+## 5. Escena 3D reutilizable: torres de monedas (desde el 07-12-2026)
+`generator/escenas3d/comun_torres.py`: gráfico de barras en 3D con torres de monedas (cobre; la cifra clave en oro),
+sin escribir un script por Reel. En el spec: `"escenas3d": {"script": "generator/escenas3d/comun_torres.py",
+"tomas": {"torres": 150}, "torres": {"valores": [...], "etiquetas": [...], "oro": [i], "orden": "crecen"|"juntas"}, ...}`.
+Tomas: `torres` (crecen con travelling) y `caida` (moneda de oro que cae, para ganchos). Sirve para cualquier
+comparación A vs B, partidas de un gasto o evolución por años. Para objetos concretos (sobres, una hucha...) se hace una
+escena propia (`csf-75`, `csf-76`).
+Revisión automática de textos que se salen de pantalla: renderiza `--sin-voz` y mira cada escena; las cifras de más de
+6 caracteres no deben pasar de ~200 px.
