@@ -1,0 +1,101 @@
+{
+ "slug": "csf-74_reel-perro-cuesta-16870-euros",
+ "music_seed": 74,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "Lo que cuesta de verdad (con gancho navideño): cifra de toda la vida del perro en el fotograma 0 → de dónde sale: comida, veterinario, higiene, accesorios (respuesta al ~35 %) → 1.205 € al año (golpe) → ×14 años → ojo: sin urgencias, 'un perro es para catorce Navidades' → envío.",
+  "idea": "Según la Real Sociedad Canina de España (vía Infobae, 29-05-2026), mantener un perro cuesta unos 1.205 € al año: comida 600-800 €, veterinario ~200 €, higiene ~150 €, accesorios ~100 €. En una vida de unos 14 años (estimación del mismo artículo) son 16.870 € (cálculo propio), sin contar urgencias ni el primer año (chip, vacunas, esterilización). En diciembre mucha gente piensa en regalar un perro: el Reel da la cuenta completa. Una sola idea, sin juicio moral.",
+  "por_que_se_comparte": "Navidad + perros: es el típico vídeo que se manda al amigo o a la pareja que 'quiere un perrito'. La cifra total sorprende y la frase 'un perro es para catorce Navidades' es fácil de compartir.",
+  "palabra_clave": "Cuánto cuesta un perro",
+  "ganchos": [
+   "Un perro te cuesta casi diecisiete mil euros en su vida. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
+   "Antes de regalar un perro por Navidad, haz esta cuenta. (4, 4, 4, 2)",
+   "Cien euros al mes durante catorce años. Eso es un perro. (4, 3, 4, 4)"
+  ],
+  "gancho": "Un perro te cuesta casi diecisiete mil euros en su vida.",
+  "bucle": "¿De dónde sale tanto? → cada partida → total al año → ×14 → 'catorce Navidades' remata la idea del regalo.",
+  "re_ganchos": [
+   "~3 s: Haz la cuenta",
+   "~11 s: Total al año (golpe)",
+   "~15 s: ¿Y cuánto vive?",
+   "~19 s: Ojo"
+  ],
+  "recompensa": "1.205 € al año × 14 años = 16.870 €. Un perro es para catorce Navidades.",
+  "cta": "Envíaselo a quien quiere regalar un perro.",
+  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido). Formato 'Lo que cuesta de verdad' (csf-40 suscripciones y csf-37 menú del día funcionaban como temas cotidianos) con tema nuevo y estacional."
+ },
+ "scenes": [
+  {
+   "voz": "Un perro te cuesta casi diecisiete mil euros en su vida.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">PERRO</div><div class=\"col center\"><i data-icon=\"lucide:dog\" data-size=\"170\" class=\"w\"></i><div class=\"big2 g\" style=\"font-size:215px;white-space:nowrap\">16.870 €</div><h1 style=\"font-size:96px;margin-top:0;white-space:nowrap\">cuesta un perro</h1><h1 style=\"font-size:96px;margin-top:-10px;white-space:nowrap\">en <span class=\"g\">su vida</span></h1><div class=\"src\">1.205 €/año × 14 años (cálculo propio). Real Sociedad Canina de España (RSCE), vía Infobae (29/05/2026): unos 1.205 € al año.</div></div>"
+  },
+  {
+   "voz": "Haz la cuenta. Solo en comida, hasta ochocientos euros al año.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Haz la cuenta</div><i data-icon=\"lucide:bone\" data-size=\"160\" class=\"g\" data-in=\"0.2\" data-a=\"spin\" data-sfx=\"pop\"></i><h2 data-in=\"0.8\" data-a=\"up\" style=\"font-size:80px\">Comida</h2><div class=\"big2\" style=\"font-size:170px;white-space:nowrap\" data-in=\"1.2\" data-a=\"pop\" data-sfx=\"caja\">600-<span class=\"g\">800 €</span></div><div class=\"m\" data-in=\"1.6\" data-a=\"fade\" style=\"font-size:56px\">al año</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Real Sociedad Canina de España (RSCE), vía Infobae (29/05/2026): unos 1.205 € al año.</div></div>"
+  },
+  {
+   "voz": "Veterinario, doscientos. Higiene, ciento cincuenta. Correa, cama y juguetes, cien.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"width:880px;gap:30px\"><div class=\"card row\" data-in=\"0.2\" data-a=\"up\" data-sfx=\"pop\" style=\"width:820px;padding:26px 40px;justify-content:space-between\"><div class=\"row\" style=\"gap:22px\"><i data-icon=\"lucide:stethoscope\" data-size=\"80\" class=\"g\"></i><div style=\"font-size:50px;text-align:left\">Veterinario</div></div><div class=\"big2\" style=\"font-size:84px;white-space:nowrap\">200 €</div></div><div class=\"card row\" data-in=\"1.5\" data-a=\"up\" data-sfx=\"pop\" style=\"width:820px;padding:26px 40px;justify-content:space-between\"><div class=\"row\" style=\"gap:22px\"><i data-icon=\"lucide:bath\" data-size=\"80\" class=\"g\"></i><div style=\"font-size:50px;text-align:left\">Higiene</div></div><div class=\"big2\" style=\"font-size:84px;white-space:nowrap\">150 €</div></div><div class=\"card row\" data-in=\"2.8\" data-a=\"up\" data-sfx=\"pop\" style=\"width:820px;padding:26px 40px;justify-content:space-between\"><div class=\"row\" style=\"gap:22px\"><i data-icon=\"lucide:paw-print\" data-size=\"80\" class=\"g\"></i><div style=\"font-size:50px;text-align:left\">Correa, cama, juguetes</div></div><div class=\"big2\" style=\"font-size:84px;white-space:nowrap\">100 €</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Cifras aproximadas al año. Real Sociedad Canina de España (RSCE), vía Infobae (29/05/2026): unos 1.205 € al año.</div></div>"
+  },
+  {
+   "voz": "Total: unos mil doscientos euros al año. Cien al mes.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Total al año</div><div data-in=\"0.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\">1.205 €</div></div><div class=\"chip\" data-in=\"1.8\" data-a=\"pop\" data-sfx=\"pop\" style=\"font-size:56px;margin-top:20px\">≈ 100 € al mes</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Real Sociedad Canina de España (RSCE), vía Infobae (29/05/2026): unos 1.205 € al año.</div></div>"
+  },
+  {
+   "voz": "¿Y cuánto vive? Unos catorce años.",
+   "trans": "zoom",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">14 AÑOS</div><div class=\"col center\"><h1 data-in=\"0\" data-a=\"fade\" style=\"font-size:96px;white-space:nowrap\">¿Cuánto vive?</h1><div class=\"row\" style=\"gap:30px;justify-content:center\"><div class=\"big2 m\" style=\"font-size:130px;white-space:nowrap\" data-in=\"0.6\" data-a=\"left\">1.205 €</div><div class=\"big2 g\" style=\"font-size:150px;white-space:nowrap\" data-in=\"1.2\" data-a=\"stamp\" data-sfx=\"impact\">×14</div></div><div class=\"big2 g\" style=\"font-size:210px;white-space:nowrap\" data-in=\"1.9\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"16870\" data-suf=\" €\" data-sfx=\"tick\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Vida estimada de 14 años (depende de la raza y el tamaño). Cálculo propio.</div></div>"
+  },
+  {
+   "voz": "Ojo, sin contar urgencias. Un perro es para catorce Navidades.",
+   "trans": "slide",
+   "html": "<div class=\"col center\"><div class=\"row\" data-in=\"0\" data-a=\"left\" style=\"gap:20px;justify-content:center\"><i data-icon=\"lucide:siren\" data-size=\"100\" class=\"g\"></i><h2 style=\"margin:0;font-size:72px;white-space:nowrap\">Sin contar urgencias</h2></div><i data-icon=\"lucide:gift\" data-size=\"170\" class=\"w\" data-in=\"1.4\" data-a=\"pop\" data-sfx=\"pop\" style=\"margin-top:40px\"></i><h1 data-in=\"1.8\" data-a=\"words\" style=\"font-size:100px\">Un perro es para <span class=\"g\">14 Navidades</span></h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Tampoco incluye el primer año (chip, vacunas, esterilización) ni guarderías en vacaciones.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien quiere regalar un perro.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien quiere regalar un perro</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cifras aproximadas: cada perro es distinto. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
