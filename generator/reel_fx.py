@@ -418,13 +418,17 @@ def scene_attrs(sc):
     return f' data-trans="{sc["trans"]}"' if sc.get("trans") else ""
 
 def _syl(w):
+    core = re.sub(r"[^\wÁÉÍÓÚÑÜáéíóúñü&]", "", w)
+    if len(core) >= 2 and core.isupper():          # siglas en los subtítulos (ITV, IRPF): una sílaba por letra
+        return len(core)
     return max(1, len(re.findall(r"[aeiouáéíóúü]+", w.lower())))
 
 def subs_timing(scenes, voice_durs, lead):
-    """Reparte cada palabra de "voz" en el tiempo de su clip, en proporción a sus sílabas (y pausas en la puntuación)."""
+    """Si la escena tiene "texto", los subtítulos muestran ese texto (grafía normal) en lugar de la grafía fonética de "voz". Reparte cada palabra de "voz" en el tiempo de su clip, en proporción a sus sílabas (y pausas en la puntuación)."""
     out = []
     for sc, vd in zip(scenes, voice_durs):
-        words = (sc.get("voz") or "").split()
+        # "texto": lo que se lee en los subtítulos cuando la voz usa una grafía fonética (p. ej. voz "i te uve", texto "ITV")
+        words = (sc.get("texto") or sc.get("voz") or "").split()
         if not words or not vd:
             out.append([]); continue
         wts = [_syl(w) + (1.2 if w[-1] in ".?!" else 0.5 if w[-1] in ",:;…" else 0) for w in words]
