@@ -1,0 +1,127 @@
+{
+ "slug": "csf-75_reel-reto-100-sobres-5050",
+ "music_seed": 75,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "escenas3d": {
+  "script": "generator/escenas3d/csf-75_reel-reto-100-sobres-5050.py",
+  "tomas": {
+   "sobres": 150,
+   "ola": 120,
+   "parejas": 180
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 28,
+  "trozo": 25,
+  "polyhaven": {
+   "hdri": [
+    "brown_photostudio_02",
+    "studio_small_09",
+    "photo_studio_loft_hall",
+    "small_empty_room_3"
+   ],
+   "tex_madera": [
+    "dark_wooden_planks",
+    "wood_table_001",
+    "rosewood_veneer1",
+    "wood_table_worn"
+   ]
+  }
+ },
+ "plan": {
+  "formato": "Haz la cuenta + reto (lo que funcionó en csf-65: un reto positivo y accionable, de lo pequeño a lo grande, que se propone a alguien para enero). Prueba de calidad con tomas 3D de Blender (sobres de verdad sobre una mesa) detrás del texto.",
+  "idea": "El reto viral de los 100 sobres: sobres numerados del 1 al 100; cada día sacas uno al azar y metes esos euros. Total 1+2+…+100 = 5.050 € (la suma de Gauss: 50 parejas de 101). Giro honesto: en 100 días son 50,50 € al día, unos 1.537 € al mes, más que el salario mínimo neto de 2027 (1.188 €). Truco: repartirlo en un año (13,84 € al día).",
+  "por_que_se_comparte": "Es diciembre: retos de ahorro para enero ('¿lo hacemos?'). La anécdota de Gauss es un dato curioso que se cuenta, y el giro (más que un salario mínimo) da para discutir.",
+  "palabra_clave": "Reto de los 100 sobres",
+  "ganchos": [
+   "Cien sobres. Cinco mil cincuenta euros. (claridad 5, curiosidad 5, relevancia 5, concreción 5)",
+   "El reto de ahorro que arrasa en TikTok tiene una trampa. (4, 5, 4, 2)",
+   "Gauss sumó del uno al cien en segundos. Ahora es un reto de ahorro. (3, 5, 3, 3)"
+  ],
+  "gancho": "Cien sobres. Cinco mil cincuenta euros. Es el reto de ahorro que arrasa.",
+  "bucle": "¿Por qué 5.050? → la suma de Gauss (respuesta al ~40 %) → pero ojo: en 100 días es más que un salario mínimo → el truco del año. El CTA de enero vuelve a 'el reto que arrasa'.",
+  "re_ganchos": [
+   "~4 s: cada día un sobre",
+   "~9 s: Haz la cuenta como Gauss",
+   "~17 s: Pero ojo",
+   "~23 s: El truco"
+  ],
+  "recompensa": "50 parejas de 101 = 5.050 €; y repartido en un año, unos 14 € al día.",
+  "cta": "Envíaselo a quien empieza a ahorrar en enero.",
+  "skills": "Blender (bpy 5.3) con blender-lighting-lookdev (key/fill/rim, 85 mm, f/1,4-2,8), blender-time-of-day (luz cálida de tarde 3.000-4.100 K frente a relleno frío 7.800 K), blender-pbr-materials (papel kraft, madera PBR), blender-rendering (Cycles, AgX Punchy, OIDN), blender-animation (claves con easing), Poly Haven (HDRI y madera CC0); gsap/hyperframes (type, wheel, punch), earshot (escucha)."
+ },
+ "scenes": [
+  {
+   "voz": "Cien sobres. Cinco mil cincuenta euros. Es el reto de ahorro que arrasa.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"3d/sobres.mp4\", \"dim\": 0.32, \"zoom\": 1.06}'></div><div class=\"col center\" style=\"margin-top:-260px\"><div class=\"tag g\" style=\"font-size:38px\">RETO DE LOS 100 SOBRES</div><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.6)\">5.050 €</div><h1 class=\"condensed\" style=\"font-size:120px;text-shadow:0 8px 40px rgba(0,0,0,.7)\">con 100 sobres</h1></div>"
+  },
+  {
+   "voz": "Cada sobre lleva un número, del uno al cien. Cada día sacas uno y metes esos euros.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"3d/ola.mp4\", \"dim\": 0.28}'></div><div class=\"col\" style=\"gap:22px;margin-top:-420px;align-items:flex-start\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"left\" style=\"font-size:116px\">Cada día,<br><span class=\"g\">un sobre</span></h1><div class=\"tag \" data-in=\"1.2\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.28\" data-a=\"type\" data-sfx=\"type\">sobre 1 &nbsp;→ 1 €</span></div><div class=\"tag \" data-in=\"1.8\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.88\" data-a=\"type\" data-sfx=\"type\">sobre 2 &nbsp;→ 2 €</span></div><div class=\"tag \" data-in=\"2.4\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"2.48\" data-a=\"type\" data-sfx=\"type\">sobre 37 → 37 €</span></div><div class=\"tag g\" data-in=\"3.0\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"3.08\" data-a=\"type\" data-sfx=\"type\">sobre 100 → 100 €</span></div></div>"
+  },
+  {
+   "voz": "¿Por qué cinco mil cincuenta? Haz la cuenta como Gauss.",
+   "trans": "cut",
+   "html": "<div class=\"bgword\">GAUSS</div><div class=\"col center\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\">Haz la cuenta</div><h1 class=\"condensed\" data-in=\"0.15\" data-a=\"type\" style=\"font-size:104px;white-space:nowrap\">1+2+3+…+100</h1><div data-in=\"1.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:260px\">= ?</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Carl Friedrich Gauss, según la anécdota clásica, la resolvió de niño en segundos.</div></div>"
+  },
+  {
+   "voz": "Uno más cien, ciento uno. Dos más noventa y nueve, ciento uno. Cincuenta parejas: cinco mil cincuenta.",
+   "trans": "zoom",
+   "html": "<div data-video='{\"src\": \"3d/parejas.mp4\", \"dim\": 0.22}'></div><div class=\"col center\" style=\"gap:20px;margin-top:-470px\"><div class=\"tag \" data-in=\"0.35\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"0.43\" data-a=\"type\" data-sfx=\"type\">1 + 100 = 101</span></div><div class=\"tag \" data-in=\"1.75\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.83\" data-a=\"type\" data-sfx=\"type\">2 + 99 = 101</span></div><div class=\"tag \" data-in=\"2.6\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"2.68\" data-a=\"type\" data-sfx=\"type\">3 + 98 = 101 …</span></div><h1 class=\"condensed\" data-in=\"3.4\" data-a=\"stamp\" data-sfx=\"impact\" style=\"font-size:120px;margin-top:10px;text-shadow:0 8px 40px rgba(0,0,0,.8)\">50 × 101</h1><div class=\"big2 g\" data-in=\"4.3\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"5050\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:200px;text-shadow:0 10px 60px rgba(0,0,0,.7)\"></div></div>"
+  },
+  {
+   "voz": "Pero ojo. En cien días son más de mil quinientos euros al mes.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">OJO</div><h2 data-in=\"0.6\" data-a=\"up\" style=\"font-size:80px\">En 100 días</h2><div class=\"big2 g\" data-in=\"1.0\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"1537\" data-suf=\" €\" data-sfx=\"tick\" style=\"font-size:230px\"></div><h2 data-in=\"2.0\" data-a=\"up\" style=\"font-size:80px\">al mes</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">5.050 € / 100 días = 50,50 € al día ≈ 1.537 € al mes (30,44 días). Cálculo propio.</div></div>"
+  },
+  {
+   "voz": "Más que un salario mínimo entero.",
+   "trans": "slide",
+   "html": "<div class=\"bgword\">SMI</div><div class=\"col center\"><div data-chart='{\"type\":\"bar\",\"data\":[1537,1188],\"labels\":[\"Reto (100 días)\",\"SMI neto 2027\"],\"unit\":\" €\",\"colors\":[\"#F4C542\",\"#5E5E5A\"],\"in\":0.1,\"d\":0.7,\"sfx\":\"riser\",\"h\":620}'></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">SMI 2027: 1.286 € brutos (La Moncloa, 17/11/2026); neto ≈ 1.188 € al mes (cálculo propio, csf-73).</div></div>"
+  },
+  {
+   "voz": "El truco: repártelo en un año. Unos catorce euros al día.",
+   "trans": "zoom",
+   "html": "<div data-video='{\"src\": \"3d/sobres.mp4\", \"dim\": 0.4, \"desde\": 2.0, \"velocidad\": 0.6}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">EL TRUCO</div><h1 class=\"condensed\" data-in=\"0.4\" data-a=\"words\" style=\"font-size:120px\">en <span class=\"g\">365</span> días</h1><div data-in=\"1.7\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.7)\">≈14 €</div></div><h2 data-in=\"2.1\" data-a=\"up\" style=\"font-size:76px\">al día</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">5.050 € / 365 = 13,84 € al día. Sin productos ni promesas: el dinero en los sobres no genera intereses.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien empieza a ahorrar en enero.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien empieza a ahorrar en enero</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Escenas 3D: Capital Sin Filtros con Blender; recursos de Poly Haven (CC0). Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}

@@ -76,6 +76,15 @@ EXTRA_CSS = """
 .photo{position:relative;border-radius:28px;overflow:hidden;background:#151514}
 .photo img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 40%}
 .photo .cr{position:absolute;left:0;right:0;bottom:0;padding:60px 28px 18px;font-size:24px;color:#CFCFCA;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.vseq{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.vseq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vseq .vdim{position:absolute;inset:0}
+.tag{display:inline-block;font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:34px;font-weight:600;letter-spacing:.02em;color:#F5F5F2;background:rgba(10,10,10,.72);border:1.5px solid rgba(245,245,242,.18);padding:10px 18px;border-radius:8px}
+.tag.g{color:#0A0A0A;background:#F4C542;border-color:#F4C542}
+.seg{position:absolute;top:96px;left:90px;right:90px;display:flex;gap:10px;z-index:3}
+.seg i{flex:1;height:8px;border-radius:4px;background:rgba(245,245,242,.22)}
+.seg i.on{background:#F4C542}
+.condensed{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
 .big2{font-size:132px;font-weight:800;letter-spacing:-.045em;line-height:1}
 #bgfx{position:absolute;inset:-200px;pointer-events:none;opacity:.5}
 #bgfx.grid{background-image:linear-gradient(rgba(245,245,242,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(245,245,242,.045) 2px,transparent 2px);background-size:120px 120px}
@@ -100,7 +109,7 @@ body.subs-kar.has-subs .scene{padding-bottom:820px}
 .wheel .wd>span{display:flex;flex-direction:column}
 .wheel .wd>span>i{font-style:normal;height:1em;display:block;text-align:center}
 .bgword{position:absolute;left:-40px;top:50%;font-size:420px;font-weight:900;letter-spacing:-.06em;line-height:.9;white-space:nowrap;color:rgba(245,245,242,.045);pointer-events:none;z-index:0}
-.scene>*:not(.bgword){position:relative;z-index:1}
+.scene>*:not(.bgword):not(.vseq){position:relative;z-index:1}
 #flash{position:absolute;inset:0;background:#F5F5F2;opacity:0;pointer-events:none;z-index:50;mix-blend-mode:screen}
 #grain{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.10;mix-blend-mode:overlay}
 """
@@ -197,6 +206,17 @@ window.__timelines = window.__timelines || {};
     const fx = document.getElementById('flash'); if (fx) fx.style.opacity = fl;
     const gr = document.getElementById('grain'); if (gr) { const sd = Math.floor(g * 12) % 97; gr.querySelector('feTurbulence').setAttribute('seed', sd); }
     const tl = window.__timelines['s' + idx]; if (tl) tl.seek(t, false);
+    // vídeo de fondo (data-video): fotograma determinista y esperar a que la imagen esté decodificada
+    const waits = [];
+    for (const v of s.querySelectorAll('.vseq')) {
+      const n = +v.dataset.n || 1, st = +v.dataset.vin, vel = +v.dataset.vel || 1, d = +v.dataset.d || 0;
+      let f = Math.floor((Math.max(0, t - st) * vel + (+v.dataset.off || 0)) * 30);
+      f = +v.dataset.loop ? (f % n) : Math.min(n - 1, f);
+      const img = v.querySelector('img'), src = v.dataset.dir + String(f + 1).padStart(4, '0') + '.jpg';
+      if (!img.src.endsWith(src)) { img.src = src; waits.push(img.decode().catch(() => {})); }
+      v.style.opacity = d > 0 ? Math.max(0, Math.min(1, (t - st) / d)) : (t >= st ? 1 : 0);
+      const z = +v.dataset.zoom || 1; img.style.transform = `scale(${1 + (z - 1) * Math.min(1, t / Math.max(0.1, dur))})`;
+    }
     const bg = document.getElementById('bgfx');
     if (bg) bg.style.transform = `translate(${(g*14)%120}px, ${(g*9)%120}px) scale(${1 + 0.02*Math.sin(g*0.6)})`;
     if (window.__subs) {
@@ -209,6 +229,7 @@ window.__timelines = window.__timelines || {};
           const pz = kar && j === cur ? Math.min(1, (t - w[1]) / 0.12) : 1; const st = kar && j === cur ? ` style="transform:scale(${1.18 - 0.1*pz})"` : '';
           return `<span class="${cls}"${st}>${w[0]}</span>`; }).join(' '); }
     }
+    return waits.length ? Promise.all(waits) : true;
   };
 })();
 """
@@ -308,6 +329,26 @@ def _photo(cfg):
     return (f'<div class="photo" data-kb style="height:{h}px" data-in="{t0:.2f}" data-d="0.5" data-a="{cfg.get("a","zoom")}" data-sfx="{sfx}">'
             f'<img src="{_html.escape(cfg["src"])}" style="object-position:{pos}">{cr}</div>')
 
+def _video(cfg):
+    """Vídeo de fondo a pantalla completa (tomas 3D de Blender u otro clip): se extraen sus fotogramas una vez
+    (posts/<slug>/.seq/<nombre>/NNNN.jpg, fuera de git) y cada fotograma del Reel muestra el que toca, de forma
+    determinista. cfg: src (relativo a posts/<slug>/), in (s), velocidad (1), dim (0-1, oscurece), pos ("50% 50%"),
+    zoom (escala final, p. ej. 1.08: acercamiento lento), loop (false), desde (s del clip donde empieza)."""
+    import subprocess
+    src = ROOT / "posts" / (CUR_SLUG or "") / cfg["src"]
+    name = pathlib.Path(cfg["src"]).stem
+    out = ROOT / "posts" / (CUR_SLUG or "") / ".seq" / name
+    if src.exists() and not (out / "0001.jpg").exists():
+        out.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
+                        "-q:v", "3", str(out / "%04d.jpg")], check=True)
+    n = len(list(out.glob("*.jpg"))) if out.exists() else 0
+    dim = float(cfg.get("dim", 0.0))
+    return (f'<div class="vseq" data-dir=".seq/{name}/" data-n="{n}" data-in="{float(cfg.get("in", 0)):.2f}" data-vin="{float(cfg.get("in", 0)):.2f}" '
+            f'data-vel="{float(cfg.get("velocidad", 1))}" data-off="{float(cfg.get("desde", 0))}" data-zoom="{float(cfg.get("zoom", 1.0))}" data-loop="{1 if cfg.get("loop") else 0}" data-a="vfade" data-d="{float(cfg.get("fade", 0.0)):.2f}">'
+            f'<img src=".seq/{name}/0001.jpg" style="object-position:{cfg.get("pos", "50% 50%")}">'
+            f'<div class="vdim" style="background:linear-gradient(180deg,rgba(10,10,10,{min(1, dim + 0.25):.2f}) 0%,rgba(10,10,10,{dim:.2f}) 38%,rgba(10,10,10,{dim:.2f}) 62%,rgba(10,10,10,{min(1, dim + 0.35):.2f}) 100%)"></div></div>')
+
 def expand(h):
     def icon(m):
         tag = m.group(0); a = {k: (v1 or v2) for k, v1, v2 in re.findall(r'([\w-]+)=(?:"([^"]*)"|\'([^\']*)\')', tag)}
@@ -317,7 +358,7 @@ def expand(h):
         rest = "".join(f' {k}="{_html.escape(v)}"' for k, v in a.items())
         return f'<span class="{cls.strip()}" style="{style}"{rest}>{_icon_svg(ref)}</span>'
     h = re.sub(r'<i\s[^>]*data-icon=[^>]*>\s*</i>', icon, h)
-    for key, fn in (("data-chart", _chart), ("data-news", _news), ("data-photo", _photo)):
+    for key, fn in (("data-chart", _chart), ("data-news", _news), ("data-photo", _photo), ("data-video", _video)):
         def rep(m, key=key, fn=fn):
             attrs = m.group(1); raw = re.search(key + r"='([^']*)'", attrs)
             cfg = json.loads(raw.group(1)); rest = attrs.replace(raw.group(0), "").strip()

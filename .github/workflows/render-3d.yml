@@ -1,0 +1,138 @@
+# Renderiza las tomas 3D de un Reel con Blender (bpy 5.3, Cycles en CPU) y Poly Haven (CC0).
+# El spec del Reel lleva "escenas3d": {"script": "generator/escenas3d/<slug>.py", "tomas": {"<toma>": <fotogramas>},
+#   "res": [720, 1280], "samples": 24, "trozo": 30, "polyhaven": {"hdri": ["id1", "id2"], "tex_madera": ["id"]}}
+# Cada toma se parte en trozos de "trozo" fotogramas que se renderizan en paralelo; al final se montan
+# posts/<slug>/3d/<toma>.mp4 (1080x1920, 30 fps) y se suben a main. Después, render-reel.yml los usa con data-video.
+name: Render 3D (Blender)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Slug del Reel (generator/specs/<slug>.json con 'escenas3d')"
+        required: true
+      tomas:
+        description: "Opcional: solo estas tomas, separadas por comas"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-3d-${{ inputs.slug }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env:
+          SLUG: ${{ inputs.slug }}
+          SOLO: ${{ inputs.tomas }}
+        run: |
+          case "$SLUG" in *[!a-z0-9_-]*|"") echo "Slug no válido"; exit 1;; esac
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          spec = json.load(open(f"generator/specs/{os.environ['SLUG']}.json"))
+          e = spec["escenas3d"]; trozo = int(e.get("trozo", 30))
+          solo = [x.strip() for x in os.environ.get("SOLO", "").split(",") if x.strip()]
+          inc = []
+          for toma, n in e["tomas"].items():
+              if solo and toma not in solo: continue
+              for a in range(1, int(n) + 1, trozo):
+                  inc.append({"toma": toma, "a": a, "b": min(int(n), a + trozo - 1)})
+          print("matrix=" + json.dumps({"include": inc}))
+          EOF
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      SLUG: ${{ inputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender como módulo de Python (bpy 5.3) y fuentes
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-inter libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6
+          python -m pip install -q bpy==5.3.0
+      - name: Caché de Poly Haven
+        uses: actions/cache@v4
+        with:
+          path: .polyhaven
+          key: polyhaven-${{ inputs.slug }}-v1
+          restore-keys: polyhaven-
+      - name: Recursos de Poly Haven (CC0)
+        continue-on-error: true
+        run: |
+          mkdir -p .polyhaven/assets
+          python3 - <<'EOF'
+          import json, os, subprocess, pathlib
+          spec = json.load(open(f"generator/specs/{os.environ['SLUG']}.json"))
+          ph = spec["escenas3d"].get("polyhaven", {})
+          out = pathlib.Path(".polyhaven/assets")
+          for nombre, ids in ph.items():
+              tipo = "hdris" if nombre.startswith("hdri") else ("models" if nombre.startswith("mod") else "textures")
+              res = "2k" if tipo == "hdris" else "2k"
+              r = subprocess.run(["python3", "tools/polyhaven.py", "primero", tipo, str(out / "_raw"), res] + ids, capture_output=True, text=True)
+              print(nombre, r.stdout.strip(), r.stderr.strip()[-300:])
+              p = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
+              if p:
+                  dst = out / (nombre + (pathlib.Path(p).suffix if pathlib.Path(p).is_file() else ""))
+                  if not dst.exists(): os.symlink(os.path.abspath(p), dst)
+          print(os.listdir(out))
+          EOF
+      - name: Renderizar ${{ matrix.toma }} ${{ matrix.a }}-${{ matrix.b }}
+        run: |
+          python3 - <<'EOF' > /tmp/cfg.sh
+          import json, os
+          e = json.load(open(f"generator/specs/{os.environ['SLUG']}.json"))["escenas3d"]
+          print(f'SCRIPT={e["script"]}'); print(f'RES="{e.get("res",[720,1280])[0]} {e.get("res",[720,1280])[1]}"'); print(f'SAMPLES={e.get("samples",24)}')
+          EOF
+          . /tmp/cfg.sh
+          python "$SCRIPT" --toma "${{ matrix.toma }}" --out "frames/${{ matrix.toma }}" --res $RES --samples $SAMPLES \
+            --frames "${{ matrix.a }}-${{ matrix.b }}" --assets .polyhaven/assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f-${{ matrix.toma }}-${{ matrix.a }}
+          path: frames/
+          retention-days: 3
+
+  montar:
+    needs: render
+    runs-on: ubuntu-24.04
+    env:
+      SLUG: ${{ inputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: arts
+          pattern: f-*
+          merge-multiple: true
+      - name: Montar los mp4
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          mkdir -p "posts/$SLUG/3d"
+          for d in arts/*/; do t=$(basename "$d")
+            ffmpeg -y -loglevel error -framerate 30 -i "$d/%04d.jpg" -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p "posts/$SLUG/3d/$t.mp4"
+            ls -la "posts/$SLUG/3d/$t.mp4"
+          done
+      - name: Commit y push a main
+        run: |
+          git config user.name "csf-bot"; git config user.email "csf-bot@users.noreply.github.com"
+          git add "posts/$SLUG/3d/"*.mp4
+          git commit -m "Tomas 3D de $SLUG renderizadas con Blender en GitHub Actions" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
