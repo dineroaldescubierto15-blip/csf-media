@@ -1,0 +1,157 @@
+{
+ "slug": "csf-76_reel-reto-centimo-667",
+ "music_seed": 76,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "escenas3d": {
+  "script": "generator/escenas3d/csf-76_reel-reto-centimo-667.py",
+  "tomas": {
+   "moneda": 150,
+   "torres": 180
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 28,
+  "trozo": 25,
+  "polyhaven": {
+   "hdri": [
+    "brown_photostudio_02",
+    "studio_small_09",
+    "photo_studio_loft_hall"
+   ],
+   "tex_madera": [
+    "dark_wooden_planks",
+    "wood_table_001",
+    "rosewood_veneer1"
+   ]
+  }
+ },
+ "plan": {
+  "formato": "Retos de ahorro 2027 (serie, para seguidores) con el ARCO MODERNO: empieza a 70 (en mitad de la historia: el día 365), pico a 90 en 5-10 s (empezaste con un céntimo), picos pequeños apilados sin clímax en medio, bucle abierto que se paga al final.",
+  "idea": "Reto del céntimo: día 1, 0,01 €; día 2, 0,02 €... día 365, 3,65 €. Total 667,95 € (2027 no es bisiesto). En enero entran 4,96 €; en diciembre 108,50 €. La mitad del dinero entra en los últimos 108 días (desde el día 258). Media: 1,83 € al día.",
+  "por_que_se_comparte": "Reto fácil de empezar en enero, cifra sorprendente desde un céntimo y un dato curioso (la mitad al final) que se cuenta; serie semanal de retos = motivo para seguir la cuenta.",
+  "palabra_clave": "Reto del céntimo",
+  "ganchos": [
+   "Día trescientos sesenta y cinco. Hoy metes tres euros con sesenta y cinco. Y ya llevas seiscientos sesenta y siete. (claridad 5, curiosidad 5, relevancia 5, concreción 5)",
+   "Un céntimo al día se convierte en seiscientos sesenta y siete euros. (5, 4, 5, 5)",
+   "El reto de ahorro que empieza con un céntimo. (4, 3, 4, 2)"
+  ],
+  "gancho": "Día trescientos sesenta y cinco. Hoy metes tres euros con sesenta y cinco. Y ya llevas seiscientos sesenta y siete.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Dentro de la historia: el último día del reto, 667 € ya en la hucha (moneda 3D cayendo)."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: empezaste con UN céntimo (slam). Bucle abierto: el truco para no abandonar, al final."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Qué es el reto: chips día 1 / día 2 / día 365."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Torres 3D por mes: enero 5 €, diciembre 108 €."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Dato curioso: la mitad entra en los últimos 108 días."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Se paga el bucle: el truco es pensar en la media, 1,83 € al día."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Serie: un reto cada semana, sigue la cuenta (seguidores)."
+   }
+  ],
+  "donde_se_aplana": "Revisado: ninguna escena de más de 4 s sin un dato o un cambio visual; escena 3 (explicación) es la más baja y por eso lleva chips que se escriben y la toma 3D sigue debajo.",
+  "recompensa": "1,83 € al día de media: menos que un café.",
+  "cta": "Un reto nuevo cada semana: sigue la cuenta.",
+  "skills": "Blender + blender-lighting-lookdev (macro 100 mm f/2, key/fill/rim), blender-pbr-materials (cobre y oro metálicos), blender-animation (caída con rebote, torres que crecen), polyhaven (madera y HDRI), gsap/hyperframes (type, wheel, slam, punch), earshot."
+ },
+ "scenes": [
+  {
+   "voz": "Día trescientos sesenta y cinco. Hoy metes tres euros con sesenta y cinco. Y ya llevas seiscientos sesenta y siete.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"3d/moneda.mp4\", \"dim\": 0.3, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-330px\"><div class=\"tag g\" style=\"font-size:40px\">DÍA 365 · +3,65 €</div><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">667,95 €</div><h1 class=\"condensed\" style=\"font-size:104px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">en la hucha</h1></div>"
+  },
+  {
+   "voz": "Y empezaste con un céntimo.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"bgword\">0,01</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px\">Empezaste con</h2><div data-in=\"0.35\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px;white-space:nowrap\">0,01 €</div></div><div class=\"tag\" data-in=\"1.0\" data-a=\"fade\">al final: el truco para no abandonar</div></div>"
+  },
+  {
+   "voz": "Es el reto del céntimo. Cada día, un céntimo más.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.45, \"velocidad\": 0.5}'></div><div class=\"col\" style=\"gap:22px;margin-top:-380px;align-items:flex-start\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"left\" style=\"font-size:112px\">El reto<br><span class=\"g\">del céntimo</span></h1><div class=\"tag \" data-in=\"0.9\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"0.98\" data-a=\"type\" data-sfx=\"type\">día 1 &nbsp;&nbsp;→ 0,01 €</span></div><div class=\"tag \" data-in=\"1.4\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.48\" data-a=\"type\" data-sfx=\"type\">día 2 &nbsp;&nbsp;→ 0,02 €</span></div><div class=\"tag g\" data-in=\"1.9\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.98\" data-a=\"type\" data-sfx=\"type\">día 365 → 3,65 €</span></div></div>"
+  },
+  {
+   "voz": "En enero metes cinco euros en total. En diciembre, ciento ocho.",
+   "trans": "zoom",
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.25, \"desde\": 1.2}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-470px\"><div class=\"tag \" data-in=\"0.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:48px\"><span data-in=\"0.38\" data-a=\"type\" data-sfx=\"type\">ENERO → 4,96 €</span></div><div class=\"tag g\" data-in=\"1.9\" data-a=\"stamp\" data-sfx=\"impact\" style=\"font-size:48px\">DICIEMBRE</div><div class=\"big2 g\" data-in=\"2.1\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"108.5\" data-dec=\"2\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:190px;text-shadow:0 10px 60px rgba(0,0,0,.75)\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Suma de cada mes de 2027 (cálculo propio). Torres a escala.</div></div>"
+  },
+  {
+   "voz": "La mitad del dinero entra en los últimos ciento ocho días.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">MITAD</div><div class=\"col center\"><div data-in=\"0.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:280px\">50 %</div></div><h2 data-in=\"0.9\" data-a=\"up\" style=\"font-size:76px\">en los últimos</h2><div class=\"big2\" data-in=\"1.3\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"108\" data-suf=\" días\" data-sfx=\"tick\" style=\"font-size:150px\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Del día 258 al 365 entran 336,42 € de 667,95 €: más de la mitad (cálculo propio).</div></div>"
+  },
+  {
+   "voz": "¿El truco? Piensa en la media. Un euro con ochenta y tres al día.",
+   "trans": "slide",
+   "html": "<div data-video='{\"src\": \"3d/moneda.mp4\", \"dim\": 0.42, \"desde\": 2.2, \"velocidad\": 0.5}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">EL TRUCO</div><h1 class=\"condensed\" data-in=\"0.5\" data-a=\"words\" style=\"font-size:116px\">piensa en <span class=\"g\">la media</span></h1><div class=\"big2 g\" data-in=\"1.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"1.83\" data-dec=\"2\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:230px;text-shadow:0 10px 60px rgba(0,0,0,.75)\"></div><h2 data-in=\"2.4\" data-a=\"up\" style=\"font-size:72px\">al día</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">667,95 € / 365 días = 1,83 €. El dinero en una hucha no genera intereses.</div></div>"
+  },
+  {
+   "voz": "Un reto nuevo cada semana: sigue la cuenta.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">RETOS DE AHORRO 2027</div><div class=\"row\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:user-plus\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Un reto nuevo cada semana</h2></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Escenas 3D: Capital Sin Filtros con Blender; recursos de Poly Haven (CC0). Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
