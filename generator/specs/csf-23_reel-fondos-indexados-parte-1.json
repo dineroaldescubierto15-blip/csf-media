@@ -6,60 +6,63 @@
  "grano": true,
  "fondo": "none",
  "plan": {
-  "formato": "Serie 'Fondos indexados' (parte 1/2, prioridad 2) con el ARCO MODERNO.",
-  "idea": "Un fondo que no intenta ganar a nadie (el indexado) quedó por delante del 97 % de los fondos activos de bolsa en Europa a 10 años (SPIVA Europe, cierre de 2025). Por qué: copia el índice y cobra poco. Ejemplo: 10.000 € a 30 años al 6 % bruto: con 1,8 % de comisión ≈ 34.358 €; con 0,2 % ≈ 54.271 €.",
-  "gancho": "Un fondo que no intenta ganar a nadie le ganó al noventa y siete por ciento de los profesionales.",
+  "formato": "Serie Fondos indexados 1/2 con el ARCO MODERNO. Visual: curvas 3D luminosas sobre suelo negro (comun_curva).",
+  "idea": "El 97 % de los fondos activos de bolsa en Europa quedó por debajo de su índice a 10 años (SPIVA Europe, cierre de 2025). El fondo indexado copia el índice y cobra poco: 10.000 € a 30 años al 6 % bruto → 54.271 € con 0,2 % de comisión frente a 34.358 € con 1,8 %.",
+  "gancho": "Noventa y siete de cada cien fondos de bolsa lo hacen peor que un fondo que no elige nada.",
   "arco": [
    {
     "escena": 1,
     "nivel": 70,
-    "que": "Resultado primero: el fondo que no compite gana al 97 %."
+    "que": "Resultado primero: 97 de 100 pierden contra el índice."
    },
    {
     "escena": 2,
     "nivel": 90,
-    "que": "Contraste: los profesionales eligen acciones; el indexado no elige nada."
+    "que": "Contraste claro: profesionales eligiendo vs un fondo que copia."
    },
    {
     "escena": 3,
     "nivel": "pico",
-    "que": "Qué hace: copia el índice entero."
+    "que": "Qué es un fondo indexado (definición en una frase)."
    },
    {
     "escena": 4,
     "nivel": "pico",
-    "que": "Por qué gana: la comisión. Torres 3D 34.000 € vs 54.000 €."
+    "que": "Por qué gana: la comisión (curvas 3D 54.271 € vs 34.358 €)."
    },
    {
     "escena": 5,
     "nivel": "pico",
-    "que": "Ojo: si la bolsa cae, cae con ella."
+    "que": "Ojo: también cae si cae la bolsa."
    },
    {
     "escena": 6,
     "nivel": "cierre",
-    "que": "Bucle: parte dos (dónde y cuánto cuesta). Seguir."
+    "que": "Parte 2: dónde contratarlo. Seguir."
    }
   ],
-  "bucle": "Escena 2 promete 'el porqué, en veinte segundos'; se paga en la 4 (comisión). El cierre abre la parte 2.",
-  "donde_se_aplana": "La escena 3 (definición) es la más baja: chips que se escriben y torres 3D debajo.",
+  "bucle": "Escena 2 promete 'por un motivo muy simple'; se paga en la 4.",
+  "donde_se_aplana": "Escena 3 (definición) va con chips que se escriben y la curva 3D detrás.",
+  "claridad": "Se nombra siempre al sujeto ('el fondo indexado'), sin pronombres ambiguos.",
   "cta": "Parte dos en el perfil: sigue la cuenta.",
-  "skills": "comun_torres (Blender + polyhaven), wheel, slam, type."
+  "skills": "comun_curva (Blender), type, wheel, slam.",
+  "visual": "3D curvas luminosas"
  },
  "scenes": [
   {
-   "voz": "Un fondo que no intenta ganar a nadie le ganó al noventa y siete por ciento de los profesionales.",
+   "voz": "Noventa y siete de cada cien fondos de bolsa lo hacen peor que un fondo que no elige nada.",
+   "html": "<div data-video='{\"src\": \"3d/curva.mp4\", \"dim\": 0.45, \"desde\": 4.0, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" style=\"font-size:38px\">FONDOS INDEXADOS · 1/2</div><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">97 de 100</div><h1 class=\"condensed\" style=\"font-size:92px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">pierden contra<br>el índice</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">S&amp;P Dow Jones Indices, SPIVA Europe, cierre de 2025: 97 % de los fondos activos de bolsa por debajo de su índice a 10 años.</div></div>",
    "sfx": [
     {
      "t": 0.02,
      "s": "boom",
      "v": 0.9
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.4, \"desde\": 4.2, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" style=\"font-size:38px\">FONDOS INDEXADOS · 1/2</div><div class=\"big2 g\" style=\"font-size:280px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">97 %</div><h1 class=\"condensed\" style=\"font-size:96px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">de profesionales,<br>por detrás</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">S&amp;P Dow Jones Indices, SPIVA Europe Scorecard, cierre de 2025: 97 % de los fondos activos de renta variable por debajo de su índice a 10 años.</div></div>"
+   ]
   },
   {
-   "voz": "Ellos eligen acciones. Él no elige nada. Y gana por un motivo muy simple.",
+   "voz": "Los profesionales eligen acciones. El fondo indexado no elige: copia. Y gana por un motivo muy simple.",
+   "html": "<div class=\"col center\"><div class=\"row\" style=\"gap:50px;justify-content:center\"><div class=\"col center\" data-in=\"0.1\" data-a=\"up\"><i data-icon=\"lucide:user-search\" data-size=\"150\" class=\"w\"></i><h2 style=\"font-size:58px\">eligen</h2></div><div class=\"big2 m\" data-in=\"1.0\" data-a=\"pop\" style=\"font-size:120px\">vs</div><div class=\"col center\" data-in=\"1.6\" data-a=\"up\"><i data-icon=\"lucide:copy\" data-size=\"150\" class=\"g\"></i><h2 style=\"font-size:58px\" class=\"g\">copia</h2></div></div><div class=\"tag\" data-in=\"3.0\" data-a=\"fade\">el motivo, en 15 segundos</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -67,11 +70,11 @@
      "s": "aire",
      "v": 0.6
     }
-   ],
-   "html": "<div class=\"bgword\">NADA</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"left\" style=\"font-size:84px\">Ellos eligen acciones</h2><div data-in=\"1.0\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"right\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:190px;white-space:nowrap\">Él, nada</div></div><div class=\"tag\" data-in=\"2.2\" data-a=\"fade\">el motivo, en 20 segundos</div></div>"
+   ]
   },
   {
-   "voz": "Copia un índice entero. Cientos de empresas a la vez.",
+   "voz": "Un fondo indexado compra todo el índice. Por ejemplo, las quinientas empresas del S&P quinientos.",
+   "html": "<div data-video='{\"src\": \"3d/curva.mp4\", \"dim\": 0.55, \"velocidad\": 0.5}'></div><div class=\"col\" style=\"gap:22px;margin-top:-380px;align-items:flex-start\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"left\" style=\"font-size:108px\">Compra<br><span class=\"g\">todo el índice</span></h1><div class=\"tag \" data-in=\"0.9\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"0.98\" data-a=\"type\" data-sfx=\"type\">S&amp;P 500 → 500 empresas</span></div><div class=\"tag g\" data-in=\"1.6\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.68\" data-a=\"type\" data-sfx=\"type\">sin elegir → sin apostar</span></div></div>",
    "trans": "whip",
    "sfx": [
     {
@@ -79,16 +82,16 @@
      "s": "swipe",
      "v": 0.6
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.5, \"velocidad\": 0.6}'></div><div class=\"col\" style=\"gap:22px;margin-top:-380px;align-items:flex-start\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"left\" style=\"font-size:112px\">Copia<br><span class=\"g\">el índice</span></h1><div class=\"tag \" data-in=\"0.6\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"0.68\" data-a=\"type\" data-sfx=\"type\">S&amp;P 500 → 500 empresas</span></div><div class=\"tag \" data-in=\"1.1\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.18\" data-a=\"type\" data-sfx=\"type\">MSCI World → ~1.400</span></div><div class=\"tag g\" data-in=\"1.6\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.68\" data-a=\"type\" data-sfx=\"type\">sin elegir → sin apostar</span></div></div>"
+   ]
   },
   {
-   "voz": "¿El motivo? Cobra menos. Diez mil euros, treinta años: treinta y cuatro mil frente a cincuenta y cuatro mil.",
-   "trans": "zoom",
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.25, \"desde\": 1.0}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-470px\"><div class=\"tag \" data-in=\"0.9\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:44px\"><span data-in=\"0.98\" data-a=\"type\" data-sfx=\"type\">comisión 1,8 % → 34.358 €</span></div><div class=\"tag g\" data-in=\"3.2\" data-a=\"stamp\" data-sfx=\"impact\" style=\"font-size:44px\">comisión 0,2 %</div><div class=\"big2 g\" data-in=\"3.4\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"54271\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:180px;text-shadow:0 10px 60px rgba(0,0,0,.75)\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Cálculo propio: 6 % bruto anual menos la comisión, 30 años, sin impuestos ni inflación. Ejemplo ilustrativo.</div></div>"
+   "voz": "¿El motivo? Cobra menos. Diez mil euros a treinta años: cincuenta y cuatro mil, frente a treinta y cuatro mil.",
+   "html": "<div data-video='{\"src\": \"3d/curva.mp4\", \"dim\": 0.25, \"desde\": 0.6}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-480px\"><div class=\"tag g\" data-in=\"1.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.28\" data-a=\"type\" data-sfx=\"type\">comisión 0,2 %</span></div><div class=\"big2 g\" data-in=\"2.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"54271\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:170px;text-shadow:0 10px 60px rgba(0,0,0,.75)\"></div><div class=\"tag \" data-in=\"3.8\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:42px\"><span data-in=\"3.88\" data-a=\"type\" data-sfx=\"type\">comisión 1,8 % → 34.358 €</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Cálculo propio: 10.000 € a 30 años con un 6 % bruto anual menos la comisión, sin impuestos ni inflación. Ejemplo ilustrativo.</div></div>",
+   "trans": "zoom"
   },
   {
-   "voz": "Ojo. Indexado no es sin riesgo. Si la bolsa cae, cae contigo.",
+   "voz": "Ojo. Que copie la bolsa no quita el riesgo. Si la bolsa cae, el fondo cae.",
+   "html": "<div class=\"bgword\">RIESGO</div><div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">OJO</div><div data-in=\"0.6\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><i data-icon=\"lucide:trending-down\" data-size=\"230\" class=\"g\"></i></div><h1 class=\"condensed\" data-in=\"1.4\" data-a=\"words\" style=\"font-size:110px\">cae la bolsa,<br>cae <span class=\"g\">el fondo</span></h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Rentabilidades pasadas no garantizan las futuras.</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -96,11 +99,11 @@
      "s": "scratch",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">OJO</div><div data-in=\"0.5\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2\" style=\"font-size:150px;white-space:nowrap\">≠ sin <span class=\"g\">riesgo</span></div></div><i data-icon=\"lucide:trending-down\" data-size=\"140\" class=\"g\" data-in=\"1.4\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Rentabilidades pasadas no garantizan las futuras. Puedes perder parte de lo invertido.</div></div>"
+   ]
   },
   {
-   "voz": "Parte dos: dónde y cuánto cuesta. Sigue la cuenta.",
+   "voz": "En la parte dos, dónde se contrata. Sigue la cuenta.",
+   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">FONDOS INDEXADOS · 2/2</div><div class=\"row\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:user-plus\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Parte dos en el perfil</h2></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
    "trans": "fade",
    "sfx": [
     {
@@ -108,14 +111,13 @@
      "s": "success",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">FONDOS INDEXADOS · 2/2</div><div class=\"row\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:user-plus\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Parte dos en el perfil</h2></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+   ]
   }
  ],
  "escenas3d": {
-  "script": "generator/escenas3d/comun_torres.py",
+  "script": "generator/escenas3d/comun_curva.py",
   "tomas": {
-   "torres": 150
+   "curva": 150
   },
   "res": [
    720,
@@ -123,31 +125,49 @@
   ],
   "samples": 24,
   "trozo": 30,
-  "polyhaven": {
-   "hdri": [
-    "brown_photostudio_02",
-    "studio_small_09",
-    "photo_studio_loft_hall"
+  "curva": {
+   "series": [
+    [
+     10000,
+     11843,
+     14025,
+     16610,
+     19671,
+     23296,
+     27589,
+     32674,
+     38695,
+     45826,
+     54271
+    ],
+    [
+     10000,
+     11314,
+     12800,
+     14481,
+     16384,
+     18536,
+     20971,
+     23726,
+     26843,
+     30369,
+     34358
+    ]
    ],
-   "tex_madera": [
-    "dark_wooden_planks",
-    "wood_table_001",
-    "rosewood_veneer1"
-   ]
-  },
-  "torres": {
-   "valores": [
-    34358,
-    54271
+   "colores": [
+    "oro",
+    "gris"
    ],
    "etiquetas": [
-    "1,8 %",
-    "0,2 %"
-   ],
-   "oro": [
-    1
-   ],
-   "max_monedas": 60
+    "0,2 %",
+    "1,8 %"
+   ]
+  },
+  "polyhaven": {
+   "hdri": [
+    "studio_small_09",
+    "brown_photostudio_02"
+   ]
   }
  }
 }

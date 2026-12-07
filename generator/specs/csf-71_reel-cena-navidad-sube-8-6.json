@@ -4,41 +4,41 @@
  "subtitulos": "karaoke",
  "ritmo": true,
  "grano": true,
- "fondo": "none",
+ "fondo": "grid",
  "plan": {
-  "formato": "Actualidad explicada con el ARCO MODERNO.",
-  "idea": "OCU (03/12/2026): alimentos frescos navideños +8,6 % interanual, la mayor subida desde 2018 (5,2 % en 2024; 5,1 % en 2025), más del doble que el IPC adelantado de noviembre (4,1 %, INE 27/11/2026). Pularda +72 %, almejas +27 %; bajan besugo (−27 %) y ostras (−20 %). Consejo OCU: comprar el marisco ya y congelarlo.",
-  "gancho": "Tu cena de Nochebuena ya es un ocho coma seis por ciento más cara. Y hay un plato que sube un setenta y dos.",
+  "formato": "Actualidad explicada con el ARCO MODERNO. Visual: foto real de una cena navideña (Unsplash) + titular + gráfico. Sin 3D.",
+  "idea": "OCU (03/12/2026): alimentos frescos navideños +8,6 % interanual, mayor subida desde 2018 (5,2 % en 2024; 5,1 % en 2025), más del doble que el IPC adelantado de noviembre (4,1 %, INE 27/11). Pularda +72 %; besugo −27 %. Consejo: comprar el marisco ya y congelarlo.",
+  "gancho": "La cena de Nochebuena te va a salir un ocho coma seis por ciento más cara.",
   "arco": [
    {
     "escena": 1,
     "nivel": 70,
-    "que": "En mitad del problema: Nochebuena +8,6 %."
+    "que": "En mitad del problema: Nochebuena +8,6 % (foto de cena)."
    },
    {
     "escena": 2,
     "nivel": 90,
-    "que": "Choque: un plato +72 % (pularda)."
+    "que": "Choque: la pularda +72 %."
    },
    {
     "escena": 3,
     "nivel": "pico",
-    "que": "Mayor subida desde 2018 (torres 3D 2024-2025-2026)."
+    "que": "Mayor subida desde 2018 (chips por año)."
    },
    {
     "escena": 4,
     "nivel": "pico",
-    "que": "Doble que la inflación."
+    "que": "Más del doble que el IPC (barras)."
    },
    {
     "escena": 5,
     "nivel": "pico",
-    "que": "Giro: lo que baja (besugo −27 %)."
+    "que": "Giro: el besugo baja un 27 %."
    },
    {
     "escena": 6,
     "nivel": "pico",
-    "que": "Bucle pagado: el truco de la OCU, congelar."
+    "que": "Bucle pagado: el truco de la OCU."
    },
    {
     "escena": 7,
@@ -47,24 +47,27 @@
    }
   ],
   "bucle": "Escena 2: 'y al final, cómo pagar menos'; se paga en la 6.",
-  "donde_se_aplana": "Escena 4 corta con golpe.",
-  "cta": "Envíaselo a quien prepara la cena de Nochebuena.",
-  "skills": "comun_torres (subidas por año), punch, wheel, data-news."
+  "donde_se_aplana": "Escena 3 corta con chips.",
+  "claridad": "Se explica qué es la pularda ('un pollo cebado de Navidad') y qué es el IPC ('los precios en general').",
+  "cta": "Envíaselo a quien prepara la cena.",
+  "skills": "tools/assets.py (Unsplash), data-photo, data-chart, punch, words.",
+  "visual": "Foto real (cena) + barras"
  },
  "scenes": [
   {
-   "voz": "Tu cena de Nochebuena ya es un ocho coma seis por ciento más cara.",
+   "voz": "La cena de Nochebuena te va a salir un ocho coma seis por ciento más cara.",
+   "html": "<div data-photo='{\"src\": \"assets/cena.jpg\", \"credito\": \"auto\", \"h\": 1100, \"pos\": \"50% 50%\", \"a\": \"zoom\", \"in\": 0.0}'></div><div class=\"col center\" style=\"position:absolute;left:90px;right:90px;top:330px\"><div class=\"tag g\" style=\"font-size:38px\">NOCHEBUENA 2026</div><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">+8,6 %</div><h1 class=\"condensed\" style=\"font-size:96px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">más cara</h1></div><div class=\"src\" data-in=\"0\" data-a=\"fade\">Observatorio de precios de Navidad de la OCU, 1.ª toma (03/12/2026): 17 alimentos frescos en 7 ciudades frente a hace un año.</div>",
    "sfx": [
     {
      "t": 0.02,
      "s": "boom",
      "v": 0.9
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.4, \"desde\": 4.2, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" style=\"font-size:38px\">NOCHEBUENA 2026</div><div class=\"big2 g\" style=\"font-size:270px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">+8,6 %</div><h1 class=\"condensed\" style=\"font-size:100px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">más cara</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">Observatorio de precios de Navidad de la OCU, 1.ª toma (03/12/2026): 17 alimentos frescos en 7 ciudades frente a hace un año.</div></div>"
+   ]
   },
   {
-   "voz": "Y un plato sube un setenta y dos. Al final, cómo pagar menos.",
+   "voz": "Y la pularda, un pollo cebado de Navidad, sube un setenta y dos. Al final, cómo pagar menos.",
+   "html": "<div class=\"bgword\">PULARDA</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:76px\">la pularda</h2><div data-in=\"0.5\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:270px;white-space:nowrap\">+72 %</div></div><div class=\"tag\" data-in=\"3.2\" data-a=\"fade\">al final: cómo pagar menos</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">OCU, 03/12/2026. Pularda: pollo hembra cebado, típico en Navidad.</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -72,11 +75,11 @@
      "s": "aire",
      "v": 0.6
     }
-   ],
-   "html": "<div class=\"bgword\">PULARDA</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px\">la pularda</h2><div data-in=\"0.5\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:280px;white-space:nowrap\">+72 %</div></div><div class=\"tag\" data-in=\"2.0\" data-a=\"fade\">al final: cómo pagar menos</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">OCU, 03/12/2026. Pularda: pollo hembra cebado, típico en Navidad.</div></div>"
+   ]
   },
   {
    "voz": "Es la mayor subida desde dos mil dieciocho.",
+   "html": "<div class=\"col center\" style=\"gap:16px\"><div class=\"tag \" data-in=\"0.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:50px\"><span data-in=\"0.28\" data-a=\"type\" data-sfx=\"type\">2024 → +5,2 %</span></div><div class=\"tag \" data-in=\"0.7\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:50px\"><span data-in=\"0.78\" data-a=\"type\" data-sfx=\"type\">2025 → +5,1 %</span></div><div class=\"tag g\" data-in=\"1.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:50px\"><span data-in=\"1.28\" data-a=\"type\" data-sfx=\"type\">2026 → +8,6 %</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Subida interanual de los alimentos frescos navideños (OCU).</div></div>",
    "trans": "whip",
    "sfx": [
     {
@@ -84,16 +87,16 @@
      "s": "swipe",
      "v": 0.6
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.3, \"velocidad\": 0.8}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-460px\"><div class=\"tag \" data-in=\"0.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"0.28\" data-a=\"type\" data-sfx=\"type\">2024 → +5,2 %</span></div><div class=\"tag \" data-in=\"0.7\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"0.78\" data-a=\"type\" data-sfx=\"type\">2025 → +5,1 %</span></div><div class=\"tag g\" data-in=\"1.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.28\" data-a=\"type\" data-sfx=\"type\">2026 → +8,6 %</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Subida interanual de los alimentos frescos navideños (OCU).</div></div>"
+   ]
   },
   {
-   "voz": "Más del doble que la inflación, que está en el cuatro coma uno.",
-   "trans": "zoom",
-   "html": "<div class=\"col center\"><div data-chart='{\"type\":\"bar\",\"data\":[8.6,4.1],\"labels\":[\"Navidad (OCU)\",\"IPC (INE)\"],\"unit\":\" %\",\"dec\":1,\"colors\":[\"#F4C542\",\"#5E5E5A\"],\"in\":0.2,\"d\":0.8,\"sfx\":\"riser\",\"h\":600}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">IPC adelantado de noviembre: 4,1 % (INE, 27/11/2026).</div></div>"
+   "voz": "Más del doble que los precios en general, que suben un cuatro coma uno.",
+   "html": "<div class=\"col center\"><div data-chart='{\"type\":\"bar\",\"data\":[8.6,4.1],\"labels\":[\"Cena de Navidad\",\"IPC (todo)\"],\"unit\":\" %\",\"dec\":1,\"colors\":[\"#F4C542\",\"#5E5E5A\"],\"in\":0.2,\"d\":0.8,\"sfx\":\"riser\",\"h\":600}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">IPC adelantado de noviembre: 4,1 % (INE, 27/11/2026).</div></div>",
+   "trans": "zoom"
   },
   {
    "voz": "Pero no todo sube. El besugo baja un veintisiete por ciento.",
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\" style=\"background:#0A0A0A\">pero no todo sube</div><i data-icon=\"lucide:fish\" data-size=\"170\" data-in=\"0.3\" data-a=\"pop\" data-sfx=\"pop\" style=\"color:#0A0A0A\"></i><div data-in=\"0.9\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2\" style=\"font-size:260px;white-space:nowrap;color:#0A0A0A\">−27 %</div></div><h2 data-in=\"1.4\" data-a=\"up\" style=\"font-size:70px;color:#0A0A0A\">el besugo</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">OCU, 03/12/2026: también bajan las ostras (−20 %).</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -101,16 +104,16 @@
      "s": "scratch",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"col center\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\">pero no todo sube</div><i data-icon=\"lucide:fish\" data-size=\"160\" class=\"w\" data-in=\"0.3\" data-a=\"pop\" data-sfx=\"pop\"></i><div data-in=\"0.9\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\">−27 %</div></div><h2 data-in=\"1.4\" data-a=\"up\" style=\"font-size:70px\">el besugo</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">OCU, 03/12/2026: también bajan las ostras (−20 %).</div></div>"
+   ]
   },
   {
    "voz": "El truco de la OCU: compra el marisco ahora y congélalo.",
-   "trans": "slide",
-   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">EL TRUCO</div><i data-icon=\"lucide:snowflake\" data-size=\"170\" class=\"g\" data-in=\"0.3\" data-a=\"spin\" data-sfx=\"pop\"></i><h1 class=\"condensed\" data-in=\"0.8\" data-a=\"words\" style=\"font-size:120px\">compra ya<br>y <span class=\"g\">congela</span></h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">La OCU repetirá la toma de precios antes de Nochebuena.</div></div>"
+   "html": "<div data-photo='{\"src\": \"assets/cena.jpg\", \"credito\": \"auto\", \"h\": 1100, \"pos\": \"20% 40%\", \"a\": \"fade\", \"in\": 0.0}'></div><div class=\"col center\" style=\"position:absolute;left:90px;right:90px;top:360px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">EL TRUCO</div><i data-icon=\"lucide:snowflake\" data-size=\"160\" class=\"g\" data-in=\"0.3\" data-a=\"spin\" data-sfx=\"pop\"></i><h1 class=\"condensed\" data-in=\"0.8\" data-a=\"words\" style=\"font-size:118px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">compra ya<br>y <span class=\"g\">congela</span></h1></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">La OCU repetirá la toma de precios antes de Nochebuena.</div>",
+   "trans": "slide"
   },
   {
    "voz": "Envíaselo a quien prepara la cena.",
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien prepara la cena.</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
    "trans": "fade",
    "sfx": [
     {
@@ -118,48 +121,15 @@
      "s": "success",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien prepara la cena.</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+   ]
   }
  ],
- "escenas3d": {
-  "script": "generator/escenas3d/comun_torres.py",
-  "tomas": {
-   "torres": 150
-  },
-  "res": [
-   720,
-   1280
-  ],
-  "samples": 24,
-  "trozo": 30,
-  "polyhaven": {
-   "hdri": [
-    "brown_photostudio_02",
-    "studio_small_09",
-    "photo_studio_loft_hall"
-   ],
-   "tex_madera": [
-    "dark_wooden_planks",
-    "wood_table_001",
-    "rosewood_veneer1"
-   ]
-  },
-  "torres": {
-   "valores": [
-    5.2,
-    5.1,
-    8.6
-   ],
-   "etiquetas": [
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "oro": [
-    2
-   ],
-   "max_monedas": 60
+ "assets": [
+  {
+   "id": "cena",
+   "de": "unsplash",
+   "q": "christmas dinner table food",
+   "orient": "portrait"
   }
- }
+ ]
 }

@@ -4,16 +4,16 @@
  "subtitulos": "karaoke",
  "ritmo": true,
  "grano": true,
- "fondo": "none",
+ "fondo": "grid",
  "plan": {
-  "formato": "Lo que cuesta de verdad (serie) con el ARCO MODERNO.",
-  "idea": "RSCE (vía Infobae, 29/05/2026): ~1.205 €/año por perro (comida 600-800, vet ~200, higiene ~150, extras ~100). × 14 años = 16.870 € (cálculo propio), sin urgencias ni primer año.",
-  "gancho": "Ese cachorro que vas a regalar costará casi diecisiete mil euros.",
+  "formato": "Lo que cuesta de verdad con el ARCO MODERNO. Visual: foto real de un cachorro (Unsplash) + iconos. Sin 3D.",
+  "idea": "RSCE (vía Infobae, 29/05/2026): ~1.205 €/año por perro (comida 600-800, veterinario ~200, higiene ~150, extras ~100). × 14 años = 16.870 € (cálculo propio), sin urgencias ni primer año.",
+  "gancho": "Ese cachorro que quieres regalar te costará casi diecisiete mil euros.",
   "arco": [
    {
     "escena": 1,
     "nivel": 70,
-    "que": "El final primero: 16.870 € por un perro."
+    "que": "El final primero: 16.870 € (foto cachorro)."
    },
    {
     "escena": 2,
@@ -23,17 +23,17 @@
    {
     "escena": 3,
     "nivel": "pico",
-    "que": "Comida, hasta 800 € (torres 3D partidas)."
+    "que": "Comida, hasta 800 €."
    },
    {
     "escena": 4,
     "nivel": "pico",
-    "que": "Veterinario, higiene, correa."
+    "que": "Veterinario, higiene, correa (chips sobre la foto)."
    },
    {
     "escena": 5,
     "nivel": "pico",
-    "que": "Bucle pagado: lo que no entra en la cuenta (urgencias, primer año)."
+    "que": "Bucle pagado: lo que nadie suma."
    },
    {
     "escena": 6,
@@ -46,25 +46,28 @@
     "que": "Envío."
    }
   ],
-  "bucle": "Escena 2: 'y lo que nadie suma, al final'; se paga en la 5.",
-  "donde_se_aplana": "Escena 4 (lista): chips rápidos.",
+  "bucle": "Escena 2: 'y falta lo que nadie suma'; se paga en la 5.",
+  "donde_se_aplana": "Escena 4: chips rápidos sobre la foto.",
+  "claridad": "'En toda su vida' explícito en la voz y en pantalla.",
   "cta": "Envíaselo a quien quiere regalar un perro.",
-  "skills": "comun_torres (partidas), slam, wheel, type."
+  "skills": "tools/assets.py (Unsplash), data-photo, slam, wheel, type.",
+  "visual": "Foto real (cachorro)"
  },
  "scenes": [
   {
-   "voz": "Ese cachorro que vas a regalar costará casi diecisiete mil euros.",
+   "voz": "Ese cachorro que quieres regalar te costará casi diecisiete mil euros en toda su vida.",
+   "html": "<div data-photo='{\"src\": \"assets/perro.jpg\", \"credito\": \"auto\", \"h\": 1100, \"pos\": \"50% 40%\", \"a\": \"zoom\", \"in\": 0.0}'></div><div class=\"col center\" style=\"position:absolute;left:90px;right:90px;top:330px\"><div class=\"tag g\" style=\"font-size:38px\">LO QUE CUESTA DE VERDAD</div><div class=\"big2 g\" style=\"font-size:210px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">16.870 €</div><h1 class=\"condensed\" style=\"font-size:90px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">en toda su vida</h1></div><div class=\"src\" data-in=\"0\" data-a=\"fade\">1.205 €/año × 14 años (cálculo propio). Real Sociedad Canina de España (RSCE), vía Infobae (29/05/2026): unos 1.205 € al año.</div>",
    "sfx": [
     {
      "t": 0.02,
      "s": "boom",
      "v": 0.9
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.4, \"desde\": 4.2, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><i data-icon=\"lucide:dog\" data-size=\"130\" class=\"w\"></i><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">16.870 €</div><h1 class=\"condensed\" style=\"font-size:96px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">en toda su vida</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">1.205 €/año × 14 años (cálculo propio). Real Sociedad Canina de España (RSCE), vía Infobae (29/05/2026): unos 1.205 € al año.</div></div>"
+   ]
   },
   {
    "voz": "Cien euros al mes, durante catorce años. Y falta lo que nadie suma.",
+   "html": "<div class=\"bgword\">14 AÑOS</div><div class=\"col center\"><div data-in=\"0.2\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:170px;white-space:nowrap\">100 €/mes</div></div><h2 data-in=\"0.9\" data-a=\"up\" style=\"font-size:80px\">× 14 años</h2><div class=\"tag\" data-in=\"2.2\" data-a=\"fade\">al final: lo que nadie suma</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -72,11 +75,11 @@
      "s": "aire",
      "v": 0.6
     }
-   ],
-   "html": "<div class=\"bgword\">14 AÑOS</div><div class=\"col center\"><div data-in=\"0.2\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:170px;white-space:nowrap\">100 €/mes</div></div><h2 data-in=\"0.9\" data-a=\"up\" style=\"font-size:80px\">× 14 años</h2><div class=\"tag\" data-in=\"2.2\" data-a=\"fade\">al final: lo que nadie suma</div></div>"
+   ]
   },
   {
    "voz": "Solo la comida, hasta ochocientos euros al año.",
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\"><i data-icon=\"lucide:bone\" data-size=\"170\" data-in=\"0\" data-a=\"spin\" data-sfx=\"pop\" style=\"color:#0A0A0A\"></i><div class=\"big2\" data-in=\"0.3\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"800\" data-suf=\" €\" data-sfx=\"tick\" style=\"font-size:220px;color:#0A0A0A\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Real Sociedad Canina de España (RSCE), vía Infobae (29/05/2026): unos 1.205 € al año.</div></div>",
    "trans": "whip",
    "sfx": [
     {
@@ -84,16 +87,16 @@
      "s": "swipe",
      "v": 0.6
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.35, \"velocidad\": 0.8}'></div><div class=\"col center\" style=\"margin-top:-430px\"><i data-icon=\"lucide:bone\" data-size=\"120\" class=\"g\" data-in=\"0\" data-a=\"spin\" data-sfx=\"pop\"></i><div class=\"big2 g\" data-in=\"0.3\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"800\" data-suf=\" €\" data-sfx=\"tick\" style=\"font-size:200px;text-shadow:0 10px 60px rgba(0,0,0,.75)\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Real Sociedad Canina de España (RSCE), vía Infobae (29/05/2026): unos 1.205 € al año.</div></div>"
+   ]
   },
   {
    "voz": "Veterinario, doscientos. Higiene, ciento cincuenta. Correa y juguetes, cien.",
-   "trans": "zoom",
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.25, \"desde\": 2.0}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-460px\"><div class=\"tag \" data-in=\"0.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"0.38\" data-a=\"type\" data-sfx=\"type\">veterinario → 200 €</span></div><div class=\"tag \" data-in=\"1.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.28\" data-a=\"type\" data-sfx=\"type\">higiene → 150 €</span></div><div class=\"tag \" data-in=\"2.1\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"2.18\" data-a=\"type\" data-sfx=\"type\">correa y juguetes → 100 €</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Cifras aproximadas al año. Real Sociedad Canina de España (RSCE), vía Infobae (29/05/2026): unos 1.205 € al año.</div></div>"
+   "html": "<div data-photo='{\"src\": \"assets/perro.jpg\", \"credito\": \"auto\", \"h\": 1100, \"pos\": \"30% 50%\", \"a\": \"fade\", \"in\": 0.0}'></div><div class=\"col center\" style=\"gap:14px;position:absolute;left:90px;right:90px;top:360px\"><div class=\"tag \" data-in=\"0.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"0.38\" data-a=\"type\" data-sfx=\"type\">veterinario → 200 €</span></div><div class=\"tag \" data-in=\"1.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.28\" data-a=\"type\" data-sfx=\"type\">higiene → 150 €</span></div><div class=\"tag \" data-in=\"2.1\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"2.18\" data-a=\"type\" data-sfx=\"type\">correa y juguetes → 100 €</span></div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Cifras aproximadas al año. Real Sociedad Canina de España (RSCE), vía Infobae (29/05/2026): unos 1.205 € al año.</div>",
+   "trans": "zoom"
   },
   {
    "voz": "Y lo que nadie suma: urgencias, vacunas del primer año y guardería en vacaciones.",
+   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">NO ENTRA EN LA CUENTA</div><i data-icon=\"lucide:siren\" data-size=\"150\" class=\"g\" data-in=\"0.4\" data-a=\"pop\" data-sfx=\"pop\"></i><h1 class=\"condensed\" data-in=\"0.8\" data-a=\"words\" style=\"font-size:92px\">urgencias · primer año · <span class=\"g\">guardería</span></h1></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -101,16 +104,16 @@
      "s": "scratch",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">NO ENTRA EN LA CUENTA</div><i data-icon=\"lucide:siren\" data-size=\"150\" class=\"g\" data-in=\"0.4\" data-a=\"pop\" data-sfx=\"pop\"></i><h1 class=\"condensed\" data-in=\"0.8\" data-a=\"words\" style=\"font-size:96px\">urgencias · primer año · <span class=\"g\">guardería</span></h1></div>"
+   ]
   },
   {
    "voz": "Un perro no es para una Navidad. Es para catorce.",
-   "trans": "slide",
-   "html": "<div class=\"col center\"><i data-icon=\"lucide:gift\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div data-in=\"1.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><h1 class=\"condensed\" style=\"font-size:140px\">es para <span class=\"g\">14</span><br>Navidades</h1></div></div>"
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:gift\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div data-in=\"1.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><h1 class=\"condensed\" style=\"font-size:140px\">es para <span class=\"g\">14</span><br>Navidades</h1></div></div>",
+   "trans": "slide"
   },
   {
    "voz": "Envíaselo a quien quiere regalar un perro.",
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien quiere regalar un perro.</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cifras aproximadas: cada perro es distinto. Contenido informativo, no es asesoramiento financiero.</div>",
    "trans": "fade",
    "sfx": [
     {
@@ -118,50 +121,15 @@
      "s": "success",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien quiere regalar un perro.</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cifras aproximadas: cada perro es distinto. Contenido informativo, no es asesoramiento financiero.</div>"
+   ]
   }
  ],
- "escenas3d": {
-  "script": "generator/escenas3d/comun_torres.py",
-  "tomas": {
-   "torres": 150
-  },
-  "res": [
-   720,
-   1280
-  ],
-  "samples": 24,
-  "trozo": 30,
-  "polyhaven": {
-   "hdri": [
-    "brown_photostudio_02",
-    "studio_small_09",
-    "photo_studio_loft_hall"
-   ],
-   "tex_madera": [
-    "dark_wooden_planks",
-    "wood_table_001",
-    "rosewood_veneer1"
-   ]
-  },
-  "torres": {
-   "valores": [
-    800,
-    200,
-    150,
-    100
-   ],
-   "etiquetas": [
-    "comida",
-    "veterinario",
-    "higiene",
-    "extras"
-   ],
-   "oro": [
-    0
-   ],
-   "max_monedas": 60
+ "assets": [
+  {
+   "id": "perro",
+   "de": "unsplash",
+   "q": "puppy christmas gift",
+   "orient": "portrait"
   }
- }
+ ]
 }

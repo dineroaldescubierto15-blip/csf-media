@@ -55,3 +55,23 @@ comparación A vs B, partidas de un gasto o evolución por años. Para objetos c
 escena propia (`csf-75`, `csf-76`).
 Revisión automática de textos que se salen de pantalla: renderiza `--sin-voz` y mira cada escena; las cifras de más de
 6 caracteres no deben pasar de ~200 px.
+
+## 6. VARIEDAD VISUAL (decisión de Pol, 08-12-2026): no repetir el mismo visual
+Cada Reel usa una **familia visual** distinta de los anteriores; la misma familia, como mucho **1 vez cada 7-8 Reels**
+(sobre todo las monedas sobre madera). Anota la familia en `plan.visual` y, antes de elegir, mira la de los últimos 8 specs
+(`grep -h '"visual"' generator/specs/csf-*.json | tail -8`).
+| Familia | Cómo | Ejemplo |
+|---|---|---|
+| 3D monedas (madera) | `comun_torres.py` | csf-76 |
+| 3D curvas luminosas (suelo negro con rejilla) | `comun_curva.py` | csf-23 |
+| 3D candado (piedra) | `comun_objetos.py --toma candado` | csf-69 |
+| 3D nómina de papel (mármol) | `comun_objetos.py --toma nomina` | csf-73 |
+| 3D calendario (pizarra) | `comun_objetos.py --toma calendario` | csf-49 |
+| 3D objeto a medida | `generator/escenas3d/<slug>.py` (sobres, hucha, casa…) | csf-75 |
+| Foto real a toda pantalla | `"assets"` Unsplash/Commons + `data-photo` y texto encima | csf-52, csf-71, csf-74 |
+| 2D tipografía + gráfico de barras/línea | `data-chart`, `data-news` | csf-72, csf-24 |
+| 2D animación a medida (GSAP) | `<script>TL(i)…</script>` (líneas de tiempo, mapas, contadores) | csf-70 |
+| Diapositiva clara de contraste | `<div class="fondo claro"></div>` + texto `#0A0A0A` (una escena por Reel como mucho) | csf-24, csf-71 |
+Dentro de un mismo Reel, alterna también el tipo de plano (3D/foto → tipografía → gráfico → clara…).
+Que se entienda igual de bien con el arco moderno: cada escena nombra al sujeto (sin pronombres ambiguos), explica la
+sigla o la palabra técnica en la misma frase y deja la cifra clave en pantalla. Anota en `plan.claridad` qué has cuidado.

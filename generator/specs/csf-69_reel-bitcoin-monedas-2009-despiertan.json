@@ -4,41 +4,41 @@
  "subtitulos": "karaoke",
  "ritmo": true,
  "grano": true,
- "fondo": "grid",
+ "fondo": "none",
  "plan": {
-  "formato": "Bitcoin explicado (historia/curiosidad enganchada a la noticia) con el ARCO MODERNO.",
-  "idea": "Del 3 al 5-12-2026 se movieron unos 9.000 BTC minados en 2009-2010 (Coinpaper con BTCparser; Arkham, CryptoSlate), tras el aviso de la NSA sobre criptografía poscuántica (02/12). Las direcciones P2PK enseñan la clave pública; en teoría un ordenador cuántico potente podría deducir la privada. Las monedas de Satoshi (~1,1 M BTC) siguen quietas. Valor: 9.000 × 46.272 $ ≈ 416 M$ (Reuters, 07/12).",
-  "gancho": "Llevaban diecisiete años sin moverse. La semana pasada, nueve mil bitcoins de dos mil nueve despertaron.",
+  "formato": "Bitcoin explicado con el ARCO MODERNO. Visual: candado dorado 3D que se abre sobre piedra (comun_objetos candado).",
+  "idea": "Del 3 al 5-12-2026 se movieron ~9.000 BTC minados en 2009-2010 (Coinpaper con BTCparser; Arkham, CryptoSlate), tras el aviso de la NSA sobre criptografía poscuántica (02/12). Las direcciones antiguas (P2PK) enseñan la clave pública; en teoría un ordenador cuántico potente podría calcular la privada. Las ~1,1 M BTC atribuidas a Satoshi siguen quietas. 9.000 × 46.272 $ ≈ 416 M$ (Reuters, 07/12).",
+  "gancho": "Nueve mil bitcoins llevaban diecisiete años sin moverse. La semana pasada, alguien los movió.",
   "arco": [
    {
     "escena": 1,
     "nivel": 70,
-    "que": "En mitad de la historia: monedas de 2009 despiertan."
+    "que": "En mitad de la historia: 9.000 BTC dormidos desde 2009 se mueven."
    },
    {
     "escena": 2,
     "nivel": 90,
-    "que": "Choque: valen más de 400 M$."
+    "que": "Choque: valen más de 400 millones de dólares."
    },
    {
     "escena": 3,
     "nivel": "pico",
-    "que": "El motivo: miedo cuántico."
+    "que": "Por qué: miedo a los ordenadores cuánticos."
    },
    {
     "escena": 4,
     "nivel": "pico",
-    "que": "El candado a la vista (P2PK)."
+    "que": "La explicación: un candado con la cerradura a la vista (candado 3D)."
    },
    {
     "escena": 5,
     "nivel": "pico",
-    "que": "Las mudan a direcciones modernas."
+    "que": "La solución: mudarlos a direcciones nuevas."
    },
    {
     "escena": 6,
     "nivel": "pico",
-    "que": "Bucle pagado: ¿y las de Satoshi? Quietas."
+    "que": "Bucle pagado: ¿y los de Satoshi? Siguen quietos."
    },
    {
     "escena": 7,
@@ -46,25 +46,28 @@
     "que": "Seguir."
    }
   ],
-  "bucle": "Escena 2 promete '¿y las de Satoshi?'; se paga en la 6.",
-  "donde_se_aplana": "Escena 4 (explicación): candado animado.",
+  "bucle": "Escena 2 promete 'qué pasa con los de Satoshi'; se paga en la 6.",
+  "donde_se_aplana": "Escena 4 (explicación técnica): metáfora del candado con el candado 3D abriéndose.",
+  "claridad": "Metáfora completa y sencilla: 'la cerradura a la vista', 'la llave se podría copiar'; sin 'clave pública' sin explicar.",
   "cta": "Bitcoin explicado sin humo: sigue la cuenta.",
-  "skills": "iconos Lucide animados, punch, wheel, bgword."
+  "skills": "comun_objetos candado (Blender), wheel, punch, iconos.",
+  "visual": "3D candado"
  },
  "scenes": [
   {
-   "voz": "Llevaban diecisiete años sin moverse. Y la semana pasada, nueve mil bitcoins despertaron.",
+   "voz": "Nueve mil bitcoins llevaban diecisiete años sin moverse. La semana pasada, alguien los movió.",
+   "html": "<div data-video='{\"src\": \"3d/candado.mp4\", \"dim\": 0.42, \"desde\": 0.2, \"zoom\": 1.06}'></div><div class=\"col center\" style=\"margin-top:-320px\"><div class=\"tag g\" style=\"font-size:38px\">BITCOIN · MONEDAS DE 2009</div><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">9.000 BTC</div><h1 class=\"condensed\" style=\"font-size:96px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">despiertan</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">BTC minados en 2009-2010 movidos del 3 al 5/12/2026 (Coinpaper con datos de BTCparser; Arkham, CryptoSlate).</div></div>",
    "sfx": [
     {
      "t": 0.02,
      "s": "boom",
      "v": 0.9
     }
-   ],
-   "html": "<div class=\"bgword\">2009</div><div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"140\" class=\"g\"></i><div class=\"big2 g\" style=\"font-size:180px;white-space:nowrap\">9.000 BTC</div><h1 class=\"condensed\" style=\"font-size:100px\">de 2009,<br>despiertos</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">BTC minados en 2009-2010 movidos del 3 al 5/12/2026 (Coinpaper con datos de BTCparser; Arkham, CryptoSlate).</div></div>"
+   ]
   },
   {
-   "voz": "Valen más de cuatrocientos millones de dólares. Y al final, qué pasa con las de Satoshi.",
+   "voz": "Valen más de cuatrocientos millones de dólares. Y al final, qué pasa con los de Satoshi.",
+   "html": "<div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"130\" class=\"g\" data-in=\"0\" data-a=\"pop\"></i><div class=\"big2 g\" data-in=\"0.2\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"416\" data-pre=\"+\" data-suf=\" M$\" data-sfx=\"caja\" style=\"font-size:200px\"></div><div class=\"tag\" data-in=\"2.6\" data-a=\"fade\">al final: ¿y los de Satoshi?</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">9.000 × 46.272 $ (Reuters, 07/12/2026). Cambia cada minuto. Cálculo aproximado.</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -72,11 +75,11 @@
      "s": "aire",
      "v": 0.6
     }
-   ],
-   "html": "<div class=\"col center\"><div class=\"big2 g\" data-in=\"0.2\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"416\" data-pre=\"+\" data-suf=\" M$\" data-sfx=\"caja\" style=\"font-size:190px\"></div><div class=\"tag\" data-in=\"2.4\" data-a=\"fade\">al final: ¿y las de Satoshi?</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">9.000 × 46.272 $ (Reuters, 07/12/2026). Cambia cada minuto. Cálculo aproximado.</div></div>"
+   ]
   },
   {
    "voz": "¿Por qué ahora? Por miedo a los ordenadores cuánticos.",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:atom\" data-size=\"220\" class=\"g\" data-in=\"0.1\" data-a=\"spin\" data-sfx=\"pop\"></i><h1 class=\"condensed\" data-in=\"0.8\" data-a=\"words\" style=\"font-size:108px\">miedo <span class=\"g\">cuántico</span></h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">El 02/12/2026 la NSA pidió acelerar el paso a la criptografía poscuántica. No comunicó ninguna vulneración.</div></div>",
    "trans": "whip",
    "sfx": [
     {
@@ -84,21 +87,21 @@
      "s": "swipe",
      "v": 0.6
     }
-   ],
-   "html": "<div class=\"col center\"><i data-icon=\"lucide:atom\" data-size=\"220\" class=\"g\" data-in=\"0.1\" data-a=\"spin\" data-sfx=\"pop\"></i><h1 class=\"condensed\" data-in=\"0.8\" data-a=\"words\" style=\"font-size:110px\">miedo <span class=\"g\">cuántico</span></h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">El 02/12/2026 la NSA pidió acelerar el paso a la criptografía poscuántica. No comunicó ninguna vulneración.</div></div>"
+   ]
   },
   {
-   "voz": "Esas monedas enseñan su clave pública. Es como dejar el candado a la vista.",
-   "trans": "zoom",
-   "html": "<div class=\"col center\"><i data-icon=\"lucide:lock\" data-size=\"230\" class=\"w\" data-in=\"0.1\" data-a=\"pop\" data-sfx=\"pop\"></i><div data-in=\"1.5\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><h1 class=\"condensed\" style=\"font-size:120px\">candado<br><span class=\"g\">a la vista</span></h1></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Las primeras recompensas usan P2PK: la clave pública queda escrita en la cadena de bloques.</div></div>"
+   "voz": "Esas monedas antiguas son como un candado con la cerradura a la vista. Un ordenador cuántico podría copiar la llave.",
+   "html": "<div data-video='{\"src\": \"3d/candado.mp4\", \"dim\": 0.3, \"desde\": 1.5, \"velocidad\": 0.8}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-470px\"><div class=\"tag \" data-in=\"0.5\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:40px\"><span data-in=\"0.58\" data-a=\"type\" data-sfx=\"type\">monedas antiguas → cerradura a la vista</span></div><div class=\"tag g\" data-in=\"2.6\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:40px\"><span data-in=\"2.68\" data-a=\"type\" data-sfx=\"type\">ordenador cuántico → copia la llave</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Las primeras recompensas (P2PK) dejan la clave pública escrita en la cadena de bloques. Hoy no existe un ordenador cuántico capaz de hacerlo.</div></div>",
+   "trans": "zoom"
   },
   {
-   "voz": "Por eso las mudan a direcciones modernas, que esconden el candado.",
-   "trans": "cut",
-   "html": "<div class=\"col center\"><div class=\"row\" style=\"gap:40px;justify-content:center\"><i data-icon=\"lucide:lock-open\" data-size=\"160\" class=\"m\" data-in=\"0.1\" data-a=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"90\" class=\"g\" data-in=\"0.7\" data-a=\"left\"></i><i data-icon=\"lucide:shield-check\" data-size=\"160\" class=\"g\" data-in=\"1.1\" data-a=\"pop\" data-sfx=\"pop\"></i></div><h2 data-in=\"1.6\" data-a=\"up\" style=\"font-size:76px;margin-top:30px\">direcciones que esconden la clave</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Hoy no se conoce ningún ordenador cuántico capaz de hacerlo. Los desarrolladores preparan firmas poscuánticas.</div></div>"
+   "voz": "Por eso los pasan a direcciones nuevas, que esconden la cerradura.",
+   "html": "<div class=\"col center\"><div class=\"row\" style=\"gap:40px;justify-content:center\"><i data-icon=\"lucide:lock-open\" data-size=\"160\" class=\"m\" data-in=\"0.1\" data-a=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"90\" class=\"g\" data-in=\"0.7\" data-a=\"left\"></i><i data-icon=\"lucide:shield-check\" data-size=\"160\" class=\"g\" data-in=\"1.1\" data-a=\"pop\" data-sfx=\"pop\"></i></div><h2 data-in=\"1.6\" data-a=\"up\" style=\"font-size:72px;margin-top:30px\">direcciones que <span class=\"g\">esconden</span> la cerradura</h2></div>",
+   "trans": "cut"
   },
   {
-   "voz": "¿Y las de Satoshi? Su millón cien mil sigue quieto.",
+   "voz": "¿Y los de Satoshi, el creador de bitcoin? Su millón cien mil sigue quieto.",
+   "html": "<div class=\"bgword\">SATOSHI</div><div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">¿Y SATOSHI?</div><div class=\"big2 g\" data-in=\"0.6\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"1.1\" data-dec=\"1\" data-suf=\" M BTC\" data-sfx=\"tick\" style=\"font-size:170px\"></div><h2 data-in=\"1.8\" data-a=\"up\" style=\"font-size:80px\">quietos</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Estimación habitual (≈ 50.900 M$ a 46.272 $). Sin pruebas de que los de la semana pasada sean suyos.</div></div>",
    "trans": "slide",
    "sfx": [
     {
@@ -106,11 +109,11 @@
      "s": "scratch",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"bgword\">SATOSHI</div><div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">¿Y SATOSHI?</div><div class=\"big2 g\" data-in=\"0.6\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"1.1\" data-dec=\"1\" data-suf=\" M BTC\" data-sfx=\"tick\" style=\"font-size:170px\"></div><h2 data-in=\"1.8\" data-a=\"up\" style=\"font-size:80px\">quietos</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Estimación habitual (≈ 50.900 M$ a 46.272 $). Sin pruebas de que las de la semana pasada sean suyas.</div></div>"
+   ]
   },
   {
    "voz": "Bitcoin explicado sin humo: sigue la cuenta.",
+   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">BITCOIN EXPLICADO</div><div class=\"row\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:user-plus\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Bitcoin, sin humo</h2></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Bitcoin es muy volátil y puedes perder todo lo invertido. Contenido informativo, no es asesoramiento financiero.</div>",
    "trans": "fade",
    "sfx": [
     {
@@ -118,8 +121,31 @@
      "s": "success",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">BITCOIN EXPLICADO</div><div class=\"row\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:user-plus\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Bitcoin, sin humo</h2></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Bitcoin es muy volátil y puedes perder todo lo invertido. Contenido informativo, no es asesoramiento financiero.</div>"
+   ]
   }
- ]
+ ],
+ "escenas3d": {
+  "script": "generator/escenas3d/comun_objetos.py",
+  "tomas": {
+   "candado": 150
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "trozo": 30,
+  "polyhaven": {
+   "hdri": [
+    "brown_photostudio_02",
+    "studio_small_09",
+    "photo_studio_loft_hall"
+   ],
+   "tex_piedra": [
+    "rock_boulder_dry",
+    "slate_floor",
+    "rock_face"
+   ]
+  }
+ }
 }

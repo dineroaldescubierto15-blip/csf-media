@@ -109,7 +109,10 @@ body.subs-kar.has-subs .scene{padding-bottom:820px}
 .wheel .wd>span{display:flex;flex-direction:column}
 .wheel .wd>span>i{font-style:normal;height:1em;display:block;text-align:center}
 .bgword{position:absolute;left:-40px;top:50%;font-size:420px;font-weight:900;letter-spacing:-.06em;line-height:.9;white-space:nowrap;color:rgba(245,245,242,.045);pointer-events:none;z-index:0}
-.scene>*:not(.bgword):not(.vseq){position:relative;z-index:1}
+.scene>*:not(.bgword):not(.vseq):not(.fondo){position:relative;z-index:1}
+.fondo{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fondo.claro{background:#E7E7E3}
+.scene.claro-on h1,.scene.claro-on h2,.scene.claro-on .big2{color:#0A0A0A}
 #flash{position:absolute;inset:0;background:#F5F5F2;opacity:0;pointer-events:none;z-index:50;mix-blend-mode:screen}
 #grain{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.10;mix-blend-mode:overlay}
 """

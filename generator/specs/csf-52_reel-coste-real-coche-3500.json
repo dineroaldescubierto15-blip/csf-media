@@ -4,11 +4,11 @@
  "subtitulos": "karaoke",
  "ritmo": true,
  "grano": true,
- "fondo": "none",
+ "fondo": "grid",
  "plan": {
-  "formato": "Lo que cuesta de verdad (serie) con el ARCO MODERNO.",
-  "idea": "Mantener un coche de combustión (~15.000 km/año) cuesta de media 2.000-3.500 € al año según el RACE (act. 19/11/2026), sin contar la compra: combustible >1.000 €, seguro 400-1.000 €, garaje >100 €/mes, revisión 150-350 €, ITV 35-50 €, IVTM 50-200 €. En 10 años, hasta 35.000 €. Financiado, más de 3.850 € al año.",
-  "gancho": "Diez años de coche: treinta y cinco mil euros. Y eso sin contar el coche.",
+  "formato": "Lo que cuesta de verdad con el ARCO MODERNO. Visual: foto real (Unsplash) con Ken Burns + iconos y chips. Sin 3D.",
+  "idea": "RACE (act. 19/11/2026): mantener un coche de combustión con ~15.000 km al año cuesta 2.000-3.500 € al año sin contar la compra: gasolina >1.000 €, seguro 400-1.000 €, garaje >100 €/mes, taller 150-350 €, ITV 35-50 €, impuesto de circulación 50-200 €. 10 años: hasta 35.000 €. Financiado: >3.850 €/año.",
+  "gancho": "Diez años con coche te cuestan treinta y cinco mil euros. Y eso sin pagar el coche.",
   "arco": [
    {
     "escena": 1,
@@ -18,22 +18,22 @@
    {
     "escena": 2,
     "nivel": 90,
-    "que": "Choque: sin contar el coche."
+    "que": "Choque: es solo mantenerlo, sin la compra (foto)."
    },
    {
     "escena": 3,
     "nivel": "pico",
-    "que": "Gasolina >1.000 € (torres 3D por partidas)."
+    "que": "Gasolina, más de 1.000 € al año."
    },
    {
     "escena": 4,
     "nivel": "pico",
-    "que": "Seguro y garaje."
+    "que": "Seguro, garaje, taller, ITV e impuesto."
    },
    {
     "escena": 5,
     "nivel": "pico",
-    "que": "Total al año 3.500 € (golpe)."
+    "que": "Total: hasta 3.500 € al año."
    },
    {
     "escena": 6,
@@ -46,25 +46,28 @@
     "que": "Envío."
    }
   ],
-  "bucle": "Escena 2 promete 'el gasto que casi nadie suma'; se paga en la 6 (financiación).",
-  "donde_se_aplana": "Escenas 3-4 son lista: chips rápidos y torres creciendo.",
-  "cta": "Envíaselo a quien dice que su coche solo gasta gasolina.",
-  "skills": "comun_torres (partidas), punch, wheel, type."
+  "bucle": "Escena 2 promete 'el gasto que casi nadie suma'; se paga en la 6.",
+  "donde_se_aplana": "Escena 4 (lista): chips rápidos sobre la foto.",
+  "claridad": "Gancho explícito: 'sin pagar el coche' (antes 'sin contar el coche', menos claro).",
+  "cta": "Envíaselo a quien solo cuenta la gasolina.",
+  "skills": "tools/assets.py (Unsplash), data-photo, wheel, punch, type.",
+  "visual": "Foto real (coche)"
  },
  "scenes": [
   {
-   "voz": "Diez años de coche: treinta y cinco mil euros.",
+   "voz": "Diez años con coche te cuestan treinta y cinco mil euros. Y eso sin pagar el coche.",
+   "html": "<div data-photo='{\"src\": \"assets/coche.jpg\", \"credito\": \"auto\", \"h\": 1100, \"pos\": \"50% 55%\", \"a\": \"zoom\", \"in\": 0.0}'></div><div class=\"col center\" style=\"position:absolute;left:90px;right:90px;top:330px\"><div class=\"tag g\" style=\"font-size:38px\">LO QUE CUESTA DE VERDAD</div><div class=\"big2 g\" style=\"font-size:210px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">35.000 €</div><h1 class=\"condensed\" style=\"font-size:90px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">en 10 años</h1></div><div class=\"src\" data-in=\"0\" data-a=\"fade\">3.500 €/año (máximo de la media del RACE) × 10. Cálculo propio.</div>",
    "sfx": [
     {
      "t": 0.02,
      "s": "boom",
      "v": 0.9
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.42, \"desde\": 4.2, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" style=\"font-size:38px\">LO QUE CUESTA DE VERDAD</div><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">35.000 €</div><h1 class=\"condensed\" style=\"font-size:100px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">10 años<br>de coche</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">3.500 €/año (máximo de la media del RACE) × 10 años. Cálculo propio.</div></div>"
+   ]
   },
   {
-   "voz": "Y sin contar el coche. Y falta el gasto que casi nadie suma.",
+   "voz": "Solo por tenerlo. Y falta el gasto que casi nadie suma.",
+   "html": "<div class=\"bgword\">SOLO TENERLO</div><div class=\"col center\"><i data-icon=\"lucide:car-front\" data-size=\"200\" class=\"w\" data-in=\"0\" data-a=\"pop\"></i><div data-in=\"0.5\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"right\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:150px;white-space:nowrap\">solo tenerlo</div></div><div class=\"tag\" data-in=\"1.8\" data-a=\"fade\">y falta lo que casi nadie suma</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -72,11 +75,11 @@
      "s": "aire",
      "v": 0.6
     }
-   ],
-   "html": "<div class=\"bgword\">SIN COCHE</div><div class=\"col center\"><i data-icon=\"lucide:car\" data-size=\"200\" class=\"w\" data-in=\"0\" data-a=\"pop\"></i><div data-in=\"0.5\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"right\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:150px;white-space:nowrap\">sin contar</div></div><h2 data-in=\"0.9\" data-a=\"up\" style=\"font-size:80px\">el coche</h2><div class=\"tag\" data-in=\"1.8\" data-a=\"fade\">y falta lo que casi nadie suma</div></div>"
+   ]
   },
   {
-   "voz": "Solo la gasolina, más de mil euros al año.",
+   "voz": "La gasolina, más de mil euros al año.",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:fuel\" data-size=\"170\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"big2 g\" data-in=\"0.3\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"1000\" data-pre=\"+\" data-suf=\" €\" data-sfx=\"tick\" style=\"font-size:200px\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">RACE, «¿Cuánto cuesta mantener un coche al año y al mes en 2026?» (act. 19/11/2026): coche de combustión, unos 15.000 km al año.</div></div>",
    "trans": "whip",
    "sfx": [
     {
@@ -84,21 +87,21 @@
      "s": "swipe",
      "v": 0.6
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.35, \"velocidad\": 0.8}'></div><div class=\"col center\" style=\"margin-top:-430px\"><i data-icon=\"lucide:fuel\" data-size=\"120\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"big2 g\" data-in=\"0.3\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"1000\" data-pre=\"+\" data-suf=\" €\" data-sfx=\"tick\" style=\"font-size:190px;text-shadow:0 10px 60px rgba(0,0,0,.75)\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">RACE, «¿Cuánto cuesta mantener un coche al año y al mes en 2026?» (act. 19/11/2026): coche de combustión, ~15.000 km.</div></div>"
+   ]
   },
   {
-   "voz": "El seguro, hasta mil. El garaje, otros mil doscientos. Y taller, ITV e impuesto.",
-   "trans": "zoom",
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.25, \"desde\": 2.0}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-460px\"><div class=\"tag \" data-in=\"0.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"0.38\" data-a=\"type\" data-sfx=\"type\">seguro → 400-1.000 €</span></div><div class=\"tag \" data-in=\"1.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.38\" data-a=\"type\" data-sfx=\"type\">garaje → +1.200 €</span></div><div class=\"tag \" data-in=\"2.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:42px\"><span data-in=\"2.38\" data-a=\"type\" data-sfx=\"type\">taller + ITV + IVTM → 235-600 €</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">RACE, 2026. Garaje: plaza alquilada de más de 100 € al mes.</div></div>"
+   "voz": "El seguro, hasta mil. El garaje, mil doscientos. Y el taller, la ITV y el impuesto de circulación.",
+   "html": "<div data-photo='{\"src\": \"assets/coche.jpg\", \"credito\": \"auto\", \"h\": 1100, \"pos\": \"30% 60%\", \"a\": \"fade\", \"in\": 0.0}'></div><div class=\"col center\" style=\"gap:14px;position:absolute;left:90px;right:90px;top:340px\"><div class=\"tag \" data-in=\"0.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"0.38\" data-a=\"type\" data-sfx=\"type\">seguro → 400-1.000 €</span></div><div class=\"tag \" data-in=\"1.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.38\" data-a=\"type\" data-sfx=\"type\">garaje → 1.200 €</span></div><div class=\"tag \" data-in=\"2.4\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:40px\"><span data-in=\"2.48\" data-a=\"type\" data-sfx=\"type\">taller + ITV + impuesto → 235-600 €</span></div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">RACE, 2026. Garaje: plaza alquilada de más de 100 € al mes.</div>",
+   "trans": "zoom"
   },
   {
-   "voz": "Total: hasta tres mil quinientos al año.",
-   "trans": "cut",
-   "html": "<div class=\"col center\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\">al año</div><div data-in=\"0.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap\">3.500 €</div></div><h2 data-in=\"1.0\" data-a=\"up\" style=\"font-size:70px\">≈ 290 € al mes</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Media de 2.000 a 3.500 € al año (170-290 € al mes). RACE, 2026.</div></div>"
+   "voz": "En total, hasta tres mil quinientos euros al año.",
+   "html": "<div class=\"col center\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\">al año</div><div data-in=\"0.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap\">3.500 €</div></div><h2 data-in=\"1.0\" data-a=\"up\" style=\"font-size:70px\">unos 290 € al mes</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Media de 2.000 a 3.500 € al año (170-290 € al mes). RACE, 2026.</div></div>",
+   "trans": "cut"
   },
   {
-   "voz": "Y lo que casi nadie suma: si lo financias, más de tres mil ochocientos.",
+   "voz": "Y lo que casi nadie suma: si lo pagas a plazos, más de tres mil ochocientos al año.",
+   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">A PLAZOS</div><div class=\"big2 g\" data-in=\"0.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"3850\" data-pre=\"+\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:200px\"></div><h2 data-in=\"1.5\" data-a=\"up\" style=\"font-size:70px\">al año</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Intereses y comisiones del préstamo se suman al mantenimiento (RACE, 2026). Medias orientativas.</div></div>",
    "trans": "slide",
    "sfx": [
     {
@@ -106,11 +109,11 @@
      "s": "scratch",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">FINANCIADO</div><div class=\"big2 g\" data-in=\"0.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"3850\" data-pre=\"+\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:200px\"></div><h2 data-in=\"1.5\" data-a=\"up\" style=\"font-size:70px\">al año</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Intereses y comisiones del préstamo se suman al mantenimiento (RACE, 2026). Medias orientativas.</div></div>"
+   ]
   },
   {
    "voz": "Envíaselo a quien solo cuenta la gasolina.",
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien solo cuenta la gasolina.</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Medias orientativas: depende del coche, los kilómetros y dónde vives. Contenido informativo, no es asesoramiento financiero.</div>",
    "trans": "fade",
    "sfx": [
     {
@@ -118,50 +121,15 @@
      "s": "success",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien solo cuenta la gasolina.</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Medias orientativas: depende del coche, los kilómetros y dónde vives. Contenido informativo, no es asesoramiento financiero.</div>"
+   ]
   }
  ],
- "escenas3d": {
-  "script": "generator/escenas3d/comun_torres.py",
-  "tomas": {
-   "torres": 150
-  },
-  "res": [
-   720,
-   1280
-  ],
-  "samples": 24,
-  "trozo": 30,
-  "polyhaven": {
-   "hdri": [
-    "brown_photostudio_02",
-    "studio_small_09",
-    "photo_studio_loft_hall"
-   ],
-   "tex_madera": [
-    "dark_wooden_planks",
-    "wood_table_001",
-    "rosewood_veneer1"
-   ]
-  },
-  "torres": {
-   "valores": [
-    1000,
-    1000,
-    1200,
-    600
-   ],
-   "etiquetas": [
-    "gasolina",
-    "seguro",
-    "garaje",
-    "resto"
-   ],
-   "oro": [
-    2
-   ],
-   "max_monedas": 60
+ "assets": [
+  {
+   "id": "coche",
+   "de": "unsplash",
+   "q": "car driving city night",
+   "orient": "portrait"
   }
- }
+ ]
 }

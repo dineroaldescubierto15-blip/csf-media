@@ -4,10 +4,10 @@
  "subtitulos": "karaoke",
  "ritmo": true,
  "grano": true,
- "fondo": "none",
+ "fondo": "grid",
  "plan": {
-  "formato": "Bitcoin del día (actualidad + historia) con el ARCO MODERNO.",
-  "idea": "El 5-12-2026 bitcoin bajó de 41.000 $ (40.810 $ en Coinbase), mínimo desde enero de 2024, por el miedo a que la IA ayude a romper el cifrado. −67,5 % desde el máximo de 126.080 $ (06/10/2025). Hoy ≈ 46.272 $ (Reuters, 07/12/2026). No es la peor caída: −84 % (2017-2018), −77 % (2021-2022). Sin predecir ni recomendar.",
+  "formato": "Bitcoin del día (actualidad + historia) con el ARCO MODERNO. Visual 2D: gráfico de línea del precio con máximos y mínimos reales + titular. Sin 3D.",
+  "idea": "Bitcoin bajó de 41.000 $ el 5-12-2026 (40.810 $ Coinbase), mínimo desde enero de 2024: −67,5 % desde 126.080 $ (06/10/2025). Hoy ≈ 46.272 $ (Reuters, 07/12). No es la peor caída: −84 % (2017-2018), −77 % (2021-2022). Detonante: miedo a que la IA ayude a romper el cifrado.",
   "gancho": "Bitcoin ha perdido dos tercios de su valor. Y aun así, no es su peor caída.",
   "arco": [
    {
@@ -23,48 +23,51 @@
    {
     "escena": 3,
     "nivel": "pico",
-    "que": "Este fin de semana, < 41.000 $ (titular)."
+    "que": "Titular: mínimo desde 2024."
    },
    {
     "escena": 4,
     "nivel": "pico",
-    "que": "2018: −84 %; 2022: −77 % (torres 3D)."
+    "que": "Gráfico: 2018 −84 %, 2022 −77 %."
    },
    {
     "escena": 5,
     "nivel": "pico",
-    "que": "Bucle pagado: el detonante esta vez (IA y cifrado)."
+    "que": "Bucle pagado: el miedo de esta vez."
    },
    {
     "escena": 6,
     "nivel": "pico",
-    "que": "Ojo: que se recuperara antes no garantiza nada."
+    "que": "Ojo: el pasado no garantiza nada."
    },
    {
     "escena": 7,
     "nivel": "cierre",
-    "que": "Seguir: bitcoin explicado."
+    "que": "Seguir."
    }
   ],
   "bucle": "Escena 2 promete 'y el miedo de esta vez es nuevo'; se paga en la 5.",
-  "donde_se_aplana": "Escena 3 es titular: entra con slide y cifra.",
+  "donde_se_aplana": "Escena 4: la línea se dibuja con los picos y valles reales.",
+  "claridad": "'Inteligencia artificial' completo en la voz (no 'IA').",
   "cta": "Bitcoin explicado sin humo: sigue la cuenta.",
-  "skills": "comun_torres (caídas históricas), data-news, punch, slam."
+  "skills": "data-chart línea, data-news, punch, slam.",
+  "visual": "2D gráfico de línea + titular"
  },
  "scenes": [
   {
    "voz": "Bitcoin ha perdido dos tercios de su valor.",
+   "html": "<div class=\"bgword\">BITCOIN</div><div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"140\" class=\"g\"></i><div class=\"big2 g\" style=\"font-size:290px;white-space:nowrap\">−67 %</div><h1 class=\"condensed\" style=\"font-size:96px\">desde su máximo</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">De 126.080 $ (06/10/2025) a 40.810 $ (05/12/2026, Coinbase): −67,5 %. CoinGecko, Cryptoticker.</div></div>",
    "sfx": [
     {
      "t": 0.02,
      "s": "boom",
      "v": 0.9
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.4, \"desde\": 4.2, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><i data-icon=\"si:bitcoin\" data-size=\"130\" class=\"g\"></i><div class=\"big2 g\" style=\"font-size:290px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">−67 %</div><h1 class=\"condensed\" style=\"font-size:100px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">desde su máximo</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">De 126.080 $ (06/10/2025) a 40.810 $ (05/12/2026, Coinbase): −67,5 %. CoinGecko, Cryptoticker.</div></div>"
+   ]
   },
   {
    "voz": "Y aun así, no es su peor caída. Y el miedo de esta vez es nuevo.",
+   "html": "<div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px\">¿su peor caída?</h2><div data-in=\"0.6\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px\">NO</div></div><div class=\"tag\" data-in=\"2.4\" data-a=\"fade\">y el miedo de esta vez es nuevo</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -72,11 +75,11 @@
      "s": "aire",
      "v": 0.6
     }
-   ],
-   "html": "<div class=\"bgword\">NO</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px\">¿su peor caída?</h2><div data-in=\"0.6\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px\">NO</div></div><div class=\"tag\" data-in=\"2.4\" data-a=\"fade\">y el miedo de esta vez es nuevo</div></div>"
+   ]
   },
   {
-   "voz": "Este fin de semana bajó de cuarenta y un mil dólares.",
+   "voz": "El cinco de diciembre bajó de cuarenta y un mil dólares.",
+   "html": "<div class=\"col center\" style=\"width:880px\"><div data-news='{\"medio\":\"Cryptoticker\",\"fecha\":\"05/12/2026\",\"titular\":\"Caída de bitcoin hoy: **mínimo desde enero de 2024**\",\"in\":0.1}'></div><div class=\"big2\" data-in=\"1.2\" data-a=\"up\" style=\"font-size:130px;margin-top:40px;white-space:nowrap\">&lt; <span class=\"g\">41.000 $</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Hoy, 46.272 $ (Reuters, 07/12/2026). Cambia cada minuto.</div></div>",
    "trans": "whip",
    "sfx": [
     {
@@ -84,21 +87,21 @@
      "s": "swipe",
      "v": 0.6
     }
-   ],
-   "html": "<div class=\"col center\" style=\"width:880px\"><div data-news='{\"medio\":\"Cryptoticker\",\"fecha\":\"05/12/2026\",\"titular\":\"Caída de bitcoin hoy: **mínimo desde enero de 2024**\",\"in\":0.1}'></div><div class=\"big2\" data-in=\"1.2\" data-a=\"up\" style=\"font-size:130px;margin-top:40px;white-space:nowrap\">&lt; <span class=\"g\">41.000 $</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Hoy, 46.272 $ (Reuters, 07/12/2026). Cambia cada minuto.</div></div>"
+   ]
   },
   {
    "voz": "En dos mil dieciocho cayó un ochenta y cuatro por ciento. En dos mil veintidós, un setenta y siete.",
-   "trans": "zoom",
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.25, \"desde\": 0.8}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-460px\"><div class=\"tag g\" data-in=\"0.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:48px\"><span data-in=\"0.38\" data-a=\"type\" data-sfx=\"type\">2017-2018 → −84 %</span></div><div class=\"tag \" data-in=\"2.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:48px\"><span data-in=\"2.38\" data-a=\"type\" data-sfx=\"type\">2021-2022 → −77 %</span></div><div class=\"tag \" data-in=\"3.6\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:48px\"><span data-in=\"3.68\" data-a=\"type\" data-sfx=\"type\">2025-2026 → −67 %</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">19.783 → 3.122 $ (−84,2 %); 69.045 → 15.476 $ (−77,6 %). CoinGecko.</div></div>"
+   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Precio de bitcoin (máximos y mínimos)</div><div data-chart='{\"type\":\"line\",\"data\":[19783,3122,69045,15476,126080,40811],\"labels\":[\"dic 17\",\"dic 18\",\"nov 21\",\"nov 22\",\"oct 25\",\"dic 26\"],\"unit\":\" $\",\"mark\":-1,\"mark_label\":\"−67 %\",\"in\":0.3,\"d\":3.2,\"sfx\":\"riser\",\"h\":620}'></div><div class=\"tag g\" data-in=\"2.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:40px\"><span data-in=\"2.28\" data-a=\"type\" data-sfx=\"type\">2018 → −84 % · 2022 → −77 %</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">CoinGecko: 19.783 → 3.122 $ (−84,2 %); 69.045 → 15.476 $ (−77,6 %); 126.080 → 40.811 $ (−67,6 %).</div></div>",
+   "trans": "zoom"
   },
   {
    "voz": "Esta vez, el miedo es que la inteligencia artificial ayude a romper su cifrado.",
-   "trans": "cut",
-   "html": "<div class=\"col center\" style=\"width:880px\"><div class=\"row\" style=\"gap:50px;justify-content:center\"><i data-icon=\"lucide:cpu\" data-size=\"180\" class=\"w\" data-in=\"0.2\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"90\" class=\"m\" data-in=\"0.9\" data-a=\"fade\"></i><i data-icon=\"lucide:lock-open\" data-size=\"180\" class=\"g\" data-in=\"1.4\" data-a=\"spin\" data-sfx=\"pop\"></i></div><h1 class=\"condensed\" data-in=\"2.0\" data-a=\"words\" style=\"font-size:100px;margin-top:30px\">miedo a que la <span class=\"g\">IA</span> rompa el cifrado</h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Reuters, 07/12/2026. Es un miedo, no un hecho: nadie ha roto bitcoin.</div></div>"
+   "html": "<div class=\"col center\" style=\"width:880px\"><div class=\"row\" style=\"gap:50px;justify-content:center\"><i data-icon=\"lucide:cpu\" data-size=\"180\" class=\"w\" data-in=\"0.2\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"90\" class=\"m\" data-in=\"0.9\" data-a=\"fade\"></i><i data-icon=\"lucide:lock-open\" data-size=\"180\" class=\"g\" data-in=\"1.4\" data-a=\"spin\" data-sfx=\"pop\"></i></div><h1 class=\"condensed\" data-in=\"2.0\" data-a=\"words\" style=\"font-size:96px;margin-top:30px\">miedo a que la <span class=\"g\">IA</span> rompa el cifrado</h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Reuters, 07/12/2026. Es un miedo, no un hecho: nadie ha roto bitcoin.</div></div>",
+   "trans": "cut"
   },
   {
    "voz": "Ojo. Que antes se recuperara no garantiza nada.",
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" style=\"background:#0A0A0A\">OJO</div><h2 data-in=\"0.3\" data-a=\"up\" style=\"font-size:78px;color:#0A0A0A\">que antes se recuperara</h2><div data-in=\"1.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2\" style=\"font-size:150px;white-space:nowrap;color:#0A0A0A\">no garantiza</div></div><div class=\"big2\" data-in=\"1.6\" data-a=\"fade\" style=\"font-size:140px;color:#B8860B\">nada</div></div>",
    "trans": "slide",
    "sfx": [
     {
@@ -106,11 +109,11 @@
      "s": "scratch",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">OJO</div><h2 data-in=\"0.3\" data-a=\"up\" style=\"font-size:80px\">que antes se recuperara</h2><div data-in=\"1.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:150px;white-space:nowrap\">no garantiza</div></div><div class=\"big2\" data-in=\"1.6\" data-a=\"fade\" style=\"font-size:140px\">nada</div></div>"
+   ]
   },
   {
    "voz": "Bitcoin explicado sin humo: sigue la cuenta.",
+   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">BITCOIN EXPLICADO</div><div class=\"row\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:user-plus\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Bitcoin, sin humo</h2></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Bitcoin es muy volátil y puedes perder todo lo invertido. Contenido informativo, no es asesoramiento financiero.</div>",
    "trans": "fade",
    "sfx": [
     {
@@ -118,48 +121,7 @@
      "s": "success",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">BITCOIN EXPLICADO</div><div class=\"row\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:user-plus\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Bitcoin, sin humo</h2></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Bitcoin es muy volátil y puedes perder todo lo invertido. Contenido informativo, no es asesoramiento financiero.</div>"
-  }
- ],
- "escenas3d": {
-  "script": "generator/escenas3d/comun_torres.py",
-  "tomas": {
-   "torres": 150
-  },
-  "res": [
-   720,
-   1280
-  ],
-  "samples": 24,
-  "trozo": 30,
-  "polyhaven": {
-   "hdri": [
-    "brown_photostudio_02",
-    "studio_small_09",
-    "photo_studio_loft_hall"
-   ],
-   "tex_madera": [
-    "dark_wooden_planks",
-    "wood_table_001",
-    "rosewood_veneer1"
    ]
-  },
-  "torres": {
-   "valores": [
-    84,
-    77,
-    67
-   ],
-   "etiquetas": [
-    "2018",
-    "2022",
-    "2026"
-   ],
-   "oro": [
-    0
-   ],
-   "max_monedas": 60
   }
- }
+ ]
 }

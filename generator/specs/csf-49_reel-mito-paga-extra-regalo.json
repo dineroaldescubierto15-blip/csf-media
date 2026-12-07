@@ -6,39 +6,39 @@
  "grano": true,
  "fondo": "none",
  "plan": {
-  "formato": "Mito o realidad (serie) con el ARCO MODERNO.",
-  "idea": "La paga extra no es un regalo: es sueldo guardado. Con el SMI 2026 (RD 126/2026): 1.221 € × 14 = 17.094 € = 1.424,50 € × 12. Art. 31 ET: dos pagas extra, prorrateables si lo dice el convenio. La retención se calcula sobre el anual.",
-  "gancho": "Este mes cobras el doble. Y la empresa no te regala ni un euro.",
+  "formato": "Mito o realidad con el ARCO MODERNO. Visual: 12 hojas de calendario 3D con junio y diciembre dobles en dorado (comun_objetos calendario), fondo pizarra.",
+  "idea": "La paga extra no es un regalo: es tu sueldo anual repartido en 14 pagos. SMI 2026 (RD 126/2026): 1.221 € × 14 = 17.094 € = 1.424,50 € × 12. Art. 31 ET: prorrateable si lo dice el convenio. Retención sobre el anual.",
+  "gancho": "Este mes cobras el doble. Pero la empresa no te está regalando nada.",
   "arco": [
    {
     "escena": 1,
     "nivel": 70,
-    "que": "En mitad de la historia: diciembre, nómina doble (2.442 €)."
+    "que": "En mitad de la historia: diciembre, nómina doble."
    },
    {
     "escena": 2,
     "nivel": 90,
-    "que": "Golpe: MITO, no es un regalo."
+    "que": "MITO: no es un regalo, es tu sueldo guardado."
    },
    {
     "escena": 3,
     "nivel": "pico",
-    "que": "La cuenta: 17.094 € al año."
+    "que": "El sueldo del año: 17.094 €."
    },
    {
     "escena": 4,
     "nivel": "pico",
-    "que": "14 × 1.221 = 12 × 1.424,50 (torres 3D iguales)."
+    "que": "14 pagas de 1.221 o 12 de 1.424,50: mismo total (calendario 3D)."
    },
    {
     "escena": 5,
     "nivel": "pico",
-    "que": "Hacienda retiene sobre el anual: mismo neto."
+    "que": "Hacienda: misma retención al año."
    },
    {
     "escena": 6,
     "nivel": "pico",
-    "que": "Se paga el bucle: lo único que cambia es cuándo llega."
+    "que": "Lo único que cambia: cuándo llega."
    },
    {
     "escena": 7,
@@ -46,25 +46,28 @@
     "que": "Envío."
    }
   ],
-  "bucle": "Escena 2 promete 'la prueba con números'; se paga en la 4 y la 6.",
-  "donde_se_aplana": "Escena 3 (cifra anual) va con contador y torres.",
-  "cta": "Envíaselo a quien cree que la paga extra es un regalo.",
-  "skills": "comun_torres (dos torres iguales), slam, wheel, type."
+  "bucle": "Escena 2 promete 'y se ve con números'; se paga en la 4.",
+  "donde_se_aplana": "Escena 5 (Hacienda) es corta y con golpe.",
+  "claridad": "Se explica en una frase qué es la paga extra: 'tu sueldo del año, repartido en catorce pagos'.",
+  "cta": "Envíaselo a quien cree que es un regalo.",
+  "skills": "comun_objetos calendario (Blender), slam, wheel, words.",
+  "visual": "3D calendario"
  },
  "scenes": [
   {
-   "voz": "Este mes cobras el doble. Y la empresa no te regala ni un euro.",
+   "voz": "Este mes cobras el doble. Pero la empresa no te está regalando nada.",
+   "html": "<div data-video='{\"src\": \"3d/calendario.mp4\", \"dim\": 0.45, \"desde\": 4.0, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" style=\"font-size:38px\">DICIEMBRE · PAGA EXTRA</div><div class=\"big2 g\" style=\"font-size:250px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">×2</div><h1 class=\"condensed\" style=\"font-size:96px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">y no es<br>un regalo</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">Ejemplo con el salario mínimo de 2026: 1.221 € al mes y 2.442 € el mes de la paga extra (RD 126/2026).</div></div>",
    "sfx": [
     {
      "t": 0.02,
      "s": "boom",
      "v": 0.9
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.42, \"desde\": 4.2, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" style=\"font-size:38px\">DICIEMBRE · PAGA EXTRA</div><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">×2</div><h1 class=\"condensed\" style=\"font-size:100px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">y no es<br>un regalo</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">Ejemplo con el salario mínimo de 2026: 1.221 € y 2.442 € el mes con paga extra (RD 126/2026).</div></div>"
+   ]
   },
   {
-   "voz": "Que la paga extra es un regalo es un mito. Y se ve con números.",
+   "voz": "Es tu propio sueldo, guardado para diciembre. Y se ve con números.",
+   "html": "<div class=\"bgword\">MITO</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:66px\">«La paga extra es un regalo»</h2><div data-in=\"0.6\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\" style=\"margin-top:30px;padding:18px 50px;border:8px solid #F4C542;border-radius:20px;transform:rotate(-5deg)\"><div class=\"big2 g\" style=\"font-size:190px\">MITO</div></div><h2 data-in=\"1.8\" data-a=\"up\" style=\"font-size:66px;margin-top:30px\">es tu sueldo <span class=\"g\">guardado</span></h2></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -72,11 +75,11 @@
      "s": "scratch",
      "v": 0.6
     }
-   ],
-   "html": "<div class=\"bgword\">MITO</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:72px\">\"La paga extra es un regalo\"</h2><div data-in=\"0.9\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\" style=\"margin-top:30px;padding:18px 50px;border:8px solid #F4C542;border-radius:20px;transform:rotate(-5deg)\"><div class=\"big2 g\" style=\"font-size:200px\">MITO</div></div></div>"
+   ]
   },
   {
-   "voz": "Salario mínimo: diecisiete mil noventa y cuatro euros al año.",
+   "voz": "Con el salario mínimo, cobras diecisiete mil noventa y cuatro euros al año.",
+   "html": "<div class=\"col center\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\">tu sueldo del año</div><div class=\"big2 g\" data-in=\"0.3\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"17094\" data-suf=\" €\" data-sfx=\"tick\" style=\"font-size:200px\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Real Decreto 126/2026: 1.221 € al mes en 14 pagas.</div></div>",
    "trans": "whip",
    "sfx": [
     {
@@ -84,26 +87,26 @@
      "s": "swipe",
      "v": 0.6
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.45, \"velocidad\": 0.6}'></div><div class=\"col center\" style=\"margin-top:-380px\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\">al año</div><div class=\"big2 g\" data-in=\"0.3\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"17094\" data-suf=\" €\" data-sfx=\"tick\" style=\"font-size:210px;text-shadow:0 10px 60px rgba(0,0,0,.75)\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Real Decreto 126/2026: 1.221 €/mes en 14 pagas.</div></div>"
+   ]
   },
   {
-   "voz": "En catorce pagas, mil doscientos veintiuno. En doce, mil cuatrocientos veinticuatro. Mismo total.",
-   "trans": "zoom",
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.25, \"desde\": 1.5}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-470px\"><div class=\"tag \" data-in=\"0.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"0.38\" data-a=\"type\" data-sfx=\"type\">14 × 1.221 € = 17.094 €</span></div><div class=\"tag \" data-in=\"1.9\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.98\" data-a=\"type\" data-sfx=\"type\">12 × 1.424,50 € = 17.094 €</span></div><h1 class=\"condensed\" data-in=\"3.6\" data-a=\"stamp\" data-sfx=\"impact\" style=\"font-size:130px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">mismo <span class=\"g\">total</span></h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Se puede prorratear en 12 si lo dice el convenio (art. 31 del Estatuto de los Trabajadores).</div></div>"
+   "voz": "Repartido en catorce pagas, son mil doscientos veintiuno al mes. En doce, mil cuatrocientos veinticuatro. El total es el mismo.",
+   "html": "<div data-video='{\"src\": \"3d/calendario.mp4\", \"dim\": 0.25, \"desde\": 1.2, \"velocidad\": 0.8}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-480px\"><div class=\"tag \" data-in=\"0.4\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"0.48\" data-a=\"type\" data-sfx=\"type\">14 pagas × 1.221 €</span></div><div class=\"tag \" data-in=\"2.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"2.28\" data-a=\"type\" data-sfx=\"type\">12 pagas × 1.424,50 €</span></div><h1 class=\"condensed\" data-in=\"4.2\" data-a=\"stamp\" data-sfx=\"impact\" style=\"font-size:120px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">= <span class=\"g\">17.094 €</span></h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Se puede prorratear en 12 si lo dice el convenio (art. 31 del Estatuto de los Trabajadores).</div></div>",
+   "trans": "zoom"
   },
   {
-   "voz": "Y Hacienda te retiene sobre el sueldo anual. El neto, igual.",
-   "trans": "cut",
-   "html": "<div class=\"col center\"><i data-icon=\"lucide:landmark\" data-size=\"150\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 data-in=\"0.5\" data-a=\"up\" style=\"font-size:80px\">neto al año</h2><div data-in=\"1.4\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:240px\">=</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Algoritmo de retenciones 2026 de la Agencia Tributaria. Tu resultado final depende de tu declaración.</div></div>"
+   "voz": "Y Hacienda te retiene lo mismo, porque calcula sobre todo el año.",
+   "html": "<div class=\"col center\"><i data-icon=\"lucide:landmark\" data-size=\"150\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 data-in=\"0.5\" data-a=\"up\" style=\"font-size:80px\">retención</h2><div data-in=\"1.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:200px\">igual</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Algoritmo de retenciones 2026 de la Agencia Tributaria. Tu resultado final depende de tu declaración.</div></div>",
+   "trans": "cut"
   },
   {
-   "voz": "Lo único que cambia es cuándo llega. Dos meses, doble.",
-   "trans": "slide",
-   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">LO ÚNICO QUE CAMBIA</div><h1 class=\"condensed\" data-in=\"0.4\" data-a=\"words\" style=\"font-size:130px\">cuándo <span class=\"g\">llega</span></h1><div class=\"row\" data-in=\"1.5\" data-a=\"up\" style=\"gap:24px;justify-content:center\"><div class=\"chip\" style=\"font-size:48px\">junio*</div><div class=\"chip gold\" style=\"font-size:48px\">diciembre</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">*Una es en Navidad; el mes de la otra lo fija el convenio.</div></div>"
+   "voz": "Lo único que cambia es cuándo llega el dinero. Dos meses al año, doble.",
+   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">LO ÚNICO QUE CAMBIA</div><h1 class=\"condensed\" data-in=\"0.4\" data-a=\"words\" style=\"font-size:124px\">cuándo <span class=\"g\">llega</span></h1><div class=\"row\" data-in=\"1.6\" data-a=\"up\" style=\"gap:24px;justify-content:center\"><div class=\"chip\" style=\"font-size:48px\">junio*</div><div class=\"chip gold\" style=\"font-size:48px\">diciembre</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">*Una es en Navidad; el mes de la otra lo fija el convenio.</div></div>",
+   "trans": "slide"
   },
   {
    "voz": "Envíaselo a quien cree que es un regalo.",
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien cree que es un regalo.</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
    "trans": "fade",
    "sfx": [
     {
@@ -111,14 +114,13 @@
      "s": "success",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien cree que es un regalo.</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+   ]
   }
  ],
  "escenas3d": {
-  "script": "generator/escenas3d/comun_torres.py",
+  "script": "generator/escenas3d/comun_objetos.py",
   "tomas": {
-   "torres": 150
+   "calendario": 150
   },
   "res": [
    720,
@@ -132,27 +134,17 @@
     "studio_small_09",
     "photo_studio_loft_hall"
    ],
-   "tex_madera": [
-    "dark_wooden_planks",
-    "wood_table_001",
-    "rosewood_veneer1"
+   "tex_pizarra": [
+    "slate_floor",
+    "slate_driveway",
+    "rock_tile_floor"
    ]
   },
-  "torres": {
-   "valores": [
-    17094,
-    17094
-   ],
-   "etiquetas": [
-    "14 pagas",
-    "12 pagas"
-   ],
-   "oro": [
-    0,
-    1
-   ],
-   "max_monedas": 60,
-   "orden": "juntas"
+  "calendario": {
+   "dobles": [
+    5,
+    11
+   ]
   }
  }
 }
