@@ -30,7 +30,7 @@ el alcance y los envíos de los Reels de bitcoin frente al resto, y cuéntaselo 
 | 7 | Bitcoins perdidos para siempre (claves olvidadas; estimaciones de millones) | Curiosidad | "Millones de bitcoins están perdidos para siempre." |
 | 8 | Qué es un satoshi: puedes tener 0,0001 BTC | Mito | "'Bitcoin es muy caro para mí.' Mito: se divide en cien millones." |
 | 9 | Cómo funciona la minería y cuánta energía gasta | Explicado | "Bitcoin gasta tanta electricidad como un país entero." (verificar país y cifra) |
-| 10 | Caídas históricas: -80 % en 2018, -75 % en 2022, ahora | Gráfico | "Bitcoin ya ha caído más de un 75 % dos veces." |
+| 10 | Caídas históricas: -80 % en 2018, -75 % en 2022, ahora (hecho: csf-72, −67,5 % desde 126.080 $ con el mínimo de 40.810 $ del 05-12-2026 frente a −84 % en 2018 y −77 % en 2022) | Gráfico | "Bitcoin ya ha caído más de un 75 % dos veces." |
 | 11 | Impuestos en España: las ganancias tributan en la base del ahorro (tramos 19-30 %) (hecho: csf-57, pérdidas y compensación en la renta) | Tu bolsillo | "Si ganas mil euros con bitcoin, Hacienda se queda…" |
 | 12 | Modelo 721 y cripto en exchanges extranjeros; DAC8 (Hacienda ya ve tus movimientos) | Actualidad | "Desde 2026, Hacienda recibe datos de tus exchanges." |
 | 13 | Exchange frente a monedero propio ("not your keys, not your coins"; casos FTX, Mt. Gox) (hecho: csf-54, con el hackeo de Binance de oct. 2026) | A vs B | "Si tu bitcoin está en un exchange, técnicamente no es tuyo." |
