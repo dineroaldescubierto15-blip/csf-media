@@ -1,12 +1,12 @@
 # Escucha de posts/csf-69_reel-bitcoin-monedas-2009-despiertan/reel.mp4 (earshot)
-reel.mp4: 0:00.00-0:29.36 (29.4 s). Loudness -15.0 LUFS integrated, true peak -1.0 dBTP, LRA 1.9 LU; loudest 0:10.50-0:13.50 (-13.5 LUFS short-term). No steady beat grid (pulse clarity 0.02 < 0.15). 2 section(s): 0:00.00-0:18.95 funk music, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration; 0:18.95-0:29.35 glitch hop music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration. 205 events (7.0/s); 20 tagged (10 ui, 6 voice, 1 note, 1 whoosh, 1 key, 1 hit; tags are hints). Strongest accents over a running bed: 0:14.24 +19 dB, 0:08.95 +17 dB (chat message pop), 0:16.64 +16 dB (chat message pop). Sync to 61 cuts: 36% have an onset within 1 frame (chance 43%), 90% within 100 ms, median |offset| 48 ms; 8% land on a strong accent (>= 11 dB over the bed) within 1 frame (chance 9%); 2 met by a whoosh / riser peak; 3 only by a level peak (soft whoosh / swell?); 1 without a hit: 0:08.10.
+reel.mp4: 0:00.00-0:29.36 (29.4 s). Loudness -15.0 LUFS integrated, true peak -1.0 dBTP, LRA 1.9 LU; loudest 0:10.50-0:13.50 (-13.5 LUFS short-term). No steady beat grid (pulse clarity 0.02 < 0.15). 2 section(s): 0:00.00-0:18.95 funk music, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration; 0:18.95-0:29.35 glitch hop music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration. 205 events (7.0/s); 20 tagged (9 ui, 7 voice, 1 note, 1 whoosh, 1 key, 1 hit; tags are hints). Strongest accents over a running bed: 0:14.24 +19 dB, 0:08.95 +17 dB (chat message pop), 0:16.64 +16 dB (chat message pop). Sync to 65 cuts: 35% have an onset within 1 frame (chance 43%), 91% within 100 ms, median |offset| 48 ms; 8% land on a strong accent (>= 11 dB over the bed) within 1 frame (chance 9%); 1 met by a whoosh / riser peak; 4 only by a level peak (soft whoosh / swell?); 1 without a hit: 0:08.10.
 
 SECTIONS
   0:00.00-0:18.95  funk music, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  -15 LUFS  [AST music 0.38, speech 0.49]
   0:18.95-0:29.35  glitch hop music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  -16 LUFS  [AST music 0.57, speech 0.74]
 
 TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
-== 0:00.00-0:18.95  funk music, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  (+98 untagged onsets, 5.2/s)
+== 0:00.00-0:18.95  funk music, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  (+96 untagged onsets, 5.1/s)
  0:00.20  CUT     no onset; level peak +140 ms, rising 37 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
  0:00.59  -      high onset                                       -3.1 dBFS  +0.0 dB    24 ms  1.1 kHz  | cut -78 ms near
  0:01.20  VOICE? short vocal sound / chat message pop             -1.7 dBFS +10.7 dB   321 ms  1.3 kHz  | cut -70 ms near
@@ -16,8 +16,10 @@ TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  
  0:02.63  -      full onset                                       -1.5 dBFS  +8.7 dB   115 ms   990 Hz  | cut -35 ms near
  0:03.12  -      high onset                                       -1.6 dBFS  +5.2 dB    53 ms  1.1 kHz  | cut -12 ms OK
  0:03.64  -      high onset                                       -2.4 dBFS  +6.5 dB    63 ms   826 Hz  | cut -26 ms OK
- 0:04.02  UI?    chat message pop / bubble pop                    -4.3 dBFS  +6.8 dB    60 ms  1.5 kHz  | cut +50 ms near; cut -83 ms near
+ 0:04.02  -      high onset                                       -4.3 dBFS  +6.8 dB    60 ms  1.5 kHz  | cut +50 ms near; cut -83 ms near
  0:04.39  -      low onset                                       -14.0 dBFS  +0.0 dB     3 ms  1.4 kHz  | cut -9 ms OK
+ 0:05.60  -      high onset                                      -10.9 dBFS  +4.8 dB   127 ms  7.7 kHz  | cut -36 ms near
+ 0:05.71  VOICE? spoken word / chat message pop                   -1.6 dBFS  +8.7 dB  2000 ms    88 Hz
  0:06.85  UI?    chat message pop / short vocal sound             -3.2 dBFS +11.6 dB    96 ms   543 Hz  | cut -14 ms OK
  0:07.32  -      high onset                                       -2.6 dBFS  +7.4 dB   585 ms   639 Hz  | cut +15 ms OK
  0:07.46  -      high onset                                       -3.8 dBFS  +3.7 dB    63 ms   688 Hz  | cut -10 ms OK
@@ -49,7 +51,7 @@ TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  
  0:17.78  -      high onset                                       -1.4 dBFS  +8.8 dB   288 ms   934 Hz  | cut +84 ms near
  0:18.33  -      full onset                                       -7.7 dBFS  +1.9 dB    26 ms   656 Hz  | cut -99 ms near
  0:18.70  CUT     no onset; level peak -90 ms, rising 4 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
-== 0:18.95-0:29.35  glitch hop music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  (+48 untagged onsets, 4.6/s)
+== 0:18.95-0:29.35  glitch hop music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  (+47 untagged onsets, 4.5/s)
  0:19.56  -      high onset                                       -1.5 dBFS +12.4 dB   204 ms  1.1 kHz  | cut -8 ms OK
  0:19.62  NOTE   plucked string note / chat message pop           -1.5 dBFS +12.4 dB   142 ms  1.4 kHz
  0:19.87  -      low onset                                        -2.6 dBFS  +6.9 dB    76 ms   388 Hz  | cut +2 ms OK
@@ -60,11 +62,13 @@ TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  
  0:21.88  -      high onset                                       -3.2 dBFS  +8.7 dB    64 ms  1.3 kHz  | cut +17 ms OK
  0:22.10  -      high onset                                       -2.7 dBFS  +6.3 dB    82 ms   595 Hz  | cut +65 ms near
  0:22.98  -      low onset                                       -13.0 dBFS  +6.4 dB    15 ms    73 Hz  | cut +49 ms near
+ 0:23.56  -      high onset                                       -2.9 dBFS  +1.5 dB   165 ms  2.4 kHz  | cut +26 ms OK
+ 0:23.67  CUT     no onset; level peak +143 ms, rising 10 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
+ 0:24.49  -      high onset                                       -3.3 dBFS  +6.5 dB    67 ms   689 Hz  | cut +91 ms near; cut -76 ms near
  0:24.92  -      high onset                                       -3.7 dBFS  +7.6 dB   327 ms   645 Hz  | cut +17 ms OK
  0:25.23  CUT     no onset; level peak -83 ms, rising 22 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
  0:25.53  KEY?   mechanical keyboard key press / short vocal so   -6.6 dBFS +10.0 dB    33 ms   718 Hz
  0:25.62  HIT?   punchy impact hit / short vocal sound            -2.2 dBFS +11.6 dB    50 ms  1.3 kHz  | cut +23 ms OK
- 0:25.85  -      full swell                                       -1.9 dBFS  +9.5 dB  1000 ms   798 Hz  | cut -250 ms swell
  0:26.96  UI?    chat message pop / spoken word                   -3.4 dBFS +10.1 dB   326 ms   634 Hz  | cut +62 ms near
  0:27.53  VOICE? spoken word / chat message pop                   -1.5 dBFS +11.4 dB    75 ms  1.1 kHz  | cut -38 ms near
  0:27.70  -      high onset                                      -11.6 dBFS  +0.7 dB   117 ms  2.6 kHz  | cut -28 ms OK
