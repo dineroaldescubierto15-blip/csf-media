@@ -4,7 +4,7 @@ Cuenta: **@capital.sin.filtros** (Instagram, IG user id 17841428832055293). Due�
 Este repositorio es **público**: nunca escribas aquí tokens, IDs privados ni datos personales.
 
 El manual de marca completo está en Google Drive (carpeta "Claude/01_Marca", archivo
-`Manual_de_Marca_Capital_Sin_Filtros_v1.2.docx`, id `1KvJBlnDttbz1qGDtM5RMdPnStYhm9a84`; la v1.1 sigue en la carpeta).
+`Manual_de_Marca_Capital_Sin_Filtros_v1.3.docx`, id `1PV1QBrz6NhumDElT0t6cLUAw5xfv6vMX`; las versiones anteriores siguen en la carpeta).
 Lo esencial está resumido abajo; si dudas, léelo.
 
 ## Marca en 20 líneas
