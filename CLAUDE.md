@@ -4,7 +4,7 @@ Cuenta: **@capital.sin.filtros** (Instagram, IG user id 17841428832055293). Due�
 Este repositorio es **público**: nunca escribas aquí tokens, IDs privados ni datos personales.
 
 El manual de marca completo está en Google Drive (carpeta "Claude/01_Marca", archivo
-`Manual_de_Marca_Capital_Sin_Filtros_v1.1.docx`, id `1K1Dj4Z_9j_mqNWrVkl_v9AN-TsGVjaL2`).
+`Manual_de_Marca_Capital_Sin_Filtros_v1.2.docx`, id `1KvJBlnDttbz1qGDtM5RMdPnStYhm9a84`; la v1.1 sigue en la carpeta).
 Lo esencial está resumido abajo; si dudas, léelo.
 
 ## Marca en 20 líneas
@@ -33,6 +33,13 @@ Lo esencial está resumido abajo; si dudas, léelo.
   1080×1920, **20-35 s (60-100 palabras)**, escenas cortas, **estilo v2 por defecto** (`"subtitulos": "karaoke"`, `"ritmo": true`, `"grano": true`; ver Infraestructura), voz en off oficial ("csf"). Guion dinámico y cercano
   (preguntas, frases cortas, contrastes), números EN LETRAS en la voz. Gancho completo en el **fotograma 0** (cifra o frase concreta, sin `data-in` en la escena 1); respuesta antes del 40 %.
   Contenido en la zona segura (no tapar abajo ni a la derecha). Cierre ≤ 3 s: remate + CTA de envío ("Envíaselo a quien…") + aviso legal en pequeño.
+- **Kit de skills por Reel (desde el 07-12-2026, decisión de Pol)**: antes de cada vídeo, lee `docs/skills-video.md` y usa todo lo
+  que aporte. Incluye las 3 del clip de referencia de Pol: `mcp-for-blender` (Blender desde Claude), `blender-*` (luz, hora del
+  día, materiales, render) y `polyhaven` (HDRIs, texturas y modelos CC0): **tomas 3D reales** detrás del dato cuando el tema
+  tenga un objeto (workflow `render-3d.yml` → `data-video`). Anota en el `plan` del spec el campo `"skills"`.
+- **Qué funciona (07-12-2026, `docs/viralidad.md` §11)**: el único Reel reciente con éxito es csf-65 (reto de 52 semanas):
+  ganancia accionable (de poco a mucho), reto que se propone a alguien, truco final. Al menos 1 de cada 3 Reels va así
+  (serie "Retos de ahorro 2027"); ganchos en ganancia o curiosidad antes que en pérdida.
 - Crecimiento (cuenta nueva, ver `docs/crecimiento.md`): primera línea del caption con la palabra clave que se busca
   (Euríbor, IRPF, fondo de emergencia…); gancho del Reel en texto en pantalla y voz en el primer segundo; alterna CTA
   y usa "Envíaselo a quien…" cuando el tema se preste; usa series reconocibles ("Mito o realidad", "Tu primer sueldo",
@@ -102,7 +109,12 @@ Lo esencial está resumido abajo; si dudas, léelo.
   workflow `ilustracion.yml` (Commons, Openverse/Flickr, Unsplash); `tools/ilustrar.py` también hace ilustraciones y
   estilos de dibujo si alguna vez hacen falta. Ver `docs/reels.md`.
 - Skills de vídeo y sonido en `.claude/skills/` (versiones en `skills-lock.json`): `gsap-*`, `hyperframes*` (y su
-  registro de ~450 bloques), `remotion-*`, `earshot`, `real-sound`, `real-sfx`, `find-skills`. Ver `docs/reels.md`.
+  registro de ~450 bloques), `remotion-*`, `earshot`, `real-sound`, `real-sfx`, `find-skills`, y desde el 07-12-2026
+  `mcp-for-blender`, `blender-*` (11) y `polyhaven`. Inventario y uso: `docs/skills-video.md`.
+- **3D (Blender)**: `generator/blender3d.py` (utilidades bpy: luz, cámara, materiales, render) + `generator/escenas3d/<slug>.py`
+  (una escena por Reel, con `--toma`). Vista previa local: venv con `pip install bpy==5.3.0` y `--res 360 640 --samples 8 --frames 1,60`.
+  Render: workflow `render-3d.yml` (inputs `{"slug": ...}`; trozos en paralelo, Poly Haven, sube `posts/<slug>/3d/<toma>.mp4`),
+  **antes** de `render-reel.yml`. En el spec: `"escenas3d"` (script, tomas con nº de fotogramas, res, samples, polyhaven).
 - `generator/render.py <spec.json>`: genera las slides desde un spec (ver docstring y `generator/specs/ejemplo-csf-01.json`).
 - `tools/build_post.py <slug> <caption.txt> [--reel]`: crea `posts/<slug>/post.json` (carrusel: files; reel: video_url
   servido por jsDelivr como video/mp4).
@@ -160,7 +172,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    antes (`fecha` más antigua); el resto, `prioridad` 0. Tras crear los registros, envía a Pol la lista de la cola
    (aprobados en orden de publicación con número y tema, y pendientes) con `tools/send_msg.py`.
 5. Elige temas sin repetir los publicados/pendientes recientes (mira los slugs de la cola). Varía pilares.
-6. Para cada carrusel o reel: investiga y verifica datos (WebSearch), calcula cifras con Python, escribe el spec con
+6. Para cada carrusel o reel: lee `docs/skills-video.md` y prepara las skills útiles (3D con Blender/Poly Haven si hay un objeto); investiga y verifica datos (WebSearch), calcula cifras con Python, escribe el spec con
    SVG propios, renderiza, **mira el mosaico** (`generator/.preview.png`) y arregla solapes o textos densos,
    escribe el caption, pasa el semáforo. Reels: sigue `docs/viralidad.md` (reglas duras, ganchos, formatos, temas) y `docs/reels.md` (plan en el spec con idea, 3 ganchos,
    estructura y re-ganchos; vista previa `--sin-voz`; tras el render, fotogramas + `escucha.txt`).

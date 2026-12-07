@@ -1,0 +1,46 @@
+# Kit de skills para cada Reel (desde el 07-12-2026, decisión de Pol)
+
+Pol: "Antes de hacer cualquier vídeo, explora todas las skills, mira cuáles sirven para cada cosa y tenlas a punto
+para usarlas cada vez." Este documento es ese inventario. **Léelo antes de escribir el spec de cada Reel** y anota en
+el `plan` del spec (campo `"skills"`) cuáles has usado y para qué.
+
+## 1. Las tres del clip de referencia (instaladas el 07-12-2026)
+| Skill | Para qué ("le da...") | Cómo se usa aquí |
+|---|---|---|
+| `mcp-for-blender` | **manos**: Claude construye, mira y corrige una escena de Blender | En la nube, scripts bpy por Reel (`generator/escenas3d/<slug>.py` + `generator/blender3d.py`), vista previa local con `pip install bpy==5.3.0` y render en `render-3d.yml`. En vivo, en el ordenador de Pol (`uvx mcp-for-blender setup`) |
+| `blender-*` (11, EL4CTEO/blender-skills) | **oficio**: dónde va la luz, a qué hora del día, materiales de verdad | `blender-core` primero; `blender-lighting-lookdev` (key/fill/rim, 85 mm, f/1,4-4), `blender-time-of-day` (temperatura de color y ambiente), `blender-pbr-materials`, `blender-rendering` (Cycles, AgX, OIDN), `blender-animation` (claves con easing), `blender-geometry-nodes` (repetir/instanciar: monedas, billetes, sobres), `blender-stylized-npr` (look dibujado si encaja), `blender-asset-qa` (revisar mallas), `blender-scene-setup`, `blender-workflow-recipes` |
+| `polyhaven` | **entornos · texturas · modelos** CC0 (~2.400) | `tools/polyhaven.py`; en el spec `"escenas3d": {"polyhaven": {...}}`; se bajan en Actions |
+
+Flujo 3D: guion → decidir 1-3 **tomas 3D** que aporten (el objeto del que se habla: sobres, monedas, una hucha, un
+piso en miniatura, un móvil con la app del banco, un gráfico 3D...) → script de la escena → fotogramas de prueba en
+local (360×640, 8-12 muestras) y **mirarlos** → `render-3d.yml` (≈15-25 min en paralelo) → spec del Reel con
+`<div data-video='{"src":"3d/<toma>.mp4","dim":0.3}'></div>` de fondo y el texto encima → `render-reel.yml`.
+Las tomas 3D van detrás del texto (oscurecidas con `dim`), no en lugar del dato: el dato sigue siendo grande y legible.
+
+## 2. Las que ya teníamos (qué aporta cada una)
+| Fase | Skill | Úsala para |
+|---|---|---|
+| Idea | `agent-reach` (solo lectura) | Leer vídeos/hilos de referencia cuando haya salida a esas webs (ahora casi nunca) |
+| Idea | `reverse-any-video` | Si Pol manda un Reel de referencia: reconstruir su estructura escena a escena (ritmo, tipos de plano, rótulos) |
+| Diseño | `hyperframes-registry` | ~450 bloques (tipografía cinética, transiciones shader, contadores, subtítulos). Busca ahí antes de inventar un efecto y pórtalo a `TL(i)` |
+| Diseño | `gsap-core`, `gsap-timeline`, `gsap-plugins`, `gsap-utils`, `gsap-performance` | Animación a medida dentro de una escena (`TL(i)`, SplitText, DrawSVG, MorphSVG, CustomEase) |
+| Diseño | `dataviz` | Gráficos con datos reales (`data-chart` o SVG propio): forma, color, lectura en móvil |
+| Diseño | `hyperframes`, `hyperframes-cli`, `media-use` | Piezas especiales renderizadas aparte (mapas, 3D web, recortes, gradación de color) |
+| Diseño | `remotion-*` | Alternativa en React para una pieza concreta (mapas `remotion-maps`, subtítulos) |
+| Sonido | `earshot` | Generar efectos que falten y **escuchar** el resultado (`escucha.txt`) |
+| Sonido | `real-sfx`, `real-sound` | Sonidos grabados reales cuando los sintéticos se quedan cortos |
+| Revisión | `skill-inspector` + `tools/scan_skills.py` | Antes de instalar cualquier skill nueva (`docs/seguridad-skills.md`) |
+| Fuera de uso | `style-sampling` (plantillas de pago de HeyGen), `figma`, `slideshow`, `remotion-saas`, `remotion-license`, `gsap-react/frameworks/scrolltrigger` | No aplican a un Reel renderizado por fotogramas |
+
+## 3. Recursos de estilo nuevos en `reel_fx.py` (inspirados en el clip)
+- `data-video`: vídeo de fondo determinista (tomas 3D u otro clip). Opciones: `dim`, `zoom`, `desde`, `velocidad`, `loop`.
+- `.tag` (chip monoespaciado, como "abre tu Blender" del clip) con texto que se escribe (`data-a="type"`); `.tag.g` dorado.
+- `.condensed` (titular en mayúsculas, peso 900, muy apretado).
+- `.seg` (barra de progreso por partes "1/3"), para series o listas.
+
+## 4. Checklist por Reel (además de `docs/viralidad.md`)
+1. ¿Hay al menos una toma 3D o una pieza visual "de verdad" (no solo texto sobre fondo)?
+2. ¿Cada escena cambia de tipo de plano (3D → texto/gráfico → 3D…)?
+3. ¿Los rótulos son cortos (chips) y el dato es enorme?
+4. ¿Se ha mirado cada toma 3D en fotogramas antes del render final?
+5. ¿Está en el `plan` del spec el campo `"skills"`?

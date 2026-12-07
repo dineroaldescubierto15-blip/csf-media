@@ -183,3 +183,27 @@ Fuentes:
 - Prensa sobre vídeos virales de sueldo y alquiler en España:
   - [Cronista](https://www.cronista.com/espana/economia-finanzas/una-joven-argentina-en-espana-se-decepciona-al-recibir-su-primer-sueldo-asegura-que-no-le-alcanza-ni-para-pagar-el-alquiler)
   - [Qué!](https://www.que.es/2026/06/06/trabajar-noruega-salario-asistente-infantil/)
+
+## 11. Qué funciona y qué no (revisión del 07-12-2026)
+Datos: las estadísticas automáticas están caídas desde el 26-11 (token de Instagram caducado, error 190). Pol dice que
+de los últimos Reels **solo csf-65 (reto de las 52 semanas, 1.378 €)** ha funcionado; el resto, no.
+
+Qué tenía csf-65 que no tenían los demás:
+| csf-65 (funcionó) | Los demás (no funcionaron) |
+|---|---|
+| **Ganancia**: "un euro más cada semana → 1.378 €" | **Pérdida o miedo**: "te cuesta", "pierdes", "cae un 15 %", "Hacienda se queda" |
+| **Algo que puedes hacer mañana** (un reto, con pasos) | Un dato para saber (noticia, impuesto, coste) sin acción |
+| De **muy poco a mucho** (1 € → 1.378 €): sorpresa matemática | Cifras grandes ajenas (millones liquidados, precio de bitcoin) |
+| Se propone a alguien ("¿lo hacemos?") y cae en fecha (propósitos de enero) | CTA "envíaselo a quien…" genérico |
+| Giro útil al final (el truco de hacerlo al revés) | Final de advertencia ("ojo, no garantiza nada") |
+
+Reglas que salen de aquí (hasta tener estadísticas que digan otra cosa):
+1. **Al menos 1 de cada 3 Reels es "accionable en positivo"**: reto, hábito, truco o cuenta que el espectador puede
+   aplicar ya y que acaba en una cifra que gana (no que pierde). Serie reconocible: **"Retos de ahorro 2027"**.
+2. Gancho en **ganancia o curiosidad** antes que en pérdida ("Cien sobres. 5.050 €." mejor que "Esto te cuesta…").
+3. Cierra con un **truco útil**, no con un aviso. El aviso legal sigue, en pequeño.
+4. Bitcoin diario: 7 Reels (27-11 a 06-12) sin éxito según Pol. Se mantiene la prueba porque lo decidió Pol, pero
+   con ángulos de curiosidad o historia (no solo el precio del día). Pedir a Pol si quiere bajar a 2-3 por semana.
+5. Calidad visual: escenas 3D reales (Blender + Poly Haven) detrás del dato cuando el tema tenga un objeto
+   (`docs/skills-video.md`). Primera prueba: csf-75 (reto de los 100 sobres).
+6. Cuando vuelvan las estadísticas: comparar csf-65 y csf-75 con el resto (% visto, envíos) y ajustar esta tabla.
