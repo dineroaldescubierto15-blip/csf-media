@@ -97,7 +97,7 @@
    "html": "<div data-video='{\"src\": \"3d/moneda.mp4\", \"dim\": 0.3, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-330px\"><div class=\"tag g\" style=\"font-size:40px\">DÍA 365 · +3,65 €</div><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">667,95 €</div><h1 class=\"condensed\" style=\"font-size:104px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">en la hucha</h1></div>"
   },
   {
-   "voz": "Y empezaste con un céntimo.",
+   "voz": "Y empezaste con un céntimo. Al final, el truco para no abandonar.",
    "trans": "cut",
    "sfx": [
     {
@@ -106,7 +106,7 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"bgword\">0,01</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px\">Empezaste con</h2><div data-in=\"0.35\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px;white-space:nowrap\">0,01 €</div></div><div class=\"tag\" data-in=\"1.0\" data-a=\"fade\">al final: el truco para no abandonar</div></div>"
+   "html": "<div class=\"bgword\">0,01</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px\">Empezaste con</h2><div data-in=\"0.35\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px;white-space:nowrap\">0,01 €</div></div><div class=\"tag g\" data-in=\"1.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: EL TRUCO</div></div>"
   },
   {
    "voz": "Es el reto del céntimo. Cada día, un céntimo más.",
@@ -118,7 +118,7 @@
      "v": 0.6
     }
    ],
-   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.45, \"velocidad\": 0.5}'></div><div class=\"col\" style=\"gap:22px;margin-top:-380px;align-items:flex-start\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"left\" style=\"font-size:112px\">El reto<br><span class=\"g\">del céntimo</span></h1><div class=\"tag \" data-in=\"0.9\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"0.98\" data-a=\"type\" data-sfx=\"type\">día 1 &nbsp;&nbsp;→ 0,01 €</span></div><div class=\"tag \" data-in=\"1.4\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.48\" data-a=\"type\" data-sfx=\"type\">día 2 &nbsp;&nbsp;→ 0,02 €</span></div><div class=\"tag g\" data-in=\"1.9\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.98\" data-a=\"type\" data-sfx=\"type\">día 365 → 3,65 €</span></div></div>"
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.45, \"velocidad\": 0.5}'></div><div class=\"col\" style=\"gap:22px;margin-top:-380px;align-items:flex-start\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"left\" style=\"font-size:112px\">El reto<br><span class=\"g\">del céntimo</span></h1><div class=\"tag \" data-in=\"0.35\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"0.43\" data-a=\"type\" data-sfx=\"type\">día 1 &nbsp;&nbsp;→ 0,01 €</span></div><div class=\"tag \" data-in=\"0.75\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"0.83\" data-a=\"type\" data-sfx=\"type\">día 2 &nbsp;&nbsp;→ 0,02 €</span></div><div class=\"tag g\" data-in=\"1.15\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.23\" data-a=\"type\" data-sfx=\"type\">día 365 → 3,65 €</span></div></div>"
   },
   {
    "voz": "En enero metes cinco euros en total. En diciembre, ciento ocho.",
