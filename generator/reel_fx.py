@@ -117,11 +117,20 @@ body.subs-kar.has-subs .scene{padding-bottom:820px}
 EXTRA_JS = """
 window.__timelines = window.__timelines || {};
 (function(){
-  // palabra a palabra / letra a letra: partir el texto una vez
+  // palabra a palabra / letra a letra: partir el texto una vez (words conserva <br> y <span class="g">)
   for (const el of document.querySelectorAll('[data-a="words"],[data-a="type"]')) {
     const chars = el.dataset.a === 'type';
-    const parts = chars ? [...el.textContent] : el.textContent.split(/(\\s+)/);
-    el.innerHTML = parts.map(p => /^\\s+$/.test(p) ? p : `<span class="${chars?'w-char':'w-word'}" style="opacity:0">${p}</span>`).join('');
+    if (chars) {
+      el.innerHTML = [...el.textContent].map(p => /^\\s+$/.test(p) ? p : `<span class="w-char" style="opacity:0">${p}</span>`).join('');
+    } else {
+      let html = '';
+      for (const n of [...el.childNodes]) {
+        if (n.nodeType === 3) html += n.textContent.split(/(\\s+)/).map(p => !p ? '' : /^\\s+$/.test(p) ? p : `<span class="w-word" style="opacity:0">${p}</span>`).join('');
+        else if (n.nodeName === 'BR') html += '<br>';
+        else { n.classList.add('w-word'); n.style.opacity = 0; html += n.outerHTML; }
+      }
+      el.innerHTML = html;
+    }
   }
 
   // contador de rodillos (data-a="wheel" data-to="3234" data-suf=" €" data-pre="+" data-dec="0"): cada dígito gira hasta su valor
