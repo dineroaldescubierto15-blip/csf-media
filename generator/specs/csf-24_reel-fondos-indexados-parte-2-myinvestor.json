@@ -1,102 +1,156 @@
 {
  "slug": "csf-24_reel-fondos-indexados-parte-2-myinvestor",
- "music_seed": 9,
- "subtitulos": true,
- "fondo": "grid",
+ "music_seed": 24,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
  "plan": {
-  "idea": "Parte 2 (publicidad, enlace de afiliado de Pol): dónde invertir en fondos indexados del S&P 500 con comisiones bajas (MyInvestor), con riesgos y condiciones.",
-  "promesa": "Ver un ejemplo real de costes de un indexado del S&P 500 y qué mirar.",
-  "palabra_clave": "fondos indexados",
-  "ganchos": [
-   "¿Dónde invierto yo en fondos indexados? Te lo enseño. (claridad 5, curiosidad 4, relevancia 4, concreción 3)",
-   "Seis euros al año por diez mil invertidos. (4, 4, 4, 5)",
-   "Lo que pago por mi fondo indexado. (4, 4, 3, 3)"
+  "formato": "Serie 'Fondos indexados' (parte 2/2, prioridad 2, PUBLICIDAD: enlace de afiliado de Pol) con el ARCO MODERNO. Sin primera persona.",
+  "idea": "Fondos indexados del S&P 500 en MyInvestor con gastos corrientes de 0,05-0,10 % (Rankia, act. 30/11/2026); Fidelity S&P 500 (IE00BYX5MX67) 0,06 %: con 10.000 € son 6 € al año, frente a 180 € con un 1,8 %. Sin comisiones de custodia, compra, reembolso ni traspaso; cambio de divisa 0,30 % en fondos fuera del euro. Promoción: 25 € brutos si en 3 meses inviertes 100 € (u otras condiciones), según tuplanamigo (07/07/2026).",
+  "gancho": "Seis euros al año. Es lo que cuesta tener diez mil euros en un fondo del S&P quinientos.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: 6 € al año por 10.000 €."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: con un fondo caro, 180 € (torres 3D)."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Dónde: MyInvestor, fondos 0,05-0,10 %."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Sin comisiones de plataforma (ojo, cambio de divisa)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Ojo riesgo: solo EE. UU. y en dólares."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Promo con el enlace de la bio (publicidad)."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Compara antes. Seguir."
+   }
   ],
-  "gancho": "¿Dónde invierto yo en fondos indexados? Te lo enseño.",
-  "bucle": "¿Cuánto cuesta? -> 6 € frente a 180 € al año (se cierra en la escena 3).",
-  "golpes": [
-   "MyInvestor, desde 0,05 %",
-   "Fidelity 0,06 %: 6 € vs 180 €",
-   "Sin comisiones de plataforma",
-   "Riesgo: EE. UU. y dólar",
-   "Enlace de afiliado (condiciones)"
-  ],
-  "re_ganchos": [
-   "~10 s: ¿Y en euros?",
-   "~26 s: Ojo",
-   "~33 s: Y además"
-  ],
-  "recompensa": "Con 10.000 €, 6 € al año de comisión frente a 180 €.",
-  "cta": "Compara siempre antes de elegir."
+  "bucle": "Escena 2 promete 'dónde se consigue'; se paga en la 3.",
+  "donde_se_aplana": "Escena 4 (condiciones): chips rápidos.",
+  "cta": "Sigue la cuenta para entender tu dinero sin humo.",
+  "skills": "comun_torres, wheel, punch, type."
  },
  "scenes": [
   {
-   "voz": "¿Dónde invierto yo en fondos indexados? Te lo enseño.",
-   "dur": 3.4,
+   "voz": "Seis euros al año. Es lo que cuesta tener diez mil euros en un fondo del S&P quinientos.",
    "sfx": [
     {
-     "t": 0.05,
-     "s": "impact",
-     "v": 0.8
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
     }
    ],
-   "html": "<div class=\"chip gold\" style=\"font-size:28px;letter-spacing:.12em;padding:8px 20px\" data-in=\"0\" data-a=\"fade\">PUBLICIDAD</div><div class=\"chip\" style=\"margin-top:24px\" data-in=\"0.1\" data-a=\"pop\">Parte 2/2</div><h1 style=\"margin-top:40px\" data-in=\"0.2\" data-a=\"words\" data-step=\"0.1\">¿Dónde invierto en <span>fondos indexados</span>?</h1><i data-icon=\"lucide:chart-pie\" data-size=\"140\" class=\"g\" style=\"margin-top:30px\" data-in=\"1.2\" data-a=\"spin\"></i>"
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.4, \"desde\": 4.2, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" style=\"font-size:36px\">PUBLICIDAD · FONDOS INDEXADOS 2/2</div><div class=\"big2 g\" style=\"font-size:300px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">6 €</div><h1 class=\"condensed\" style=\"font-size:96px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">al año por<br>10.000 €</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">Fidelity S&amp;P 500 Index Fund (IE00BYX5MX67): gastos corrientes 0,06 % (Rankia, act. 30/11/2026). Cálculo propio.</div></div>"
   },
   {
-   "voz": "Uso MyInvestor. Tiene fondos que replican el S&P quinientos con comisiones desde el cero coma cero cinco por ciento al año.",
-   "trans": "slide",
-   "html": "<div class=\"chip gold\" style=\"font-size:28px;letter-spacing:.12em;padding:8px 20px\" data-in=\"0\" data-a=\"fade\">PUBLICIDAD</div><div class=\"k\" style=\"margin-top:30px\" data-in=\"0\" data-a=\"fade\">MyInvestor · fondos del S&amp;P 500</div><p data-in=\"0.4\" data-a=\"up\">Gastos corrientes desde</p><div class=\"big g\" data-in=\"3.0\" data-a=\"stamp\" data-sfx=\"cash\">0,05 %</div><p style=\"margin-top:0\" data-in=\"3.3\" data-a=\"up\">al año</p><div class=\"src\" data-in=\"1\" data-a=\"fade\">Gastos corrientes de los fondos indexados del S&amp;P 500 disponibles: 0,05-0,10 % (noviembre de 2026).</div>"
+   "voz": "Con un fondo caro, ciento ochenta. Y aquí va dónde se consigue.",
+   "trans": "cut",
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.3}'></div><div class=\"col center\" style=\"margin-top:-420px\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">Con un 1,8 %</h2><div data-in=\"0.4\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">180 €</div></div></div>"
   },
   {
-   "voz": "Yo invierto en el Fidelity, al cero coma cero seis. Con diez mil euros, son seis euros al año. Con una comisión del uno coma ocho, serían ciento ochenta.",
-   "trans": "zoom",
-   "sfx": [
-    {
-     "t": 3.0,
-     "s": "riser",
-     "v": 0.6
-    },
-    {
-     "t": 5.0,
-     "s": "impact",
-     "v": 0.7
-    }
-   ],
-   "html": "<div class=\"chip gold\" style=\"font-size:28px;letter-spacing:.12em;padding:8px 20px\" data-in=\"0\" data-a=\"fade\">PUBLICIDAD</div><h2 style=\"margin-top:30px\" data-in=\"0\" data-a=\"left\">Comisión al año con 10.000 €</h2><div style=\"margin-top:40px\" data-chart='{\"type\": \"bar\", \"data\": [6, 180], \"labels\": [\"Fidelity S&P 500 (0,06 %)\", \"Fondo al 1,8 %\"], \"unit\": \" €\", \"dec\": 0, \"mark\": 0, \"in\": 2.6, \"d\": 1.8, \"h\": 520}'></div><div class=\"src\" data-in=\"1\" data-a=\"fade\">Fidelity S&amp;P 500 Index Fund (IE00BYX5MX67), gastos corrientes 0,06 %. Cálculo propio.</div>"
-  },
-  {
-   "voz": "Y la plataforma no me cobra por comprar, vender, custodiar ni traspasar fondos.",
-   "trans": "slide",
-   "html": "<div class=\"chip gold\" style=\"font-size:28px;letter-spacing:.12em;padding:8px 20px\" data-in=\"0\" data-a=\"fade\">PUBLICIDAD</div><div class=\"k\" style=\"margin-top:30px\" data-in=\"0\" data-a=\"fade\">Sin comisiones de la plataforma por</div><div class=\"col\" style=\"margin-top:20px\"><div class=\"row\" data-in=\"0.8\" data-a=\"slide\" data-sfx=\"pop\"><i data-icon=\"lucide:shopping-cart\" data-size=\"80\" class=\"g\"></i><p style=\"margin:0\">Comprar</p></div><div class=\"row\" data-in=\"1.3\" data-a=\"slide\" data-sfx=\"pop\"><i data-icon=\"lucide:hand-coins\" data-size=\"80\" class=\"g\"></i><p style=\"margin:0\">Vender</p></div><div class=\"row\" data-in=\"1.8\" data-a=\"slide\" data-sfx=\"pop\"><i data-icon=\"lucide:lock\" data-size=\"80\" class=\"g\"></i><p style=\"margin:0\">Custodiar</p></div><div class=\"row\" data-in=\"2.4\" data-a=\"slide\" data-sfx=\"pop\"><i data-icon=\"lucide:arrow-left-right\" data-size=\"80\" class=\"g\"></i><p style=\"margin:0\">Traspasar</p></div></div><div class=\"src\" data-in=\"1\" data-a=\"fade\">Se pagan los gastos del propio fondo. Condiciones a noviembre de 2026.</div>"
-  },
-  {
-   "voz": "Ojo: comisión baja no significa sin riesgo. Si el S&P quinientos cae, tu fondo cae con él. Y solo invierte en Estados Unidos, en dólares.",
+   "voz": "En MyInvestor hay fondos del S&P quinientos desde el cero coma cero cinco por ciento.",
    "trans": "whip",
    "sfx": [
     {
-     "t": 0.1,
-     "s": "ding",
+     "t": 0.05,
+     "s": "swipe",
      "v": 0.6
     }
    ],
-   "html": "<div class=\"chip gold\" style=\"font-size:28px;letter-spacing:.12em;padding:8px 20px\" data-in=\"0\" data-a=\"fade\">PUBLICIDAD</div><div class=\"row\" style=\"margin-top:30px\"><i data-icon=\"lucide:triangle-alert\" data-size=\"120\" class=\"g\" data-in=\"0\" data-a=\"shake\" data-d=\"0.5\"></i><div class=\"k\" style=\"margin:0\" data-in=\"0.1\" data-a=\"fade\">El matiz</div></div><h2 style=\"margin-top:40px\" data-in=\"0.3\" data-a=\"up\">Comisión baja <span class=\"g\">no</span> es riesgo bajo</h2><div class=\"col\" style=\"margin-top:40px\"><div class=\"row\" data-in=\"3.4\" data-a=\"slide\" data-sfx=\"pop\"><i data-icon=\"lucide:trending-down\" data-size=\"80\" class=\"w\"></i><p style=\"margin:0\">Si el índice cae, cae el fondo</p></div><div class=\"row\" data-in=\"5.4\" data-a=\"slide\" data-sfx=\"pop\"><i data-icon=\"lucide:globe\" data-size=\"80\" class=\"w\"></i><p style=\"margin:0\">Solo EE. UU., en dólares</p></div></div>"
+   "html": "<div class=\"col\" style=\"gap:22px;align-items:flex-start\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"left\" style=\"font-size:110px\">S&amp;P 500<br><span class=\"g\">en MyInvestor</span></h1><div class=\"tag \" data-in=\"0.6\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"0.68\" data-a=\"type\" data-sfx=\"type\">iShares (clase S) → 0,05 %</span></div><div class=\"tag \" data-in=\"1.1\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.18\" data-a=\"type\" data-sfx=\"type\">Fidelity → 0,06 %</span></div><div class=\"tag \" data-in=\"1.6\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.68\" data-a=\"type\" data-sfx=\"type\">Vanguard → 0,10 %</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Gastos corrientes anuales (Rankia, actualizado el 30/11/2026). Consulta los vigentes.</div></div>"
   },
   {
-   "voz": "Si te das de alta con el enlace de mi bio y en tres meses inviertes al menos cien euros, MyInvestor te da veinticinco euros brutos. Y a la vez, apoyas al canal.",
+   "voz": "La plataforma no cobra por comprar, vender, custodiar ni traspasar.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\"><div class=\"big2 g\" data-in=\"0.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\" style=\"font-size:300px\">0 €</div><h2 data-in=\"0.8\" data-a=\"up\" style=\"font-size:66px\">compra · venta · custodia · traspaso</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Fondos en divisa distinta del euro: cambio de divisa del 0,30 % (Rankia, 30/11/2026).</div></div>"
+  },
+  {
+   "voz": "Ojo. Solo es Estados Unidos y en dólares. Si cae, cae contigo.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">OJO</div><h1 class=\"condensed\" data-in=\"0.4\" data-a=\"words\" style=\"font-size:110px\">solo EE. UU.<br>en <span class=\"g\">dólares</span></h1><i data-icon=\"lucide:trending-down\" data-size=\"130\" class=\"g\" data-in=\"1.5\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Comisión baja no significa sin riesgo. Rentabilidades pasadas no garantizan las futuras.</div></div>"
+  },
+  {
+   "voz": "Con el enlace de la bio, si inviertes cien euros en tres meses, te dan veinticinco.",
    "trans": "slide",
-   "html": "<div class=\"chip gold\" style=\"font-size:28px;letter-spacing:.12em;padding:8px 20px\" data-in=\"0\" data-a=\"fade\">PUBLICIDAD</div><div class=\"k\" style=\"margin-top:30px\" data-in=\"0\" data-a=\"fade\">Enlace de afiliado en la bio</div><div class=\"row\" style=\"margin-top:20px\"><i data-icon=\"lucide:gift\" data-size=\"130\" class=\"g\" data-in=\"0.3\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"big2 g\" data-in=\"4.6\" data-a=\"stamp\" data-sfx=\"cash\">25 €</div></div><p data-in=\"4.9\" data-a=\"up\">brutos si inviertes <b>100 €</b> en 3 meses</p><div class=\"src\" data-in=\"1\" data-a=\"fade\">Enlace de afiliado: recibimos una comisión por cada alta. Condiciones a 23/11/2026; consulta las vigentes.</div>"
+   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">PUBLICIDAD</div><div class=\"big2 g\" data-in=\"0.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"25\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:260px\"></div><h2 data-in=\"1.4\" data-a=\"up\" style=\"font-size:66px\">brutos al invertir 100 €</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Enlace de afiliado: Capital Sin Filtros recibe una comisión por cada alta. Condiciones según tuplanamigo (07/07/2026); MyInvestor puede cambiarlas.</div></div>"
   },
   {
-   "voz": "Compara siempre antes de elegir. Síguenos para entender tu dinero sin humo.",
+   "voz": "Compara siempre antes. Sigue la cuenta.",
    "trans": "fade",
    "sfx": [
     {
      "t": 0.2,
      "s": "success",
-     "v": 0.7
+     "v": 0.5
     }
    ],
-   "html": "<div class=\"chip gold\" style=\"font-size:28px;letter-spacing:.12em;padding:8px 20px\" data-in=\"0\" data-a=\"fade\">PUBLICIDAD</div><div class=\"k\" style=\"margin-top:30px\" data-in=\"0\" data-a=\"fade\">Conclusión</div><h1 data-in=\"0.15\" data-a=\"words\">Compara siempre antes de elegir.</h1><p data-in=\"2.0\" data-a=\"up\">Síguenos para entender tu dinero <span class=\"g\">sin humo</span>.</p><div class=\"src\" data-in=\"2.8\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">SIN HUMO</div><div class=\"row\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:user-plus\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Compara antes de elegir</h2></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Publicidad. Contenido informativo, no es asesoramiento financiero.</div>"
   }
- ]
+ ],
+ "escenas3d": {
+  "script": "generator/escenas3d/comun_torres.py",
+  "tomas": {
+   "torres": 150
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "trozo": 30,
+  "polyhaven": {
+   "hdri": [
+    "brown_photostudio_02",
+    "studio_small_09",
+    "photo_studio_loft_hall"
+   ],
+   "tex_madera": [
+    "dark_wooden_planks",
+    "wood_table_001",
+    "rosewood_veneer1"
+   ]
+  },
+  "torres": {
+   "valores": [
+    180,
+    6
+   ],
+   "etiquetas": [
+    "1,8 %",
+    "0,06 %"
+   ],
+   "oro": [
+    1
+   ],
+   "max_monedas": 60
+  }
+ }
 }

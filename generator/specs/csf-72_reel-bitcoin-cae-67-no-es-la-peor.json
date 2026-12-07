@@ -4,32 +4,56 @@
  "subtitulos": "karaoke",
  "ritmo": true,
  "grano": true,
- "fondo": "grid",
+ "fondo": "none",
  "plan": {
-  "formato": "Bitcoin del día, actualidad + historia (gráfico de caídas históricas, tema 10 del banco): −67 % y 'no es su peor caída' en el fotograma 0 → titular del mínimo de casi tres años → máximo frente a hoy → la respuesta con el gráfico 2018/2022/2026 (antes del 40 %) → el detonante de esta vez → ojo: el pasado no garantiza nada → envío.",
-  "idea": "El 5-12-2026 bitcoin bajó de 41.000 $ (40.810 $ en Coinbase; 40.953 $ según Reuters), su nivel más bajo desde enero de 2024, por el miedo a que la IA ayude a romper el cifrado. Desde el máximo de 126.080 $ (6-10-2025) son un 67,5 % de caída. Hoy (7-12, Reuters) ronda los 46.270 $. Es una caída enorme, pero no la peor: −84 % en 2017-2018 y −77 % en 2021-2022. Solo explicar: sin predecir ni recomendar.",
-  "por_que_se_comparte": "Todo el mundo comenta que bitcoin se hunde. El dato de que ya cayó más dos veces es sorprendente, se entiende con un gráfico de tres barras y da pie a discutir con el amigo que tiene bitcoin (o que dice que 'se acabó').",
-  "palabra_clave": "Bitcoin caída",
-  "ganchos": [
-   "Bitcoin ha caído un sesenta y siete por ciento. Y no es su peor caída. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
-   "Bitcoin, en su nivel más bajo en casi tres años. (4, 3, 4, 3)",
-   "Valía ciento veintiséis mil dólares. Hoy, cuarenta y seis mil. (4, 4, 3, 5)"
+  "formato": "Bitcoin del día (actualidad + historia) con el ARCO MODERNO.",
+  "idea": "El 5-12-2026 bitcoin bajó de 41.000 $ (40.810 $ en Coinbase), mínimo desde enero de 2024, por el miedo a que la IA ayude a romper el cifrado. −67,5 % desde el máximo de 126.080 $ (06/10/2025). Hoy ≈ 46.272 $ (Reuters, 07/12/2026). No es la peor caída: −84 % (2017-2018), −77 % (2021-2022). Sin predecir ni recomendar.",
+  "gancho": "Bitcoin ha perdido dos tercios de su valor. Y aun así, no es su peor caída.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "En mitad de la caída: −67 %."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contrario: no es la peor."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Este fin de semana, < 41.000 $ (titular)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "2018: −84 %; 2022: −77 % (torres 3D)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Bucle pagado: el detonante esta vez (IA y cifrado)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Ojo: que se recuperara antes no garantiza nada."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Seguir: bitcoin explicado."
+   }
   ],
-  "gancho": "Bitcoin ha caído un sesenta y siete por ciento. Y no es su peor caída.",
-  "bucle": "¿Cuál fue la peor? Se abre en el gancho y se responde con el gráfico (escena 4, ~40 %). El CTA ('nunca había caído tanto') vuelve al gancho.",
-  "re_ganchos": [
-   "~4 s: titular del mínimo",
-   "~10 s: ¿La peor? (gráfico)",
-   "~17 s: esta vez, el miedo…",
-   "~21 s: Ojo"
-  ],
-  "recompensa": "2018: −84 %. 2022: −77 %. Ahora: −67 %. Y que antes se recuperara no garantiza nada.",
-  "cta": "Envíaselo a quien cree que bitcoin nunca había caído tanto.",
-  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido, error 190). Bitcoin (csf-14) sigue siendo lo de más alcance; csf-35 (~27 s) el mejor % visto: ~85 palabras. Noticia gorda (mínimo de casi 3 años) pero con ángulo de historia para no repetir solo el precio (csf-63/66)."
+  "bucle": "Escena 2 promete 'y el miedo de esta vez es nuevo'; se paga en la 5.",
+  "donde_se_aplana": "Escena 3 es titular: entra con slide y cifra.",
+  "cta": "Bitcoin explicado sin humo: sigue la cuenta.",
+  "skills": "comun_torres (caídas históricas), data-news, punch, slam."
  },
  "scenes": [
   {
-   "voz": "Bitcoin ha caído un sesenta y siete por ciento. Y no es su peor caída.",
+   "voz": "Bitcoin ha perdido dos tercios de su valor.",
    "sfx": [
     {
      "t": 0.02,
@@ -37,10 +61,10 @@
      "v": 0.9
     }
    ],
-   "html": "<div class=\"bgword\">BITCOIN</div><div class=\"col center\"><i data-icon=\"si:bitcoin\" data-size=\"140\" class=\"g\"></i><div class=\"big2 g\" style=\"font-size:300px;white-space:nowrap\">−67 %</div><h1 style=\"font-size:92px;margin-top:0;white-space:nowrap\">y no es su</h1><h1 style=\"font-size:92px;margin-top:-20px;white-space:nowrap\"><span class=\"g\">peor</span> caída</h1><div class=\"src\">Desde el máximo de 126.080 $ (06/10/2025) hasta el mínimo del 05/12/2026 (40.810–40.953 $ según fuente): −67,5 %. CoinGecko, Cryptoticker, Reuters.</div></div>"
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.4, \"desde\": 4.2, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><i data-icon=\"si:bitcoin\" data-size=\"130\" class=\"g\"></i><div class=\"big2 g\" style=\"font-size:290px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">−67 %</div><h1 class=\"condensed\" style=\"font-size:100px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">desde su máximo</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">De 126.080 $ (06/10/2025) a 40.810 $ (05/12/2026, Coinbase): −67,5 %. CoinGecko, Cryptoticker.</div></div>"
   },
   {
-   "voz": "Este fin de semana bajó de cuarenta y un mil dólares.",
+   "voz": "Y aun así, no es su peor caída. Y el miedo de esta vez es nuevo.",
    "trans": "cut",
    "sfx": [
     {
@@ -49,15 +73,10 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"col center\" style=\"width:880px\"><div data-news='{\"medio\":\"Cryptoticker\",\"fecha\":\"05/12/2026\",\"titular\":\"Caída de bitcoin hoy: **mínimo desde enero de 2024**\",\"in\":0.1}'></div><div class=\"row\" data-in=\"1.3\" data-a=\"up\" style=\"gap:20px;justify-content:center;margin-top:40px\"><i data-icon=\"lucide:trending-down\" data-size=\"100\" class=\"g\"></i><div class=\"big2\" style=\"font-size:130px;white-space:nowrap\">&lt; <span class=\"g\">41.000 $</span></div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Mínimo: 40.810 $ (Coinbase, 05/12/2026). El miedo: que la IA ayude a romper el cifrado (Reuters, 07/12/2026).</div></div>"
+   "html": "<div class=\"bgword\">NO</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px\">¿su peor caída?</h2><div data-in=\"0.6\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px\">NO</div></div><div class=\"tag\" data-in=\"2.4\" data-a=\"fade\">y el miedo de esta vez es nuevo</div></div>"
   },
   {
-   "voz": "Valía ciento veintiséis mil. Hoy, unos cuarenta y seis mil.",
-   "trans": "zoom",
-   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Precio de bitcoin</div><div data-chart='{\"type\":\"bar\",\"data\":[126080,46272],\"labels\":[\"Máximo, 6 oct. 2025\",\"Hoy, 7 dic. 2026\"],\"unit\":\" $\",\"mark\":1,\"in\":0.3,\"d\":1.4,\"sfx\":\"riser\",\"h\":700}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Máximo: CoinGecko. Hoy: 46.272 $ (Reuters, 07/12/2026). Cambia cada minuto.</div></div>"
-  },
-  {
-   "voz": "¿La peor? En dos mil dieciocho cayó un ochenta y cuatro por ciento. En dos mil veintidós, un setenta y siete.",
+   "voz": "Este fin de semana bajó de cuarenta y un mil dólares.",
    "trans": "whip",
    "sfx": [
     {
@@ -66,27 +85,32 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"bgword\">CAÍDAS</div><div class=\"col center\"><h1 data-in=\"0\" data-a=\"stamp\" data-sfx=\"impact\" style=\"font-size:110px;white-space:nowrap\">¿La <span class=\"g\">peor</span>?</h1><div class=\"k\" data-in=\"0.6\" data-a=\"fade\">Caída desde cada máximo</div><div data-chart='{\"type\":\"bar\",\"data\":[84,77,67],\"labels\":[\"2017-2018\",\"2021-2022\",\"2025-2026\"],\"unit\":\" %\",\"colors\":[\"#F4C542\",\"#F5F5F2\",\"#5E5E5A\"],\"in\":1.2,\"d\":2.6,\"sfx\":\"riser\",\"h\":520}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">2018: 19.783 → 3.122 $ (−84,2 %). 2022: 69.045 → 15.476 $ (−77,6 %). Ahora: −67,5 %. CoinGecko.</div></div>"
+   "html": "<div class=\"col center\" style=\"width:880px\"><div data-news='{\"medio\":\"Cryptoticker\",\"fecha\":\"05/12/2026\",\"titular\":\"Caída de bitcoin hoy: **mínimo desde enero de 2024**\",\"in\":0.1}'></div><div class=\"big2\" data-in=\"1.2\" data-a=\"up\" style=\"font-size:130px;margin-top:40px;white-space:nowrap\">&lt; <span class=\"g\">41.000 $</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Hoy, 46.272 $ (Reuters, 07/12/2026). Cambia cada minuto.</div></div>"
+  },
+  {
+   "voz": "En dos mil dieciocho cayó un ochenta y cuatro por ciento. En dos mil veintidós, un setenta y siete.",
+   "trans": "zoom",
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.25, \"desde\": 0.8}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-460px\"><div class=\"tag g\" data-in=\"0.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:48px\"><span data-in=\"0.38\" data-a=\"type\" data-sfx=\"type\">2017-2018 → −84 %</span></div><div class=\"tag \" data-in=\"2.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:48px\"><span data-in=\"2.38\" data-a=\"type\" data-sfx=\"type\">2021-2022 → −77 %</span></div><div class=\"tag \" data-in=\"3.6\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:48px\"><span data-in=\"3.68\" data-a=\"type\" data-sfx=\"type\">2025-2026 → −67 %</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">19.783 → 3.122 $ (−84,2 %); 69.045 → 15.476 $ (−77,6 %). CoinGecko.</div></div>"
   },
   {
    "voz": "Esta vez, el miedo es que la inteligencia artificial ayude a romper su cifrado.",
+   "trans": "cut",
+   "html": "<div class=\"col center\" style=\"width:880px\"><div class=\"row\" style=\"gap:50px;justify-content:center\"><i data-icon=\"lucide:cpu\" data-size=\"180\" class=\"w\" data-in=\"0.2\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"90\" class=\"m\" data-in=\"0.9\" data-a=\"fade\"></i><i data-icon=\"lucide:lock-open\" data-size=\"180\" class=\"g\" data-in=\"1.4\" data-a=\"spin\" data-sfx=\"pop\"></i></div><h1 class=\"condensed\" data-in=\"2.0\" data-a=\"words\" style=\"font-size:100px;margin-top:30px\">miedo a que la <span class=\"g\">IA</span> rompa el cifrado</h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Reuters, 07/12/2026. Es un miedo, no un hecho: nadie ha roto bitcoin.</div></div>"
+  },
+  {
+   "voz": "Ojo. Que antes se recuperara no garantiza nada.",
    "trans": "slide",
    "sfx": [
     {
      "t": 0.05,
-     "s": "aire",
+     "s": "scratch",
      "v": 0.5
     }
    ],
-   "html": "<div class=\"col center\" style=\"width:880px\"><div class=\"row\" style=\"gap:50px;justify-content:center\"><i data-icon=\"lucide:cpu\" data-size=\"190\" class=\"w\" data-in=\"0.2\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"100\" class=\"m\" data-in=\"1.0\" data-a=\"fade\"></i><i data-icon=\"lucide:lock-open\" data-size=\"190\" class=\"g\" data-in=\"1.6\" data-a=\"spin\" data-sfx=\"pop\"></i></div><h1 data-in=\"2.4\" data-a=\"words\" style=\"font-size:96px;margin-top:30px\">Miedo a que la <span class=\"g\">IA</span> rompa el cifrado</h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Bitcoin pierde un 20 % desde el jueves por el temor a que los avances en IA ayuden a descifrar la criptografía actual (Reuters, 07/12/2026). Es un miedo, no un hecho.</div></div>"
+   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">OJO</div><h2 data-in=\"0.3\" data-a=\"up\" style=\"font-size:80px\">que antes se recuperara</h2><div data-in=\"1.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:150px;white-space:nowrap\">no garantiza</div></div><div class=\"big2\" data-in=\"1.6\" data-a=\"fade\" style=\"font-size:140px\">nada</div></div>"
   },
   {
-   "voz": "Ojo. Que antes se recuperara no garantiza nada.",
-   "trans": "cut",
-   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Ojo</div><h1 data-in=\"0.4\" data-a=\"up\" style=\"font-size:84px\">Que antes se recuperara</h1><div data-in=\"1.6\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:150px;white-space:nowrap\">no garantiza</div></div><div class=\"big2\" data-in=\"2.1\" data-a=\"fade\" style=\"font-size:150px\">nada</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Rentabilidades pasadas no garantizan las futuras. Bitcoin es muy volátil: puedes perder todo lo invertido.</div></div>"
-  },
-  {
-   "voz": "Envíaselo a quien cree que bitcoin nunca había caído tanto.",
+   "voz": "Bitcoin explicado sin humo: sigue la cuenta.",
    "trans": "fade",
    "sfx": [
     {
@@ -95,7 +119,47 @@
      "v": 0.5
     }
    ],
-   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien cree que bitcoin nunca había caído tanto</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Datos a 05-07/12/2026: cambian cada minuto. Contenido informativo, no es asesoramiento financiero.</div>"
+   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">BITCOIN EXPLICADO</div><div class=\"row\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:user-plus\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Bitcoin, sin humo</h2></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Bitcoin es muy volátil y puedes perder todo lo invertido. Contenido informativo, no es asesoramiento financiero.</div>"
   }
- ]
+ ],
+ "escenas3d": {
+  "script": "generator/escenas3d/comun_torres.py",
+  "tomas": {
+   "torres": 150
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "trozo": 30,
+  "polyhaven": {
+   "hdri": [
+    "brown_photostudio_02",
+    "studio_small_09",
+    "photo_studio_loft_hall"
+   ],
+   "tex_madera": [
+    "dark_wooden_planks",
+    "wood_table_001",
+    "rosewood_veneer1"
+   ]
+  },
+  "torres": {
+   "valores": [
+    84,
+    77,
+    67
+   ],
+   "etiquetas": [
+    "2018",
+    "2022",
+    "2026"
+   ],
+   "oro": [
+    0
+   ],
+   "max_monedas": 60
+  }
+ }
 }

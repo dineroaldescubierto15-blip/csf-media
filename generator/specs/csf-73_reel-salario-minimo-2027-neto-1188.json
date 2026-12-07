@@ -4,32 +4,56 @@
  "subtitulos": "karaoke",
  "ritmo": true,
  "grano": true,
- "fondo": "grid",
+ "fondo": "none",
  "plan": {
-  "formato": "Sueldo real: bruto del nuevo salario mínimo en el fotograma 0 → lo que te llega (respuesta al ~25 %) → a dónde van los 98 € (gráfico) → ¿y Hacienda? 0 € (golpe) → catorce pagas → neto al año → envío.",
-  "idea": "El Consejo de Ministros aprobó el 17-11-2026 el SMI de 2027: 1.286 € brutos al mes en 14 pagas (18.004 €/año, +5,3 %), sin retención de IRPF desde 2027 (deducción de 1.033,58 €). Con la cotización del trabajador de 2027 (4,70 % contingencias comunes + 0,17 % MEI + 1,55 % desempleo + 0,10 % FP = 6,52 % sobre la base prorrateada de 1.500,33 €) quedan 97,82 € de Seguridad Social al mes: neto mensual 1.188 €, neto anual 16.830 €. Una sola idea: cuánto te llega del salario mínimo.",
-  "por_que_se_comparte": "2,7 millones de personas cobran el salario mínimo (mucha gente joven). 'Me suben a 1.286' y luego en la nómina pone otra cosa: la cifra neta se manda al amigo o a la pareja que cobra el mínimo.",
-  "palabra_clave": "Salario mínimo 2027",
-  "ganchos": [
-   "Salario mínimo de dos mil veintisiete: mil doscientos ochenta y seis euros. Y no te llegan enteros. (claridad 5, curiosidad 4, relevancia 5, concreción 5)",
-   "Si cobras el salario mínimo, en enero te llegan mil ciento ochenta y ocho euros. (5, 3, 5, 5)",
-   "Te suben el sueldo sesenta y cinco euros. Esto es lo que ves en la nómina. (4, 4, 4, 4)"
+  "formato": "Sueldo real con el ARCO MODERNO.",
+  "idea": "SMI 2027: 1.286 € brutos × 14 (18.004 €/año), sin retención de IRPF (deducción 1.033,58 €). SS del trabajador 2027: 6,52 % sobre la base prorrateada (1.500,33 €) = 97,82 €/mes → 1.188 € netos; 16.830 € al año.",
+  "gancho": "En enero, si cobras el salario mínimo, te llegan mil ciento ochenta y ocho euros.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: 1.188 € netos (torres 3D bruto vs neto)."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Choque: Hacienda, 0 €."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Bruto 1.286 €: faltan 98 €."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "A dónde van los 98 €."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "14 pagas: junio y diciembre, doble."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Bucle pagado: 16.830 € limpios al año."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Envío."
+   }
   ],
-  "gancho": "Salario mínimo de dos mil veintisiete: mil doscientos ochenta y seis euros. Y no te llegan enteros.",
-  "bucle": "¿Cuánto te llega? (respondido en la escena 2) → ¿a dónde va lo que falta? → ¿y Hacienda? → el total del año. El CTA vuelve a 'quien cobra el mínimo'.",
-  "re_ganchos": [
-   "~5 s: Te llegan…",
-   "~9 s: ¿Dónde van los noventa y ocho?",
-   "~15 s: ¿Y Hacienda?",
-   "~19 s: Ojo, catorce pagas"
-  ],
-  "recompensa": "1.188 € al mes y 16.830 € limpios al año, sin IRPF.",
+  "bucle": "Escena 2 promete 'la cifra del año entero'; se paga en la 6.",
+  "donde_se_aplana": "Escena 4 (reparto): dos tarjetas que entran.",
   "cta": "Envíaselo a quien cobra el salario mínimo.",
-  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido). Formato Sueldo real con una sola cifra clara por escena (Pol rechazó el 26-11 un Reel de sueldos por no quedar claro): un solo sueldo, un solo neto."
+  "skills": "comun_torres (bruto vs neto), punch, wheel, type."
  },
  "scenes": [
   {
-   "voz": "Salario mínimo de dos mil veintisiete: mil doscientos ochenta y seis euros. Y no te llegan enteros.",
+   "voz": "En enero, si cobras el salario mínimo, te llegan mil ciento ochenta y ocho euros.",
    "sfx": [
     {
      "t": 0.02,
@@ -37,10 +61,10 @@
      "v": 0.9
     }
    ],
-   "html": "<div class=\"bgword\">SMI 2027</div><div class=\"col center\"><div class=\"chip gold\" style=\"font-size:44px\">Salario mínimo 2027</div><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap\">1.286 €</div><h1 style=\"font-size:86px;margin-top:0;white-space:nowrap\">brutos al mes</h1><h1 style=\"font-size:86px;margin-top:-10px;white-space:nowrap\">y <span class=\"g\">no</span> te llegan enteros</h1><div class=\"src\">SMI 2027: 1.286 € brutos × 14 pagas = 18.004 €/año (Consejo de Ministros, 17/11/2026; real decreto ley pendiente de convalidar).</div></div>"
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.4, \"desde\": 4.2, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" style=\"font-size:38px\">SALARIO MÍNIMO 2027</div><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">1.188 €</div><h1 class=\"condensed\" style=\"font-size:100px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">netos al mes</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">1.286 € − 97,82 € de Seguridad Social. Jornada completa, contrato indefinido. Cálculo propio.</div></div>"
   },
   {
-   "voz": "Te llegan mil ciento ochenta y ocho al mes.",
+   "voz": "Y Hacienda no se queda nada. Al final, la cifra del año entero.",
    "trans": "cut",
    "sfx": [
     {
@@ -49,10 +73,10 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Lo que te llega</div><i data-icon=\"lucide:wallet\" data-size=\"150\" class=\"w\" data-in=\"0.1\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap\" data-in=\"0.4\" data-d=\"1.0\" data-a=\"wheel\" data-to=\"1188\" data-suf=\" €\" data-sfx=\"caja\"></div><h2 data-in=\"1.6\" data-a=\"up\" style=\"font-size:72px\">netos al mes</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">1.286 € − 97,82 € de Seguridad Social = 1.188,18 €. Jornada completa, contrato indefinido, sin otras rentas. Cálculo propio.</div></div>"
+   "html": "<div class=\"bgword\">IRPF</div><div class=\"col center\"><div class=\"row\" data-in=\"0\" data-a=\"left\" style=\"gap:20px;justify-content:center\"><i data-icon=\"lucide:landmark\" data-size=\"110\" class=\"w\"></i><h2 style=\"margin:0;font-size:84px\">Hacienda</h2></div><div data-in=\"0.5\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px\">0 €</div></div><div class=\"tag\" data-in=\"2.0\" data-a=\"fade\">al final: la cifra del año</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Desde 2027, sin retención para quien cobra el SMI; deducción de 1.033,58 € (La Moncloa, 17/11/2026).</div></div>"
   },
   {
-   "voz": "¿Dónde van los noventa y ocho que faltan? A la Seguridad Social.",
+   "voz": "El bruto es de mil doscientos ochenta y seis. Faltan noventa y ocho.",
    "trans": "whip",
    "sfx": [
     {
@@ -61,32 +85,25 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"col center\" style=\"width:880px\"><h1 data-in=\"0\" data-a=\"stamp\" data-sfx=\"impact\" style=\"font-size:120px;white-space:nowrap\">−<span class=\"g\">98 €</span></h1><div class=\"card row\" data-in=\"1.4\" data-a=\"up\" data-sfx=\"pop\" style=\"width:820px;padding:30px 40px;justify-content:space-between\"><div class=\"row\" style=\"gap:20px\"><i data-icon=\"lucide:heart-pulse\" data-size=\"80\" class=\"g\"></i><div style=\"font-size:46px;text-align:left\">Pensiones y salud</div></div><div class=\"big2\" style=\"font-size:90px;white-space:nowrap\">73 €</div></div><div class=\"card row\" data-in=\"2.2\" data-a=\"up\" data-sfx=\"pop\" style=\"width:820px;padding:30px 40px;justify-content:space-between\"><div class=\"row\" style=\"gap:20px\"><i data-icon=\"lucide:briefcase\" data-size=\"80\" class=\"g\"></i><div style=\"font-size:46px;text-align:left\">Paro y formación</div></div><div class=\"big2\" style=\"font-size:90px;white-space:nowrap\">25 €</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Cotización del trabajador en 2027 sobre la base prorrateada (18.004 € / 12 = 1.500,33 €): 4,70 % + 0,17 % MEI = 73,07 €; 1,55 % desempleo + 0,10 % FP = 24,76 €.</div></div>"
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.35, \"velocidad\": 0.8}'></div><div class=\"col center\" style=\"margin-top:-430px\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\">bruto</div><div class=\"big2\" data-in=\"0.2\" data-a=\"pop\" style=\"font-size:180px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">1.286 €</div><div data-in=\"1.4\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:180px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">−98 €</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">SMI 2027: 1.286 € brutos × 14 pagas (Consejo de Ministros, 17/11/2026; real decreto ley pendiente de convalidar).</div></div>"
   },
   {
-   "voz": "¿Y Hacienda? Nada. Desde enero, sin retención de IRPF.",
-   "trans": "cut",
-   "html": "<div class=\"bgword\">IRPF</div><div class=\"col center\"><div class=\"row\" data-in=\"0\" data-a=\"left\" style=\"gap:24px;justify-content:center\"><i data-icon=\"lucide:landmark\" data-size=\"120\" class=\"w\"></i><h2 style=\"margin:0;font-size:96px;white-space:nowrap\">¿Y Hacienda?</h2></div><div data-in=\"1.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:320px;white-space:nowrap\">0 €</div></div><h2 data-in=\"1.8\" data-a=\"up\" style=\"font-size:68px\">de retención de IRPF</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Desde 2027, sin retención mensual para quien cobra el SMI; deducción de 1.033,58 € (La Moncloa, 17/11/2026).</div></div>"
-  },
-  {
-   "voz": "Ojo. Son catorce pagas. En junio y diciembre, cobras doble.",
+   "voz": "Van a la Seguridad Social: setenta y tres a pensiones, veinticinco a paro y formación.",
    "trans": "zoom",
-   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Ojo</div><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\" data-in=\"0.3\" data-a=\"pop\" data-sfx=\"pop\">×14</div><div class=\"row\" data-in=\"1.6\" data-a=\"up\" style=\"gap:30px;justify-content:center\"><div class=\"chip\" style=\"font-size:48px\">junio</div><div class=\"chip\" style=\"font-size:48px\">diciembre</div></div><h2 data-in=\"2.2\" data-a=\"words\" style=\"font-size:76px\">cobras <span class=\"g\">doble</span></h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Las pagas extra pueden prorratearse en 12 meses si lo dice el convenio o el contrato.</div></div>"
+   "html": "<div class=\"col center\" style=\"width:880px;gap:26px\"><div class=\"card row\" data-in=\"0.3\" data-a=\"up\" data-sfx=\"pop\" style=\"width:820px;padding:30px 40px;justify-content:space-between\"><div class=\"row\" style=\"gap:20px\"><i data-icon=\"lucide:heart-pulse\" data-size=\"80\" class=\"g\"></i><div style=\"font-size:46px;text-align:left\">Pensiones y salud</div></div><div class=\"big2\" style=\"font-size:90px\">73 €</div></div><div class=\"card row\" data-in=\"1.8\" data-a=\"up\" data-sfx=\"pop\" style=\"width:820px;padding:30px 40px;justify-content:space-between\"><div class=\"row\" style=\"gap:20px\"><i data-icon=\"lucide:briefcase\" data-size=\"80\" class=\"g\"></i><div style=\"font-size:46px;text-align:left\">Paro y formación</div></div><div class=\"big2\" style=\"font-size:90px\">25 €</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Trabajador 2027 sobre 1.500,33 €: 4,70 % + 0,17 % MEI = 73,07 €; 1,55 % + 0,10 % = 24,76 €.</div></div>"
+  },
+  {
+   "voz": "Son catorce pagas. En junio y diciembre, cobras doble.",
+   "trans": "cut",
+   "html": "<div class=\"col center\"><div class=\"big2 g\" data-in=\"0.1\" data-a=\"stamp\" data-sfx=\"impact\" style=\"font-size:260px\">×14</div><div class=\"row\" data-in=\"1.0\" data-a=\"up\" style=\"gap:24px;justify-content:center\"><div class=\"chip\" style=\"font-size:48px\">junio</div><div class=\"chip gold\" style=\"font-size:48px\">diciembre</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Las pagas extra pueden prorratearse si lo dice el convenio o el contrato.</div></div>"
   },
   {
    "voz": "Al año, dieciséis mil ochocientos treinta euros limpios.",
    "trans": "slide",
-   "sfx": [
-    {
-     "t": 0.05,
-     "s": "aire",
-     "v": 0.5
-    }
-   ],
-   "html": "<div class=\"col center\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">Neto al año</div><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap\" data-in=\"0.3\" data-d=\"1.1\" data-a=\"wheel\" data-to=\"16830\" data-suf=\" €\" data-sfx=\"tick\"></div><div class=\"m\" data-in=\"1.6\" data-a=\"fade\" style=\"font-size:56px\">de 18.004 € brutos</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">18.004 € − 12 × 97,82 € = 16.830 €. Sin IRPF. Cálculo propio con los tipos de 2027.</div></div>"
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.4, \"desde\": 2.5}'></div><div class=\"col center\" style=\"margin-top:-380px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">NETO AL AÑO</div><div class=\"big2 g\" data-in=\"0.3\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"16830\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:210px;text-shadow:0 10px 60px rgba(0,0,0,.75)\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">18.004 € − 12 × 97,82 €. Sin IRPF. Cálculo propio.</div></div>"
   },
   {
-   "voz": "Envíaselo a quien cobra el salario mínimo.",
+   "voz": "Envíaselo a quien cobra el mínimo.",
    "trans": "fade",
    "sfx": [
     {
@@ -95,7 +112,45 @@
      "v": 0.5
     }
    ],
-   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien cobra el salario mínimo</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Datos a 07/12/2026. El nuevo Gobierno podría modificar el SMI. Contenido informativo, no es asesoramiento financiero.</div>"
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien cobra el mínimo.</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">El nuevo Gobierno podría modificar el SMI. Contenido informativo, no es asesoramiento financiero.</div>"
   }
- ]
+ ],
+ "escenas3d": {
+  "script": "generator/escenas3d/comun_torres.py",
+  "tomas": {
+   "torres": 150
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "trozo": 30,
+  "polyhaven": {
+   "hdri": [
+    "brown_photostudio_02",
+    "studio_small_09",
+    "photo_studio_loft_hall"
+   ],
+   "tex_madera": [
+    "dark_wooden_planks",
+    "wood_table_001",
+    "rosewood_veneer1"
+   ]
+  },
+  "torres": {
+   "valores": [
+    1286,
+    1188
+   ],
+   "etiquetas": [
+    "bruto",
+    "neto"
+   ],
+   "oro": [
+    1
+   ],
+   "max_monedas": 60
+  }
+ }
 }

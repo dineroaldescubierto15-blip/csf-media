@@ -4,85 +4,113 @@
  "subtitulos": "karaoke",
  "ritmo": true,
  "grano": true,
- "fondo": "grid",
+ "fondo": "none",
  "plan": {
-  "formato": "A vs B (docs/viralidad.md): dos personas → misma aportación, distinta edad de inicio → resultado en euros (respuesta ≈ 40 %) → giro: solo 12.000 € más de su bolsillo → por qué (interés compuesto) → matiz (rentabilidad supuesta, no garantizada) → envío.",
-  "idea": "Con 100 €/mes hasta los 65 y una rentabilidad supuesta del 5 % anual (prudente, sin comisiones ni impuestos), empezar a los 20 da 196.792 € y empezar a los 30, 111.298 €: 85.494 € más poniendo solo 12.000 € más (54.000 € frente a 42.000 €). Calculado en Python con capitalización mensual.",
-  "por_que_se_comparte": "Todo el mundo tiene un amigo que dice 'ya invertiré cuando gane más'. La cifra de 85.000 € frente a 12.000 € se entiende a la primera y da pie a discutir.",
-  "palabra_clave": "interés compuesto",
-  "ganchos": [
-   "Mismos cien euros al mes. Y una acaba con ochenta y cinco mil euros más. (claridad 5, curiosidad 5, relevancia 5, concreción 5)",
-   "Empezar a invertir a los veinte o a los treinta: ochenta y cinco mil euros de diferencia. (5, 4, 5, 5)",
-   "El error de esperar a los treinta para invertir cuesta ochenta y cinco mil euros. (4, 4, 5, 5)"
+  "formato": "A vs B con el ARCO MODERNO.",
+  "idea": "100 €/mes hasta los 65 al 5 % anual supuesto: empezar a los 20 → 196.792 €; a los 30 → 111.298 € (85.494 € más poniendo 12.000 € más). Python, capitalización mensual.",
+  "gancho": "Ana tiene ciento noventa y siete mil euros a los sesenta y cinco. Marta, ciento once mil. Pusieron lo mismo cada mes.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "El final primero: Ana 197.000 € vs Marta 111.000 € (torres 3D)."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: mismos 100 € al mes."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La diferencia: 10 años antes."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Ana solo puso 12.000 € más; acaba con 85.000 € más."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Bucle pagado: el porqué, interés compuesto."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Ojo: 5 % supuesto, no garantizado."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Envío."
+   }
   ],
-  "gancho": "Mismos cien euros al mes. Y una acaba con ochenta y cinco mil euros más.",
-  "bucle": "¿Por qué una tiene 85.000 € más? → el resultado (4) → solo 12.000 € más puestos (5) → el truco (6).",
-  "re_ganchos": [
-   "~9 s: ¿El resultado?",
-   "~16 s: Y solo ha puesto doce mil más",
-   "~19 s: ¿El truco?",
-   "~23 s: Ojo"
-  ],
-  "recompensa": "La diferencia la hace el tiempo: lo que ganas también genera ganancias.",
+  "bucle": "Escena 2 promete 'el motivo cabe en dos palabras'; se paga en la 5 (interés compuesto).",
+  "donde_se_aplana": "Escena 3 es corta y con golpe.",
   "cta": "Envíaselo a quien dice que ya invertirá más adelante.",
-  "estadisticas": "Estadísticas congeladas desde el 26-11 (IG_TOKEN no válido). Formato A vs B, aún poco usado; guion corto (~85 palabras) siguiendo csf-35, el de mejor % visto."
+  "skills": "comun_torres (Ana oro vs Marta), wheel, slam, type."
  },
  "scenes": [
   {
-   "voz": "Mismos cien euros al mes. Y una acaba con ochenta y cinco mil euros más.",
+   "voz": "A los sesenta y cinco, Ana tiene ciento noventa y siete mil euros. Marta, ciento once mil.",
    "sfx": [
     {
      "t": 0.02,
      "s": "boom",
      "v": 0.9
-    },
-    {
-     "t": 1.3,
-     "s": "caja",
-     "v": 0.5
     }
    ],
-   "html": "<div class=\"bgword\">10 AÑOS</div><div class=\"col center\"><div class=\"chip gold\">A vs B</div><h1 style=\"margin-top:24px;font-size:100px;white-space:nowrap\">Mismos 100 €/mes</h1><div class=\"big2 g\" style=\"font-size:175px;white-space:nowrap\">+85.000 €</div><h2 style=\"font-size:84px;white-space:nowrap\">por empezar <span class=\"g\">antes</span></h2><div class=\"src\">Ejemplo: 100 €/mes hasta los 65 con una rentabilidad supuesta del 5 % anual, sin comisiones, impuestos ni inflación. No está garantizada.</div></div>"
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.35, \"desde\": 4.2, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"gap:10px;margin-top:-330px\"><div class=\"tag g\" style=\"font-size:38px\">A LOS 65</div><div class=\"big2 g\" style=\"font-size:160px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">Ana 196.792 €</div><div class=\"big2\" style=\"font-size:130px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">Marta 111.298 €</div><div class=\"src\" data-in=\"0\" data-a=\"fade\">Ejemplo: 100 €/mes hasta los 65 con una rentabilidad supuesta del 5 % anual, sin comisiones, impuestos ni inflación. No está garantizada.</div></div>"
   },
   {
-   "voz": "Ana empieza a invertir a los veinte. Marta, a los treinta.",
-   "trans": "cut",
-   "html": "<div class=\"row\" style=\"gap:60px;justify-content:center\"><div class=\"col center\" data-in=\"0\" data-a=\"left\" data-sfx=\"swipe\"><i data-icon=\"lucide:user-round\" data-size=\"150\" class=\"g\"></i><h2 style=\"margin:10px 0 0;font-size:76px\">Ana</h2><div class=\"big2 g\" style=\"font-size:200px\" data-in=\"0.3\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"20\"></div><p style=\"margin:0\">años</p></div><div class=\"col center\" data-in=\"1.6\" data-a=\"slide\" data-sfx=\"swipe\"><i data-icon=\"lucide:user-round\" data-size=\"150\" class=\"w\"></i><h2 style=\"margin:10px 0 0;font-size:76px\">Marta</h2><div class=\"big2\" style=\"font-size:200px\" data-in=\"1.9\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"30\"></div><p style=\"margin:0\">años</p></div></div>"
-  },
-  {
-   "voz": "Las dos, cien euros al mes hasta los sesenta y cinco.",
-   "trans": "whip",
-   "html": "<div class=\"col center\"><i data-icon=\"lucide:calendar-clock\" data-size=\"170\" class=\"g\" data-in=\"0\" data-a=\"spin\" data-sfx=\"pop\"></i><div class=\"big2\" style=\"font-size:200px;white-space:nowrap\" data-in=\"0.4\" data-a=\"pop\" data-sfx=\"caja\">100 €<span class=\"m\" style=\"font-size:110px\">/mes</span></div><h2 data-in=\"1.6\" data-a=\"up\" style=\"font-size:84px;white-space:nowrap\">hasta los <span class=\"g\">65</span></h2></div>"
-  },
-  {
-   "voz": "¿El resultado? Ana, casi doscientos mil. Marta, ciento once mil.",
+   "voz": "Y las dos pusieron lo mismo: cien euros al mes. El motivo cabe en dos palabras.",
    "trans": "cut",
    "sfx": [
     {
      "t": 0.05,
-     "s": "riser",
-     "v": 0.5
+     "s": "aire",
+     "v": 0.6
     }
    ],
-   "html": "<div class=\"col center\" style=\"width:860px\"><div class=\"k\" data-in=\"0\" data-a=\"fade\">A los 65 años</div><div data-chart='{\"type\":\"bar\",\"data\":[196792,111298],\"labels\":[\"Ana (desde los 20)\",\"Marta (desde los 30)\"],\"unit\":\" €\",\"mark\":0,\"in\":0.3,\"d\":1.4,\"sfx\":\"tick\"}'></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Ana: 196.792 €. Marta: 111.298 €. Ejemplo: 100 €/mes hasta los 65 con una rentabilidad supuesta del 5 % anual, sin comisiones, impuestos ni inflación. No está garantizada.</div></div>"
+   "html": "<div class=\"bgword\">100 €</div><div class=\"col center\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px\">las dos, cada mes</h2><div data-in=\"0.6\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:280px\">100 €</div></div><div class=\"tag\" data-in=\"2.6\" data-a=\"fade\">el motivo: 2 palabras</div></div>"
   },
   {
-   "voz": "Y Ana solo ha puesto doce mil euros más.",
+   "voz": "La única diferencia: Ana empezó a los veinte. Marta, a los treinta.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"row\" style=\"gap:60px;justify-content:center\"><div class=\"col center\" data-in=\"0.2\" data-a=\"up\"><div class=\"big2 g\" style=\"font-size:220px\">20</div><h2 style=\"font-size:64px\">Ana</h2></div><div class=\"col center\" data-in=\"1.4\" data-a=\"up\"><div class=\"big2\" style=\"font-size:220px\">30</div><h2 style=\"font-size:64px\">Marta</h2></div></div></div>"
+  },
+  {
+   "voz": "Ana solo puso doce mil euros más. Y acaba con ochenta y cinco mil más.",
    "trans": "zoom",
-   "html": "<div class=\"col center\"><div class=\"row\" style=\"gap:40px;justify-content:center\"><div class=\"col center\" data-in=\"0\" data-a=\"up\"><p style=\"margin:0\">Ana pone</p><div class=\"big2\" style=\"font-size:104px;white-space:nowrap\">54.000 €</div></div><div class=\"col center\" data-in=\"0.4\" data-a=\"up\"><p style=\"margin:0\">Marta pone</p><div class=\"big2 m\" style=\"font-size:104px;white-space:nowrap\">42.000 €</div></div></div><div data-in=\"1.2\" data-d=\"0.4\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:210px;margin-top:40px;white-space:nowrap\">+12.000 €</div></div><p data-in=\"2.0\" data-a=\"up\">de su bolsillo</p><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">100 € × 12 meses × 45 años (Ana) y × 35 años (Marta).</div></div>"
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.25, \"desde\": 1.0}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-470px\"><div class=\"tag \" data-in=\"0.3\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:42px\"><span data-in=\"0.38\" data-a=\"type\" data-sfx=\"type\">Ana puso 54.000 € · Marta 42.000 €</span></div><div class=\"tag g\" data-in=\"2.0\" data-a=\"stamp\" data-sfx=\"impact\" style=\"font-size:44px\">DIFERENCIA FINAL</div><div class=\"big2 g\" data-in=\"2.2\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"85494\" data-pre=\"+\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:170px;text-shadow:0 10px 60px rgba(0,0,0,.75)\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">100 € × 12 × 45 años (Ana) y × 35 años (Marta). Cálculo propio.</div></div>"
   },
   {
-   "voz": "¿El truco? Interés compuesto. Lo que ganas también gana.",
+   "voz": "Las dos palabras: interés compuesto. Lo que ganas también gana.",
    "trans": "cut",
-   "html": "<div class=\"bgword\">COMPUESTO</div><div class=\"col center\"><h1 data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:110px;white-space:nowrap\">¿El <span class=\"g\">truco</span>?</h1><div data-in=\"0.9\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:150px;line-height:1\">Interés<br>compuesto</div></div><div class=\"row\" data-in=\"2.0\" data-a=\"up\" style=\"gap:20px;justify-content:center;margin-top:30px\"><i data-icon=\"lucide:repeat\" data-size=\"90\" class=\"w\"></i><h2 style=\"margin:0;font-size:76px;white-space:nowrap\">lo que ganas, gana</h2></div></div>"
+   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">EL MOTIVO</div><div data-in=\"0.4\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><h1 class=\"condensed\" style=\"font-size:150px\">interés<br><span class=\"g\">compuesto</span></h1></div><h2 data-in=\"1.8\" data-a=\"up\" style=\"font-size:66px\">lo que ganas, también gana</h2></div>"
   },
   {
    "voz": "Ojo: es un ejemplo con un cinco por ciento al año. No está garantizado.",
    "trans": "slide",
-   "html": "<div class=\"col center\"><i data-icon=\"lucide:triangle-alert\" data-size=\"150\" class=\"g\" data-in=\"0\" data-a=\"shake\" data-sfx=\"scratch\"></i><div class=\"big2\" style=\"font-size:220px;white-space:nowrap\" data-in=\"0.4\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"5\" data-suf=\" %\"></div><p data-in=\"1.2\" data-a=\"fade\" style=\"font-size:56px\">al año, supuesto</p><div class=\"chip gold\" data-in=\"2.4\" data-a=\"pop\" data-sfx=\"pop\" style=\"margin-top:30px\">No garantizado</div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Invertir tiene riesgo: puede haber años de pérdidas y rentabilidades pasadas no garantizan las futuras.</div></div>"
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">OJO</div><div class=\"big2\" data-in=\"0.4\" data-a=\"pop\" style=\"font-size:200px\">5 %</div><h2 data-in=\"1.0\" data-a=\"up\" style=\"font-size:72px\">supuesto, <span class=\"g\">no garantizado</span></h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Invertir tiene riesgo: puede haber años de pérdidas y rentabilidades pasadas no garantizan las futuras.</div></div>"
   },
   {
-   "voz": "Envíaselo a quien dice que ya invertirá más adelante.",
+   "voz": "Envíaselo a quien dice que ya invertirá.",
    "trans": "fade",
    "sfx": [
     {
@@ -91,7 +119,45 @@
      "v": 0.5
     }
    ],
-   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien dice que ya invertirá más adelante</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo ilustrativo. Contenido informativo, no es asesoramiento financiero.</div>"
+   "html": "<div class=\"row\" data-in=\"0\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:send\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Envíaselo a quien dice que ya invertirá.</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
   }
- ]
+ ],
+ "escenas3d": {
+  "script": "generator/escenas3d/comun_torres.py",
+  "tomas": {
+   "torres": 150
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "trozo": 30,
+  "polyhaven": {
+   "hdri": [
+    "brown_photostudio_02",
+    "studio_small_09",
+    "photo_studio_loft_hall"
+   ],
+   "tex_madera": [
+    "dark_wooden_planks",
+    "wood_table_001",
+    "rosewood_veneer1"
+   ]
+  },
+  "torres": {
+   "valores": [
+    196792,
+    111298
+   ],
+   "etiquetas": [
+    "Ana",
+    "Marta"
+   ],
+   "oro": [
+    0
+   ],
+   "max_monedas": 60
+  }
+ }
 }
