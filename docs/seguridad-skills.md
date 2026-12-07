@@ -34,3 +34,12 @@ Desde el 25-11-2026 (decisión de Pol) toda skill nueva se escanea **antes** de 
   del navegador para entrar en redes con tu cuenta (PE3/SSRF/TT3 en `runtime/browser.py`): **no se instala** el CLI
   con cuentas ni cookies. Si algún día hace falta, solo canales públicos sin login y en un entorno sin datos personales.
   Además, este entorno no tiene salida a YouTube/Instagram/TikTok/Reddit: la investigación se hace con la búsqueda web.
+
+## Revisión del 07-12-2026 (skills de 3D, pedidas por Pol)
+- **EL4CTEO/blender-skills** (`9e2c3aa`, MIT): 11 skills `blender-*`. SkillSpector: SAFE salvo `blender-core`
+  (CAUTION 36, sin graves): `scripts/run_in_blender.py` usa `subprocess` para lanzar Blender y `wslpath` (esperado).
+- **mcp-for-blender**: no se instala el servidor ni el addon en la nube (no hay Blender abierto ni socket); solo una skill
+  propia con sus guías (`guides/`, GPL-3.0, commit `69efd71`). SkillSpector: SAFE. El paquete tiene telemetría anónima:
+  si Pol lo instala en su ordenador, puede desactivarla en las preferencias del addon.
+- **polyhaven**: skill propia + `tools/polyhaven.py` (API pública). SkillSpector: SAFE.
+- Descartadas por licencia: kevinbadi/blender-skills y MaksPyn/polyhaven-skill (sin licencia: no se pueden copiar a un repo público).
