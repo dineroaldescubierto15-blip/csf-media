@@ -39,6 +39,7 @@ Las tomas 3D van detrás del texto (oscurecidas con `dim`), no en lugar del dato
 - `.seg` (barra de progreso por partes "1/3"), para series o listas.
 
 ## 4. Checklist por Reel (además de `docs/viralidad.md`)
+0. ¿`tools/arco.py` da "Arco OK" (empieza a 70, 90 entre 3-10 s, picos apilados, bucle abierto)?
 1. ¿Hay al menos una toma 3D o una pieza visual "de verdad" (no solo texto sobre fondo)?
 2. ¿Cada escena cambia de tipo de plano (3D → texto/gráfico → 3D…)?
 3. ¿Los rótulos son cortos (chips) y el dato es enorme?

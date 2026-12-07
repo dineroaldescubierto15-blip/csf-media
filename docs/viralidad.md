@@ -5,6 +5,31 @@ seguidores, pocas interacciones y una retención media por debajo de 10 s en ví
 "explicación completa y bonita" no funciona para crecer. Hay que hacer vídeos **más cortos, que enganchen en el
 fotograma 0, den la respuesta pronto y se envíen**.
 
+## 0. ESTRUCTURA OBLIGATORIA: el arco moderno (desde el 07-12-2026, decisión de Pol)
+Fuente: el Reel de referencia que mandó Pol ("The reason your videos don't hold attention", bart.explains.ai). El arco
+del colegio (planteamiento → nudo que sube → clímax en medio → desenlace) es demasiado lento para el móvil: Facebook
+midió que la gente mira una publicación unos 1,7 s en el móvil y la mayoría se va antes de que la historia "suba".
+Objetivo n.º 1 de Pol desde el 07-12-2026: **seguidores**, y para eso, retención.
+
+Tres movimientos (el tercero es el que casi nadie hace):
+1. **Empieza a 70, no a 0.** Los primeros 5 s tienen que sentirse como caer en una historia que ya ha empezado: el
+   final, el resultado o el momento más tenso primero ("Día 365. Ya llevas 667 € en la hucha."). Nada de contexto.
+2. **Sube a 90 entre los 3 y los 10 s.** Un contraste, una opinión contraria o un dato que choca ("Y empezaste con un
+   céntimo."). Deja respirar un instante y vuelve a subir.
+3. **Sin clímax en medio: picos pequeños apilados** hasta el final. Cada 3-5 s, un dato, un giro o una pregunta nueva
+   (re-gancho). Nada de escenas de "explicación" planas: si una escena es baja, lleva movimiento (toma 3D, chips que
+   se escriben, contador).
+Además:
+- **Bucle abierto**: al principio se promete algo ("al final, el truco para no abandonar") y se paga al final.
+  Shakespeare lo hacía: el prólogo de Romeo y Julieta cuenta en 14 versos que mueren. Empezaba a 70.
+- **Final que empalma** con el principio cuando se pueda (para que se vea dos veces).
+- **Revisión antes de renderizar** ("¿dónde está mi 70, mi 90 y dónde se aplana?"): en el spec, `plan.arco` con el
+  nivel de cada escena (70, 90, pico, respiro, cierre), `plan.bucle` y `plan.donde_se_aplana`; y
+  `python3 tools/arco.py <spec> <curva.png>` tiene que dar "Arco OK" (mira la curva).
+- **Seguidores**: el CTA alterna "Envíaselo a quien…" (alcance) con **seguir con un motivo** ("Un reto nuevo cada
+  semana: sigue la cuenta"), sobre todo en las series (Retos de ahorro 2027, Mito o realidad…). Una serie reconocible
+  es la mejor razón para seguir: mismo rótulo de serie en el fotograma 0 y en el cierre.
+
 ## 1. Lo que premia Instagram (con fuentes)
 - Lo que Adam Mosseri (jefe de Instagram) ha dicho en público: las señales clave de los Reels son el **tiempo de
   visualización**, los **"me gusta" por alcance** y los **envíos por alcance** (sends per reach). Para llegar a gente que

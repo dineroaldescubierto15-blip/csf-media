@@ -37,6 +37,12 @@ Lo esencial está resumido abajo; si dudas, léelo.
   que aporte. Incluye las 3 del clip de referencia de Pol: `mcp-for-blender` (Blender desde Claude), `blender-*` (luz, hora del
   día, materiales, render) y `polyhaven` (HDRIs, texturas y modelos CC0): **tomas 3D reales** detrás del dato cuando el tema
   tenga un objeto (workflow `render-3d.yml` → `data-video`). Anota en el `plan` del spec el campo `"skills"`.
+- **ESTRUCTURA OBLIGATORIA DE CADA REEL: el arco moderno (07-12-2026, decisión de Pol; `docs/viralidad.md` §0)**. Objetivo n.º 1:
+  **seguidores**. 1) Empieza a 70: los primeros 5 s caen en mitad de la historia (el resultado o el momento tenso primero);
+  2) sube a 90 entre los 3 y los 10 s (contraste, opinión contraria o dato que choca); 3) sin clímax en medio: picos
+  pequeños apilados cada 3-5 s hasta el final; bucle abierto que se paga al final. En el spec: `plan.arco`, `plan.bucle`,
+  `plan.donde_se_aplana`, y `python3 tools/arco.py <spec> <curva.png>` debe dar "Arco OK" antes de renderizar.
+  CTA: alterna "Envíaselo a quien…" con seguir la cuenta con un motivo (series: "Un reto nuevo cada semana: sigue la cuenta").
 - **Qué funciona (07-12-2026, `docs/viralidad.md` §11)**: el único Reel reciente con éxito es csf-65 (reto de 52 semanas):
   ganancia accionable (de poco a mucho), reto que se propone a alguien, truco final. Al menos 1 de cada 3 Reels va así
   (serie "Retos de ahorro 2027"); ganchos en ganancia o curiosidad antes que en pérdida.
