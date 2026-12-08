@@ -27,7 +27,7 @@ el alcance y los envíos de los Reels de bitcoin frente al resto, y cuéntaselo 
 | 4 | El halving: cada ~4 años se crean la mitad (abril 2024: 3,125 BTC por bloque; el próximo, hacia 2028) | Explicado | "Cada cuatro años, bitcoin se reduce a la mitad. Así funciona." |
 | 5 | La pizza de 10.000 bitcoins (22-5-2010) y lo que valdrían hoy (hecho: csf-45) | Historia | "Alguien pagó dos pizzas con diez mil bitcoins." |
 | 6 | Satoshi Nakamoto: nadie sabe quién es y no ha movido su ~1 millón de BTC (usado de giro en csf-69) | Historia | "El creador de bitcoin tiene un millón de bitcoins. Y nadie sabe quién es." |
-| 7 | Bitcoins perdidos para siempre (claves olvidadas; estimaciones de millones) | Curiosidad | "Millones de bitcoins están perdidos para siempre." |
+| 7 | Bitcoins perdidos para siempre (claves olvidadas; estimaciones de millones) (hecho: csf-77, ~3,7 M BTC según Chainalysis = 159.000 M€ a 43.072 € el 08-12-2026; caso Howells, 8.000 BTC) | Curiosidad | "Millones de bitcoins están perdidos para siempre." |
 | 8 | Qué es un satoshi: puedes tener 0,0001 BTC | Mito | "'Bitcoin es muy caro para mí.' Mito: se divide en cien millones." |
 | 9 | Cómo funciona la minería y cuánta energía gasta | Explicado | "Bitcoin gasta tanta electricidad como un país entero." (verificar país y cifra) |
 | 10 | Caídas históricas: -80 % en 2018, -75 % en 2022, ahora (hecho: csf-72, −67,5 % desde 126.080 $ con el mínimo de 40.810 $ del 05-12-2026 frente a −84 % en 2018 y −77 % en 2022) | Gráfico | "Bitcoin ya ha caído más de un 75 % dos veces." |
