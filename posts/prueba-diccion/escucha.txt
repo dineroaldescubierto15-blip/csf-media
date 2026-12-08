@@ -1,0 +1,58 @@
+# Escucha de posts/prueba-diccion/reel.mp4 (earshot)
+reel.mp4: 0:00.00-1:27.02 (87.0 s). Loudness -14.9 LUFS integrated, true peak -1.1 dBTP, LRA 1.9 LU; loudest 0:37.00-0:40.00 (-13.5 LUFS short-term). Quiet tail 0.4 s (drop). No steady beat grid (pulse clarity 0.01 < 0.15). 5 section(s): 0:00.00-0:16.40 funk music, vocal chop, confident and cool; 0:16.40-0:33.52 funk music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration; 0:33.52-0:54.64 glitch hop music, vocal chop | also: speech synthesizer, synthesizer (AST) | voice: voice-over narration; 0:54.64-1:00.96 glitch hop music, vocal chop; 1:00.96-1:27.02 funk music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration. 572 events (6.6/s); 20 tagged (8 whoosh, 7 riser, 2 drum, 2 ui, 1 voice; tags are hints). Strongest accents over a running bed: 0:19.29 +26 dB, 0:00.50 +25 dB, 1:22.06 +24 dB.
+
+SECTIONS
+  0:00.00-0:16.40  funk music, vocal chop, confident and cool  -15 LUFS
+  0:16.40-0:33.52  funk music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  -15 LUFS  [AST music 0.53, speech 0.60]
+  0:33.52-0:54.64  glitch hop music, vocal chop | also: speech synthesizer, synthesizer (AST) | voice: voice-over narration  -15 LUFS  [AST music 0.61, speech 0.68]
+  0:54.64-1:00.96  glitch hop music, vocal chop  -16 LUFS
+  1:00.96-1:27.02  funk music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  -15 LUFS  [AST music 0.55, speech 0.61]
+
+TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
+== 0:00.00-0:16.40  funk music, vocal chop, confident and cool  (+106 untagged onsets, 6.5/s)
+ 0:00.50  -      high onset                                       -1.6 dBFS +24.8 dB  2000 ms  1.1 kHz  | strong accent (summary)
+ 0:07.28  RISER  uplifter sweep / short swish                    -13.7 dBFS   silent    80 ms   397 Hz
+ 0:13.92  DRUM   kick drum / uplifter sweep                      -12.2 dBFS   silent    70 ms   357 Hz
+== 0:16.40-0:33.52  funk music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  (+111 untagged onsets, 6.5/s)
+ 0:19.29  -      full swell                                       -2.4 dBFS +26.2 dB   190 ms   812 Hz  | strong accent (summary)
+ 0:20.55  WHOOSH short swish / uplifter sweep                    -12.5 dBFS   silent    80 ms   557 Hz
+ 0:23.48  RISER  uplifter sweep / kick drum                      -13.8 dBFS   silent    80 ms   469 Hz
+ 0:26.25  WHOOSH short swish / uplifter sweep                    -13.6 dBFS   silent    80 ms   753 Hz
+ 0:29.22  WHOOSH short swish / uplifter sweep                    -12.3 dBFS   silent   100 ms   417 Hz
+ 0:31.85  WHOOSH short swish / uplifter sweep                    -12.4 dBFS   silent    80 ms   479 Hz
+== 0:33.52-0:54.64  glitch hop music, vocal chop | also: speech synthesizer, synthesizer (AST) | voice: voice-over narration  (+139 untagged onsets, 6.6/s)
+ 0:36.22  WHOOSH short swish / uplifter sweep                    -14.0 dBFS   silent    70 ms   556 Hz
+ 0:39.02  WHOOSH short swish / uplifter sweep                    -13.6 dBFS   silent    70 ms   439 Hz
+ 0:39.74  UI     chat message pop / punchy impact hit             -1.9 dBFS   silent   240 ms  1.0 kHz
+ 0:42.34  UI     chat message pop / punchy impact hit             -1.5 dBFS   silent   940 ms   229 Hz
+ 0:44.45  WHOOSH short swish                                     -13.3 dBFS   silent    80 ms   458 Hz
+ 0:49.75  RISER  uplifter sweep / short swish                    -13.2 dBFS   silent    70 ms  1.0 kHz
+ 0:52.48  WHOOSH short swish / uplifter sweep                    -13.4 dBFS   silent    80 ms   736 Hz
+== 0:54.64-1:00.96  glitch hop music, vocal chop  (+37 untagged onsets, 5.9/s)
+== 1:00.96-1:27.02  funk music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  (+156 untagged onsets, 6.0/s)
+ 1:01.19  VOICE  speech (AST 0.72) / chat message pop             -2.3 dBFS   silent    60 ms  1.4 kHz  [AST Speech 0.72]
+ 1:08.14  RISER  uplifter sweep / short swish                    -10.7 dBFS   silent    60 ms   406 Hz
+ 1:13.60  RISER  uplifter sweep / short swish                    -10.9 dBFS   silent    60 ms   299 Hz
+ 1:16.12  DRUM   kick drum / uplifter sweep                      -13.5 dBFS   silent    70 ms   455 Hz
+ 1:18.38  RISER  uplifter sweep / short swish                    -11.9 dBFS   silent    80 ms   528 Hz
+ 1:21.52  RISER  uplifter sweep / short swish                    -13.7 dBFS   silent    70 ms   844 Hz
+ 1:22.06  -      full swell                                       -1.5 dBFS +24.2 dB   400 ms   385 Hz  | strong accent (summary)
+ 1:26.60  GAP    drop 0.42 s (-44 LUFS) = tail
+
+NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.
+
+87.02 s long recording, loudness range 2 LU. Music (AudioSet Music 0.62). Unvalidated hints - genre: funk music (z +3.1), glitch hop music (z +2.9); mood (wrong for ~1 in 5 tracks in a test): confident and cool music (z +2.5). No sound-effect description stands out (closest: a sub bass drop z +1.6, a chat message pop z +1.4; tentative). AudioSet: Speech 0.68, Music 0.62, Speech synthesizer 0.18. peak -1.1 dBFS, -14.9 LUFS, brightness 1.5 kHz, bandwidth 20.5 kHz, side/mid -27 dB. Windows that read differently: 0:00.00-0:10.00 a chat message pop (z +1.5; AudioSet Speech 0.55); 0:30.00-0:40.00 a punchy impact hit (z +1.7; AudioSet Speech 0.64); 1:17.02-1:27.02 a sub bass drop (z +2.0; AudioSet Speech 0.61).
+
+top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
+   +1.6  a sub bass drop  [impacts]  cos 0.085
+   +1.4  a chat message pop  [ui]  cos 0.158
+   +1.4  a squishy wet squelch  [foley]  cos 0.034
+   +1.3  bubbles underwater  [water]  cos 0.048
+   +1.3  a punchy impact hit  [impacts]  cos -0.006
+   +1.2  a crackling fire  [ambience]  cos 0.084
+   +1.1  footsteps on wood  [foley]  cos -0.007
+   +1.0  walking through dry leaves  [nature]  cos 0.020
+unvalidated hints (music genre / mood, instruments, voice): funk music (+3.1), glitch hop music (+2.9), hip hop beat with heavy bass (+2.7), lo-fi hip hop beat (+2.7), a vocal chop (+2.5)
+best per category: transitions: a record scratch (+0.9); impacts: a sub bass drop (+1.6); ui: a chat message pop (+1.4); keyboard: an enter key press (+0.6); foley: a squishy wet squelch (+1.4); water: bubbles underwater (+1.3); nature: walking through dry leaves (+1.0); chimes: a celesta note (-0.1); ambience: a crackling fire (+1.2); everyday: a heartbeat (+0.8); music_genre: funk music (+3.1); music_mood: confident and cool music (+2.5); instruments: a vocal chop (+2.5); voice: a voice-over narration (+2.2); quality: a boomy sound (+1.3); production: a professionally mixed and mastered music track (+1.8)
+audioset: Speech 0.68, Music 0.62, Speech synthesizer 0.18, Synthesizer 0.10, Musical instrument 0.06
+measurements: duration 87.019, peak_dbfs -1.1, true_peak_dbtp -1.1, rms_dbfs -17.7, lufs -14.9, lra_lu 1.9, attack_ms 15.0, decay_ms 12027.0, brightness_hz 1456, bandwidth_hz 20480, noise_floor_dbfs -24.4, flatness 0.0003, width side/mid -27 dB, digital_silence_frac 0.0002
