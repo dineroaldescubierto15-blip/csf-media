@@ -1,0 +1,169 @@
+{
+ "slug": "csf-77_reel-bitcoin-perdidos-para-siempre",
+ "music_seed": 77,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "plan": {
+  "formato": "Bitcoin del día (curiosidad/historia, banco #7) con el ARCO MODERNO. Visual 2D: iconos y animación GSAP (bitcoins que se apagan) + una escena clara. Sin 3D.",
+  "idea": "Se estima que unos 3,7 millones de BTC (Chainalysis) están perdidos: a 43.072 € (hoy), unos 159.000 M€. Caso Howells: 8.000 BTC en un disco duro tirado en 2013, hoy 345 M€, un juez le impidió excavar. Por qué: sin banco, sin clave no hay acceso. Truco: copia de la frase de recuperación en papel y en dos sitios.",
+  "por_que_se_comparte": "Historia increíble (disco en la basura) + cifra enorme + truco útil para cualquiera que guarde contraseñas en capturas (CTA concreto).",
+  "palabra_clave": "Bitcoin",
+  "ganchos": [
+   "Unos ciento cincuenta y nueve mil millones de euros en bitcoins. Perdidos para siempre. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
+   "Un hombre tiró trescientos cuarenta y cinco millones a la basura. (4, 5, 3, 5)",
+   "Uno de cada cinco bitcoins no lo podrá usar nadie. (4, 4, 4, 3)"
+  ],
+  "gancho": "Unos ciento cincuenta y nueve mil millones de euros en bitcoins. Perdidos para siempre.",
+  "bucle": "Escena 2 promete 'al final, el error que los perdió'; se paga en la escena 8 (una sola copia de la clave).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: 159.000 M€ perdidos."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Dato que choca: casi 1 de cada 5 bitcoins (se apaga uno de cinco). Bucle abierto."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Historia: 2013, disco duro a la basura."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "8.000 BTC → 345 M€ (punch)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Giro: sigue en el vertedero, excavar denegado."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Pregunta: por qué no se recuperan → sin banco (escena clara)."
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "Sin clave, nadie abre la cartera. NI TÚ (slam)."
+   },
+   {
+    "escena": 8,
+    "nivel": "pico",
+    "que": "Se paga el bucle: el error y el truco (papel, dos sitios)."
+   },
+   {
+    "escena": 9,
+    "nivel": "cierre",
+    "que": "Envío a quien guarda contraseñas en capturas."
+   }
+  ],
+  "donde_se_aplana": "Escena 6 (explicación) es la más baja: va en fondo claro con icono para romper el ritmo visual.",
+  "re_ganchos": [
+   "~7 s: 'En 2013…' (historia)",
+   "~14 s: 'Un juez le impidió excavar'",
+   "~18 s: '¿Por qué no se recuperan?'",
+   "~25 s: '¿El error?'"
+  ],
+  "recompensa": "El error es tener una sola copia de la clave: en papel y en dos sitios.",
+  "cta": "Envíaselo a quien guarda sus contraseñas en capturas.",
+  "skills": "gsap-timeline (bitcoins que se apagan con TL), hyperframes-registry (wheel, punch, slam, type), dataviz (cifra única por escena), earshot (escucha.txt).",
+  "visual": "2D iconos + animación GSAP (bitcoins que se apagan) + escena clara",
+  "claridad": "Cada escena nombra al sujeto (bitcoins, disco duro, clave); 'cartera' y 'frase de recuperación' explicadas en pantalla; cifras con fuente y hora.",
+  "fuentes": [
+   "Cryptoticker/CoinGecko 08/12/2026 4:05: 46.800 $ = 43.072 €",
+   "Chainalysis: ~3,7 M BTC perdidos (vía usebitcoin.app)",
+   "Decrypt 06/08/2025 y El Cronista 18/10/2025: caso Howells"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Unos ciento cincuenta y nueve mil millones de euros en bitcoins. Perdidos para siempre.",
+   "texto": "Unos 159.000 millones de euros en bitcoins. Perdidos para siempre.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">PERDIDOS</div><div class=\"col center\" style=\"gap:18px;margin-top:-120px\"><i data-icon=\"si:bitcoin\" data-size=\"150\" class=\"m\"></i><div class=\"tag g\" style=\"font-size:40px\">BITCOIN · 08/12/2026</div><div class=\"big2 g\" style=\"font-size:150px;white-space:nowrap\">159.000 M€</div><h1 class=\"condensed\" style=\"font-size:110px\">perdidos para siempre</h1><div class=\"src\">Estimación: unos 3,7 millones de BTC perdidos (Chainalysis) × 43.072 € (CoinGecko vía Cryptoticker, 08/12/2026, 4:05). Cambia cada minuto.</div></div>"
+  },
+  {
+   "voz": "Casi uno de cada cinco bitcoins. Al final, el error que los perdió.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:40px\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"fade\" style=\"font-size:100px;white-space:nowrap\">casi <span class=\"g\">1 de cada 5</span></h1><div id=\"c2\" class=\"row\" style=\"gap:24px\"><i id=\"b0\" data-icon=\"si:bitcoin\" data-size=\"150\" class=\"g\"></i><i id=\"b1\" data-icon=\"si:bitcoin\" data-size=\"150\" class=\"g\"></i><i id=\"b2\" data-icon=\"si:bitcoin\" data-size=\"150\" class=\"g\"></i><i id=\"b3\" data-icon=\"si:bitcoin\" data-size=\"150\" class=\"g\"></i><i id=\"b4\" data-icon=\"si:bitcoin\" data-size=\"150\" class=\"g\"></i></div><div class=\"tag g\" data-in=\"1.9\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: EL ERROR</div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">3,7 millones de unos 20 millones de BTC emitidos (≈ 18 %). Estimación de Chainalysis.</div></div><script>{const tl=TL(1);tl.from(\"#c2 i\",{y:60,opacity:0,stagger:.12,duration:.35,ease:\"back.out(2)\"},0.2);tl.to(\"#c2 #b4\",{opacity:.18,filter:\"grayscale(1)\",scale:.8,duration:.4},1.2);}</script>"
+  },
+  {
+   "voz": "En dos mil trece, James Howells tiró un disco duro a la basura.",
+   "texto": "En 2013, James Howells tiró un disco duro a la basura.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:34px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\"><span data-in=\"0.1\" data-a=\"type\" data-sfx=\"type\">2013 · NEWPORT (GALES)</span></div><div class=\"row\" style=\"gap:60px;align-items:center\"><i data-icon=\"lucide:hard-drive\" data-size=\"220\" class=\"w\" data-in=\"0.4\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"110\" class=\"m\" data-in=\"1.2\" data-a=\"left\"></i><i data-icon=\"lucide:trash-2\" data-size=\"220\" class=\"g\" data-in=\"1.6\" data-a=\"spin\" data-sfx=\"paper\"></i></div><h2 data-in=\"0.6\" data-a=\"up\" style=\"font-size:78px\">un disco duro, a la basura</h2></div>"
+  },
+  {
+   "voz": "Dentro, ocho mil bitcoins. Hoy, trescientos cuarenta y cinco millones.",
+   "texto": "Dentro, 8.000 bitcoins. Hoy, 345 millones.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\" style=\"gap:20px\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:76px\">dentro había</h2><div class=\"big2\" data-in=\"0.2\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"8000\" data-suf=\" BTC\" data-sfx=\"tick\" style=\"font-size:170px;white-space:nowrap\"></div><h2 data-in=\"1.4\" data-a=\"up\" style=\"font-size:76px\">hoy valdrían</h2><div data-in=\"2.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:210px;white-space:nowrap\">345 M€</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">8.000 BTC × 43.072 € = 344,6 millones de euros (CoinGecko, 08/12/2026, 4:05). Cambia cada minuto.</div></div>"
+  },
+  {
+   "voz": "Sigue en un vertedero. Un juez le impidió excavar.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">2013</div><div class=\"col center\" style=\"gap:30px\"><i data-icon=\"lucide:shovel\" data-size=\"200\" class=\"w\" data-in=\"0\" data-a=\"pop\"></i><h1 class=\"condensed\" data-in=\"0.3\" data-a=\"words\" style=\"font-size:112px\">sigue en el <span class=\"g\">vertedero</span></h1><div class=\"tag g\" data-in=\"1.6\" data-a=\"stamp\" data-sfx=\"impact\" style=\"font-size:48px\">EXCAVAR: DENEGADO</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Un tribunal británico desestimó su demanda contra el ayuntamiento de Newport (enero de 2025). Decrypt, 06/08/2025; El Cronista, 18/10/2025.</div></div>"
+  },
+  {
+   "voz": "¿Por qué no se recuperan? Bitcoin no tiene banco.",
+   "trans": "slide",
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\" style=\"background:#0A0A0A\">¿por qué no se recuperan?</div><i data-icon=\"lucide:phone-off\" data-size=\"190\" data-in=\"0.4\" data-a=\"pop\" data-sfx=\"pop\" style=\"color:#0A0A0A\"></i><h1 class=\"condensed\" data-in=\"1.0\" data-a=\"up\" style=\"font-size:120px;color:#0A0A0A\">sin banco<br>al que llamar</h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Nadie puede restablecer el acceso: no existe el botón de “olvidé mi contraseña”.</div></div>"
+  },
+  {
+   "voz": "Sin la clave, nadie abre esa cartera. Ni tú.",
+   "trans": "cut",
+   "html": "<div class=\"bgword\">CLAVE</div><div class=\"col center\" style=\"gap:26px\"><div class=\"row\" style=\"gap:40px\"><i data-icon=\"lucide:key-round\" data-size=\"170\" class=\"m\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:lock\" data-size=\"170\" class=\"w\" data-in=\"0.4\" data-a=\"pop\"></i></div><h2 data-in=\"0.6\" data-a=\"up\" style=\"font-size:80px\">sin la clave, nadie la abre</h2><div data-in=\"1.7\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"right\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:250px\">NI TÚ</div></div></div>"
+  },
+  {
+   "voz": "¿El error? Una sola copia de la clave. Guárdala en papel, en dos sitios.",
+   "trans": "whip",
+   "html": "<div class=\"col\" style=\"gap:24px;align-items:flex-start;margin-top:-80px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">EL ERROR</div><h1 class=\"condensed\" data-in=\"0.3\" data-a=\"left\" style=\"font-size:120px\">una sola <span class=\"g\">copia</span></h1><div class=\"tag\" data-in=\"1.9\" data-d=\"0.25\" data-a=\"left\"><span data-in=\"2.0\" data-a=\"type\" data-sfx=\"type\">✓ en papel, no en una captura</span></div><div class=\"tag g\" data-in=\"2.6\" data-d=\"0.25\" data-a=\"left\"><span data-in=\"2.7\" data-a=\"type\" data-sfx=\"type\">✓ en dos sitios distintos</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Si alguna vez tienes cripto en un monedero propio, su “frase de recuperación” (12 o 24 palabras) es la clave: no la compartas con nadie.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien guarda contraseñas en capturas.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:30px\"><i data-icon=\"lucide:send\" data-size=\"130\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"swoosh\"></i><h2 data-in=\"0.1\" data-a=\"up\" style=\"margin:0;font-size:72px\">Envíaselo a quien guarda contraseñas en capturas</h2></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Bitcoin es muy volátil: puedes perder todo lo que pongas. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
