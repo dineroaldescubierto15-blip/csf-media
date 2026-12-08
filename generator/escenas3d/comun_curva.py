@@ -23,7 +23,7 @@ A = B.args()
 sc = B.reset(30)
 B.render_setup(sc, A.res, A.samples, look="AgX - Medium High Contrast", exposure=-0.3)
 FONT = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
-COL = {"oro": (0.95, 0.70, 0.20), "gris": (0.55, 0.55, 0.53), "blanco": (0.92, 0.92, 0.90), "rojo": (0.85, 0.22, 0.18)}
+COL = {"oro": (0.96, 0.62, 0.10), "gris": (0.55, 0.55, 0.53), "blanco": (0.92, 0.92, 0.90), "rojo": (0.85, 0.22, 0.18)}
 SER = [[float(v) for v in s] for s in CFG["series"]]
 VMAX = max(max(s) for s in SER); VMIN = min(min(s) for s in SER)
 LX, LZ = 1.6, 0.9                       # largo y alto del gráfico (m)
@@ -31,7 +31,7 @@ LX, LZ = 1.6, 0.9                       # largo y alto del gráfico (m)
 # suelo negro brillante + rejilla emisiva tenue
 bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, 0)); suelo = bpy.context.object
 m = bpy.data.materials.new("Suelo"); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]
-bs.inputs["Base Color"].default_value = (0.012, 0.012, 0.014, 1); bs.inputs["Roughness"].default_value = 0.18
+bs.inputs["Base Color"].default_value = (0.012, 0.012, 0.014, 1); bs.inputs["Roughness"].default_value = 0.3
 tc = nt.nodes.new("ShaderNodeTexCoord"); br = nt.nodes.new("ShaderNodeTexBrick")
 br.inputs["Scale"].default_value = 30; br.inputs["Mortar Size"].default_value = 0.01
 br.inputs["Color1"].default_value = (0.012, 0.012, 0.014, 1); br.inputs["Color2"].default_value = (0.012, 0.012, 0.014, 1)
@@ -57,7 +57,7 @@ for k, s in enumerate(SER):
         p.handle_left_type = p.handle_right_type = "AUTO"
     ob = bpy.data.objects.new(f"Curva{k}", cu); bpy.context.collection.objects.link(ob)
     colname = (CFG.get("colores") or ["oro", "gris", "blanco"])[k]
-    ob.data.materials.append(mat_emit(f"M{k}", COL.get(colname, COL["gris"]), 2.5 if k == 0 else 0.6))
+    ob.data.materials.append(mat_emit(f"M{k}", COL.get(colname, COL["gris"]), 1.1 if k == 0 else 0.35))
     cu.bevel_factor_end = 0.0; cu.keyframe_insert("bevel_factor_end", frame=6)
     cu.bevel_factor_end = 1.0; cu.keyframe_insert("bevel_factor_end", frame=int(nf * 0.8))
     et = (CFG.get("etiquetas") or [""] * len(SER))[k]
@@ -67,18 +67,22 @@ for k, s in enumerate(SER):
         except Exception: pass
         to = bpy.data.objects.new(f"Et{k}", t); bpy.context.collection.objects.link(to)
         to.location = (LX / 2 + 0.06, y, 0.03 + LZ * s[-1] / VMAX - 0.03); to.rotation_euler = (math.radians(90), 0, 0)
-        to.data.materials.append(mat_emit(f"ME{k}", COL.get(colname, COL["gris"]), 1.5 if k == 0 else 0.4))
+        to.data.materials.append(mat_emit(f"ME{k}", COL.get(colname, COL["gris"]), 0.9 if k == 0 else 0.3))
         to.hide_render = True; to.keyframe_insert("hide_render", frame=1); to.keyframe_insert("hide_render", frame=int(nf * 0.8) - 1)
         to.hide_render = False; to.keyframe_insert("hide_render", frame=int(nf * 0.8))
 
 hdr = B.asset(A.assets, "hdri")
 B.world_hdri(sc, hdr, strength=0.03 if hdr else 0.05)
 B.area_light("Key", (-1.6, 0.6, 1.6), (0, 0, 0.3), 70, 1.5, k=5200)
-B.area_light("Rim", (0.8, 1.6, 0.8), (0, 0, 0.3), 160, 1.2, k=3200)
+rim = B.area_light("Rim", (0.2, 2.4, 1.8), (0, 0, 0.3), 120, 1.2, k=3200)
+key = None
+for o in (rim,):
+    try: o.visible_glossy = False          # que no salga como mancha en el suelo brillante
+    except Exception: pass
 tgt = bpy.data.objects.new("T", None); bpy.context.collection.objects.link(tgt)
-B.key(tgt, 1, location=(-LX * 0.35, 0, LZ * 0.25)); B.key(tgt, nf, location=(LX * 0.3, 0, LZ * 0.6))
+B.key(tgt, 1, location=(-LX * 0.35, 0, LZ * 0.25)); B.key(tgt, nf, location=(LX * 0.38, 0, LZ * 0.55))
 cam = B.camera((-1.1, -2.1, 0.55), (0, 0, 0.4), lens=40, fstop=2.0, focus=tgt)
-B.key(cam, 1, location=(-1.2, -2.2, 0.45)); B.key(cam, nf, location=(0.5, -1.9, 0.75))
+B.key(cam, 1, location=(-1.2, -2.2, 0.45)); B.key(cam, nf, location=(0.25, -2.35, 0.8))
 cc = cam.constraints.new("TRACK_TO"); cc.target = tgt; cc.track_axis = "TRACK_NEGATIVE_Z"; cc.up_axis = "UP_Y"
 B.ease_all(cam, "BEZIER", "EASE_IN_OUT"); B.ease_all(tgt, "BEZIER", "EASE_IN_OUT")
 B.render(sc, A.out or f"/tmp/curva_{A.toma}", A.frames)
