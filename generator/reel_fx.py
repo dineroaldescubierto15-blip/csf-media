@@ -113,6 +113,10 @@ body.subs-kar.has-subs .scene{padding-bottom:820px}
 .fondo{position:absolute;inset:0;z-index:0;pointer-events:none}
 .fondo.claro{background:#E7E7E3}
 .scene.claro-on h1,.scene.claro-on h2,.scene.claro-on .big2{color:#0A0A0A}
+/* subtítulos legibles sobre la slide clara (08-12-2026) */
+body.subs-kar:has(.scene.on .fondo.claro) #subs span{color:#0A0A0A;text-shadow:none}
+body.subs-kar:has(.scene.on .fondo.claro) #subs span.fut{opacity:.5}
+body.subs-kar:has(.scene.on .fondo.claro) #subs span.on{background:#0A0A0A;color:#F4C542}
 #flash{position:absolute;inset:0;background:#F5F5F2;opacity:0;pointer-events:none;z-index:50;mix-blend-mode:screen}
 #grain{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.10;mix-blend-mode:overlay}
 """
