@@ -1,5 +1,5 @@
 # Escucha de posts/csf-78_reel-reto-redondeo-361/reel.mp4 (earshot)
-reel.mp4: 0:00.00-0:33.56 (33.6 s). Loudness -14.5 LUFS integrated, true peak -1.1 dBTP, LRA 1.3 LU; loudest 0:02.00-0:05.00 (-13.7 LUFS short-term). No steady beat grid (pulse clarity 0.01 < 0.15). 3 section(s): 0:00.00-0:08.80 funk music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration; 0:08.80-0:20.55 also: chopping (food), chop (AST); 0:20.55-0:33.56 funk music?, vocal chop | voice: voice-over narration. 243 events (7.2/s); 20 tagged (8 ui, 5 voice, 2 foley, 2 whoosh, 1 drum, 1 hit, 1 key; tags are hints). Strongest accents over a running bed: 0:31.53 +22 dB (speech (AST 0.72)), 0:28.35 +20 dB, 0:05.50 +20 dB. Sync to 51 cuts: 49% have an onset within 1 frame (chance 46%), 90% within 100 ms, median |offset| 34 ms; 14% land on a strong accent (>= 11 dB over the bed) within 1 frame (chance 9%); 2 only by a level peak (soft whoosh / swell?); 3 without a hit: 0:07.77, 0:11.70, 0:30.47.
+reel.mp4: 0:00.00-0:33.56 (33.6 s). Loudness -14.5 LUFS integrated, true peak -1.1 dBTP, LRA 1.3 LU; loudest 0:02.00-0:05.00 (-13.7 LUFS short-term). No steady beat grid (pulse clarity 0.01 < 0.15). 3 section(s): 0:00.00-0:08.80 funk music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration; 0:08.80-0:20.55 also: chopping (food), chop (AST); 0:20.55-0:33.56 funk music?, vocal chop | voice: voice-over narration. 243 events (7.2/s); 20 tagged (8 ui, 5 voice, 2 foley, 2 whoosh, 1 drum, 1 hit, 1 key; tags are hints). Strongest accents over a running bed: 0:31.53 +22 dB (speech (AST 0.72)), 0:28.35 +20 dB, 0:05.50 +20 dB. Sync to 54 cuts: 50% have an onset within 1 frame (chance 46%), 91% within 100 ms, median |offset| 33 ms; 15% land on a strong accent (>= 11 dB over the bed) within 1 frame (chance 9%); 2 only by a level peak (soft whoosh / swell?); 3 without a hit: 0:07.77, 0:11.70, 0:30.47.
 
 SECTIONS
   0:00.00-0:08.80  funk music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  -14 LUFS  [AST music 0.54, speech 0.66]
@@ -7,12 +7,13 @@ SECTIONS
   0:20.55-0:33.56  funk music?, vocal chop | voice: voice-over narration  -15 LUFS  [AST music 0.55, speech 0.60]
 
 TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
-== 0:00.00-0:08.80  funk music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  (+44 untagged onsets, 5.0/s)
+== 0:00.00-0:08.80  funk music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  (+43 untagged onsets, 4.9/s)
  0:01.47  -      high onset                                       -1.9 dBFS  +6.4 dB    65 ms  1.2 kHz  | cut +40 ms near
  0:02.06  UI     chat message pop / spoken word                   -2.1 dBFS +16.1 dB  2000 ms  1.3 kHz  | cut +31 ms OK
  0:03.17  CUT     no onset; level peak +103 ms, rising 36 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
  0:03.51  -      high onset                                       -1.5 dBFS  +0.0 dB   216 ms  1.9 kHz  | cut +42 ms near
  0:04.15  -      low onset                                        -1.6 dBFS  +6.9 dB   151 ms   257 Hz  | cut +87 ms near
+ 0:05.11  -      high onset                                      -17.9 dBFS  +1.2 dB    19 ms    92 Hz  | cut +46 ms near
  0:05.23  FOLEY? wooden block hit / whip pan whoosh transition    -8.7 dBFS +11.8 dB    70 ms   873 Hz  | cut +28 ms OK
  0:05.50  -      high onset                                       -1.5 dBFS +20.0 dB  2000 ms   589 Hz  | strong accent (summary)
  0:05.60  CUT     no onset; level peak -60 ms, rising 59 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
@@ -25,7 +26,7 @@ TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  
  0:08.22  -      high onset                                       -1.5 dBFS  +7.2 dB   113 ms   822 Hz  | cut +19 ms OK
  0:08.55  -      high onset                                       -1.6 dBFS +15.5 dB   848 ms   731 Hz  | cut -15 ms OK
  0:08.60  VOICE  spoken word / chat message pop                   -1.6 dBFS +15.8 dB  2000 ms   611 Hz
-== 0:08.80-0:20.55  also: chopping (food), chop (AST)  (+70 untagged onsets, 6.0/s)
+== 0:08.80-0:20.55  also: chopping (food), chop (AST)  (+69 untagged onsets, 5.9/s)
  0:09.13  -      high onset                                       -4.9 dBFS  +8.4 dB   223 ms   696 Hz  | cut +27 ms OK
  0:09.35  -      full onset                                       -8.1 dBFS  +1.3 dB    12 ms   238 Hz  | cut +47 ms near
  0:10.15  -      full onset                                      -12.8 dBFS  +4.1 dB    25 ms   236 Hz  | cut +48 ms near
@@ -45,8 +46,10 @@ TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  
  0:14.48  VOICE? spoken word / plucked string note                -2.5 dBFS +10.4 dB    89 ms   429 Hz
  0:15.00  WHOOSH whip pan whoosh transition / punchy impact hit   -1.5 dBFS +12.8 dB   149 ms   867 Hz  | cut -64 ms near
  0:17.14  -      high onset                                      -13.6 dBFS  +1.2 dB     8 ms   178 Hz  | cut +8 ms OK
- 0:18.36  WHOOSH? whip pan whoosh transition / chat message pop    -3.0 dBFS  +8.6 dB   112 ms   743 Hz  | cut -39 ms near
-== 0:20.55-0:33.56  funk music?, vocal chop | voice: voice-over narration  (+72 untagged onsets, 5.5/s)
+ 0:17.57  WHOOSH whip pan whoosh transition / chat message pop    -1.1 dBFS +12.8 dB   288 ms  1.1 kHz  | cut -32 ms OK
+ 0:18.36  -      full onset                                       -3.0 dBFS  +8.6 dB   112 ms   743 Hz  | cut -39 ms near
+== 0:20.55-0:33.56  funk music?, vocal chop | voice: voice-over narration  (+71 untagged onsets, 5.5/s)
+ 0:21.43  -      full onset                                       -4.5 dBFS  +5.7 dB     5 ms   433 Hz  | cut +33 ms OK
  0:21.86  -      low onset                                        -3.2 dBFS  +5.4 dB   446 ms   292 Hz  | cut -41 ms near
  0:22.74  -      low onset                                       -13.4 dBFS  +0.0 dB  2000 ms   152 Hz  | cut -89 ms near
  0:23.12  -      high onset                                      -17.4 dBFS  +7.5 dB     1 ms    80 Hz  | cut +19 ms OK
