@@ -19,6 +19,15 @@ Quien la comenta en ese Reel recibe, en menos de ~5-15 minutos:
 
 "RETO" funciona como comodín en todos los Reels de la lista. Solo se responde en los Reels propios.
 
+## Plantillas interactivas (09-12-2026, idea de Pol)
+Cada uno adapta la plantilla a su caso: páginas web en `docs/plantillas/` (GitHub Pages):
+- `pagate.html`: pones tu sueldo, eliges 5 % o 10 % (y 14 pagas), te calcula lo que apartas y marcas cada mes.
+- `redondeo.html`: pones tu objetivo anual, apuntas lo de cada mes y ves el acumulado frente a lo que deberías llevar.
+Guardan lo apuntado solo en el móvil de cada persona (localStorage) y se pueden imprimir. En `respuestas/claves.json`,
+el campo `"web"` con la dirección hace que el mensaje privado lleve el enlace a la página en vez de la imagen.
+Las imágenes imprimibles (`posts/recursos/*.png`) tienen huecos para rellenar a mano. Cada reto nuevo con números
+que dependen de la persona (sueldo, objetivo) lleva su página (copia una de las dos y adáptala).
+
 ## Piezas
 - `respuestas/claves.json`: slug → palabra, nombre del reto y plantilla (PDF de `posts/recursos/`).
 - `tools/responder_comentarios.py`: lee los comentarios, responde y no guarda nada de nadie ("ya respondido" se sabe

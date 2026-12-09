@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Págate a ti primero · Reto de ahorro 2027</title>
+<meta name="description" content="Calcula cuánto apartas con tu sueldo (5 % o 10 %) y marca cada mes. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">RETOS DE AHORRO 2027</span>
+  <h1>Págate a ti primero</h1>
+  <p class="sub">El día que cobras, aparta un porcentaje antes de gastar nada. Pon tu sueldo, elige el 5 % o el 10 % y marca cada mes.</p>
+
+  <section class="card">
+    <label for="sueldo">Tu sueldo neto al mes</label>
+    <div class="inp"><input id="sueldo" type="number" inputmode="decimal" min="0" step="10" value="1200"><span>€</span></div>
+    <div class="seg" role="group" aria-label="Porcentaje">
+      <button type="button" id="p5" aria-pressed="false">5 %</button>
+      <button type="button" id="p10" aria-pressed="true">10 %</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="extras"> Tengo 14 pagas (aparto también de las extras)</label>
+    <div class="res">
+      <div class="big" id="mes">120 €</div>
+      <small id="anual">al mes · 1.440 € en 2027</small>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="prog">Llevas <b id="llevas">0 €</b> de <b id="meta">1.440 €</b></div>
+    <div class="bar"><i id="barra"></i></div>
+    <table><tbody id="filas"></tbody></table>
+  </section>
+
+  <p class="truco">Truco: no lo dejes para final de mes, porque a final de mes nunca sobra. Programa una <b>transferencia automática</b> el día de cobro a otra cuenta o hucha que no uses para pagar.</p>
+  <div class="btns"><button type="button" id="imprimir">Imprimir</button><button type="button" id="borrar">Empezar de cero</button></div>
+  <footer>@capital.sin.filtros · Ejemplo orientativo: adapta el porcentaje a tus gastos. Contenido informativo, no es asesoramiento financiero. Tus datos se quedan solo en este dispositivo.</footer>
+</main>
+<script>
+{
+  const MES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  const K="csf-pagate-2027";
+  const fmt=v=>v.toLocaleString("es-ES",{maximumFractionDigits:2,minimumFractionDigits:v%1?2:0,useGrouping:"always"})+" €";
+  let st={sueldo:1200,pct:10,extras:false,hecho:{}};
+  try{const s=JSON.parse(localStorage.getItem(K));if(s)st=Object.assign(st,s);}catch(e){}
+  const $=id=>document.getElementById(id);
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}};
+  function render(){
+    const m=Math.round(st.sueldo*st.pct)/100;
+    const filas=MES.map((n,i)=>({id:"m"+i,n,v:m}));
+    if(st.extras){filas.splice(6,0,{id:"x1",n:"Paga extra de verano",v:m});filas.push({id:"x2",n:"Paga extra de Navidad",v:m});}
+    const total=filas.reduce((s,f)=>s+f.v,0);
+    $("mes").textContent=fmt(m);
+    $("anual").textContent="al mes · "+fmt(total)+" en 2027"+(st.extras?" (14 pagas)":"");
+    $("p5").setAttribute("aria-pressed",st.pct===5);$("p10").setAttribute("aria-pressed",st.pct===10);
+    $("extras").checked=st.extras;
+    let acc=0,llevas=0;const tb=$("filas");tb.replaceChildren();
+    filas.forEach(f=>{acc+=f.v;const done=!!st.hecho[f.id];if(done)llevas+=f.v;
+      const tr=document.createElement("tr");if(done)tr.className="done";
+      const c=document.createElement("td");const cb=document.createElement("input");cb.type="checkbox";cb.checked=done;cb.setAttribute("aria-label",f.n);
+      cb.onchange=()=>{st.hecho[f.id]=cb.checked;save();render();};c.appendChild(cb);
+      const t=document.createElement("td");t.textContent=f.n;
+      const v=document.createElement("td");v.className="n";v.textContent=fmt(f.v);
+      const a=document.createElement("td");a.className="a";a.textContent=fmt(Math.round(acc*100)/100);
+      tr.append(c,t,v,a);tb.appendChild(tr);});
+    $("llevas").textContent=fmt(Math.round(llevas*100)/100);$("meta").textContent=fmt(Math.round(total*100)/100);
+    $("barra").style.width=(total?Math.min(100,100*llevas/total):0)+"%";
+  }
+  $("sueldo").value=st.sueldo;
+  $("sueldo").addEventListener("input",e=>{st.sueldo=Math.max(0,parseFloat(e.target.value)||0);save();render();});
+  $("p5").onclick=()=>{st.pct=5;save();render();};$("p10").onclick=()=>{st.pct=10;save();render();};
+  $("extras").onchange=e=>{st.extras=e.target.checked;save();render();};
+  $("imprimir").onclick=()=>window.print();
+  $("borrar").onclick=()=>{if(confirm("¿Borrar los meses marcados?")){st.hecho={};save();render();}};
+  render();
+}
+</script>
+</body>
+</html>

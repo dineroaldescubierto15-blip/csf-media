@@ -68,6 +68,11 @@ def contiene(texto, palabra):
 def imagen(cfg):
     return RAW + re.sub(r"\.pdf$", ".png", cfg["recurso"])
 
+def mensaje_web(cfg):
+    return (f"¡Aquí tienes tu plantilla del {cfg['reto']}! 📩\n{cfg['web']}\n\n"
+            "Pon tus números, marca cada mes y mira cómo suma (se guarda en tu móvil). También la puedes imprimir.\n"
+            "Un reto nuevo cada día en @capital.sin.filtros. Contenido informativo, no es asesoramiento financiero.")
+
 def mensaje(cfg):
     url = imagen(cfg)  # PNG: GitHub sirve los PDF como descarga y no se abren en Instagram (prueba de Pol, 09-12-2026)
     return (f"¡Aquí tienes la plantilla del {cfg['reto']}! 📩\n{url}\n\n"
@@ -140,6 +145,11 @@ def main():
                 if probar:
                     continue
                 try:
+                    if cfg.get("web"):  # plantilla interactiva (GitHub Pages): un texto con el enlace
+                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje_web(cfg)}}, tok)
+                        call("POST", f"{c['id']}/replies", {"message": PUBLICA}, tok)
+                        total["enviados"] += 1; n["enviados"] += 1
+                        continue
                     try:  # la plantilla como imagen dentro del mensaje privado
                         call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]},
                              "message": {"attachment": {"type": "image", "payload": {"url": imagen(cfg)}}}}, tok)

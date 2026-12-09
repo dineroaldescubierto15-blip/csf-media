@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto del redondeo · Reto de ahorro 2027</title>
+<meta name="description" content="Ponte un objetivo anual, apunta lo que ahorras cada mes con el redondeo y mira cómo suma. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414;--ok:#5ec27a;--bad:#e8735e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.hint{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:6px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--muted);font-weight:600;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:15px;text-align:right;white-space:nowrap}
+td:first-child{text-align:left}
+td input{all:unset;width:72px;text-align:right;border:1px solid #3a3a3a;border-radius:8px;padding:6px 8px;background:#0f0f0f;font-weight:700}
+td.a{color:var(--gold);font-weight:700}
+td.ok{color:var(--ok)} td.bad{color:var(--bad)}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,td input{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">RETOS DE AHORRO 2027</span>
+  <h1>Reto del redondeo</h1>
+  <p class="sub">Cada compra con tarjeta, al euro siguiente; la diferencia va a una hucha. Ponte un objetivo, apunta cada mes lo que te ha ido a la hucha y mira cómo suma.</p>
+
+  <section class="card">
+    <label for="obj">Tu objetivo para 2027</label>
+    <div class="inp"><input id="obj" type="number" inputmode="decimal" min="0" step="10" value="361"><span>€</span></div>
+    <p class="hint" id="pormes">≈ 30,08 € al mes. Referencia: con 2 compras al día y un redondeo medio de 0,50 €, unos 361 € al año; con 3, unos 542 €.</p>
+  </section>
+
+  <section class="card">
+    <div class="prog">Llevas</div>
+    <div class="big" id="llevas">0 €</div>
+    <div class="prog" id="falta">Te faltan 361 € para tu objetivo.</div>
+    <div class="bar"><i id="barra"></i></div>
+    <table>
+      <thead><tr><th>Mes</th><th>Este mes</th><th>Acumulado</th><th>Deberías llevar</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </section>
+
+  <p class="truco">Truco: <b>actívalo en la app de tu banco</b> (muchas lo hacen solas: mira sus condiciones) y apunta aquí el total de la hucha a final de cada mes. Ojo: en una hucha el dinero no genera intereses.</p>
+  <div class="btns"><button type="button" id="imprimir">Imprimir</button><button type="button" id="borrar">Empezar de cero</button></div>
+  <footer>@capital.sin.filtros · Ejemplo orientativo. Contenido informativo, no es asesoramiento financiero. Tus datos se quedan solo en este dispositivo.</footer>
+</main>
+<script>
+{
+  const MES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  const K="csf-redondeo-2027";
+  const fmt=v=>(Math.round(v*100)/100).toLocaleString("es-ES",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2,useGrouping:"always"})+" €";
+  let st={obj:361,mes:{}};
+  try{const s=JSON.parse(localStorage.getItem(K));if(s)st=Object.assign(st,s);}catch(e){}
+  const $=id=>document.getElementById(id);
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}};
+  const tb=$("filas");
+  MES.forEach((n,i)=>{const tr=document.createElement("tr");
+    const t=document.createElement("td");t.textContent=n;
+    const c=document.createElement("td");const inp=document.createElement("input");inp.type="number";inp.inputMode="decimal";inp.min="0";inp.step="0.01";inp.placeholder="—";inp.setAttribute("aria-label","Ahorrado en "+n);
+    if(st.mes[i]!=null)inp.value=st.mes[i];
+    inp.addEventListener("input",()=>{const v=parseFloat(inp.value);if(isNaN(v))delete st.mes[i];else st.mes[i]=Math.max(0,v);save();calc();});
+    c.appendChild(inp);
+    const a=document.createElement("td");a.className="a";const d=document.createElement("td");
+    tr.append(t,c,a,d);tb.appendChild(tr);});
+  function calc(){
+    const obj=Math.max(0,st.obj),pm=obj/12;
+    $("pormes").textContent="≈ "+fmt(pm)+" al mes. Referencia: con 2 compras al día y un redondeo medio de 0,50 €, unos 361 € al año; con 3, unos 542 €.";
+    let acc=0,ultimo=-1;
+    [...tb.rows].forEach((tr,i)=>{const v=st.mes[i];if(v!=null){acc+=v;ultimo=i;}
+      const deb=pm*(i+1);
+      tr.cells[2].textContent=v!=null?fmt(acc):"";
+      tr.cells[3].textContent=fmt(deb);
+      tr.cells[3].className=v!=null?(acc>=deb-0.005?"ok":"bad"):"";});
+    $("llevas").textContent=fmt(acc);
+    const falta=obj-acc;
+    $("falta").textContent=falta>0?("Te faltan "+fmt(falta)+" para tu objetivo de "+fmt(obj)+"."):("¡Objetivo de "+fmt(obj)+" conseguido!");
+    $("barra").style.width=(obj?Math.min(100,100*acc/obj):0)+"%";
+  }
+  $("obj").value=st.obj;
+  $("obj").addEventListener("input",e=>{st.obj=Math.max(0,parseFloat(e.target.value)||0);save();calc();});
+  $("imprimir").onclick=()=>window.print();
+  $("borrar").onclick=()=>{if(confirm("¿Borrar lo apuntado?")){st.mes={};save();location.reload();}};
+  calc();
+}
+</script>
+</body>
+</html>

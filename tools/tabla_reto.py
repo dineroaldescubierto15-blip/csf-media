@@ -9,6 +9,7 @@ reto.json:
    "modo": "filas",                       # "filas": [n, etiqueta, cantidad, acumulado] en 1 o 2 columnas
    "filas": [[1, "enero", "120 €", "120 €"], ...],
    "truco": "Programa una <b>transferencia automática</b> el día de cobro."}
+  Opcional: "cabecera": ["Mes", "Este mes", "Acumulado"]; una celda "_" sale como hueco para rellenar a mano.
   o bien "modo": "rejilla", "casillas": ["1 €", "2 €", ...], "columnas": 10   (una casilla por sobre/día)
 Diseño de la marca: fondo #0A0A0A, texto #F5F5F2, dorado #F4C542, Inter. Renderiza con Playwright (Chromium preinstalado).
 """
@@ -29,9 +30,14 @@ h1{font-weight:900;font-size:86px;letter-spacing:-3px;line-height:1;margin-top:2
 .grid{display:grid;gap:10px;flex:1;align-content:start}
 .cell{border:3px solid #333;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;aspect-ratio:1}
 .cell b{color:#F4C542;font-weight:800}
+.hd{font-size:22px;color:#8a8a86;border-bottom:2px solid #333}.hd .q,.hd .ac{color:#8a8a86;font-weight:600}
+.blank{display:inline-block;border-bottom:2px solid #666;width:110px;height:1.1em}
 .truco{font-size:34px;line-height:1.35;margin-top:26px} .truco b{color:#F4C542}
 .pie{display:flex;justify-content:space-between;color:#777;font-size:22px;margin-top:30px}
 """
+
+def cel(v):
+    return "<span class='blank'></span>" if v == "_" else html.escape(str(v))
 
 def build(cfg):
     out = [f"<div class='tag'>RETOS DE AHORRO 2027</div><h1>{html.escape(cfg['titulo'])}<br><span class='g'>{html.escape(cfg['total'])}</span></h1>",
@@ -41,10 +47,13 @@ def build(cfg):
         mitad = (len(filas) + 1) // 2 if dos else len(filas)
         cols = [filas[:mitad], filas[mitad:]] if dos else [filas]
         out.append("<div class='cols'>")
+        cab = cfg.get("cabecera")
         for c in cols:
-            out.append("<div class='col'>" + "".join(
+            head = (f"<div class='row hd'><div class='cb' style='visibility:hidden'></div><div class='n'></div><div class='lab'>{html.escape(cab[0])}</div>"
+                    f"<div class='q'>{html.escape(cab[1])}</div><div class='ac'>{html.escape(cab[2])}</div></div>") if cab else ""
+            out.append("<div class='col'>" + head + "".join(
                 f"<div class='row'><div class='cb'></div><div class='n'>{f[0]}</div><div class='lab'>{html.escape(str(f[1]))}</div>"
-                f"<div class='q'>{html.escape(str(f[2]))}</div><div class='ac'>{html.escape(str(f[3]))}</div></div>" for f in c) + "</div>")
+                f"<div class='q'>{cel(f[2])}</div><div class='ac'>{cel(f[3])}</div></div>" for f in c) + "</div>")
         out.append("</div>")
     else:
         n = int(cfg.get("columnas", 10))

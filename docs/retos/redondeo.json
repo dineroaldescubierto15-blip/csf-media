@@ -1,82 +1,87 @@
 {
  "id": "reto-redondeo-2027",
  "titulo": "Reto del redondeo:",
- "total": "361 €",
- "sub": "Cada compra con tarjeta, al euro siguiente; la diferencia, a la hucha. Ejemplo con 2 compras al día (redondeo medio 0,50 €). Apunta lo que llevas cada mes.",
+ "total": "objetivo 361 €",
+ "sub": "Apunta a final de cada mes lo que te ha ido a la hucha y cuánto llevas. A la derecha, lo que deberías llevar para llegar a 361 € (≈ 30 € al mes).",
  "modo": "filas",
+ "cabecera": [
+  "Mes · este mes",
+  "Llevo",
+  "Debería llevar"
+ ],
  "filas": [
   [
    1,
-   "enero",
-   "30,69 €",
-   "30,69 €"
+   "enero  ______ €",
+   "_",
+   "30,08 €"
   ],
   [
    2,
-   "febrero",
-   "27,72 €",
-   "58,41 €"
+   "febrero  ______ €",
+   "_",
+   "60,17 €"
   ],
   [
    3,
-   "marzo",
-   "30,69 €",
-   "89,10 €"
+   "marzo  ______ €",
+   "_",
+   "90,25 €"
   ],
   [
    4,
-   "abril",
-   "29,70 €",
-   "118,80 €"
+   "abril  ______ €",
+   "_",
+   "120,33 €"
   ],
   [
    5,
-   "mayo",
-   "30,69 €",
-   "149,49 €"
+   "mayo  ______ €",
+   "_",
+   "150,42 €"
   ],
   [
    6,
-   "junio",
-   "29,70 €",
-   "179,19 €"
+   "junio  ______ €",
+   "_",
+   "180,50 €"
   ],
   [
    7,
-   "julio",
-   "30,69 €",
-   "209,88 €"
+   "julio  ______ €",
+   "_",
+   "210,58 €"
   ],
   [
    8,
-   "agosto",
-   "30,69 €",
-   "240,57 €"
+   "agosto  ______ €",
+   "_",
+   "240,67 €"
   ],
   [
    9,
-   "septiembre",
-   "29,70 €",
-   "270,27 €"
+   "septiembre  ______ €",
+   "_",
+   "270,75 €"
   ],
   [
    10,
-   "octubre",
-   "30,69 €",
-   "300,96 €"
+   "octubre  ______ €",
+   "_",
+   "300,83 €"
   ],
   [
    11,
-   "noviembre",
-   "29,70 €",
-   "330,66 €"
+   "noviembre  ______ €",
+   "_",
+   "330,92 €"
   ],
   [
    12,
-   "diciembre",
-   "30,69 €",
-   "361,35 €"
+   "diciembre  ______ €",
+   "_",
+   "361 €"
   ]
  ],
- "truco": "Truco: <b>actívalo en la app de tu banco</b> (muchas lo hacen solas: mira sus condiciones). ¿Pagas 3 veces al día? Unos <b>542 €</b>. Ojo: en una hucha el dinero no genera intereses."
+ "truco": "Truco: <b>actívalo en la app de tu banco</b> (muchas lo hacen solas). Con 2 compras al día y un redondeo medio de 0,50 €, unos 361 € al año; con 3, unos <b>542 €</b>."
 }

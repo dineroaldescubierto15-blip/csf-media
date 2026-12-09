@@ -1,82 +1,87 @@
 {
  "id": "reto-pagate-primero-2027",
  "titulo": "Págate a ti primero:",
- "total": "1.440 €",
- "sub": "El día que cobras, aparta el 10 %. Ejemplo con 1.200 € netos: 120 € al mes. Marca la casilla al hacerlo.",
+ "total": "tu 5 % o tu 10 %",
+ "sub": "Mi sueldo: ________ €   →   5 %: ______ €   ·   10 %: ______ €.  El día que cobras, aparta tu cantidad y apúntala.",
  "modo": "filas",
+ "cabecera": [
+  "Mes",
+  "Aparto",
+  "Llevo"
+ ],
  "filas": [
   [
    1,
    "enero",
-   "120 €",
-   "120 €"
+   "_",
+   "_"
   ],
   [
    2,
    "febrero",
-   "120 €",
-   "240 €"
+   "_",
+   "_"
   ],
   [
    3,
    "marzo",
-   "120 €",
-   "360 €"
+   "_",
+   "_"
   ],
   [
    4,
    "abril",
-   "120 €",
-   "480 €"
+   "_",
+   "_"
   ],
   [
    5,
    "mayo",
-   "120 €",
-   "600 €"
+   "_",
+   "_"
   ],
   [
    6,
    "junio",
-   "120 €",
-   "720 €"
+   "_",
+   "_"
   ],
   [
    7,
    "julio",
-   "120 €",
-   "840 €"
+   "_",
+   "_"
   ],
   [
    8,
    "agosto",
-   "120 €",
-   "960 €"
+   "_",
+   "_"
   ],
   [
    9,
    "septiembre",
-   "120 €",
-   "1.080 €"
+   "_",
+   "_"
   ],
   [
    10,
    "octubre",
-   "120 €",
-   "1.200 €"
+   "_",
+   "_"
   ],
   [
    11,
    "noviembre",
-   "120 €",
-   "1.320 €"
+   "_",
+   "_"
   ],
   [
    12,
    "diciembre",
-   "120 €",
-   "1.440 €"
+   "_",
+   "_"
   ]
  ],
- "truco": "Truco: programa una <b>transferencia automática</b> el día de cobro, no a fin de mes. ¿Pagas extra? Aparta también su 10 %: <b>1.680 €</b>. ¿Te cuesta? Empieza con el 5 %: 720 €."
+ "truco": "Referencia: 1.000 € → <b>50 / 100 €</b> · 1.200 € → <b>60 / 120 €</b> · 1.500 € → <b>75 / 150 €</b> · 2.000 € → <b>100 / 200 €</b> al mes. Truco: <b>transferencia automática</b> el día de cobro, no a fin de mes."
 }
