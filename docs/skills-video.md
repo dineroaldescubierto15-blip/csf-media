@@ -16,6 +16,8 @@ piso en miniatura, un móvil con la app del banco, un gráfico 3D...) → script
 local (360×640, 8-12 muestras) y **mirarlos** → `render-3d.yml` (≈15-25 min en paralelo) → spec del Reel con
 `<div data-video='{"src":"3d/<toma>.mp4","dim":0.3}'></div>` de fondo y el texto encima → `render-reel.yml`.
 Las tomas 3D van detrás del texto (oscurecidas con `dim`), no en lugar del dato: el dato sigue siendo grande y legible.
+Para reutilizar una toma de otro Reel, **cópiala** a `posts/<slug>/3d/` y usa `"src": "3d/<toma>.mp4"`: una ruta con
+`../otro-slug/...` no sale en el render de Actions (fondo negro; pasó en csf-81, 09-12-2026).
 
 ## 2. Las que ya teníamos (qué aporta cada una)
 | Fase | Skill | Úsala para |
