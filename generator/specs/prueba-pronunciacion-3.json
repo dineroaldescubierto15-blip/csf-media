@@ -1,0 +1,27 @@
+{
+ "slug": "prueba-pronunciacion-3",
+ "music_seed": 1,
+ "subtitulos": false,
+ "fondo": "grid",
+ "plan": {
+  "nota": "Prueba (no se publica, 09-12-2026): S&P 500 con menos tónica en la pe, petición de Pol."
+ },
+ "scenes": [
+  {
+   "voz": "Un fondo del ese-pe quinientos.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>A</div><h2 style='font-size:64px'>A: ese-pe</h2><div class='tag' style='font-size:34px'>Un fondo del ese-pe quinientos.</div></div>"
+  },
+  {
+   "voz": "Un fondo del esepe quinientos.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>B</div><h2 style='font-size:64px'>B: esepe</h2><div class='tag' style='font-size:34px'>Un fondo del esepe quinientos.</div></div>"
+  },
+  {
+   "voz": "Un fondo del ese pe quinientos.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>C</div><h2 style='font-size:64px'>C: ese pe (la 5)</h2><div class='tag' style='font-size:34px'>Un fondo del ese pe quinientos.</div></div>"
+  },
+  {
+   "voz": "Inviertes en el ese pe quinientos.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>D</div><h2 style='font-size:64px'>D: ese pe, final</h2><div class='tag' style='font-size:34px'>Inviertes en el ese pe quinientos.</div></div>"
+  }
+ ]
+}

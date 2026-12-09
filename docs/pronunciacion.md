@@ -15,13 +15,15 @@ La voz no se toca (VOZ BLOQUEADA): todo se arregla escribiendo el guion.
    Antes: `pip install --break-system-packages faster-whisper num2words` y `export HF_HUB_DISABLE_XET=1`.
 
 ## Lo que pide Pol (09-12-2026): que suene profesional
-- **Siglas deletreadas letra a letra, sin que se monten**: IRPF = "I, R, P, F" (no "irpf" de corrido). S&P 500 en
-  inglés bien dicho o, si no, "ese pe quinientos". La grafía elegida sale de la prueba `prueba-pronunciacion-2`
-  (variantes con comas, guiones, español/inglés): hasta que Pol elija, usa la variante con comas para IRPF y
-  "ese pe quinientos" para el S&P 500.
+- **Siglas deletreadas letra a letra, sin que se monten**. Elegido por Pol tras escuchar `prueba-pronunciacion-2`
+  (09-12-2026): **IRPF = "i-erre-pe-efe"** (con guiones; la variante 3). **S&P 500 = "ese pe quinientos"** (la 5), pero
+  con menos tónica en la "pe": se prueba "ese-pe" / "esepe" en `prueba-pronunciacion-3`; mientras, "ese-pe quinientos".
+  Para otras siglas deletreadas, la misma forma con guiones ("i-pe-ce" si "i pe ce" se monta).
 - **Tónica de los números en su sitio**: el acento principal de una cifra cae en su **última** palabra ("diez MIL",
   "mil trescientos setenta y OCHO", "trescientos cuarenta MILLONES"). Si la voz lo dice al revés, reescribe: la cifra al
   final de la frase y seguida de punto ("Al final, son diez mil."), o redondea con "unos" ("unos diez mil euros").
+  En la prueba del 09-12-2026 Pol dio por buenas "diez mil", "diezmil" y el resto de cifras (1.378, 5.050, 100.000,
+  340 millones, 60 %, 2027). **Nunca tildes inventadas en los números** ("diez míl" sonó mal).
 - **Tónicas de las palabras**: tildes siempre correctas (euríbor, invéstor, cripto); si una palabra sale con el acento
   cambiado, se escribe con tilde o se cambia por otra.
 - Todo esto se comprueba en **cada** Reel antes de enviarlo (escuchar + tónicas); si algo falla, no se envía.
