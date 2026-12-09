@@ -3,6 +3,25 @@
 > `"grano": true`, `wheel`, `punch`/`slam`, `.bgword`; ver CLAUDE.md y el docstring de `reel_fx.py`). Lo de este documento sigue valiendo para la técnica
 > (componentes, sonido, revisión), pero donde hable de 35-55 s o de 110-160 palabras, aplica las cifras nuevas.
 
+> **ORDEN OBLIGATORIO DESDE EL 09-12-2026 (petición de Pol): guion → análisis → visuales → dicción.**
+> 1. **Herramientas**: repasa `docs/skills-video.md` y decide qué vas a usar (3D, fotos, gráficos, GSAP, sonidos).
+> 2. **Guion primero**: escribe todas las frases de la voz (y su `"texto"`) antes de diseñar nada.
+> 3. **Análisis del guion** → `plan.guion_analisis`, una entrada por escena:
+>    `{"escena": n, "idea": "qué se cuenta", "clave": "la palabra o cifra que tiene que verse", "visual": "qué enseña
+>    esa idea (objeto, gráfico, foto, 3D, icono…)", "texto_pantalla": "lo que se lee, con las mismas palabras que la voz",
+>    "cambios": ["0,0 s cifra", "0,8 s icono", "1,6 s chip"…]}`. Lo que se ve tiene que ser **lo que se está diciendo
+>    en ese momento**: si la voz dice "cien sobres", se ven sobres y el 100; si dice "el Gobierno siguió comprando", se ve
+>    cómo sube el montón. Cada cifra y palabra clave sale en pantalla **cuando se pronuncia** (data-in a su altura de la
+>    frase, nunca más de 1 s tarde), además de los subtítulos karaoke.
+> 4. **Visuales a partir del análisis**, con más ritmo que antes: un cambio visible cada ≤ 1,8 s, ≥ 3 elementos por
+>    escena (cifra grande + objeto/gráfico/foto/3D + chip), tipos de plano alternos y, en al menos 2 escenas, una pieza
+>    "real" (toma 3D, foto o gráfico con datos).
+> 5. **Revisión automática**: `python3 tools/storyboard.py <spec>` tiene que dar "Storyboard OK" (además de
+>    `tools/arco.py` y `tools/diccion.py revisar`). Después, fotogramas `--sin-voz` y mirarlos.
+> 6. **Dicción** (`docs/pronunciacion.md`): siglas, palabras y **tónicas de los números** antes de renderizar
+>    (grafía fonética) y después del render (`diccion.py escuchar` + `diccion.py tonicas`). Si algo suena mal, se
+>    reescribe y se relanza con `cache_from`; no se envía a Pol un Reel con una sigla o una tónica mal dicha.
+
 # Cómo se hace un Reel de Capital Sin Filtros (método desde el 24-11-2026)
 
 Objetivo de Pol: Reels **profesionales, elaborados y fáciles de seguir**, en los que **pasan cosas todo el rato** para

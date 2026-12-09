@@ -43,8 +43,14 @@ Lo esencial está resumido abajo; si dudas, léelo.
   pequeños apilados cada 3-5 s hasta el final; bucle abierto que se paga al final. En el spec: `plan.arco`, `plan.bucle`,
   `plan.donde_se_aplana`, y `python3 tools/arco.py <spec> <curva.png>` debe dar "Arco OK" antes de renderizar.
   CTA: alterna "Envíaselo a quien…" con seguir la cuenta con un motivo (series: "Un reto nuevo cada semana: sigue la cuenta").
-- **Dicción (08-12-2026, petición de Pol; `docs/pronunciacion.md`)**: siglas, números e inglés en grafía fonética en `"voz"`
-  y grafía normal en `"texto"` (subtítulos): `tools/diccion.py revisar|aplicar` antes de renderizar y `escuchar` después.
+- **ORDEN DE TRABAJO DE CADA REEL (09-12-2026, petición de Pol; `docs/reels.md`, recuadro inicial)**: herramientas →
+  guion completo → **análisis del guion** (`plan.guion_analisis`: idea, clave, visual y texto en pantalla por escena) →
+  visuales que enseñan exactamente lo que dice la voz en ese momento (cada cifra/palabra clave aparece cuando se dice;
+  un cambio visible cada ≤ 1,8 s; ≥ 3 elementos por escena) → `python3 tools/storyboard.py <spec>` = "Storyboard OK".
+- **Dicción (08-12-2026, ampliada el 09-12-2026; `docs/pronunciacion.md`)**: siglas, números e inglés en grafía fonética
+  en `"voz"` y grafía normal en `"texto"`: `tools/diccion.py revisar|aplicar` antes de renderizar y `escuchar` +
+  `tonicas` después. Siglas letra a letra sin montarse (IRPF = "i, erre, pe, efe"), S&P 500 bien dicho, y la tónica de
+  cada cifra en su última palabra ("diez MIL"). Con una sigla o una tónica mal dicha, el Reel no se envía.
 - **Variedad visual (08-12-2026, decisión de Pol)**: la misma familia visual (p. ej. monedas sobre madera) como mucho 1 vez
   cada 7-8 Reels; tabla de familias en `docs/skills-video.md` §6. Anota `plan.visual` en el spec.
 - **Qué funciona (07-12-2026, `docs/viralidad.md` §11)**: el único Reel reciente con éxito es csf-65 (reto de 52 semanas):

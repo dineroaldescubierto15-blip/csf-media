@@ -8,6 +8,7 @@
       "texto" = grafía normal (lo que se lee en los subtítulos).
   python3 tools/diccion.py aplicar generator/specs/<slug>.json
       Reescribe "voz" con las grafías del diccionario y guarda la grafía normal en "texto" (si no la tenía).
+  python3 tools/diccion.py tonicas <slug>       (después del render) tónica de las cifras: avisa de "DIEZ mil".
   python3 tools/diccion.py escuchar <slug>      (necesita faster-whisper y num2words)
       Después del render. Transcribe posts/<slug>/reel.mp4 en español y lo compara con el guion palabra a palabra:
       lo que el reconocedor no entiende igual suele ser una palabra mal pronunciada, una sigla mal leída o un número
@@ -19,9 +20,9 @@ import json, re, sys, pathlib, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Grafías fonéticas probadas con la voz csf (prueba del 08-12-2026, ver docs/pronunciacion.md).
 FON = {
-    "ITV": "i te uve", "ITP": "i te pe", "IVA": "iva", "IRPF": "i erre pe efe", "IPC": "i pe ce",
+    "ITV": "i te uve", "ITP": "i te pe", "IVA": "iva", "IRPF": "i, erre, pe, efe", "IPC": "i pe ce",
     "SMI": "ese eme i", "BCE": "Banco Central Europeo", "TAE": "tae", "TIN": "tin", "ETF": "e te efe", "ETFs": "e te efes",
-    "S&P": "ese and pi", "MyInvestor": "mai invéstor", "OCU": "ocu", "INE": "ine", "NSA": "Agencia de Seguridad Nacional",
+    "S&P": "ese pe", "MyInvestor": "mai invéstor", "OCU": "ocu", "INE": "ine", "NSA": "Agencia de Seguridad Nacional",
     "FGD": "Fondo de Garantía de Depósitos", "RACE": "Real Automóvil Club", "IA": "inteligencia artificial", "UE": "unión europea",
     "EE. UU.": "Estados Unidos", "IBEX": "íbex", "MSCI": "eme ese ce i", "DAC8": "dac ocho",
     "BTC": "bitcoins", "PIB": "pib", "IBI": "ibi", "IVTM": "impuesto de circulación", "ERE": "ere",
@@ -87,6 +88,69 @@ def escuchar(slug):
         print(f"  guion «{a}»  →  oído «{b}»")
     return difs
 
+NUMW = set("""uno una dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete
+dieciocho diecinueve veinte veintiuno veintiuna veintidos veintitres veinticuatro veinticinco veintiseis veintisiete
+veintiocho veintinueve treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento doscientos doscientas
+trescientos trescientas cuatrocientos cuatrocientas quinientos quinientas seiscientos seiscientas setecientos setecientas
+ochocientos ochocientas novecientos novecientas mil millon millones y coma""".split())
+
+def _f0(seg, sr=16000):
+    """F0 aproximada (autocorrelación) de un trozo de voz; None si no es sonoro."""
+    import numpy as np
+    seg = seg - seg.mean()
+    if len(seg) < 800 or np.sqrt((seg ** 2).mean()) < 1e-3: return None
+    ac = np.correlate(seg, seg, "full")[len(seg) - 1:]
+    lo, hi = sr // 400, sr // 70
+    k = lo + int(np.argmax(ac[lo:hi]))
+    return sr / k if ac[k] > 0.3 * ac[0] else None
+
+def tonicas(slug):
+    """Revisa la tónica de las cifras dichas: en español el acento principal de un número cae en su ÚLTIMA palabra
+    ("diez MIL", "mil trescientos setenta y OCHO"). Mide volumen (dB) y tono (Hz) de cada palabra con las marcas de
+    tiempo de Whisper y avisa si la primera palabra destaca claramente sobre la última (p. ej. "DIEZ mil").
+    Es orientativo (la música de fondo molesta): cada aviso hay que escucharlo."""
+    import subprocess
+    import numpy as np
+    from faster_whisper import WhisperModel
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "posts" / slug / "reel.mp4"), "-ac", "1", "-ar", "16000",
+                          "-af", "highpass=f=120,lowpass=f=4000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+    m = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(x, language="es", beam_size=5, word_timestamps=True)
+    words = [w for s in segs for w in s.words]
+    def mide(w):
+        a, b = int(w.start * 16000), int(w.end * 16000); seg = x[a:b]
+        db = 20 * np.log10(np.sqrt((seg ** 2).mean()) + 1e-9) if len(seg) else -99
+        f0s = [f for f in (_f0(seg[i:i + 1024]) for i in range(0, max(1, len(seg) - 1024), 256)) if f]
+        return db, (float(np.median(f0s)) if f0s else 0.0)
+    from num2words import num2words
+    def sil(t): return max(1, len(re.findall(r"[aeiouáéíóú]+", t)))
+    def corte(a, b):
+        seg = x[int(a * 16000):int(b * 16000)]
+        db = 20 * np.log10(np.sqrt((seg ** 2).mean()) + 1e-9) if len(seg) else -99
+        f0s = [f for f in (_f0(seg[i:i + 1024]) for i in range(0, max(1, len(seg) - 1024), 256)) if f]
+        return db, (float(np.median(f0s)) if f0s else 0.0)
+    avisos = 0
+    for w in words:
+        t = w.word.strip(" ,.¿?¡!%€")
+        if not re.search(r"\d", t): continue
+        try:
+            n = float(t.replace(".", "").replace(",", ".")) if "," in t else int(t.replace(".", ""))
+            dicho = num2words(n, lang="es")
+        except Exception:
+            continue
+        ps = [p_ for p_ in dicho.replace(" y ", " ").split() if p_ not in ("punto", "coma")]
+        if len(ps) < 2: continue
+        tot = sum(sil(p_) for p_ in ps); dur = w.end - w.start
+        a0 = w.start; b0 = a0 + dur * sil(ps[0]) / tot
+        a1 = w.end - dur * sil(ps[-1]) / tot; b1 = w.end
+        (d0, f0), (d1, f1) = corte(a0, b0), corte(a1, b1)
+        mal = d0 - d1 >= 4 and (f1 == 0 or f0 >= f1 * 1.12)
+        avisos += mal
+        print(f"{w.start:6.2f} s  {t:>10} ({dicho:<40}) «{ps[0]}» {d0:5.1f} dB {f0:4.0f} Hz | «{ps[-1]}» {d1:5.1f} dB {f1:4.0f} Hz  "
+              + ("<- ESCUCHAR: la tónica parece caer en la primera palabra" if mal else "ok"))
+    print("Tónicas OK" if not avisos else f"{avisos} cifras para escuchar")
+
 if __name__ == "__main__":
     if len(sys.argv) < 3: sys.exit(__doc__)
     cmd, arg = sys.argv[1], sys.argv[2]
@@ -96,4 +160,5 @@ if __name__ == "__main__":
         print("Dicción OK" if not av else f"{len(av)} avisos"); sys.exit(1 if av else 0)
     elif cmd == "aplicar": aplicar(arg)
     elif cmd == "escuchar": escuchar(arg)
+    elif cmd == "tonicas": tonicas(arg)
     else: sys.exit(__doc__)
