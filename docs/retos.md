@@ -42,7 +42,7 @@ cada reto, y portada de serie.
 | 1 | csf-65 | 52 semanas (1.378 €) | `posts/recursos/reto-52-semanas-2027.png` |
 | 2 | csf-75 | 100 sobres (5.050 €) | `posts/recursos/reto-100-sobres-2027.png` |
 | 3 | csf-76 | Céntimo (667,95 €) | pendiente |
-| 4 | csf-78 | Redondeo (361 €) | no aplica (automático en la app del banco) |
+| 4 | csf-84 (csf-78 borrado: sin plantilla en el audio) | Redondeo (361 €) · REDONDEO | `posts/recursos/reto-redondeo-2027.png` |
 | 5 | csf-83 (csf-82 borrado: no decía la plantilla en el audio) | Págate a ti primero (1.440 €) | `posts/recursos/reto-pagate-primero-2027.png` |
 
 Siguiente número libre: **6**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),

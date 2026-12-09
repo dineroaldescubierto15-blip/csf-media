@@ -25,7 +25,7 @@ h1{font-weight:900;font-size:86px;letter-spacing:-3px;line-height:1;margin-top:2
 .cols{display:flex;gap:36px;flex:1} .col{flex:1}
 .row{display:flex;align-items:center;gap:14px;font-size:30px;padding:8px 0;border-bottom:1px solid #222}
 .cb{width:28px;height:28px;border:3px solid #F4C542;border-radius:5px;flex:none}
-.n{width:44px} .lab{flex:1;color:#B9B9B4} .q{font-weight:800;width:110px;text-align:right} .ac{color:#F4C542;font-weight:700;width:130px;text-align:right}
+.n{width:44px} .lab{flex:1;color:#B9B9B4} .q{font-weight:800;width:150px;text-align:right;white-space:nowrap} .ac{color:#F4C542;font-weight:700;width:170px;text-align:right;white-space:nowrap}
 .grid{display:grid;gap:10px;flex:1;align-content:start}
 .cell{border:3px solid #333;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;aspect-ratio:1}
 .cell b{color:#F4C542;font-weight:800}

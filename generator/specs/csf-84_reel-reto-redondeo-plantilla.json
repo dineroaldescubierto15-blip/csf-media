@@ -1,0 +1,223 @@
+{
+ "slug": "csf-84_reel-reto-redondeo-plantilla",
+ "music_seed": 84,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "escenas3d": {
+  "script": "generator/escenas3d/comun_curva.py",
+  "tomas": {
+   "curva": 150
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "trozo": 30,
+  "curva": {
+   "series": [
+    [
+     0,
+     30.69,
+     58.41,
+     89.1,
+     118.8,
+     149.49,
+     179.19,
+     209.88,
+     240.57,
+     270.27,
+     300.96,
+     330.66,
+     361.35
+    ],
+    [
+     0,
+     46.03,
+     87.61,
+     133.64,
+     178.19,
+     224.22,
+     268.77,
+     314.8,
+     360.84,
+     405.39,
+     451.42,
+     495.97,
+     542.0
+    ]
+   ],
+   "colores": [
+    "oro",
+    "blanco"
+   ],
+   "etiquetas": [
+    "361 €",
+    "542 €"
+   ]
+  },
+  "polyhaven": {
+   "hdri": [
+    "studio_small_09",
+    "brown_photostudio_02"
+   ]
+  }
+ },
+ "plan": {
+  "formato": "Retos de ahorro 2027 (serie, para seguidores) con el ARCO MODERNO. Haz la cuenta + truco final. Visual: curvas luminosas 3D (comun_curva) + iconos + una escena clara.",
+  "idea": "Reto del redondeo: cada compra con tarjeta se redondea al euro siguiente y la diferencia va a una hucha. Redondeo medio 0,495 € (céntimos al azar). 2 compras/día → 361 € al año; 3 → 542 €. Truco: activarlo en la app del banco (BBVA, N26, Abanca lo tienen).",
+  "por_que_se_comparte": "Ganancia sin esfuerzo, de céntimos a cientos de euros; algo que se puede activar hoy; serie semanal = motivo para seguir. Sigue la fórmula de csf-65 (lo único que funcionó).",
+  "palabra_clave": "Reto del redondeo",
+  "ganchos": [
+   "Día trescientos sesenta y cinco. Trescientos sesenta y un euros ahorrados sin darte cuenta. (5, 5, 5, 5)",
+   "Un café de un euro con sesenta puede ahorrarte trescientos sesenta euros. (4, 4, 4, 4)",
+   "El reto de ahorro que no se nota. (4, 3, 4, 2)"
+  ],
+  "gancho": "Día trescientos sesenta y cinco. Trescientos sesenta y un euros ahorrados sin darte cuenta.",
+  "bucle": "Escena 2 promete 'al final, el truco y la plantilla gratis'; truco en la escena 7, plantilla en el cierre (Comenta REDONDEO).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: día 365, 361 € sin darte cuenta (curva 3D detrás)."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: empezó con un café de 1,60 € (slam). Bucle abierto."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Qué es: chips que se escriben (café, bus, súper)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "La diferencia a la hucha: +0,40 € (tarjeta → hucha)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "La cuenta: media 0,50 € × 2 al día → 361 € (curva 3D)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Giro: con 3 pagos al día, 542 € (punch)."
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "Se paga el bucle: el truco, actívalo en la app (escena clara)."
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Comenta REDONDEO: plantilla gratis por privado (tabla en miniatura)."
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (explicación) es la más baja: lleva chips que se escriben uno a uno; escena 5 tiene la curva 3D en movimiento.",
+  "re_ganchos": [
+   "~5 s: 'Y empezó con un café'",
+   "~13 s: 'Pagas dos euros…'",
+   "~21 s: '¿Pagas tres veces al día?'",
+   "~25 s: '¿El truco?'"
+  ],
+  "recompensa": "Activarlo en la app del banco: el ahorro se hace solo.",
+  "cta": "Comenta REDONDEO y te llega la plantilla gratis.",
+  "skills": "Blender (comun_curva: curvas emisivas, blender-lighting-lookdev key/rim, blender-rendering AgX), gsap/hyperframes (type, wheel, slam, punch), dataviz (una cifra por escena), earshot.",
+  "visual": "3D curvas luminosas (suelo negro con rejilla)",
+  "claridad": "Una sola idea (redondear al euro). Ejemplo concreto en chips; las cifras anuales llevan la cuenta en pantalla; aviso de que es un ejemplo y de que la hucha no genera intereses.",
+  "fuentes": [
+   "BBVA, N26 (support.n26.com) y Abanca: redondeo automático (consultado 08/12/2026)",
+   "Cálculo propio: media 0,495 € por compra"
+  ],
+  "nota": "Versión de csf-78 con la plantilla gratis en el audio (Pol borró csf-78 el 09-12-2026)."
+ },
+ "scenes": [
+  {
+   "voz": "Día trescientos sesenta y cinco. Trescientos sesenta y un euros ahorrados sin darte cuenta.",
+   "texto": "Día 365. 361 euros ahorrados sin darte cuenta.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"3d/curva.mp4\", \"dim\": 0.62, \"desde\": 4.2, \"velocidad\": 0.3}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-260px\"><div class=\"tag g\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 4</div><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">361 €</div><h1 class=\"condensed\" style=\"font-size:104px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">sin darte cuenta</h1></div>"
+  },
+  {
+   "voz": "Y empezó con un café de un euro con sesenta. Al final, el truco y la plantilla gratis.",
+   "texto": "Y empezó con un café de 1,60 €. Al final, el truco y la plantilla gratis.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"bgword\">CAFÉ</div><div class=\"col center\" style=\"gap:24px\"><i data-icon=\"lucide:coffee\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 data-in=\"0.1\" data-a=\"fade\" style=\"font-size:80px\">empezó con un café de</h2><div data-in=\"0.6\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap\">1,60 €</div></div><div class=\"tag g\" data-in=\"2.3\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: SIN PENSAR</div></div>"
+  },
+  {
+   "voz": "Es el reto del redondeo. Cada compra, al euro siguiente.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col\" style=\"gap:22px;align-items:flex-start;margin-top:-120px\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"left\" style=\"font-size:120px\">El reto<br><span class=\"g\">del redondeo</span></h1><div class=\"tag\" data-in=\"0.6\" data-d=\"0.25\" data-a=\"left\"><span data-in=\"0.7\" data-a=\"type\" data-sfx=\"type\">café &nbsp;&nbsp;1,60 € → 2,00 €</span></div><div class=\"tag\" data-in=\"1.2\" data-d=\"0.25\" data-a=\"left\"><span data-in=\"1.3\" data-a=\"type\" data-sfx=\"type\">bus &nbsp;&nbsp;&nbsp;1,35 € → 2,00 €</span></div><div class=\"tag g\" data-in=\"1.8\" data-d=\"0.25\" data-a=\"left\"><span data-in=\"1.9\" data-a=\"type\" data-sfx=\"type\">súper 23,10 € → 24,00 €</span></div></div>"
+  },
+  {
+   "voz": "Pagas dos euros. Los cuarenta céntimos van a tu hucha.",
+   "texto": "Pagas 2 euros. Los 40 céntimos van a tu hucha.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\" style=\"gap:26px\"><div class=\"row\" style=\"gap:50px;align-items:center\"><i data-icon=\"lucide:credit-card\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:arrow-right\" data-size=\"100\" class=\"m\" data-in=\"0.8\" data-a=\"left\"></i><i data-icon=\"lucide:piggy-bank\" data-size=\"190\" class=\"g\" data-in=\"1.1\" data-a=\"spin\" data-sfx=\"coin\"></i></div><div class=\"big2 g\" data-in=\"1.4\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"0.40\" data-dec=\"2\" data-pre=\"+\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:210px;white-space:nowrap\"></div><h2 data-in=\"1.8\" data-a=\"up\" style=\"font-size:76px\">a tu hucha</h2></div>"
+  },
+  {
+   "voz": "De media, cincuenta céntimos por compra. Con dos al día, trescientos sesenta y un euros al año.",
+   "texto": "De media, 50 céntimos por compra. Con dos al día, 361 euros al año.",
+   "trans": "slide",
+   "html": "<div data-video='{\"src\": \"3d/curva.mp4\", \"dim\": 0.6}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-420px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:44px\"><span data-in=\"0.1\" data-a=\"type\" data-sfx=\"type\">media: 0,50 € por compra</span></div><div class=\"tag g\" data-in=\"1.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">2 COMPRAS AL DÍA · 1 AÑO</div><div class=\"big2 g\" data-in=\"2.4\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"361\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:220px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Si los céntimos de cada compra caen al azar, el redondeo medio es 0,495 €. 2 × 0,495 € × 365 días = 361,35 € (cálculo propio).</div></div>"
+  },
+  {
+   "voz": "¿Pagas tres veces al día? Quinientos cuarenta y dos.",
+   "texto": "¿Pagas tres veces al día? 542.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div class=\"bgword\">×3</div><div class=\"col center\" style=\"gap:24px\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"words\" style=\"font-size:96px;white-space:nowrap\">¿<span class=\"g\">3 pagos</span> al día?</h1><div data-in=\"1.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\">542 €</div></div><h2 data-in=\"1.7\" data-a=\"up\" style=\"font-size:72px\">al año</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">3 × 0,495 € × 365 = 542,03 € (cálculo propio). Ejemplo, no garantía: depende de tus compras.</div></div>"
+  },
+  {
+   "voz": "¿El truco? Actívalo en la aplicación de tu banco. Muchas lo hacen solas.",
+   "trans": "slide",
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:28px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;font-size:44px\">EL TRUCO</div><i data-icon=\"lucide:smartphone\" data-size=\"190\" data-in=\"0.3\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><h1 class=\"condensed\" data-in=\"0.7\" data-a=\"up\" style=\"font-size:116px;color:#0A0A0A\">actívalo<br>y olvídate</h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Varias apps de banco tienen redondeo automático (p. ej. BBVA, N26 o Abanca; condiciones en cada banco, consultadas el 08/12/2026). El dinero apartado en una hucha no genera intereses.</div></div>",
+   "texto": "¿El truco? Actívalo en la app de tu banco. Muchas lo hacen solas."
+  },
+  {
+   "voz": "Comenta redondeo y te llega la plantilla gratis.",
+   "texto": "Comenta REDONDEO y te llega la plantilla gratis.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:22px;margin-top:-30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">COMENTA «REDONDEO»</div><img src=\"assets/tabla.png\" data-in=\"0.2\" data-a=\"pop\" style=\"width:300px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.6)\"><h2 data-in=\"0.6\" data-a=\"up\" style=\"margin:0;font-size:60px\">plantilla gratis<br>por mensaje privado</h2></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
