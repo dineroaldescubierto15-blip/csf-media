@@ -232,3 +232,7 @@ Reglas que salen de aquí (hasta tener estadísticas que digan otra cosa):
 5. Calidad visual: escenas 3D reales (Blender + Poly Haven) detrás del dato cuando el tema tenga un objeto
    (`docs/skills-video.md`). Primera prueba: csf-75 (reto de los 100 sobres).
 6. Cuando vuelvan las estadísticas: comparar csf-65 y csf-75 con el resto (% visto, envíos) y ajustar esta tabla.
+   **Hecho el 09-12-2026** (estadísticas de nuevo en marcha): desde el 27-11, los 2 retos publicados (csf-65, csf-75)
+   tienen 47 % visto de media, ~944 de alcance y 12 envíos; los 8 de bitcoin, 24 % visto, ~67 de alcance y 0 envíos;
+   los otros 18, 27 % visto, ~68 de alcance y 2 envíos. csf-75 (100 sobres, toma 3D) llega al 61 % visto. Se confirma:
+   reto accionable en positivo, como mínimo 1 de cada 3 Reels; bitcoin no supera al resto.
