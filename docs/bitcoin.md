@@ -36,7 +36,7 @@ el alcance y los envíos de los Reels de bitcoin frente al resto, y cuéntaselo 
 | 13 | Exchange frente a monedero propio ("not your keys, not your coins"; casos FTX, Mt. Gox) (hecho: csf-54, con el hackeo de Binance de oct. 2026) | A vs B | "Si tu bitcoin está en un exchange, técnicamente no es tuyo." |
 | 14 | Estafas con cripto: falsos asesores, "inversiones garantizadas", romance | Error común | "Nadie te garantiza un 10 % al mes. Si lo hacen, es estafa." |
 | 15 | ETF de bitcoin (EE. UU., enero 2024): qué son y por qué mueven el precio (hecho: csf-51) | Actualidad | "Los ETF de bitcoin perdieron X millones en un mes. ¿Qué son?" |
-| 16 | El Salvador y bitcoin como moneda (2021) y su marcha atrás (2025) | Historia | "Un país hizo de bitcoin su moneda. Esto pasó después." |
+| 16 | El Salvador y bitcoin como moneda (2021) y su marcha atrás (2025) (hecho: csf-80, 7.825 BTC el 04/11/2026 ≈ 340 M€ a 47.330 $ el 09/12/2026; >60 % no volvió a usar Chivo tras el bono, NBER) | Historia | "Un país hizo de bitcoin su moneda. Esto pasó después." |
 | 17 | Bitcoin frente a oro / frente al índice en 1, 5 y 10 años (solo datos pasados, sin promesas) | A vs B | "Mil euros en bitcoin, en oro y en la bolsa hace cinco años." |
 | 18 | Blockchain explicada con un cuaderno compartido | Explicado | "Imagina un cuaderno que tiene todo el mundo y nadie puede borrar." |
 | 19 | Comisiones al comprar cripto (diferencial, comisión, retirada) | Lo que cuesta de verdad | "Compras cien euros de bitcoin. Recibes noventa y siete." (verificar) |
