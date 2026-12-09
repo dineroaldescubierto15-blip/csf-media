@@ -1,11 +1,11 @@
-# Estadísticas de los Reels: cada día a las 03:40 UTC (antes de la tarea diaria de las ~5:00 de Madrid) lee la API
+# Estadísticas de los Reels: cada 6 horas (03:40, 09:40, 15:40 y 21:40 UTC; desde el 09-12-2026, para el panel de Pol) (antes de la tarea diaria de las ~5:00 de Madrid) lee la API
 # oficial de Instagram y guarda las estadísticas CIFRADAS en stats/ (el repo es público). No gasta operaciones de Make.
 # Necesita el secreto IG_TOKEN (y IG_USER_ID si el token es de inicio de sesión de Facebook). Ver docs/estadisticas.md.
 name: Estadísticas de los Reels
 
 on:
   schedule:
-    - cron: "40 3 * * *"
+    - cron: "40 3,9,15,21 * * *"
   workflow_dispatch:
     inputs:
       dias:

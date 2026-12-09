@@ -16,6 +16,8 @@ Uso (lo ejecuta el workflow .github/workflows/stats-reels.yml cada día; tambié
 Métricas (las que la API dé para cada Reel): views (reproducciones), reach (cuentas alcanzadas), ig_reels_avg_watch_time
 (tiempo medio, ms), ig_reels_video_view_total_time (ms), likes, comments, shares (envíos), saved (guardados),
 total_interactions, follows (seguidores ganados, si está disponible).
+Cuenta ("cuenta" en reels.json): followers_count, follows_count, media_count y, por día (últimos 30), views, reach,
+accounts_engaged, total_interactions, likes, comments, shares, saves, profile_views y nuevos seguidores / dejan de seguir.
 """
 import json, os, re, sys, pathlib, subprocess, datetime, urllib.request, urllib.parse, urllib.error
 
@@ -88,6 +90,48 @@ def insights(base, mid, tok):
         got["_errores"] = errs
     return got
 
+CUENTA_DIA = ["views", "reach", "accounts_engaged", "total_interactions", "likes", "comments", "shares", "saves",
+              "profile_views", "follows_and_unfollows"]
+
+def cuenta(base, me, tok, dias=30):
+    """Datos de la cuenta: seguidores ahora (followers_count) y métricas diarias de los últimos `dias` días
+    (total_value por día; follows_and_unfollows con desglose seguir/dejar de seguir). Lo que la API no dé, en _errores."""
+    out = {"_errores": {}}
+    try:
+        u = get(f"{base}/{me}", {"fields": "followers_count,follows_count,media_count", "access_token": tok})
+        out.update({k: u.get(k) for k in ("followers_count", "follows_count", "media_count")})
+    except RuntimeError as e:
+        out["_errores"]["perfil"] = str(e)[:200]
+    hoy = datetime.datetime.now(datetime.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    serie = []
+    for i in range(dias, 0, -1):
+        a = hoy - datetime.timedelta(days=i); b = a + datetime.timedelta(days=1)
+        fila = {"dia": a.strftime("%Y-%m-%d")}
+        for m in CUENTA_DIA:
+            prm = {"metric": m, "period": "day", "metric_type": "total_value", "since": int(a.timestamp()),
+                   "until": int(b.timestamp()), "access_token": tok}
+            if m == "follows_and_unfollows":
+                prm["breakdown"] = "follow_type"
+            try:
+                d = get(f"{base}/{me}/insights", prm)
+                for it in d.get("data", []):
+                    tv = it.get("total_value", {})
+                    if m == "follows_and_unfollows":
+                        for br in tv.get("breakdowns", []):
+                            for r in br.get("results", []):
+                                k = (r.get("dimension_values") or [""])[0].lower()
+                                fila["nuevos_seguidores" if "non" not in k and "un" not in k and "follower" in k else
+                                     "dejan_de_seguir" if ("non" in k or "un" in k) else k] = r.get("value")
+                    else:
+                        fila[m] = tv.get("value")
+            except RuntimeError as e:
+                out["_errores"].setdefault(m, str(e)[:200])
+        serie.append(fila)
+    out["diario"] = serie
+    if not out["_errores"]:
+        out.pop("_errores")
+    return out
+
 def main():
     tok = os.environ.get("IG_TOKEN", "").strip()
     if not tok:
@@ -144,7 +188,12 @@ def main():
         url = None if stop else d.get("paging", {}).get("next")
     OUT.mkdir(exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    (OUT / "reels.json").write_text(json.dumps({"actualizado": now, "reels": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+    try:
+        cta = cuenta(base, me, tok)
+        print(f"Cuenta: {cta.get('followers_count')} seguidores; errores: {list(cta.get('_errores', {}))}")
+    except Exception as e:
+        cta = {"_errores": {"cuenta": str(e)[:200]}}
+    (OUT / "reels.json").write_text(json.dumps({"actualizado": now, "cuenta": cta, "reels": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"# Estadísticas de los Reels (actualizado {now})", "",
              "| Fecha | Reel | Dura | Vista media | % visto | Reprod. | Alcance | Envíos | Guard. | Likes | Coment. | Seguid. |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
