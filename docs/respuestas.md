@@ -1,13 +1,9 @@
 # Respuestas automáticas a comentarios (desde el 09-12-2026, petición de Pol)
 
-> **Desde el 09-12-2026 se prueba ManyChat** (respuesta inmediata; decisión de Pol). Pol crea en ManyChat una automatización
-> por reto (Reel concreto + su palabra). Cada reto nuevo: en el mensaje de revisión de Telegram va el bloque
-> **"ManyChat:"** con la palabra, la respuesta pública y el mensaje privado (formato abajo, "Textos para ManyChat") y
-> se manda el PNG de la tabla. El workflow de GitHub (`responder-comentarios.yml`, cada 5 min) queda de respaldo: salta
-> los comentarios que la cuenta ya ha contestado, así que no duplica si ManyChat responde también en público. Si ManyChat
-> funciona bien unos días, se desactiva el workflow.
+> **Sistema en uso: el workflow de GitHub** (`responder-comentarios.yml`, cada 5 min; respuesta en 5-15 min). ManyChat
+> (inmediato) queda aparcado (decisión de Pol, 09-12-2026): Pol tiene cuenta creada; si se retoma, los textos están abajo.
 
-## Textos para ManyChat (uno por reto)
+## Textos para ManyChat (aparcado; uno por reto)
 - Disparador: comentario en ESE Reel que contiene `PALABRA` (y también `RETO`).
 - Respuesta pública (activar "responder al comentario"): `¡Enviada! 📩 Mira tus mensajes privados.`
 - Mensaje privado: `¡Aquí tienes la plantilla del <reto>! 📩 Imprímela y marca cada casilla al ahorrar. Un reto nuevo

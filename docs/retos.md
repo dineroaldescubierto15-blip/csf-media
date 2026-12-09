@@ -28,8 +28,6 @@ cada reto, y portada de serie.
    - **Caption**, antes de los hashtags: `📩 Comenta PALABRA y te llega la plantilla gratis por mensaje privado.`
    - Es un intercambio de valor real (la tabla existe y se envía), no un "comenta SÍ si…" vacío, que Meta penaliza.
      Que nunca prometa más de lo que es: una plantilla imprimible, no "una herramienta para hacerte rico".
-   - ManyChat (prueba desde el 09-12-2026): en el mensaje de revisión de Telegram del reto, añade el bloque "ManyChat:" de
-     `docs/respuestas.md` (palabra, respuesta pública, mensaje privado y enlace al PDF) para que Pol cree la automatización.
    - La respuesta (mensaje privado con la plantilla + "¡Enviada! 📩" en público) la manda sola cada 5 min el workflow
      `responder-comentarios.yml`. "RETO" sirve de comodín en todos los retos de la lista.
    - "Guárdalo para empezar el 1 de enero" y "sigue la cuenta" pasan al caption.
