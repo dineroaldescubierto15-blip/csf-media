@@ -15,13 +15,22 @@ cada reto, y portada de serie.
    dice, se ve. Respeta la variedad visual (`docs/skills-video.md` §6): cambia de objeto y de superficie.
 4. **Bucle**: la última frase empalma con la primera (p. ej. termina "…y así llegas al último sobre." y el vídeo vuelve a
    "Último sobre: el cien."), para que se vea dos veces.
-5. **CTA** (voz, ≤ 3 s), alterna: "Guárdalo para empezar el uno de enero." / "Un reto nuevo cada día: sigue la cuenta." /
-   "Envíaselo a quien lo haría contigo." Los guardados son la señal más fuerte de los retos.
-6. **Plantilla por mensaje privado**: cada reto tiene su tabla imprimible (`tools/tabla_reto.py docs/retos/<reto>.json`
-   → `posts/recursos/<id>.png` y `.pdf`). En el caption, antes de los hashtags:
-   `📩 Escribe RETO por mensaje privado y te llega la tabla para imprimir.`
-   Al entregar el Reel, manda a Pol por Telegram el PNG de la tabla (para responder los mensajes; los mensajes
-   privados cuentan como conversación para Instagram). Nada de "comenta SÍ si…" (Meta lo penaliza como cebo).
+5. **Plantilla gratis al final (idea de Pol, 09-12-2026)**: el Reel la promete al principio y la da al final, para que
+   valga la pena quedarse hasta el último segundo y comentar.
+   - **Escena 2** (el bucle abierto del arco): "Al final, la plantilla gratis para hacerlo." (chip `AL FINAL: PLANTILLA
+     GRATIS`).
+   - **Última escena** (cierre de hasta 3,5 s): voz "Comenta RETO y te llega la plantilla gratis." En pantalla, la
+     tabla del reto en miniatura (el PNG de `posts/recursos/`) + el chip `COMENTA «RETO»` + "plantilla gratis por
+     privado". Aviso legal en pequeño, como siempre.
+   - **Caption**, antes de los hashtags: `📩 Comenta RETO y te llega la plantilla gratis por mensaje privado.`
+   - Es un intercambio de valor real (la tabla existe y se envía), no un "comenta SÍ si…" vacío, que Meta penaliza.
+     Que nunca prometa más de lo que es: una plantilla imprimible, no "una herramienta para hacerte rico".
+   - Pol responde cada "RETO" con la plantilla por privado (con la respuesta privada de Instagram al comentario).
+     Mientras sean pocos, a mano; si un día son muchos, se puede automatizar.
+   - "Guárdalo para empezar el 1 de enero" y "sigue la cuenta" pasan al caption.
+6. **La tabla**: cada reto tiene la suya (`tools/tabla_reto.py docs/retos/<reto>.json` → `posts/recursos/<id>.png` y
+   `.pdf`), hecha ANTES del vídeo para poder enseñarla en el cierre. Al entregar el Reel, manda a Pol por Telegram el
+   PNG (para responder los comentarios).
 7. Datos y cifras como siempre: calculadas con Python, sin prometer rentabilidades.
 
 ## Registro (número de la serie → Reel → tabla)

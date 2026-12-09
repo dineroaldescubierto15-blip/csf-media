@@ -49,14 +49,15 @@ Lo esencial está resumido abajo; si dudas, léelo.
   un cambio visible cada ≤ 1,8 s; ≥ 3 elementos por escena) → `python3 tools/storyboard.py <spec>` = "Storyboard OK".
 - **Dicción (08-12-2026, ampliada el 09-12-2026; `docs/pronunciacion.md`)**: siglas, números e inglés en grafía fonética
   en `"voz"` y grafía normal en `"texto"`: `tools/diccion.py revisar|aplicar` antes de renderizar y `escuchar` +
-  `tonicas` después. Siglas letra a letra sin montarse (IRPF = "i, erre, pe, efe"), S&P 500 bien dicho, y la tónica de
+  `tonicas` después. Siglas letra a letra sin montarse (IRPF = "i-erre-pe-efe", elegido por Pol), S&P 500 bien dicho, y la tónica de
   cada cifra en su última palabra ("diez MIL"). Con una sigla o una tónica mal dicha, el Reel no se envía.
 - **Variedad visual (08-12-2026, decisión de Pol)**: la misma familia visual (p. ej. monedas sobre madera) como mucho 1 vez
   cada 7-8 Reels; tabla de familias en `docs/skills-video.md` §6. Anota `plan.visual` en el spec.
 - **Qué funciona (07-12-2026, confirmado con estadísticas el 09-12-2026, `docs/viralidad.md` §11)**: los retos (csf-65,
   csf-75) hicieron el 52 % del alcance y traen los seguidores. **Desde el 09-12-2026 (decisión de Pol): 1 Reel de la serie
   "Retos de ahorro 2027" CADA DÍA hasta enero, con prioridad 1 (sale el primero)**: portada de serie con número, 3D del
-  objeto, bucle, CTA de guardar/seguir y tabla imprimible por mensaje privado ("Escribe RETO…"). Reglas y registro en
+  objeto, bucle y **plantilla gratis al final**: se promete en la escena 2 y en el cierre "Comenta RETO y te llega la
+  plantilla gratis" (idea de Pol, 09-12-2026). Reglas y registro en
   `docs/retos.md`. Ganchos en ganancia o curiosidad antes que en pérdida.
 - Crecimiento (cuenta nueva, ver `docs/crecimiento.md`): primera línea del caption con la palabra clave que se busca
   (Euríbor, IRPF, fondo de emergencia…); gancho del Reel en texto en pantalla y voz en el primer segundo; alterna CTA
