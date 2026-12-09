@@ -1,0 +1,142 @@
+{
+ "slug": "csf-81_reel-mito-tarjeta-credito-historial",
+ "music_seed": 81,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "plan": {
+  "formato": "Mito en 20 segundos (serie 'Mito o realidad') con el ARCO MODERNO. Pilar: Deuda y crédito. Visual: candado 3D en piedra (toma de csf-69 reutilizada, 12 Reels después) + tipografía + una escena clara.",
+  "idea": "Mucha gente joven cree que necesita una tarjeta de crédito 'para tener historial' y que le den una hipoteca. En España no hay una nota de crédito oficial: el banco consulta la CIRBE del Banco de España (préstamos y créditos de más de 1.000 €; no es una lista de morosos) y mira empleo, ingresos y deudas. Lo que sí hunde: un impago; con más de 50 € te pueden inscribir en un fichero de morosos, hasta 5 años.",
+  "por_que_se_comparte": "Desmonta un consejo que se repite (importado de EE. UU.) y da un dato útil (50 €) que sorprende. Se manda a quien está pensando en sacarse una tarjeta 'para tener historial'.",
+  "palabra_clave": "Historial crediticio",
+  "ganchos": [
+   "'Sácate una tarjeta de crédito para tener historial.' Mito. (claridad 5, curiosidad 4, relevancia 5, concreción 4)",
+   "En España no existe la nota de crédito. Y casi nadie lo sabe. (4, 4, 4, 3)",
+   "Con cincuenta euros sin pagar ya pueden meterte en una lista de morosos. (4, 4, 4, 5)"
+  ],
+  "gancho": "'Sácate una tarjeta de crédito para tener historial.' Mito.",
+  "bucle": "Escena 2 promete 'al final, lo único que sí te hunde'; se paga en la escena 6 (un impago de más de 50 €).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "El consejo y el veredicto a la vez: MITO (sello visible desde el fotograma 0)."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Dato que choca: en España no existe una nota de crédito oficial. Bucle abierto."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Qué mira el banco: la CIRBE (candado 3D)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Solo deudas de más de 1.000 € (wheel) y no es lista de morosos."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Lo que pesa: ingresos, empleo y lo que ya debes (escena clara, chips)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Se paga el bucle: un impago de 50 € (punch) y hasta 5 años."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Envío a quien quiere tarjeta por historial."
+   }
+  ],
+  "donde_se_aplana": "Escena 5 (lista de lo que mira el banco): fondo claro y chips que se escriben uno a uno.",
+  "re_ganchos": [
+   "~5 s: 'Al final, lo único que sí te hunde.'",
+   "~9 s: 'El banco mira la CIRBE'",
+   "~18 s: 'Lo que pesa de verdad'",
+   "~22 s: '¿Lo que sí te hunde?'"
+  ],
+  "recompensa": "Lo que hunde de verdad es un impago: desde 50 € pueden inscribirte en un fichero de morosos, hasta 5 años.",
+  "cta": "Envíaselo a quien quiere tarjeta por historial.",
+  "skills": "blender (toma 3D de candado ya renderizada con comun_objetos en csf-69), hyperframes-registry (stamp, wheel, punch, type), dataviz (cifra única por escena), earshot (escucha.txt).",
+  "visual": "3D candado (piedra) + tipografía + escena clara",
+  "claridad": "La sigla CIRBE se explica en la misma escena ('el registro del Banco de España de lo que debes'); 'fichero de morosos' dicho tal cual; cada escena nombra al sujeto (el banco, la CIRBE, un impago).",
+  "fuentes": [
+   "Banco de España, Portal del Cliente Bancario (CIRBE): riesgo acumulado de más de 1.000 €; 'La CIRBE no es un registro de morosos' (consultado 09/12/2026)",
+   "Banco de España, guía '¿Qué tengo que saber si voy a pedir una hipoteca?': evaluación de solvencia con empleo, ingresos presentes y previsibles; consulta de la CIR y de entidades privadas de información crediticia",
+   "OCU, 'Cómo salir de un fichero de morosos': deuda de más de 50 €; borrado a los 5 años (consultado 09/12/2026)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Sácate una tarjeta de crédito para tener historial. Mito.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "scratch",
+     "v": 0.7
+    }
+   ],
+   "html": "<div class=\"bgword\">MITO</div><div class=\"col center\" style=\"gap:30px;margin-top:-140px\"><i data-icon=\"lucide:credit-card\" data-size=\"150\" class=\"w\"></i><h1 class=\"condensed\" style=\"font-size:96px\">“sácate una tarjeta<br>de crédito para<br>tener historial”</h1><div class=\"big2 g\" style=\"font-size:190px;white-space:nowrap;transform:rotate(-6deg);border:10px solid #F4C542;padding:0 40px;border-radius:24px\">MITO</div><div class=\"tag\" style=\"font-size:34px\">MITO O REALIDAD</div></div>"
+  },
+  {
+   "voz": "En España no existe una nota de crédito oficial. Al final, lo que sí te hunde.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:34px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:40px\">EN ESPAÑA</div><div data-in=\"0.3\" data-d=\"0.4\" data-a=\"punch\" data-sfx=\"boom\"><h1 class=\"condensed\" style=\"font-size:130px\">no existe<br>la <span class=\"g\">nota</span> de crédito</h1></div><h2 data-in=\"1.2\" data-a=\"up\" style=\"font-size:54px;white-space:nowrap\" class=\"m\">(el “credit score” de EE. UU.)</h2><div class=\"tag g\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: LO QUE SÍ TE HUNDE</div></div>"
+  },
+  {
+   "voz": "El banco mira la cirbe: el registro del Banco de España de lo que debes.",
+   "texto": "El banco mira la CIRBE: el registro del Banco de España de lo que debes.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"../csf-69_reel-bitcoin-monedas-2009-despiertan/3d/candado.mp4\", \"dim\": 0.5, \"desde\": 0.5, \"zoom\": 1.06}'></div><div class=\"col center\" style=\"gap:28px;margin-top:-180px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\"><span data-in=\"0.1\" data-a=\"type\" data-sfx=\"type\">LO QUE MIRA EL BANCO</span></div><div class=\"big2 g\" data-in=\"0.6\" data-a=\"zoom\" style=\"font-size:220px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">CIRBE</div><h2 data-in=\"1.6\" data-a=\"up\" style=\"font-size:68px;text-shadow:0 6px 30px rgba(0,0,0,.9)\">el registro del Banco de España<br>de lo que debes</h2></div>"
+  },
+  {
+   "voz": "Solo salen deudas de más de mil euros. Y no es una lista de morosos.",
+   "texto": "Solo salen deudas de más de 1.000 euros. Y no es una lista de morosos.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\" style=\"gap:26px\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:62px;white-space:nowrap\">solo salen deudas de más de</h2><div class=\"big2 g\" data-in=\"0.3\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"1000\" data-suf=\" €\" data-sfx=\"tick\" style=\"font-size:230px;white-space:nowrap\"></div><div class=\"tag\" data-in=\"2.3\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">✕ NO ES UNA LISTA DE MOROSOS</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">CIRBE: préstamos, créditos y avales con riesgo acumulado de más de 1.000 € por entidad. “La CIRBE no es un registro de morosos” (Banco de España, consultado el 09/12/2026).</div></div>"
+  },
+  {
+   "voz": "Lo que pesa de verdad: tus ingresos, tu empleo y lo que ya debes.",
+   "trans": "slide",
+   "html": "<div class=\"fondo claro\"></div><div class=\"col\" style=\"gap:30px;align-items:flex-start;margin-top:-60px\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"fade\" style=\"font-size:116px;color:#0A0A0A\">lo que pesa<br>de verdad</h1><div class=\"tag\" data-in=\"1.2\" data-d=\"0.25\" data-a=\"left\" style=\"background:#0A0A0A;font-size:50px\"><span data-in=\"1.3\" data-a=\"type\" data-sfx=\"type\">✓ tus ingresos</span></div><div class=\"tag\" data-in=\"1.9\" data-d=\"0.25\" data-a=\"left\" style=\"background:#0A0A0A;font-size:50px\"><span data-in=\"2.0\" data-a=\"type\" data-sfx=\"type\">✓ tu empleo</span></div><div class=\"tag g\" data-in=\"2.6\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:50px\"><span data-in=\"2.7\" data-a=\"type\" data-sfx=\"type\">✓ lo que ya debes</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Evaluación de solvencia: empleo, ingresos presentes y previsibles, gastos y deudas (Banco de España, guía de la hipoteca).</div></div>"
+  },
+  {
+   "voz": "¿Lo que sí te hunde? Un impago. Con cincuenta euros ya pueden meterte en un fichero de morosos.",
+   "texto": "¿Lo que sí te hunde? Un impago. Con 50 euros ya pueden meterte en un fichero de morosos.",
+   "trans": "cut",
+   "html": "<div class=\"bgword\">IMPAGO</div><div class=\"col center\" style=\"gap:26px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:42px\">LO QUE SÍ TE HUNDE</div><h1 class=\"condensed\" data-in=\"0.6\" data-a=\"left\" style=\"font-size:110px\">un impago<br>desde</h1><div data-in=\"2.4\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:280px;white-space:nowrap\">50 €</div></div><div class=\"src\" data-in=\"0.6\" data-a=\"fade\">Para inscribirte, la deuda tiene que superar los 50 €; el fichero la borra a los 5 años desde que debías pagar (OCU, consultado el 09/12/2026).</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien quiere tarjeta por historial.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:30px\"><i data-icon=\"lucide:send\" data-size=\"130\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"swoosh\"></i><h2 data-in=\"0.1\" data-a=\"up\" style=\"margin:0;font-size:72px\">Envíaselo a quien quiere tarjeta por historial</h2></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Cada banco tiene sus criterios. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
