@@ -1,0 +1,75 @@
+{
+ "slug": "prueba-pronunciacion-2",
+ "music_seed": 1,
+ "subtitulos": false,
+ "fondo": "grid",
+ "plan": {
+  "nota": "Prueba de pronunciación (no se publica, 09-12-2026, petición de Pol): variantes de grafía para siglas y tónicas de números. Pol escucha y elige."
+ },
+ "scenes": [
+  {
+   "voz": "Hacienda te retiene el i erre pe efe.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>1</div><h2 style='font-size:64px'>IRPF A (actual)</h2><div class='tag' style='font-size:34px'>Hacienda te retiene el i erre pe efe.</div></div>"
+  },
+  {
+   "voz": "Hacienda te retiene el i, erre, pe, efe.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>2</div><h2 style='font-size:64px'>IRPF B (comas)</h2><div class='tag' style='font-size:34px'>Hacienda te retiene el i, erre, pe, efe.</div></div>"
+  },
+  {
+   "voz": "Hacienda te retiene el i-erre-pe-efe.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>3</div><h2 style='font-size:64px'>IRPF C (guiones)</h2><div class='tag' style='font-size:34px'>Hacienda te retiene el i-erre-pe-efe.</div></div>"
+  },
+  {
+   "voz": "Un fondo del ese and pi quinientos.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>4</div><h2 style='font-size:64px'>S&P 500 A (actual)</h2><div class='tag' style='font-size:34px'>Un fondo del ese and pi quinientos.</div></div>"
+  },
+  {
+   "voz": "Un fondo del ese pe quinientos.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>5</div><h2 style='font-size:64px'>S&P 500 B (español)</h2><div class='tag' style='font-size:34px'>Un fondo del ese pe quinientos.</div></div>"
+  },
+  {
+   "voz": "Un fondo del es and pi fáiv jándred.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>6</div><h2 style='font-size:64px'>S&P 500 C (inglés)</h2><div class='tag' style='font-size:34px'>Un fondo del es and pi fáiv jándred.</div></div>"
+  },
+  {
+   "voz": "Ahorras diez mil euros.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>7</div><h2 style='font-size:64px'>10.000 A</h2><div class='tag' style='font-size:34px'>Ahorras diez mil euros.</div></div>"
+  },
+  {
+   "voz": "Ahorras diezmil euros.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>8</div><h2 style='font-size:64px'>10.000 B (junto)</h2><div class='tag' style='font-size:34px'>Ahorras diezmil euros.</div></div>"
+  },
+  {
+   "voz": "Ahorras diez míl euros.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>9</div><h2 style='font-size:64px'>10.000 C (tilde)</h2><div class='tag' style='font-size:34px'>Ahorras diez míl euros.</div></div>"
+  },
+  {
+   "voz": "Al final, son diez mil.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>10</div><h2 style='font-size:64px'>10.000 D (final)</h2><div class='tag' style='font-size:34px'>Al final, son diez mil.</div></div>"
+  },
+  {
+   "voz": "Acabas con mil trescientos setenta y ocho euros.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>11</div><h2 style='font-size:64px'>1.378 €</h2><div class='tag' style='font-size:34px'>Acabas con mil trescientos setenta y ocho euros.</div></div>"
+  },
+  {
+   "voz": "Llegas a cinco mil cincuenta euros.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>12</div><h2 style='font-size:64px'>5.050 €</h2><div class='tag' style='font-size:34px'>Llegas a cinco mil cincuenta euros.</div></div>"
+  },
+  {
+   "voz": "El fondo cubre cien mil euros.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>13</div><h2 style='font-size:64px'>100.000 €</h2><div class='tag' style='font-size:34px'>El fondo cubre cien mil euros.</div></div>"
+  },
+  {
+   "voz": "Hoy valen trescientos cuarenta millones de euros.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>14</div><h2 style='font-size:64px'>340 M€</h2><div class='tag' style='font-size:34px'>Hoy valen trescientos cuarenta millones de euros.</div></div>"
+  },
+  {
+   "voz": "Más del sesenta por ciento no volvió.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>15</div><h2 style='font-size:64px'>60 %</h2><div class='tag' style='font-size:34px'>Más del sesenta por ciento no volvió.</div></div>"
+  },
+  {
+   "voz": "El reto de dos mil veintisiete.",
+   "html": "<div class='col center' style='gap:30px'><div class='big2 g' style='font-size:200px'>16</div><h2 style='font-size:64px'>2027</h2><div class='tag' style='font-size:34px'>El reto de dos mil veintisiete.</div></div>"
+  }
+ ]
+}
