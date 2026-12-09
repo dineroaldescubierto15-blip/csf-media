@@ -1,0 +1,27 @@
+# Publica un Reel ahora mismo, solo cuando Pol lo pide (tools/publicar_reel.py). Lo normal es el escenario de Make.
+name: Publicar ahora
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Slug del Reel (posts/<slug>/post.json)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          SLUG: ${{ inputs.slug }}
+        run: |
+          case "$SLUG" in *[!a-z0-9_-]*|"") echo "Slug no válido"; exit 1;; esac
+          python3 tools/publicar_reel.py "$SLUG"
