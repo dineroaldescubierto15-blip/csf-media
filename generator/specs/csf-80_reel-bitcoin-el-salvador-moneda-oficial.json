@@ -1,0 +1,202 @@
+{
+ "slug": "csf-80_reel-bitcoin-el-salvador-moneda-oficial",
+ "music_seed": 80,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "plan": {
+  "formato": "Bitcoin del día (historia/curiosidad, banco #16) con el ARCO MODERNO. Visual: calendario 3D (pizarra, septiembre en oro) + gráfico de barras + una escena clara.",
+  "idea": "El Salvador hizo de bitcoin moneda oficial en septiembre de 2021 (primer país), regaló 30 $ en la app Chivo; más del 60 % no volvió a usarla tras gastar el bono, solo el 20 % de empresas lo aceptaba y el 5 % de las ventas se pagaba en bitcoin (NBER, 1.800 hogares). En 2025, préstamo del FMI de 1.400 M$ y aceptar bitcoin pasa a ser voluntario. Aun así el Gobierno siguió sumando: 7.825 BTC (04/11/2026), hoy unos 340 M€.",
+  "por_que_se_comparte": "Historia de un país entero con un giro claro (moneda oficial → casi nadie la usa → marcha atrás pero sigue comprando) y una cifra final enorme. Sirve para discutir con quien dice que bitcoin ya es dinero de uso diario.",
+  "palabra_clave": "Bitcoin",
+  "ganchos": [
+   "El Salvador tiene casi ocho mil bitcoins. Y casi nadie paga con ellos. (claridad 5, curiosidad 5, relevancia 4, concreción 5)",
+   "Un país regaló treinta dólares en bitcoin a cada adulto. (4, 4, 3, 4)",
+   "Un país hizo de bitcoin su moneda. Cuatro años después, dio marcha atrás. (4, 4, 3, 3)"
+  ],
+  "gancho": "El Salvador tiene casi ocho mil bitcoins. Y casi nadie paga con ellos.",
+  "bucle": "Escena 2 promete 'al final, cuánto valen'; se paga en la escena 8 (unos 340 M€).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: casi 8.000 bitcoins y casi nadie paga con ellos."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Dato que choca: fue el primer país del mundo en hacerlo moneda oficial. Bucle abierto."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Historia: septiembre de 2021, 30 $ de regalo (calendario 3D)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Más del 60 % no volvió a usar la app (punch)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Solo el 5 % de las ventas (barras)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Giro: 2025, préstamo de 1.400 M$."
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "La condición: VOLUNTARIO (slam, escena clara)."
+   },
+   {
+    "escena": 8,
+    "nivel": "pico",
+    "que": "Se paga el bucle: siguió sumando, hoy 340 M€ (wheel)."
+   },
+   {
+    "escena": 9,
+    "nivel": "cierre",
+    "que": "Envío a tu amigo más cripto."
+   }
+  ],
+  "donde_se_aplana": "Escena 6 (contexto del préstamo) es la más baja: entra con icono y contador de rodillos, y la 7 rompe con fondo claro y golpe.",
+  "re_ganchos": [
+   "~4 s: 'Al final, cuánto valen.'",
+   "~8 s: 'regaló treinta dólares'",
+   "~12 s: '¿Resultado?'",
+   "~19 s: 'el Fondo Monetario le prestó'",
+   "~23 s: '¿La condición?'"
+  ],
+  "recompensa": "Aunque casi nadie lo usa para pagar, el Gobierno siguió sumando bitcoins: unos 340 M€ hoy (y cambian cada minuto).",
+  "cta": "Envíaselo a tu amigo más cripto.",
+  "skills": "blender-core/lighting/time-of-day vía comun_objetos (calendario 3D en pizarra con septiembre en oro) + polyhaven (HDRI y pizarra CC0), dataviz (barras 20 % / 5 %), hyperframes-registry (wheel, punch, slam), earshot (escucha.txt).",
+  "visual": "3D calendario (pizarra) + barras + escena clara",
+  "claridad": "Cada escena nombra al sujeto (El Salvador, la app, las ventas, el Gobierno); 'FMI' se dice como Fondo Monetario Internacional en la voz; cifras con fuente y fecha en pantalla.",
+  "fuentes": [
+   "Cryptoticker 13/11/2026 (El Salvador y bitcoin: qué queda de la ley de 2021): 7.825,37 BTC el 04/11/2026; reforma 29/01/2025; FMI ~1.400 M$ aprobado 26/02/2025",
+   "NBER Digest jul. 2022 (Alvarez, Argente y Van Patten): 1.800 hogares; >60 % sin transacciones tras el bono; 20 % de empresas aceptan; ~5 % de ventas",
+   "KuCoin, informe del mercado 09/12/2026: BTC 47.330,5 $ (00:00 UTC); cambio a euros con 46.800 $ = 43.072 € (CoinGecko vía Cryptoticker, 08/12/2026)"
+  ]
+ },
+ "escenas3d": {
+  "script": "generator/escenas3d/comun_objetos.py",
+  "tomas": {
+   "calendario": 150
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "trozo": 30,
+  "polyhaven": {
+   "hdri": [
+    "brown_photostudio_02",
+    "studio_small_09",
+    "photo_studio_loft_hall"
+   ],
+   "tex_pizarra": [
+    "slate_floor",
+    "slate_driveway",
+    "rock_tile_floor"
+   ]
+  },
+  "calendario": {
+   "dobles": [
+    8
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "voz": "El Salvador tiene casi ocho mil bitcoins. Y casi nadie paga con ellos.",
+   "texto": "El Salvador tiene casi 8.000 bitcoins. Y casi nadie paga con ellos.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">BITCOIN</div><div class=\"col center\" style=\"gap:22px;margin-top:-120px\"><i data-icon=\"si:bitcoin\" data-size=\"140\" class=\"g\"></i><div class=\"tag g\" style=\"font-size:40px\">EL SALVADOR</div><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap\">7.825 BTC</div><h1 class=\"condensed\" style=\"font-size:104px\">y casi nadie<br>paga con ellos</h1><div class=\"src\">Reserva del Gobierno: 7.825,37 BTC el 04/11/2026 (Oficina del Bitcoin, vía Cryptoticker 13/11/2026).</div></div>"
+  },
+  {
+   "voz": "Fue el primer país en hacerlo moneda oficial. Al final, cuánto valen.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:34px\"><i data-icon=\"lucide:flag\" data-size=\"150\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"big2\" data-in=\"0.2\" data-a=\"zoom\" style=\"font-size:190px;white-space:nowrap\">1.<sup style=\"font-size:.45em\">er</sup> país</div><h2 data-in=\"0.6\" data-a=\"up\" style=\"font-size:76px\">con bitcoin como <span class=\"g\">moneda oficial</span></h2><div class=\"tag g\" data-in=\"2.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: CUÁNTO VALEN</div></div>"
+  },
+  {
+   "voz": "En dos mil veintiuno, regaló treinta dólares en bitcoin por bajar su aplicación.",
+   "texto": "En 2021, regaló 30 dólares en bitcoin por bajar su aplicación.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"3d/calendario.mp4\", \"dim\": 0.45, \"desde\": 1.5, \"zoom\": 1.06}'></div><div class=\"col center\" style=\"gap:28px;margin-top:-160px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\"><span data-in=\"0.1\" data-a=\"type\" data-sfx=\"type\">07/09/2021 · LEY BITCOIN</span></div><h2 data-in=\"0.9\" data-a=\"up\" style=\"font-size:76px\">regalo por bajar la app</h2><div class=\"big2 g\" data-in=\"1.3\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"30\" data-suf=\" $\" data-sfx=\"caja\" style=\"font-size:240px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\"></div><div class=\"tag\" data-in=\"2.2\" data-a=\"fade\" style=\"font-size:36px\">app del Gobierno: Chivo</div></div>"
+  },
+  {
+   "voz": "¿Resultado? Más del sesenta por ciento no volvió a usarla.",
+   "texto": "¿Resultado? Más del 60 % no volvió a usarla.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\" style=\"gap:26px\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\" style=\"font-size:40px\">¿RESULTADO?</div><div data-in=\"0.7\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:280px;white-space:nowrap\">+60 %</div></div><h2 data-in=\"1.2\" data-a=\"up\" style=\"font-size:74px\">no volvió a usar la app</h2><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Encuesta a 1.800 hogares (Alvarez, Argente y Van Patten, NBER, 2022): más del 60 % de quienes la bajaron no hizo ninguna transacción después del bono.</div></div>"
+  },
+  {
+   "voz": "Solo el cinco por ciento de las ventas era en bitcoin.",
+   "texto": "Solo el 5 % de las ventas era en bitcoin.",
+   "trans": "slide",
+   "html": "<div class=\"col center\" style=\"gap:30px\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"fade\" style=\"font-size:100px\">solo el <span class=\"g\">5 %</span> de las ventas</h1><div data-chart='{\"type\":\"bar\",\"data\":[20,5],\"labels\":[\"empresas que lo aceptaban\",\"ventas pagadas en bitcoin\"],\"unit\":\" %\",\"in\":0.4,\"d\":1.2,\"mark\":1,\"sfx\":\"riser\"}'></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Encuesta NBER (2022), cuando aceptarlo aún era obligatorio por ley.</div></div>"
+  },
+  {
+   "voz": "En dos mil veinticinco, el Fondo Monetario le prestó mil cuatrocientos millones.",
+   "texto": "En 2025, el Fondo Monetario le prestó 1.400 millones.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">2025</div><div class=\"col center\" style=\"gap:28px\"><i data-icon=\"lucide:landmark\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"tag g\" data-in=\"0.2\" data-a=\"left\" style=\"font-size:40px\">2025 · EL GIRO</div><h2 data-in=\"1.4\" data-a=\"up\" style=\"font-size:72px\">préstamo del FMI<br><span class=\"m\" style=\"font-size:.7em\">(Fondo Monetario Internacional)</span></h2><div class=\"big2 g\" data-in=\"2.2\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"1400\" data-suf=\" M$\" data-sfx=\"tick\" style=\"font-size:190px;white-space:nowrap\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Programa de unos 1.400 millones de dólares a 40 meses, aprobado el 26/02/2025 (vía Cryptoticker, 13/11/2026).</div></div>"
+  },
+  {
+   "voz": "¿La condición? Bitcoin dejó de ser obligatorio.",
+   "trans": "slide",
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:34px\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\" style=\"background:#0A0A0A\">¿la condición?</div><h2 data-in=\"0.4\" data-a=\"up\" style=\"font-size:76px;color:#0A0A0A\">aceptar bitcoin pasa a ser</h2><div data-in=\"1.4\" data-d=\"0.4\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"impact\"><h1 class=\"condensed\" style=\"font-size:150px;color:#0A0A0A;white-space:nowrap\">VOLUNTARIO</h1></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Reforma aprobada el 29/01/2025 (55 votos a 2): ya no es obligatorio aceptarlo ni se pagan impuestos en bitcoin.</div></div>"
+  },
+  {
+   "voz": "Pero el Gobierno siguió sumando. Hoy valen unos trescientos cuarenta millones de euros.",
+   "texto": "Pero el Gobierno siguió sumando. Hoy valen unos 340 millones de euros.",
+   "trans": "whip",
+   "html": "<div class=\"col center\" style=\"gap:24px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">HOY · 09/12/2026</div><h2 data-in=\"0.2\" data-a=\"up\" style=\"font-size:76px\">el Gobierno siguió sumando</h2><i data-icon=\"si:bitcoin\" data-size=\"120\" class=\"g\" data-in=\"1.0\" data-a=\"spin\"></i><div class=\"big2 g\" data-in=\"2.2\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"340\" data-suf=\" M€\" data-sfx=\"caja\" style=\"font-size:230px;white-space:nowrap\"></div><div class=\"src\" data-in=\"0.6\" data-a=\"fade\">7.825,37 BTC × 47.330 $ (KuCoin, 09/12/2026, 00:00 UTC) ≈ 370 M$ ≈ 340 M€. Cambia cada minuto.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a tu amigo más cripto.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:30px\"><i data-icon=\"lucide:send\" data-size=\"130\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"swoosh\"></i><h2 data-in=\"0.1\" data-a=\"up\" style=\"margin:0;font-size:72px\">Envíaselo a tu amigo más cripto</h2></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Bitcoin es muy volátil: puedes perder todo lo que pongas. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
