@@ -1,4 +1,10 @@
-# Bitcoin: 1 Reel al día (prueba desde el 27-11-2026, decisión de Pol)
+# Bitcoin: 2 Reels por semana (lunes y jueves) desde el 09-12-2026
+
+> Del 27-11 al 08-12 fue 1 al día (prueba de Pol). Resultado con estadísticas (09-12-2026): 8 Reels, 24 % visto, ~67 de
+> alcance y 0 envíos, por debajo del resto. Pol decidió bajarlo a 2 por semana y dar el sitio a los retos de ahorro
+> (`docs/retos.md`). Mejor ángulo de bitcoin: historia/curiosidad (pizzas 35 %, caída 52 % 33 %), no noticias del día.
+> Los Reels de bitcoin van con prioridad 0 (el primero del día es el reto).
+
 
 ## Por qué
 La serie de bitcoin (csf-13 a csf-15) tuvo el Reel con más alcance de la cuenta (csf-14: 515 reproducciones, 397
@@ -14,7 +20,7 @@ el alcance y los envíos de los Reels de bitcoin frente al resto, y cuéntaselo 
   El Folio…), con hora/fecha en pantalla ("Cambia cada minuto").
 - Alterna tipos: actualidad del precio · explicación (qué es, cómo funciona) · historia/curiosidad · tu bolsillo
   (impuestos, comisiones, riesgos, estafas). No dos de actualidad del precio seguidos salvo noticia gorda.
-- Si ese día ya hay en la cola un Reel de bitcoin creado ese mismo día (hora de Madrid), no hagas otro.
+- Solo lunes y jueves (hora de Madrid). Si ese día ya hay en la cola un Reel de bitcoin creado ese mismo día, no hagas otro.
 - Logo de bitcoin (`si:bitcoin`) para identificar; sin logos de exchanges como patrocinio.
 - Caption: primera línea con "Bitcoin" + la cifra; hashtags #bitcoin #criptomonedas + 1-3 específicos.
 

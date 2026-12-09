@@ -1,0 +1,43 @@
+# Serie "Retos de ahorro 2027" (desde el 09-12-2026, decisión de Pol)
+
+Los retos son lo que trae seguidores: desde el 27-11, 2 de 26 Reels (csf-65 y csf-75) hicieron el 52 % del alcance,
+con 22 y 6 guardados, 9 y 3 envíos y el 34 % y el 61 % del vídeo visto (el resto: ~27 % y ~68 cuentas de alcance).
+Pol aprobó el 09-12-2026: **1 reto cada día hasta enero**, guardados + plantilla por mensaje privado, bucle y 3D en
+cada reto, y portada de serie.
+
+## Reglas de cada reto
+1. **Uno al día** (de los 3 Reels diarios), con **prioridad 1** para que salga el primero (13:30): es el formato que
+   mejor funciona. Si ese día hay Reel de bitcoin (lunes y jueves), el reto sigue siendo el primero y bitcoin va con 0.
+2. **Portada de serie**: escena 1 con el chip `RETOS DE AHORRO 2027 · N.º N` (N = número de la tabla de abajo), la
+   cifra final enorme en dorado y el objeto del reto. Mismo esquema en todos para que la cuadrícula del perfil se lea
+   como una serie.
+3. **3D del objeto en las escenas clave** (sobres, hucha, monedas, calendario, nómina, tarjeta…), como csf-75: lo que se
+   dice, se ve. Respeta la variedad visual (`docs/skills-video.md` §6): cambia de objeto y de superficie.
+4. **Bucle**: la última frase empalma con la primera (p. ej. termina "…y así llegas al último sobre." y el vídeo vuelve a
+   "Último sobre: el cien."), para que se vea dos veces.
+5. **CTA** (voz, ≤ 3 s), alterna: "Guárdalo para empezar el uno de enero." / "Un reto nuevo cada día: sigue la cuenta." /
+   "Envíaselo a quien lo haría contigo." Los guardados son la señal más fuerte de los retos.
+6. **Plantilla por mensaje privado**: cada reto tiene su tabla imprimible (`tools/tabla_reto.py docs/retos/<reto>.json`
+   → `posts/recursos/<id>.png` y `.pdf`). En el caption, antes de los hashtags:
+   `📩 Escribe RETO por mensaje privado y te llega la tabla para imprimir.`
+   Al entregar el Reel, manda a Pol por Telegram el PNG de la tabla (para responder los mensajes; los mensajes
+   privados cuentan como conversación para Instagram). Nada de "comenta SÍ si…" (Meta lo penaliza como cebo).
+7. Datos y cifras como siempre: calculadas con Python, sin prometer rentabilidades.
+
+## Registro (número de la serie → Reel → tabla)
+| N.º | Reel | Reto | Tabla |
+|---|---|---|---|
+| 1 | csf-65 | 52 semanas (1.378 €) | `posts/recursos/reto-52-semanas-2027.png` |
+| 2 | csf-75 | 100 sobres (5.050 €) | `posts/recursos/reto-100-sobres-2027.png` |
+| 3 | csf-76 | Céntimo (667,95 €) | pendiente |
+| 4 | csf-78 | Redondeo (361 €) | no aplica (automático en la app del banco) |
+| 5 | csf-82 | Págate a ti primero (1.440 €) | `posts/recursos/reto-pagate-primero-2027.png` |
+
+Siguiente número libre: **6**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+pero cada reto conserva el suyo.
+
+## Ideas para los próximos (verifica cada cifra el día que lo uses)
+- Reto de las monedas de 2 € (cada moneda de 2 € que te den, a la hucha) · Reto de los 30 días sin compras impulsivas
+  (regla de las 72 h) · Reto 1-2-3 (1 € el lunes, 2 € el martes…) · Reto de la semana sin gastar (1 por mes) ·
+  Reto del 1 % (subir un 1 % el ahorro cada mes) · Reto de los billetes de 5 € · Reto de las suscripciones (darse de baja
+  de una al mes) · Reto de la lista de la compra (ahorro medio de ir con lista) · Reto del día de cobro en pareja.

@@ -3,6 +3,11 @@
 Cuenta nueva (0 seguidores, noviembre 2026). Objetivo: crecer con contenido útil y presencia real,
 **sin automatizar interacciones en cuentas ajenas** (Instagram lo trata como spam y limita el alcance o bloquea la cuenta).
 
+## 0. Perfil desde el 09-12-2026 (aprobado por Pol: serie de retos)
+- **Bio** (≤ 150 caracteres): `Finanzas sin humo para tus 20 en España.` / `Un reto de ahorro nuevo cada día 📩 Escribe RETO y te llega la tabla.` / `Informativo, no asesoramiento`
+- **Fijados**: csf-65 (52 semanas), csf-75 (100 sobres) y el siguiente reto que funcione.
+- **Destacada** "Retos 2027" con las tablas (PNG de `posts/recursos/`).
+
 ## 1. Perfil (hacer una vez, a mano)
 - **Nombre** (campo "Nombre", sale en búsquedas): `Capital Sin Filtros | Finanzas personales`
 - **Bio** (elige una; ≤ 150 caracteres):

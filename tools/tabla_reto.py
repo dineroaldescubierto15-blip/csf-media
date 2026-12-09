@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Tabla imprimible de un reto de ahorro (PNG 1080x1920 + PDF) para enviar por mensaje privado a quien escriba "RETO".
+
+Uso: python3 tools/tabla_reto.py <reto.json>   → posts/recursos/<id>.png y .pdf
+
+reto.json:
+  {"id": "reto-pagate-primero-2027", "titulo": "Págate a ti primero:", "total": "1.440 €",
+   "sub": "El día que cobras, aparta el 10 %. Marca la casilla al hacerlo.",
+   "modo": "filas",                       # "filas": [n, etiqueta, cantidad, acumulado] en 1 o 2 columnas
+   "filas": [[1, "enero", "120 €", "120 €"], ...],
+   "truco": "Programa una <b>transferencia automática</b> el día de cobro."}
+  o bien "modo": "rejilla", "casillas": ["1 €", "2 €", ...], "columnas": 10   (una casilla por sobre/día)
+Diseño de la marca: fondo #0A0A0A, texto #F5F5F2, dorado #F4C542, Inter. Renderiza con Playwright (Chromium preinstalado).
+"""
+import json, sys, pathlib, html
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+CSS = """
+*{box-sizing:border-box;margin:0;padding:0} body{width:1080px;height:1920px;background:#0A0A0A;color:#F5F5F2;
+font-family:Inter,sans-serif;padding:70px 64px;display:flex;flex-direction:column}
+.tag{display:inline-block;background:#F4C542;color:#0A0A0A;font:600 30px 'DejaVu Sans Mono',monospace;padding:6px 14px;border-radius:6px;align-self:flex-start}
+h1{font-weight:900;font-size:86px;letter-spacing:-3px;line-height:1;margin-top:26px} .g{color:#F4C542}
+.sub{color:#B9B9B4;font-size:32px;margin:20px 0 26px;line-height:1.3}
+.cols{display:flex;gap:36px;flex:1} .col{flex:1}
+.row{display:flex;align-items:center;gap:14px;font-size:30px;padding:8px 0;border-bottom:1px solid #222}
+.cb{width:28px;height:28px;border:3px solid #F4C542;border-radius:5px;flex:none}
+.n{width:44px} .lab{flex:1;color:#B9B9B4} .q{font-weight:800;width:110px;text-align:right} .ac{color:#F4C542;font-weight:700;width:130px;text-align:right}
+.grid{display:grid;gap:10px;flex:1;align-content:start}
+.cell{border:3px solid #333;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;aspect-ratio:1}
+.cell b{color:#F4C542;font-weight:800}
+.truco{font-size:34px;line-height:1.35;margin-top:26px} .truco b{color:#F4C542}
+.pie{display:flex;justify-content:space-between;color:#777;font-size:22px;margin-top:30px}
+"""
+
+def build(cfg):
+    out = [f"<div class='tag'>RETOS DE AHORRO 2027</div><h1>{html.escape(cfg['titulo'])}<br><span class='g'>{html.escape(cfg['total'])}</span></h1>",
+           f"<div class='sub'>{html.escape(cfg.get('sub', ''))}</div>"]
+    if cfg.get("modo", "filas") == "filas":
+        filas = cfg["filas"]; dos = len(filas) > 26
+        mitad = (len(filas) + 1) // 2 if dos else len(filas)
+        cols = [filas[:mitad], filas[mitad:]] if dos else [filas]
+        out.append("<div class='cols'>")
+        for c in cols:
+            out.append("<div class='col'>" + "".join(
+                f"<div class='row'><div class='cb'></div><div class='n'>{f[0]}</div><div class='lab'>{html.escape(str(f[1]))}</div>"
+                f"<div class='q'>{html.escape(str(f[2]))}</div><div class='ac'>{html.escape(str(f[3]))}</div></div>" for f in c) + "</div>")
+        out.append("</div>")
+    else:
+        n = int(cfg.get("columnas", 10))
+        out.append(f"<div class='grid' style='grid-template-columns:repeat({n},1fr)'>" +
+                   "".join(f"<div class='cell'>{html.escape(str(x))}</div>" for x in cfg["casillas"]) + "</div>")
+    out.append(f"<div class='truco'>{cfg.get('truco', '')}</div>")
+    out.append("<div class='pie'><span>@capital.sin.filtros</span><span>Contenido informativo, no es asesoramiento financiero.</span></div>")
+    return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{''.join(out)}</body></html>"
+
+def main():
+    cfg = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+    dest = ROOT / "posts" / "recursos"; dest.mkdir(parents=True, exist_ok=True)
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg.set_content(build(cfg)); pg.wait_for_timeout(300)
+        pg.screenshot(path=str(dest / f"{cfg['id']}.png"))
+        pg.pdf(path=str(dest / f"{cfg['id']}.pdf"), width="1080px", height="1920px", print_background=True)
+        b.close()
+    print(f"OK posts/recursos/{cfg['id']}.png y .pdf")
+
+if __name__ == "__main__":
+    main()

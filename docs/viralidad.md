@@ -227,8 +227,8 @@ Reglas que salen de aquí (hasta tener estadísticas que digan otra cosa):
    aplicar ya y que acaba en una cifra que gana (no que pierde). Serie reconocible: **"Retos de ahorro 2027"**.
 2. Gancho en **ganancia o curiosidad** antes que en pérdida ("Cien sobres. 5.050 €." mejor que "Esto te cuesta…").
 3. Cierra con un **truco útil**, no con un aviso. El aviso legal sigue, en pequeño.
-4. Bitcoin diario: 7 Reels (27-11 a 06-12) sin éxito según Pol. Se mantiene la prueba porque lo decidió Pol, pero
-   con ángulos de curiosidad o historia (no solo el precio del día). Pedir a Pol si quiere bajar a 2-3 por semana.
+4. Bitcoin: desde el 09-12-2026, 2 por semana (lunes y jueves), con ángulos de curiosidad o historia (decisión de Pol).
+   Desde el 09-12-2026, **1 reto al día** con prioridad 1 (`docs/retos.md`).
 5. Calidad visual: escenas 3D reales (Blender + Poly Haven) detrás del dato cuando el tema tenga un objeto
    (`docs/skills-video.md`). Primera prueba: csf-75 (reto de los 100 sobres).
 6. Cuando vuelvan las estadísticas: comparar csf-65 y csf-75 con el resto (% visto, envíos) y ajustar esta tabla.

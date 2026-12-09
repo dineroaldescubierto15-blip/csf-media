@@ -16,8 +16,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
 - Pilares (alternarlos, no repetir concepto+ángulo seguidos): Ahorro y hábitos · Inversión · Vivienda ·
   Deuda y crédito · Mercados · Finanzas personales · Mitos y errores · Actualidad explicada · Cripto (solo explicativo).
 - Cripto: explicar, noticias, análisis de BTC/ETH, memecoins como fenómeno. **Nunca** recomendar comprar.
-  **Prueba desde el 27-11-2026 (decisión de Pol): 1 de los 3 Reels diarios es de bitcoin**, enfocado en lo que le pasa
-  ahora a bitcoin; banco de temas y reglas en `docs/bitcoin.md`.
+  **Desde el 09-12-2026 (decisión de Pol, tras ver las estadísticas): bitcoin baja a 2 Reels por semana (lunes y jueves)**;
+  banco de temas y reglas en `docs/bitcoin.md` (la prueba diaria del 27-11 dio 24 % visto, ~67 de alcance y 0 envíos).
 - Productos reales (p. ej. cuentas remuneradas): permitido con condiciones completas (TAE, requisitos, límites,
   duración, FGD 100.000 €, fecha de los datos). Nunca "el mejor" en absoluto. Patrocinado → "Publicidad" visible en la slide.
 - Visual: fondo #0A0A0A, texto #F5F5F2, dorado #F4C542 solo para la cifra/palabra clave; slides de contraste en #E7E7E3.
@@ -53,9 +53,11 @@ Lo esencial está resumido abajo; si dudas, léelo.
   cada cifra en su última palabra ("diez MIL"). Con una sigla o una tónica mal dicha, el Reel no se envía.
 - **Variedad visual (08-12-2026, decisión de Pol)**: la misma familia visual (p. ej. monedas sobre madera) como mucho 1 vez
   cada 7-8 Reels; tabla de familias en `docs/skills-video.md` §6. Anota `plan.visual` en el spec.
-- **Qué funciona (07-12-2026, `docs/viralidad.md` §11)**: el único Reel reciente con éxito es csf-65 (reto de 52 semanas):
-  ganancia accionable (de poco a mucho), reto que se propone a alguien, truco final. Al menos 1 de cada 3 Reels va así
-  (serie "Retos de ahorro 2027"); ganchos en ganancia o curiosidad antes que en pérdida.
+- **Qué funciona (07-12-2026, confirmado con estadísticas el 09-12-2026, `docs/viralidad.md` §11)**: los retos (csf-65,
+  csf-75) hicieron el 52 % del alcance y traen los seguidores. **Desde el 09-12-2026 (decisión de Pol): 1 Reel de la serie
+  "Retos de ahorro 2027" CADA DÍA hasta enero, con prioridad 1 (sale el primero)**: portada de serie con número, 3D del
+  objeto, bucle, CTA de guardar/seguir y tabla imprimible por mensaje privado ("Escribe RETO…"). Reglas y registro en
+  `docs/retos.md`. Ganchos en ganancia o curiosidad antes que en pérdida.
 - Crecimiento (cuenta nueva, ver `docs/crecimiento.md`): primera línea del caption con la palabra clave que se busca
   (Euríbor, IRPF, fondo de emergencia…); gancho del Reel en texto en pantalla y voz en el primer segundo; alterna CTA
   y usa "Envíaselo a quien…" cuando el tema se preste; usa series reconocibles ("Mito o realidad", "Tu primer sueldo",
@@ -178,14 +180,15 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    clave del registro `config-stats` (`docs/estadisticas.md`), lee `resum.md` y ajusta
    formatos, ganchos y temas según el % visto y los envíos; anota 1-2 conclusiones en el resumen.
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
-   de 3 en cola), **uno de ellos de bitcoin** (`docs/bitcoin.md`) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 13:30, 17:00 y 20:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
+   de 3 en cola): **1 reto de ahorro** (`docs/retos.md`, prioridad 1), **los lunes y jueves 1 de bitcoin**
+   (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 13:30, 17:00 y 20:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
    (guion propio, datos revisados hoy) y después temas nuevos. Lanza los workflows de render en paralelo.
 4. Actualidad: busca noticias financieras de las últimas 24 h relevantes para el público (BCE, Euríbor, IPC,
    fiscalidad, grandes movimientos de mercado o de Bitcoin, cambios en productos de ahorro populares en España).
    Solo si hay algo **realmente relevante**, crea además un Reel de actualidad con `prioridad` = 1.
-   Orden del día (decisión de Pol, 27-11-2026): el Reel de bitcoin sale el **primero** (13:30) y, si hay una noticia
-   **muy importante**, su Reel sale el **segundo** (17:00). Cómo: los dos con `prioridad` 1 y el de bitcoin registrado
-   antes (`fecha` más antigua); el resto, `prioridad` 0. Tras crear los registros, envía a Pol la lista de la cola
+   Orden del día (09-12-2026, sustituye al del 27-11): el **reto** sale el primero (13:30) y, si hay una noticia
+   **muy importante**, su Reel sale el **segundo** (17:00). Cómo: los dos con `prioridad` 1 y el reto registrado
+   antes (`fecha` más antigua); el resto (bitcoin incluido), `prioridad` 0. Tras crear los registros, envía a Pol la lista de la cola
    (aprobados en orden de publicación con número y tema, y pendientes) con `tools/send_msg.py`.
 5. Elige temas sin repetir los publicados/pendientes recientes (mira los slugs de la cola). Varía pilares.
 6. Para cada carrusel o reel: lee `docs/skills-video.md` y prepara las skills útiles (3D con Blender/Poly Haven si hay un objeto); investiga y verifica datos (WebSearch), calcula cifras con Python, escribe el spec con
