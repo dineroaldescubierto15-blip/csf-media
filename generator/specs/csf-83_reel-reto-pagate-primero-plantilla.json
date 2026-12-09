@@ -1,0 +1,154 @@
+{
+ "slug": "csf-83_reel-reto-pagate-primero-plantilla",
+ "music_seed": 83,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "plan": {
+  "formato": "Retos de ahorro 2027 (serie, para seguidores) con el ARCO MODERNO. Haz la cuenta + truco final. Pilar: Ahorro y hábitos. Visual 2D: tipografía + gráfico de barras de 12 meses + iconos + una escena clara. Sin 3D ni monedas.",
+  "idea": "Reto 'págate a ti primero': apartar el 10 % de lo que cobras el mismo día que cobras. Con 1.200 € netos, 120 € al mes, 1.440 € en 2027 (1.680 € si cobras 14 pagas y también apartas el 10 % de las extras). Si cuesta, el 5 %: 720 €. Truco: transferencia automática programada para el día de cobro, no a fin de mes.",
+  "por_que_se_comparte": "Ganancia accionable (como csf-65, el único Reel que funcionó): reto con fecha (enero de 2027), cifra que gana y truco útil. Se propone a alguien ('¿lo hacemos?') y la serie da motivo para seguir.",
+  "palabra_clave": "Reto de ahorro 2027",
+  "ganchos": [
+   "Diciembre de dos mil veintisiete. Tienes mil cuatrocientos cuarenta euros apartados. (claridad 5, curiosidad 4, relevancia 5, concreción 5)",
+   "Ciento veinte euros al mes sin acordarte de ahorrar. (4, 4, 4, 4)",
+   "El reto de ahorro más fácil de dos mil veintisiete: el diez por ciento. (4, 3, 4, 4)"
+  ],
+  "gancho": "Diciembre de dos mil veintisiete. Tienes mil cuatrocientos cuarenta euros apartados.",
+  "bucle": "Escena 2 promete 'al final, el truco y la plantilla gratis'; el truco se paga en la escena 7 y la plantilla en el cierre (Comenta PÁGATE).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: diciembre de 2027, 1.440 € apartados."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: sin acordarte ni una vez. Bucle abierto: truco y plantilla gratis al final."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "El reto: págate a ti primero, el 10 % (slam)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Con 1.200 € netos: 120 € al mes (wheel)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "12 meses → 1.440 €; con pagas extra, 1.680 € (barras)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "¿Mucho? El 5 %: 720 € (escena clara)."
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "Se paga el bucle: transferencia automática el día que cobras."
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Comenta PÁGATE: plantilla gratis por privado (tabla en miniatura)."
+   }
+  ],
+  "donde_se_aplana": "Escena 6 (alternativa del 5 %): fondo claro y contador para no quedarse plana.",
+  "re_ganchos": [
+   "~5 s: 'Al final, el truco para no fallar.'",
+   "~8 s: 'El reto: págate a ti primero.'",
+   "~19 s: '¿Te parece mucho?'",
+   "~23 s: 'El truco'"
+  ],
+  "recompensa": "El truco: programa la transferencia el día que cobras; a fin de mes nunca sobra.",
+  "cta": "Comenta PÁGATE y te llega la plantilla gratis.",
+  "skills": "dataviz (barras de 12 meses, la última en dorado), hyperframes-registry (wheel, slam, punch, type), gsap-timeline (flecha de la nómina a la hucha), earshot (escucha.txt).",
+  "visual": "2D tipografía + gráfico de barras (por trimestres) + iconos + escena clara",
+  "claridad": "Una sola idea (apartar el 10 % el día de cobro). Cada escena nombra el sueldo y el porcentaje; el ejemplo de 1.200 € se dice como ejemplo ('si cobras…').",
+  "fuentes": [
+   "Cálculo propio con Python: 1.200 € × 10 % = 120 €/mes; × 12 = 1.440 €; × 14 pagas = 1.680 €; 5 % × 12 = 720 €"
+  ],
+  "nota": "Versión de csf-82 con la plantilla gratis en el audio (Pol borró csf-82 de Instagram el 09-12-2026 porque no la decía)."
+ },
+ "scenes": [
+  {
+   "voz": "Diciembre de dos mil veintisiete. Tienes mil cuatrocientos cuarenta euros apartados.",
+   "texto": "Diciembre de 2027. Tienes 1.440 euros apartados.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">2027</div><div class=\"col center\" style=\"gap:26px;margin-top:-120px\"><div class=\"tag g\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 5</div><i data-icon=\"lucide:calendar-check\" data-size=\"130\" class=\"w\"></i><h2 style=\"font-size:76px\">diciembre de 2027</h2><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap\">1.440 €</div><h1 class=\"condensed\" style=\"font-size:100px\">apartados</h1></div>"
+  },
+  {
+   "voz": "Y sin acordarte de ahorrar ni una vez. Al final, el truco y la plantilla gratis.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:34px\"><i data-icon=\"lucide:brain\" data-size=\"150\" class=\"m\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div data-in=\"0.3\" data-d=\"0.4\" data-a=\"punch\" data-sfx=\"boom\"><h1 class=\"condensed\" style=\"font-size:130px\">sin acordarte<br><span class=\"g\">ni una vez</span></h1></div><div class=\"tag g\" data-in=\"2.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: TRUCO + PLANTILLA GRATIS</div></div>"
+  },
+  {
+   "voz": "El reto: págate a ti primero. El diez por ciento de lo que cobras.",
+   "texto": "El reto: págate a ti primero. El 10 % de lo que cobras.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\"><span data-in=\"0.1\" data-a=\"type\" data-sfx=\"type\">EL RETO</span></div><h1 class=\"condensed\" data-in=\"0.3\" data-a=\"words\" style=\"font-size:112px\">págate a ti<br>primero</h1><div class=\"row\" style=\"gap:40px;align-items:center\"><i data-icon=\"lucide:wallet\" data-size=\"150\" class=\"w\" data-in=\"1.3\" data-a=\"pop\"></i><div data-in=\"1.8\" data-d=\"0.4\" data-a=\"slam\" data-dir=\"right\" data-sfx=\"impact\" data-flash=\"no\"><div class=\"big2 g\" style=\"font-size:210px;white-space:nowrap\">10 %</div></div><i data-icon=\"lucide:piggy-bank\" data-size=\"150\" class=\"g\" data-in=\"2.4\" data-a=\"pop\" data-sfx=\"coin\"></i></div><h2 data-in=\"2.0\" data-a=\"up\" style=\"font-size:60px\" class=\"m\">de lo que cobras</h2></div>"
+  },
+  {
+   "voz": "Si cobras mil doscientos euros, son ciento veinte al mes.",
+   "texto": "Si cobras 1.200 euros, son 120 al mes.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\" style=\"gap:24px\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\" style=\"font-size:40px\">SI COBRAS 1.200 € NETOS</div><h2 data-in=\"0.3\" data-a=\"up\" style=\"font-size:76px\">apartas</h2><div class=\"big2 g\" data-in=\"0.8\" data-d=\"0.9\" data-a=\"wheel\" data-to=\"120\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:260px;white-space:nowrap\"></div><h2 data-in=\"1.8\" data-a=\"up\" style=\"font-size:76px\">al mes</h2><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Ejemplo: 10 % de 1.200 € netos al mes. Haz la cuenta con tu nómina.</div></div>"
+  },
+  {
+   "voz": "Doce meses: mil cuatrocientos cuarenta euros. Con pagas extra, mil seiscientos ochenta.",
+   "texto": "12 meses: 1.440 euros. Con pagas extra, 1.680.",
+   "trans": "slide",
+   "html": "<div class=\"col center\" style=\"gap:24px\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"fade\" style=\"font-size:100px\">12 meses: <span class=\"g\">1.440 €</span></h1><div data-chart='{\"type\":\"bar\",\"data\":[360,720,1080,1440],\"labels\":[\"marzo\",\"junio\",\"septiembre\",\"diciembre\"],\"unit\":\" €\",\"in\":0.3,\"d\":1.4,\"mark\":3,\"sfx\":\"riser\"}'></div><div class=\"tag g\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:42px\">CON PAGAS EXTRA: 1.680 €</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Acumulado de 120 € al mes. Con 14 pagas, apartando también el 10 % de las dos extras: 1.680 €.</div></div>"
+  },
+  {
+   "voz": "¿Te parece mucho? Empieza con el cinco por ciento. Setecientos veinte.",
+   "texto": "¿Te parece mucho? Empieza con el 5 %. 720.",
+   "trans": "slide",
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"tag\" data-in=\"0\" data-a=\"fade\" style=\"background:#0A0A0A\">¿te parece mucho?</div><h1 class=\"condensed\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:120px;color:#0A0A0A\">empieza<br>con el 5 %</h1><div class=\"big2\" data-in=\"2.0\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"720\" data-suf=\" €\" data-sfx=\"tick\" style=\"font-size:210px;white-space:nowrap;color:#0A0A0A\"></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">5 % de 1.200 € = 60 € al mes × 12 = 720 € al año.</div></div>"
+  },
+  {
+   "voz": "El truco: transferencia automática el día que cobras. A fin de mes nunca sobra.",
+   "trans": "whip",
+   "html": "<div class=\"col\" style=\"gap:26px;align-items:flex-start;margin-top:-60px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">EL TRUCO</div><h1 class=\"condensed\" data-in=\"0.3\" data-a=\"left\" style=\"font-size:102px\">transferencia<br><span class=\"g\">automática</span></h1><div class=\"tag\" data-in=\"1.7\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.8\" data-a=\"type\" data-sfx=\"type\">✓ el día que cobras</span></div><div class=\"tag\" data-in=\"3.0\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"3.1\" data-a=\"type\" data-sfx=\"type\">✕ a fin de mes</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Prográmala en tu banco a otra cuenta o hucha que no uses para pagar.</div></div>"
+  },
+  {
+   "voz": "Comenta págate y te llega la plantilla gratis.",
+   "texto": "Comenta PÁGATE y te llega la plantilla gratis.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:22px;margin-top:-30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">COMENTA «PÁGATE»</div><img src=\"assets/tabla.png\" data-in=\"0.2\" data-a=\"pop\" style=\"width:300px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.6)\"><h2 data-in=\"0.6\" data-a=\"up\" style=\"margin:0;font-size:60px\">plantilla gratis<br>por mensaje privado</h2></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
