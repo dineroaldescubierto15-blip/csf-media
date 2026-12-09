@@ -21,17 +21,10 @@ Quien la comenta en ese Reel recibe, en menos de ~30 minutos:
    y en el caption ("📩 Comenta SOBRES y te llega la plantilla gratis por mensaje privado.").
 3. Añádela a `respuestas/claves.json` con su plantilla en el mismo commit que el post.json.
 
-## Puesta en marcha (una vez, la hace Pol)
-El token de Instagram necesita dos permisos más: **instagram_business_manage_comments** (leer y responder comentarios)
-e **instagram_business_manage_messages** (mensaje privado).
-1. developers.facebook.com → Mis apps → la app de las estadísticas → Instagram → **Configuración de la API con inicio
-   de sesión de Instagram**.
-2. En "Permisos", añade `instagram_business_manage_comments` e `instagram_business_manage_messages` (si piden "acceso
-   estándar", acéptalo).
-3. **Generar token** al lado de @capital.sin.filtros, acepta los permisos nuevos y copia el token.
-4. GitHub → csf-media → Settings → Secrets and variables → Actions → `IG_TOKEN` → Update (el mismo secreto de las
-   estadísticas: sirve para las dos cosas).
-5. Prueba: comenta tú la palabra en un Reel de la lista desde otra cuenta y espera ~30 min (o Actions → Responder
-   comentarios → Run workflow).
-Si Meta no deja enviar mensajes privados a gente sin rol en la app (modo desarrollo), el registro lo dirá: entonces hay
-que pedir la revisión de la app (App Review) para `instagram_business_manage_messages`, o usar ManyChat.
+## Puesta en marcha
+Comprobado el 09-12-2026: el token actual (`IG_TOKEN`, de inicio de sesión de Facebook) ya tiene `instagram_manage_comments`
+e `instagram_manage_messages`, y la prueba sin enviar leyó bien los comentarios (encontró un SOBRES ya respondido).
+Lo único que falta confirmar es que Meta deja enviar el mensaje privado a gente sin rol en la app (la app está en modo
+desarrollo). Prueba: comenta la palabra en un Reel de la lista desde otra cuenta y espera ~30 min. Si el registro de
+Actions → "Responder comentarios" da un error de permisos en `responder`, hay que pedir la revisión de la app (App
+Review) para `instagram_manage_messages` o usar ManyChat. Al renovar el token (cada 60 días), mantén esos permisos.
