@@ -8,7 +8,8 @@ Para cada Reel de respuestas/claves.json (slug → palabra, reto y plantilla):
   1. Lee los comentarios de los últimos `--dias` días (Instagram solo deja responder en privado durante 7 días).
   2. Si el comentario contiene la palabra de ESE Reel (o el comodín "RETO"), sin distinguir mayúsculas ni acentos, y
      la cuenta aún no le ha respondido:
-     - le envía por mensaje privado la plantilla de su reto (respuesta privada oficial: un mensaje por comentario),
+     - le envía por mensaje privado la plantilla de su reto COMO IMAGEN (PNG; si Instagram no acepta la imagen, un
+       texto con el enlace al PNG). Respuesta privada oficial: un mensaje por comentario,
      - y responde al comentario en público: "¡Enviada! 📩 Mira tus mensajes privados."
   "Ya respondido" se sabe por las respuestas del propio comentario (si una es de la cuenta, se salta): no se guarda
   nada de nadie. En el registro (público en GitHub) solo salen cuentas por Reel, nunca nombres ni textos.
@@ -64,8 +65,11 @@ def slug_por_caption():
 def contiene(texto, palabra):
     return re.search(r"(?<!\w)" + re.escape(norm(palabra)) + r"(?!\w)", norm(texto)) is not None
 
+def imagen(cfg):
+    return RAW + re.sub(r"\.pdf$", ".png", cfg["recurso"])
+
 def mensaje(cfg):
-    url = RAW + cfg["recurso"]
+    url = imagen(cfg)  # PNG: GitHub sirve los PDF como descarga y no se abren en Instagram (prueba de Pol, 09-12-2026)
     return (f"¡Aquí tienes la plantilla del {cfg['reto']}! 📩\n{url}\n\n"
             "Imprímela y marca cada casilla al ahorrar. Un reto nuevo cada día en @capital.sin.filtros.\n"
             "Contenido informativo, no es asesoramiento financiero.")
@@ -136,7 +140,12 @@ def main():
                 if probar:
                     continue
                 try:
-                    call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg)}}, tok)
+                    try:  # la plantilla como imagen dentro del mensaje privado
+                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]},
+                             "message": {"attachment": {"type": "image", "payload": {"url": imagen(cfg)}}}}, tok)
+                    except RuntimeError as e:  # si Instagram no acepta imagen en la respuesta privada: texto con el enlace al PNG
+                        errores.append(f"{slug}: imagen no aceptada, se envía el enlace: {e}")
+                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg)}}, tok)
                     call("POST", f"{c['id']}/replies", {"message": PUBLICA}, tok)
                     total["enviados"] += 1; n["enviados"] += 1
                 except RuntimeError as e:

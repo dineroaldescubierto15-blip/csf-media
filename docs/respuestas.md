@@ -13,7 +13,7 @@
 
 Cada Reel con plantilla tiene **su propia palabra** (para saber qué plantilla enviar cuando hay varios vídeos activos).
 Quien la comenta en ese Reel recibe, en menos de ~5-15 minutos:
-- un **mensaje privado** con el enlace a la plantilla de su reto (respuesta privada oficial de Instagram: 1 por
+- un **mensaje privado** con la plantilla de su reto en imagen (PNG; los PDF de GitHub no se abren en Instagram) (respuesta privada oficial de Instagram: 1 por
   comentario y solo durante los 7 días siguientes al comentario);
 - una **respuesta pública** a su comentario: "¡Enviada! 📩 Mira tus mensajes privados." (más comentarios en el vídeo).
 
