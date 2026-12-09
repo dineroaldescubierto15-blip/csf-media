@@ -28,7 +28,7 @@ cada reto, y portada de serie.
    - **Caption**, antes de los hashtags: `📩 Comenta PALABRA y te llega la plantilla gratis por mensaje privado.`
    - Es un intercambio de valor real (la tabla existe y se envía), no un "comenta SÍ si…" vacío, que Meta penaliza.
      Que nunca prometa más de lo que es: una plantilla imprimible, no "una herramienta para hacerte rico".
-   - La respuesta (mensaje privado con la plantilla + "¡Enviada! 📩" en público) la manda sola cada 30 min el workflow
+   - La respuesta (mensaje privado con la plantilla + "¡Enviada! 📩" en público) la manda sola cada 5 min el workflow
      `responder-comentarios.yml`. "RETO" sirve de comodín en todos los retos de la lista.
    - "Guárdalo para empezar el 1 de enero" y "sigue la cuenta" pasan al caption.
 6. **La tabla**: cada reto tiene la suya (`tools/tabla_reto.py docs/retos/<reto>.json` → `posts/recursos/<id>.png` y

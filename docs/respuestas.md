@@ -1,7 +1,7 @@
 # Respuestas automáticas a comentarios (desde el 09-12-2026, petición de Pol)
 
 Cada Reel con plantilla tiene **su propia palabra** (para saber qué plantilla enviar cuando hay varios vídeos activos).
-Quien la comenta en ese Reel recibe, en menos de ~30 minutos:
+Quien la comenta en ese Reel recibe, en menos de ~5-15 minutos:
 - un **mensaje privado** con el enlace a la plantilla de su reto (respuesta privada oficial de Instagram: 1 por
   comentario y solo durante los 7 días siguientes al comentario);
 - una **respuesta pública** a su comentario: "¡Enviada! 📩 Mira tus mensajes privados." (más comentarios en el vídeo).
@@ -12,7 +12,7 @@ Quien la comenta en ese Reel recibe, en menos de ~30 minutos:
 - `respuestas/claves.json`: slug → palabra, nombre del reto y plantilla (PDF de `posts/recursos/`).
 - `tools/responder_comentarios.py`: lee los comentarios, responde y no guarda nada de nadie ("ya respondido" se sabe
   porque la cuenta ya contestó al comentario). En el registro de GitHub (público) solo salen cuentas por Reel.
-- `.github/workflows/responder-comentarios.yml`: cada 30 minutos (y a mano, con la opción de solo contar).
+- `.github/workflows/responder-comentarios.yml`: cada 5 minutos (y a mano, con la opción de solo contar).
 
 ## Cada reto nuevo
 1. Elige una palabra corta, única y fácil de escribir, ligada al reto (SOBRES, SEMANAS, CENTIMO, PAGATE…). Que no sea una
@@ -25,6 +25,6 @@ Quien la comenta en ese Reel recibe, en menos de ~30 minutos:
 Comprobado el 09-12-2026: el token actual (`IG_TOKEN`, de inicio de sesión de Facebook) ya tiene `instagram_manage_comments`
 e `instagram_manage_messages`, y la prueba sin enviar leyó bien los comentarios (encontró un SOBRES ya respondido).
 Lo único que falta confirmar es que Meta deja enviar el mensaje privado a gente sin rol en la app (la app está en modo
-desarrollo). Prueba: comenta la palabra en un Reel de la lista desde otra cuenta y espera ~30 min. Si el registro de
+desarrollo). Prueba: comenta la palabra en un Reel de la lista desde otra cuenta y espera ~5-15 min. Si el registro de
 Actions → "Responder comentarios" da un error de permisos en `responder`, hay que pedir la revisión de la app (App
 Review) para `instagram_manage_messages` o usar ManyChat. Al renovar el token (cada 60 días), mantén esos permisos.

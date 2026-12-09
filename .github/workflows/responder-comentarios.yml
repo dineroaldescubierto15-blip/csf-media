@@ -1,11 +1,11 @@
-# Respuestas automáticas a comentarios con palabra clave (petición de Pol, 09-12-2026): cada 30 minutos, quien comenta
+# Respuestas automáticas a comentarios con palabra clave (petición de Pol, 09-12-2026): cada 5 minutos (el mínimo de GitHub), quien comenta
 # la palabra de un Reel (respuestas/claves.json) recibe su plantilla por mensaje privado y una respuesta pública.
 # Solo en los Reels propios. Necesita el secreto IG_TOKEN con los permisos de comentarios y mensajes (docs/respuestas.md).
 name: Responder comentarios
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       probar:
