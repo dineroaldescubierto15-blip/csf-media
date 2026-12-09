@@ -1,0 +1,34 @@
+# Respuestas automáticas a comentarios con palabra clave (petición de Pol, 09-12-2026): cada 30 minutos, quien comenta
+# la palabra de un Reel (respuestas/claves.json) recibe su plantilla por mensaje privado y una respuesta pública.
+# Solo en los Reels propios. Necesita el secreto IG_TOKEN con los permisos de comentarios y mensajes (docs/respuestas.md).
+name: Responder comentarios
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      probar:
+        description: "Solo contar, sin enviar nada (si/no)"
+        required: false
+        default: "no"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: responder-comentarios
+  cancel-in-progress: false
+
+jobs:
+  responder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Responder
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          if [ -z "$IG_TOKEN" ]; then echo "Falta el secreto IG_TOKEN"; exit 0; fi
+          if [ "${{ inputs.probar }}" = "si" ]; then python3 tools/responder_comentarios.py --probar; else python3 tools/responder_comentarios.py; fi

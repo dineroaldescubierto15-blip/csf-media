@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Responde solo a los comentarios con palabra clave en los Reels de @capital.sin.filtros (petición de Pol, 09-12-2026).
+
+Uso (lo ejecuta el workflow .github/workflows/responder-comentarios.yml cada 30 min; también a mano):
+  IG_TOKEN=... python3 tools/responder_comentarios.py [--probar] [--dias 7]
+
+Para cada Reel de respuestas/claves.json (slug → palabra, reto y plantilla):
+  1. Lee los comentarios de los últimos `--dias` días (Instagram solo deja responder en privado durante 7 días).
+  2. Si el comentario contiene la palabra de ESE Reel (o el comodín "RETO"), sin distinguir mayúsculas ni acentos, y
+     la cuenta aún no le ha respondido:
+     - le envía por mensaje privado la plantilla de su reto (respuesta privada oficial: un mensaje por comentario),
+     - y responde al comentario en público: "¡Enviada! 📩 Mira tus mensajes privados."
+  "Ya respondido" se sabe por las respuestas del propio comentario (si una es de la cuenta, se salta): no se guarda
+  nada de nadie. En el registro (público en GitHub) solo salen cuentas por Reel, nunca nombres ni textos.
+  --probar: no envía nada; solo cuenta lo que haría.
+Permisos del token (Instagram API con inicio de sesión de Instagram): instagram_business_basic,
+instagram_business_manage_comments e instagram_business_manage_messages. Ver docs/respuestas.md.
+"""
+import json, os, re, sys, pathlib, unicodedata, datetime, urllib.request, urllib.parse, urllib.error
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+VER = "v22.0"
+BASE = f"https://graph.instagram.com/{VER}"
+RAW = "https://raw.githubusercontent.com/dineroaldescubierto15-blip/csf-media/main/"
+PUBLICA = "¡Enviada! 📩 Mira tus mensajes privados."
+
+def call(method, path, params, tok):
+    params = dict(params, access_token=tok)
+    data = None
+    url = f"{BASE}/{path}"
+    if method == "GET":
+        url += "?" + urllib.parse.urlencode(params)
+    else:
+        data = json.dumps(params).encode()
+    req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            err = json.loads(e.read().decode("utf-8", "replace")).get("error", {})
+        except Exception:
+            err = {}
+        raise RuntimeError(f"HTTP {e.code}: {err.get('message', '')[:160]} (code {err.get('code')}, subcode {err.get('error_subcode')})")
+
+def norm(s):
+    s = unicodedata.normalize("NFD", (s or "").lower())
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+def caption_key(s):
+    return re.sub(r"[^\w]+", " ", (s or "").lower()).strip()[:80]
+
+def slug_por_caption():
+    m = {}
+    for pj in ROOT.glob("posts/*/post.json"):
+        try:
+            d = json.loads(pj.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if d.get("caption"):
+            m[caption_key(d["caption"])] = pj.parent.name
+    return m
+
+def contiene(texto, palabra):
+    return re.search(r"(?<!\w)" + re.escape(norm(palabra)) + r"(?!\w)", norm(texto)) is not None
+
+def mensaje(cfg):
+    url = RAW + cfg["recurso"]
+    return (f"¡Aquí tienes la plantilla del {cfg['reto']}! 📩\n{url}\n\n"
+            "Imprímela y marca cada casilla al ahorrar. Un reto nuevo cada día en @capital.sin.filtros.\n"
+            "Contenido informativo, no es asesoramiento financiero.")
+
+def main():
+    tok = os.environ.get("IG_TOKEN", "").strip()
+    if not tok:
+        sys.exit("Falta IG_TOKEN.")
+    probar = "--probar" in sys.argv
+    dias = int(sys.argv[sys.argv.index("--dias") + 1]) if "--dias" in sys.argv else 7
+    claves = json.loads((ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))
+    comodin = claves.get("comodin", "RETO")
+    yo = call("GET", "me", {"fields": "id,username"}, tok)
+    me_id, me_user = yo["id"], yo.get("username")
+    desde = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)
+    caps = slug_por_caption()
+    media, url, params = [], "me/media", {"fields": "id,caption,timestamp,media_product_type", "limit": 50}
+    while True:
+        d = call("GET", url, params, tok)
+        stop = False
+        for m in d.get("data", []):
+            if datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z") < desde - datetime.timedelta(days=60):
+                stop = True; break
+            slug = caps.get(caption_key(m.get("caption")))
+            if slug in claves["reels"]:
+                media.append((slug, m["id"]))
+        nxt = d.get("paging", {}).get("cursors", {}).get("after")
+        if stop or not nxt or not d.get("paging", {}).get("next"):
+            break
+        params = dict(params, after=nxt)
+    total = {"vistos": 0, "con_palabra": 0, "ya_respondidos": 0, "enviados": 0, "errores": 0}
+    errores = []
+    for slug, mid in media:
+        cfg = claves["reels"][slug]
+        n = {"con_palabra": 0, "enviados": 0}
+        after = None
+        while True:
+            p = {"fields": "id,text,timestamp,from{id},replies{from{id}}", "limit": 50}
+            if after: p["after"] = after
+            try:
+                d = call("GET", f"{mid}/comments", p, tok)
+            except RuntimeError as e:
+                errores.append(f"{slug}: leer comentarios: {e}"); total["errores"] += 1; break
+            for c in d.get("data", []):
+                total["vistos"] += 1
+                if (c.get("from") or {}).get("id") == me_id:
+                    continue
+                if datetime.datetime.strptime(c["timestamp"], "%Y-%m-%dT%H:%M:%S%z") < desde:
+                    continue
+                if not (contiene(c.get("text"), cfg["palabra"]) or contiene(c.get("text"), comodin)):
+                    continue
+                total["con_palabra"] += 1; n["con_palabra"] += 1
+                if any((r.get("from") or {}).get("id") == me_id for r in (c.get("replies") or {}).get("data", [])):
+                    total["ya_respondidos"] += 1
+                    continue
+                if probar:
+                    continue
+                try:
+                    call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg)}}, tok)
+                    call("POST", f"{c['id']}/replies", {"message": PUBLICA}, tok)
+                    total["enviados"] += 1; n["enviados"] += 1
+                except RuntimeError as e:
+                    errores.append(f"{slug}: responder: {e}"); total["errores"] += 1
+            after = d.get("paging", {}).get("cursors", {}).get("after")
+            if not after or not d.get("paging", {}).get("next"):
+                break
+        print(f"{slug}: palabra {cfg['palabra']}: {n['con_palabra']} comentarios con palabra, {n['enviados']} plantillas enviadas")
+    print(("PRUEBA (no se envía nada): " if probar else "") + ", ".join(f"{k} {v}" for k, v in total.items()))
+    for e in errores[:10]:
+        print("ERROR:", e)
+    if errores and not total["enviados"] and total["errores"] >= 1 and any("permission" in e.lower() or "(#10)" in e or "(#200)" in e or "code 10" in e or "code 200" in e or "code 3" in e for e in errores):
+        print("Parece un problema de permisos del token: ver docs/respuestas.md (instagram_business_manage_comments y instagram_business_manage_messages).")
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()

@@ -19,14 +19,17 @@ cada reto, y portada de serie.
    valga la pena quedarse hasta el último segundo y comentar.
    - **Escena 2** (el bucle abierto del arco): "Al final, la plantilla gratis para hacerlo." (chip `AL FINAL: PLANTILLA
      GRATIS`).
-   - **Última escena** (cierre de hasta 3,5 s): voz "Comenta RETO y te llega la plantilla gratis." En pantalla, la
-     tabla del reto en miniatura (el PNG de `posts/recursos/`) + el chip `COMENTA «RETO»` + "plantilla gratis por
+   - **Palabra propia de cada reto** (Pol, 09-12-2026: con varios vídeos activos hay que saber qué plantilla enviar):
+     una palabra corta y única ligada al reto (SOBRES, SEMANAS, CENTIMO, PAGATE…), dada de alta en
+     `respuestas/claves.json`. La respuesta es automática (`docs/respuestas.md`). En adelante, PALABRA = esa palabra.
+   - **Última escena** (cierre de hasta 3,5 s): voz "Comenta PALABRA y te llega la plantilla gratis." En pantalla, la
+     tabla del reto en miniatura (el PNG de `posts/recursos/`) + el chip `COMENTA «PALABRA»` + "plantilla gratis por
      privado". Aviso legal en pequeño, como siempre.
-   - **Caption**, antes de los hashtags: `📩 Comenta RETO y te llega la plantilla gratis por mensaje privado.`
+   - **Caption**, antes de los hashtags: `📩 Comenta PALABRA y te llega la plantilla gratis por mensaje privado.`
    - Es un intercambio de valor real (la tabla existe y se envía), no un "comenta SÍ si…" vacío, que Meta penaliza.
      Que nunca prometa más de lo que es: una plantilla imprimible, no "una herramienta para hacerte rico".
-   - Pol responde cada "RETO" con la plantilla por privado (con la respuesta privada de Instagram al comentario).
-     Mientras sean pocos, a mano; si un día son muchos, se puede automatizar.
+   - La respuesta (mensaje privado con la plantilla + "¡Enviada! 📩" en público) la manda sola cada 30 min el workflow
+     `responder-comentarios.yml`. "RETO" sirve de comodín en todos los retos de la lista.
    - "Guárdalo para empezar el 1 de enero" y "sigue la cuenta" pasan al caption.
 6. **La tabla**: cada reto tiene la suya (`tools/tabla_reto.py docs/retos/<reto>.json` → `posts/recursos/<id>.png` y
    `.pdf`), hecha ANTES del vídeo para poder enseñarla en el cierre. Al entregar el Reel, manda a Pol por Telegram el

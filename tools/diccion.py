@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FON = {
     "ITV": "i te uve", "ITP": "i te pe", "IVA": "iva", "IRPF": "i-erre-pe-efe", "IPC": "i pe ce",
     "SMI": "ese eme i", "BCE": "Banco Central Europeo", "TAE": "tae", "TIN": "tin", "ETF": "e te efe", "ETFs": "e te efes",
-    "S&P": "ese-pe", "MyInvestor": "mai invéstor", "OCU": "ocu", "INE": "ine", "NSA": "Agencia de Seguridad Nacional",
+    "S&P": "ese pe", "MyInvestor": "mai invéstor", "OCU": "ocu", "INE": "ine", "NSA": "Agencia de Seguridad Nacional",
     "FGD": "Fondo de Garantía de Depósitos", "RACE": "Real Automóvil Club", "IA": "inteligencia artificial", "UE": "unión europea",
     "EE. UU.": "Estados Unidos", "IBEX": "íbex", "MSCI": "eme ese ce i", "DAC8": "dac ocho",
     "BTC": "bitcoins", "PIB": "pib", "IBI": "ibi", "IVTM": "impuesto de circulación", "ERE": "ere",
