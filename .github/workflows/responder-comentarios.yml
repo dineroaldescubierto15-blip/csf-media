@@ -29,6 +29,7 @@ jobs:
       - name: Responder
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           if [ -z "$IG_TOKEN" ]; then echo "Falta el secreto IG_TOKEN"; exit 0; fi
           if [ "${{ inputs.probar }}" = "si" ]; then python3 tools/responder_comentarios.py --probar; else python3 tools/responder_comentarios.py; fi

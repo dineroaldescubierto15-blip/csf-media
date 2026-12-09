@@ -78,11 +78,23 @@ def main():
     dias = int(sys.argv[sys.argv.index("--dias") + 1]) if "--dias" in sys.argv else 7
     claves = json.loads((ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))
     comodin = claves.get("comodin", "RETO")
-    yo = call("GET", "me", {"fields": "id,username"}, tok)
+    global BASE
+    uid = os.environ.get("IG_USER_ID", "").strip() or "17841428832055293"
+    # Token de inicio de sesión de Instagram ("IG…") → graph.instagram.com/me; de Facebook ("EAA…") → graph.facebook.com/<id>
+    yo, errs = None, []
+    for base, me in ((f"https://graph.instagram.com/{VER}", "me"), (f"https://graph.facebook.com/{VER}", uid)):
+        BASE = base
+        try:
+            yo = call("GET", me, {"fields": "id,username"}, tok); break
+        except RuntimeError as e:
+            errs.append(f"{base.split('/')[2]}: {e}")
+    if not yo:
+        sys.exit("El token no funciona con ninguna API de Instagram: " + " | ".join(errs))
     me_id, me_user = yo["id"], yo.get("username")
+    print(f"API: {BASE.split('/')[2]}")
     desde = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)
     caps = slug_por_caption()
-    media, url, params = [], "me/media", {"fields": "id,caption,timestamp,media_product_type", "limit": 50}
+    media, url, params = [], f"{me_id}/media", {"fields": "id,caption,timestamp,media_product_type", "limit": 50}
     while True:
         d = call("GET", url, params, tok)
         stop = False
