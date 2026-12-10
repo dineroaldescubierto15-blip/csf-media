@@ -66,7 +66,7 @@
    {
     "escena": 4,
     "nivel": "pico",
-    "que": "30 %: 420 € para lo que te apetece (iconos + rodillo)."
+    "que": "30 %: 420 € para caprichos (iconos + rodillo)."
    },
    {
     "escena": 5,
@@ -94,7 +94,7 @@
    "~4 s: 'Con mil cuatrocientos euros netos'",
    "~10 s: 'La mitad, setecientos'",
    "~19 s: 'Y el veinte por ciento'",
-   "~25 s: '¿Tu alquiler se come más de la mitad?'"
+   "~25 s: '¿Alquiler alto?'"
   ],
   "recompensa": "Cuánto se junta en un año (3.360 €) y cómo adaptarlo si el alquiler es alto.",
   "cta": "Guárdalo para tu próxima nómina (CTA de guardado; alterna con los de envío y comentario de hoy).",
@@ -127,9 +127,10 @@
     "cambios": [
      "0,0 s icono",
      "0,6 s chip",
-     "2,5 s slam",
-     "3,3 s 'la regla'",
-     "4,3 s chip"
+     "1,3 s flecha",
+     "2,2 s slam",
+     "2,9 s 'la regla'",
+     "3,8 s chip"
     ]
    },
    {
@@ -151,7 +152,7 @@
     "idea": "30 % caprichos",
     "clave": "420",
     "visual": "iconos comer/entradas/viaje + rodillo 420 €",
-    "texto_pantalla": "420 € / lo que te apetece",
+    "texto_pantalla": "420 € / para caprichos",
     "cambios": [
      "0,0 s icono",
      "0,5 s icono",
@@ -193,10 +194,10 @@
     "texto_pantalla": "¿ALQUILER ALTO? / 60 · 20 · 20 / aparta primero",
     "cambios": [
      "0,0 s chip",
-     "1,0 s icono",
-     "2,3 s 60·20·20",
-     "4,0 s aparta primero",
-     "4,8 s icono"
+     "0,8 s icono",
+     "1,5 s 60·20·20",
+     "3,0 s aparta primero",
+     "3,7 s icono"
     ]
    },
    {
@@ -227,8 +228,8 @@
    "html": "<div data-video='{\"src\": \"3d/nomina.mp4\", \"dim\": 0.72, \"velocidad\": 0.8}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-180px\"><div class=\"tag g\" style=\"font-size:40px\">SUELDO REAL · 1.400 € NETOS</div><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">420 €</div><h2 style=\"font-size:76px;text-shadow:0 10px 60px rgba(0,0,0,.8);margin:0\">al mes para caprichos</h2><h1 class=\"condensed\" style=\"font-size:104px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">y aun así <span class=\"g\">ahorras</span></h1></div>"
   },
   {
-   "voz": "Con mil cuatrocientos euros netos. Es la regla cincuenta, treinta, veinte. Al final, cuánto juntas en un año.",
-   "texto": "Con 1.400 euros netos. Es la regla 50, 30, 20. Al final, cuánto juntas en un año.",
+   "voz": "Con mil cuatrocientos netos y la regla cincuenta, treinta y veinte. Al final, cuánto juntas al año.",
+   "texto": "Con 1.400 netos y la regla 50, 30 y 20. Al final, cuánto juntas al año.",
    "trans": "cut",
    "sfx": [
     {
@@ -237,7 +238,7 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"bgword\">50 30 20</div><div class=\"col center\" style=\"gap:24px\"><i data-icon=\"lucide:wallet\" data-size=\"150\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"tag\" data-in=\"0.6\" data-a=\"left\" style=\"font-size:46px\">1.400 € NETOS AL MES</div><i data-icon=\"lucide:arrow-down\" data-size=\"80\" class=\"m\" data-in=\"1.6\" data-a=\"up\"></i><div data-in=\"2.5\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:190px;white-space:nowrap\">50 · 30 · 20</div></div><h2 data-in=\"3.3\" data-a=\"up\" style=\"font-size:70px;margin:0\">la regla</h2><div class=\"tag g\" data-in=\"4.3\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: LO QUE JUNTAS EN UN AÑO</div></div>"
+   "html": "<div class=\"bgword\">50 30 20</div><div class=\"col center\" style=\"gap:24px\"><i data-icon=\"lucide:wallet\" data-size=\"150\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"tag\" data-in=\"0.6\" data-a=\"left\" style=\"font-size:46px\">1.400 € NETOS AL MES</div><i data-icon=\"lucide:arrow-down\" data-size=\"80\" class=\"m\" data-in=\"1.3\" data-a=\"up\"></i><div data-in=\"2.2\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:190px;white-space:nowrap\">50 · 30 · 20</div></div><h2 data-in=\"2.9\" data-a=\"up\" style=\"font-size:70px;margin:0\">la regla</h2><div class=\"tag g\" data-in=\"3.8\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: LO QUE JUNTAS EN UN AÑO</div></div>"
   },
   {
    "voz": "La mitad, setecientos, para lo que necesitas: alquiler, comida, transporte.",
@@ -250,13 +251,13 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"col center\" style=\"gap:18px;margin-top:-60px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:46px\">50 % · LA MITAD</div><div data-chart='{\"type\": \"bar\", \"data\": [700, 420, 280], \"vals\": [\"700\", \"420\", \"280\"], \"labels\": [\"lo que necesitas\", \"lo que te apetece\", \"ahorro\"], \"unit\": \" €\", \"in\": 0.2, \"d\": 0.9, \"mark\": 0, \"sfx\": \"riser\", \"w\": 860, \"h\": 520}'></div><h2 data-in=\"1.6\" data-a=\"up\" style=\"font-size:70px;margin:0\">700 € para lo que necesitas</h2><div class=\"tag\" data-in=\"2.5\" data-a=\"left\" style=\"font-size:44px\"><span data-in=\"2.6\" data-a=\"type\" data-sfx=\"type\">alquiler · comida · transporte</span></div><i data-icon=\"lucide:house\" data-size=\"90\" class=\"w\" data-in=\"3.6\" data-a=\"pop\"></i></div>"
+   "html": "<div class=\"col center\" style=\"gap:18px;margin-top:-60px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:46px\">50 % · LA MITAD</div><div data-chart='{\"type\": \"bar\", \"data\": [700, 420, 280], \"vals\": [\"700\", \"420\", \"280\"], \"labels\": [\"lo que necesitas\", \"caprichos\", \"ahorro\"], \"unit\": \" €\", \"in\": 0.2, \"d\": 0.9, \"mark\": 0, \"sfx\": \"riser\", \"w\": 860, \"h\": 520}'></div><h2 data-in=\"1.6\" data-a=\"up\" style=\"font-size:70px;margin:0\">700 € para lo que necesitas</h2><div class=\"tag\" data-in=\"2.4\" data-a=\"left\" data-sfx=\"type\" style=\"font-size:44px\">alquiler · comida · transporte</div><i data-icon=\"lucide:house\" data-size=\"90\" class=\"w\" data-in=\"3.4\" data-a=\"pop\"></i></div>"
   },
   {
-   "voz": "Un treinta por ciento, cuatrocientos veinte, para lo que te apetece.",
-   "texto": "Un 30 %, 420, para lo que te apetece.",
+   "voz": "El treinta por ciento, cuatrocientos veinte, para caprichos.",
+   "texto": "El 30 %, 420, para caprichos.",
    "trans": "slide",
-   "html": "<div class=\"bgword\">30 %</div><div class=\"col center\" style=\"gap:22px\"><div class=\"row\" style=\"gap:30px;align-items:center\"><i data-icon=\"lucide:utensils\" data-size=\"120\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:ticket\" data-size=\"120\" class=\"w\" data-in=\"0.5\" data-a=\"pop\"></i><i data-icon=\"lucide:plane\" data-size=\"120\" class=\"w\" data-in=\"1.0\" data-a=\"pop\"></i></div><div class=\"big2 g\" data-in=\"1.3\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"420\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:230px;white-space:nowrap\"></div><h2 data-in=\"2.4\" data-a=\"up\" style=\"font-size:72px;margin:0\">lo que te apetece</h2></div>"
+   "html": "<div class=\"bgword\">30 %</div><div class=\"col center\" style=\"gap:22px\"><div class=\"row\" style=\"gap:30px;align-items:center\"><i data-icon=\"lucide:utensils\" data-size=\"120\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:ticket\" data-size=\"120\" class=\"w\" data-in=\"0.5\" data-a=\"pop\"></i><i data-icon=\"lucide:plane\" data-size=\"120\" class=\"w\" data-in=\"1.0\" data-a=\"pop\"></i></div><div class=\"big2 g\" data-in=\"1.3\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"420\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:230px;white-space:nowrap\"></div><h2 data-in=\"2.4\" data-a=\"up\" style=\"font-size:72px;margin:0\">para caprichos</h2></div>"
   },
   {
    "voz": "Y el veinte por ciento, doscientos ochenta, se aparta el día que cobras.",
@@ -278,10 +279,10 @@
    "html": "<div data-video='{\"src\": \"3d/nomina.mp4\", \"dim\": 0.76, \"desde\": 2.5}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-40px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:44px\">280 € × 12 MESES</div><div data-in=\"0.9\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">3.360 €</div></div><h2 data-in=\"1.8\" data-a=\"up\" style=\"font-size:68px;margin:0;text-shadow:0 10px 60px rgba(0,0,0,.8)\">ahorrados</h2><div data-chart='{\"type\": \"bar\", \"data\": [840, 1680, 2520, 3360], \"vals\": [\"840\", \"1.680\", \"2.520\", \"3.360\"], \"labels\": [\"marzo\", \"junio\", \"septiembre\", \"diciembre\"], \"unit\": \" €\", \"in\": 0.6, \"d\": 2.0, \"mark\": 3, \"sfx\": \"riser\", \"w\": 860, \"h\": 420}'></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ahorro acumulado apartando 280 € al mes, sin intereses (cálculo propio).</div>"
   },
   {
-   "voz": "¿Tu alquiler se come más de la mitad? Ajusta a sesenta, veinte, veinte. Y aparta primero.",
-   "texto": "¿Tu alquiler se come más de la mitad? Ajusta a 60, 20, 20. Y aparta primero.",
+   "voz": "¿Alquiler alto? Ajusta a sesenta, veinte, veinte. Y aparta primero.",
+   "texto": "¿Alquiler alto? Ajusta a 60, 20, 20. Y aparta primero.",
    "trans": "slide",
-   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:44px\">¿ALQUILER ALTO?</div><i data-icon=\"lucide:sliders-horizontal\" data-size=\"150\" data-in=\"1.0\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><div class=\"big2\" data-in=\"2.3\" data-a=\"up\" style=\"font-size:180px;white-space:nowrap;color:#0A0A0A\">60 · 20 · 20</div><h1 class=\"condensed\" data-in=\"4.0\" data-a=\"up\" style=\"font-size:96px;color:#0A0A0A\">aparta primero</h1><i data-icon=\"lucide:circle-check\" data-size=\"90\" data-in=\"4.8\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Regla popularizada por Elizabeth Warren y Amelia Warren Tyagi en 'All Your Worth' (2005). Es una guía orientativa, no una norma: adáptala a tu caso.</div></div>"
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:44px\">¿ALQUILER ALTO?</div><i data-icon=\"lucide:sliders-horizontal\" data-size=\"150\" data-in=\"0.8\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><div class=\"big2\" data-in=\"1.5\" data-a=\"up\" style=\"font-size:180px;white-space:nowrap;color:#0A0A0A\">60 · 20 · 20</div><h1 class=\"condensed\" data-in=\"3.0\" data-a=\"up\" style=\"font-size:96px;color:#0A0A0A\">aparta primero</h1><i data-icon=\"lucide:circle-check\" data-size=\"90\" data-in=\"3.7\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Regla popularizada por Elizabeth Warren y Amelia Warren Tyagi en 'All Your Worth' (2005). Es una guía orientativa, no una norma: adáptala a tu caso.</div></div>"
   },
   {
    "voz": "Guárdalo para tu próxima nómina.",
