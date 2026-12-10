@@ -136,7 +136,11 @@ def main():
                     continue
                 if datetime.datetime.strptime(c["timestamp"], "%Y-%m-%dT%H:%M:%S%z") < desde:
                     continue
-                if not (contiene(c.get("text"), cfg["palabra"]) or contiene(c.get("text"), comodin)):
+                cfg_c = cfg
+                prueba = next((k for k in claves.get("pruebas", {}) if contiene(c.get("text"), k)), None)
+                if prueba:  # palabra de prueba: envía la plantilla de otro Reel (aún no publicado) desde cualquier Reel de la lista
+                    cfg_c = claves["reels"].get(claves["pruebas"][prueba], cfg)
+                elif not (contiene(c.get("text"), cfg["palabra"]) or contiene(c.get("text"), comodin)):
                     continue
                 total["con_palabra"] += 1; n["con_palabra"] += 1
                 if any((r.get("from") or {}).get("id") == me_id for r in (c.get("replies") or {}).get("data", [])):
@@ -145,17 +149,17 @@ def main():
                 if probar:
                     continue
                 try:
-                    if cfg.get("web"):  # plantilla interactiva (GitHub Pages): un texto con el enlace
-                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje_web(cfg)}}, tok)
+                    if cfg_c.get("web"):  # plantilla interactiva (GitHub Pages): un texto con el enlace
+                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje_web(cfg_c)}}, tok)
                         call("POST", f"{c['id']}/replies", {"message": PUBLICA}, tok)
                         total["enviados"] += 1; n["enviados"] += 1
                         continue
                     try:  # la plantilla como imagen dentro del mensaje privado
                         call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]},
-                             "message": {"attachment": {"type": "image", "payload": {"url": imagen(cfg)}}}}, tok)
+                             "message": {"attachment": {"type": "image", "payload": {"url": imagen(cfg_c)}}}}, tok)
                     except RuntimeError as e:  # si Instagram no acepta imagen en la respuesta privada: texto con el enlace al PNG
                         errores.append(f"{slug}: imagen no aceptada, se envía el enlace: {e}")
-                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg)}}, tok)
+                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg_c)}}, tok)
                     call("POST", f"{c['id']}/replies", {"message": PUBLICA}, tok)
                     total["enviados"] += 1; n["enviados"] += 1
                 except RuntimeError as e:
