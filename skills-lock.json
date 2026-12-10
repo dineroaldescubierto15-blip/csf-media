@@ -335,6 +335,21 @@
       "sourceType": "local",
       "skillPath": ".claude/skills/polyhaven/SKILL.md",
       "computedHash": "38a7bd8a87f2b889a53d169c45107fc51676acb1ca470a19d354d07b0c187771"
+    },
+    "logo-design": {
+      "source": "kaankiziltug/logo-design-skill",
+      "commit": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+      "sourceType": "github",
+      "skillPath": "skills/logo-design/SKILL.md",
+      "computedHash": "65ec4bd58732e8cc11e244724e8666de78764b973f6d3b03b233904639cf47c6",
+      "nota": "sin assets/library/svg (logos de terceros)"
+    },
+    "canvas-design": {
+      "source": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "sourceType": "github",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "computedHash": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b"
     }
   }
 }

@@ -43,3 +43,14 @@ Desde el 25-11-2026 (decisión de Pol) toda skill nueva se escanea **antes** de 
   si Pol lo instala en su ordenador, puede desactivarla en las preferencias del addon.
 - **polyhaven**: skill propia + `tools/polyhaven.py` (API pública). SkillSpector: SAFE.
 - Descartadas por licencia: kevinbadi/blender-skills y MaksPyn/polyhaven-skill (sin licencia: no se pueden copiar a un repo público).
+
+## Revisión del 10-12-2026 (logos, pedido por Pol)
+- **kaankiziltug/logo-design-skill** (`9e92d67`, MIT, ~6.400 estrellas): skill `logo-design` (brief → 8-12 ideas → 3
+  conceptos en SVG → pruebas a 16 px, a una tinta y en negativo → kit). Scripts solo con la biblioteca estándar de
+  Python; `subprocess` únicamente para renderizar (rsvg/Inkscape/Chromium). SkillSpector: DO_NOT_INSTALL por 2 AR2 y
+  1 PE3, revisados a mano y falsos positivos (frases "Never judge a logo…" y el flag de Chrome
+  `--password-store=basic`). No se copian los 1.432 SVG de logos de marcas (de terceros) al repo público.
+- **anthropics/skills · canvas-design** (`c82f95b`, oficial): piezas visuales estáticas (pósters, gráficos) con
+  filosofía de diseño. SkillSpector: CAUTION 0, sin hallazgos graves.
+- Descartadas: shadowtor/BrandDesign (1 estrella; llama a APIs externas y descarga mockups en cada uso),
+  seb1n/awesome-ai-agent-skills · logo-design (161 instalaciones, solo guía).
