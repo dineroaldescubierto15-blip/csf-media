@@ -1,0 +1,299 @@
+{
+ "slug": "csf-85_reel-reto-siete-dias-1461",
+ "music_seed": 85,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "escenas3d": {
+  "script": "generator/escenas3d/comun_torres.py",
+  "tomas": {
+   "caida": 120,
+   "torres": 150
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "trozo": 30,
+  "torres": {
+   "valores": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "etiquetas": [
+    "1 €",
+    "2 €",
+    "3 €",
+    "4 €",
+    "5 €",
+    "6 €",
+    "7 €"
+   ],
+   "oro": [
+    6
+   ],
+   "max_monedas": 42,
+   "orden": "crecen",
+   "superficie": "tex_marmol",
+   "escala_superficie": 3.0
+  },
+  "polyhaven": {
+   "hdri": [
+    "studio_small_09",
+    "brown_photostudio_02",
+    "photo_studio_loft_hall"
+   ],
+   "tex_marmol": [
+    "marble_01",
+    "white_marble_03",
+    "marble_cliff_02"
+   ]
+  }
+ },
+ "plan": {
+  "formato": "Retos de ahorro 2027 (serie, para seguidores) con el ARCO MODERNO. Haz la cuenta + truco final + plantilla gratis (palabra SIETE).",
+  "idea": "Reto de los 7 días: lunes 1 €, martes 2 €… domingo 7 € = 28 € a la semana. 2027 empieza en viernes (53 viernes): 28 × 52 + 5 = 1.461 €. Truco: al revés (7 € el lunes, 1 € el domingo) si el fin de semana gastas más: 1.459 €.",
+  "por_que_se_comparte": "Ganancia en positivo, de poco a mucho (nunca más de 7 € al día → 1.461 €), algo que se puede empezar el 1 de enero y proponer a alguien; plantilla gratis por comentario; serie diaria = motivo para seguir.",
+  "palabra_clave": "Reto de ahorro 2027",
+  "palabra_reto": "SIETE",
+  "ganchos": [
+   "Treinta y uno de diciembre. Ya llevas mil cuatrocientos sesenta y un euros. (5, 5, 5, 5)",
+   "Nunca más de siete euros al día. Y acabas el año con mil cuatrocientos. (4, 4, 5, 4)",
+   "El reto de ahorro de la semana que se hace solo. (3, 3, 4, 2)"
+  ],
+  "gancho": "Treinta y uno de diciembre. Ya llevas mil cuatrocientos sesenta y un euros.",
+  "bucle": "Escena 2 promete 'Al final, la plantilla gratis para hacerlo'; el truco llega en la 6 y la plantilla en el cierre (Comenta SIETE). El cierre en 7 € enlaza con el 31 de diciembre del principio.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: 31 de diciembre, 1.461 € (moneda de oro que cae sobre la torre 3D)."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: nunca más de 7 € al día (slam). Bucle abierto: plantilla al final."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Qué es: lunes 1 €, martes 2 € (chips que se escriben)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Hasta el domingo, 7 €: 28 € a la semana (torres 3D de 1 a 7)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "La cuenta: 28 × 52 + viernes extra = 1.461 € (punch + gráfico acumulado)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Truco: hazlo al revés (escena clara)."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Comenta SIETE: plantilla gratis por privado (tabla en miniatura)."
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (explicación): chips que se escriben uno a uno y palabra de fondo; escena 4 con las torres 3D creciendo.",
+  "re_ganchos": [
+   "~4 s: 'Y nunca apartaste más de siete euros'",
+   "~13 s: 'Y así hasta el domingo'",
+   "~17 s: 'Haz la cuenta'",
+   "~23 s: '¿El fin de semana gastas más?'"
+  ],
+  "recompensa": "La cuenta exacta de 2027 (con el viernes extra) y el truco de hacerlo al revés.",
+  "cta": "Comenta SIETE y te llega la plantilla gratis (caption: guardar para el 1 de enero y seguir la serie).",
+  "skills": "Blender (comun_torres con superficie de mármol de Poly Haven: torres de 1 a 7 monedas y moneda de oro que cae; blender-lighting-lookdev, blender-rendering AgX), polyhaven (HDRI de estudio + mármol), gsap/hyperframes (type, wheel, slam, punch, stamp), dataviz (barras del acumulado con datos calculados), earshot (escucha).",
+  "visual": "3D torres de monedas sobre mármol (comun_torres, superficie nueva) + gráfico de barras + escena clara",
+  "claridad": "Una sola idea (cada día de la semana, tantos euros como su número). Los días se nombran con su cantidad; la cuenta está en pantalla; el viernes extra se explica en un chip ('2027 tiene 53 viernes').",
+  "fuentes": [
+   "Calendario de 2027 (1 de enero en viernes, 53 viernes) y cálculo propio con Python: 1.461 €; al revés, 1.459 €"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "El resultado a final de año",
+    "clave": "1.461",
+    "visual": "toma 3D: moneda de oro cae sobre la torre más alta",
+    "texto_pantalla": "RETOS DE AHORRO 2027 · N.º 6 / 31 DE DICIEMBRE / 1.461 € / ya en la hucha",
+    "cambios": [
+     "0,0 s todo visible (portada)",
+     "vídeo 3D en movimiento",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Contraste: nunca más de 7 € en un día",
+    "clave": "7",
+    "visual": "icono calendario + 7 € con slam + chip de la plantilla",
+    "texto_pantalla": "nunca más de 7 € en un día / AL FINAL: PLANTILLA GRATIS",
+    "cambios": [
+     "0,0 s icono",
+     "0,3 s 'nunca más de'",
+     "1,5 s 7 € slam",
+     "2,1 s 'en un día'",
+     "2,9 s chip plantilla"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "Qué es el reto",
+    "clave": "7 días",
+    "visual": "título + chips de los días que se escriben",
+    "texto_pantalla": "El reto de los 7 días / LUNES 1 € / MARTES 2 €",
+    "cambios": [
+     "0,0 s título",
+     "1,7 s LUNES 1 €",
+     "2,6 s MARTES 2 €",
+     "3,2 s resto de días"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Hasta el domingo: 28 € a la semana",
+    "clave": "28",
+    "visual": "toma 3D: 7 torres de monedas que crecen (la del domingo en oro)",
+    "texto_pantalla": "DOMINGO · 7 € / 28 € a la semana",
+    "cambios": [
+     "0,0 s torres 3D",
+     "0,3 s fuente",
+     "1,1 s chip domingo",
+     "2,2 s 28 € rodillo",
+     "2,6 s 'a la semana'"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "La cuenta del año",
+    "clave": "1.461",
+    "visual": "chips de la cuenta + 1.461 € con punch + barras del acumulado por meses",
+    "texto_pantalla": "28 € × 52 semanas / + 5 € · 2027 tiene 53 viernes / 1.461 €",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s gráfico",
+     "0,6 s se escribe la cuenta",
+     "2,4 s viernes extra",
+     "3,6 s 1.461 € punch"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "El truco: al revés",
+    "clave": "al revés",
+    "visual": "escena clara: icono de flechas + chips lunes 7 € / domingo 1 €",
+    "texto_pantalla": "EL TRUCO / al revés / LUNES 7 € / DOMINGO 1 €",
+    "cambios": [
+     "0,0 s chip",
+     "1,2 s icono",
+     "1,6 s 'al revés'",
+     "2,3 s lunes 7 €",
+     "3,1 s domingo 1 €"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Plantilla gratis",
+    "clave": "SIETE",
+    "visual": "tabla del reto en miniatura + chip COMENTA «SIETE»",
+    "texto_pantalla": "COMENTA «SIETE» / plantilla gratis por mensaje privado",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s tabla",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Treinta y uno de diciembre. Ya llevas mil cuatrocientos sesenta y un euros.",
+   "texto": "31 de diciembre. Ya llevas 1.461 euros.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"3d/caida.mp4\", \"dim\": 0.55, \"velocidad\": 0.8}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-240px\"><div class=\"tag g\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 6</div><div class=\"tag\" style=\"font-size:40px\">31 DE DICIEMBRE</div><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">1.461 €</div><h1 class=\"condensed\" style=\"font-size:100px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">ya en la hucha</h1></div>"
+  },
+  {
+   "voz": "Y nunca apartaste más de siete euros en un día. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Y nunca apartaste más de 7 euros en un día. Al final, la plantilla gratis para hacerlo.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"bgword\">7 €</div><div class=\"col center\" style=\"gap:24px\"><i data-icon=\"lucide:calendar-days\" data-size=\"160\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 data-in=\"0.3\" data-a=\"fade\" style=\"font-size:80px\">nunca más de</h2><div data-in=\"1.5\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\">7 €</div></div><h2 data-in=\"2.1\" data-a=\"up\" style=\"font-size:72px\">en un día</h2><div class=\"tag g\" data-in=\"2.9\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: PLANTILLA GRATIS</div><i data-icon=\"lucide:file-check\" data-size=\"110\" class=\"g\" data-in=\"3.8\" data-a=\"pop\" data-sfx=\"pop\"></i></div>"
+  },
+  {
+   "voz": "Es el reto de los siete días. El lunes, un euro. El martes, dos.",
+   "texto": "Es el reto de los 7 días. El lunes, 1 euro. El martes, 2.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"bgword\">LUNES</div><div class=\"col\" style=\"gap:22px;align-items:flex-start;margin-top:-80px\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"left\" style=\"font-size:116px\">El reto de<br><span class=\"g\">los 7 días</span></h1><div class=\"tag g\" data-in=\"1.7\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.8\" data-a=\"type\" data-sfx=\"type\">LUNES &nbsp;&nbsp;&nbsp;1 €</span></div><div class=\"tag g\" data-in=\"2.6\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"2.7\" data-a=\"type\" data-sfx=\"type\">MARTES &nbsp;&nbsp;2 €</span></div><div class=\"tag\" data-in=\"3.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:40px;opacity:.7\">MIÉ 3 € · JUE 4 € · VIE 5 € …</div></div>"
+  },
+  {
+   "voz": "Y así hasta el domingo: siete euros. Veintiocho a la semana.",
+   "texto": "Y así hasta el domingo: 7 euros. 28 a la semana.",
+   "trans": "zoom",
+   "html": "<div data-video='{\"src\": \"3d/torres.mp4\", \"dim\": 0.45}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-560px\"><div class=\"tag g\" data-in=\"1.1\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">DOMINGO · 7 €</div><div class=\"big2 g\" data-in=\"2.2\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"28\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:230px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\"></div><h2 data-in=\"2.6\" data-a=\"up\" style=\"font-size:76px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">a la semana</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">1 + 2 + 3 + 4 + 5 + 6 + 7 = 28 € por semana.</div>"
+  },
+  {
+   "voz": "Haz la cuenta: veintiocho por cincuenta y dos, más un viernes extra. Mil cuatrocientos sesenta y un euros.",
+   "texto": "Haz la cuenta: 28 por 52, más un viernes extra. 1.461 euros.",
+   "trans": "slide",
+   "html": "<div class=\"col center\" style=\"gap:18px;margin-top:-120px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:44px\"><span data-in=\"0.6\" data-a=\"type\" data-sfx=\"type\">28 € × 52 semanas</span></div><div class=\"tag\" data-in=\"2.4\" data-a=\"left\" style=\"font-size:40px\">+ 5 € · 2027 tiene 53 viernes</div><div data-in=\"3.6\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap\">1.461 €</div></div><h2 data-in=\"4.5\" data-a=\"up\" style=\"font-size:68px;margin:0\">en un año</h2><div data-chart='{\"type\": \"bar\", \"data\": [130, 242, 360, 481, 607, 724, 851, 973, 1092, 1222, 1337, 1461], \"labels\": [\"E\", \"F\", \"M\", \"A\", \"M\", \"J\", \"J\", \"A\", \"S\", \"O\", \"N\", \"D\"], \"unit\": \" €\", \"in\": 0.2, \"d\": 1.8, \"mark\": 11, \"sfx\": \"riser\"}' style=\"width:860px;height:360px\"></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Acumulado por meses en 2027 (empieza en viernes): 28 € × 52 + 5 € = 1.461 € (cálculo propio).</div></div>"
+  },
+  {
+   "voz": "¿El fin de semana gastas más? Hazlo al revés: siete el lunes, uno el domingo.",
+   "texto": "¿El fin de semana gastas más? Hazlo al revés: 7 el lunes, 1 el domingo.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:44px\">EL TRUCO</div><i data-icon=\"lucide:arrow-left-right\" data-size=\"170\" data-in=\"1.2\" data-a=\"spin\" style=\"color:#0A0A0A\"></i><h1 class=\"condensed\" data-in=\"1.6\" data-a=\"up\" style=\"font-size:130px;color:#0A0A0A\">al revés</h1><div class=\"row\" style=\"gap:24px\"><div class=\"tag\" data-in=\"2.3\" data-a=\"left\" style=\"background:#0A0A0A;color:#F4C542;font-size:46px\">LUNES 7 €</div><div class=\"tag\" data-in=\"3.1\" data-a=\"left\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:46px\">DOMINGO 1 €</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Al revés, en 2027: 1.459 € (el viernes extra suma 3 €). Ejemplo de ahorro, no de inversión: sin rentabilidad.</div></div>"
+  },
+  {
+   "voz": "Comenta siete y te llega la plantilla gratis.",
+   "texto": "Comenta SIETE y te llega la plantilla gratis.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:22px;margin-top:-30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">COMENTA «SIETE»</div><img src=\"assets/tabla.png\" data-in=\"0.2\" data-a=\"pop\" style=\"width:300px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.6)\"><h2 data-in=\"0.6\" data-a=\"up\" style=\"margin:0;font-size:60px\">plantilla gratis<br>por mensaje privado</h2></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}

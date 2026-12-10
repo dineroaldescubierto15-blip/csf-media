@@ -7,6 +7,8 @@ Se configura desde el spec del Reel (no hace falta un script por Reel):
                            "max_monedas": 60, "orden": "crecen"}, ...}
   - valores: alturas relativas (se escala la mayor a max_monedas). etiquetas: texto 3D delante de cada torre (corto).
   - oro: índices de las torres doradas (la cifra clave). orden: "crecen" (de izquierda a derecha) | "juntas".
+  - superficie (opcional): clave de la textura de Poly Haven del spec ("tex_madera" por defecto; p. ej. "tex_pizarra"
+    con "polyhaven": {"tex_pizarra": [...]}) para no repetir la madera (variedad visual). escala_superficie: 5.0.
 Tomas:
   torres (≈150 f): las torres crecen moneda a moneda y la cámara hace un travelling lateral con profundidad de campo.
   caida  (≈120 f): plano macro de una moneda de oro que cae sobre la torre más alta (para ganchos).
@@ -34,12 +36,15 @@ SEP = 0.045 if N > 6 else (0.06 if N > 3 else 0.075)
 rnd = random.Random(sum(int(v) for v in VAL) % 9973)
 
 bpy.ops.mesh.primitive_plane_add(size=4, location=(0, 0, 0)); mesa = bpy.context.object
-tex = B.asset(A.assets, "tex_madera")
+SUP = CFG.get("superficie", "tex_madera")   # otra textura de Poly Haven (p. ej. "tex_pizarra") para variar el visual
+tex = B.asset(A.assets, SUP)
 if tex and (tex / "maps.json").exists():
     bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.uv.smart_project(); bpy.ops.object.mode_set(mode="OBJECT")
-    mesa.data.materials.append(B.mat_pbr_folder("Madera", tex, scale=5.0))
-else:
+    mesa.data.materials.append(B.mat_pbr_folder("Superficie", tex, scale=float(CFG.get("escala_superficie", 5.0))))
+elif SUP == "tex_madera":
     mesa.data.materials.append(B.mat_wood_procedural("Madera"))
+else:
+    mesa.data.materials.append(B.mat_principled("Superficie", (0.05, 0.05, 0.055), rough=0.7, bump=(40, 0.15)))
 cobre = B.mat_principled("Cobre", (0.93, 0.56, 0.38), rough=0.28, metal=1.0, bump=(900, 0.04))
 oro = B.mat_principled("Oro", (0.95, 0.70, 0.22), rough=0.22, metal=1.0, bump=(900, 0.03))
 letra = B.mat_principled("Letra", (0.78, 0.75, 0.70), rough=0.5)
