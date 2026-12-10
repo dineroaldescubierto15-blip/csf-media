@@ -1,0 +1,286 @@
+{
+ "slug": "csf-86_reel-bitcoin-halving-mitad-2028",
+ "music_seed": 86,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "assets": [
+  {
+   "id": "moneda",
+   "de": "unsplash",
+   "q": "bitcoin coin gold dark",
+   "orient": "portrait"
+  },
+  {
+   "id": "mineria",
+   "de": "unsplash",
+   "q": "bitcoin mining rig",
+   "orient": "portrait"
+  }
+ ],
+ "plan": {
+  "formato": "Explicado / curiosidad de bitcoin (lunes y jueves) con el ARCO MODERNO: dato que choca (50 → 3,125) + gráfico de la caída por etapas + bucle (cuándo es el próximo).",
+  "idea": "El halving: en 2009 se creaban 50 BTC por bloque (cada ~10 min); cada 210.000 bloques (~4 años) se parte por la mitad: 25 (2012), 12,5 (2016), 6,25 (2020), 3,125 (abril 2024). Ya hay ~20,1 M de 21 M. Próximo: bloque 1.050.000, hacia abril de 2028 (~70.000 bloques). Sin precio ni predicción.",
+  "por_que_se_comparte": "Curiosidad con números claros (de 50 a 3,125) que casi nadie conoce; ángulo de historia/curiosidad (el que mejor funciona en bitcoin: pizzas 35 %, monedas de 2009 38 %); nada de precio ni de 'compra'.",
+  "palabra_clave": "Bitcoin halving",
+  "ganchos": [
+   "En dos mil nueve nacían cincuenta bitcoins cada diez minutos. Hoy, tres coma ciento veinticinco. (5, 5, 4, 5)",
+   "Cada cuatro años, bitcoin se parte por la mitad. Y nadie lo decide. (4, 4, 4, 3)",
+   "Los mineros de bitcoin cobran dieciséis veces menos que en dos mil nueve. (4, 4, 3, 4)"
+  ],
+  "gancho": "En dos mil nueve nacían cincuenta bitcoins cada diez minutos. Hoy, tres coma ciento veinticinco.",
+  "bucle": "Escena 2 promete 'Al final, cuándo llega el próximo recorte'; se paga en la 7 (hacia abril de 2028).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: de 50 a 3,125 bitcoins nuevos cada 10 min (foto de moneda)."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: nadie lo decidió, está en el código (slam). Bucle abierto."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Se llama halving: cada 4 años, ÷ 2 (foto de minería)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "La escalera: 50, 25, 12,5, 6,25 (barras que salen al decirlas)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Desde abril de 2024, 3,125 (punch)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Giro: ya hay 20,1 M de 21 M (barra al 95,8 %, escena clara)."
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "Se paga el bucle: próximo halving hacia abril de 2028."
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Envíaselo a quien no sabe qué es el halving."
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (enumerar cifras) es la más baja: cada cifra sale como barra justo al decirla; escena 6 cambia a fondo claro con barra que crece.",
+  "re_ganchos": [
+   "~5 s: 'Y nadie lo decidió'",
+   "~10 s: 'Se llama halving'",
+   "~18 s: 'Y desde abril de 2024'",
+   "~25 s: '¿El próximo halving?'"
+  ],
+  "recompensa": "Saber qué es el halving, por qué bitcoin tiene un máximo y cuándo toca el próximo recorte (sin predicción de precio).",
+  "cta": "Envíaselo a quien no sabe qué es el halving.",
+  "skills": "gsap/hyperframes (slam, punch, stamp, type, wheel, grow), dataviz (barras con las recompensas reales, con textos exactos 'vals' añadidos hoy a data-chart), assets (2 fotos de Unsplash: moneda y minería), earshot (escucha).",
+  "visual": "Foto real a toda pantalla (moneda y minería) + gráfico de barras + escena clara",
+  "claridad": "Halving se explica en la misma frase ('los mineros cobran la mitad por bloque'); 'bloque' sale con su ritmo ('cada 10 min') en la portada; cifras exactas en pantalla; aviso de que no predice el precio.",
+  "fuentes": [
+   "bitref.com/halving (fechas y recompensas, consultado 10/12/2026)",
+   "Datawallet, cuenta atrás del halving: bloque 979.436, 70.564 bloques, abril de 2028 (09/12/2026)",
+   "CoinMarketCap: 20,11 M BTC en circulación (10/12/2026)"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "De 50 a 3,125 bitcoins nuevos cada 10 min",
+    "clave": "3,125",
+    "visual": "foto de moneda de bitcoin + 2009: 50 / HOY: 3,125",
+    "texto_pantalla": "BITCOINS NUEVOS · CADA 10 MIN / 2009 50 / HOY 3,125",
+    "cambios": [
+     "0,0 s todo visible (portada)",
+     "zoom de la foto",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Nadie lo decide: está en el código",
+    "clave": "nadie",
+    "visual": "slam 'nadie lo decidió' + icono de código + chip que se escribe + chip del bucle",
+    "texto_pantalla": "nadie lo decidió / está en el código / AL FINAL: EL PRÓXIMO RECORTE",
+    "cambios": [
+     "0,0 s slam",
+     "1,3 s icono",
+     "1,6 s se escribe",
+     "2,5 s chip",
+     "3,6 s icono calendario"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "Qué es el halving",
+    "clave": "HALVING",
+    "visual": "foto de minería + HALVING + pico + ÷ 2",
+    "texto_pantalla": "HALVING / CADA 4 AÑOS · 210.000 BLOQUES / ÷ 2 lo que cobran por bloque",
+    "cambios": [
+     "0,1 s HALVING",
+     "1,0 s chip",
+     "2,1 s pico",
+     "3,1 s ÷ 2",
+     "3,4 s texto"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "La escalera de recompensas",
+    "clave": "50",
+    "visual": "barras que salen al decir cada cifra",
+    "texto_pantalla": "BITCOINS POR BLOQUE / 50 · 25 · 12,5 · 6,25",
+    "cambios": [
+     "0,0 s chip",
+     "0,05 s barra 50",
+     "0,8 s barra 25",
+     "1,55 s barra 12,5",
+     "2,3 s barra 6,25"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Hoy: 3,125",
+    "clave": "3,125",
+    "visual": "logo de bitcoin + punch 3,125",
+    "texto_pantalla": "DESDE ABRIL DE 2024 / 3,125 bitcoins por bloque",
+    "cambios": [
+     "0,0 s logo",
+     "0,4 s chip",
+     "1,6 s punch",
+     "2,2 s texto"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Ya hay 20 millones de 21",
+    "clave": "20",
+    "visual": "escena clara: rodillo 20,1 M + barra al 95,8 % + chip máximo 21",
+    "texto_pantalla": "20,1 M bitcoins ya creados / MÁXIMO: 21 MILLONES",
+    "cambios": [
+     "0,4 s fuente",
+     "0,6 s rodillo",
+     "1,2 s texto",
+     "1,6 s barra",
+     "3,2 s chip 21"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Próximo halving",
+    "clave": "2028",
+    "visual": "icono calendario + abril 2028 + chip de bloques",
+    "texto_pantalla": "EL PRÓXIMO HALVING / abril 2028 / ≈ 70.000 BLOQUES",
+    "cambios": [
+     "0,0 s chip",
+     "0,9 s icono",
+     "1,3 s abril 2028",
+     "3,1 s bloques"
+    ]
+   },
+   {
+    "escena": 8,
+    "idea": "CTA de envío",
+    "clave": "envíaselo",
+    "visual": "icono enviar + texto + chip",
+    "texto_pantalla": "envíaselo a quien no sabe qué es",
+    "cambios": [
+     "0,0 s icono",
+     "0,2 s texto",
+     "0,8 s chip"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "En dos mil nueve nacían cincuenta bitcoins cada diez minutos. Hoy, tres coma ciento veinticinco.",
+   "texto": "En 2009 nacían 50 bitcoins cada 10 minutos. Hoy, 3,125.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div data-photo='{\"src\": \"assets/moneda.jpg\", \"credito\": \"auto\", \"h\": 1180, \"pos\": \"50% 50%\", \"a\": \"zoom\", \"in\": 0.0}'></div><div class=\"col center\" style=\"position:absolute;left:90px;right:90px;top:300px;gap:10px\"><div class=\"row\" style=\"gap:16px;align-items:center\"><i data-icon=\"si:bitcoin\" data-size=\"70\" class=\"g\"></i><div class=\"tag g\" style=\"font-size:38px\">BITCOINS NUEVOS · CADA 10 MIN</div></div><div class=\"row\" style=\"gap:30px;align-items:baseline\"><div class=\"tag\" style=\"font-size:40px\">2009</div><div class=\"big2\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">50</div></div><div class=\"row\" style=\"gap:30px;align-items:baseline\"><div class=\"tag g\" style=\"font-size:40px\">HOY</div><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">3,125</div></div></div>"
+  },
+  {
+   "voz": "Y nadie lo decidió. Está en el código. Al final, cuándo llega el próximo recorte.",
+   "texto": "Y nadie lo decidió. Está en el código. Al final, cuándo llega el próximo recorte.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"bgword\">CÓDIGO</div><div class=\"col center\" style=\"gap:26px\"><div data-in=\"0\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><h1 class=\"condensed\" style=\"font-size:150px\">nadie<br><span class=\"g\">lo decidió</span></h1></div><i data-icon=\"lucide:code-xml\" data-size=\"150\" class=\"w\" data-in=\"1.3\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"tag\" data-in=\"1.5\" data-a=\"left\" style=\"font-size:44px\"><span data-in=\"1.6\" data-a=\"type\" data-sfx=\"type\">está en el código</span></div><div class=\"tag g\" data-in=\"2.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: EL PRÓXIMO RECORTE</div><i data-icon=\"lucide:calendar-clock\" data-size=\"100\" class=\"g\" data-in=\"3.6\" data-a=\"pop\"></i></div>"
+  },
+  {
+   "voz": "Se llama jálvin. Cada cuatro años, los mineros cobran la mitad por bloque.",
+   "texto": "Se llama halving. Cada 4 años, los mineros cobran la mitad por bloque.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-photo='{\"src\": \"assets/mineria.jpg\", \"credito\": \"auto\", \"h\": 1180, \"pos\": \"50% 50%\", \"a\": \"zoom\", \"in\": 0.0}'></div><div class=\"col center\" style=\"position:absolute;left:90px;right:90px;top:300px;gap:20px\"><h1 class=\"condensed g\" data-in=\"0.1\" data-a=\"up\" style=\"font-size:150px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">HALVING</h1><div class=\"tag\" data-in=\"1.0\" data-a=\"left\" style=\"font-size:42px\">CADA 4 AÑOS · 210.000 BLOQUES</div><div class=\"row\" style=\"gap:24px;align-items:center\"><i data-icon=\"lucide:pickaxe\" data-size=\"130\" class=\"w\" data-in=\"2.1\" data-a=\"pop\" data-sfx=\"pop\"></i><div data-in=\"3.1\" data-d=\"0.4\" data-a=\"stamp\" data-sfx=\"caja\"><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">÷ 2</div></div></div><h2 data-in=\"3.4\" data-a=\"up\" style=\"font-size:68px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">lo que cobran por bloque</h2></div>"
+  },
+  {
+   "voz": "Cincuenta. Veinticinco. Doce y medio. Seis coma veinticinco.",
+   "texto": "50. 25. 12,5. 6,25.",
+   "trans": "slide",
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-80px\"><div class=\"tag g\" data-in=\"0\" data-a=\"left\" style=\"font-size:42px\">BITCOINS POR BLOQUE</div><div data-chart='{\"type\": \"bar\", \"data\": [50, 25, 12.5, 6.25], \"vals\": [\"50\", \"25\", \"12,5\", \"6,25\"], \"labels\": [\"2009\", \"2012\", \"2016\", \"2020\"], \"unit\": \"\", \"in\": 0.05, \"d\": 3.0, \"mark\": -1, \"colors\": [\"#F5F5F2\", \"#B9B9B4\", \"#8A8A86\", \"#5E5E5A\"], \"sfx\": \"riser\", \"w\": 860, \"h\": 620}'></div><div class=\"row\" style=\"gap:24px;align-items:center\"><i data-icon=\"si:bitcoin\" data-size=\"80\" class=\"g\" data-in=\"1.6\" data-a=\"pop\"></i><h2 data-in=\"1.7\" data-a=\"up\" style=\"font-size:64px;margin:0\">cada vez, la mitad</h2></div><div class=\"tag g\" data-in=\"3.0\" data-a=\"stamp\" style=\"font-size:42px\">÷ 2 · ÷ 2 · ÷ 2</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Recompensa por bloque tras cada halving: 28/11/2012, 09/07/2016, 11/05/2020 y 20/04/2024 (bitref.com, consultado el 10/12/2026).</div>"
+  },
+  {
+   "voz": "Y desde abril de dos mil veinticuatro, tres coma ciento veinticinco.",
+   "texto": "Y desde abril de 2024, 3,125.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div class=\"bgword\">÷2</div><div class=\"col center\" style=\"gap:24px\"><i data-icon=\"si:bitcoin\" data-size=\"150\" class=\"g\" data-in=\"0\" data-a=\"spin\" data-sfx=\"coin\"></i><div class=\"tag\" data-in=\"0.4\" data-a=\"left\" style=\"font-size:44px\">DESDE ABRIL DE 2024</div><i data-icon=\"lucide:arrow-down\" data-size=\"90\" class=\"m\" data-in=\"1.3\" data-a=\"up\"></i><div data-in=\"2.1\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:260px;white-space:nowrap\">3,125</div></div><h2 data-in=\"2.6\" data-a=\"up\" style=\"font-size:70px\">bitcoins por bloque</h2></div>"
+  },
+  {
+   "voz": "Ya hay más de veinte millones de bitcoins. El máximo, veintiún millones.",
+   "texto": "Ya hay más de 20 millones de bitcoins. El máximo, 21 millones.",
+   "trans": "zoom",
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"big2\" data-in=\"0.5\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"20.1\" data-dec=\"1\" data-suf=\" M\" data-sfx=\"caja\" style=\"font-size:220px;white-space:nowrap;color:#0A0A0A\"></div><h2 data-in=\"1.2\" data-a=\"up\" style=\"font-size:68px;color:#0A0A0A\">bitcoins ya creados</h2><div style=\"width:840px;height:46px;border-radius:23px;background:#CFCFCA;overflow:hidden\"><div data-in=\"1.6\" data-d=\"1.2\" data-a=\"grow\" style=\"width:95.8%;height:100%;background:#0A0A0A;border-radius:23px;transform-origin:left center\"></div></div><div class=\"tag\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F4C542;font-size:46px\">MÁXIMO: 21 MILLONES</div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\" style=\"color:#5A5A56\">≈ 20,12 millones a 10/12/2026 (bloque ~979.500): el 95,8 % del máximo. Cálculo propio con las recompensas de cada etapa; CoinMarketCap: 20,11 M.</div></div>"
+  },
+  {
+   "voz": "¿El próximo jálvin? Hacia abril de dos mil veintiocho. Faltan unos setenta mil bloques.",
+   "texto": "¿El próximo halving? Hacia abril de 2028. Faltan unos 70.000 bloques.",
+   "trans": "slide",
+   "html": "<div class=\"col center\" style=\"gap:24px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">EL PRÓXIMO HALVING</div><i data-icon=\"lucide:calendar-clock\" data-size=\"150\" class=\"w\" data-in=\"0.9\" data-a=\"pop\"></i><div class=\"big2 g\" data-in=\"1.3\" data-a=\"up\" style=\"font-size:170px;white-space:nowrap\">abril 2028</div><div class=\"tag\" data-in=\"3.1\" data-a=\"left\" style=\"font-size:46px\">≈ 70.000 BLOQUES · 1,5625 ₿</div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Fecha estimada (bloque 1.050.000; Datawallet, 09/12/2026). Un halving no garantiza que el precio suba: no es una recomendación.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien no sabe qué es el jálvin.",
+   "texto": "Envíaselo a quien no sabe qué es el halving.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px\"><i data-icon=\"lucide:send\" data-size=\"150\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h1 class=\"condensed\" data-in=\"0.2\" data-a=\"up\" style=\"font-size:100px\">envíaselo a quien<br><span class=\"g\">no sabe qué es</span></h1><div class=\"tag\" data-in=\"0.8\" data-a=\"stamp\" style=\"font-size:40px\">HALVING · 50 → 3,125</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero. Bitcoin es muy volátil: puedes perder todo lo invertido.</div>"
+  }
+ ]
+}

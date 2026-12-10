@@ -12,7 +12,8 @@ Componentes (dentro del "html" de una escena):
       Color: clase .g (dorado), .w (blanco), .m (gris) o style="color:...".
   <div data-chart='{"type":"line","data":[...],"labels":["ene","jun","nov"],"unit":" $","in":0.3,"d":1.6,
                     "mark":-1,"sfx":"riser"}'></div>     -> gráfico SVG con datos reales (line | bar).
-      bar: "labels" una por barra; "colors" opcional; "mark": índice destacado en dorado.
+      bar: "labels" una por barra; "colors" opcional; "mark": índice destacado en dorado; "vals": textos de las cifras
+           encima de cada barra (p. ej. ["12,5", "6,25"]) en lugar del formato con "dec".
   <div data-news='{"medio":"Expansión","fecha":"21/11/2026","titular":"El BCE **sube** los tipos","in":0.2}'></div>
       -> tarjeta de titular (texto citado, sin logos del medio). **palabra** = subrayado dorado animado.
   <div data-photo='{"src":"assets/jensen.jpg","credito":"auto","h":760,"in":0.1}'></div>
@@ -287,7 +288,7 @@ def _chart(cfg):
             c = (colors[i] if colors else ("#F4C542" if mark is None or (mark % n) == i else "#5E5E5A"))
             st = t0 + i * (d / max(1, n))
             out.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{bw:.0f}" height="{h:.0f}" rx="10" fill="{c}" data-in="{st:.2f}" data-d="0.55" data-a="growy"{sf if i == 0 else ""}/>')
-            out.append(f'<text x="{x+bw/2:.0f}" y="{y-16:.0f}" fill="#F5F5F2" font-size="38" font-weight="800" text-anchor="middle" data-in="{st+0.35:.2f}" data-a="fade">{_fmt(v, dec)}{_html.escape(unit)}</text>')
+            out.append(f'<text x="{x+bw/2:.0f}" y="{y-16:.0f}" fill="#F5F5F2" font-size="38" font-weight="800" text-anchor="middle" data-in="{st+0.35:.2f}" data-a="fade">{_html.escape(str(cfg["vals"][i])) if cfg.get("vals") else _fmt(v, dec)}{_html.escape(unit)}</text>')
             if i < len(labels):
                 out.append(f'<text x="{x+bw/2:.0f}" y="{Hd-14}" fill="#CFCFCA" font-size="28" text-anchor="middle">{_html.escape(str(labels[i]))}</text>')
         return f'<svg viewBox="0 0 {Wd} {Hd}" width="{Wd}" style="overflow:visible">{"".join(out)}</svg>'
