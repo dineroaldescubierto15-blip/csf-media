@@ -108,13 +108,13 @@
     "idea": "Nadie lo decide: está en el código",
     "clave": "nadie",
     "visual": "slam 'nadie lo decidió' + icono de código + chip que se escribe + chip del bucle",
-    "texto_pantalla": "nadie lo decidió / está en el código / AL FINAL: EL PRÓXIMO RECORTE",
+    "texto_pantalla": "nadie lo decide / está en el código / AL FINAL: EL PRÓXIMO RECORTE",
     "cambios": [
      "0,0 s slam",
-     "1,3 s icono",
-     "1,6 s se escribe",
-     "2,5 s chip",
-     "3,6 s icono calendario"
+     "0,9 s icono",
+     "1,1 s se escribe",
+     "2,2 s chip",
+     "3,0 s icono calendario"
     ]
    },
    {
@@ -182,7 +182,7 @@
      "0,0 s chip",
      "0,9 s icono",
      "1,3 s abril 2028",
-     "3,1 s bloques"
+     "2,4 s bloques"
     ]
    },
    {
@@ -210,11 +210,11 @@
      "v": 0.9
     }
    ],
-   "html": "<div data-photo='{\"src\": \"assets/moneda.jpg\", \"credito\": \"auto\", \"h\": 1180, \"pos\": \"50% 50%\", \"a\": \"zoom\", \"in\": 0.0}'></div><div class=\"col center\" style=\"position:absolute;left:90px;right:90px;top:300px;gap:10px\"><div class=\"row\" style=\"gap:16px;align-items:center\"><i data-icon=\"si:bitcoin\" data-size=\"70\" class=\"g\"></i><div class=\"tag g\" style=\"font-size:38px\">BITCOINS NUEVOS · CADA 10 MIN</div></div><div class=\"row\" style=\"gap:30px;align-items:baseline\"><div class=\"tag\" style=\"font-size:40px\">2009</div><div class=\"big2\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">50</div></div><div class=\"row\" style=\"gap:30px;align-items:baseline\"><div class=\"tag g\" style=\"font-size:40px\">HOY</div><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">3,125</div></div></div>"
+   "html": "<div data-photo='{\"src\": \"assets/moneda.jpg\", \"credito\": \"auto\", \"h\": 1180, \"pos\": \"50% 50%\", \"a\": \"zoom\", \"in\": 0.0}'></div><div style=\"position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.75) 100%)\"></div><div class=\"col center\" style=\"position:absolute;left:90px;right:90px;top:300px;gap:10px\"><div class=\"row\" style=\"gap:16px;align-items:center\"><i data-icon=\"si:bitcoin\" data-size=\"70\" class=\"g\"></i><div class=\"tag g\" style=\"font-size:38px\">BITCOINS NUEVOS · CADA 10 MIN</div></div><div class=\"row\" style=\"gap:30px;align-items:baseline\"><div class=\"tag\" style=\"font-size:40px\">2009</div><div class=\"big2\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">50</div></div><div class=\"row\" style=\"gap:30px;align-items:baseline\"><div class=\"tag g\" style=\"font-size:40px\">HOY</div><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">3,125</div></div></div>"
   },
   {
-   "voz": "Y nadie lo decidió. Está en el código. Al final, cuándo llega el próximo recorte.",
-   "texto": "Y nadie lo decidió. Está en el código. Al final, cuándo llega el próximo recorte.",
+   "voz": "Nadie lo decide: está en el código. Al final, el próximo recorte.",
+   "texto": "Nadie lo decide: está en el código. Al final, el próximo recorte.",
    "trans": "cut",
    "sfx": [
     {
@@ -223,11 +223,11 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"bgword\">CÓDIGO</div><div class=\"col center\" style=\"gap:26px\"><div data-in=\"0\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><h1 class=\"condensed\" style=\"font-size:150px\">nadie<br><span class=\"g\">lo decidió</span></h1></div><i data-icon=\"lucide:code-xml\" data-size=\"150\" class=\"w\" data-in=\"1.3\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"tag\" data-in=\"1.5\" data-a=\"left\" style=\"font-size:44px\"><span data-in=\"1.6\" data-a=\"type\" data-sfx=\"type\">está en el código</span></div><div class=\"tag g\" data-in=\"2.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: EL PRÓXIMO RECORTE</div><i data-icon=\"lucide:calendar-clock\" data-size=\"100\" class=\"g\" data-in=\"3.6\" data-a=\"pop\"></i></div>"
+   "html": "<div class=\"bgword\">CÓDIGO</div><div class=\"col center\" style=\"gap:26px\"><div data-in=\"0\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><h1 class=\"condensed\" style=\"font-size:150px\">nadie<br><span class=\"g\">lo decide</span></h1></div><i data-icon=\"lucide:code-xml\" data-size=\"150\" class=\"w\" data-in=\"0.9\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"tag\" data-in=\"1.0\" data-a=\"left\" style=\"font-size:44px\"><span data-in=\"1.1\" data-a=\"type\" data-sfx=\"type\">está en el código</span></div><div class=\"tag g\" data-in=\"2.2\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: EL PRÓXIMO RECORTE</div><i data-icon=\"lucide:calendar-clock\" data-size=\"100\" class=\"g\" data-in=\"3.0\" data-a=\"pop\"></i></div>"
   },
   {
-   "voz": "Se llama jálvin. Cada cuatro años, los mineros cobran la mitad por bloque.",
-   "texto": "Se llama halving. Cada 4 años, los mineros cobran la mitad por bloque.",
+   "voz": "Se llama jálvin. Cada cuatro años, los mineros cobran la mitad.",
+   "texto": "Se llama halving. Cada 4 años, los mineros cobran la mitad.",
    "trans": "whip",
    "sfx": [
     {
@@ -236,7 +236,7 @@
      "v": 0.6
     }
    ],
-   "html": "<div data-photo='{\"src\": \"assets/mineria.jpg\", \"credito\": \"auto\", \"h\": 1180, \"pos\": \"50% 50%\", \"a\": \"zoom\", \"in\": 0.0}'></div><div class=\"col center\" style=\"position:absolute;left:90px;right:90px;top:300px;gap:20px\"><h1 class=\"condensed g\" data-in=\"0.1\" data-a=\"up\" style=\"font-size:150px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">HALVING</h1><div class=\"tag\" data-in=\"1.0\" data-a=\"left\" style=\"font-size:42px\">CADA 4 AÑOS · 210.000 BLOQUES</div><div class=\"row\" style=\"gap:24px;align-items:center\"><i data-icon=\"lucide:pickaxe\" data-size=\"130\" class=\"w\" data-in=\"2.1\" data-a=\"pop\" data-sfx=\"pop\"></i><div data-in=\"3.1\" data-d=\"0.4\" data-a=\"stamp\" data-sfx=\"caja\"><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">÷ 2</div></div></div><h2 data-in=\"3.4\" data-a=\"up\" style=\"font-size:68px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">lo que cobran por bloque</h2></div>"
+   "html": "<div data-photo='{\"src\": \"assets/mineria.jpg\", \"credito\": \"auto\", \"h\": 1180, \"pos\": \"50% 50%\", \"a\": \"zoom\", \"in\": 0.0}'></div><div style=\"position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.75) 100%)\"></div><div class=\"col center\" style=\"position:absolute;left:90px;right:90px;top:300px;gap:20px\"><h1 class=\"condensed g\" data-in=\"0.1\" data-a=\"up\" style=\"font-size:150px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">HALVING</h1><div class=\"tag\" data-in=\"1.0\" data-a=\"left\" style=\"font-size:42px\">CADA 4 AÑOS · 210.000 BLOQUES</div><div class=\"row\" style=\"gap:24px;align-items:center\"><i data-icon=\"lucide:pickaxe\" data-size=\"130\" class=\"w\" data-in=\"2.1\" data-a=\"pop\" data-sfx=\"pop\"></i><div data-in=\"3.1\" data-d=\"0.4\" data-a=\"stamp\" data-sfx=\"caja\"><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.8)\">÷ 2</div></div></div><h2 data-in=\"3.4\" data-a=\"up\" style=\"font-size:68px;text-shadow:0 10px 60px rgba(0,0,0,.8)\">lo que cobran por bloque</h2></div>"
   },
   {
    "voz": "Cincuenta. Veinticinco. Doce y medio. Seis coma veinticinco.",
@@ -264,10 +264,10 @@
    "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"big2\" data-in=\"0.5\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"20.1\" data-dec=\"1\" data-suf=\" M\" data-sfx=\"caja\" style=\"font-size:220px;white-space:nowrap;color:#0A0A0A\"></div><h2 data-in=\"1.2\" data-a=\"up\" style=\"font-size:68px;color:#0A0A0A\">bitcoins ya creados</h2><div style=\"width:840px;height:46px;border-radius:23px;background:#CFCFCA;overflow:hidden\"><div data-in=\"1.6\" data-d=\"1.2\" data-a=\"grow\" style=\"width:95.8%;height:100%;background:#0A0A0A;border-radius:23px;transform-origin:left center\"></div></div><div class=\"tag\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F4C542;font-size:46px\">MÁXIMO: 21 MILLONES</div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\" style=\"color:#5A5A56\">≈ 20,12 millones a 10/12/2026 (bloque ~979.500): el 95,8 % del máximo. Cálculo propio con las recompensas de cada etapa; CoinMarketCap: 20,11 M.</div></div>"
   },
   {
-   "voz": "¿El próximo jálvin? Hacia abril de dos mil veintiocho. Faltan unos setenta mil bloques.",
-   "texto": "¿El próximo halving? Hacia abril de 2028. Faltan unos 70.000 bloques.",
+   "voz": "¿El próximo jálvin? Hacia abril de dos mil veintiocho.",
+   "texto": "¿El próximo halving? Hacia abril de 2028.",
    "trans": "slide",
-   "html": "<div class=\"col center\" style=\"gap:24px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">EL PRÓXIMO HALVING</div><i data-icon=\"lucide:calendar-clock\" data-size=\"150\" class=\"w\" data-in=\"0.9\" data-a=\"pop\"></i><div class=\"big2 g\" data-in=\"1.3\" data-a=\"up\" style=\"font-size:170px;white-space:nowrap\">abril 2028</div><div class=\"tag\" data-in=\"3.1\" data-a=\"left\" style=\"font-size:46px\">≈ 70.000 BLOQUES · 1,5625 ₿</div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Fecha estimada (bloque 1.050.000; Datawallet, 09/12/2026). Un halving no garantiza que el precio suba: no es una recomendación.</div></div>"
+   "html": "<div class=\"col center\" style=\"gap:24px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">EL PRÓXIMO HALVING</div><i data-icon=\"lucide:calendar-clock\" data-size=\"150\" class=\"w\" data-in=\"0.9\" data-a=\"pop\"></i><div class=\"big2 g\" data-in=\"1.3\" data-a=\"up\" style=\"font-size:170px;white-space:nowrap\">abril 2028</div><div class=\"tag\" data-in=\"2.4\" data-a=\"left\" style=\"font-size:46px\">≈ 70.000 BLOQUES · 1,5625 ₿</div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Fecha estimada (bloque 1.050.000; Datawallet, 09/12/2026). Un halving no garantiza que el precio suba: no es una recomendación.</div></div>"
   },
   {
    "voz": "Envíaselo a quien no sabe qué es el jálvin.",
