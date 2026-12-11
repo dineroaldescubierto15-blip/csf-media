@@ -51,15 +51,21 @@ def norm(s):
 def caption_key(s):
     return re.sub(r"[^\w]+", " ", (s or "").lower()).strip()[:80]
 
-def slug_por_caption():
+def slug_por_caption(preferidos=()):
+    """caption (primeros 80 caracteres) → slug. Si dos Reels empiezan igual (p. ej. csf-82 y csf-83, o csf-78 y csf-84,
+    rehechos con la plantilla), gana el que está en respuestas/claves.json: si no, el Reel con plantilla se quedaba sin
+    respuestas (fallo visto el 11-12-2026)."""
     m = {}
-    for pj in ROOT.glob("posts/*/post.json"):
+    for pj in sorted(ROOT.glob("posts/*/post.json")):
         try:
             d = json.loads(pj.read_text(encoding="utf-8"))
         except Exception:
             continue
         if d.get("caption"):
-            m[caption_key(d["caption"])] = pj.parent.name
+            k = caption_key(d["caption"])
+            if k in m and m[k] in preferidos and pj.parent.name not in preferidos:
+                continue
+            m[k] = pj.parent.name
     return m
 
 def contiene(texto, palabra):
@@ -102,7 +108,7 @@ def main():
     me_id, me_user = yo["id"], yo.get("username")
     print(f"API: {BASE.split('/')[2]}")
     desde = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)
-    caps = slug_por_caption()
+    caps = slug_por_caption(set(claves["reels"]))
     media, url, params = [], f"{me_id}/media", {"fields": "id,caption,timestamp,media_product_type", "limit": 50}
     while True:
         d = call("GET", url, params, tok)
