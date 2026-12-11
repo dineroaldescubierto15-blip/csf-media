@@ -1,0 +1,272 @@
+{
+ "slug": "csf-88_reel-reto-billetes-5-euros-780",
+ "music_seed": 88,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "escenas3d": {
+  "script": "generator/escenas3d/csf-88_reel-reto-billetes-5-euros-780.py",
+  "tomas": {
+   "caja": 150,
+   "caida": 120
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "trozo": 30,
+  "polyhaven": {
+   "hdri": [
+    "studio_small_09",
+    "brown_photostudio_02",
+    "photo_studio_loft_hall"
+   ],
+   "tex_hormigon": [
+    "concrete_floor_02",
+    "concrete_floor_worn_001",
+    "rough_concrete"
+   ]
+  }
+ },
+ "plan": {
+  "formato": "Retos de ahorro 2027 (serie, para seguidores) con el ARCO MODERNO. Haz la cuenta + truco final + plantilla gratis (palabra BILLETES).",
+  "idea": "Reto de los billetes de 5 €: cada billete de 5 € que te llegue no se gasta y va a una caja. Con 3 a la semana: 3 × 52 = 156 billetes = 780 €. Truco sin efectivo: 3 transferencias de 5 € a la semana.",
+  "por_que_se_comparte": "Reto clásico y conocido (se busca), ganancia en positivo, de poco a mucho, objeto físico (la caja de billetes), se empieza el 1 de enero y se propone a alguien; plantilla gratis por comentario.",
+  "palabra_clave": "Reto de ahorro 2027",
+  "palabra_reto": "BILLETES",
+  "ganchos": [
+   "Treinta y uno de diciembre. Abres la caja: setecientos ochenta euros. (5, 5, 5, 5)",
+   "Ningún billete de cinco se gasta. Y acabas el año con setecientos ochenta. (4, 4, 5, 4)",
+   "El reto de ahorro más fácil de 2027. (3, 3, 4, 2)"
+  ],
+  "gancho": "Treinta y uno de diciembre. Abres la caja: setecientos ochenta euros.",
+  "bucle": "Escena 2 promete la plantilla al final; el truco llega en la 6 y la plantilla en el cierre (Comenta BILLETES). La caja del final enlaza con 'Abres la caja' del principio.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: 31 de diciembre, 780 € en la caja (toma 3D)."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: todo en billetes de 5 (slam). Bucle abierto: plantilla al final."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La regla: no se gasta, va a la caja (billetes que caen en 3D)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "¿Cuántos? Tres a la semana (iconos + rodillo)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "La cuenta: 156 billetes = 780 € (punch + barras)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Truco sin efectivo (escena clara)."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Comenta BILLETES: plantilla gratis por privado."
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (pregunta corta): tres billetes que aparecen uno a uno y rodillo; escena 3 lleva la toma 3D de la caída.",
+  "re_ganchos": [
+   "~4 s: 'Y todo en billetes de cinco'",
+   "~10 s: '¿Cuántos te llegan?'",
+   "~13 s: 'Haz la cuenta'",
+   "~18 s: '¿Pagas todo con el móvil?'"
+  ],
+  "recompensa": "La cuenta exacta (156 billetes, 780 €) y el truco para hacerlo sin efectivo.",
+  "cta": "Comenta BILLETES y te llega la plantilla gratis (caption: guardar para el 1 de enero y seguir la serie).",
+  "skills": "Blender (escena propia: caja metálica y billetes estilizados sobre hormigón; blender-lighting-lookdev key/fill/rim, blender-animation para la caída con easing, blender-rendering AgX), polyhaven (HDRI de estudio + hormigón), gsap/hyperframes (type, wheel, slam, punch, stamp), dataviz (barras del acumulado), earshot (escucha).",
+  "visual": "3D objeto a medida: caja metálica con billetes de 5 € sobre hormigón (superficie nueva) + iconos + gráfico de barras + escena clara",
+  "claridad": "Una sola idea (cada billete de 5 € que te llega, a la caja). El supuesto (3 a la semana) se dice y se escribe como ejemplo; la cuenta está en pantalla. Billetes 3D estilizados, sin imitar el diseño real.",
+  "fuentes": [
+   "Cálculo propio con Python: 3 × 52 = 156 billetes; 156 × 5 € = 780 €; acumulado por trimestres 195/390/585/780 €"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "El resultado a final de año",
+    "clave": "780",
+    "visual": "toma 3D: caja metálica llena de billetes de 5 €",
+    "texto_pantalla": "RETOS DE AHORRO 2027 · N.º 7 / 31 DE DICIEMBRE / 780 € / en la caja",
+    "cambios": [
+     "0,0 s todo visible (portada)",
+     "vídeo 3D en movimiento",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Contraste: todo en billetes de 5",
+    "clave": "5",
+    "visual": "icono billete + 'billetes de 5 €' con slam + chip de la plantilla",
+    "texto_pantalla": "todo en / billetes de 5 € / AL FINAL: PLANTILLA GRATIS",
+    "cambios": [
+     "0,0 s icono",
+     "0,2 s 'todo en'",
+     "0,7 s slam",
+     "2,0 s chip plantilla",
+     "2,8 s icono archivo"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "La regla del reto",
+    "clave": "no se gasta",
+    "visual": "toma 3D: billetes que caen en la caja + chips que se escriben",
+    "texto_pantalla": "LA REGLA / cada billete de 5 € / NO SE GASTA / VA A LA CAJA",
+    "cambios": [
+     "0,0 s chip",
+     "0,4 s título",
+     "2,0 s NO SE GASTA",
+     "3,0 s VA A LA CAJA"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Cuántos billetes a la semana",
+    "clave": "3",
+    "visual": "3 iconos de billete que aparecen + 3 en rodillo",
+    "texto_pantalla": "¿cuántos te llegan? / 3 / a la semana",
+    "cambios": [
+     "0,0 s pregunta",
+     "1,2 s billete",
+     "1,5 s billete + 3",
+     "1,8 s billete",
+     "2,0 s 'a la semana'"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "La cuenta del año",
+    "clave": "780",
+    "visual": "chips de la cuenta + 780 € con punch + barras del acumulado por trimestre",
+    "texto_pantalla": "3 × 52 semanas / = 156 billetes / 780 € / en un año",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s gráfico",
+     "0,9 s 156 billetes",
+     "2,6 s 780 € punch",
+     "3,4 s 'en un año'"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "El truco sin efectivo",
+    "clave": "3 × 5 €",
+    "visual": "escena clara: icono móvil + 3 × 5 € + chips",
+    "texto_pantalla": "EL TRUCO / 3 × 5 € / A LA SEMANA / MISMO RESULTADO",
+    "cambios": [
+     "0,0 s chip",
+     "0,6 s icono",
+     "1,6 s 3 × 5 €",
+     "2,9 s a la semana",
+     "3,9 s mismo resultado"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Plantilla gratis",
+    "clave": "BILLETES",
+    "visual": "tabla del reto en miniatura + chip COMENTA «BILLETES»",
+    "texto_pantalla": "COMENTA «BILLETES» / plantilla gratis por mensaje privado",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s tabla",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Treinta y uno de diciembre. Abres la caja: setecientos ochenta euros.",
+   "texto": "31 de diciembre. Abres la caja: 780 euros.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"3d/caja.mp4\", \"dim\": 0.55, \"velocidad\": 0.9}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-260px\"><div class=\"tag g\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 7</div><div class=\"tag\" style=\"font-size:40px\">31 DE DICIEMBRE</div><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.85)\">780 €</div><h1 class=\"condensed\" style=\"font-size:104px;text-shadow:0 10px 60px rgba(0,0,0,.85)\">en la caja</h1></div>"
+  },
+  {
+   "voz": "Y todo en billetes de cinco. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Y todo en billetes de 5. Al final, la plantilla gratis para hacerlo.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"bgword\">5 €</div><div class=\"col center\" style=\"gap:24px\"><i data-icon=\"lucide:banknote\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 data-in=\"0.2\" data-a=\"fade\" style=\"font-size:80px\">todo en</h2><div data-in=\"0.7\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap\">billetes de 5 €</div></div><div class=\"tag g\" data-in=\"2.0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: PLANTILLA GRATIS</div><i data-icon=\"lucide:file-check\" data-size=\"110\" class=\"g\" data-in=\"2.8\" data-a=\"pop\"></i></div>"
+  },
+  {
+   "voz": "La regla: cada billete de cinco que te den, no se gasta. Va a la caja.",
+   "texto": "La regla: cada billete de 5 que te den, no se gasta. Va a la caja.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"3d/caida.mp4\", \"dim\": 0.45}'></div><div class=\"col\" style=\"gap:22px;align-items:flex-start;margin-top:-520px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">LA REGLA</div><h1 class=\"condensed\" data-in=\"0.4\" data-a=\"left\" style=\"font-size:104px;text-shadow:0 10px 60px rgba(0,0,0,.85)\">cada billete<br><span class=\"g\">de 5 €</span></h1><div class=\"tag\" data-in=\"2.0\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"2.1\" data-a=\"type\" data-sfx=\"type\">NO SE GASTA</span></div><div class=\"tag g\" data-in=\"3.0\" data-d=\"0.25\" data-a=\"left\" data-sfx=\"caja\" style=\"font-size:46px\">VA A LA CAJA</div></div>"
+  },
+  {
+   "voz": "¿Cuántos te llegan? Pongamos tres a la semana.",
+   "texto": "¿Cuántos te llegan? Pongamos 3 a la semana.",
+   "trans": "zoom",
+   "html": "<div class=\"bgword\">SEMANA</div><div class=\"col center\" style=\"gap:26px\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px\">¿cuántos te llegan?</h2><div class=\"row\" style=\"gap:30px\"><i data-icon=\"lucide:banknote\" data-size=\"150\" class=\"g\" data-in=\"1.2\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:banknote\" data-size=\"150\" class=\"g\" data-in=\"1.5\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:banknote\" data-size=\"150\" class=\"g\" data-in=\"1.8\" data-a=\"pop\" data-sfx=\"pop\"></i></div><div class=\"big2 g\" data-in=\"1.5\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"3\" style=\"font-size:240px\"></div><h2 data-in=\"2.0\" data-a=\"up\" style=\"font-size:76px\">a la semana</h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo: 3 billetes de 5 € por semana. Depende de cuánto pagues en efectivo.</div>"
+  },
+  {
+   "voz": "Haz la cuenta: ciento cincuenta y seis billetes. Setecientos ochenta euros.",
+   "texto": "Haz la cuenta: 156 billetes. 780 euros.",
+   "trans": "slide",
+   "html": "<div class=\"col center\" style=\"gap:14px;margin-top:-40px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:44px\"><span data-in=\"0.3\" data-a=\"type\" data-sfx=\"type\">3 × 52 semanas</span></div><div class=\"tag g\" data-in=\"0.9\" data-a=\"left\" style=\"font-size:44px\">= 156 billetes</div><div data-in=\"2.6\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap\">780 €</div></div><h2 data-in=\"3.4\" data-a=\"up\" style=\"font-size:68px;margin:0\">en un año</h2><div data-chart='{\"type\": \"bar\", \"data\": [195, 390, 585, 780], \"labels\": [\"marzo\", \"junio\", \"septiembre\", \"diciembre\"], \"unit\": \" €\", \"in\": 0.2, \"d\": 1.8, \"mark\": 3, \"sfx\": \"riser\", \"w\": 860, \"h\": 340}' style=\"width:860px;height:360px\"></div></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">3 billetes × 52 semanas = 156 billetes × 5 € = 780 € (cálculo propio). Acumulado al final de cada trimestre.</div>"
+  },
+  {
+   "voz": "¿Pagas todo con el móvil? Tres transferencias de cinco euros a la semana. Mismo resultado.",
+   "texto": "¿Pagas todo con el móvil? 3 transferencias de 5 euros a la semana. Mismo resultado.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:44px\">EL TRUCO</div><i data-icon=\"lucide:smartphone\" data-size=\"170\" data-in=\"0.6\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><h1 class=\"condensed\" data-in=\"1.6\" data-a=\"up\" style=\"font-size:130px;color:#0A0A0A;white-space:nowrap\">3 × 5 €</h1><div class=\"tag\" data-in=\"2.9\" data-a=\"left\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:46px\">A LA SEMANA</div><div class=\"tag\" data-in=\"3.9\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F4C542;font-size:46px\">MISMO RESULTADO</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Transferencia a una cuenta de ahorro aparte. Ejemplo de ahorro, no de inversión: sin rentabilidad.</div></div>"
+  },
+  {
+   "voz": "Comenta billetes y te llega la plantilla gratis.",
+   "texto": "Comenta BILLETES y te llega la plantilla gratis.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:22px;margin-top:-30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">COMENTA «BILLETES»</div><img src=\"assets/tabla.png\" data-in=\"0.2\" data-a=\"pop\" style=\"width:300px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.6)\"><h2 data-in=\"0.6\" data-a=\"up\" style=\"margin:0;font-size:60px\">plantilla gratis<br>por mensaje privado</h2></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
