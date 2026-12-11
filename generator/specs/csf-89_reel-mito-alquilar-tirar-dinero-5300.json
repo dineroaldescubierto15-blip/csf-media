@@ -1,0 +1,269 @@
+{
+ "slug": "csf-89_reel-mito-alquilar-tirar-dinero-5300",
+ "music_seed": 89,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "escenas3d": {
+  "script": "generator/escenas3d/comun_objetos.py",
+  "tomas": {
+   "calendario": 150
+  },
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "trozo": 30,
+  "polyhaven": {
+   "hdri": [
+    "brown_photostudio_02",
+    "studio_small_09",
+    "photo_studio_loft_hall"
+   ],
+   "tex_pizarra": [
+    "slate_floor",
+    "slate_driveway",
+    "rock_tile_floor"
+   ]
+  },
+  "calendario": {
+   "dobles": []
+  }
+ },
+ "plan": {
+  "formato": "Mito en 20 segundos (serie 'Mito o realidad') con el ARCO MODERNO. Pilar: Vivienda.",
+  "idea": "'Alquilar es tirar el dinero': con la hipoteca media del INE (178.352 € al 3,05 % a 25 años), el primer año se pagan 5.373 € de intereses (53 % de la cuota) y 76.771 € en 25 años: dinero que tampoco se recupera. Matiz: el capital sí es ahorro. Veredicto: medio mito.",
+  "por_que_se_comparte": "Frase que todos han oído (de padres, amigos); da un dato para discutir y se envía a quien la repite. Equilibrado: no dice que alquilar sea mejor.",
+  "palabra_clave": "Alquilar o comprar",
+  "ganchos": [
+   "Alquilar es tirar el dinero. Comprando, el primer año tiras más de cinco mil trescientos. (5, 5, 5, 4)",
+   "Más de la mitad de tu primera cuota de hipoteca no es tuya. (4, 4, 4, 4)",
+   "¿Comprar siempre gana a alquilar? (3, 3, 4, 2)"
+  ],
+  "gancho": "Alquilar es tirar el dinero. Comprando, el primer año tiras más de cinco mil trescientos.",
+  "bucle": "El gancho deja abierta la pregunta (¿entonces es mito o no?) y el veredicto 'medio mito' llega en el cierre tras el matiz; el CTA repite la frase del principio.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "El mito y el dato que lo rompe: +5.300 € el primer año."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: son intereses, igual que el alquiler (slam)."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "De dónde sale: hipoteca media del INE (rodillo)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Cuota 850 €, el 53 % intereses (barras)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "76 mil € en 25 años (punch)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "El matiz: el capital es tuyo (escena clara)."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Medio mito + envíaselo."
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (contexto del dato): rodillo de la cifra y chips que entran; se mantiene corta.",
+  "re_ganchos": [
+   "~4 s: 'En intereses'",
+   "~12 s: 'Cuota: ochocientos cincuenta'",
+   "~17 s: 'Y en veinticinco años'",
+   "~21 s: 'Ojo'"
+  ],
+  "recompensa": "La cuenta con datos oficiales y el matiz que casi nadie dice (el capital sí es ahorro).",
+  "cta": "Envíaselo a quien todavía te lo repite (la frase del mito).",
+  "skills": "Blender (comun_objetos, toma calendario: 12 hojas = el primer año, pizarra de Poly Haven), gsap/hyperframes (wheel, slam, punch, type, stamp), dataviz (barras intereses vs capital con datos calculados), earshot (escucha).",
+  "visual": "3D calendario (pizarra) + barras + escena clara",
+  "claridad": "Una idea: la hipoteca también tiene una parte que no se recupera (intereses). Se dice la palabra 'intereses' y se explica en la misma frase; el sujeto (la hipoteca media del INE) se nombra; la conclusión es equilibrada.",
+  "fuentes": [
+   "INE, Hipotecas sobre viviendas, septiembre 2026 (publicado el 25-11-2026): importe medio 178.352 €, tipo medio 3,05 %, plazo medio 25 años.",
+   "Cálculo propio con Python (sistema francés): cuota 850,41 €; año 1: 5.372,55 € de intereses y 4.832,38 € de capital; intereses totales 76.771,26 €."
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "El mito y el dato que lo rompe",
+    "clave": "5.300",
+    "visual": "toma 3D: calendario de 12 hojas (el primer año) + cita + cifra",
+    "texto_pantalla": "MITO O REALIDAD / «Alquilar es tirar el dinero» / COMPRANDO, EL PRIMER AÑO / +5.300 €",
+    "cambios": [
+     "0,0 s todo visible (portada)",
+     "hojas del calendario cayendo en 3D",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Son intereses: no se recuperan, como el alquiler",
+    "clave": "intereses",
+    "visual": "palabra de fondo + 'en intereses' + chip NO SE RECUPERA + '= alquiler' con slam",
+    "texto_pantalla": "en intereses / NO SE RECUPERA / = alquiler",
+    "cambios": [
+     "0,0 s título",
+     "1,2 s chip",
+     "2,4 s slam"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "De dónde sale: la hipoteca media del INE",
+    "clave": "178",
+    "visual": "icono casa + chip INE + 178 mil € en rodillo + plazo y tipo",
+    "texto_pantalla": "HIPOTECA MEDIA · INE / 178 mil € / 25 AÑOS · 3,05 %",
+    "cambios": [
+     "0,0 s icono",
+     "0,3 s chip",
+     "1,6 s rodillo",
+     "3,4 s plazo"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Cuota y reparto del primer año",
+    "clave": "850",
+    "visual": "850 €/mes en rodillo + chip 53 % + barras intereses vs capital",
+    "texto_pantalla": "CUOTA / 850 €/mes / AÑO 1: 53 % INTERESES",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s rodillo",
+     "2,4 s chip 53 %",
+     "2,6 s barras"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Total de intereses en 25 años",
+    "clave": "76",
+    "visual": "toma 3D del calendario + 76 mil € con punch",
+    "texto_pantalla": "EN 25 AÑOS / 76 mil € / solo de intereses",
+    "cambios": [
+     "0,0 s chip",
+     "1,3 s punch",
+     "2,4 s texto"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "El matiz: el capital es ahorro; compara lo no recuperable",
+    "clave": "tuyo",
+    "visual": "escena clara: balanza + 'capital = tuyo' + chips intereses vs alquiler",
+    "texto_pantalla": "EL MATIZ / capital = tuyo / INTERESES vs ALQUILER",
+    "cambios": [
+     "0,0 s chip",
+     "0,5 s icono",
+     "1,0 s título",
+     "2,4 s chip",
+     "2,9 s chip"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "CTA de envío",
+    "clave": "Envíaselo",
+    "visual": "chip MEDIO MITO + icono enviar + texto",
+    "texto_pantalla": "MEDIO MITO / Envíaselo a quien todavía te lo repite",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s icono",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Alquilar es tirar el dinero. Comprando, el primer año tiras más de cinco mil trescientos.",
+   "texto": "Alquilar es tirar el dinero. Comprando, el primer año tiras más de 5.300.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div data-video='{\"src\": \"3d/calendario.mp4\", \"dim\": 0.55}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-300px\"><div class=\"tag g\" style=\"font-size:40px\">MITO O REALIDAD</div><h2 style=\"font-size:62px;text-shadow:0 10px 60px rgba(0,0,0,.85)\">«Alquilar es tirar el dinero»</h2><div class=\"tag\" style=\"font-size:40px\">COMPRANDO, EL PRIMER AÑO</div><div class=\"big2 g\" style=\"font-size:210px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.85)\">+5.300 €</div></div><div class=\"src\">Con la hipoteca media de España. INE, Hipotecas sobre viviendas, septiembre 2026 (publicado el 25-11-2026): importe medio 178.352 €, tipo medio 3,05 %, plazo medio 25 años.</div>"
+  },
+  {
+   "voz": "En intereses: dinero que no recuperas. Igual que el alquiler.",
+   "texto": "En intereses: dinero que no recuperas. Igual que el alquiler.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"bgword\">INTERESES</div><div class=\"col center\" style=\"gap:26px\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"up\" style=\"font-size:130px\">en intereses</h1><div class=\"tag\" data-in=\"1.2\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.3\" data-a=\"type\" data-sfx=\"type\">NO SE RECUPERA</span></div><div data-in=\"2.4\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:120px;white-space:nowrap\">= alquiler</div></div></div>"
+  },
+  {
+   "voz": "Es la hipoteca media en España: ciento setenta y ocho mil euros a veinticinco años.",
+   "texto": "Es la hipoteca media en España: 178 mil euros a 25 años.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px\"><i data-icon=\"lucide:house\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"tag g\" data-in=\"0.3\" data-a=\"stamp\" style=\"font-size:42px\">HIPOTECA MEDIA · INE</div><div class=\"big2 g\" data-in=\"1.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"178\" data-suf=\" mil €\" data-sfx=\"caja\" style=\"font-size:170px;white-space:nowrap\"></div><div class=\"row\" style=\"gap:20px\"><div class=\"tag\" data-in=\"2.6\" data-a=\"left\" style=\"font-size:44px\">AL 3,05 %</div><div class=\"tag g\" data-in=\"3.5\" data-a=\"left\" style=\"font-size:44px\">25 AÑOS</div></div><i data-icon=\"lucide:calendar-range\" data-size=\"110\" class=\"g\" data-in=\"4.4\" data-a=\"pop\" data-sfx=\"pop\"></i></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">INE, Hipotecas sobre viviendas, septiembre 2026 (publicado el 25-11-2026): importe medio 178.352 €, tipo medio 3,05 %, plazo medio 25 años.</div>"
+  },
+  {
+   "voz": "Cuota: ochocientos cincuenta euros al mes. El primer año, más de la mitad son intereses.",
+   "texto": "Cuota: 850 euros al mes. El primer año, más de la mitad son intereses.",
+   "trans": "slide",
+   "html": "<div class=\"col center\" style=\"gap:14px;margin-top:-40px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:44px\">CUOTA</div><div class=\"big2 g\" data-in=\"0.3\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"850\" data-suf=\" €\" style=\"font-size:150px;white-space:nowrap\"></div><h2 data-in=\"1.5\" data-a=\"up\" style=\"font-size:60px;margin:0\">al mes</h2><div class=\"tag g\" data-in=\"3.3\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">AÑO 1: 53 % INTERESES</div><i data-icon=\"lucide:arrow-down-right\" data-size=\"90\" class=\"g\" data-in=\"4.3\" data-a=\"pop\"></i><div data-chart='{\"type\": \"bar\", \"data\": [5373, 4832], \"labels\": [\"intereses\", \"capital (tuyo)\"], \"unit\": \" €\", \"in\": 2.4, \"d\": 1.4, \"mark\": 0, \"sfx\": \"riser\", \"w\": 760, \"h\": 360}' style=\"width:760px;height:380px\"></div></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Primer año: 10.205 € pagados = 5.373 € de intereses + 4.832 € de capital. Sistema francés, 178.352 € al 3,05 % a 25 años (cálculo propio con datos del INE).</div>"
+  },
+  {
+   "voz": "Y en veinticinco años, setenta y seis mil euros solo de intereses.",
+   "texto": "Y en 25 años, 76 mil euros solo de intereses.",
+   "trans": "zoom",
+   "html": "<div data-video='{\"src\": \"3d/calendario.mp4\", \"dim\": 0.7, \"desde\": 2.5}'></div><div class=\"col center\" style=\"gap:18px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:46px\">EN 25 AÑOS</div><div data-in=\"1.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.85)\">76 mil €</div></div><h2 data-in=\"2.4\" data-a=\"up\" style=\"font-size:76px;text-shadow:0 10px 60px rgba(0,0,0,.85)\">solo de intereses</h2><div class=\"tag g\" data-in=\"3.3\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:42px\">= 43 % DE LO QUE PEDISTE</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Intereses totales: 76.771 € (cálculo propio, tipo fijo del 3,05 % durante 25 años; con variable cambia).</div>"
+  },
+  {
+   "voz": "Ojo: el resto de la cuota sí es tuyo. Compara lo que no recuperas.",
+   "texto": "Ojo: el resto de la cuota sí es tuyo. Compara lo que no recuperas.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:44px\">EL MATIZ</div><i data-icon=\"lucide:scale\" data-size=\"170\" data-in=\"0.5\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><h1 class=\"condensed\" data-in=\"1.0\" data-a=\"up\" style=\"font-size:96px;color:#0A0A0A\">capital = tuyo</h1><div class=\"row\" style=\"gap:20px\"><div class=\"tag\" data-in=\"2.4\" data-a=\"left\" style=\"background:#0A0A0A;color:#F4C542;font-size:40px\">INTERESES</div><div class=\"tag\" data-in=\"2.9\" data-a=\"left\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:40px\">vs ALQUILER</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Al comprar también pagas impuestos, comunidad, seguros y mantenimiento. Al alquilar, no. Cada caso es distinto.</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien todavía te lo repite.",
+   "texto": "Envíaselo a quien todavía te lo repite.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">MEDIO MITO</div><i data-icon=\"lucide:send\" data-size=\"150\" class=\"g\" data-in=\"0.3\" data-a=\"pop\"></i><h2 data-in=\"0.6\" data-a=\"up\" style=\"font-size:66px\">Envíaselo a quien<br>todavía te lo repite</h2></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
