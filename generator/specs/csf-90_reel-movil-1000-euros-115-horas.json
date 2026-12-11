@@ -1,0 +1,246 @@
+{
+ "slug": "csf-90_reel-movil-1000-euros-115-horas",
+ "music_seed": 90,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "plan": {
+  "formato": "Tiempo de vida / Haz la cuenta con el ARCO MODERNO (accionable en positivo: una herramienta para decidir compras). Pilar: Finanzas personales (gastos).",
+  "idea": "Pasar un precio a horas de trabajo: con 1.500 € netos al mes y 40 h semanales (173 h/mes), la hora vale 8,65 €; un móvil de 1.000 € = 115 h (casi 3 semanas), unas zapatillas de 100 € = casi 12 h. Truco: precio ÷ tu hora antes de comprar.",
+  "por_que_se_comparte": "Navidad y regalos: se envía a quien pide un móvil caro o a la pareja/amigos; la cuenta se hace con el propio sueldo (comentarios con 'yo saco X horas').",
+  "palabra_clave": "Cuánto vale tu hora",
+  "ganchos": [
+   "Ese móvil de mil euros son ciento quince horas de tu vida. (5, 5, 5, 5)",
+   "Casi tres semanas trabajando para pagar un móvil. (4, 4, 5, 4)",
+   "¿Cuánto vale tu hora de trabajo? (3, 3, 4, 2)"
+  ],
+  "gancho": "Ese móvil de mil euros son ciento quince horas de tu vida.",
+  "bucle": "El gancho da la cifra pero no cómo se saca; la cuenta llega en la 3-4 y el truco para aplicarlo a cualquier compra en la 6. El cierre repite '1.000 € = 115 h' y empalma con el principio.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: 1.000 € = 115 h de tu vida (reloj girando)."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: casi 3 semanas trabajando solo para pagarlo (slam + barras)."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La cuenta: 1.500 € netos (rodillo)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "173 h al mes → 8,65 €/h (punch)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Zapatillas de 100 €: casi 12 h (barras)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "El truco: precio ÷ tu hora (escena clara)."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Envíaselo a quien pide el móvil por Navidad."
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (el supuesto del sueldo): rodillo + chips; la 4 tiene la cuenta escrita y el golpe.",
+  "re_ganchos": [
+   "~4 s: 'Casi tres semanas'",
+   "~8 s: 'La cuenta'",
+   "~16 s: '¿Unas zapatillas?'",
+   "~19 s: 'El truco'"
+  ],
+  "recompensa": "Saber cuánto vale tu hora y una regla rápida para cualquier compra.",
+  "cta": "Envíaselo a quien pide el móvil por Navidad.",
+  "skills": "gsap (TL: reloj con agujas que giran y barras de semanas que se llenan; hyperframes-registry como referencia de contadores), dataviz (barras de horas con datos calculados), iconos Lucide, earshot (escucha).",
+  "visual": "2D animación a medida (GSAP: reloj y semanas) + gráfico de barras + escena clara",
+  "claridad": "Una sola idea (precio ÷ lo que ganas por hora). El supuesto (1.500 € netos, 40 h) se dice y se escribe; cada paso de la cuenta está en pantalla; 'neto' se dice en la misma frase.",
+  "fuentes": [
+   "Ejemplo: 1.500 € netos al mes en 12 pagas y 40 h a la semana (40 × 52 / 12 = 173,3 h al mes): 8,65 € por hora. 1.000 € / 8,65 = 115,6 h (cálculo propio).",
+   "Jornada de referencia: 40 horas semanales (máximo legal ordinario, Estatuto de los Trabajadores, art. 34)."
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "El precio pasado a horas de trabajo",
+    "clave": "115",
+    "visual": "icono móvil + 1.000 € + 115 h enorme + reloj animado (GSAP)",
+    "texto_pantalla": "TIEMPO DE VIDA / 1.000 € / 115 h / de tu vida",
+    "cambios": [
+     "0,0 s todo visible (portada)",
+     "agujas del reloj girando",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Contraste: casi tres semanas de trabajo",
+    "clave": "3",
+    "visual": "'3 semanas' con slam + barras de 3 semanas que se llenan (GSAP)",
+    "texto_pantalla": "casi / 3 semanas / SOLO PARA PAGARLO",
+    "cambios": [
+     "0,0 s 'casi'",
+     "0,3 s slam",
+     "0,6-1,9 s barras",
+     "2,0 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "El supuesto: 1.500 € netos",
+    "clave": "1.500",
+    "visual": "chip LA CUENTA + cartera + 1.500 € en rodillo",
+    "texto_pantalla": "LA CUENTA / 1.500 € / NETOS AL MES",
+    "cambios": [
+     "0,0 s chip",
+     "0,6 s icono",
+     "1,3 s rodillo",
+     "2,3 s chip"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Horas de un mes y valor de tu hora",
+    "clave": "173",
+    "visual": "palabra de fondo 173 h + la cuenta que se escribe + 8,65 €/h con punch",
+    "texto_pantalla": "40 h × 52 semanas ÷ 12 / = 173 h al mes / 1.500 € ÷ 173 h / 8,65 €/h",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s cuenta",
+     "1,6 s 173 h",
+     "2,9 s división",
+     "4,0 s punch",
+     "4,9 s texto"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Otro ejemplo: zapatillas",
+    "clave": "12",
+    "visual": "icono + 100 € + ≈ 12 h en rodillo + barras móvil vs zapatillas",
+    "texto_pantalla": "100 € / ≈ 12 h",
+    "cambios": [
+     "0,0 s icono",
+     "0,6 s 100 €",
+     "1,0 s barras",
+     "1,6 s rodillo"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "El truco: precio entre tu hora",
+    "clave": "precio",
+    "visual": "escena clara: icono ÷ + 'precio ÷ tu hora' + chips",
+    "texto_pantalla": "EL TRUCO / precio ÷ tu hora / = HORAS DE TU VIDA / ¿LAS CAMBIARÍAS?",
+    "cambios": [
+     "0,0 s chip",
+     "0,8 s icono",
+     "1,6 s título",
+     "2,9 s chip",
+     "3,8 s chip"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "CTA de envío",
+    "clave": "Envíaselo",
+    "visual": "icono enviar + texto + chip 1.000 € = 115 h",
+    "texto_pantalla": "Envíaselo a quien pide el móvil por Navidad / 1.000 € = 115 h",
+    "cambios": [
+     "0,0 s icono",
+     "0,2 s texto",
+     "0,6 s chip"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Ese móvil de mil euros son ciento quince horas de tu vida.",
+   "texto": "Ese móvil de 1.000 euros son 115 horas de tu vida.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">HORAS</div><div class=\"col center\" style=\"gap:18px;margin-top:-80px\"><div class=\"tag g\" style=\"font-size:40px\">TIEMPO DE VIDA</div><div class=\"row\" style=\"gap:30px;align-items:center\"><i data-icon=\"lucide:smartphone\" data-size=\"150\" class=\"w\"></i><div class=\"big2\" style=\"font-size:110px;white-space:nowrap\">1.000 €</div></div><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap\">115 h</div><h1 class=\"condensed\" style=\"font-size:96px\">de tu vida</h1><div id=\"rel\"><svg viewBox=\"0 0 300 300\" width=\"220\"><circle cx=\"150\" cy=\"150\" r=\"130\" fill=\"none\" stroke=\"#F4C542\" stroke-width=\"12\"/><g stroke=\"#F5F5F2\" stroke-width=\"8\" stroke-linecap=\"round\"><line x1=\"150\" y1=\"30\" x2=\"150\" y2=\"52\"/><line x1=\"270\" y1=\"150\" x2=\"248\" y2=\"150\"/><line x1=\"150\" y1=\"270\" x2=\"150\" y2=\"248\"/><line x1=\"30\" y1=\"150\" x2=\"52\" y2=\"150\"/></g><line id=\"hh\" x1=\"150\" y1=\"150\" x2=\"150\" y2=\"85\" stroke=\"#F5F5F2\" stroke-width=\"14\" stroke-linecap=\"round\"/><line id=\"mh\" x1=\"150\" y1=\"150\" x2=\"150\" y2=\"45\" stroke=\"#F4C542\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"150\" cy=\"150\" r=\"12\" fill=\"#F4C542\"/></svg></div></div><script>{const tl=TL(0);tl.to('#rel #mh',{rotation:1440,svgOrigin:'150 150',duration:4,ease:'none'},0);tl.to('#rel #hh',{rotation:120,svgOrigin:'150 150',duration:4,ease:'none'},0);}</script>"
+  },
+  {
+   "voz": "Casi tres semanas trabajando. Solo para pagarlo.",
+   "texto": "Casi 3 semanas trabajando. Solo para pagarlo.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:30px\"><h2 data-in=\"0\" data-a=\"fade\" style=\"font-size:80px\">casi</h2><div data-in=\"0.3\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:175px;white-space:nowrap\">3 semanas</div></div><div id=\"sem\"><svg viewBox=\"0 0 860 330\" width=\"860\"><text x=\"0\" y=\"60\" fill=\"#8A8A85\" font-size=\"34\" font-weight=\"700\">SEMANA 1</text><rect x=\"0\" y=\"78\" width=\"860\" height=\"30\" rx=\"10\" fill=\"#2E2E2B\"/><rect id=\"w0\" x=\"0\" y=\"78\" width=\"860\" height=\"30\" rx=\"10\" fill=\"#F4C542\"/><text x=\"0\" y=\"170\" fill=\"#8A8A85\" font-size=\"34\" font-weight=\"700\">SEMANA 2</text><rect x=\"0\" y=\"188\" width=\"860\" height=\"30\" rx=\"10\" fill=\"#2E2E2B\"/><rect id=\"w1\" x=\"0\" y=\"188\" width=\"860\" height=\"30\" rx=\"10\" fill=\"#F4C542\"/><text x=\"0\" y=\"280\" fill=\"#8A8A85\" font-size=\"34\" font-weight=\"700\">SEMANA 3</text><rect x=\"0\" y=\"298\" width=\"860\" height=\"30\" rx=\"10\" fill=\"#2E2E2B\"/><rect id=\"w2\" x=\"0\" y=\"298\" width=\"765\" height=\"30\" rx=\"10\" fill=\"#F4C542\"/></svg></div><div class=\"tag\" data-in=\"2.0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">SOLO PARA PAGARLO</div></div><script>{const tl=TL(1);tl.from('#sem #w0',{attr:{width:0},duration:.5,ease:'power2.out'},0.6);tl.from('#sem #w1',{attr:{width:0},duration:.5,ease:'power2.out'},1.0);tl.from('#sem #w2',{attr:{width:0},duration:.5,ease:'power2.out'},1.4);}</script>"
+  },
+  {
+   "voz": "La cuenta: si cobras mil quinientos euros netos al mes.",
+   "texto": "La cuenta: si cobras 1.500 euros netos al mes.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"bgword\">NÓMINA</div><div class=\"col center\" style=\"gap:24px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">LA CUENTA</div><i data-icon=\"lucide:wallet\" data-size=\"160\" class=\"w\" data-in=\"0.6\" data-a=\"pop\"></i><div class=\"big2 g\" data-in=\"1.3\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"1500\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:200px;white-space:nowrap\"></div><div class=\"tag\" data-in=\"2.3\" data-a=\"left\" style=\"font-size:46px\">NETOS AL MES</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo con 1.500 € netos en 12 pagas. Haz la cuenta con tu sueldo.</div>"
+  },
+  {
+   "voz": "Un mes son unas ciento setenta y tres horas de trabajo. Tu hora vale ocho con sesenta y cinco.",
+   "texto": "Un mes son unas 173 horas de trabajo. Tu hora vale 8,65.",
+   "trans": "slide",
+   "html": "<div class=\"bgword\">173 h</div><div class=\"col center\" style=\"gap:22px\"><div class=\"tag\" data-in=\"0.2\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"0.3\" data-a=\"type\" data-sfx=\"type\">40 h × 52 semanas ÷ 12</span></div><div class=\"tag g\" data-in=\"1.6\" data-a=\"left\" style=\"font-size:46px\">= 173 h al mes</div><div class=\"tag\" data-in=\"2.9\" data-a=\"left\" style=\"font-size:46px\">1.500 € ÷ 173 h</div><div data-in=\"4.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:190px;white-space:nowrap\">8,65 €/h</div></div><h2 data-in=\"4.9\" data-a=\"up\" style=\"font-size:70px;margin:0\">lo que vale tu hora</h2></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Ejemplo: 1.500 € netos al mes en 12 pagas y 40 h a la semana (40 × 52 / 12 = 173,3 h al mes): 8,65 € por hora. 1.000 € / 8,65 = 115,6 h (cálculo propio).</div>"
+  },
+  {
+   "voz": "¿Unas zapatillas de cien euros? Casi doce horas.",
+   "texto": "¿Unas zapatillas de 100 euros? Casi 12 horas.",
+   "trans": "zoom",
+   "html": "<div class=\"col center\" style=\"gap:18px\"><div class=\"row\" style=\"gap:24px;align-items:center\"><i data-icon=\"lucide:footprints\" data-size=\"130\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"big2\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:110px;white-space:nowrap\">100 €</div></div><div class=\"big2 g\" data-in=\"1.6\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"12\" data-pre=\"≈ \" data-suf=\" h\" style=\"font-size:200px;white-space:nowrap\"></div><div data-chart='{\"type\": \"bar\", \"data\": [115.6, 11.6], \"labels\": [\"móvil 1.000 €\", \"zapatillas 100 €\"], \"unit\": \" h\", \"in\": 1.0, \"d\": 1.2, \"mark\": 1, \"sfx\": \"riser\", \"w\": 760, \"h\": 360}' style=\"width:760px;height:380px\"></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">100 € / 8,65 € por hora = 11,6 h (cálculo propio).</div>"
+  },
+  {
+   "voz": "El truco: antes de comprar, divide el precio entre tu hora. ¿Lo cambiarías por esas horas?",
+   "texto": "El truco: antes de comprar, divide el precio entre tu hora. ¿Lo cambiarías por esas horas?",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:44px\">EL TRUCO</div><i data-icon=\"lucide:divide\" data-size=\"150\" data-in=\"0.8\" data-a=\"spin\" style=\"color:#0A0A0A\"></i><h1 class=\"condensed\" data-in=\"1.6\" data-a=\"up\" style=\"font-size:110px;color:#0A0A0A\">precio<br>÷ tu hora</h1><div class=\"tag\" data-in=\"2.9\" data-a=\"left\" style=\"background:#0A0A0A;color:#F4C542;font-size:46px\">= HORAS DE TU VIDA</div><div class=\"tag\" data-in=\"3.8\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:46px\">¿LAS CAMBIARÍAS?</div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien pide el móvil por Navidad.",
+   "texto": "Envíaselo a quien pide el móvil por Navidad.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px\"><i data-icon=\"lucide:send\" data-size=\"150\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 data-in=\"0.2\" data-a=\"up\" style=\"font-size:70px\">Envíaselo a quien<br>pide el móvil por Navidad</h2><div class=\"tag g\" data-in=\"0.6\" data-a=\"stamp\" style=\"font-size:40px\">1.000 € = 115 h</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
