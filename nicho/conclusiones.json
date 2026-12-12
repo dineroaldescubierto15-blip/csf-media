@@ -1,0 +1,69 @@
+{
+  "_nota": "Conclusions de l'anàlisi del nínxol (12-12-2026). calc+grup apunten al número que les sosté al panell; experiment = on es comprova a la nostra compte.",
+  "rows": [
+    {
+      "id": "C1",
+      "titol": "Les afirmacions genèriques no funcionen",
+      "text": "És el ganxo més habitual del nínxol i el que menys es surt de la mitjana del compte.",
+      "calc": "g_ganxo",
+      "grup": "afirmación",
+      "experiment": "E1"
+    },
+    {
+      "id": "C2",
+      "titol": "L’avís d’error enganxa",
+      "text": "Obrir amb un error o un avís rendeix per sobre de la mitjana.",
+      "calc": "g_ganxo",
+      "grup": "aviso/error",
+      "experiment": "E1"
+    },
+    {
+      "id": "C3",
+      "titol": "Demanar comentar suma",
+      "text": "Els posts que demanen una paraula o resposta als comentaris superen la resta.",
+      "calc": "g_recurs",
+      "grup": "Demana comentar: sí",
+      "experiment": "E2"
+    },
+    {
+      "id": "C4",
+      "titol": "Diumenge és el millor dia",
+      "text": "El cap de setmana rendeix més; dimecres és el pitjor.",
+      "calc": "g_dia",
+      "grup": "dom",
+      "experiment": "E3"
+    },
+    {
+      "id": "C5",
+      "titol": "A TikTok, curt o llarg, no a mitges",
+      "text": "Els vídeos de menys de 15 s superen els de 30-60 s.",
+      "calc": "g_durada",
+      "grup": "<15 s",
+      "experiment": "E4"
+    },
+    {
+      "id": "C6",
+      "titol": "Les històries enganxen",
+      "text": "El ganxo de història és el que més es surt; nosaltres ho fem amb casos, mai en primera persona.",
+      "calc": "g_ganxo",
+      "grup": "historia personal",
+      "experiment": "E5"
+    },
+    {
+      "id": "C7",
+      "titol": "Les sèries i els reptes tiren",
+      "text": "Les sèries superen la mitjana al nínxol i el Reto de ahorro és la nostra millor sèrie.",
+      "calc": "g_recurs",
+      "grup": "Sèrie o repte: sí",
+      "experiment": ""
+    },
+    {
+      "id": "C8",
+      "titol": "Mites i errors, sí al nínxol",
+      "text": "Com a tema es surt de la mitjana al nínxol, però la nostra sèrie «Mito o realidad» està per sota de la resta: vigilar.",
+      "calc": "g_tema",
+      "grup": "Mitos y errores",
+      "experiment": ""
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "_nota": "Experiments en curs. La tasca diària aplica el 'canvi' a la part dels Reels que diu, anota l'id a plan.experimentos del spec i, amb >= 5 Reels a cada grup, decideix: funciona (>= +15 % a la mètrica) -> regla fixa; no funciona (<= -10 %) -> es descarta. Ho mostra el panell (calc exp_resultat).",
+  "rows": [
+    {
+      "id": "E1",
+      "nom": "Ganxo d’avís o pregunta",
+      "hipotesi": "Un ganxo d’error/avís o de pregunta reté més que una xifra o una afirmació.",
+      "canvi": "1 de cada 2 Reels que no siguin repte obre amb un avís («Nunca…», «El error de…», «Mito:…») o una pregunta.",
+      "campo": "gancho_tipo",
+      "valores": [
+        "aviso/error",
+        "pregunta"
+      ],
+      "metrica": "pct_visto",
+      "metrica_nom": "% vist",
+      "inicio": "2026-12-13",
+      "estado": "en prova",
+      "evidencia": "Nínxol: avís/error ×1,33 i pregunta ×1,14; afirmació ×0,86."
+    },
+    {
+      "id": "E2",
+      "nom": "«Comenta» fora dels reptes",
+      "hipotesi": "Demanar un comentari concret augmenta l’abast també fora dels reptes.",
+      "canvi": "1 de cada 2 Reels que no siguin repte tanca amb una pregunta o paraula per comentar.",
+      "campo": "cta_tipo",
+      "valores": [
+        "comenta"
+      ],
+      "metrica": "reproducciones",
+      "metrica_nom": "reproduccions",
+      "inicio": "2026-12-13",
+      "estado": "en prova",
+      "evidencia": "Nínxol: els posts amb «comenta…» ×1,10 vs ×0,98."
+    },
+    {
+      "id": "E3",
+      "nom": "El millor, el cap de setmana",
+      "hipotesi": "Els Reels de dissabte i diumenge arriben a més gent.",
+      "canvi": "Dissabte i diumenge: el repte + el tema amb més potencial del dia.",
+      "campo": "finde",
+      "valores": [
+        "sí"
+      ],
+      "metrica": "reproducciones",
+      "metrica_nom": "reproduccions",
+      "inicio": "2026-12-13",
+      "estado": "en prova",
+      "evidencia": "Nínxol: dissabte ×1,16 i diumenge ×1,52; dimecres ×0,78."
+    },
+    {
+      "id": "E4",
+      "nom": "Versió curta (12-18 s)",
+      "hipotesi": "Un Reel curt es mira més sencer i s’envia més.",
+      "canvi": "1 de cada 4 Reels en versió curta: 12-18 s, 40-50 paraules, una sola idea.",
+      "campo": "tramo",
+      "valores": [
+        "<20 s"
+      ],
+      "metrica": "pct_visto",
+      "metrica_nom": "% vist",
+      "inicio": "2026-12-13",
+      "estado": "en prova",
+      "evidencia": "Nínxol TikTok: menys de 15 s ×1,22 vs 30-60 s ×0,95."
+    },
+    {
+      "id": "E5",
+      "nom": "Cas en tercera persona",
+      "hipotesi": "Un cas concret («Laura cobra 1.400 €…») enganxa més que una xifra soltera.",
+      "canvi": "1 de cada 4 Reels obre amb un cas amb nom i xifres (mai en primera persona).",
+      "campo": "experimentos",
+      "valores": [
+        "E5"
+      ],
+      "metrica": "pct_visto",
+      "metrica_nom": "% vist",
+      "inicio": "2026-12-13",
+      "estado": "en prova",
+      "evidencia": "Nínxol: la història personal és el ganxo que més es surt (×2,09)."
+    }
+  ]
+}

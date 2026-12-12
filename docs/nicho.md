@@ -21,3 +21,14 @@ TikTok) para aplicar lo que se repite a @capital.sin.filtros.
   el gancho más común y el que peor rinde (×0,86); cifra (×1,21), aviso/error (×1,33) y pregunta (×1,14) por encima;
   series/retos ×1,14 y "comenta…" ×1,10; sábado y domingo por encima (×1,16 y ×1,52); en TikTok, <15 s y 60-120 s
   superan la franja de 30-60 s. Muestras pequeñas en varios grupos: orientativo.
+
+## Ideas, conclusiones y experimentos (12-12-2026)
+- `nicho/ideas.json`: banco de ideas a partir de los vídeos que más se salen (enlace al original, gancho propuesto en
+  español, formato, por qué). Estado: pendent → en cua (con slug) → publicat, o descartada.
+- `nicho/conclusiones.json`: conclusiones con el grupo del panel que las sostiene y el experimento que las comprueba.
+- `nicho/experimentos.json`: E1 gancho de aviso/pregunta (% visto), E2 «comenta» fuera de los retos (reproducciones),
+  E3 lo mejor el fin de semana (reproducciones), E4 versión corta 12-18 s (% visto), E5 caso en tercera persona
+  (% visto). Inicio 13-12-2026. `tools/experimentos.py` clasifica cada Reel por su spec (gancho, CTA, duración,
+  fin de semana, `plan.experimentos`); el panel compara grupo con el cambio vs el resto desde el inicio.
+- Punto de partida (51 Reels hasta el 11-12): 37 abren con cifra y 36 cierran con «Envíaselo»; ya se ve (sin
+  buscarlo) que los Reels de fin de semana tienen +72 % de reproducciones medianas (12 vs 39 Reels).

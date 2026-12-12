@@ -178,7 +178,20 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    post ajeno (1-3 frases, tono de marca, sin enlaces ni "sígueme", datos solo verificados); `respon:` → borrador de
    respuesta a un comentario propio; `stats:` → breve análisis y ajuste de temas/formatos (anótalo en el resumen).
    Junta todos los borradores en un solo mensaje y envíalo con `tools/send_msg.py`. Márcalos `leido`.
-2b. Nicho (lunes): si hay `stats/nicho.*.enc` nuevo, actualiza el panel "Radar del nínxol CSF" y aplica sus conclusiones (`docs/nicho.md`).
+2b. **Nicho, ideas y experimentos (desde el 12-12-2026, petición de Pol; `docs/nicho.md`)**: el objetivo es aplicar lo que
+   funciona en el nicho y **comprobar si nos funciona**. Cada día: tras descifrar las estadísticas (2c),
+   `python3 tools/experimentos.py <reels.json de panel_datos.py> <salida fuera del repo>` y sube los JSON al panel
+   "Radar del nínxol CSF" (datasets `propios_reels`, `experimentos`, `ideas`, `conclusiones`). Los lunes, además, los
+   datos nuevos del nicho (`stats/nicho.*.enc` → `tools/nicho_panel.py`) y revisa `nicho/conclusiones.json`.
+   - Experimentos `en prova` de `nicho/experimentos.json`: aplica su `canvi` a la parte de los Reels que dice (alternando
+     para que haya grupo de control) y anota en el spec `plan.experimentos` los ids aplicados (p. ej. `["E1","E4"]`).
+     E4 (versión corta 12-18 s, 40-50 palabras) es una excepción permitida a los 20-35 s.
+   - Con ≥ 5 Reels en cada grupo, el panel da el veredicto (≥ +15 % en su métrica: funciona; ≤ −10 %: no funciona).
+     Funciona → pásalo a regla fija (CLAUDE.md / `docs/viralidad.md`), `estado`="adoptat"; no funciona →
+     `estado`="descartat"; en ambos casos abre el siguiente experimento con lo que diga el nicho y avisa a Pol en el resumen.
+   - Banco de ideas (`nicho/ideas.json`): cada día, al menos 1 Reel sale de una idea `pendent` que encaje con el pilar del
+     día (datos verificados hoy, adaptada a la marca: nunca en primera persona). Pon `estado`="en cua" y `reel`=slug;
+     al publicarse, "publicat".
 2c. Estadísticas: si existe `stats/estadisticas.tar.enc` (workflow `stats-reels.yml`), descífralo FUERA del repo con la
    clave del registro `config-stats` (`docs/estadisticas.md`), lee `resum.md` y ajusta
    formatos, ganchos y temas según el % visto y los envíos; anota 1-2 conclusiones en el resumen.
