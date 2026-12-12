@@ -178,7 +178,8 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    post ajeno (1-3 frases, tono de marca, sin enlaces ni "sígueme", datos solo verificados); `respon:` → borrador de
    respuesta a un comentario propio; `stats:` → breve análisis y ajuste de temas/formatos (anótalo en el resumen).
    Junta todos los borradores en un solo mensaje y envíalo con `tools/send_msg.py`. Márcalos `leido`.
-2b. Estadísticas: si existe `stats/estadisticas.tar.enc` (workflow `stats-reels.yml`), descífralo FUERA del repo con la
+2b. Nicho (lunes): si hay `stats/nicho.*.enc` nuevo, actualiza el panel "Radar del nínxol CSF" y aplica sus conclusiones (`docs/nicho.md`).
+2c. Estadísticas: si existe `stats/estadisticas.tar.enc` (workflow `stats-reels.yml`), descífralo FUERA del repo con la
    clave del registro `config-stats` (`docs/estadisticas.md`), lee `resum.md` y ajusta
    formatos, ganchos y temas según el % visto y los envíos; anota 1-2 conclusiones en el resumen.
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
