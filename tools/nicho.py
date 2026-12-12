@@ -99,7 +99,7 @@ def tt_cuentas():
             p = subprocess.run(["yt-dlp", "-J", "--skip-download", "--ignore-errors", "--playlist-end", str(MAX),
                                 "--extractor-retries", "3", "--sleep-requests", "1", f"https://www.tiktok.com/@{h}"],
                                capture_output=True, text=True, timeout=900)
-            d = json.loads(p.stdout or "{}")
+            d = json.loads(p.stdout or "null") or {}
         except Exception as e:
             log(f"  TT @{h}: error ({e})"); continue
         ents = [e for e in (d.get("entries") or []) if e]
