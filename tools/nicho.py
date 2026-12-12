@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Recoge datos PÚBLICOS de vídeos del nicho (finanzas personales en español) en Instagram y TikTok y los analiza.
+
+Uso (lo ejecuta el workflow .github/workflows/nicho.yml; los datos salen CIFRADOS, el repo es público):
+  IG_TOKEN=... [SCRAPECREATORS_API_KEY=...] NICHO_DIR=<carpeta temporal> python3 tools/nicho.py [--max 30]
+
+Fuentes (todas de solo lectura; ninguna usa cookies, contraseñas ni la sesión de nadie, y no comenta, ni da like,
+ni sigue a nadie):
+  1. Instagram, API oficial de Meta con el token de la cuenta (IG_TOKEN, inicio de sesión de Facebook):
+     - business_discovery: perfil público y últimas publicaciones de cada cuenta de nicho/cuentas.json
+       (seguidores, likes, comentarios, caption, tipo, fecha; la API no da reproducciones de cuentas ajenas).
+     - hashtags: top_media y recent_media de cada hashtag de nicho/cuentas.json (si la app tiene el permiso).
+  2. TikTok con yt-dlp (lee la página pública como un navegador sin sesión): vistas, likes, comentarios,
+     compartidos, guardados, duración y descripción de los últimos vídeos de cada cuenta.
+  3. ScrapeCreators (skill .claude/skills/scrapecreators-api; solo si existe el secreto SCRAPECREATORS_API_KEY):
+     búsqueda de Reels y de vídeos de TikTok por palabra clave y hashtag, con reproducciones.
+Salida en $NICHO_DIR: nicho.json ({"videos": [...], "cuentas": [...], "meta": {...}}) y conclusiones.md.
+Cada vídeo: plataforma, fuente, cuenta, seguidores, url, fecha, hora/día (Madrid), duración, vistas, likes,
+comentarios, compartidos, guardados, caption, gancho (1.ª línea), hashtags, y métricas derivadas: engagement,
+"multiplicador" (vistas o interacciones ÷ mediana de esa cuenta: >3 = vídeo que se sale), tema (pilar de la marca),
+tipo de gancho, si lleva cifra, si es serie, longitud del caption y del gancho.
+"""
+import json, os, re, sys, pathlib, statistics, subprocess, datetime, urllib.request, urllib.parse, urllib.error, collections
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CFG = json.loads((ROOT / "nicho" / "cuentas.json").read_text())
+OUT = pathlib.Path(os.environ.get("NICHO_DIR") or "/tmp/nicho")
+VER = "v22.0"
+UID = os.environ.get("IG_USER_ID", "").strip() or "17841428832055293"
+MAX = int(sys.argv[sys.argv.index("--max") + 1]) if "--max" in sys.argv else 30
+LOG = []
+
+def log(*a):
+    s = " ".join(str(x) for x in a); print(s, flush=True); LOG.append(s)
+
+def http(url, params=None, headers=None):
+    if params: url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": "csf-nicho/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        try: msg = json.loads(body).get("error", {}).get("message", body[:200])
+        except Exception: msg = body[:200]
+        raise RuntimeError(f"HTTP {e.code}: {msg}")
+
+# ---------------------------------------------------------------- Instagram (API oficial)
+MEDIA_F = "id,caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink"
+
+def ig_cuentas(tok):
+    vids, cuentas = [], []
+    for h in CFG["instagram"]:
+        f = (f"business_discovery.username({h}){{username,name,followers_count,media_count,"
+             f"media.limit({MAX}){{{MEDIA_F}}}}}")
+        try:
+            d = http(f"https://graph.facebook.com/{VER}/{UID}", {"fields": f, "access_token": tok})["business_discovery"]
+        except Exception as e:
+            log(f"  IG @{h}: no disponible ({e})"); continue
+        cuentas.append({"plataforma": "instagram", "cuenta": d["username"], "nombre": d.get("name", ""),
+                        "seguidores": d.get("followers_count"), "publicaciones": d.get("media_count")})
+        n = 0
+        for m in d.get("media", {}).get("data", []):
+            vids.append(ig_row(m, "cuenta", d["username"], d.get("followers_count"))); n += 1
+        log(f"  IG @{h}: {d.get('followers_count')} seguidores, {n} publicaciones")
+    return vids, cuentas
+
+def ig_row(m, fuente, cuenta, seg):
+    return {"plataforma": "instagram", "fuente": fuente, "cuenta": cuenta, "seguidores": seg,
+            "id": m.get("id"), "url": m.get("permalink"), "fecha": m.get("timestamp"),
+            "tipo": "reel" if m.get("media_product_type") == "REELS" else (m.get("media_type") or "").lower(),
+            "duracion": None, "vistas": None, "likes": m.get("like_count"), "comentarios": m.get("comments_count"),
+            "compartidos": None, "guardados": None, "caption": m.get("caption") or ""}
+
+def ig_hashtags(tok):
+    vids = []
+    for tag in CFG["hashtags"]:
+        try:
+            hid = http(f"https://graph.facebook.com/{VER}/ig_hashtag_search",
+                       {"user_id": UID, "q": tag, "access_token": tok})["data"][0]["id"]
+        except Exception as e:
+            log(f"  IG #{tag}: búsqueda de hashtag no disponible ({e})"); return vids
+        for edge in ("top_media", "recent_media"):
+            try:
+                d = http(f"https://graph.facebook.com/{VER}/{hid}/{edge}",
+                         {"user_id": UID, "fields": MEDIA_F.replace(",permalink", ",permalink"), "limit": 50,
+                          "access_token": tok})
+                rows = [ig_row(m, f"#{tag} ({edge.split('_')[0]})", "", None) for m in d.get("data", [])]
+                vids += rows; log(f"  IG #{tag} {edge}: {len(rows)}")
+            except Exception as e:
+                log(f"  IG #{tag} {edge}: {e}")
+    return vids
+
+# ---------------------------------------------------------------- TikTok (yt-dlp, sin sesión)
+def tt_cuentas():
+    vids, cuentas = [], []
+    for h in CFG["tiktok"]:
+        try:
+            p = subprocess.run(["yt-dlp", "-J", "--skip-download", "--ignore-errors", "--playlist-end", str(MAX),
+                                "--extractor-retries", "3", "--sleep-requests", "1", f"https://www.tiktok.com/@{h}"],
+                               capture_output=True, text=True, timeout=900)
+            d = json.loads(p.stdout or "{}")
+        except Exception as e:
+            log(f"  TT @{h}: error ({e})"); continue
+        ents = [e for e in (d.get("entries") or []) if e]
+        if not ents:
+            log(f"  TT @{h}: sin datos ({(p.stderr or '').strip().splitlines()[-1:]})"); continue
+        seg = next((e.get("channel_follower_count") for e in ents if e.get("channel_follower_count")), None)
+        cuentas.append({"plataforma": "tiktok", "cuenta": h, "nombre": ents[0].get("uploader") or h,
+                        "seguidores": seg, "publicaciones": None})
+        for e in ents:
+            vids.append(tt_row(e, "cuenta", h, seg))
+        log(f"  TT @{h}: {len(ents)} vídeos")
+    return vids, cuentas
+
+def tt_row(e, fuente, cuenta, seg):
+    ts = e.get("timestamp")
+    return {"plataforma": "tiktok", "fuente": fuente, "cuenta": cuenta or e.get("uploader") or "", "seguidores": seg,
+            "id": e.get("id"), "url": e.get("webpage_url") or e.get("url"),
+            "fecha": datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).isoformat() if ts else None,
+            "tipo": "video", "duracion": e.get("duration"), "vistas": e.get("view_count"), "likes": e.get("like_count"),
+            "comentarios": e.get("comment_count"), "compartidos": e.get("repost_count"),
+            "guardados": e.get("save_count"), "caption": e.get("description") or e.get("title") or ""}
+
+# ---------------------------------------------------------------- ScrapeCreators (opcional, de pago por crédito)
+def sc_get(path, params):
+    return http(f"https://api.scrapecreators.com{path}", params,
+                {"x-api-key": os.environ["SCRAPECREATORS_API_KEY"], "User-Agent": "csf-nicho/1.0"})
+
+def g(d, *keys):
+    for k in keys:
+        cur = d
+        for p in k.split("."):
+            cur = cur.get(p) if isinstance(cur, dict) else None
+        if cur not in (None, ""): return cur
+    return None
+
+def scrapecreators():
+    vids = []
+    for q in CFG["busquedas"]:
+        try:
+            d = sc_get("/v2/instagram/reels/search", {"query": q})
+            items = d.get("reels") or d.get("items") or d.get("data") or []
+            for it in items:
+                m = it.get("media", it)
+                ts = g(m, "taken_at", "taken_at_timestamp")
+                vids.append({"plataforma": "instagram", "fuente": f"busqueda: {q}",
+                             "cuenta": g(m, "user.username", "owner.username") or "",
+                             "seguidores": g(m, "user.follower_count", "owner.edge_followed_by.count"),
+                             "id": g(m, "id", "pk"), "url": g(m, "url") or (f"https://www.instagram.com/reel/{m['code']}" if m.get("code") else None),
+                             "fecha": datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).isoformat() if ts else None,
+                             "tipo": "reel", "duracion": g(m, "video_duration"),
+                             "vistas": g(m, "play_count", "ig_play_count", "video_play_count", "view_count"),
+                             "likes": g(m, "like_count", "edge_liked_by.count"), "comentarios": g(m, "comment_count"),
+                             "compartidos": g(m, "reshare_count"), "guardados": None,
+                             "caption": g(m, "caption.text", "caption") if not isinstance(g(m, "caption"), dict) else g(m, "caption.text") or ""})
+            log(f"  SC IG '{q}': {len(items)}")
+        except Exception as e:
+            log(f"  SC IG '{q}': {e}")
+        try:
+            d = sc_get("/v1/tiktok/search/keyword", {"query": q, "region": "ES"})
+            items = d.get("search_item_list") or d.get("data") or d.get("aweme_list") or []
+            for it in items:
+                a = it.get("aweme_info", it); st = a.get("statistics", {})
+                ts = a.get("create_time")
+                vids.append({"plataforma": "tiktok", "fuente": f"busqueda: {q}", "cuenta": g(a, "author.unique_id") or "",
+                             "seguidores": g(a, "author.follower_count"), "id": a.get("aweme_id"),
+                             "url": a.get("share_url") or (f"https://www.tiktok.com/@{g(a,'author.unique_id')}/video/{a.get('aweme_id')}"),
+                             "fecha": datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).isoformat() if ts else None,
+                             "tipo": "video", "duracion": (g(a, "video.duration") or 0) / 1000 or None,
+                             "vistas": st.get("play_count"), "likes": st.get("digg_count"), "comentarios": st.get("comment_count"),
+                             "compartidos": st.get("share_count"), "guardados": st.get("collect_count"), "caption": a.get("desc") or ""})
+            log(f"  SC TT '{q}': {len(items)}")
+        except Exception as e:
+            log(f"  SC TT '{q}': {e}")
+    return vids
+
+# ---------------------------------------------------------------- análisis
+MADRID = datetime.timezone(datetime.timedelta(hours=1))
+TEMAS = {  # pilares de la marca (CLAUDE.md) → palabras clave
+    "Ahorro y hábitos": r"ahorr|hucha|gasto|presupuesto|50/30/20|reto|hábito|habito|fondo de emergencia",
+    "Inversión": r"invert|inversi|indexad|etf|fondo|s&p|msci|bolsa|acciones|dividend|interés compuesto|interes compuesto",
+    "Vivienda": r"hipotec|alquiler|vivienda|piso|casa|eur[ií]bor|entrada",
+    "Deuda y crédito": r"deuda|préstamo|prestamo|crédito|credito|tarjeta|financia|tae|tin",
+    "Mercados": r"mercado|nvidia|apple|tesla|bce|fed|tipos de interés|inflaci|ipc|recesi",
+    "Finanzas personales": r"sueldo|nómina|nomina|salario|irpf|renta|hacienda|impuesto|declaraci|autónomo|autonomo",
+    "Cripto": r"bitcoin|btc|cripto|ethereum|eth\b|blockchain|memecoin",
+    "Mitos y errores": r"mito|error|nadie te|no hagas|deja de|mentira|engaño|estafa",
+    "Negocio y emprender": r"negocio|emprend|ingresos pasivos|side hustle|vender|marca personal",
+}
+def tema(c):
+    c = c.lower()
+    hits = [t for t, rx in TEMAS.items() if re.search(rx, c)]
+    return hits[0] if hits else "Otros"
+
+def gancho_tipo(h):
+    l = h.lower().strip()
+    if not l: return "sin texto"
+    if "?" in l or l.startswith(("¿", "qué", "que ", "cómo", "como ", "cuánto", "cuanto", "por qué", "sabías")): return "pregunta"
+    if re.search(r"\d", l): return "cifra"
+    if re.search(r"no hagas|error|deja de|nunca|nadie|mentira|cuidado|evita", l): return "aviso/error"
+    if re.search(r"así|asi |cómo |truco|paso|método|metodo|guía|guia|aprende", l): return "cómo hacerlo"
+    if re.search(r"parte \d|día \d|dia \d|reto|#\d", l): return "serie/reto"
+    if re.search(r"yo |mi |me ", l): return "historia personal"
+    return "afirmación"
+
+def enrich(v):
+    c = v["caption"] or ""
+    lines = [x.strip() for x in c.splitlines() if x.strip()]
+    v["gancho"] = (lines[0] if lines else "")[:180]
+    v["hashtags"] = re.findall(r"#(\w+)", c.lower())
+    v["len_caption"] = len(c); v["len_gancho"] = len(v["gancho"].split())
+    v["tema"] = tema(c); v["gancho_tipo"] = gancho_tipo(v["gancho"])
+    v["con_cifra"] = bool(re.search(r"\d", v["gancho"]))
+    v["serie"] = bool(re.search(r"parte \d|día \d|dia \d|episodio|cap[ií]tulo|#\d|reto", c.lower()))
+    v["cta_comenta"] = bool(re.search(r"comenta|escribe .* en coment|te lo (mando|envío|envio)", c.lower()))
+    inter = sum(x or 0 for x in (v["likes"], v["comentarios"], v["compartidos"], v["guardados"]))
+    v["interacciones"] = inter
+    base = v["vistas"] or v["seguidores"]
+    v["engagement"] = round(100 * inter / base, 3) if base else None
+    if v["fecha"]:
+        t = datetime.datetime.fromisoformat(v["fecha"].replace("Z", "+00:00").replace("+0000", "+00:00")).astimezone(MADRID)
+        v["fecha"] = t.isoformat(); v["hora"] = t.hour; v["dia"] = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"][t.weekday()]
+    else:
+        v["hora"] = v["dia"] = None
+    return v
+
+def multiplicador(vids):
+    por = collections.defaultdict(list)
+    for v in vids:
+        k = (v["plataforma"], v["cuenta"]); m = v["vistas"] if v["vistas"] is not None else v["interacciones"]
+        if v["cuenta"] and m is not None: por[k].append(m)
+    med = {k: statistics.median(x) for k, x in por.items() if len(x) >= 3}
+    for v in vids:
+        m = v["vistas"] if v["vistas"] is not None else v["interacciones"]
+        k = (v["plataforma"], v["cuenta"])
+        v["multiplicador"] = round(m / med[k], 2) if k in med and med[k] and m is not None else None
+
+def conclusiones(vids):
+    out = ["# Conclusiones automáticas del nicho", "", f"{len(vids)} vídeos/publicaciones analizados.", ""]
+    def bloque(nombre, key):
+        g = collections.defaultdict(list)
+        for v in vids:
+            if v.get("multiplicador") is not None and v.get(key) not in (None, ""): g[v[key]].append(v["multiplicador"])
+        filas = sorted(((k, statistics.median(x), len(x)) for k, x in g.items() if len(x) >= 3), key=lambda r: -r[1])
+        out.append(f"## {nombre} (mediana del multiplicador, n)")
+        out += [f"- {k}: ×{m:.2f} (n={n})" for k, m, n in filas] or ["- (pocos datos)"]
+        out.append("")
+    for n, k in (("Tema", "tema"), ("Tipo de gancho", "gancho_tipo"), ("Plataforma", "plataforma"), ("Día", "dia"),
+                 ("Serie", "serie"), ("CTA 'comenta'", "cta_comenta"), ("Gancho con cifra", "con_cifra")):
+        bloque(n, k)
+    top = sorted([v for v in vids if v.get("multiplicador")], key=lambda v: -v["multiplicador"])[:15]
+    out.append("## Los 15 que más se salen de su cuenta")
+    out += [f"- ×{v['multiplicador']} · {v['plataforma']} @{v['cuenta']} · {v['tema']} · {v['gancho'][:90]}" for v in top]
+    return "\n".join(out) + "\n"
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    vids, cuentas = [], []
+    tok = os.environ.get("IG_TOKEN", "").strip()
+    if tok:
+        log("Instagram (API oficial)"); v, c = ig_cuentas(tok); vids += v; cuentas += c
+        vids += ig_hashtags(tok)
+    else:
+        log("Sin IG_TOKEN: se salta Instagram oficial")
+    log("TikTok (yt-dlp)"); v, c = tt_cuentas(); vids += v; cuentas += c
+    if os.environ.get("SCRAPECREATORS_API_KEY"):
+        log("ScrapeCreators"); vids += scrapecreators()
+    else:
+        log("Sin SCRAPECREATORS_API_KEY: se salta la búsqueda por palabra clave")
+    seen, uniq = set(), []
+    for v in vids:
+        k = (v["plataforma"], v["id"])
+        if v["id"] and k not in seen: seen.add(k); uniq.append(enrich(v))
+    multiplicador(uniq)
+    meta = {"generado": datetime.datetime.now(datetime.timezone.utc).isoformat(), "n": len(uniq), "log": LOG,
+            "fuentes": sorted({v["fuente"].split(":")[0].split(" (")[0] for v in uniq})}
+    (OUT / "nicho.json").write_text(json.dumps({"videos": uniq, "cuentas": cuentas, "meta": meta}, ensure_ascii=False))
+    (OUT / "conclusiones.md").write_text(conclusiones(uniq))
+    log(f"OK: {len(uniq)} vídeos, {len(cuentas)} cuentas → {OUT}")
+
+if __name__ == "__main__":
+    main()

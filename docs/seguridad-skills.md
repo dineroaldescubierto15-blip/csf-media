@@ -54,3 +54,13 @@ Desde el 25-11-2026 (decisión de Pol) toda skill nueva se escanea **antes** de 
   filosofía de diseño. SkillSpector: CAUTION 0, sin hallazgos graves.
 - Descartadas: shadowtor/BrandDesign (1 estrella; llama a APIs externas y descarga mockups en cada uso),
   seb1n/awesome-ai-agent-skills · logo-design (161 instalaciones, solo guía).
+
+## Revisión del 12-12-2026 (datos del nicho, pedido por Pol)
+- **scrapecreators/agent-skills · scrapecreators-api** (`0b31b63`): solo `SKILL.md` (documentación de una API REST de
+  lectura: perfiles, Reels, vídeos de TikTok, búsquedas por palabra clave/hashtag, transcripciones). SkillSpector:
+  SAFE (7), sin hallazgos graves. No usa cookies ni cuentas de nadie: una clave de API (`SCRAPECREATORS_API_KEY`,
+  secreto de GitHub, nunca en el repo; 1 crédito por llamada). La usa `tools/nicho.py` (workflow `nicho.yml`).
+- Descartadas: StableSocial/AgentCash social-scraping (pide escribir secretos en la respuesta), Social Media Scraper
+  de ClawHub (pide credenciales de cuentas sociales y proxies), TikSpyder (solo TikTok, conda y SerpAPI).
+- Sin skill nueva: la API oficial de Instagram (business_discovery y hashtags) con el token de la cuenta y yt-dlp
+  para TikTok (páginas públicas sin sesión).

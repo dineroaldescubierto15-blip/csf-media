@@ -15,9 +15,10 @@ import os, sys, pathlib, subprocess, tempfile, tarfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ST = ROOT / "stats"
 PUB = ST / "clau_publica.pem"
-ENC = ST / "estadisticas.tar.enc"
-KEY = ST / "estadisticas.clau.enc"
-FILES = ("reels.json", "resum.md")
+NOMBRE = os.environ.get("CSF_CRYPTO_NOMBRE", "estadisticas")  # "nicho" para los datos de tools/nicho.py
+ENC = ST / f"{NOMBRE}.tar.enc"
+KEY = ST / f"{NOMBRE}.clau.enc"
+FILES = ("reels.json", "resum.md", "nicho.json", "conclusiones.md")
 
 def run(*a):
     subprocess.run(a, check=True, capture_output=True)
