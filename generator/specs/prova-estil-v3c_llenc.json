@@ -1,0 +1,247 @@
+{
+ "slug": "prova-estil-v3c_llenc",
+ "music_seed": 90,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "plan": {
+  "formato": "Tiempo de vida / Haz la cuenta con el ARCO MODERNO (accionable en positivo: una herramienta para decidir compras). Pilar: Finanzas personales (gastos).",
+  "idea": "Pasar un precio a horas de trabajo: con 1.500 € netos al mes y 40 h semanales (173 h/mes), la hora vale 8,65 €; un móvil de 1.000 € = 115 h (casi 3 semanas), unas zapatillas de 100 € = casi 12 h. Truco: precio ÷ tu hora antes de comprar.",
+  "por_que_se_comparte": "Navidad y regalos: se envía a quien pide un móvil caro o a la pareja/amigos; la cuenta se hace con el propio sueldo (comentarios con 'yo saco X horas').",
+  "palabra_clave": "Cuánto vale tu hora",
+  "ganchos": [
+   "Ese móvil de mil euros son ciento quince horas de tu vida. (5, 5, 5, 5)",
+   "Casi tres semanas trabajando para pagar un móvil. (4, 4, 5, 4)",
+   "¿Cuánto vale tu hora de trabajo? (3, 3, 4, 2)"
+  ],
+  "gancho": "Ese móvil de mil euros son ciento quince horas de tu vida.",
+  "bucle": "El gancho da la cifra pero no cómo se saca; la cuenta llega en la 3-4 y el truco para aplicarlo a cualquier compra en la 6. El cierre repite '1.000 € = 115 h' y empalma con el principio.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado primero: 1.000 € = 115 h de tu vida (reloj girando)."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: casi 3 semanas trabajando solo para pagarlo (slam + barras)."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La cuenta: 1.500 € netos (rodillo)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "173 h al mes → 8,65 €/h (punch)."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Zapatillas de 100 €: casi 12 h (barras)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "El truco: precio ÷ tu hora (escena clara)."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Envíaselo a quien pide el móvil por Navidad."
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (el supuesto del sueldo): rodillo + chips; la 4 tiene la cuenta escrita y el golpe.",
+  "re_ganchos": [
+   "~4 s: 'Casi tres semanas'",
+   "~8 s: 'La cuenta'",
+   "~16 s: '¿Unas zapatillas?'",
+   "~19 s: 'El truco'"
+  ],
+  "recompensa": "Saber cuánto vale tu hora y una regla rápida para cualquier compra.",
+  "cta": "Envíaselo a quien pide el móvil por Navidad.",
+  "skills": "gsap (TL: reloj con agujas que giran y barras de semanas que se llenan; hyperframes-registry como referencia de contadores), dataviz (barras de horas con datos calculados), iconos Lucide, earshot (escucha).",
+  "visual": "estilo v3-C (prueba): un solo lienzo, móvil grande fijo y la pantalla cambia; subtítulo arriba",
+  "claridad": "Una sola idea (precio ÷ lo que ganas por hora). El supuesto (1.500 € netos, 40 h) se dice y se escribe; cada paso de la cuenta está en pantalla; 'neto' se dice en la misma frase.",
+  "fuentes": [
+   "Ejemplo: 1.500 € netos al mes en 12 pagas y 40 h a la semana (40 × 52 / 12 = 173,3 h al mes): 8,65 € por hora. 1.000 € / 8,65 = 115,6 h (cálculo propio).",
+   "Jornada de referencia: 40 horas semanales (máximo legal ordinario, Estatuto de los Trabajadores, art. 34)."
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "El precio pasado a horas de trabajo",
+    "clave": "115",
+    "visual": "icono móvil + 1.000 € + 115 h enorme + reloj animado (GSAP)",
+    "texto_pantalla": "TIEMPO DE VIDA / 1.000 € / 115 h / de tu vida",
+    "cambios": [
+     "0,0 s todo visible (portada)",
+     "agujas del reloj girando",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Contraste: casi tres semanas de trabajo",
+    "clave": "3",
+    "visual": "'3 semanas' con slam + barras de 3 semanas que se llenan (GSAP)",
+    "texto_pantalla": "casi / 3 semanas / SOLO PARA PAGARLO",
+    "cambios": [
+     "0,0 s 'casi'",
+     "0,3 s slam",
+     "0,6-1,9 s barras",
+     "2,0 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "El supuesto: 1.500 € netos",
+    "clave": "1.500",
+    "visual": "chip LA CUENTA + cartera + 1.500 € en rodillo",
+    "texto_pantalla": "LA CUENTA / 1.500 € / NETOS AL MES",
+    "cambios": [
+     "0,0 s chip",
+     "0,6 s icono",
+     "1,3 s rodillo",
+     "2,3 s chip"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Horas de un mes y valor de tu hora",
+    "clave": "173",
+    "visual": "palabra de fondo 173 h + la cuenta que se escribe + 8,65 €/h con punch",
+    "texto_pantalla": "40 h × 52 semanas ÷ 12 / = 173 h al mes / 1.500 € ÷ 173 h / 8,65 €/h",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s cuenta",
+     "1,6 s 173 h",
+     "2,9 s división",
+     "4,0 s punch",
+     "4,9 s texto"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Otro ejemplo: zapatillas",
+    "clave": "12",
+    "visual": "icono + 100 € + ≈ 12 h en rodillo + barras móvil vs zapatillas",
+    "texto_pantalla": "100 € / ≈ 12 h",
+    "cambios": [
+     "0,0 s icono",
+     "0,6 s 100 €",
+     "1,0 s barras",
+     "1,6 s rodillo"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "El truco: precio entre tu hora",
+    "clave": "precio",
+    "visual": "escena clara: icono ÷ + 'precio ÷ tu hora' + chips",
+    "texto_pantalla": "EL TRUCO / precio ÷ tu hora / = HORAS DE TU VIDA / ¿LAS CAMBIARÍAS?",
+    "cambios": [
+     "0,0 s chip",
+     "0,8 s icono",
+     "1,6 s título",
+     "2,9 s chip",
+     "3,8 s chip"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "CTA de envío",
+    "clave": "Envíaselo",
+    "visual": "icono enviar + texto + chip 1.000 € = 115 h",
+    "texto_pantalla": "Envíaselo a quien pide el móvil por Navidad / 1.000 € = 115 h",
+    "cambios": [
+     "0,0 s icono",
+     "0,2 s texto",
+     "0,6 s chip"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Ese móvil de mil euros son ciento quince horas de tu vida.",
+   "texto": "Ese móvil de 1.000 euros son 115 horas de tu vida.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<style>\n.scene{background:radial-gradient(ellipse 900px 700px at 50% 30%,rgba(244,197,66,.13),transparent 70%),radial-gradient(ellipse 700px 600px at 80% 95%,rgba(244,197,66,.06),transparent 70%),#0A0A0A}\n.scene::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(245,245,242,.07) 1.5px,transparent 1.6px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);pointer-events:none;z-index:0}\n.v3c{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:2px solid rgba(244,197,66,.32);border-radius:34px;box-shadow:0 0 60px rgba(244,197,66,.14),inset 0 1px 0 rgba(255,255,255,.08);padding:34px 38px}\n.v3c.dim{border-color:rgba(245,245,242,.14);box-shadow:0 0 40px rgba(0,0,0,.4)}\n.v3h{display:flex;align-items:center;gap:12px;font:600 26px/1 ui-monospace,Menlo,monospace;color:#8A8A85;margin-bottom:26px}\n.v3h i.d{width:16px;height:16px;border-radius:50%;background:#3A3A37;display:inline-block}\n.v3h i.d:first-child{background:#F4C542}\n.v3h span{margin-left:auto}\n.v3chip{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;border:2px solid rgba(244,197,66,.55);color:#F4C542;font:700 30px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.18)}\n.v3chip.w{border-color:rgba(245,245,242,.25);color:#F5F5F2;background:rgba(255,255,255,.04);box-shadow:none}\n.v3big{font:800 200px/1 Inter,sans-serif;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n.v3mono{font:600 34px/1.5 ui-monospace,Menlo,monospace;color:#CFCFCA}\n.v3row{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(245,245,242,.08);font-size:40px;color:#CFCFCA}\n.v3row b{font-weight:800}\n.v3bar{height:30px;border-radius:15px;background:#1E1E1C;overflow:hidden;position:relative}\n.v3bar>i{position:absolute;inset:0 auto 0 0;border-radius:15px;background:linear-gradient(90deg,#C99A1E,#F4C542);box-shadow:0 0 24px rgba(244,197,66,.6);display:block}\n.scene>.v3dock,.v3dock{position:absolute!important;top:205px;left:90px;right:90px;display:flex;gap:14px;z-index:3}\n.v3dock div{flex:1;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;border:2px solid rgba(245,245,242,.1);background:rgba(255,255,255,.03);font:700 25px/1 Inter,sans-serif;color:#6F6F6B}\n.v3dock div b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1E1E1C;color:#8A8A85;font-size:22px;flex:none}\n.v3dock div.on{border-color:rgba(244,197,66,.6);color:#F5F5F2;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.2)}\n.v3dock div.on b{background:#F4C542;color:#0A0A0A}\n.v3dock div.ok b{background:#3A3A37;color:#F4C542}\n.v3phone{width:430px;height:780px;border-radius:64px;border:3px solid #3A3A37;background:linear-gradient(180deg,#151513,#0E0E0D);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(244,197,66,.12);position:relative;padding:70px 34px 34px;display:flex;flex-direction:column;gap:22px}\n.v3phone::before{content:'';position:absolute;top:22px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}\n.v3btn{padding:24px;border-radius:22px;text-align:center;font:800 36px/1 Inter,sans-serif}\n.v3btn.y{background:#F4C542;color:#0A0A0A;box-shadow:0 0 34px rgba(244,197,66,.5)}\n.v3btn.n{background:#1E1E1C;color:#CFCFCA;border:2px solid #2E2E2B}\n.scene>.v3cur,.v3cur{position:absolute!important;top:0;left:0;width:56px;height:56px;z-index:5}\n</style><style>\n#subs{top:150px!important;height:120px!important;font-size:50px!important}\n.cv{position:absolute!important;left:50%;top:330px;margin-left:-330px;width:660px;height:1180px;border-radius:84px;border:4px solid #3A3A37;background:#0E0E0D;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(244,197,66,.16);z-index:2;overflow:hidden}\n.cv::before{content:'';position:absolute;top:26px;left:50%;width:170px;height:42px;margin-left:-85px;border-radius:24px;background:#000;z-index:3}\n.cvs{position:absolute;inset:0;padding:110px 46px 46px;display:flex;flex-direction:column;gap:26px}\n.cvt{display:flex;justify-content:space-between;font:700 26px Inter;color:#8A8A85}\n.cvb{display:flex;gap:10px;margin-top:auto}.cvb i{flex:1;height:8px;border-radius:4px;background:#2A2A27;display:block}.cvb i.on{background:#F4C542;box-shadow:0 0 12px rgba(244,197,66,.7)}\n.cvbig{font:800 150px/1 Inter;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n</style><div class=\"cv\"><div class=\"cvs\"><div class=\"cvt\"><span>carrito</span><span>9:41</span></div><div style=\"display:grid;place-items:center;height:330px;border-radius:34px;background:rgba(255,255,255,.04)\"><i data-icon=\"lucide:smartphone\" data-size=\"200\" class=\"w\"></i></div>\n<div style=\"font:700 40px Inter;color:#CFCFCA\">Móvil nuevo · 1.000 €</div>\n<div class=\"v3chip\" style=\"align-self:flex-start\">TIEMPO DE VIDA</div><div class=\"cvbig\">115 h</div>\n<div class=\"v3btn y\" id=\"cpay\">Pagar 1.000 €</div><div class=\"cvb\"><i class=\"on\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i></div></div></div><script>{const tl=TL(0);tl.to(\"#cpay\",{scale:.96,duration:.15,yoyo:true,repeat:3},1.6);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Casi tres semanas trabajando. Solo para pagarlo.",
+   "texto": "Casi 3 semanas trabajando. Solo para pagarlo.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<style>\n.scene{background:radial-gradient(ellipse 900px 700px at 50% 30%,rgba(244,197,66,.13),transparent 70%),radial-gradient(ellipse 700px 600px at 80% 95%,rgba(244,197,66,.06),transparent 70%),#0A0A0A}\n.scene::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(245,245,242,.07) 1.5px,transparent 1.6px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);pointer-events:none;z-index:0}\n.v3c{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:2px solid rgba(244,197,66,.32);border-radius:34px;box-shadow:0 0 60px rgba(244,197,66,.14),inset 0 1px 0 rgba(255,255,255,.08);padding:34px 38px}\n.v3c.dim{border-color:rgba(245,245,242,.14);box-shadow:0 0 40px rgba(0,0,0,.4)}\n.v3h{display:flex;align-items:center;gap:12px;font:600 26px/1 ui-monospace,Menlo,monospace;color:#8A8A85;margin-bottom:26px}\n.v3h i.d{width:16px;height:16px;border-radius:50%;background:#3A3A37;display:inline-block}\n.v3h i.d:first-child{background:#F4C542}\n.v3h span{margin-left:auto}\n.v3chip{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;border:2px solid rgba(244,197,66,.55);color:#F4C542;font:700 30px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.18)}\n.v3chip.w{border-color:rgba(245,245,242,.25);color:#F5F5F2;background:rgba(255,255,255,.04);box-shadow:none}\n.v3big{font:800 200px/1 Inter,sans-serif;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n.v3mono{font:600 34px/1.5 ui-monospace,Menlo,monospace;color:#CFCFCA}\n.v3row{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(245,245,242,.08);font-size:40px;color:#CFCFCA}\n.v3row b{font-weight:800}\n.v3bar{height:30px;border-radius:15px;background:#1E1E1C;overflow:hidden;position:relative}\n.v3bar>i{position:absolute;inset:0 auto 0 0;border-radius:15px;background:linear-gradient(90deg,#C99A1E,#F4C542);box-shadow:0 0 24px rgba(244,197,66,.6);display:block}\n.scene>.v3dock,.v3dock{position:absolute!important;top:205px;left:90px;right:90px;display:flex;gap:14px;z-index:3}\n.v3dock div{flex:1;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;border:2px solid rgba(245,245,242,.1);background:rgba(255,255,255,.03);font:700 25px/1 Inter,sans-serif;color:#6F6F6B}\n.v3dock div b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1E1E1C;color:#8A8A85;font-size:22px;flex:none}\n.v3dock div.on{border-color:rgba(244,197,66,.6);color:#F5F5F2;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.2)}\n.v3dock div.on b{background:#F4C542;color:#0A0A0A}\n.v3dock div.ok b{background:#3A3A37;color:#F4C542}\n.v3phone{width:430px;height:780px;border-radius:64px;border:3px solid #3A3A37;background:linear-gradient(180deg,#151513,#0E0E0D);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(244,197,66,.12);position:relative;padding:70px 34px 34px;display:flex;flex-direction:column;gap:22px}\n.v3phone::before{content:'';position:absolute;top:22px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}\n.v3btn{padding:24px;border-radius:22px;text-align:center;font:800 36px/1 Inter,sans-serif}\n.v3btn.y{background:#F4C542;color:#0A0A0A;box-shadow:0 0 34px rgba(244,197,66,.5)}\n.v3btn.n{background:#1E1E1C;color:#CFCFCA;border:2px solid #2E2E2B}\n.scene>.v3cur,.v3cur{position:absolute!important;top:0;left:0;width:56px;height:56px;z-index:5}\n</style><style>\n#subs{top:150px!important;height:120px!important;font-size:50px!important}\n.cv{position:absolute!important;left:50%;top:330px;margin-left:-330px;width:660px;height:1180px;border-radius:84px;border:4px solid #3A3A37;background:#0E0E0D;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(244,197,66,.16);z-index:2;overflow:hidden}\n.cv::before{content:'';position:absolute;top:26px;left:50%;width:170px;height:42px;margin-left:-85px;border-radius:24px;background:#000;z-index:3}\n.cvs{position:absolute;inset:0;padding:110px 46px 46px;display:flex;flex-direction:column;gap:26px}\n.cvt{display:flex;justify-content:space-between;font:700 26px Inter;color:#8A8A85}\n.cvb{display:flex;gap:10px;margin-top:auto}.cvb i{flex:1;height:8px;border-radius:4px;background:#2A2A27;display:block}.cvb i.on{background:#F4C542;box-shadow:0 0 12px rgba(244,197,66,.7)}\n.cvbig{font:800 150px/1 Inter;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n</style><div class=\"cv\"><div class=\"cvs\"><div class=\"cvt\"><span>calendario</span><span>9:41</span></div><div style=\"font:800 54px Inter;color:#CFCFCA\">casi</div><div class=\"cvbig\" style=\"font-size:104px\" data-in=\"0.3\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\">3 semanas</div>\n<div id=\"ccal\" style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:10px\"><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"0\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"0\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"0\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"0\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"1\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"0\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"0\"></i><i style=\"display:block;height:64px;border-radius:12px;background:#1E1E1C\" data-w=\"0\"></i></div>\n<div class=\"v3chip\" data-in=\"2.0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"align-self:center\">SOLO PARA PAGARLO</div><div class=\"cvb\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i></div></div></div><script>{const tl=TL(1);[...document.querySelectorAll('#ccal i')].filter(e=>e.dataset.w==='1').forEach((e,i)=>tl.to(e,{backgroundColor:'#F4C542',boxShadow:'0 0 14px rgba(244,197,66,.6)',duration:.1},0.5+i*0.09));}</script>"
+  },
+  {
+   "voz": "La cuenta: si cobras mil quinientos euros netos al mes.",
+   "texto": "La cuenta: si cobras 1.500 euros netos al mes.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<style>\n.scene{background:radial-gradient(ellipse 900px 700px at 50% 30%,rgba(244,197,66,.13),transparent 70%),radial-gradient(ellipse 700px 600px at 80% 95%,rgba(244,197,66,.06),transparent 70%),#0A0A0A}\n.scene::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(245,245,242,.07) 1.5px,transparent 1.6px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);pointer-events:none;z-index:0}\n.v3c{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:2px solid rgba(244,197,66,.32);border-radius:34px;box-shadow:0 0 60px rgba(244,197,66,.14),inset 0 1px 0 rgba(255,255,255,.08);padding:34px 38px}\n.v3c.dim{border-color:rgba(245,245,242,.14);box-shadow:0 0 40px rgba(0,0,0,.4)}\n.v3h{display:flex;align-items:center;gap:12px;font:600 26px/1 ui-monospace,Menlo,monospace;color:#8A8A85;margin-bottom:26px}\n.v3h i.d{width:16px;height:16px;border-radius:50%;background:#3A3A37;display:inline-block}\n.v3h i.d:first-child{background:#F4C542}\n.v3h span{margin-left:auto}\n.v3chip{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;border:2px solid rgba(244,197,66,.55);color:#F4C542;font:700 30px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.18)}\n.v3chip.w{border-color:rgba(245,245,242,.25);color:#F5F5F2;background:rgba(255,255,255,.04);box-shadow:none}\n.v3big{font:800 200px/1 Inter,sans-serif;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n.v3mono{font:600 34px/1.5 ui-monospace,Menlo,monospace;color:#CFCFCA}\n.v3row{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(245,245,242,.08);font-size:40px;color:#CFCFCA}\n.v3row b{font-weight:800}\n.v3bar{height:30px;border-radius:15px;background:#1E1E1C;overflow:hidden;position:relative}\n.v3bar>i{position:absolute;inset:0 auto 0 0;border-radius:15px;background:linear-gradient(90deg,#C99A1E,#F4C542);box-shadow:0 0 24px rgba(244,197,66,.6);display:block}\n.scene>.v3dock,.v3dock{position:absolute!important;top:205px;left:90px;right:90px;display:flex;gap:14px;z-index:3}\n.v3dock div{flex:1;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;border:2px solid rgba(245,245,242,.1);background:rgba(255,255,255,.03);font:700 25px/1 Inter,sans-serif;color:#6F6F6B}\n.v3dock div b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1E1E1C;color:#8A8A85;font-size:22px;flex:none}\n.v3dock div.on{border-color:rgba(244,197,66,.6);color:#F5F5F2;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.2)}\n.v3dock div.on b{background:#F4C542;color:#0A0A0A}\n.v3dock div.ok b{background:#3A3A37;color:#F4C542}\n.v3phone{width:430px;height:780px;border-radius:64px;border:3px solid #3A3A37;background:linear-gradient(180deg,#151513,#0E0E0D);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(244,197,66,.12);position:relative;padding:70px 34px 34px;display:flex;flex-direction:column;gap:22px}\n.v3phone::before{content:'';position:absolute;top:22px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}\n.v3btn{padding:24px;border-radius:22px;text-align:center;font:800 36px/1 Inter,sans-serif}\n.v3btn.y{background:#F4C542;color:#0A0A0A;box-shadow:0 0 34px rgba(244,197,66,.5)}\n.v3btn.n{background:#1E1E1C;color:#CFCFCA;border:2px solid #2E2E2B}\n.scene>.v3cur,.v3cur{position:absolute!important;top:0;left:0;width:56px;height:56px;z-index:5}\n</style><style>\n#subs{top:150px!important;height:120px!important;font-size:50px!important}\n.cv{position:absolute!important;left:50%;top:330px;margin-left:-330px;width:660px;height:1180px;border-radius:84px;border:4px solid #3A3A37;background:#0E0E0D;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(244,197,66,.16);z-index:2;overflow:hidden}\n.cv::before{content:'';position:absolute;top:26px;left:50%;width:170px;height:42px;margin-left:-85px;border-radius:24px;background:#000;z-index:3}\n.cvs{position:absolute;inset:0;padding:110px 46px 46px;display:flex;flex-direction:column;gap:26px}\n.cvt{display:flex;justify-content:space-between;font:700 26px Inter;color:#8A8A85}\n.cvb{display:flex;gap:10px;margin-top:auto}.cvb i{flex:1;height:8px;border-radius:4px;background:#2A2A27;display:block}.cvb i.on{background:#F4C542;box-shadow:0 0 12px rgba(244,197,66,.7)}\n.cvbig{font:800 150px/1 Inter;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n</style><div class=\"cv\"><div class=\"cvs\"><div class=\"cvt\"><span>nómina</span><span>9:41</span></div><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"align-self:flex-start\">LA CUENTA</div>\n<div class=\"v3row\"><span>Pagas al año</span><b>12</b></div><div class=\"v3row\"><span>Horas al mes</span><b>173</b></div>\n<div style=\"font:700 40px Inter;color:#F5F5F2;margin-top:20px\">Neto al mes</div>\n<div class=\"cvbig\" data-in=\"1.3\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"1500\" data-suf=\" €\" data-sfx=\"caja\"></div><div class=\"cvb\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i></div></div></div><div class=\"src\" style=\"position:absolute;bottom:250px;left:90px;right:90px;z-index:3\" data-in=\"0.3\" data-a=\"fade\">Ejemplo con 1.500 € netos en 12 pagas. Haz la cuenta con tu sueldo.</div>"
+  },
+  {
+   "voz": "Un mes son unas ciento setenta y tres horas de trabajo. Tu hora vale ocho con sesenta y cinco.",
+   "texto": "Un mes son unas 173 horas de trabajo. Tu hora vale 8,65.",
+   "trans": "cut",
+   "html": "<style>\n.scene{background:radial-gradient(ellipse 900px 700px at 50% 30%,rgba(244,197,66,.13),transparent 70%),radial-gradient(ellipse 700px 600px at 80% 95%,rgba(244,197,66,.06),transparent 70%),#0A0A0A}\n.scene::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(245,245,242,.07) 1.5px,transparent 1.6px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);pointer-events:none;z-index:0}\n.v3c{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:2px solid rgba(244,197,66,.32);border-radius:34px;box-shadow:0 0 60px rgba(244,197,66,.14),inset 0 1px 0 rgba(255,255,255,.08);padding:34px 38px}\n.v3c.dim{border-color:rgba(245,245,242,.14);box-shadow:0 0 40px rgba(0,0,0,.4)}\n.v3h{display:flex;align-items:center;gap:12px;font:600 26px/1 ui-monospace,Menlo,monospace;color:#8A8A85;margin-bottom:26px}\n.v3h i.d{width:16px;height:16px;border-radius:50%;background:#3A3A37;display:inline-block}\n.v3h i.d:first-child{background:#F4C542}\n.v3h span{margin-left:auto}\n.v3chip{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;border:2px solid rgba(244,197,66,.55);color:#F4C542;font:700 30px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.18)}\n.v3chip.w{border-color:rgba(245,245,242,.25);color:#F5F5F2;background:rgba(255,255,255,.04);box-shadow:none}\n.v3big{font:800 200px/1 Inter,sans-serif;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n.v3mono{font:600 34px/1.5 ui-monospace,Menlo,monospace;color:#CFCFCA}\n.v3row{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(245,245,242,.08);font-size:40px;color:#CFCFCA}\n.v3row b{font-weight:800}\n.v3bar{height:30px;border-radius:15px;background:#1E1E1C;overflow:hidden;position:relative}\n.v3bar>i{position:absolute;inset:0 auto 0 0;border-radius:15px;background:linear-gradient(90deg,#C99A1E,#F4C542);box-shadow:0 0 24px rgba(244,197,66,.6);display:block}\n.scene>.v3dock,.v3dock{position:absolute!important;top:205px;left:90px;right:90px;display:flex;gap:14px;z-index:3}\n.v3dock div{flex:1;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;border:2px solid rgba(245,245,242,.1);background:rgba(255,255,255,.03);font:700 25px/1 Inter,sans-serif;color:#6F6F6B}\n.v3dock div b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1E1E1C;color:#8A8A85;font-size:22px;flex:none}\n.v3dock div.on{border-color:rgba(244,197,66,.6);color:#F5F5F2;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.2)}\n.v3dock div.on b{background:#F4C542;color:#0A0A0A}\n.v3dock div.ok b{background:#3A3A37;color:#F4C542}\n.v3phone{width:430px;height:780px;border-radius:64px;border:3px solid #3A3A37;background:linear-gradient(180deg,#151513,#0E0E0D);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(244,197,66,.12);position:relative;padding:70px 34px 34px;display:flex;flex-direction:column;gap:22px}\n.v3phone::before{content:'';position:absolute;top:22px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}\n.v3btn{padding:24px;border-radius:22px;text-align:center;font:800 36px/1 Inter,sans-serif}\n.v3btn.y{background:#F4C542;color:#0A0A0A;box-shadow:0 0 34px rgba(244,197,66,.5)}\n.v3btn.n{background:#1E1E1C;color:#CFCFCA;border:2px solid #2E2E2B}\n.scene>.v3cur,.v3cur{position:absolute!important;top:0;left:0;width:56px;height:56px;z-index:5}\n</style><style>\n#subs{top:150px!important;height:120px!important;font-size:50px!important}\n.cv{position:absolute!important;left:50%;top:330px;margin-left:-330px;width:660px;height:1180px;border-radius:84px;border:4px solid #3A3A37;background:#0E0E0D;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(244,197,66,.16);z-index:2;overflow:hidden}\n.cv::before{content:'';position:absolute;top:26px;left:50%;width:170px;height:42px;margin-left:-85px;border-radius:24px;background:#000;z-index:3}\n.cvs{position:absolute;inset:0;padding:110px 46px 46px;display:flex;flex-direction:column;gap:26px}\n.cvt{display:flex;justify-content:space-between;font:700 26px Inter;color:#8A8A85}\n.cvb{display:flex;gap:10px;margin-top:auto}.cvb i{flex:1;height:8px;border-radius:4px;background:#2A2A27;display:block}.cvb i.on{background:#F4C542;box-shadow:0 0 12px rgba(244,197,66,.7)}\n.cvbig{font:800 150px/1 Inter;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n</style><div class=\"cv\"><div class=\"cvs\"><div class=\"cvt\"><span>calculadora</span><span>9:41</span></div><div class=\"v3mono\" style=\"font-size:32px\"><span data-in=\"0.3\" data-a=\"type\" data-sfx=\"type\">40 h × 52 sem ÷ 12</span></div>\n<div class=\"v3mono\" data-in=\"1.6\" data-a=\"left\" style=\"color:#F4C542;font-size:32px\">= 173 h al mes</div>\n<div class=\"v3mono\" data-in=\"2.9\" data-a=\"left\" style=\"font-size:32px\">1.500 € ÷ 173 h</div>\n<div data-in=\"4.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\" style=\"margin-top:30px\"><div style=\"font:700 30px Inter;color:#8A8A85;letter-spacing:.08em\">TU HORA VALE</div><div class=\"cvbig\">8,65 €</div></div><div class=\"cvb\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i></div></div></div>"
+  },
+  {
+   "voz": "¿Unas zapatillas de cien euros? Casi doce horas.",
+   "texto": "¿Unas zapatillas de 100 euros? Casi 12 horas.",
+   "trans": "cut",
+   "html": "<style>\n.scene{background:radial-gradient(ellipse 900px 700px at 50% 30%,rgba(244,197,66,.13),transparent 70%),radial-gradient(ellipse 700px 600px at 80% 95%,rgba(244,197,66,.06),transparent 70%),#0A0A0A}\n.scene::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(245,245,242,.07) 1.5px,transparent 1.6px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);pointer-events:none;z-index:0}\n.v3c{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:2px solid rgba(244,197,66,.32);border-radius:34px;box-shadow:0 0 60px rgba(244,197,66,.14),inset 0 1px 0 rgba(255,255,255,.08);padding:34px 38px}\n.v3c.dim{border-color:rgba(245,245,242,.14);box-shadow:0 0 40px rgba(0,0,0,.4)}\n.v3h{display:flex;align-items:center;gap:12px;font:600 26px/1 ui-monospace,Menlo,monospace;color:#8A8A85;margin-bottom:26px}\n.v3h i.d{width:16px;height:16px;border-radius:50%;background:#3A3A37;display:inline-block}\n.v3h i.d:first-child{background:#F4C542}\n.v3h span{margin-left:auto}\n.v3chip{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;border:2px solid rgba(244,197,66,.55);color:#F4C542;font:700 30px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.18)}\n.v3chip.w{border-color:rgba(245,245,242,.25);color:#F5F5F2;background:rgba(255,255,255,.04);box-shadow:none}\n.v3big{font:800 200px/1 Inter,sans-serif;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n.v3mono{font:600 34px/1.5 ui-monospace,Menlo,monospace;color:#CFCFCA}\n.v3row{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(245,245,242,.08);font-size:40px;color:#CFCFCA}\n.v3row b{font-weight:800}\n.v3bar{height:30px;border-radius:15px;background:#1E1E1C;overflow:hidden;position:relative}\n.v3bar>i{position:absolute;inset:0 auto 0 0;border-radius:15px;background:linear-gradient(90deg,#C99A1E,#F4C542);box-shadow:0 0 24px rgba(244,197,66,.6);display:block}\n.scene>.v3dock,.v3dock{position:absolute!important;top:205px;left:90px;right:90px;display:flex;gap:14px;z-index:3}\n.v3dock div{flex:1;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;border:2px solid rgba(245,245,242,.1);background:rgba(255,255,255,.03);font:700 25px/1 Inter,sans-serif;color:#6F6F6B}\n.v3dock div b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1E1E1C;color:#8A8A85;font-size:22px;flex:none}\n.v3dock div.on{border-color:rgba(244,197,66,.6);color:#F5F5F2;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.2)}\n.v3dock div.on b{background:#F4C542;color:#0A0A0A}\n.v3dock div.ok b{background:#3A3A37;color:#F4C542}\n.v3phone{width:430px;height:780px;border-radius:64px;border:3px solid #3A3A37;background:linear-gradient(180deg,#151513,#0E0E0D);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(244,197,66,.12);position:relative;padding:70px 34px 34px;display:flex;flex-direction:column;gap:22px}\n.v3phone::before{content:'';position:absolute;top:22px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}\n.v3btn{padding:24px;border-radius:22px;text-align:center;font:800 36px/1 Inter,sans-serif}\n.v3btn.y{background:#F4C542;color:#0A0A0A;box-shadow:0 0 34px rgba(244,197,66,.5)}\n.v3btn.n{background:#1E1E1C;color:#CFCFCA;border:2px solid #2E2E2B}\n.scene>.v3cur,.v3cur{position:absolute!important;top:0;left:0;width:56px;height:56px;z-index:5}\n</style><style>\n#subs{top:150px!important;height:120px!important;font-size:50px!important}\n.cv{position:absolute!important;left:50%;top:330px;margin-left:-330px;width:660px;height:1180px;border-radius:84px;border:4px solid #3A3A37;background:#0E0E0D;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(244,197,66,.16);z-index:2;overflow:hidden}\n.cv::before{content:'';position:absolute;top:26px;left:50%;width:170px;height:42px;margin-left:-85px;border-radius:24px;background:#000;z-index:3}\n.cvs{position:absolute;inset:0;padding:110px 46px 46px;display:flex;flex-direction:column;gap:26px}\n.cvt{display:flex;justify-content:space-between;font:700 26px Inter;color:#8A8A85}\n.cvb{display:flex;gap:10px;margin-top:auto}.cvb i{flex:1;height:8px;border-radius:4px;background:#2A2A27;display:block}.cvb i.on{background:#F4C542;box-shadow:0 0 12px rgba(244,197,66,.7)}\n.cvbig{font:800 150px/1 Inter;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n</style><div class=\"cv\"><div class=\"cvs\"><div class=\"cvt\"><span>comparar</span><span>9:41</span></div><div class=\"v3c dim\" style=\"padding:26px\"><div style=\"font:700 34px Inter;color:#CFCFCA\">Zapatillas · 100 €</div><div class=\"cvbig\" style=\"font-size:100px\" data-in=\"1.6\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"12\" data-pre=\"≈ \" data-suf=\" h\"></div><div class=\"v3bar\"><i id=\"cb1\" style=\"width:10.4%\"></i></div></div>\n<div class=\"v3c\" style=\"padding:26px\"><div style=\"font:700 34px Inter;color:#CFCFCA\">Móvil · 1.000 €</div><div class=\"cvbig\" style=\"font-size:100px\">115 h</div><div class=\"v3bar\"><i id=\"cb2\" style=\"width:100%\"></i></div></div><div class=\"cvb\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"\"></i><i class=\"\"></i></div></div></div><script>{const tl=TL(4);tl.from('#cb2',{width:'0%',duration:1.2,ease:'power2.out'},0.4);tl.from('#cb1',{width:'0%',duration:.8,ease:'power2.out'},1.6);}</script>"
+  },
+  {
+   "voz": "El truco: antes de comprar, divide el precio entre tu hora. ¿Lo cambiarías por esas horas?",
+   "texto": "El truco: antes de comprar, divide el precio entre tu hora. ¿Lo cambiarías por esas horas?",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<style>\n.scene{background:radial-gradient(ellipse 900px 700px at 50% 30%,rgba(244,197,66,.13),transparent 70%),radial-gradient(ellipse 700px 600px at 80% 95%,rgba(244,197,66,.06),transparent 70%),#0A0A0A}\n.scene::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(245,245,242,.07) 1.5px,transparent 1.6px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);pointer-events:none;z-index:0}\n.v3c{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:2px solid rgba(244,197,66,.32);border-radius:34px;box-shadow:0 0 60px rgba(244,197,66,.14),inset 0 1px 0 rgba(255,255,255,.08);padding:34px 38px}\n.v3c.dim{border-color:rgba(245,245,242,.14);box-shadow:0 0 40px rgba(0,0,0,.4)}\n.v3h{display:flex;align-items:center;gap:12px;font:600 26px/1 ui-monospace,Menlo,monospace;color:#8A8A85;margin-bottom:26px}\n.v3h i.d{width:16px;height:16px;border-radius:50%;background:#3A3A37;display:inline-block}\n.v3h i.d:first-child{background:#F4C542}\n.v3h span{margin-left:auto}\n.v3chip{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;border:2px solid rgba(244,197,66,.55);color:#F4C542;font:700 30px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.18)}\n.v3chip.w{border-color:rgba(245,245,242,.25);color:#F5F5F2;background:rgba(255,255,255,.04);box-shadow:none}\n.v3big{font:800 200px/1 Inter,sans-serif;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n.v3mono{font:600 34px/1.5 ui-monospace,Menlo,monospace;color:#CFCFCA}\n.v3row{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(245,245,242,.08);font-size:40px;color:#CFCFCA}\n.v3row b{font-weight:800}\n.v3bar{height:30px;border-radius:15px;background:#1E1E1C;overflow:hidden;position:relative}\n.v3bar>i{position:absolute;inset:0 auto 0 0;border-radius:15px;background:linear-gradient(90deg,#C99A1E,#F4C542);box-shadow:0 0 24px rgba(244,197,66,.6);display:block}\n.scene>.v3dock,.v3dock{position:absolute!important;top:205px;left:90px;right:90px;display:flex;gap:14px;z-index:3}\n.v3dock div{flex:1;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;border:2px solid rgba(245,245,242,.1);background:rgba(255,255,255,.03);font:700 25px/1 Inter,sans-serif;color:#6F6F6B}\n.v3dock div b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1E1E1C;color:#8A8A85;font-size:22px;flex:none}\n.v3dock div.on{border-color:rgba(244,197,66,.6);color:#F5F5F2;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.2)}\n.v3dock div.on b{background:#F4C542;color:#0A0A0A}\n.v3dock div.ok b{background:#3A3A37;color:#F4C542}\n.v3phone{width:430px;height:780px;border-radius:64px;border:3px solid #3A3A37;background:linear-gradient(180deg,#151513,#0E0E0D);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(244,197,66,.12);position:relative;padding:70px 34px 34px;display:flex;flex-direction:column;gap:22px}\n.v3phone::before{content:'';position:absolute;top:22px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}\n.v3btn{padding:24px;border-radius:22px;text-align:center;font:800 36px/1 Inter,sans-serif}\n.v3btn.y{background:#F4C542;color:#0A0A0A;box-shadow:0 0 34px rgba(244,197,66,.5)}\n.v3btn.n{background:#1E1E1C;color:#CFCFCA;border:2px solid #2E2E2B}\n.scene>.v3cur,.v3cur{position:absolute!important;top:0;left:0;width:56px;height:56px;z-index:5}\n</style><style>\n#subs{top:150px!important;height:120px!important;font-size:50px!important}\n.cv{position:absolute!important;left:50%;top:330px;margin-left:-330px;width:660px;height:1180px;border-radius:84px;border:4px solid #3A3A37;background:#0E0E0D;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(244,197,66,.16);z-index:2;overflow:hidden}\n.cv::before{content:'';position:absolute;top:26px;left:50%;width:170px;height:42px;margin-left:-85px;border-radius:24px;background:#000;z-index:3}\n.cvs{position:absolute;inset:0;padding:110px 46px 46px;display:flex;flex-direction:column;gap:26px}\n.cvt{display:flex;justify-content:space-between;font:700 26px Inter;color:#8A8A85}\n.cvb{display:flex;gap:10px;margin-top:auto}.cvb i{flex:1;height:8px;border-radius:4px;background:#2A2A27;display:block}.cvb i.on{background:#F4C542;box-shadow:0 0 12px rgba(244,197,66,.7)}\n.cvbig{font:800 150px/1 Inter;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n</style><div class=\"cv\"><div class=\"cvs\"><div class=\"cvt\"><span>antes de pagar</span><span>9:41</span></div><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"align-self:flex-start\">EL TRUCO</div>\n<div class=\"v3row\" data-in=\"0.8\" data-a=\"left\"><span>Precio</span><b>1.000 €</b></div>\n<div class=\"v3row\" data-in=\"1.6\" data-a=\"left\"><span>÷ Tu hora</span><b>8,65 €</b></div>\n<div class=\"v3row\" data-in=\"2.6\" data-a=\"left\" style=\"border:0\"><span style=\"color:#F5F5F2;font-weight:700\">= Horas</span><b class=\"g\" style=\"font-size:60px\">115 h</b></div>\n<div class=\"v3btn y\" data-in=\"3.6\" data-a=\"pop\">¿Pagar con 115 h?</div><div class=\"v3btn n\" data-in=\"3.8\" data-a=\"pop\">Cancelar</div><div class=\"cvb\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"\"></i></div></div></div>"
+  },
+  {
+   "voz": "Envíaselo a quien pide el móvil por Navidad.",
+   "texto": "Envíaselo a quien pide el móvil por Navidad.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<style>\n.scene{background:radial-gradient(ellipse 900px 700px at 50% 30%,rgba(244,197,66,.13),transparent 70%),radial-gradient(ellipse 700px 600px at 80% 95%,rgba(244,197,66,.06),transparent 70%),#0A0A0A}\n.scene::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(245,245,242,.07) 1.5px,transparent 1.6px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);pointer-events:none;z-index:0}\n.v3c{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:2px solid rgba(244,197,66,.32);border-radius:34px;box-shadow:0 0 60px rgba(244,197,66,.14),inset 0 1px 0 rgba(255,255,255,.08);padding:34px 38px}\n.v3c.dim{border-color:rgba(245,245,242,.14);box-shadow:0 0 40px rgba(0,0,0,.4)}\n.v3h{display:flex;align-items:center;gap:12px;font:600 26px/1 ui-monospace,Menlo,monospace;color:#8A8A85;margin-bottom:26px}\n.v3h i.d{width:16px;height:16px;border-radius:50%;background:#3A3A37;display:inline-block}\n.v3h i.d:first-child{background:#F4C542}\n.v3h span{margin-left:auto}\n.v3chip{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;border:2px solid rgba(244,197,66,.55);color:#F4C542;font:700 30px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.18)}\n.v3chip.w{border-color:rgba(245,245,242,.25);color:#F5F5F2;background:rgba(255,255,255,.04);box-shadow:none}\n.v3big{font:800 200px/1 Inter,sans-serif;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n.v3mono{font:600 34px/1.5 ui-monospace,Menlo,monospace;color:#CFCFCA}\n.v3row{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(245,245,242,.08);font-size:40px;color:#CFCFCA}\n.v3row b{font-weight:800}\n.v3bar{height:30px;border-radius:15px;background:#1E1E1C;overflow:hidden;position:relative}\n.v3bar>i{position:absolute;inset:0 auto 0 0;border-radius:15px;background:linear-gradient(90deg,#C99A1E,#F4C542);box-shadow:0 0 24px rgba(244,197,66,.6);display:block}\n.scene>.v3dock,.v3dock{position:absolute!important;top:205px;left:90px;right:90px;display:flex;gap:14px;z-index:3}\n.v3dock div{flex:1;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;border:2px solid rgba(245,245,242,.1);background:rgba(255,255,255,.03);font:700 25px/1 Inter,sans-serif;color:#6F6F6B}\n.v3dock div b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1E1E1C;color:#8A8A85;font-size:22px;flex:none}\n.v3dock div.on{border-color:rgba(244,197,66,.6);color:#F5F5F2;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.2)}\n.v3dock div.on b{background:#F4C542;color:#0A0A0A}\n.v3dock div.ok b{background:#3A3A37;color:#F4C542}\n.v3phone{width:430px;height:780px;border-radius:64px;border:3px solid #3A3A37;background:linear-gradient(180deg,#151513,#0E0E0D);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(244,197,66,.12);position:relative;padding:70px 34px 34px;display:flex;flex-direction:column;gap:22px}\n.v3phone::before{content:'';position:absolute;top:22px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}\n.v3btn{padding:24px;border-radius:22px;text-align:center;font:800 36px/1 Inter,sans-serif}\n.v3btn.y{background:#F4C542;color:#0A0A0A;box-shadow:0 0 34px rgba(244,197,66,.5)}\n.v3btn.n{background:#1E1E1C;color:#CFCFCA;border:2px solid #2E2E2B}\n.scene>.v3cur,.v3cur{position:absolute!important;top:0;left:0;width:56px;height:56px;z-index:5}\n</style><style>\n#subs{top:150px!important;height:120px!important;font-size:50px!important}\n.cv{position:absolute!important;left:50%;top:330px;margin-left:-330px;width:660px;height:1180px;border-radius:84px;border:4px solid #3A3A37;background:#0E0E0D;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(244,197,66,.16);z-index:2;overflow:hidden}\n.cv::before{content:'';position:absolute;top:26px;left:50%;width:170px;height:42px;margin-left:-85px;border-radius:24px;background:#000;z-index:3}\n.cvs{position:absolute;inset:0;padding:110px 46px 46px;display:flex;flex-direction:column;gap:26px}\n.cvt{display:flex;justify-content:space-between;font:700 26px Inter;color:#8A8A85}\n.cvb{display:flex;gap:10px;margin-top:auto}.cvb i{flex:1;height:8px;border-radius:4px;background:#2A2A27;display:block}.cvb i.on{background:#F4C542;box-shadow:0 0 12px rgba(244,197,66,.7)}\n.cvbig{font:800 150px/1 Inter;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}\n</style><div class=\"cv\"><div class=\"cvs\"><div class=\"cvt\"><span>mensajes</span><span>9:41</span></div><div style=\"margin-top:40px;align-self:flex-end;max-width:480px;background:#F4C542;color:#0A0A0A;border-radius:30px 30px 8px 30px;padding:26px;font:800 42px/1.2 Inter;box-shadow:0 0 34px rgba(244,197,66,.45)\" data-in=\"0.3\" data-a=\"pop\">1.000 € = 115 h de tu vida</div>\n<div style=\"text-align:right;font:600 24px Inter;color:#8A8A85\" data-in=\"1.0\" data-a=\"fade\">Enviado ✓✓</div>\n<div style=\"font:800 52px/1.15 Inter;text-align:center;margin-top:60px\" data-in=\"0.2\" data-a=\"up\">Envíaselo a quien pide el móvil por Navidad</div><div class=\"cvb\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i></div></div></div><div class=\"src\" style=\"position:absolute;bottom:250px;left:90px;right:90px;z-index:3\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
