@@ -135,8 +135,18 @@ def g(d, *keys):
         if cur not in (None, ""): return cur
     return None
 
+def forma(d):
+    """Resumen de la forma de una respuesta (claves, sin valores) para ajustar el parser sin gastar más créditos."""
+    if isinstance(d, dict):
+        return {k: (forma(v) if isinstance(v, dict) else f"lista[{len(v)}]" + (f" de {sorted(v[0])[:25]}" if v and isinstance(v[0], dict) else "") if isinstance(v, list) else type(v).__name__) for k, v in list(d.items())[:30]}
+    return type(d).__name__
+
 def scrapecreators():
     vids = []
+    try:
+        log(f"  SC créditos disponibles: {sc_get('/v1/credit/balance', {})}")
+    except Exception as e:
+        log(f"  SC créditos: {e}")
     for q in CFG["busquedas"]:
         try:
             d = sc_get("/v2/instagram/reels/search", {"query": q})
@@ -155,6 +165,7 @@ def scrapecreators():
                              "compartidos": g(m, "reshare_count"), "guardados": None,
                              "caption": g(m, "caption.text", "caption") if not isinstance(g(m, "caption"), dict) else g(m, "caption.text") or ""})
             log(f"  SC IG '{q}': {len(items)}")
+            if q == CFG["busquedas"][0]: log(f"    forma IG: {json.dumps(forma(d), ensure_ascii=False)[:1500]}")
         except Exception as e:
             log(f"  SC IG '{q}': {e}")
         try:
@@ -171,6 +182,7 @@ def scrapecreators():
                              "vistas": st.get("play_count"), "likes": st.get("digg_count"), "comentarios": st.get("comment_count"),
                              "compartidos": st.get("share_count"), "guardados": st.get("collect_count"), "caption": a.get("desc") or ""})
             log(f"  SC TT '{q}': {len(items)}")
+            if q == CFG["busquedas"][0]: log(f"    forma TT: {json.dumps(forma(d), ensure_ascii=False)[:1500]}")
         except Exception as e:
             log(f"  SC TT '{q}': {e}")
     return vids
