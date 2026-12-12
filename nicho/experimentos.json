@@ -79,17 +79,17 @@
     },
     {
       "id": "E6",
-      "nom": "Estil interfície en moviment (v3)",
+      "nom": "Estil clar d’interfície (v3-A)",
       "hipotesi": "Un llenç que es transforma (interfícies, targetes amb llum, comptadors) reté més que tipografia sobre negre.",
-      "canvi": "1 de cada 3 Reels amb l’estil v3 de generator/specs/prova-estil-v3_movil-115-horas.json (mòbil, finestres, nòmina, xat, indicador de passos, sense talls bruscos). NOMÉS quan Pol l’aprovi.",
+      "canvi": "1 de cada 3 Reels amb l’estil v3-A aprovat per Pol el 12-12-2026: fons clar #E7E7E3, targetes negres amb el daurat a les xifres, peces d’interfície (mòbil, finestres, nòmina, xat, enquesta, interruptor) i indicador de passos a dalt. Moviment suau (aparicions, comptadors, barres), sense girs 3D ni sons extra (Pol: «m’agrada més com abans»). Referència: generator/specs/csf-92_reel-pareja-alquiler-proporcional-714.json i prova-estil-v3a_clar.json.",
       "campo": "experimentos",
       "valores": [
         "E6"
       ],
       "metrica": "pct_visto",
       "metrica_nom": "% vist",
-      "inicio": "2026-12-13",
-      "estado": "pendent d’aprovació",
+      "inicio": "2026-12-12",
+      "estado": "en prova",
       "evidencia": "Format: els vídeos que més es surten tenen +16 % de moviment i +13 % de saturació; nosaltres, 4,9 de moviment i 11 de saturació (nínxol: 10-12 i 70-80). Referències de Pol (12-12)."
     },
     {
