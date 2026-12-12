@@ -91,7 +91,7 @@
     "idea": "A medias, a Dani le pesa mucho más",
     "clave": "42 %",
     "visual": "chip 500 € cada uno + 42 % con slam + barras 42 vs 17",
-    "texto_pantalla": "A MEDIAS: 500 € CADA UNO / Dani se deja el / 42 % / barras Dani 42 %, Lucía 17 %",
+    "texto_pantalla": "A MEDIAS: 500 € CADA UNO / del sueldo de Dani / 42 % / barras Dani 42 %, Lucía 17 % / LUCÍA: 17 %",
     "cambios": [
      "0,0 s chip",
      "0,7 s texto",
@@ -180,14 +180,14 @@
     {
      "t": 0.02,
      "s": "boom",
-     "v": 0.9
+     "v": 0.7
     }
    ],
    "html": "<div class=\"bgword\">ALQUILER</div><div class=\"col center\" style=\"gap:30px;margin-top:-120px\"><div class=\"tag g\" style=\"font-size:42px\">A MEDIAS O PROPORCIONAL</div><div class=\"row\" style=\"gap:20px;align-items:flex-end\"><div class=\"col center\" style=\"gap:8px;width:440px\"><i data-icon=\"lucide:user-round\" data-size=\"150\" class=\"g\"></i><h2 style=\"font-size:70px;margin:0\">Lucía</h2><div class=\"big2 g\" style=\"font-size:118px;white-space:nowrap\">3.000 €</div></div><div class=\"col center\" style=\"gap:8px;width:440px\"><i data-icon=\"lucide:user-round\" data-size=\"150\" class=\"w\"></i><h2 style=\"font-size:70px;margin:0\">Dani</h2><div class=\"big2\" style=\"font-size:118px;white-space:nowrap\">1.200 €</div></div></div><div class=\"row\" style=\"gap:20px\"><i data-icon=\"lucide:house\" data-size=\"110\" class=\"w\"></i><h1 class=\"condensed\" style=\"font-size:96px;white-space:nowrap\">alquiler <span class=\"g\">1.000 €</span></h1></div></div>"
   },
   {
-   "voz": "A medias, Dani se deja el cuarenta y dos por ciento de su sueldo. Lucía, el diecisiete.",
-   "texto": "A medias, Dani se deja el 42 % de su sueldo. Lucía, el 17.",
+   "voz": "A medias, del sueldo de Dani se va el cuarenta y dos por ciento. Lucía, el diecisiete.",
+   "texto": "A medias, del sueldo de Dani se va el 42 %. Lucía, el 17.",
    "trans": "cut",
    "sfx": [
     {
@@ -196,7 +196,7 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"col center\" style=\"gap:14px;margin-top:40px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">A MEDIAS: 500 € CADA UNO</div><h2 data-in=\"0.7\" data-a=\"fade\" style=\"font-size:70px;margin:0\">Dani se deja el</h2><div data-in=\"1.9\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap\">42 %</div></div><div data-chart='{\"type\": \"bar\", \"data\": [41.7, 16.7], \"labels\": [\"Dani\", \"Lucía\"], \"vals\": [\"42 %\", \"17 %\"], \"unit\": \" %\", \"in\": 3.4, \"d\": 1.0, \"mark\": 0, \"sfx\": \"riser\", \"w\": 760, \"h\": 280}' data-in=\"3.3\" data-a=\"fade\" style=\"width:760px;height:290px\"></div><div class=\"tag g\" data-in=\"4.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">LUCÍA: 17 %</div></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">500 € ÷ 1.200 € = 41,7 % · 500 € ÷ 3.000 € = 16,7 % (cálculo propio). Ejemplo con sueldos netos.</div>"
+   "html": "<div class=\"col center\" style=\"gap:14px;margin-top:40px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">A MEDIAS: 500 € CADA UNO</div><h2 data-in=\"0.7\" data-a=\"fade\" style=\"font-size:70px;margin:0\">del sueldo de Dani</h2><div data-in=\"1.9\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap\">42 %</div></div><div data-chart='{\"type\": \"bar\", \"data\": [41.7, 16.7], \"labels\": [\"Dani\", \"Lucía\"], \"vals\": [\"42 %\", \"17 %\"], \"unit\": \"\", \"in\": 3.4, \"d\": 1.0, \"mark\": 0, \"sfx\": \"riser\", \"w\": 760, \"h\": 280}' data-in=\"3.3\" data-a=\"fade\" style=\"width:760px;height:290px\"></div><div class=\"tag g\" data-in=\"4.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">LUCÍA: 17 %</div></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">500 € ÷ 1.200 € = 41,7 % · 500 € ÷ 3.000 € = 16,7 % (cálculo propio). Ejemplo con sueldos netos.</div>"
   },
   {
    "voz": "La otra forma: cada uno paga según lo que cobra.",
