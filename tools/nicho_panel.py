@@ -56,3 +56,16 @@ cu = [{**c, "id": f"{c['plataforma']}-{c['cuenta']}", "idioma": "en" if c["cuent
        "pais": PAIS.get(c["cuenta"], "EE. UU./R. Unido" if c["cuenta"] in ING else "España/LatAm")} for c in d["cuentas"] if c.get("publicaciones") != 0]
 (out / "nicho_cuentas.json").write_text(json.dumps({"rows": cu, "meta": meta[1:3]}, ensure_ascii=False))
 print(len(rows), len(cu))
+
+# Formato (tools/formato.py): un vídeo medido por fila, sin el enlace firmado del vídeo.
+fp = src / "formato.json"
+if fp.exists():
+    fr = json.loads(fp.read_text())["rows"]
+    keep = ["id", "plataforma", "cuenta", "idioma", "grupo", "multiplicador", "vistas", "tema", "gancho_tipo", "gancho", "url",
+            "duracion", "cortes", "cortes_s", "plano_medio_s", "primer_corte_s", "palabras_s", "primera_palabra_s", "voz",
+            "texto_inicio", "cara_pct", "movimiento", "brillo", "saturacion", "gancho_voz"]
+    rows_f = [{k: r.get(k) for k in keep} | {"url": limpia(r.get("url")) if (r.get("url") or "").startswith("https://") else None} for r in fr]
+    (out / "formato_videos.json").write_text(json.dumps({"rows": rows_f, "meta": [
+        {"label": "Origen", "value": "tools/formato.py (workflow nicho.yml): de cada cuenta, los vídeos que más y menos se salen de su mediana"},
+        {"label": "Métricas", "value": "cortes_s: cambios de plano por segundo (ffmpeg, umbral 0,15); palabras_s: faster-whisper; cara_pct: % de fotogramas con cara (OpenCV); movimiento: diferencia media entre fotogramas a 0,2 s (0-100); texto_inicio: palabras leídas por OCR a los 0,5 s; saturacion y brillo: 0-255."}]}, ensure_ascii=False))
+    print("formato:", len(rows_f))

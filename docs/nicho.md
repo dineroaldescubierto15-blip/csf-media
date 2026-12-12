@@ -54,3 +54,16 @@ TikTok) para aplicar lo que se repite a @capital.sin.filtros.
   los vídeos de < 15 s (×1,31) y el domingo (×1,41) destacan en los dos idiomas, y mercados/actualidad es el tema que
   más se sale en ambos. La "historia personal" deja de destacar con más datos (×0,83 en castellà).
 - Clasificador de temas y ganchos bilingüe en `tools/nicho.py`.
+
+## Formato (12-12-2026, primera medición: 200 vídeos del nicho y nuestros 60 últimos Reels)
+- `tools/formato.py` (en `nicho.yml` cada lunes y `propios` para los nuestros): cortes, voz, texto, caras, movimiento,
+  color. Cuentas sin cara confirmadas: economicsexplained, visualcap, conceptodinero, academiaplay, angiecoachdeahorro,
+  austinhankwitz (las demás candidatas no tienen datos legibles).
+- Dentro de cada cuenta, los vídeos que más se salen tienen +16 % de movimiento y +13 % de saturación y hacen el primer
+  corte más tarde (×1,2); no cortan más a menudo. Ninguna diferencia llega al 20 % del umbral: el estilo de cada cuenta
+  pesa más que el vídeo concreto.
+- Frente al nicho, nuestros Reels: 30 s (nicho ~59 s), 0,09 cortes/s, movimiento 4,9 (nicho ~10-11), saturación 11
+  (nicho ~75), 2,8 palabras/s (nicho ~3,1). De ahí E6 (estilo v3 de interfaz en movimiento; pendiente de que Pol lo
+  apruebe) y E7 (decisión A/B en los comentarios). La velocidad de la voz no se toca (VOZ BLOQUEADA).
+- Referencias de Pol: workflow `referencia.yml` + `tools/referencia.py` (hoja de fotogramas, animación a 10 fps,
+  paleta y transcripción, CIFRADO en `stats/referencias.*.enc`).

@@ -76,6 +76,36 @@
       "inicio": "2026-12-13",
       "estado": "en prova",
       "evidencia": "Nínxol: la història personal és el ganxo que més es surt (×2,09)."
+    },
+    {
+      "id": "E6",
+      "nom": "Estil interfície en moviment (v3)",
+      "hipotesi": "Un llenç que es transforma (interfícies, targetes amb llum, comptadors) reté més que tipografia sobre negre.",
+      "canvi": "1 de cada 3 Reels amb l’estil v3 de generator/specs/prova-estil-v3_movil-115-horas.json (mòbil, finestres, nòmina, xat, indicador de passos, sense talls bruscos). NOMÉS quan Pol l’aprovi.",
+      "campo": "experimentos",
+      "valores": [
+        "E6"
+      ],
+      "metrica": "pct_visto",
+      "metrica_nom": "% vist",
+      "inicio": "2026-12-13",
+      "estado": "pendent d’aprovació",
+      "evidencia": "Format: els vídeos que més es surten tenen +16 % de moviment i +13 % de saturació; nosaltres, 4,9 de moviment i 11 de saturació (nínxol: 10-12 i 70-80). Referències de Pol (12-12)."
+    },
+    {
+      "id": "E7",
+      "nom": "Decisió A/B als comentaris",
+      "hipotesi": "Acabar amb una decisió («¿Tú qué harías: A o B? Comenta A o B») genera més comentaris i abast.",
+      "canvi": "1 de cada 4 Reels que no siguin repte tanca amb una decisió A/B concreta en lloc del CTA habitual.",
+      "campo": "experimentos",
+      "valores": [
+        "E7"
+      ],
+      "metrica": "comentarios",
+      "metrica_nom": "comentaris",
+      "inicio": "2026-12-13",
+      "estado": "en prova",
+      "evidencia": "Referència de Pol (Fórmula 1, joc de decisió amb vot) i C3 (demanar comentar suma)."
     }
   ]
 }

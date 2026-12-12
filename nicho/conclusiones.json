@@ -80,6 +80,30 @@
       "calc": "",
       "grup": "",
       "experiment": ""
+    },
+    {
+      "id": "C11",
+      "titol": "Més moviment",
+      "text": "Els vídeos que més es surten es mouen més que els que menys del mateix compte; els nostres es mouen menys de la meitat que el nínxol.",
+      "calc": "f_ratio",
+      "grup": "movimiento",
+      "experiment": "E6"
+    },
+    {
+      "id": "C12",
+      "titol": "Més color",
+      "text": "Els que més es surten són més saturats; els nostres, quasi monocroms (negre i daurat). L’estil v3 hi afegeix resplendor i color sense sortir de la marca.",
+      "calc": "f_ratio",
+      "grup": "saturacion",
+      "experiment": "E6"
+    },
+    {
+      "id": "C13",
+      "titol": "No cal tallar de pressa",
+      "text": "Els que més es surten fan el primer canvi de pla més tard i no tallen més sovint: el que compta és que el pla es mogui i evolucioni, no saltar d’escena.",
+      "calc": "f_ratio",
+      "grup": "primer_corte_s",
+      "experiment": "E6"
     }
   ]
 }
