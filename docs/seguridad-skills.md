@@ -64,3 +64,7 @@ Desde el 25-11-2026 (decisión de Pol) toda skill nueva se escanea **antes** de 
   de ClawHub (pide credenciales de cuentas sociales y proxies), TikSpyder (solo TikTok, conda y SerpAPI).
 - Sin skill nueva: la API oficial de Instagram (business_discovery y hashtags) con el token de la cuenta y yt-dlp
   para TikTok (páginas públicas sin sesión).
+- 12-12-2026: relevo de ScrapeCreators con **Apify** por su API REST directamente desde `tools/nicho.py` (sin instalar
+  ninguna skill ni paquete; secreto `APIFY_TOKEN`, solo lectura, sin cookies ni cuentas). Descartadas las skills de
+  ClawHub basadas en yt-dlp ("tiktok-crawling" y similares): piden cookies del navegador y alguna envía datos a un
+  servidor externo; además yt-dlp no tiene búsqueda en TikTok.

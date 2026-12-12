@@ -1,5 +1,5 @@
 # Datos del nicho: cada lunes (05:10 UTC) y a mano. Lee vídeos PÚBLICOS de cuentas y hashtags de finanzas en
-# español (Instagram por la API oficial, TikTok con yt-dlp sin sesión, ScrapeCreators si hay clave) y guarda el
+# español (Instagram por la API oficial, TikTok con yt-dlp sin sesión, ScrapeCreators → Apify para buscar) y guarda el
 # resultado CIFRADO en stats/nicho.*.enc (el repo es público). Solo lectura: no comenta, ni da like, ni sigue.
 name: Datos del nicho
 
@@ -12,6 +12,10 @@ on:
         description: "Publicaciones por cuenta"
         required: false
         default: "30"
+      sin_busquedas:
+        description: "Saltar las búsquedas de pago (prueba sin gastar créditos)"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
@@ -33,17 +37,20 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          NICHO_SIN_BUSQUEDAS: ${{ inputs.sin_busquedas == 'si' && '1' || '' }}
           NICHO_DIR: ${{ runner.temp }}/nicho
           CSF_CRYPTO_NOMBRE: nicho
         run: |
           python3 tools/nicho.py --max "${{ inputs.max || '30' }}"
+          python3 tools/nicho_descubrir.py "$NICHO_DIR"
           python3 tools/stats_crypto.py cifrar "$NICHO_DIR"
           rm -rf "$NICHO_DIR"
       - name: Guardar en el repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats/nicho.tar.enc stats/nicho.clau.enc
+          git add stats/nicho.tar.enc stats/nicho.clau.enc nicho/cuentas.json
           git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
           git commit -m "Datos del nicho ($(date -u +%F))"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

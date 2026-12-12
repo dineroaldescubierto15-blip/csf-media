@@ -32,3 +32,16 @@ TikTok) para aplicar lo que se repite a @capital.sin.filtros.
   fin de semana, `plan.experimentos`); el panel compara grupo con el cambio vs el resto desde el inicio.
 - Punto de partida (51 Reels hasta el 11-12): 37 abren con cifra y 36 cierran con «Envíaselo»; ya se ve (sin
   buscarlo) que los Reels de fin de semana tienen +72 % de reproducciones medianas (12 vs 39 Reels).
+
+## Cuando se acaben los créditos de ScrapeCreators (12-12-2026)
+- `tools/nicho.py` deja de llamar a ScrapeCreators con < 2 créditos (o si responde 401/402/403) y avisa en el log
+  con < 20. Entonces usa **Apify** si existe el secreto `APIFY_TOKEN` (cuenta gratuita sin tarjeta, ~5 $ de uso al mes
+  que se renuevan; actores `clockworks/free-tiktok-scraper` por palabra clave e `apify/instagram-hashtag-scraper` por
+  hashtag, ~0,003 $ por resultado: ~160 resultados por semana caben en el plan gratuito). Sin ninguna de las dos, solo
+  se leen las cuentas seguidas.
+- `tools/nicho_descubrir.py` (en el workflow, cada lunes) añade a `nicho/cuentas.json` hasta 3 cuentas nuevas por
+  plataforma que destacan en las búsquedas; desde entonces se leen gratis (API oficial / yt-dlp) aunque no haya
+  créditos. `descartadas` evita anuncios o cuentas ajenas al tema.
+- yt-dlp no tiene búsqueda por palabra clave en TikTok y su extractor de hashtags está roto (comprobado con la
+  versión 2026.12.06): no sirve como relevo.
+- Prueba sin gastar: lanzar `nicho.yml` con `sin_busquedas: si`.

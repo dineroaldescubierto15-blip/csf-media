@@ -1,5 +1,5 @@
 {
-  "_nota": "Cuentas públicas de finanzas en español que se analizan (solo lectura). Añade o quita handles sin @. Las de Instagram deben ser cuentas profesionales (empresa o creador) para que la API oficial las lea; si no, el workflow lo dice y las salta. Búsqueda de hashtags en la API oficial: requiere 'Instagram Public Content Access' (revisión de Meta), no disponible.",
+  "_nota": "Cuentas públicas de finanzas en español que se analizan (solo lectura). Añade o quita handles sin @. Las de Instagram deben ser cuentas profesionales (empresa o creador) para que la API oficial las lea; si no, el workflow lo dice y las salta. Búsqueda de hashtags en la API oficial: requiere 'Instagram Public Content Access' (revisión de Meta), no disponible. 'descartadas': cuentas que no se añaden aunque destaquen (anuncios, temas ajenos). Las nuevas las añade tools/nicho_descubrir.py.",
   "instagram": [
     "metododinero",
     "mispropiasfinanzas",
@@ -8,7 +8,10 @@
     "proyectostriunfadores",
     "dmj_finance",
     "invertirjoven",
-    "finect"
+    "finect",
+    "br.entrenadorfinanciero",
+    "kevin_vidaenequilibrio",
+    "andresgarzam"
   ],
   "tiktok": [
     "franromerooriginal",
@@ -22,7 +25,10 @@
     "finect",
     "elgatodelasfinanzas",
     "invertirjoven",
-    "finanzasparamortales"
+    "finanzasparamortales",
+    "yhorbrancervantesdezaaa",
+    "unatipamas___",
+    "angiecoachdeahorro"
   ],
   "hashtags": [
     "finanzaspersonales",
@@ -43,5 +49,8 @@
     "hipoteca euribor",
     "declaracion de la renta",
     "bitcoin explicado"
+  ],
+  "descartadas": [
+    "interactivebrokers"
   ]
 }

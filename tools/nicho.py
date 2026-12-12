@@ -12,7 +12,10 @@ ni sigue a nadie):
      - hashtags: top_media y recent_media de cada hashtag de nicho/cuentas.json (si la app tiene el permiso).
   2. TikTok con yt-dlp (lee la página pública como un navegador sin sesión): vistas, likes, comentarios,
      compartidos, guardados, duración y descripción de los últimos vídeos de cada cuenta.
-  3. ScrapeCreators (skill .claude/skills/scrapecreators-api; solo si existe el secreto SCRAPECREATORS_API_KEY):
+  3. Búsquedas por palabra clave: ScrapeCreators (skill .claude/skills/scrapecreators-api; secreto SCRAPECREATORS_API_KEY)
+     mientras tenga créditos; si se acaban, Apify (plan gratuito con ~5 $ de uso al mes; secreto APIFY_TOKEN).
+     Las cuentas que destacan en las búsquedas se añaden solas a nicho/cuentas.json (tools/nicho_descubrir.py) y se
+     siguen leyendo gratis por las vías 1 y 2 aunque no queden créditos.
      búsqueda de Reels y de vídeos de TikTok por palabra clave y hashtag, con reproducciones.
 Salida en $NICHO_DIR: nicho.json ({"videos": [...], "cuentas": [...], "meta": {...}}) y conclusiones.md.
 Cada vídeo: plataforma, fuente, cuenta, seguidores, url, fecha, hora/día (Madrid), duración, vistas, likes,
@@ -150,11 +153,17 @@ def fecha_iso(ts):
         try: return datetime.datetime.fromisoformat(str(ts).replace("Z", "+00:00")).isoformat()
         except ValueError: return None
 
+SC_MIN = 2  # deja de llamar cuando quedan menos créditos que esto
+
 def scrapecreators():
+    """Devuelve (vídeos, agotado). agotado=True si no quedan créditos (o la clave ya no sirve)."""
     vids = []
+    restantes = None
     for q in CFG["busquedas"]:
         try:
-            d = sc_get("/v2/instagram/reels/search", {"query": q})
+            if restantes is not None and restantes < SC_MIN:
+                log("  SC: sin créditos; paso a la alternativa"); return vids, True
+            d = sc_get("/v2/instagram/reels/search", {"query": q}); restantes = d.get("credits_remaining", restantes)
             if q == CFG["busquedas"][0]: log(f"    forma IG: {json.dumps(forma(d), ensure_ascii=False)[:1500]}")
             items = d.get("reels") or d.get("items") or d.get("data") or []
             for it in items:
@@ -173,8 +182,11 @@ def scrapecreators():
             log(f"  SC IG '{q}': {len(items)} (créditos restantes: {d.get('credits_remaining')})")
         except Exception as e:
             log(f"  SC IG '{q}': {e}")
+            if re.search(r"HTTP (401|402|403)|credit", str(e), re.I): return vids, True
         try:
-            d = sc_get("/v1/tiktok/search/keyword", {"query": q, "region": "ES"})
+            if restantes is not None and restantes < SC_MIN:
+                log("  SC: sin créditos; paso a la alternativa"); return vids, True
+            d = sc_get("/v1/tiktok/search/keyword", {"query": q, "region": "ES"}); restantes = d.get("credits_remaining", restantes)
             items = d.get("search_item_list") or d.get("data") or d.get("aweme_list") or []
             for it in items:
                 a = it.get("aweme_info", it); st = a.get("statistics", {})
@@ -191,6 +203,54 @@ def scrapecreators():
             if q == CFG["busquedas"][0]: log(f"    forma TT: {json.dumps(forma(d), ensure_ascii=False)[:1500]}")
         except Exception as e:
             log(f"  SC TT '{q}': {e}")
+            if re.search(r"HTTP (401|402|403)|credit", str(e), re.I): return vids, True
+    if restantes is not None and restantes < 20:
+        log(f"  AVISO: quedan {restantes} créditos de ScrapeCreators (la semana que viene se usará Apify si hay APIFY_TOKEN)")
+    return vids, False
+
+# ---------------------------------------------------------------- Apify (relevo gratuito: ~5 $ de uso al mes, se renueva)
+def apify(actor, inp):
+    req = urllib.request.Request(
+        f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items?timeout=240",
+        data=json.dumps(inp).encode(), method="POST",
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {os.environ['APIFY_TOKEN']}"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}")
+
+def apify_busquedas():
+    """TikTok por palabra clave (clockworks/free-tiktok-scraper) e Instagram por hashtag (apify/instagram-hashtag-scraper).
+    Solo lectura, sin cuentas ni cookies: una clave de API (secreto APIFY_TOKEN)."""
+    vids = []
+    try:
+        items = apify("clockworks~free-tiktok-scraper", {"searchQueries": CFG["busquedas"], "resultsPerPage": 10,
+                                                        "shouldDownloadVideos": False, "shouldDownloadCovers": False})
+        log(f"  Apify TT: {len(items)}" + (f" · forma: {sorted(items[0])[:30]}" if items else ""))
+        for a in items:
+            if a.get("isAd") or a.get("isSponsored"): continue
+            au = a.get("authorMeta") or {}
+            vids.append({"plataforma": "tiktok", "fuente": f"busqueda: {a.get('searchQuery') or '?'}", "cuenta": au.get("name") or "",
+                         "seguidores": au.get("fans"), "id": a.get("id"),
+                         "url": a.get("webVideoUrl") or (f"https://www.tiktok.com/@{au.get('name')}/video/{a.get('id')}" if a.get("id") else None),
+                         "fecha": fecha_iso(a.get("createTimeISO") or a.get("createTime")), "tipo": "video",
+                         "duracion": (a.get("videoMeta") or {}).get("duration"), "vistas": a.get("playCount"),
+                         "likes": a.get("diggCount"), "comentarios": a.get("commentCount"), "compartidos": a.get("shareCount"),
+                         "guardados": a.get("collectCount"), "caption": a.get("text") or ""})
+    except Exception as e:
+        log(f"  Apify TT: {e}")
+    try:
+        items = apify("apify~instagram-hashtag-scraper", {"hashtags": CFG["hashtags"], "resultsType": "reels", "resultsLimit": 10})
+        log(f"  Apify IG: {len(items)}" + (f" · forma: {sorted(items[0])[:30]}" if items else ""))
+        for m in items:
+            vids.append({"plataforma": "instagram", "fuente": f"busqueda: #{(m.get('inputUrl') or '').rstrip('/').split('/')[-1] or 'hashtag'}",
+                         "cuenta": m.get("ownerUsername") or "", "seguidores": None, "id": m.get("id") or m.get("shortCode"),
+                         "url": m.get("url"), "fecha": fecha_iso(m.get("timestamp")), "tipo": "reel", "duracion": m.get("videoDuration"),
+                         "vistas": m.get("videoPlayCount") or m.get("videoViewCount"), "likes": m.get("likesCount"),
+                         "comentarios": m.get("commentsCount"), "compartidos": None, "guardados": None, "caption": m.get("caption") or ""})
+    except Exception as e:
+        log(f"  Apify IG: {e}")
     return vids
 
 # ---------------------------------------------------------------- análisis
@@ -282,10 +342,18 @@ def main():
     else:
         log("Sin IG_TOKEN: se salta Instagram oficial")
     log("TikTok (yt-dlp)"); v, c = tt_cuentas(); vids += v; cuentas += c
-    if os.environ.get("SCRAPECREATORS_API_KEY"):
-        log("ScrapeCreators"); vids += scrapecreators()
-    else:
-        log("Sin SCRAPECREATORS_API_KEY: se salta la búsqueda por palabra clave")
+    # Búsqueda por palabra clave: ScrapeCreators mientras haya créditos → Apify (plan gratuito mensual) → nada.
+    # NICHO_SIN_BUSQUEDAS=1 la salta (pruebas sin gastar créditos).
+    agotado = True
+    if os.environ.get("NICHO_SIN_BUSQUEDAS"):
+        log("Búsquedas saltadas (NICHO_SIN_BUSQUEDAS)"); agotado = False
+    elif os.environ.get("SCRAPECREATORS_API_KEY"):
+        log("ScrapeCreators"); v, agotado = scrapecreators(); vids += v
+    if agotado and not os.environ.get("NICHO_SIN_BUSQUEDAS"):
+        if os.environ.get("APIFY_TOKEN"):
+            log("Apify (relevo de ScrapeCreators)"); vids += apify_busquedas()
+        else:
+            log("Sin créditos de ScrapeCreators ni APIFY_TOKEN: solo cuentas seguidas (las descubiertas siguen leyéndose gratis)")
     seen, uniq = set(), []
     for v in vids:
         k = (v["plataforma"], v["id"])
