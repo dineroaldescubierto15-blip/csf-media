@@ -46,12 +46,13 @@ cada reto, y portada de serie.
 | 5 | csf-83 (csf-82 borrado: no decía la plantilla en el audio) | Págate a ti primero (1.440 €) | `posts/recursos/reto-pagate-primero-2027.png` |
 | 6 | csf-85 | 7 días: lunes 1 € … domingo 7 € (1.461 € en 2027) · SIETE | `posts/recursos/reto-siete-dias-2027.png` |
 | 7 | csf-88 | Billetes de 5 € (3 a la semana: 156 billetes, 780 €) · BILLETES | `posts/recursos/reto-billetes-5-2027.png` |
+| 8 | csf-91 | Escalera del 1 % (del 1 % al 12 % del sueldo; con 1.200 €: 936 €) · ESCALERA | `posts/recursos/reto-escalera-1-2027.png` + web `plantillas/escalera.html` |
 
-Siguiente número libre: **8**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **9**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
 - Reto de las monedas de 2 € (cada moneda de 2 € que te den, a la hucha) · Reto de los 30 días sin compras impulsivas
   (regla de las 72 h) · Reto de la semana sin gastar (1 por mes) ·
-  Reto del 1 % (subir un 1 % el ahorro cada mes) · Reto de las suscripciones (darse de baja
+  Reto de las suscripciones (darse de baja
   de una al mes) · Reto de la lista de la compra (ahorro medio de ir con lista) · Reto del día de cobro en pareja.
