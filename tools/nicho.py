@@ -162,11 +162,11 @@ def scrapecreators():
                 ts = g(m, "taken_at", "taken_at_timestamp")
                 vids.append({"plataforma": "instagram", "fuente": f"busqueda: {q}",
                              "cuenta": g(m, "user.username", "owner.username") or "",
-                             "seguidores": g(m, "user.follower_count", "owner.edge_followed_by.count"),
+                             "seguidores": g(m, "user.follower_count", "owner.follower_count", "owner.edge_followed_by.count"),
                              "id": g(m, "id", "pk"), "url": g(m, "url") or (f"https://www.instagram.com/reel/{m['code']}" if m.get("code") else None),
                              "fecha": fecha_iso(ts),
                              "tipo": "reel", "duracion": g(m, "video_duration"),
-                             "vistas": g(m, "play_count", "ig_play_count", "video_play_count", "view_count"),
+                             "vistas": g(m, "video_view_count", "play_count", "ig_play_count", "video_play_count", "view_count"),
                              "likes": g(m, "like_count", "edge_liked_by.count"), "comentarios": g(m, "comment_count"),
                              "compartidos": g(m, "reshare_count"), "guardados": None,
                              "caption": g(m, "caption.text", "caption") if not isinstance(g(m, "caption"), dict) else g(m, "caption.text") or ""})
@@ -178,12 +178,13 @@ def scrapecreators():
             items = d.get("search_item_list") or d.get("data") or d.get("aweme_list") or []
             for it in items:
                 a = it.get("aweme_info", it); st = a.get("statistics", {})
+                if a.get("is_ads") or a.get("is_paid_content"): continue  # anuncios fuera
                 ts = a.get("create_time")
                 vids.append({"plataforma": "tiktok", "fuente": f"busqueda: {q}", "cuenta": g(a, "author.unique_id") or "",
                              "seguidores": g(a, "author.follower_count"), "id": a.get("aweme_id"),
-                             "url": a.get("share_url") or (f"https://www.tiktok.com/@{g(a,'author.unique_id')}/video/{a.get('aweme_id')}"),
+                             "url": f"https://www.tiktok.com/@{g(a, 'author.unique_id')}/{'photo' if a.get('image_post_info') else 'video'}/{a.get('aweme_id')}",
                              "fecha": fecha_iso(ts),
-                             "tipo": "video", "duracion": (g(a, "video.duration") or 0) / 1000 or None,
+                             "tipo": "carrusel" if a.get("image_post_info") else "video", "duracion": (g(a, "video.duration") or 0) / 1000 or None,
                              "vistas": st.get("play_count"), "likes": st.get("digg_count"), "comentarios": st.get("comment_count"),
                              "compartidos": st.get("share_count"), "guardados": st.get("collect_count"), "caption": a.get("desc") or ""})
             log(f"  SC TT '{q}': {len(items)} (créditos restantes: {d.get('credits_remaining')})")
