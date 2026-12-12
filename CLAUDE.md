@@ -51,10 +51,16 @@ Lo esencial está resumido abajo; si dudas, léelo.
   en `"voz"` y grafía normal en `"texto"`: `tools/diccion.py revisar|aplicar` antes de renderizar y `escuchar` +
   `tonicas` después. Siglas letra a letra sin montarse (IRPF = "i-erre-pe-efe", elegido por Pol), S&P 500 bien dicho, y la tónica de
   cada cifra en su última palabra ("diez MIL"). Con una sigla o una tónica mal dicha, el Reel no se envía.
-- **Estilo v3-A en prueba (12-12-2026, aprobado por Pol)**: fondo claro #E7E7E3 con tarjetas negras de interfaz (móvil, ventanas,
-  nómina, chat, encuesta, interruptor), dorado en la cifra e indicador de pasos arriba; movimiento suave, SIN giros 3D ni
-  sonidos extra (Pol los vio y prefirió la versión tranquila). Se aplica a 1 de cada 3 Reels (experimento E6) hasta el
-  veredicto. Referencias: `generator/specs/csf-92_reel-pareja-alquiler-proporcional-714.json` y `prova-estil-v3a_clar.json`.
+- **ESTILO v3-A EN TODOS LOS REELS (12-12-2026, decisión de Pol; `docs/estilo-v3a.md`)**: interfaz clara (fondo #E7E7E3,
+  tarjetas negras de interfaz, dorado en la cifra, indicador de pasos arriba), movimiento suave y SIN giros 3D ni sonidos
+  extra. En el spec `"estilo": "v3a"` y `"pasos"`, con los atajos `data-dock` y `data-win`: el CSS ya lo pone el
+  generador (no lo copies en las escenas). Sustituye al fondo negro del estilo v2 (se mantienen karaoke, ritmo y grano).
+  Ejemplo: `generator/specs/csf-92_reel-pareja-alquiler-proporcional-714.json`.
+- **Ahorro de uso (petición de Pol, 12-12-2026: no pasar el límite de uso)**: escribe specs cortos con los atajos v3-A;
+  la lista del data store sale enorme: procésala con Python desde el archivo guardado, no la leas entera; lee enteros
+  solo `CLAUDE.md`, `docs/viralidad.md` y `docs/estilo-v3a.md`, y de los demás docs solo la sección que necesites
+  (grep); vistas previas con ≤ 8 fotogramas y mosaicos pequeños; no relances renders sin cambios; no pidas búsquedas
+  web que no aporten datos al Reel.
 - **Variedad visual (08-12-2026, decisión de Pol)**: la misma familia visual (p. ej. monedas sobre madera) como mucho 1 vez
   cada 7-8 Reels; tabla de familias en `docs/skills-video.md` §6. Anota `plan.visual` en el spec.
 - **Qué funciona (07-12-2026, confirmado con estadísticas el 09-12-2026, `docs/viralidad.md` §11)**: los retos (csf-65,

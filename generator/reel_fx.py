@@ -367,6 +367,8 @@ def _video(cfg):
             f'<div class="vdim" style="background:linear-gradient(180deg,rgba(10,10,10,{min(1, dim + 0.25):.2f}) 0%,rgba(10,10,10,{dim:.2f}) 38%,rgba(10,10,10,{dim:.2f}) 62%,rgba(10,10,10,{min(1, dim + 0.35):.2f}) 100%)"></div></div>')
 
 def expand(h):
+    if CUR_SPEC.get("estilo") == "v3a":
+        h = v3a_expand(h)
     def icon(m):
         tag = m.group(0); a = {k: (v1 or v2) for k, v1, v2 in re.findall(r'([\w-]+)=(?:"([^"]*)"|\'([^\']*)\')', tag)}
         size = a.pop("data-size", "120"); ref = a.pop("data-icon")
@@ -383,6 +385,82 @@ def expand(h):
         h = re.sub(r"<div\s([^>]*" + key + r"='[^']*'[^>]*)>\s*</div>", rep, h)
     return h
 
+# ---- Estilo v3-A (12-12-2026, elegido por Pol para TODOS los Reels): interfaz clara ----
+# Spec: "estilo": "v3a" (+ opcional "pasos": ["Precio", "Tu hora", "Horas"]). Así el CSS va UNA vez en la página y no
+# en cada escena (ahorra tokens). Atajos dentro del "html" de una escena:
+#   <div data-dock="0"></div>            indicador de pasos arriba con el paso 0 activo (usa "pasos" del spec)
+#   <div data-win="título">…</div>       tarjeta-ventana negra con los tres puntos y el título (900 px de ancho)
+#   clases: v3c (tarjeta), v3chip (+ w), v3big (cifra), v3row, v3bar><i style="width:%">, v3btn y|n, v3mono, v3phone,
+#           lst + ck (lista con ✓), dark (texto negro grande sobre el fondo claro), bub (burbuja de chat), tg (interruptor)
+# Ejemplo completo: generator/specs/csf-92_reel-pareja-alquiler-proporcional-714.json. Guía: docs/estilo-v3a.md.
+V3A_CSS = """.scene:has(.fondo.claro){background:radial-gradient(ellipse 900px 700px at 50% 30%,rgba(244,197,66,.22),transparent 70%),#E7E7E3!important}
+.scene:has(.fondo.claro)::before{background-image:radial-gradient(rgba(10,10,10,.10) 1.5px,transparent 1.6px)!important}
+.scene:has(.fondo.claro) .v3c{background:#111110;border-color:#0A0A0A;box-shadow:0 24px 60px rgba(10,10,10,.28)}
+.scene:has(.fondo.claro) .v3phone{border-color:#0A0A0A;box-shadow:0 30px 70px rgba(10,10,10,.35)}
+.scene:has(.fondo.claro) .v3big{color:#0A0A0A;text-shadow:none}
+.scene:has(.fondo.claro) .v3c .v3big{color:#F4C542;text-shadow:0 0 40px rgba(244,197,66,.4)}
+.scene:has(.fondo.claro) .v3chip{background:#0A0A0A;color:#F4C542;border-color:#0A0A0A;box-shadow:none}
+.scene:has(.fondo.claro) .v3dock div{background:rgba(10,10,10,.06);border-color:rgba(10,10,10,.12);color:#6F6F6B}
+.scene:has(.fondo.claro) .v3dock div.on{background:#0A0A0A;color:#F5F5F2;border-color:#0A0A0A}
+.scene:has(.fondo.claro) h2,.scene:has(.fondo.claro)>.col>div[style*="color:#CFCFCA"]{color:#0A0A0A!important}
+.scene:has(.fondo.claro) .src{color:#5A5A57}
+.scene:has(.fondo.claro) .col>div[style*="font:800 56px"]{color:#0A0A0A}
+.scene{background:radial-gradient(ellipse 900px 700px at 50% 30%,rgba(244,197,66,.13),transparent 70%),radial-gradient(ellipse 700px 600px at 80% 95%,rgba(244,197,66,.06),transparent 70%),#0A0A0A}
+.scene::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(245,245,242,.07) 1.5px,transparent 1.6px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);pointer-events:none;z-index:0}
+.v3c{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:2px solid rgba(244,197,66,.32);border-radius:34px;box-shadow:0 0 60px rgba(244,197,66,.14),inset 0 1px 0 rgba(255,255,255,.08);padding:34px 38px}
+.v3c.dim{border-color:rgba(245,245,242,.14);box-shadow:0 0 40px rgba(0,0,0,.4)}
+.v3h{display:flex;align-items:center;gap:12px;font:600 26px/1 ui-monospace,Menlo,monospace;color:#8A8A85;margin-bottom:26px}
+.v3h i.d{width:16px;height:16px;border-radius:50%;background:#3A3A37;display:inline-block}
+.v3h i.d:first-child{background:#F4C542}
+.v3h span{margin-left:auto}
+.v3chip{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;border:2px solid rgba(244,197,66,.55);color:#F4C542;font:700 30px/1 Inter,sans-serif;letter-spacing:.06em;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.18)}
+.v3chip.w{border-color:rgba(245,245,242,.25);color:#F5F5F2;background:rgba(255,255,255,.04);box-shadow:none}
+.v3big{font:800 200px/1 Inter,sans-serif;letter-spacing:-.05em;color:#F4C542;text-shadow:0 0 50px rgba(244,197,66,.45);white-space:nowrap}
+.v3mono{font:600 34px/1.5 ui-monospace,Menlo,monospace;color:#CFCFCA}
+.v3row{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(245,245,242,.08);font-size:40px;color:#CFCFCA}
+.v3row b{font-weight:800}
+.v3bar{height:30px;border-radius:15px;background:#1E1E1C;overflow:hidden;position:relative}
+.v3bar>i{position:absolute;inset:0 auto 0 0;border-radius:15px;background:linear-gradient(90deg,#C99A1E,#F4C542);box-shadow:0 0 24px rgba(244,197,66,.6);display:block}
+.scene>.v3dock,.v3dock{position:absolute!important;top:205px;left:90px;right:90px;display:flex;gap:14px;z-index:3}
+.v3dock div{flex:1;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;border:2px solid rgba(245,245,242,.1);background:rgba(255,255,255,.03);font:700 25px/1 Inter,sans-serif;color:#6F6F6B}
+.v3dock div b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1E1E1C;color:#8A8A85;font-size:22px;flex:none}
+.v3dock div.on{border-color:rgba(244,197,66,.6);color:#F5F5F2;background:rgba(244,197,66,.08);box-shadow:0 0 24px rgba(244,197,66,.2)}
+.v3dock div.on b{background:#F4C542;color:#0A0A0A}
+.v3dock div.ok b{background:#3A3A37;color:#F4C542}
+.v3phone{width:430px;height:780px;border-radius:64px;border:3px solid #3A3A37;background:linear-gradient(180deg,#151513,#0E0E0D);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(244,197,66,.12);position:relative;padding:70px 34px 34px;display:flex;flex-direction:column;gap:22px}
+.v3phone::before{content:'';position:absolute;top:22px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}
+.v3btn{padding:24px;border-radius:22px;text-align:center;font:800 36px/1 Inter,sans-serif}
+.v3btn.y{background:#F4C542;color:#0A0A0A;box-shadow:0 0 34px rgba(244,197,66,.5)}
+.v3btn.n{background:#1E1E1C;color:#CFCFCA;border:2px solid #2E2E2B}
+.scene>.v3cur,.v3cur{position:absolute!important;top:0;left:0;width:56px;height:56px;z-index:5}
+.av{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font:800 54px Inter;flex:none}
+.av.g{background:#F4C542;color:#0A0A0A}.av.w{background:#3A3A37;color:#F5F5F2}
+.tg{display:flex;background:#1E1E1C;border-radius:999px;padding:8px;gap:6px;font:800 34px Inter}
+.tg span{flex:1;text-align:center;padding:18px 10px;border-radius:999px;color:#8A8A85}
+.tg span.on{background:#F4C542;color:#0A0A0A;box-shadow:0 0 24px rgba(244,197,66,.5)}
+.lst{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid rgba(245,245,242,.08);font:700 40px Inter;color:#CFCFCA}
+.lst .ck{width:54px;height:54px;border-radius:14px;background:#F4C542;color:#0A0A0A;display:grid;place-items:center;font:900 36px Inter;flex:none}
+.dark{font:800 64px Inter;color:#0A0A0A;text-align:center}
+.bub{align-self:flex-end;margin-left:auto;max-width:660px;background:#F4C542;color:#0A0A0A;border-radius:30px 30px 8px 30px;padding:26px 30px;font:800 44px/1.2 Inter}"""
+CUR_SPEC = {}
+
+def v3a_expand(html):
+    """Atajos del estilo v3-A (ver arriba)."""
+    pasos = CUR_SPEC.get("pasos") or []
+    def dock(m):
+        on = int(m.group(1))
+        return '<div class="v3dock">' + "".join(
+            f'<div class="{"on" if i == on else ("ok" if i < on else "")}"><b>{i + 1}</b>{x}</div>' for i, x in enumerate(pasos)) + "</div>"
+    html = re.sub(r'<div data-dock="(\d+)"\s*></div>', dock, html)
+    def win(m):
+        t, attrs = m.group(1), m.group(2)
+        if "style=" not in attrs:
+            attrs += ' style="width:900px"'
+        return (f'<div class="v3c"{attrs}><div class="v3h"><i class="d"></i><i class="d"></i><i class="d"></i>'
+                f'<span>{t}</span></div>')
+    html = re.sub(r'<div data-win="([^"]*)"([^>]*)>', win, html)
+    return '<div class="fondo claro"></div>' + html
+
 def head(spec, slug):
     base = (ROOT / "posts" / slug).as_uri() + "/"
     js = ""
@@ -393,7 +471,8 @@ def head(spec, slug):
     js += ("<script>window.__timelines={};window.TL=function(i){const tl=gsap.timeline({paused:true});"
            "window.__timelines['s'+i]=tl;return tl;};if(window.gsap){for(const n of ['SplitText','TextPlugin',"
            "'DrawSVGPlugin','MorphSVGPlugin','CustomEase'])if(window[n])gsap.registerPlugin(window[n]);}</script>")
-    return f'<base href="{base}"><style>{EXTRA_CSS}</style>{js}'
+    v3 = f"<style>{V3A_CSS}</style>" if spec.get("estilo") == "v3a" else ""
+    return f'<base href="{base}"><style>{EXTRA_CSS}</style>{v3}{js}'
 
 def body_before(spec):
     fondo = spec.get("fondo", "grid")
