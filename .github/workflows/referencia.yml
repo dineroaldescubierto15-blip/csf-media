@@ -1,0 +1,43 @@
+# Vídeos de referencia de Pol: analiza su forma (ritmo, voz, gancho, texto, fotogramas) y guarda el resultado CIFRADO
+# en stats/referencias.*.enc (son vídeos de terceros y el repo es público). Solo lectura.
+name: Referencias de Pol
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Enlaces separados por espacios"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  ref:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-spa
+          pip install -q yt-dlp "opencv-python-headless<5" faster-whisper "av<14"
+      - name: Analizar
+        env:
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+          REF_DIR: ${{ runner.temp }}/ref
+          CSF_CRYPTO_NOMBRE: referencias
+          URLS: ${{ inputs.urls }}
+        run: |
+          HF_HUB_DISABLE_XET=1 python3 tools/referencia.py $URLS
+          cd "$REF_DIR" && tar cf hojas.tar hojas && cd -
+          python3 tools/stats_crypto.py cifrar "$REF_DIR"
+          rm -rf "$REF_DIR"
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/referencias.tar.enc stats/referencias.clau.enc
+          git diff --cached --quiet && exit 0
+          git commit -m "Referencias analizadas ($(date -u +%F))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
