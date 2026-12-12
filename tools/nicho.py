@@ -141,15 +141,21 @@ def forma(d):
         return {k: (forma(v) if isinstance(v, dict) else f"lista[{len(v)}]" + (f" de {sorted(v[0])[:25]}" if v and isinstance(v[0], dict) else "") if isinstance(v, list) else type(v).__name__) for k, v in list(d.items())[:30]}
     return type(d).__name__
 
+def fecha_iso(ts):
+    """Acepta segundos epoch (número o texto) o una fecha ISO; devuelve ISO UTC o None."""
+    if ts in (None, ""): return None
+    try:
+        return datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).isoformat()
+    except (TypeError, ValueError):
+        try: return datetime.datetime.fromisoformat(str(ts).replace("Z", "+00:00")).isoformat()
+        except ValueError: return None
+
 def scrapecreators():
     vids = []
-    try:
-        log(f"  SC créditos disponibles: {sc_get('/v1/credit/balance', {})}")
-    except Exception as e:
-        log(f"  SC créditos: {e}")
     for q in CFG["busquedas"]:
         try:
             d = sc_get("/v2/instagram/reels/search", {"query": q})
+            if q == CFG["busquedas"][0]: log(f"    forma IG: {json.dumps(forma(d), ensure_ascii=False)[:1500]}")
             items = d.get("reels") or d.get("items") or d.get("data") or []
             for it in items:
                 m = it.get("media", it)
@@ -158,14 +164,13 @@ def scrapecreators():
                              "cuenta": g(m, "user.username", "owner.username") or "",
                              "seguidores": g(m, "user.follower_count", "owner.edge_followed_by.count"),
                              "id": g(m, "id", "pk"), "url": g(m, "url") or (f"https://www.instagram.com/reel/{m['code']}" if m.get("code") else None),
-                             "fecha": datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).isoformat() if ts else None,
+                             "fecha": fecha_iso(ts),
                              "tipo": "reel", "duracion": g(m, "video_duration"),
                              "vistas": g(m, "play_count", "ig_play_count", "video_play_count", "view_count"),
                              "likes": g(m, "like_count", "edge_liked_by.count"), "comentarios": g(m, "comment_count"),
                              "compartidos": g(m, "reshare_count"), "guardados": None,
                              "caption": g(m, "caption.text", "caption") if not isinstance(g(m, "caption"), dict) else g(m, "caption.text") or ""})
-            log(f"  SC IG '{q}': {len(items)}")
-            if q == CFG["busquedas"][0]: log(f"    forma IG: {json.dumps(forma(d), ensure_ascii=False)[:1500]}")
+            log(f"  SC IG '{q}': {len(items)} (créditos restantes: {d.get('credits_remaining')})")
         except Exception as e:
             log(f"  SC IG '{q}': {e}")
         try:
@@ -177,11 +182,11 @@ def scrapecreators():
                 vids.append({"plataforma": "tiktok", "fuente": f"busqueda: {q}", "cuenta": g(a, "author.unique_id") or "",
                              "seguidores": g(a, "author.follower_count"), "id": a.get("aweme_id"),
                              "url": a.get("share_url") or (f"https://www.tiktok.com/@{g(a,'author.unique_id')}/video/{a.get('aweme_id')}"),
-                             "fecha": datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).isoformat() if ts else None,
+                             "fecha": fecha_iso(ts),
                              "tipo": "video", "duracion": (g(a, "video.duration") or 0) / 1000 or None,
                              "vistas": st.get("play_count"), "likes": st.get("digg_count"), "comentarios": st.get("comment_count"),
                              "compartidos": st.get("share_count"), "guardados": st.get("collect_count"), "caption": a.get("desc") or ""})
-            log(f"  SC TT '{q}': {len(items)}")
+            log(f"  SC TT '{q}': {len(items)} (créditos restantes: {d.get('credits_remaining')})")
             if q == CFG["busquedas"][0]: log(f"    forma TT: {json.dumps(forma(d), ensure_ascii=False)[:1500]}")
         except Exception as e:
             log(f"  SC TT '{q}': {e}")
