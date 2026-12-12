@@ -1,0 +1,253 @@
+{
+ "slug": "csf-92_reel-pareja-alquiler-proporcional-714",
+ "music_seed": 92,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "grid",
+ "plan": {
+  "formato": "A vs B con caso en tercera persona (E5) y cierre para comentar (E2). Idea del banco del nicho I17.",
+  "idea": "Pareja con sueldos distintos (3.000 € y 1.200 € netos) y alquiler de 1.000 €: a medias, uno se deja el 42 % de su sueldo y el otro el 17 %; proporcional, 714 € y 286 €, los dos el 24 %.",
+  "por_que_se_comparte": "Dilema real de pareja que obliga a elegir: se envía a la pareja o a amigos que conviven y se comenta en una palabra. Sin dar la razón a ninguna opción.",
+  "palabra_clave": "Alquiler en pareja",
+  "idea_banco": "I17",
+  "ganchos": [
+   "Lucía cobra tres mil euros. Dani, mil doscientos. Pagan mil de alquiler. (5, 5, 5, 5)",
+   "Si tú ganas tres mil y tu pareja mil doscientos, ¿pagáis lo mismo de alquiler? (4, 4, 5, 4)",
+   "Pagar el alquiler a medias no siempre es justo. (3, 4, 4, 2)"
+  ],
+  "gancho": "Lucía cobra tres mil euros. Dani, mil doscientos. Pagan mil de alquiler.",
+  "bucle": "El chip de la portada 'A MEDIAS O PROPORCIONAL' abre la pregunta; se responde con las dos cuentas (escenas 2 y 4-5) y se devuelve al espectador en el cierre (¿y vosotros?).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "El caso ya planteado: dos sueldos y un alquiler en pantalla."
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Dato que choca: a medias, Dani se deja el 42 % (slam)."
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La otra forma: proporcional (escena clara)."
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "714 € y 286 € en rodillos + barras."
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Los dos el 24 % (punch)."
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "¿Cuál es más justa? Giro neutro: hablarlo."
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "¿Y vosotros? Comenta MITAD o PROPORCIONAL."
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (definición): se compensa con la escena clara, la balanza y el chip que se escribe; la 6 lleva sellos.",
+  "re_ganchos": [
+   "~5 s: 'A medias, Dani se deja…'",
+   "~11 s: 'La otra forma'",
+   "~14 s: 'Lucía pone…'",
+   "~21 s: '¿Cuál es más justa?'"
+  ],
+  "recompensa": "Las dos cuentas con euros y porcentaje de sueldo, para decidir en pareja.",
+  "cta": "Comenta MITAD o PROPORCIONAL (E2). Caption: envíaselo a tu pareja o a quien comparte piso.",
+  "skills": "gsap/hyperframes (wheel, slam, punch, stamp, type), dataviz (barras de % de sueldo y de euros), iconos Lucide, earshot (escucha). Sin 3D: la variedad visual pide una familia distinta de los dos 3D a medida (csf-88, csf-91).",
+  "visual": "2D tipografía + gráfico de barras (dos columnas A vs B) + iconos + escena clara",
+  "claridad": "Cada escena nombra a Lucía o a Dani (sin pronombres ambiguos); los porcentajes se dicen como 'de su sueldo'; los sueldos son netos y de ejemplo; matiz neutro sin dar la razón a nadie.",
+  "fuentes": [
+   "Cálculo propio con Python: 500/1.200 = 41,7 %; 500/3.000 = 16,7 %; 1.000 × 3.000/4.200 = 714,29 €; 1.000 × 1.200/4.200 = 285,71 €; 1.000/4.200 = 23,8 %"
+  ],
+  "experimentos": [
+   "E5",
+   "E2"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "El caso: dos sueldos muy distintos y un alquiler",
+    "clave": "3.000",
+    "visual": "dos columnas con icono de persona y sueldo + casa y alquiler",
+    "texto_pantalla": "A MEDIAS O PROPORCIONAL / Lucía 3.000 € / Dani 1.200 € / alquiler: 1.000 €",
+    "cambios": [
+     "0,0 s todo visible (portada)",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "A medias, a Dani le pesa mucho más",
+    "clave": "42 %",
+    "visual": "chip 500 € cada uno + 42 % con slam + barras 42 vs 17",
+    "texto_pantalla": "A MEDIAS: 500 € CADA UNO / Dani se deja el / 42 % / barras Dani 42 %, Lucía 17 %",
+    "cambios": [
+     "0,0 s chip",
+     "0,7 s texto",
+     "1,9 s slam 42 %",
+     "3,3 s barras",
+     "4,6 s chip Lucía 17 %"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "La alternativa: proporcional",
+    "clave": "PROPORCIONAL",
+    "visual": "escena clara: balanza + PROPORCIONAL + chip",
+    "texto_pantalla": "LA OTRA FORMA / PROPORCIONAL / SEGÚN LO QUE COBRA",
+    "cambios": [
+     "0,0 s chip",
+     "0,5 s balanza",
+     "1,2 s título",
+     "2,0 s chip escrito"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Lo que pone cada uno",
+    "clave": "714",
+    "visual": "dos rodillos 714 € y 286 € + barras",
+    "texto_pantalla": "3.000 : 1.200 / Lucía 714 € / Dani 286 €",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s Lucía",
+     "0,6 s 714",
+     "1,5 s Dani",
+     "1,9 s 286",
+     "2,4 s barras"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "El mismo esfuerzo para los dos",
+    "clave": "24 %",
+    "visual": "dos personas con = + 24 % con punch",
+    "texto_pantalla": "los dos se dejan / 24 % / DE SU SUELDO",
+    "cambios": [
+     "0,0 s icono",
+     "0,6 s igual",
+     "1,0 s texto",
+     "1,1 s icono",
+     "2,3 s 24 % punch",
+     "3,0 s chip"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Matiz neutro: no hay respuesta única",
+    "clave": "más justa",
+    "visual": "tipografía: pregunta + las dos opciones + sello",
+    "texto_pantalla": "¿más justa? / A MEDIAS / PROPORCIONAL / NO HAY RESPUESTA ÚNICA / lo importante: hablarlo",
+    "cambios": [
+     "0,0 s chip LA PREGUNTA",
+     "0,3 s pregunta",
+     "1,3 s chip",
+     "1,8 s chip",
+     "2,8 s sello",
+     "3,8 s hablarlo"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Pregunta para comentar (E2)",
+    "clave": "MITAD",
+    "visual": "pregunta + chip COMENTA + icono",
+    "texto_pantalla": "¿y vosotros? / COMENTA «MITAD» O «PROPORCIONAL»",
+    "cambios": [
+     "0,0 s pregunta",
+     "0,6 s chip",
+     "1,2 s icono"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Lucía cobra tres mil euros. Dani, mil doscientos. Pagan mil de alquiler.",
+   "texto": "Lucía cobra 3.000 euros. Dani, 1.200. Pagan 1.000 de alquiler.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.9
+    }
+   ],
+   "html": "<div class=\"bgword\">ALQUILER</div><div class=\"col center\" style=\"gap:30px;margin-top:-120px\"><div class=\"tag g\" style=\"font-size:42px\">A MEDIAS O PROPORCIONAL</div><div class=\"row\" style=\"gap:20px;align-items:flex-end\"><div class=\"col center\" style=\"gap:8px;width:440px\"><i data-icon=\"lucide:user-round\" data-size=\"150\" class=\"g\"></i><h2 style=\"font-size:70px;margin:0\">Lucía</h2><div class=\"big2 g\" style=\"font-size:118px;white-space:nowrap\">3.000 €</div></div><div class=\"col center\" style=\"gap:8px;width:440px\"><i data-icon=\"lucide:user-round\" data-size=\"150\" class=\"w\"></i><h2 style=\"font-size:70px;margin:0\">Dani</h2><div class=\"big2\" style=\"font-size:118px;white-space:nowrap\">1.200 €</div></div></div><div class=\"row\" style=\"gap:20px\"><i data-icon=\"lucide:house\" data-size=\"110\" class=\"w\"></i><h1 class=\"condensed\" style=\"font-size:96px;white-space:nowrap\">alquiler <span class=\"g\">1.000 €</span></h1></div></div>"
+  },
+  {
+   "voz": "A medias, Dani se deja el cuarenta y dos por ciento de su sueldo. Lucía, el diecisiete.",
+   "texto": "A medias, Dani se deja el 42 % de su sueldo. Lucía, el 17.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:14px;margin-top:40px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">A MEDIAS: 500 € CADA UNO</div><h2 data-in=\"0.7\" data-a=\"fade\" style=\"font-size:70px;margin:0\">Dani se deja el</h2><div data-in=\"1.9\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:220px;white-space:nowrap\">42 %</div></div><div data-chart='{\"type\": \"bar\", \"data\": [41.7, 16.7], \"labels\": [\"Dani\", \"Lucía\"], \"vals\": [\"42 %\", \"17 %\"], \"unit\": \" %\", \"in\": 3.4, \"d\": 1.0, \"mark\": 0, \"sfx\": \"riser\", \"w\": 760, \"h\": 280}' data-in=\"3.3\" data-a=\"fade\" style=\"width:760px;height:290px\"></div><div class=\"tag g\" data-in=\"4.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">LUCÍA: 17 %</div></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">500 € ÷ 1.200 € = 41,7 % · 500 € ÷ 3.000 € = 16,7 % (cálculo propio). Ejemplo con sueldos netos.</div>"
+  },
+  {
+   "voz": "La otra forma: cada uno paga según lo que cobra.",
+   "texto": "La otra forma: cada uno paga según lo que cobra.",
+   "trans": "whip",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:28px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:46px\">LA OTRA FORMA</div><i data-icon=\"lucide:scale\" data-size=\"170\" data-in=\"0.5\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><h1 class=\"condensed\" data-in=\"1.2\" data-a=\"up\" style=\"font-size:120px;color:#0A0A0A\">PROPORCIONAL</h1><div class=\"tag\" data-in=\"2.0\" data-a=\"left\" style=\"background:#0A0A0A;color:#F4C542;font-size:44px\"><span data-in=\"2.1\" data-a=\"type\" data-sfx=\"type\">SEGÚN LO QUE COBRA</span></div></div>"
+  },
+  {
+   "voz": "Lucía pone setecientos catorce. Dani, doscientos ochenta y seis.",
+   "texto": "Lucía pone 714. Dani, 286.",
+   "trans": "slide",
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-40px\"><div class=\"tag g\" data-in=\"0\" data-a=\"left\" style=\"font-size:44px\">3.000 : 1.200</div><div class=\"row\" style=\"gap:50px\"><div class=\"col center\" style=\"gap:8px;width:420px\"><h2 data-in=\"0.2\" data-a=\"fade\" style=\"font-size:66px;margin:0\">Lucía</h2><div class=\"big2 g\" data-in=\"0.6\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"714\" data-suf=\" €\" style=\"font-size:130px;white-space:nowrap\"></div></div><div class=\"col center\" style=\"gap:8px;width:420px\"><h2 data-in=\"1.5\" data-a=\"fade\" style=\"font-size:66px;margin:0\">Dani</h2><div class=\"big2\" data-in=\"1.9\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"286\" data-suf=\" €\" style=\"font-size:130px;white-space:nowrap\"></div></div></div><div data-chart='{\"type\": \"bar\", \"data\": [714, 286], \"labels\": [\"Lucía\", \"Dani\"], \"unit\": \" €\", \"in\": 2.4, \"d\": 1.0, \"mark\": 0, \"w\": 760, \"h\": 340}' data-in=\"2.4\" data-a=\"fade\" style=\"width:760px;height:360px\"></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">1.000 € × 3.000/4.200 = 714 € · 1.000 € × 1.200/4.200 = 286 € (cálculo propio, redondeado).</div>"
+  },
+  {
+   "voz": "Y los dos se dejan lo mismo: el veinticuatro por ciento.",
+   "texto": "Y los dos se dejan lo mismo: el 24 %.",
+   "trans": "zoom",
+   "html": "<div class=\"bgword\">= =</div><div class=\"col center\" style=\"gap:26px\"><div class=\"row\" style=\"gap:30px\"><i data-icon=\"lucide:user-round\" data-size=\"130\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><i data-icon=\"lucide:equal\" data-size=\"110\" class=\"w\" data-in=\"0.6\" data-a=\"pop\"></i><i data-icon=\"lucide:user-round\" data-size=\"130\" class=\"w\" data-in=\"1.1\" data-a=\"pop\" data-sfx=\"pop\"></i></div><h2 data-in=\"1.0\" data-a=\"up\" style=\"font-size:76px\">los dos se dejan</h2><div data-in=\"2.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:280px;white-space:nowrap\">24 %</div></div><div class=\"tag\" data-in=\"3.0\" data-a=\"left\" style=\"font-size:40px\">DE SU SUELDO</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">1.000 € ÷ 4.200 € = 23,8 % de cada sueldo (cálculo propio).</div>"
+  },
+  {
+   "voz": "¿Cuál es más justa? No hay una respuesta única. Lo importante es hablarlo.",
+   "texto": "¿Cuál es más justa? No hay una respuesta única. Lo importante es hablarlo.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:26px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">LA PREGUNTA</div><h1 class=\"condensed\" data-in=\"0.3\" data-a=\"up\" style=\"font-size:110px;text-align:center\">¿más justa?</h1><div class=\"row\" style=\"gap:24px\"><div class=\"tag\" data-in=\"1.3\" data-a=\"left\" style=\"font-size:42px\">A MEDIAS</div><div class=\"tag g\" data-in=\"1.8\" data-a=\"left\" style=\"font-size:42px\">PROPORCIONAL</div></div><div class=\"tag\" data-in=\"2.8\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">NO HAY RESPUESTA ÚNICA</div><h2 data-in=\"3.8\" data-a=\"up\" style=\"font-size:70px;margin:0\">lo importante: <span class=\"g\">hablarlo</span></h2></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">También se puede repartir solo el alquiler y los gastos comunes, o hacer una cuenta conjunta.</div>"
+  },
+  {
+   "voz": "¿Y vosotros? Comenta mitad o proporcional.",
+   "texto": "¿Y vosotros? Comenta MITAD o PROPORCIONAL.",
+   "trans": "fade",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-40px\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px\">¿y vosotros?</h1><div class=\"tag g\" data-in=\"0.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «MITAD» O «PROPORCIONAL»</div><i data-icon=\"lucide:message-circle\" data-size=\"120\" class=\"w\" data-in=\"1.2\" data-a=\"pop\"></i></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
