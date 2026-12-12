@@ -255,16 +255,16 @@ def apify_busquedas():
 
 # ---------------------------------------------------------------- análisis
 MADRID = datetime.timezone(datetime.timedelta(hours=1))
-TEMAS = {  # pilares de la marca (CLAUDE.md) → palabras clave
-    "Ahorro y hábitos": r"ahorr|hucha|gasto|presupuesto|50/30/20|reto|hábito|habito|fondo de emergencia",
-    "Inversión": r"invert|inversi|indexad|etf|fondo|s&p|msci|bolsa|acciones|dividend|interés compuesto|interes compuesto",
-    "Vivienda": r"hipotec|alquiler|vivienda|piso|casa|eur[ií]bor|entrada",
-    "Deuda y crédito": r"deuda|préstamo|prestamo|crédito|credito|tarjeta|financia|tae|tin",
-    "Mercados": r"mercado|nvidia|apple|tesla|bce|fed|tipos de interés|inflaci|ipc|recesi",
-    "Finanzas personales": r"sueldo|nómina|nomina|salario|irpf|renta|hacienda|impuesto|declaraci|autónomo|autonomo",
-    "Cripto": r"bitcoin|btc|cripto|ethereum|eth\b|blockchain|memecoin",
-    "Mitos y errores": r"mito|error|nadie te|no hagas|deja de|mentira|engaño|estafa",
-    "Negocio y emprender": r"negocio|emprend|ingresos pasivos|side hustle|vender|marca personal",
+TEMAS = {  # pilares de la marca (CLAUDE.md) → palabras clave (español e inglés)
+    "Ahorro y hábitos": r"ahorr|hucha|gasto|presupuesto|50/30/20|reto|hábito|habito|fondo de emergencia|\bsav(e|ing)|budget|frugal|spending|emergency fund|habit",
+    "Inversión": r"invert|inversi|indexad|etf|fondo|s&p|msci|bolsa|acciones|dividend|interés compuesto|interes compuesto|\binvest|index fund|stocks?\b|compound|roth|401k|\bira\b|portfolio",
+    "Vivienda": r"hipotec|alquiler|vivienda|piso|casa|eur[ií]bor|entrada|mortgage|\brent\b|renting|house|home ?buy|down payment|real estate",
+    "Deuda y crédito": r"deuda|préstamo|prestamo|crédito|credito|tarjeta|financia|\btae\b|\btin\b|\bdebt|loan|credit|\bapr\b|interest rate",
+    "Mercados": r"mercado|nvidia|apple|tesla|bce|fed\b|tipos de interés|inflaci|ipc|recesi|market|recession|tariff|economy",
+    "Finanzas personales": r"sueldo|nómina|nomina|salario|irpf|renta|hacienda|impuesto|declaraci|autónomo|autonomo|salary|paycheck|\btax|income|retire",
+    "Cripto": r"bitcoin|btc|cripto|crypto|ethereum|eth\b|blockchain|memecoin",
+    "Mitos y errores": r"mito|error|nadie te|no hagas|deja de|mentira|engaño|estafa|myth|mistake|\bscam|stop doing|never do|don'?t",
+    "Negocio y emprender": r"negocio|emprend|ingresos pasivos|side hustle|vender|marca personal|business|passive income|entrepreneur",
 }
 def tema(c):
     c = c.lower()
@@ -274,12 +274,12 @@ def tema(c):
 def gancho_tipo(h):
     l = h.lower().strip()
     if not l: return "sin texto"
-    if "?" in l or l.startswith(("¿", "qué", "que ", "cómo", "como ", "cuánto", "cuanto", "por qué", "sabías")): return "pregunta"
+    if "?" in l or l.startswith(("¿", "qué", "que ", "cómo", "como ", "cuánto", "cuanto", "por qué", "sabías", "how ", "what ", "why ", "did you know", "do you")): return "pregunta"
     if re.search(r"\d", l): return "cifra"
-    if re.search(r"no hagas|error|deja de|nunca|nadie|mentira|cuidado|evita", l): return "aviso/error"
-    if re.search(r"así|asi |cómo |truco|paso|método|metodo|guía|guia|aprende", l): return "cómo hacerlo"
+    if re.search(r"no hagas|error|deja de|nunca|nadie|mentira|cuidado|evita|mistake|stop |never|don'?t|nobody|avoid|warning", l): return "aviso/error"
+    if re.search(r"así|asi |cómo |truco|paso|método|metodo|guía|guia|aprende|here'?s how|step|guide|hack|tip", l): return "cómo hacerlo"
     if re.search(r"parte \d|día \d|dia \d|reto|#\d", l): return "serie/reto"
-    if re.search(r"yo |mi |me ", l): return "historia personal"
+    if re.search(r"\byo |\bmi |\bme |\bi |\bi'm|\bmy ", l): return "historia personal"
     return "afirmación"
 
 EN = re.compile(r"\b(the|you|your|and|this|money|how|what|why|save|invest\w*|debt|salary|rich)\b", re.I)
