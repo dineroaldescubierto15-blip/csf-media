@@ -45,3 +45,12 @@ TikTok) para aplicar lo que se repite a @capital.sin.filtros.
 - yt-dlp no tiene búsqueda por palabra clave en TikTok y su extractor de hashtags está roto (comprobado con la
   versión 2026.12.06): no sirve como relevo.
 - Prueba sin gastar: lanzar `nicho.yml` con `sin_busquedas: si`.
+
+## Creadores en inglés (12-12-2026, petición de Pol)
+- `nicho/cuentas.json` → `ingles`: 18 creadores grandes en inglés (EE. UU./R. Unido) para ideas y formatos; el panel los
+  separa con el filtro de idioma. Algunos no se pueden leer (Instagram no profesional o TikTok sin datos): se quedan en
+  la lista por si cambian, el log lo dice cada lunes.
+- Con 1.545 publicaciones (791 en castellà, 754 en inglés): en inglés el gancho de aviso/error es el más fuerte (×1,42),
+  los vídeos de < 15 s (×1,31) y el domingo (×1,41) destacan en los dos idiomas, y mercados/actualidad es el tema que
+  más se sale en ambos. La "historia personal" deja de destacar con más datos (×0,83 en castellà).
+- Clasificador de temas y ganchos bilingüe en `tools/nicho.py`.

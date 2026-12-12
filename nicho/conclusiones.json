@@ -1,50 +1,50 @@
 {
-  "_nota": "Conclusions de l'anàlisi del nínxol (12-12-2026). calc+grup apunten al número que les sosté al panell; experiment = on es comprova a la nostra compte.",
+  "_nota": "Conclusions de l'anàlisi del nínxol (actualitzades el 12-12-2026 amb 1.545 publicacions, castellà i anglès). calc+grup apunten al número que les sosté al panell (amb els filtres de la pàgina); experiment = on es comprova a la nostra compte.",
   "rows": [
     {
       "id": "C1",
-      "titol": "Les afirmacions genèriques no funcionen",
-      "text": "És el ganxo més habitual del nínxol i el que menys es surt de la mitjana del compte.",
+      "titol": "Les afirmacions genèriques no destaquen",
+      "text": "En castellà són el ganxo més habitual i queden per sota de la mitjana del compte.",
       "calc": "g_ganxo",
       "grup": "afirmación",
       "experiment": "E1"
     },
     {
       "id": "C2",
-      "titol": "L’avís d’error enganxa",
-      "text": "Obrir amb un error o un avís rendeix per sobre de la mitjana.",
+      "titol": "L’avís d’error és el ganxo més fort en anglès",
+      "text": "«Stop doing this», «the mistake…»: és el tipus de ganxo que més es surt als creadors grans en anglès; en castellà, lleugerament per sobre.",
       "calc": "g_ganxo",
       "grup": "aviso/error",
       "experiment": "E1"
     },
     {
       "id": "C3",
-      "titol": "Demanar comentar suma",
-      "text": "Els posts que demanen una paraula o resposta als comentaris superen la resta.",
+      "titol": "Demanar comentar suma una mica",
+      "text": "En castellà, els posts amb «comenta…» superen lleugerament la resta; en anglès gairebé no es fa servir.",
       "calc": "g_recurs",
       "grup": "Demana comentar: sí",
       "experiment": "E2"
     },
     {
       "id": "C4",
-      "titol": "Diumenge és el millor dia",
-      "text": "El cap de setmana rendeix més; dimecres és el pitjor.",
+      "titol": "Diumenge és el millor dia, en tots dos idiomes",
+      "text": "El cap de setmana rendeix més; en castellà, dimecres és el pitjor dia.",
       "calc": "g_dia",
       "grup": "dom",
       "experiment": "E3"
     },
     {
       "id": "C5",
-      "titol": "A TikTok, curt o llarg, no a mitges",
-      "text": "Els vídeos de menys de 15 s superen els de 30-60 s.",
+      "titol": "Els vídeos de menys de 15 s funcionen",
+      "text": "Als dos idiomes, els vídeos molt curts superen la franja de 30-60 s.",
       "calc": "g_durada",
       "grup": "<15 s",
       "experiment": "E4"
     },
     {
       "id": "C6",
-      "titol": "Les històries enganxen",
-      "text": "El ganxo de història és el que més es surt; nosaltres ho fem amb casos, mai en primera persona.",
+      "titol": "Història personal: no està clar",
+      "text": "Amb més dades, la història en primera persona queda per sota en tots dos idiomes. Nosaltres provem casos en tercera persona (E5), que és diferent.",
       "calc": "g_ganxo",
       "grup": "historia personal",
       "experiment": "E5"
@@ -52,17 +52,33 @@
     {
       "id": "C7",
       "titol": "Les sèries i els reptes tiren",
-      "text": "Les sèries superen la mitjana al nínxol i el Reto de ahorro és la nostra millor sèrie.",
+      "text": "En castellà les sèries superen la mitjana, i el Reto de ahorro és la nostra millor sèrie.",
       "calc": "g_recurs",
       "grup": "Sèrie o repte: sí",
       "experiment": ""
     },
     {
       "id": "C8",
-      "titol": "Mites i errors, sí al nínxol",
-      "text": "Com a tema es surt de la mitjana al nínxol, però la nostra sèrie «Mito o realidad» està per sota de la resta: vigilar.",
+      "titol": "Mercats i actualitat: el tema que més es surt",
+      "text": "En tots dos idiomes, els vídeos de mercats i notícies del dia són els que més es surten (Nvidia, caigudes de borsa, Buffett). Ho fem amb «Actualidad en 30 s», sense urgència ni recomanacions.",
       "calc": "g_tema",
-      "grup": "Mitos y errores",
+      "grup": "Mercados",
+      "experiment": ""
+    },
+    {
+      "id": "C9",
+      "titol": "Habitatge, per sota en castellà",
+      "text": "Els vídeos d’habitatge rendeixen menys que la mitjana del compte en castellà: millor amb un angle concret (xifra, mite) que genèrics.",
+      "calc": "g_tema",
+      "grup": "Vivienda",
+      "experiment": ""
+    },
+    {
+      "id": "C10",
+      "titol": "Diners + cultura pop i preus d’abans",
+      "text": "En anglès destaquen «1990 vs 2026: preus del McDonald’s» i «Com GTA 6 et pot estalviar 5.000 $»: la comparació en el temps i la cultura pop fan sortir els diners del nínxol. Idees I21 i I22.",
+      "calc": "",
+      "grup": "",
       "experiment": ""
     }
   ]
