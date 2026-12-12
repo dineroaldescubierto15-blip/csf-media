@@ -35,7 +35,8 @@ for i, v in enumerate(d["videos"]):
     r["con_cifra"] = "sí" if v.get("con_cifra") else "no"
     r["serie"] = "sí" if v.get("serie") else "no"
     r["cta_comenta"] = "sí" if v.get("cta_comenta") else "no"
-    r["pais"] = PAIS.get(v["cuenta"], "España/LatAm")
+    r["idioma"] = v.get("idioma") or ("en" if v["cuenta"] in set(json.loads((pathlib.Path(__file__).resolve().parent.parent / "nicho" / "cuentas.json").read_text()).get("ingles", [])) else "es")
+    r["pais"] = PAIS.get(v["cuenta"], "España/LatAm" if r["idioma"] == "es" else "EE. UU./R. Unido")
     r["gancho"] = (v.get("gancho") or "")[:160]
     r["url"] = limpia(v.get("url")) if (v.get("url") or "").startswith("https://") else None
     r["origen"] = "cerca" if v["fuente"].startswith("busqueda") else "compte"
@@ -50,6 +51,8 @@ meta = [{"label": "preparar.py", "value": code, "type": "code", "lang": "python"
         {"label": "Recogido", "value": gen},
         {"label": "Métricas", "value": "Búsquedas (ScrapeCreators): mult_cerca = vistas ÷ mediana de esa búsqueda. Instagram (API oficial, business_discovery): likes y comentarios, sin reproducciones de cuentas ajenas. TikTok (yt-dlp, páginas públicas): vistas, likes, comentarios, compartidos y guardados. multiplicador = vistas (TikTok) o interacciones (Instagram) ÷ mediana de esa cuenta."}]
 (out / "nicho_videos.json").write_text(json.dumps({"rows": rows, "meta": meta}, ensure_ascii=False))
-cu = [{**c, "id": f"{c['plataforma']}-{c['cuenta']}", "pais": PAIS.get(c["cuenta"], "España/LatAm")} for c in d["cuentas"] if c.get("publicaciones") != 0]
+ING = set(json.loads((pathlib.Path(__file__).resolve().parent.parent / "nicho" / "cuentas.json").read_text()).get("ingles", []))
+cu = [{**c, "id": f"{c['plataforma']}-{c['cuenta']}", "idioma": "en" if c["cuenta"] in ING else "es",
+       "pais": PAIS.get(c["cuenta"], "EE. UU./R. Unido" if c["cuenta"] in ING else "España/LatAm")} for c in d["cuentas"] if c.get("publicaciones") != 0]
 (out / "nicho_cuentas.json").write_text(json.dumps({"rows": cu, "meta": meta[1:3]}, ensure_ascii=False))
 print(len(rows), len(cu))

@@ -282,8 +282,17 @@ def gancho_tipo(h):
     if re.search(r"yo |mi |me ", l): return "historia personal"
     return "afirmación"
 
+EN = re.compile(r"\b(the|you|your|and|this|money|how|what|why|save|invest\w*|debt|salary|rich)\b", re.I)
+ESP = re.compile(r"\b(el|la|los|las|que|tu|tus|para|con|dinero|ahorr\w*|sueldo|cómo|qué)\b", re.I)
+
+def idioma(v):
+    if v["cuenta"].lower() in {h.lower() for h in CFG.get("ingles", [])}: return "en"
+    c = v["caption"] or ""
+    return "en" if len(EN.findall(c)) > len(ESP.findall(c)) + 1 else "es"
+
 def enrich(v):
     c = v["caption"] or ""
+    v["idioma"] = idioma(v)
     lines = [x.strip() for x in c.splitlines() if x.strip()]
     v["gancho"] = (lines[0] if lines else "")[:180]
     v["hashtags"] = re.findall(r"#(\w+)", c.lower())
