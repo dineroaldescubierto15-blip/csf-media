@@ -189,6 +189,12 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    - Con ≥ 5 Reels en cada grupo, el panel da el veredicto (≥ +15 % en su métrica: funciona; ≤ −10 %: no funciona).
      Funciona → pásalo a regla fija (CLAUDE.md / `docs/viralidad.md`), `estado`="adoptat"; no funciona →
      `estado`="descartat"; en ambos casos abre el siguiente experimento con lo que diga el nicho y avisa a Pol en el resumen.
+   - **Aplicar lo que funciona (petición de Pol, 12-12-2026: "a mida que vagis trobant coses que funcionen ves aplicant-les
+     als futurs vídeos")**: los lunes, con los datos nuevos (`nicho.json` y `formato.json`: ritmo de cortes, palabras/s,
+     primer corte, texto en pantalla, caras, duración), si un rasgo separa claramente los vídeos que más se salen de los
+     que menos (diferencia de medianas ≥ 20 % con ≥ 15 vídeos por grupo) y no hay experimento abierto sobre él, abre uno
+     nuevo (E6, E7…) con un `canvi` concreto y medible (máximo 6 abiertos a la vez). Lo `adoptat` se aplica a TODOS los
+     Reels desde el día siguiente y se escribe como regla en este archivo y en `docs/viralidad.md`.
    - Banco de ideas (`nicho/ideas.json`): cada día, al menos 1 Reel sale de una idea `pendent` que encaje con el pilar del
      día (datos verificados hoy, adaptada a la marca: nunca en primera persona). Pon `estado`="en cua" y `reel`=slug;
      al publicarse, "publicat".
