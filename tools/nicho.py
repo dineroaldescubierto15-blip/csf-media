@@ -49,7 +49,7 @@ def http(url, params=None, headers=None):
         raise RuntimeError(f"HTTP {e.code}: {msg}")
 
 # ---------------------------------------------------------------- Instagram (API oficial)
-MEDIA_F = "id,caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink"
+MEDIA_F = "id,caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink,media_url"
 
 def ig_cuentas(tok):
     vids, cuentas = [], []
@@ -73,7 +73,8 @@ def ig_row(m, fuente, cuenta, seg):
             "id": m.get("id"), "url": m.get("permalink"), "fecha": m.get("timestamp"),
             "tipo": "reel" if m.get("media_product_type") == "REELS" else (m.get("media_type") or "").lower(),
             "duracion": None, "vistas": None, "likes": m.get("like_count"), "comentarios": m.get("comments_count"),
-            "compartidos": None, "guardados": None, "caption": m.get("caption") or ""}
+            "compartidos": None, "guardados": None, "caption": m.get("caption") or "",
+            "media_url": m.get("media_url") or ""}
 
 def ig_hashtags(tok):
     vids = []

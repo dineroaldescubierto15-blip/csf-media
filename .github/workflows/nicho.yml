@@ -12,6 +12,10 @@ on:
         description: "Publicaciones por cuenta"
         required: false
         default: "30"
+      formato:
+        description: "Analizar el formato de los vídeos (ritmo, voz, caras...)"
+        required: false
+        default: "si"
       sin_busquedas:
         description: "Saltar las búsquedas de pago (prueba sin gastar créditos)"
         required: false
@@ -27,11 +31,13 @@ concurrency:
 jobs:
   nicho:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
-      - name: Instalar yt-dlp
-        run: pip install -q yt-dlp
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-spa
+          pip install -q yt-dlp "opencv-python-headless<5" faster-whisper "av<14"
       - name: Recoger y analizar
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
@@ -44,6 +50,7 @@ jobs:
         run: |
           python3 tools/nicho.py --max "${{ inputs.max || '30' }}"
           python3 tools/nicho_descubrir.py "$NICHO_DIR"
+          if [ "${{ inputs.formato || 'si' }}" = "si" ]; then HF_HUB_DISABLE_XET=1 python3 tools/formato.py nicho "$NICHO_DIR" --max 200 || echo "formato.py falló (sigue sin él)"; fi
           python3 tools/stats_crypto.py cifrar "$NICHO_DIR"
           rm -rf "$NICHO_DIR"
       - name: Guardar en el repositorio
