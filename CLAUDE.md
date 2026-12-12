@@ -182,7 +182,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    funciona en el nicho y **comprobar si nos funciona**. Cada día: tras descifrar las estadísticas (2c),
    `python3 tools/experimentos.py <reels.json de panel_datos.py> <salida fuera del repo>` y sube los JSON al panel
    "Radar del nínxol CSF" (datasets `propios_reels`, `experimentos`, `ideas`, `conclusiones`). Los lunes, además, los
-   datos nuevos del nicho (`stats/nicho.*.enc` → `tools/nicho_panel.py`) y revisa `nicho/conclusiones.json`.
+   datos nuevos del nicho (`stats/nicho.*.enc` → `tools/nicho_panel.py`: datasets `nicho_videos`, `nicho_cuentas` y `formato_videos`) y revisa `nicho/conclusiones.json`.
    - Experimentos `en prova` de `nicho/experimentos.json`: aplica su `canvi` a la parte de los Reels que dice (alternando
      para que haya grupo de control) y anota en el spec `plan.experimentos` los ids aplicados (p. ej. `["E1","E4"]`).
      E4 (versión corta 12-18 s, 40-50 palabras) es una excepción permitida a los 20-35 s.
