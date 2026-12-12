@@ -244,7 +244,7 @@ def conclusiones(vids):
             if v.get("multiplicador") is not None and v.get(key) not in (None, ""): g[v[key]].append(v["multiplicador"])
         filas = sorted(((k, statistics.median(x), len(x)) for k, x in g.items() if len(x) >= 3), key=lambda r: -r[1])
         out.append(f"## {nombre} (mediana del multiplicador, n)")
-        out += [f"- {k}: ×{m:.2f} (n={n})" for k, m, n in filas] or ["- (pocos datos)"]
+        out.extend([f"- {k}: ×{m:.2f} (n={n})" for k, m, n in filas] or ["- (pocos datos)"])
         out.append("")
     for n, k in (("Tema", "tema"), ("Tipo de gancho", "gancho_tipo"), ("Plataforma", "plataforma"), ("Día", "dia"),
                  ("Serie", "serie"), ("CTA 'comenta'", "cta_comenta"), ("Gancho con cifra", "con_cifra")):
