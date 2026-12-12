@@ -130,11 +130,11 @@
     "escena": 2,
     "idea": "El ejemplo a 3 años",
     "clave": "313",
-    "visual": "chip préstamo + calendario + 313 € en rodillo",
+    "visual": "chip préstamo + barras de cuota 3 vs 8 años + 313 € en rodillo",
     "texto_pantalla": "PRÉSTAMO: 10.000 € / a 3 años / 313 € / AL MES",
     "cambios": [
      "0,0 s chip",
-     "0,7 s icono",
+     "0,7 s barras",
      "1,0 s texto",
      "1,8 s rodillo",
      "2,6 s chip"
@@ -144,11 +144,11 @@
     "escena": 3,
     "idea": "A 8 años la cuota baja",
     "clave": "141",
-    "visual": "escena clara: barras de cuota 313 vs 141 + 141 € en rodillo + chip",
+    "visual": "escena clara: icono pulgar + 141 € en rodillo + chip",
     "texto_pantalla": "A 8 AÑOS / 141 € / PARECE MEJOR",
     "cambios": [
      "0,0 s chip",
-     "0,4 s barras",
+     "0,5 s icono",
      "1,0 s rodillo",
      "1,8 s chip"
     ]
@@ -193,7 +193,7 @@
      "v": 0.9
     }
    ],
-   "html": "<div class=\"bgword\">CUOTA</div><div class=\"col center\" style=\"gap:26px;margin-top:-80px\"><div class=\"tag g\" style=\"font-size:44px\">PRÉSTAMOS · OJO</div><h1 class=\"condensed\" style=\"font-size:200px;line-height:.9;text-align:center\"><span class=\"g\">NUNCA</span><br>elijas por la<br>cuota más baja</h1><div class=\"tag\" style=\"font-size:40px\">MIRA ESTO ANTES DE FIRMAR</div></div>"
+   "html": "<div class=\"bgword\">CUOTA</div><div class=\"col center\" style=\"gap:22px;margin-top:-180px\"><div class=\"tag g\" style=\"font-size:44px\">PRÉSTAMOS · OJO</div><h1 class=\"condensed\" style=\"font-size:150px;line-height:.92;text-align:center\"><span class=\"g\">NUNCA</span><br>elijas por<br>la cuota<br>más baja</h1><div class=\"tag\" style=\"font-size:40px\">MIRA ESTO ANTES DE FIRMAR</div></div>"
   },
   {
    "voz": "Diez mil euros. A tres años, trescientos trece al mes.",
@@ -206,7 +206,7 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"col center\" style=\"gap:22px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">PRÉSTAMO: 10.000 €</div><i data-icon=\"lucide:calendar-days\" data-size=\"140\" class=\"w\" data-in=\"0.7\" data-a=\"pop\"></i><h2 data-in=\"1.0\" data-a=\"up\" style=\"font-size:84px;margin:0\">a 3 años</h2><div class=\"big2\" data-in=\"1.8\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"313\" data-suf=\" €\" style=\"font-size:230px;white-space:nowrap\"></div><div class=\"tag\" data-in=\"2.6\" data-a=\"left\" style=\"font-size:40px\">AL MES</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo: 10.000 € al 8 % TIN, cuota fija (sistema francés), sin comisiones. Cálculo propio.</div>"
+   "html": "<div class=\"col center\" style=\"gap:22px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">PRÉSTAMO: 10.000 €</div><div data-chart='{\"type\": \"bar\", \"data\": [313.36, 141.37], \"labels\": [\"3 años\", \"8 años\"], \"vals\": [\"313 €\", \"141 €\"], \"unit\": \"\", \"in\": 0.7, \"d\": 0.9, \"mark\": 1, \"w\": 700, \"h\": 300}' data-in=\"0.7\" data-a=\"fade\" style=\"width:700px;height:320px\"></div><h2 data-in=\"1.0\" data-a=\"up\" style=\"font-size:84px;margin:0\">a 3 años</h2><div class=\"big2\" data-in=\"1.8\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"313\" data-suf=\" €\" style=\"font-size:230px;white-space:nowrap\"></div><div class=\"tag\" data-in=\"2.6\" data-a=\"left\" style=\"font-size:40px\">AL MES</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo: 10.000 € al 8 % TIN, cuota fija (sistema francés), sin comisiones. Cálculo propio.</div>"
   },
   {
    "voz": "A ocho años, solo ciento cuarenta y uno.",
@@ -219,7 +219,7 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:24px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:46px\">A 8 AÑOS</div><div data-chart='{\"type\": \"bar\", \"data\": [313.36, 141.37], \"labels\": [\"3 años\", \"8 años\"], \"vals\": [\"313 €\", \"141 €\"], \"unit\": \" €\", \"in\": 0.4, \"d\": 0.9, \"mark\": 1, \"w\": 700, \"h\": 300}' data-in=\"0.4\" data-a=\"fade\" style=\"width:700px;height:320px\"></div><div class=\"big2\" data-in=\"1.0\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"141\" data-suf=\" €\" style=\"font-size:240px;white-space:nowrap;color:#0A0A0A\"></div><div class=\"tag\" data-in=\"1.8\" data-a=\"left\" style=\"background:#0A0A0A;color:#F4C542;font-size:42px\">PARECE MEJOR</div></div>"
+   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:24px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:46px\">A 8 AÑOS</div><i data-icon=\"lucide:thumbs-up\" data-size=\"140\" data-in=\"0.5\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><div class=\"big2\" data-in=\"1.0\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"141\" data-suf=\" €\" style=\"font-size:240px;white-space:nowrap;color:#0A0A0A\"></div><div class=\"tag\" data-in=\"1.8\" data-a=\"left\" style=\"background:#0A0A0A;color:#F4C542;font-size:42px\">PARECE MEJOR</div></div>"
   },
   {
    "voz": "Pero los intereses suben a tres mil quinientos setenta y uno. Casi el triple. Mira el total.",
