@@ -30,6 +30,21 @@ Además:
   semana: sigue la cuenta"), sobre todo en las series (Retos de ahorro 2027, Mito o realidad…). Una serie reconocible
   es la mejor razón para seguir: mismo rótulo de serie en el fotograma 0 y en el cierre.
 
+## 0b. LOS 3 PRIMEROS SEGUNDOS (13-12-2026, petición de Pol: "si marxa la gent perdem tot l'engagement")
+Si se van en los 3 primeros segundos, Instagram no enseña el Reel. Además del gancho completo en el fotograma 0
+(cifra o frase concreta, con la portada de 2,5 s intacta), en la ESCENA 1 de cada Reel:
+1. **Movimiento desde el fotograma 0**: el elemento principal entra ya visible pero moviéndose (escala .9 → 1, un poco de
+   giro o desplazamiento, ~0,4 s con `TL(0).from(...)`; nunca desde opacidad 0). Nada de pantalla quieta al empezar.
+2. **Algo nuevo cada ~0,3-0,5 s** hasta los 2 s: chips, iconos o datos que aparecen al ritmo de la voz (stagger), y la
+   cifra clave que late cuando se dice.
+3. **Un sello o golpe hacia 1,5-1,8 s** con la idea que hace quedarse (el resultado, el contraste o la promesa), visible
+   en la portada.
+4. **Primer cambio de plano antes de ~3,2 s** (escena 1 corta) y un bucle abierto que se paga al final.
+5. Nunca una pantalla vacía en un cambio de escena: el contenido nuevo entra en el instante 0 de su escena.
+Referencias de Pol (13-12-2026): Dg4kkL3ItcQ y Dg4nN6SNMZ3 (objeto que entra de golpe, 4-5 elementos nuevos en 2 s,
+sello "NO FUE SUERTE" a 2,5 s, corte a 3,2 s, barra de progreso con las partes del vídeo).
+Revisión: `tools/gemini_revisar.py` mira también el gancho a 0 y 2,5 s.
+
 ## 1. Lo que premia Instagram (con fuentes)
 - Lo que Adam Mosseri (jefe de Instagram) ha dicho en público: las señales clave de los Reels son el **tiempo de
   visualización**, los **"me gusta" por alcance** y los **envíos por alcance** (sends per reach). Para llegar a gente que

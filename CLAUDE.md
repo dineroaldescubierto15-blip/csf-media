@@ -43,6 +43,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   pequeños apilados cada 3-5 s hasta el final; bucle abierto que se paga al final. En el spec: `plan.arco`, `plan.bucle`,
   `plan.donde_se_aplana`, y `python3 tools/arco.py <spec> <curva.png>` debe dar "Arco OK" antes de renderizar.
   CTA: alterna "Envíaselo a quien…" con seguir la cuenta con un motivo (series: "Un reto nuevo cada semana: sigue la cuenta").
+- **LOS 3 PRIMEROS SEGUNDOS (13-12-2026, petición de Pol)**: escena 1 con movimiento desde el fotograma 0, algo nuevo cada
+  0,3-0,5 s, sello de la idea a ~1,8 s y primer cambio antes de ~3,2 s; nunca pantalla vacía entre escenas (`docs/viralidad.md` §0b).
 - **ORDEN DE TRABAJO DE CADA REEL (09-12-2026, petición de Pol; `docs/reels.md`, recuadro inicial)**: herramientas →
   guion completo → **análisis del guion** (`plan.guion_analisis`: idea, clave, visual y texto en pantalla por escena) →
   visuales que enseñan exactamente lo que dice la voz en ese momento (cada cifra/palabra clave aparece cuando se dice;
