@@ -1,11 +1,13 @@
-# Respuestas automáticas a comentarios con palabra clave (petición de Pol, 09-12-2026): cada 5 minutos (el mínimo de GitHub), quien comenta
+# Respuestas automáticas a comentarios con palabra clave (petición de Pol, 09-12-2026). GitHub retrasa mucho los cron
+# (a veces 1-2 h), así que desde el 13-12-2026 cada ejecución revisa los comentarios cada 3 minutos durante ~27 minutos
+# y el cron lanza una nueva cada 30 minutos: respuesta en unos 3-5 minutos casi todo el día. Quien comenta
 # la palabra de un Reel (respuestas/claves.json) recibe su plantilla por mensaje privado y una respuesta pública.
 # Solo en los Reels propios. Necesita el secreto IG_TOKEN con los permisos de comentarios y mensajes (docs/respuestas.md).
 name: Responder comentarios
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "4,34 * * * *"
   workflow_dispatch:
     inputs:
       probar:
@@ -23,7 +25,7 @@ concurrency:
 jobs:
   responder:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Responder
@@ -32,4 +34,10 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           if [ -z "$IG_TOKEN" ]; then echo "Falta el secreto IG_TOKEN"; exit 0; fi
-          if [ "${{ inputs.probar }}" = "si" ]; then python3 tools/responder_comentarios.py --probar; else python3 tools/responder_comentarios.py; fi
+          if [ "${{ inputs.probar }}" = "si" ]; then python3 tools/responder_comentarios.py --probar; exit 0; fi
+          # 10 pasadas, una cada 3 minutos (~27 min). Un fallo en una pasada no corta las siguientes.
+          for i in $(seq 1 10); do
+            echo "== Pasada $i ($(date -u +%H:%M) UTC)"
+            python3 tools/responder_comentarios.py || echo "pasada $i con errores"
+            [ "$i" -lt 10 ] && sleep 180
+          done

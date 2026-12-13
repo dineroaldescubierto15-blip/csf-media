@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Responde solo a los comentarios con palabra clave en los Reels de @capital.sin.filtros (petición de Pol, 09-12-2026).
 
-Uso (lo ejecuta el workflow .github/workflows/responder-comentarios.yml cada 30 min; también a mano):
+Uso (lo ejecuta el workflow .github/workflows/responder-comentarios.yml: una pasada cada 3 min; también a mano):
   IG_TOKEN=... python3 tools/responder_comentarios.py [--probar] [--dias 7]
 
 Para cada Reel de respuestas/claves.json (slug → palabra, reto y plantilla):

@@ -1,6 +1,6 @@
 # Respuestas automáticas a comentarios (desde el 09-12-2026, petición de Pol)
 
-> **Sistema en uso: el workflow de GitHub** (`responder-comentarios.yml`, cada 5 min; respuesta en 5-15 min). ManyChat
+> **Sistema en uso: el workflow de GitHub** (`responder-comentarios.yml`: cada ejecución revisa cada 3 min durante ~27 min y se lanza cada 30 min; respuesta en ~3-5 min). ManyChat
 > (inmediato) queda aparcado (decisión de Pol, 09-12-2026): Pol tiene cuenta creada; si se retoma, los textos están abajo.
 
 ## Textos para ManyChat (aparcado; uno por reto)
@@ -12,7 +12,7 @@
 
 
 Cada Reel con plantilla tiene **su propia palabra** (para saber qué plantilla enviar cuando hay varios vídeos activos).
-Quien la comenta en ese Reel recibe, en menos de ~5-15 minutos:
+Quien la comenta en ese Reel recibe, en unos 3-5 minutos:
 - un **mensaje privado** con la plantilla de su reto en imagen (PNG; los PDF de GitHub no se abren en Instagram) (respuesta privada oficial de Instagram: 1 por
   comentario y solo durante los 7 días siguientes al comentario);
 - una **respuesta pública** a su comentario, una de 6 frases que varían (algunas con pregunta para abrir conversación;
@@ -36,7 +36,7 @@ que dependen de la persona (sueldo, objetivo) lleva su página (copia una de las
 - `respuestas/claves.json`: slug → palabra, nombre del reto y plantilla (PDF de `posts/recursos/`).
 - `tools/responder_comentarios.py`: lee los comentarios, responde y no guarda nada de nadie ("ya respondido" se sabe
   porque la cuenta ya contestó al comentario). En el registro de GitHub (público) solo salen cuentas por Reel.
-- `.github/workflows/responder-comentarios.yml`: cada 5 minutos (y a mano, con la opción de solo contar).
+- `.github/workflows/responder-comentarios.yml`: pasadas cada 3 minutos dentro de cada ejecución, una ejecución cada 30 minutos (y a mano, con la opción de solo contar).
 
 ## Cada reto nuevo
 1. Elige una palabra corta, única y fácil de escribir, ligada al reto (SOBRES, SEMANAS, CENTIMO, PAGATE…). Que no sea una
