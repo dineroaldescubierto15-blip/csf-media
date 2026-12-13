@@ -1,0 +1,55 @@
+# Publica en TikTok (Zernio, plan gratuito) cada Reel que acaba de salir en Instagram. Mismo sistema que mustang-media.
+# Pasa cada hora entre las 8 y las 22 de Madrid (GitHub se retrasa a veces): solo actúa si hay un Reel nuevo.
+name: Publicar en TikTok
+
+on:
+  schedule:
+    - cron: "40 7-21 * * *"
+  workflow_dispatch:
+    inputs:
+      probar:
+        description: "Solo enseñar qué publicaría (si/no)"
+        required: false
+        default: "no"
+      cuentas:
+        description: "Listar las cuentas conectadas a Zernio (si/no)"
+        required: false
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok
+  cancel-in-progress: false
+
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar secretos
+        id: s
+        env:
+          K: ${{ secrets.ZERNIO_API_KEY }}
+        run: if [ -z "$K" ]; then echo "Falta el secreto ZERNIO_API_KEY (ver docs/tiktok.md)"; echo "ok=no" >> "$GITHUB_OUTPUT"; else echo "ok=si" >> "$GITHUB_OUTPUT"; fi
+      - name: Publicar
+        if: steps.s.outputs.ok == 'si'
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          pip install -q requests
+          A=""; [ "${{ inputs.probar }}" = "si" ] && A="--probar"; [ "${{ inputs.cuentas }}" = "si" ] && A="--cuentas"
+          python3 tools/tiktok_publicar.py $A
+      - name: Guardar estado
+        if: steps.s.outputs.ok == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tiktok/publicados.json
+          git diff --cached --quiet && exit 0
+          git commit -m "TikTok: publicados ($(date -u +%F))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

@@ -242,9 +242,11 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
 7. `build_post.py`, commit y push. Espera a que la URL raw de `post.json` responda 200.
 8. Crea el registro en el data store (`estado`="pendiente", `tipo`="post", `media`, caption, files o video_url,
    prioridad, fecha=ahora).
-9. `send_review.py` con un título corto y en el mensaje: pilar, semáforo y fuentes principales. Desde el 08-12-2026
-   (Pol abre TikTok y YouTube Shorts y sube el mismo vídeo a mano): añade al final del mensaje
-   `TikTok/Shorts:` + un título de ≤ 90 caracteres con la palabra clave al principio + 3 hashtags (en Shorts, + #shorts).
+9. `send_review.py` con un título corto y en el mensaje: pilar, semáforo y fuentes principales. Al final del mensaje,
+   `Shorts:` + un título de ≤ 90 caracteres con la palabra clave al principio + 3 hashtags + #shorts (Pol lo sube a mano).
+   **TikTok es automático desde el 13-12-2026** (`docs/tiktok.md`): cuando el Reel sale en Instagram, el workflow
+   `tiktok-publicar.yml` lo publica en TikTok vía Zernio. Si quieres un texto propio para TikTok, escríbelo en
+   `posts/<slug>/tiktok.txt` (palabra clave al principio, ≤ 6 hashtags, aviso legal).
 10. Termina con un resumen breve: qué se ha generado, estado de la cola y cualquier problema.
 
 Slugs: `csf-NN_tema-corto` (≤ 55 caracteres, minúsculas, sin acentos). NN = siguiente número libre.
