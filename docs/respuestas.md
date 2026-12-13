@@ -15,7 +15,11 @@ Cada Reel con plantilla tiene **su propia palabra** (para saber qué plantilla e
 Quien la comenta en ese Reel recibe, en menos de ~5-15 minutos:
 - un **mensaje privado** con la plantilla de su reto en imagen (PNG; los PDF de GitHub no se abren en Instagram) (respuesta privada oficial de Instagram: 1 por
   comentario y solo durante los 7 días siguientes al comentario);
-- una **respuesta pública** a su comentario: "¡Enviada! 📩 Mira tus mensajes privados." (más comentarios en el vídeo).
+- una **respuesta pública** a su comentario, una de 6 frases que varían (algunas con pregunta para abrir conversación;
+  lista `PUBLICAS` en `tools/responder_comentarios.py`, 13-12-2026).
+- El mensaje privado lleva SIEMPRE texto con el enlace (nunca imagen: una imagen rechazada gasta la única respuesta
+  privada del comentario) y acaba con una pregunta ("¿Cuánto quieres ahorrar en 2027?") y una invitación a seguir la
+  cuenta sin condiciones (las normas de spam prohíben pedir seguir para recibir algo). Las respuestas las lee Pol.
 
 "RETO" funciona como comodín en todos los Reels de la lista. Solo se responde en los Reels propios.
 

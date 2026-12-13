@@ -23,7 +23,23 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 VER = "v22.0"
 BASE = f"https://graph.instagram.com/{VER}"
 RAW = "https://raw.githubusercontent.com/dineroaldescubierto15-blip/csf-media/main/"
-PUBLICA = "¡Enviada! 📩 Mira tus mensajes privados."
+# Respuestas públicas variadas (petición de Pol, 13-12-2026): las idénticas parecen automáticas y una pregunta puede
+# abrir conversación bajo el Reel. Se elige una por comentario (estable: el mismo comentario, la misma frase).
+PUBLICAS = [
+    "¡Enviada! 📩 Mira tus mensajes privados.",
+    "Ya la tienes en privado 📩 ¿Con qué cantidad empiezas?",
+    "📩 Plantilla enviada por privado. ¿Lo haces solo o con alguien?",
+    "¡Hecho! Revisa tus mensajes 📩 ¿Cuál es tu meta para 2027?",
+    "Enviada 📩 Si no la ves, mira en «Solicitudes» de mensajes.",
+    "En tus mensajes privados 📩 ¿Qué reto te gustaría ver mañana?",
+]
+def publica(cid):
+    return PUBLICAS[sum(map(ord, cid)) % len(PUBLICAS)]
+# Cierre de los mensajes privados: una pregunta para que respondan (conversación real; las respuestas las lee Pol)
+# y una invitación a seguir la cuenta, SIN condición (las normas de spam prohíben "síguenos para recibirla").
+CIERRE = ("\n\n¿Cuánto quieres ahorrar en 2027? Responde a este mensaje con tu cifra 👇\n"
+          "Cada día sale un reto nuevo en @capital.sin.filtros, por si te interesa seguir la cuenta.\n"
+          "Contenido informativo, no es asesoramiento financiero.")
 
 def call(method, path, params, tok):
     params = dict(params, access_token=tok)
@@ -76,14 +92,12 @@ def imagen(cfg):
 
 def mensaje_web(cfg):
     return (f"¡Aquí tienes tu plantilla del {cfg['reto']}! 📩\n{cfg['web']}\n\n"
-            "Pon tus números, marca cada mes y mira cómo suma (se guarda en tu móvil). También la puedes imprimir.\n"
-            "Un reto nuevo cada día en @capital.sin.filtros. Contenido informativo, no es asesoramiento financiero.")
+            "Pon tus números, marca cada mes y mira cómo suma (se guarda en tu móvil). También la puedes imprimir." + CIERRE)
 
 def mensaje(cfg):
     url = imagen(cfg)  # PNG: GitHub sirve los PDF como descarga y no se abren en Instagram (prueba de Pol, 09-12-2026)
     return (f"¡Aquí tienes la plantilla del {cfg['reto']}! 📩\n{url}\n\n"
-            "Imprímela y marca cada casilla al ahorrar. Un reto nuevo cada día en @capital.sin.filtros.\n"
-            "Contenido informativo, no es asesoramiento financiero.")
+            "Imprímela y marca cada casilla al ahorrar." + CIERRE)
 
 def main():
     tok = os.environ.get("IG_TOKEN", "").strip()
@@ -157,13 +171,13 @@ def main():
                 try:
                     if cfg_c.get("web"):  # plantilla interactiva (GitHub Pages): un texto con el enlace
                         call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje_web(cfg_c)}}, tok)
-                        call("POST", f"{c['id']}/replies", {"message": PUBLICA}, tok)
+                        call("POST", f"{c['id']}/replies", {"message": publica(c["id"])}, tok)
                         total["enviados"] += 1; n["enviados"] += 1
                         continue
                     # Texto con el enlace a la plantilla. NO se intenta la imagen: la respuesta privada solo admite UN
                     # mensaje por comentario y una imagen rechazada (13-12-2026, subcode 1545121) lo gasta sin entregar nada.
                     call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg_c)}}, tok)
-                    call("POST", f"{c['id']}/replies", {"message": PUBLICA}, tok)
+                    call("POST", f"{c['id']}/replies", {"message": publica(c["id"])}, tok)
                     total["enviados"] += 1; n["enviados"] += 1
                 except RuntimeError as e:
                     errores.append(f"{slug}: responder: {e}"); total["errores"] += 1
