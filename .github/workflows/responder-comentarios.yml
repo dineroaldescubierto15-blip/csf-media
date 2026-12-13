@@ -25,7 +25,7 @@ concurrency:
 jobs:
   responder:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
       - name: Responder
@@ -35,9 +35,9 @@ jobs:
         run: |
           if [ -z "$IG_TOKEN" ]; then echo "Falta el secreto IG_TOKEN"; exit 0; fi
           if [ "${{ inputs.probar }}" = "si" ]; then python3 tools/responder_comentarios.py --probar; exit 0; fi
-          # 10 pasadas, una cada 3 minutos (~27 min). Un fallo en una pasada no corta las siguientes.
-          for i in $(seq 1 10); do
+          # 18 pasadas, una cada 3 minutos (~54 min; 13-12-2026: con 27 min quedaban huecos de 1 h por los retrasos del cron). Un fallo en una pasada no corta las siguientes.
+          for i in $(seq 1 18); do
             echo "== Pasada $i ($(date -u +%H:%M) UTC)"
             python3 tools/responder_comentarios.py || echo "pasada $i con errores"
-            if [ "$i" -lt 10 ]; then sleep 180; fi
+            if [ "$i" -lt 18 ]; then sleep 180; fi
           done
