@@ -60,7 +60,7 @@ class Els(HTMLParser):
         for n in self.stack: n["text"] += data
 
 def tipo_principal(kinds):
-    for k, nombre in (("video", "3D/vídeo"), ("photo", "foto"), ("chart", "gráfico"), ("news", "titular"), ("icono", "icono")):
+    for k, nombre in (("video", "3D/vídeo"), ("photo", "foto"), ("chart", "gráfico"), ("news", "titular"), ("interfaz", "interfaz"), ("icono", "icono")):
         if k in kinds: return nombre
     return "texto"
 
@@ -119,7 +119,7 @@ def main():
             avisos.append(f"Escena {i}: solo {nvis} elemento(s) visual(es); pon al menos 3 (cifra grande + icono/gráfico/foto/3D + chip).")
         # 6. tipo de plano
         tp = tipo_principal(p.kinds)
-        if tp == prev_tipo and tp not in ("texto", "3D/vídeo") and not ultima:
+        if tp == prev_tipo and tp not in ("texto", "3D/vídeo", "interfaz") and not ultima:
             avisos.append(f"Escena {i}: mismo tipo de plano que la anterior ({tp}).")
         prev_tipo = tp
         print(f"{i:>2} {t0:5.1f}-{t0 + dur:5.1f} s  {tp:<9} cambios cada ≤{gap:.1f} s  | {texto[:70]}")
