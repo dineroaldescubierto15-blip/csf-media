@@ -36,6 +36,18 @@ cada reto, y portada de serie.
    PNG (para responder los comentarios).
 7. Datos y cifras como siempre: calculadas con Python, sin prometer rentabilidades.
 
+## El que más ha funcionado: csf-94, reto del calendario (13-12-2026, Pol: "hem de seguir per aquest camí")
+El primer Reel con más comentarios e interacciones que nunca (14 comentarios con la palabra el primer día, 2 veces
+más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
+- **Regla de una frase y cifra concreta y redonda en la portada**: "5.738 € solo mirando el calendario" (cada día, el número del día).
+- **Alternativa fácil dentro del vídeo** ("¿Mucho? Hazlo a la mitad: 2.869 €") y pregunta que invita a opinar ("¿completo o a la mitad?").
+- **Plantilla doble en el privado**: página interactiva (marca cada día, total acumulado, se guarda en el móvil) + imagen
+  para imprimir día a día (tema claro v3-A). Desde ahora, cada reto nuevo lleva su página en `docs/plantillas/` y su
+  imagen con `tools/tabla_reto.py` (tema claro por defecto), y las dos en `respuestas/claves.json` (`web` + `recurso`).
+- **Respuesta en minutos** a cada comentario (respuesta pública que pide mirar «Solicitudes»).
+- Siguiente paso: retos de la misma familia (regla sencilla + cifra anual + versión fácil), p. ej. calendario semanal,
+  calendario inverso (del 31 al 1) o "el día de la semana" (lunes 1 €… domingo 7 €).
+
 ## Registro (número de la serie → Reel → tabla)
 | N.º | Reel | Reto | Tabla |
 |---|---|---|---|
