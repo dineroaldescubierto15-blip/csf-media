@@ -112,11 +112,17 @@ Lo esencial está resumido abajo; si dudas, léelo.
   → mientras, trabaja en los carruseles → comprueba el run con `actions_list`/`actions_get` (unos 30-60 min; no sondees
   más de una vez cada ~5 min) → al acabar, el workflow sube `posts/<slug>/reel.mp4` y `cover.jpg` a `main`: `git pull`,
   extrae fotogramas del mp4 con ffmpeg y **míralos** (solapes, textos cortados) → si hay que corregir, edita el spec y
-  relanza (la voz de las escenas sin cambios sale de la caché del workflow) → `build_post.py --reel`, commit, push.
+  relanza (la voz de las escenas sin cambios sale de la caché del workflow) → **revisión con Gemini** (abajo) → `build_post.py --reel`, commit, push.
   No cambies la voz, sus parámetros ni las versiones de `generator/requirements-reel.txt` (son las de la voz aprobada).
   No ejecutes `reel.py` en local para la voz csf (ni con `--frames`): se queda sin memoria. **Sí** puedes usar
   `--sin-voz` en local (no sintetiza la voz, estima la duración): `--sin-voz --frames 0.5,2.5,…` para fotogramas y
   `--sin-voz` solo para un vídeo de prueba en `generator/.preview_reel.mp4`. Antes, `npm ci` (GSAP e iconos).
+- **Revisión con Gemini (13-12-2026, decisión de Pol)**: tras cada render, `python3 tools/gemini_revisar.py <slug>`
+  (Gemini ve el vídeo entero con sonido: solapes, sincronía voz-pantalla, siglas y tónicas, volumen de efectos,
+  tirones, gancho a 0 y 2,5 s). Veredicto `CORREGIR` (problema de gravedad alta o media) → arréglalo y relanza el
+  render antes de enviar; los de gravedad baja, si son fáciles. Compruébalo también con los fotogramas: Gemini puede
+  equivocarse con los segundos. La clave es un secreto de red del entorno (host generativelanguage.googleapis.com,
+  cabecera x-goog-api-key), nunca en el repo; si falta o falla, sigue con la revisión de siempre y dilo en el resumen.
 - **Extras de los Reels** (`generator/reel_fx.py`, ver su docstring y `docs/reels.md`): iconos (`data-icon`), gráficos con
   datos (`data-chart`), titulares (`data-news`), fotos con crédito (`data-photo`), animaciones extra (`slide`, `zoom`,
   `stamp`, `words`, `type`, `hl`…), timelines GSAP por escena (`TL(i)`), transiciones (`trans`), fondo animado,
@@ -228,7 +234,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
 6. Para cada carrusel o reel: lee `docs/skills-video.md` y prepara las skills útiles (3D con Blender/Poly Haven si hay un objeto); investiga y verifica datos (WebSearch), calcula cifras con Python, escribe el spec con
    SVG propios, renderiza, **mira el mosaico** (`generator/.preview.png`) y arregla solapes o textos densos,
    escribe el caption, pasa el semáforo. Reels: sigue `docs/viralidad.md` (reglas duras, ganchos, formatos, temas) y `docs/reels.md` (plan en el spec con idea, 3 ganchos,
-   estructura y re-ganchos; vista previa `--sin-voz`; tras el render, fotogramas + `escucha.txt`).
+   estructura y re-ganchos; vista previa `--sin-voz`; tras el render, fotogramas + `escucha.txt` + `tools/gemini_revisar.py`).
 7. `build_post.py`, commit y push. Espera a que la URL raw de `post.json` responda 200.
 8. Crea el registro en el data store (`estado`="pendiente", `tipo`="post", `media`, caption, files o video_url,
    prioridad, fecha=ahora).

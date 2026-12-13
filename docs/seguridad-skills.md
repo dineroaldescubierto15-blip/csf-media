@@ -85,3 +85,6 @@ Desde el 25-11-2026 (decisión de Pol) toda skill nueva se escanea **antes** de 
 - Descartadas: **claude-mem** (memoria permanente con un servicio en segundo plano y hooks que guardan toda la
   sesión; nuestras sesiones son efímeras en la nube y la memoria ya vive en CLAUDE.md y docs/) y **revisión con
   Gemini** de momento (necesita una clave de API de Google; nuestra revisión usa fotogramas + earshot + whisper).
+- 13-12-2026: la n.º 1 del vídeo (Gemini que "ve" el vídeo) se hace sin skill: `tools/gemini_revisar.py` llama a la
+  API de Gemini directamente (solo `requests`). La clave es un secreto de red del entorno (cabecera x-goog-api-key),
+  nunca en el repo ni en variables; solo se envía el Reel ya renderizado, que es público.
