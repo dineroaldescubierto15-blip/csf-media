@@ -72,6 +72,11 @@ Lo esencial está resumido abajo; si dudas, léelo.
   plantilla gratis" (idea de Pol, 09-12-2026), con **una palabra distinta por reto** en `respuestas/claves.json`: la
   respuesta por privado es automática (`docs/respuestas.md`, workflow `responder-comentarios.yml`). Reglas y registro en
   `docs/retos.md`. Ganchos en ganancia o curiosidad antes que en pérdida.
+  **Desde el 13-12-2026 (csf-94, el calendario, el mejor Reel hasta ahora; Pol: "seguir per aquest camí")**: retos de la
+  misma familia (regla de una frase + cifra anual redonda en portada + versión fácil "a la mitad" + pregunta), y cada reto
+  con **plantilla doble en tema claro**: página interactiva en `docs/plantillas/<reto>.html` (copia la estructura de
+  `calendario.html`: progreso guardado, copia en el enlace, aviso de navegador de Instagram) + imagen para imprimir con
+  `tools/tabla_reto.py docs/retos/<reto>.json`; en `respuestas/claves.json`, `web` y `recurso`. Ver `docs/retos.md`.
 - Crecimiento (cuenta nueva, ver `docs/crecimiento.md`): primera línea del caption con la palabra clave que se busca
   (Euríbor, IRPF, fondo de emergencia…); gancho del Reel en texto en pantalla y voz en el primer segundo; alterna CTA
   y usa "Envíaselo a quien…" cuando el tema se preste; usa series reconocibles ("Mito o realidad", "Tu primer sueldo",

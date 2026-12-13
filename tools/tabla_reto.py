@@ -61,6 +61,8 @@ h1 .g{color:#0A0A0A;display:inline-block;background:#0A0A0A;color:#F4C542;paddin
 .grid .cell{border-color:#0A0A0A;background:#111110;color:#F5F5F2}
 .truco{margin-top:auto;color:#0A0A0A} .truco b{color:#0A0A0A;background:#F4C542;padding:0 8px;border-radius:6px}
 .pie{color:#5A5A57}
+.cols.dos{padding:10px 20px;gap:24px} .cols.dos .row{font-size:27px;padding:5px 0} body:has(.cols.dos) h1{font-size:70px} body:has(.cols.dos) .sub{margin:14px 0 18px} body:has(.cols.dos) .truco{font-size:28px;margin-top:18px} .cols.dos .lab{white-space:nowrap}
+.cols.dos .n{width:40px} .cols.dos .q{width:84px} .cols.dos .ac{width:108px}
 """
 
 def cel(v):
@@ -73,7 +75,7 @@ def build(cfg):
         filas = cfg["filas"]; dos = len(filas) > 26
         mitad = (len(filas) + 1) // 2 if dos else len(filas)
         cols = [filas[:mitad], filas[mitad:]] if dos else [filas]
-        out.append("<div class='cols'>")
+        out.append(f"<div class='cols{' dos' if dos else ''}'>")
         cab = cfg.get("cabecera")
         for c in cols:
             head = (f"<div class='row hd'><div class='cb' style='visibility:hidden'></div><div class='n'></div><div class='lab'>{html.escape(cab[0])}</div>"
