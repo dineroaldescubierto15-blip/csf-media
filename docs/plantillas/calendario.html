@@ -64,12 +64,19 @@ h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-rad
 p.sub,.src{color:#4A4A47}
 .card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
 .truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
 </style>
 </head>
 <body><main>
 <span class="tag">RETOS DE AHORRO 2027 · N.º 9</span>
 <h1>Reto del <span style="color:var(--gold)">calendario</span></h1>
 <p class="sub">Cada día guardas el número del día: el 1, 1 €; el 13, 13 €; el 31, 31 €. Marca cada día al apartarlo: se guarda en tu móvil.</p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder tu progreso</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
 <div class="card">
  <div class="seg" style="margin-top:0"><button id="bC" aria-pressed="true">Completo</button><button id="bM" aria-pressed="false">A la mitad</button></div>
  <div class="res"><div class="big" id="ahorrado">0 €</div><small>ahorrado de <b id="meta">5.738 €</b> en 2027</small></div>
@@ -77,6 +84,12 @@ p.sub,.src{color:#4A4A47}
  <div class="prog"><b id="dias">0</b> de 365 días marcados · <span id="hoy">—</span></div>
 </div>
 <div id="meses"></div>
+<div class="card">
+ <b style="font-size:16px">Copia de seguridad</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Tu progreso se guarda solo en este móvil y también va dentro del enlace. Guarda el enlace (en notas o envíatelo) para recuperarlo en cualquier móvil.</p>
+ <button class="btn" id="copiar">Copiar mi enlace con el progreso</button>
+ <p id="copiado" hidden style="color:#F4C542;font-size:13px;margin-top:8px">Copiado. Pégalo en tus notas o envíatelo por mensaje.</p>
+</div>
 <div class="truco"><b>Truco:</b> si un día no llegas, cámbialo por otro día más bajo del mismo mes. Lo importante es acabar el mes.</div>
 <p class="src">Cálculo propio: suma de los días de cada mes de 2027 (febrero, 28 días). Es ahorro, no inversión: no da rentabilidad.
 Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
@@ -87,7 +100,27 @@ const DS=["dom","lun","mar","mié","jue","vie","sáb"];
 const K="csf-calendario-2027";
 let st={mitad:false,hechos:{}};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
-const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+// Copia en el enlace (#p=...): 1 bit por día del año + modo. Si el enlace trae progreso, se une al del móvil.
+const DIAS=[];for(let mi=0;mi<12;mi++){const n=new Date(2027,mi+1,0).getDate();for(let d=1;d<=n;d++)DIAS.push(mi+"-"+d)}
+function codificar(){const by=new Uint8Array(Math.ceil((DIAS.length+1)/8));const bits=[st.mitad?1:0,...DIAS.map(k=>st.hechos[k]?1:0)];
+ bits.forEach((b,i)=>{if(b)by[i>>3]|=1<<(i&7)});return btoa(String.fromCharCode(...by)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decodificar(s){try{const bin=atob(s.replace(/-/g,"+").replace(/_/g,"/"));const bit=i=>(bin.charCodeAt(i>>3)>>(i&7))&1;
+ if(bit(0))st.mitad=true;DIAS.forEach((k,i)=>{if(bit(i+1))st.hechos[k]=1})}catch(e){}}
+const mh=location.hash.match(/p=([\w-]+)/);if(mh)decodificar(mh[1]);
+const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+ try{history.replaceState(null,"",location.pathname+location.search+"#p="+codificar())}catch(e){}};
+guardar();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+// Navegador interno de Instagram/Facebook/TikTok: aviso y botón para abrir fuera
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=document.getElementById("iab"),a=document.getElementById("abrir");box.hidden=false;
+ const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else{a.href="x-safari-"+url();document.getElementById("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+document.getElementById("copiar").onclick=async()=>{guardar();const u=location.href;
+ try{await navigator.clipboard.writeText(u)}catch(e){const x=document.createElement("textarea");x.value=u;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}
+ document.getElementById("copiado").hidden=false};
 const f=n=>{const [e,c]=(Math.round(n*100)/100).toFixed(n%1?2:0).split(".");return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(c?","+c:"")+" €"};
 const imp=d=>st.mitad?d/2:d;
 function pintar(){
