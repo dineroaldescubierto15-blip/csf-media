@@ -221,6 +221,8 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
 2c. Estadísticas: si existe `stats/estadisticas.tar.enc` (workflow `stats-reels.yml`), descífralo FUERA del repo con la
    clave del registro `config-stats` (`docs/estadisticas.md`), lee `resum.md` y ajusta
    formatos, ganchos y temas según el % visto y los envíos; anota 1-2 conclusiones en el resumen.
+   Si `cuenta.followers_count` llega a 200 (y otra vez a 1.000), avisa a Pol en el resumen: puede que ya tenga los
+   **Trial Reels** (toggle "Prueba" al publicar), para probar 2 ganchos del mismo Reel con no seguidores (13-12-2026).
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
    de 3 en cola): **1 reto de ahorro** (`docs/retos.md`, prioridad 1), **los lunes y jueves 1 de bitcoin**
    (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 9:30, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 9:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
