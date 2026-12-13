@@ -140,7 +140,9 @@ Lo esencial está resumido abajo; si dudas, léelo.
   estilos de dibujo si alguna vez hacen falta. Ver `docs/reels.md`.
 - Skills de vídeo y sonido en `.claude/skills/` (versiones en `skills-lock.json`): `gsap-*`, `hyperframes*` (y su
   registro de ~450 bloques), `remotion-*`, `earshot`, `real-sound`, `real-sfx`, `find-skills`, y desde el 07-12-2026
-  `mcp-for-blender`, `blender-*` (11) y `polyhaven`. Inventario y uso: `docs/skills-video.md`.
+  `mcp-for-blender`, `blender-*` (11) y `polyhaven`; desde el 13-12-2026 `animation-principles`, `motion-art-direction`,
+  `explainer-video`, `animated-infographic`, `chart-animation`, `javascript-animation` (iart-ai/motion-skills) e `impeccable`
+  (sin scripts). Inventario y uso: `docs/skills-video.md` §1b.
 - **3D (Blender)**: `generator/blender3d.py` (utilidades bpy: luz, cámara, materiales, render) + `generator/escenas3d/<slug>.py`
   (una escena por Reel, con `--toma`). Vista previa local: venv con `pip install bpy==5.3.0` y `--res 360 640 --samples 8 --frames 1,60`.
   Render: workflow `render-3d.yml` (inputs `{"slug": ...}`; trozos en paralelo, Poly Haven, sube `posts/<slug>/3d/<toma>.mp4`),

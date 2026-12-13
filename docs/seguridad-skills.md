@@ -68,3 +68,20 @@ Desde el 25-11-2026 (decisión de Pol) toda skill nueva se escanea **antes** de 
   ninguna skill ni paquete; secreto `APIFY_TOKEN`, solo lectura, sin cookies ni cuentas). Descartadas las skills de
   ClawHub basadas en yt-dlp ("tiktok-crawling" y similares): piden cookies del navegador y alguna envía datos a un
   servidor externo; además yt-dlp no tiene búsqueda en TikTok.
+
+## Revisión del 13-12-2026 (vídeo de referencia de Pol: "5 herramientas para hacer vídeos con Claude")
+- **iart-ai/motion-skills** (`eaa7341`, ~3.000 estrellas): 6 de sus 10 skills, solo guías y scripts locales de
+  revisión (ffprobe, hojas de contacto, Playwright): `animation-principles`, `motion-art-direction`,
+  `explainer-video`, `animated-infographic`, `chart-animation`, `javascript-animation`. SkillSpector: SAFE (3),
+  CAUTION (2) y DO_NOT_INSTALL (javascript-animation) solo por AE1 (referencias que el parser no lee enteras):
+  falsos positivos. No instaladas: remotion-video (ya tenemos las oficiales), talking-head-b-roll (sin cara),
+  lower-thirds y repo-launch-video (no encajan).
+- **pbakaus/impeccable** (`6a5c946`, ~126.000 estrellas): vocabulario de diseño (critique, polish, typeset,
+  colorize, animate…). SkillSpector: DO_NOT_INSTALL por AR2/MP3/AS1/TM1, revisados a mano: frases de diseño
+  ("never judge", "new identity" = identidad de marca, "clear state") y la doc de su comando `hooks`. Riesgo real:
+  `scripts/` descarga un binario de GitHub Releases y puede tocar `~/.claude/settings.json`. **Instalada sin
+  `scripts/`**, solo `SKILL.md` + `reference/` (ver `.claude/skills/impeccable/NOTA_CSF.md`).
+- Ya instaladas: `gsap-*` (greensock/gsap-skills, la n.º 2 del vídeo).
+- Descartadas: **claude-mem** (memoria permanente con un servicio en segundo plano y hooks que guardan toda la
+  sesión; nuestras sesiones son efímeras en la nube y la memoria ya vive en CLAUDE.md y docs/) y **revisión con
+  Gemini** de momento (necesita una clave de API de Google; nuestra revisión usa fotogramas + earshot + whisper).

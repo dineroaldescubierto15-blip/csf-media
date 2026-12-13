@@ -8,6 +8,20 @@
       "skillPath": "agent_reach/skill/SKILL.md",
       "computedHash": "2ffac756cb7417e61829ac1ae12d2d9b419c4a5146c316e71522ea23ecce6e37"
     },
+    "animated-infographic": {
+      "source": "iart-ai/motion-skills",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "sourceType": "github",
+      "skillPath": "skills/animated-infographic/SKILL.md",
+      "computedHash": "c05f3e3feea769438492c5c476006c09badc1ce72b2f76cfd3d9745391af5879"
+    },
+    "animation-principles": {
+      "source": "iart-ai/motion-skills",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "sourceType": "github",
+      "skillPath": "skills/animation-principles/SKILL.md",
+      "computedHash": "85642659687bd5db2dd0c166ba4bbc613b97cd00bf951fd902f10a956b3d1306"
+    },
     "blender-animation": {
       "source": "EL4CTEO/blender-skills",
       "commit": "9e2c3aa216bafc7561287b1dcd3a40a09e69f508",
@@ -92,12 +106,26 @@
       "skillPath": "skills/canvas-design/SKILL.md",
       "computedHash": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b"
     },
+    "chart-animation": {
+      "source": "iart-ai/motion-skills",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "sourceType": "github",
+      "skillPath": "skills/chart-animation/SKILL.md",
+      "computedHash": "2b94f3c9a22a21f4fe8d2dd99eb5abcbc859f001a27fb39dabcfdfbe07ae26b6"
+    },
     "earshot": {
       "source": "Leonxlnx/earshot",
       "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
       "sourceType": "github",
       "skillPath": "skills/earshot/SKILL.md",
       "computedHash": "4ce67786e15c6018bd50254c159494d6d70c6b051177fc4b4f9aadd5390872d7"
+    },
+    "explainer-video": {
+      "source": "iart-ai/motion-skills",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "sourceType": "github",
+      "skillPath": "skills/explainer-video/SKILL.md",
+      "computedHash": "f0a78d50b2af953568881356ae320f336c5f71ce06b3b525b66b21a80422e3c7"
     },
     "figma": {
       "source": "heygen-com/hyperframes",
@@ -190,6 +218,21 @@
       "skillPath": "skills/hyperframes-registry/SKILL.md",
       "computedHash": "6867a66011b2cda40600cc9bff07e89197b756e6aa77861d884285ba7a869361"
     },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "commit": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/impeccable/SKILL.md",
+      "computedHash": "2fb5edb80aa0812a458a5f705bc550633675db47dea59e758698ab9d3cb070db",
+      "nota": "sin scripts/ (ver NOTA_CSF.md)"
+    },
+    "javascript-animation": {
+      "source": "iart-ai/motion-skills",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "sourceType": "github",
+      "skillPath": "skills/javascript-animation/SKILL.md",
+      "computedHash": "9ab6bf22cef59208c224f0bf4d8736f63a01741a1ada662503e1aef3ee76e732"
+    },
     "logo-design": {
       "source": "kaankiziltug/logo-design-skill",
       "commit": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
@@ -211,6 +254,13 @@
       "sourceType": "github",
       "skillPath": "skills/media-use/SKILL.md",
       "computedHash": "7da4c695572c252e673ad4c76ceebb87fc112f50690a0147b758252a0a88ddbb"
+    },
+    "motion-art-direction": {
+      "source": "iart-ai/motion-skills",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "sourceType": "github",
+      "skillPath": "skills/motion-art-direction/SKILL.md",
+      "computedHash": "141da19bc19c1b1a07cbcc1ca24d0ae838a3da8cf9673308dd45af8b218817a2"
     },
     "polyhaven": {
       "source": "propia (csf-media)",

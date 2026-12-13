@@ -19,6 +19,17 @@ Las tomas 3D van detrás del texto (oscurecidas con `dim`), no en lugar del dato
 Para reutilizar una toma de otro Reel, **cópiala** a `posts/<slug>/3d/` y usa `"src": "3d/<toma>.mp4"`: una ruta con
 `../otro-slug/...` no sale en el render de Actions (fondo negro; pasó en csf-81, 09-12-2026).
 
+## 1b. Motion Skills e Impeccable (instaladas el 13-12-2026, vídeo de referencia de Pol)
+Solo guías: no cambian el generador ni el estilo v3-A; ayudan a decidir y a revisar. Usa la que toque (grep, no leas todo):
+- `animation-principles`: easing, anticipación, follow-through, stagger. Si una entrada se ve "de robot", mira aquí qué curva usar.
+- `motion-art-direction`: lenguaje de movimiento coherente para todo el Reel (una sola familia de entradas y salidas).
+- `explainer-video`: estructura de explicativos de 20-60 s (beat por idea), útil al escribir `plan.guion_analisis`.
+- `animated-infographic` y `chart-animation`: cómo revelar cifras y gráficos (barras, porcentajes, comparativas) con ritmo.
+- `javascript-animation`: dibujos hechos en código (SVG/canvas) cuando no hay asset.
+- `impeccable` (sin scripts; `.claude/skills/impeccable/NOTA_CSF.md`): `reference/critique.md` y `polish.md` para revisar
+  los fotogramas de la vista previa; `typeset.md`, `colorize.md`, `layout.md` y `quieter.md` para afinar tarjetas v3-A.
+Sus scripts de Remotion/Playwright no se usan: el render sigue siendo `reel.py` + `render-reel.yml`.
+
 ## 2. Las que ya teníamos (qué aporta cada una)
 | Fase | Skill | Úsala para |
 |---|---|---|
