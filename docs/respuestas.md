@@ -52,3 +52,8 @@ Lo único que falta confirmar es que Meta deja enviar el mensaje privado a gente
 desarrollo). Prueba: comenta la palabra en un Reel de la lista desde otra cuenta y espera ~5-15 min. Si el registro de
 Actions → "Responder comentarios" da un error de permisos en `responder`, hay que pedir la revisión de la app (App
 Review) para `instagram_manage_messages` o usar ManyChat. Al renovar el token (cada 60 días), mantén esos permisos.
+
+## Contestar todos los comentarios de un Reel (13-12-2026, decisión de Pol)
+Con `"todos": true` en el Reel de `respuestas/claves.json`, se envía la plantilla a **cualquier** comentario de ese Reel,
+lleve la palabra o no (mejor contestar a quien no la quería que dejar a alguien sin respuesta). Activo en csf-94
+(calendario). Además, las palabras de 8 letras o más se aceptan con hasta 2 faltas ("calendatio", "calendari").

@@ -177,7 +177,9 @@ def main():
                 prueba = next((k for k in claves.get("pruebas", {}) if contiene(c.get("text"), k)), None)
                 if prueba:  # palabra de prueba: envía la plantilla de otro Reel (aún no publicado) desde cualquier Reel de la lista
                     cfg_c = claves["reels"].get(claves["pruebas"][prueba], cfg)
-                elif not (contiene(c.get("text"), cfg["palabra"]) or contiene(c.get("text"), comodin)):
+                elif not (cfg.get("todos") or contiene(c.get("text"), cfg["palabra"]) or contiene(c.get("text"), comodin)):
+                    # "todos": true en claves.json → se contesta CUALQUIER comentario de ese Reel (Pol, 13-12-2026: "val més
+                    # contestar i que no ho vulgui que no pas deixar-lo sense contestar", genera desconfiança)
                     if probar:
                         print(f"  sin palabra ({slug[:6]}): {(c.get('text') or '')[:60]!r}")
                     continue
