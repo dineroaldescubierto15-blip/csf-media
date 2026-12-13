@@ -6,7 +6,7 @@ Pol aprobó el 09-12-2026: **1 reto cada día hasta enero**, guardados + plantil
 cada reto, y portada de serie.
 
 ## Reglas de cada reto
-1. **Uno al día** (de los 3 Reels diarios), con **prioridad 1** para que salga el primero (13:30): es el formato que
+1. **Uno al día** (de los 3 Reels diarios), con **prioridad 1** para que salga el primero (9:30): es el formato que
    mejor funciona. Si ese día hay Reel de bitcoin (lunes y jueves), el reto sigue siendo el primero y bitcoin va con 0.
 2. **Portada de serie**: escena 1 con el chip `RETOS DE AHORRO 2027 · N.º N` (N = número de la tabla de abajo), la
    cifra final enorme en dorado y el objeto del reto. Mismo esquema en todos para que la cuadrícula del perfil se lea

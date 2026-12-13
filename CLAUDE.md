@@ -161,15 +161,15 @@ Lo esencial está resumido abajo; si dudas, léelo.
       publicar (aunque alguien lo apruebe otra vez). No la borres ni la cambies; no reutilices un slug publicado.
     - `config-telegram` (no tocar).
   - Escenario "Aprobar o rechazar desde Telegram" (webhook del bot): cambia `estado` a aprobado/rechazado y guarda feedback.
-  - Escenario "Publicar en Instagram": a las 13:30, a las 17:00 y a las 20:30 (desde el 23-11-2026, unos días) publica un reel `aprobado` (mayor `prioridad` y luego
+  - Escenario "Publicar en Instagram": a las 9:30, a las 13:30 y a las 19:30 (desde el 13-12-2026, decisión de Pol tras ver que la franja de las 17:00 rendía la mitad) publica un reel `aprobado` (mayor `prioridad` y luego
     más antiguo), con portada en el fotograma de 2,5 s. Los carruseles no se publican mientras dure "solo Reels".
-    Avisos (24-11-2026, decisión de Pol): el mismo escenario corre también a las 12:30, 16:00 y 19:30; si no hay
+    Avisos (24-11-2026, decisión de Pol): el mismo escenario corre también a las 8:30, 12:30 y 18:30; si no hay
     nada aprobado avisa a Pol por Telegram ("d'aquí a 1 hora…") y, si en una franja no se publica, le dice que no
     se ha publicado nada y el motivo (sin aprobados, o error de Instagram). Coste: ~1 operación por pasada.
     Nunca republica: busca solo registros sin `publicado_en`. El botón "Aprobar" de Telegram tampoco reaprueba un post
     ya publicado (responde "ya está publicado").
   - Series en partes ("Parte 1/3"…): `prioridad` 2 y `fecha` en orden de parte (la parte 1 la más antigua). Las partes
-    aprobadas con prioridad 2 ocupan **todas las franjas seguidas** (13:30 y 20:30, sea carrusel o reel) hasta acabar,
+    aprobadas con prioridad 2 ocupan **todas las franjas seguidas** (9:30, 13:30 y 19:30, sea carrusel o reel) hasta acabar,
     sin nada entre medias. Cada parte debe entenderse sola (gancho propio) y enlazar con la siguiente; en el caption,
     "las siguientes salen en las próximas publicaciones del perfil" (nunca "mañana": depende de cuándo apruebe Pol).
     Pide aprobarlas juntas.
@@ -213,13 +213,13 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    formatos, ganchos y temas según el % visto y los envíos; anota 1-2 conclusiones en el resumen.
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
    de 3 en cola): **1 reto de ahorro** (`docs/retos.md`, prioridad 1), **los lunes y jueves 1 de bitcoin**
-   (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 13:30, 17:00 y 20:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
+   (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 9:30, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 9:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
    (guion propio, datos revisados hoy) y después temas nuevos. Lanza los workflows de render en paralelo.
 4. Actualidad: busca noticias financieras de las últimas 24 h relevantes para el público (BCE, Euríbor, IPC,
    fiscalidad, grandes movimientos de mercado o de Bitcoin, cambios en productos de ahorro populares en España).
    Solo si hay algo **realmente relevante**, crea además un Reel de actualidad con `prioridad` = 1.
-   Orden del día (09-12-2026, sustituye al del 27-11): el **reto** sale el primero (13:30) y, si hay una noticia
-   **muy importante**, su Reel sale el **segundo** (17:00). Cómo: los dos con `prioridad` 1 y el reto registrado
+   Orden del día (09-12-2026, sustituye al del 27-11): el **reto** sale el primero (9:30) y, si hay una noticia
+   **muy importante**, su Reel sale el **segundo** (13:30). Cómo: los dos con `prioridad` 1 y el reto registrado
    antes (`fecha` más antigua); el resto (bitcoin incluido), `prioridad` 0. Tras crear los registros, envía a Pol la lista de la cola
    (aprobados en orden de publicación con número y tema, y pendientes) con `tools/send_msg.py`.
 5. Elige temas sin repetir los publicados/pendientes recientes (mira los slugs de la cola). Varía pilares.
