@@ -5,33 +5,6 @@
  "ritmo": true,
  "grano": true,
  "fondo": "none",
- "escenas3d": {
-  "script": "generator/escenas3d/comun_objetos.py",
-  "tomas": {
-   "calendario": 150
-  },
-  "res": [
-   720,
-   1280
-  ],
-  "samples": 24,
-  "trozo": 30,
-  "polyhaven": {
-   "hdri": [
-    "brown_photostudio_02",
-    "studio_small_09",
-    "photo_studio_loft_hall"
-   ],
-   "tex_pizarra": [
-    "slate_floor",
-    "slate_driveway",
-    "rock_tile_floor"
-   ]
-  },
-  "calendario": {
-   "dobles": []
-  }
- },
  "plan": {
   "formato": "Mito en 20 segundos (serie 'Mito o realidad') con el ARCO MODERNO. Pilar: Vivienda.",
   "idea": "'Alquilar es tirar el dinero': con la hipoteca media del INE (178.352 € al 3,05 % a 25 años), el primer año se pagan 5.373 € de intereses (53 % de la cuota) y 76.771 € en 25 años: dinero que tampoco se recupera. Matiz: el capital sí es ahorro. Veredicto: medio mito.",
@@ -91,7 +64,7 @@
   "recompensa": "La cuenta con datos oficiales y el matiz que casi nadie dice (el capital sí es ahorro).",
   "cta": "Envíaselo a quien todavía te lo repite (la frase del mito).",
   "skills": "Blender (comun_objetos, toma calendario: 12 hojas = el primer año, pizarra de Poly Haven), gsap/hyperframes (wheel, slam, punch, type, stamp), dataviz (barras intereses vs capital con datos calculados), earshot (escucha).",
-  "visual": "3D calendario (pizarra) + barras + escena clara",
+  "visual": "v3-A interfaz clara (tarjetas negras de hipoteca, barra intereses/capital)",
   "claridad": "Una idea: la hipoteca también tiene una parte que no se recupera (intereses). Se dice la palabra 'intereses' y se explica en la misma frase; el sujeto (la hipoteca media del INE) se nombra; la conclusión es equilibrada.",
   "fuentes": [
    "INE, Hipotecas sobre viviendas, septiembre 2026 (publicado el 25-11-2026): importe medio 178.352 €, tipo medio 3,05 %, plazo medio 25 años.",
@@ -186,62 +159,30 @@
      "0,6 s texto"
     ]
    }
-  ]
+  ],
+  "experimentos": [
+   "E6"
+  ],
+  "retencion_3s": "13-12-2026: restyle a v3-A con la regla de los 3 primeros segundos (tarjeta que entra con movimiento, cifra que late, chips a 0,9/1,2/1,5 s, sello a 1,8 s)."
  },
  "scenes": [
   {
    "voz": "Alquilar es tirar el dinero. Comprando, el primer año tiras más de cinco mil trescientos.",
    "texto": "Alquilar es tirar el dinero. Comprando, el primer año tiras más de 5.300.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:10px\">\n<div class=\"v3chip\">MITO O REALIDAD</div>\n<div class=\"v3c\" id=\"q0\" style=\"width:900px;text-align:center;padding:34px\"><div style=\"font:800 62px/1.1 Inter;color:#F5F5F2\">«Alquilar es tirar<br>el dinero»</div></div>\n<div data-win=\"tu hipoteca · año 1\" id=\"w0\"><div class=\"v3row\" style=\"border:0\"><span>Intereses el primer año</span><b class=\"g\" id=\"n0\" style=\"font-size:96px;display:inline-block\">5.373 €</b></div>\n<div class=\"row\" style=\"gap:14px;justify-content:center;margin-top:6px\"><div class=\"v3chip w\" data-in=\"0.9\" data-d=\"0.3\" data-a=\"pop\">hipoteca media</div><div class=\"v3chip w\" data-in=\"1.2\" data-d=\"0.3\" data-a=\"pop\">25 años</div><div class=\"v3chip w\" data-in=\"1.5\" data-d=\"0.3\" data-a=\"pop\">3,05 %</div></div></div>\n<div class=\"v3chip\" data-in=\"1.8\" data-d=\"0.35\" data-a=\"stamp\" style=\"font-size:44px;transform:rotate(-3deg)\">¿MITO O REALIDAD?</div></div>\n<script>{const tl=TL(0);tl.from('#q0',{scale:.9,rotation:-3,y:40,duration:.4,ease:'back.out(1.7)'},0);tl.from('#w0',{y:60,duration:.45,ease:'power2.out'},0.05);tl.to('#n0',{scale:1.12,duration:.18,yoyo:true,repeat:1},0.5);}</script>",
+   "trans": "cut",
    "sfx": [
     {
      "t": 0.02,
      "s": "boom",
-     "v": 0.9
+     "v": 0.7
     }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/calendario.mp4\", \"dim\": 0.55}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-300px\"><div class=\"tag g\" style=\"font-size:40px\">MITO O REALIDAD</div><h2 style=\"font-size:62px;text-shadow:0 10px 60px rgba(0,0,0,.85)\">«Alquilar es tirar el dinero»</h2><div class=\"tag\" style=\"font-size:40px\">COMPRANDO, EL PRIMER AÑO</div><div class=\"big2 g\" style=\"font-size:210px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.85)\">+5.300 €</div></div><div class=\"src\">Con la hipoteca media de España. INE, Hipotecas sobre viviendas, septiembre 2026 (publicado el 25-11-2026): importe medio 178.352 €, tipo medio 3,05 %, plazo medio 25 años.</div>"
+   ]
   },
   {
    "voz": "En intereses: dinero que no recuperas. Igual que el alquiler.",
    "texto": "En intereses: dinero que no recuperas. Igual que el alquiler.",
-   "trans": "cut",
-   "sfx": [
-    {
-     "t": 0.05,
-     "s": "scratch",
-     "v": 0.5
-    }
-   ],
-   "html": "<div class=\"bgword\">INTERESES</div><div class=\"col center\" style=\"gap:26px\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"up\" style=\"font-size:130px\">en intereses</h1><div class=\"tag\" data-in=\"1.2\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.3\" data-a=\"type\" data-sfx=\"type\">NO SE RECUPERA</span></div><div data-in=\"2.4\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:150px;white-space:nowrap\">= alquiler</div></div></div>"
-  },
-  {
-   "voz": "Es la hipoteca media en España: ciento setenta y ocho mil euros a veinticinco años.",
-   "texto": "Es la hipoteca media en España: 178 mil euros a 25 años.",
-   "trans": "whip",
-   "sfx": [
-    {
-     "t": 0.05,
-     "s": "swipe",
-     "v": 0.6
-    }
-   ],
-   "html": "<div class=\"col center\" style=\"gap:24px\"><i data-icon=\"lucide:house\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"tag g\" data-in=\"0.3\" data-a=\"stamp\" style=\"font-size:42px\">HIPOTECA MEDIA · INE</div><div class=\"big2 g\" data-in=\"1.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"178\" data-suf=\" mil €\" data-sfx=\"caja\" style=\"font-size:170px;white-space:nowrap\"></div><div class=\"row\" style=\"gap:20px\"><div class=\"tag\" data-in=\"2.6\" data-a=\"left\" style=\"font-size:44px\">AL 3,05 %</div><div class=\"tag g\" data-in=\"3.5\" data-a=\"left\" style=\"font-size:44px\">25 AÑOS</div></div><i data-icon=\"lucide:calendar-range\" data-size=\"110\" class=\"g\" data-in=\"4.4\" data-a=\"pop\" data-sfx=\"pop\"></i></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">INE, Hipotecas sobre viviendas, septiembre 2026 (publicado el 25-11-2026): importe medio 178.352 €, tipo medio 3,05 %, plazo medio 25 años.</div>"
-  },
-  {
-   "voz": "Cuota: ochocientos cincuenta euros al mes. El primer año, más de la mitad son intereses.",
-   "texto": "Cuota: 850 euros al mes. El primer año, más de la mitad son intereses.",
-   "trans": "slide",
-   "html": "<div class=\"col center\" style=\"gap:14px;margin-top:-40px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:44px\">CUOTA</div><div class=\"big2 g\" data-in=\"0.3\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"850\" data-suf=\" €\" style=\"font-size:150px;white-space:nowrap\"></div><h2 data-in=\"1.5\" data-a=\"up\" style=\"font-size:60px;margin:0\">al mes</h2><div class=\"tag g\" data-in=\"3.3\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">AÑO 1: 53 % INTERESES</div><i data-icon=\"lucide:arrow-down-right\" data-size=\"90\" class=\"g\" data-in=\"4.3\" data-a=\"pop\"></i><div data-chart='{\"type\": \"bar\", \"data\": [5373, 4832], \"labels\": [\"intereses\", \"capital (tuyo)\"], \"unit\": \" €\", \"in\": 2.4, \"d\": 1.4, \"mark\": 0, \"sfx\": \"riser\", \"w\": 760, \"h\": 360}' style=\"width:760px;height:380px\"></div></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">Primer año: 10.205 € pagados = 5.373 € de intereses + 4.832 € de capital. Sistema francés, 178.352 € al 3,05 % a 25 años (cálculo propio con datos del INE).</div>"
-  },
-  {
-   "voz": "Y en veinticinco años, setenta y seis mil euros solo de intereses.",
-   "texto": "Y en 25 años, 76 mil euros solo de intereses.",
-   "trans": "zoom",
-   "html": "<div data-video='{\"src\": \"3d/calendario.mp4\", \"dim\": 0.7, \"desde\": 2.5}'></div><div class=\"col center\" style=\"gap:18px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:46px\">EN 25 AÑOS</div><div data-in=\"1.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.85)\">76 mil €</div></div><h2 data-in=\"2.4\" data-a=\"up\" style=\"font-size:76px;text-shadow:0 10px 60px rgba(0,0,0,.85)\">solo de intereses</h2><div class=\"tag g\" data-in=\"3.3\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:42px\">= 43 % DE LO QUE PEDISTE</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Intereses totales: 76.771 € (cálculo propio, tipo fijo del 3,05 % durante 25 años; con variable cambia).</div>"
-  },
-  {
-   "voz": "Ojo: el resto de la cuota sí es tuyo. Compara lo que no recuperas.",
-   "texto": "Ojo: el resto de la cuota sí es tuyo. Compara lo que no recuperas.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\">\n<div class=\"row\" style=\"gap:26px;width:900px\">\n<div class=\"v3c\" style=\"flex:1;text-align:center;padding:34px 20px\" data-in=\"0\" data-a=\"left\"><i data-icon=\"lucide:key-round\" data-size=\"110\" class=\"w\"></i><div style=\"font:800 46px Inter;margin-top:14px;color:#F5F5F2\">Alquiler</div><div style=\"font:700 32px Inter;color:#8A8A85;margin-top:8px\">no vuelve</div></div>\n<div class=\"v3c\" style=\"flex:1;text-align:center;padding:34px 20px\" data-in=\"0.6\" data-a=\"up\"><i data-icon=\"lucide:percent\" data-size=\"110\" class=\"g\"></i><div style=\"font:800 46px Inter;margin-top:14px;color:#F4C542\">Intereses</div><div style=\"font:700 32px Inter;color:#8A8A85;margin-top:8px\">tampoco vuelven</div></div></div>\n<div class=\"v3chip\" data-in=\"1.6\" data-a=\"stamp\" style=\"font-size:44px\">IGUAL QUE EL ALQUILER</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -249,21 +190,57 @@
      "s": "aire",
      "v": 0.5
     }
-   ],
-   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:44px\">EL MATIZ</div><i data-icon=\"lucide:scale\" data-size=\"170\" data-in=\"0.5\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><h1 class=\"condensed\" data-in=\"1.0\" data-a=\"up\" style=\"font-size:96px;color:#0A0A0A\">capital = tuyo</h1><div class=\"row\" style=\"gap:20px\"><div class=\"tag\" data-in=\"2.4\" data-a=\"left\" style=\"background:#0A0A0A;color:#F4C542;font-size:40px\">INTERESES</div><div class=\"tag\" data-in=\"2.9\" data-a=\"left\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:40px\">vs ALQUILER</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Al comprar también pagas impuestos, comunidad, seguros y mantenimiento. Al alquilar, no. Cada caso es distinto.</div></div>"
+   ]
+  },
+  {
+   "voz": "Es la hipoteca media en España: ciento setenta y ocho mil euros a veinticinco años.",
+   "texto": "Es la hipoteca media en España: 178 mil euros a 25 años.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\">\n<div class=\"v3chip\" data-in=\"0\" data-a=\"left\">HIPOTECA MEDIA EN ESPAÑA</div>\n<div data-win=\"hipoteca media · INE\">\n<div class=\"v3row\"><span style=\"display:flex;align-items:center;gap:16px\"><i data-icon=\"lucide:house\" data-size=\"56\" class=\"w\"></i>Importe</span><b class=\"v3big\" style=\"font-size:96px\" data-in=\"0.5\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"178352\" data-suf=\" €\"></b></div>\n<div class=\"v3row\" data-in=\"2.2\" data-a=\"left\"><span style=\"display:flex;align-items:center;gap:16px\"><i data-icon=\"lucide:calendar-range\" data-size=\"56\" class=\"w\"></i>Plazo</span><b style=\"font-size:64px\">25 años</b></div>\n<div class=\"v3row\" style=\"border:0\" data-in=\"2.8\" data-a=\"left\"><span>Tipo medio</span><b style=\"font-size:56px\">3,05 %</b></div></div></div>\n<div class=\"src\" data-in=\"0.3\" data-a=\"fade\">INE, Hipotecas sobre viviendas, septiembre de 2026 (publicado el 25-11-2026).</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Cuota: ochocientos cincuenta euros al mes. El primer año, más de la mitad son intereses.",
+   "texto": "Cuota: 850 euros al mes. El primer año, más de la mitad son intereses.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\">\n<div data-win=\"tu cuota · año 1\">\n<div class=\"v3row\"><span>Cuota al mes</span><b class=\"v3big\" style=\"font-size:110px\" data-in=\"0.3\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"850\" data-suf=\" €\"></b></div>\n<div style=\"font:700 32px Inter;color:#CFCFCA;margin:22px 0 12px\" data-in=\"1.8\" data-a=\"fade\">El primer año pagas 10.205 €:</div>\n<div style=\"display:flex;height:56px;border-radius:16px;overflow:hidden\" data-in=\"2.0\" data-a=\"fade\"><i id=\"bi\" style=\"display:block;width:52.7%;background:linear-gradient(90deg,#C99A1E,#F4C542)\"></i><i style=\"display:block;flex:1;background:#3A3A37\"></i></div>\n<div style=\"display:flex;justify-content:space-between;font:800 34px Inter;margin-top:12px\" data-in=\"2.6\" data-a=\"fade\"><span class=\"g\">Intereses 5.373 €</span><span style=\"color:#CFCFCA\">Capital 4.832 €</span></div></div>\n<div class=\"v3chip\" data-in=\"3.6\" data-a=\"stamp\" style=\"font-size:42px\">MÁS DE LA MITAD, INTERESES</div></div>\n<div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cálculo propio: 178.352 € al 3,05 % a 25 años, sistema francés, tipo fijo.</div>\n<script>{const tl=TL(3);tl.from('#bi',{width:'0%',duration:.9,ease:'power2.out'},2.1);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Y en veinticinco años, setenta y seis mil euros solo de intereses.",
+   "texto": "Y en 25 años, 76 mil euros solo de intereses.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:24px\">\n<div class=\"v3chip\" data-in=\"0\" data-a=\"left\">EN 25 AÑOS</div>\n<div data-in=\"0.4\" data-d=\"0.45\" data-a=\"slam\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:190px\">76.771 €</div></div>\n<div class=\"dark\" data-in=\"1.4\" data-a=\"up\" style=\"font:800 56px Inter;color:#0A0A0A\">solo de intereses</div>\n<div data-win=\"25 años de hipoteca\" data-in=\"2.0\" data-a=\"up\"><div class=\"v3row\"><span>Pagas en total</span><b style=\"font-size:56px\">255.123 €</b></div><div class=\"v3row\" style=\"border:0\"><span>Préstamo</span><b style=\"font-size:56px\">178.352 €</b></div></div></div>\n<div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cálculo propio: 850,41 € × 300 cuotas = 255.123 €; menos el capital, 76.771 € de intereses.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Ojo: el resto de la cuota sí es tuyo. Compara lo que no recuperas.",
+   "texto": "Ojo: el resto de la cuota sí es tuyo. Compara lo que no recuperas.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\">\n<div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\">OJO</div>\n<div data-win=\"lo que NO recuperas\">\n<div class=\"v3row\"><span style=\"display:flex;align-items:center;gap:16px\"><i data-icon=\"lucide:key-round\" data-size=\"52\" class=\"w\"></i>Alquilando</span><b style=\"font-size:46px\">el alquiler</b></div>\n<div class=\"v3row\" style=\"border:0\" data-in=\"1.0\" data-a=\"left\"><span style=\"display:flex;align-items:center;gap:16px\"><i data-icon=\"lucide:house\" data-size=\"52\" class=\"w\"></i>Comprando</span><b class=\"g\" style=\"font-size:40px;text-align:right\">intereses, impuestos,<br>seguros y comunidad</b></div></div>\n<div class=\"v3c\" style=\"width:900px;display:flex;align-items:center;gap:24px\" data-in=\"2.2\" data-a=\"up\"><i data-icon=\"lucide:piggy-bank\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 44px/1.15 Inter;color:#F5F5F2\">El capital de la cuota<br><span class=\"g\">sí es tuyo</span></div></div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.5
+    }
+   ]
   },
   {
    "voz": "Envíaselo a quien todavía te lo repite.",
    "texto": "Envíaselo a quien todavía te lo repite.",
-   "trans": "fade",
-   "sfx": [
-    {
-     "t": 0.2,
-     "s": "success",
-     "v": 0.5
-    }
-   ],
-   "html": "<div class=\"col center\" style=\"gap:24px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">MEDIO MITO</div><i data-icon=\"lucide:send\" data-size=\"150\" class=\"g\" data-in=\"0.3\" data-a=\"pop\"></i><h2 data-in=\"0.6\" data-a=\"up\" style=\"font-size:66px\">Envíaselo a quien<br>todavía te lo repite</h2></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\">\n<i data-icon=\"lucide:send\" data-size=\"150\" class=\"g\" data-in=\"0\" data-a=\"pop\"></i>\n<div class=\"dark\" style=\"font:900 72px/1.1 Inter;color:#0A0A0A;text-align:center\" data-in=\"0.2\" data-a=\"up\">Envíaselo a quien<br>todavía te lo repite</div>\n<div class=\"v3chip\" data-in=\"0.8\" data-a=\"left\">MITO O REALIDAD · VIVIENDA</div></div>\n<div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut"
   }
+ ],
+ "estilo": "v3a",
+ "pasos": [
+  "El mito",
+  "La cuenta",
+  "El matiz"
  ]
 }
