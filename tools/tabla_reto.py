@@ -37,6 +37,20 @@ h1{font-weight:900;font-size:86px;letter-spacing:-3px;line-height:1;margin-top:2
 """
 
 # Tema claro v3-A (decisión de Pol, 12/13-12-2026): fondo #E7E7E3, tabla en tarjeta negra, dorado solo en las cifras.
+CSS_CAL = """
+h1{font-size:68px} .sub{font-size:27px;margin:14px 0 18px}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1}
+.mes{background:#111110;border-radius:22px;padding:14px 14px 10px;color:#F5F5F2;display:flex;flex-direction:column}
+.mt{font-weight:800;font-size:26px;text-transform:capitalize;margin-bottom:6px}
+.ds,.dd{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.ds span{font-size:15px;color:#8a8a86;font-weight:600}
+.dd b,.dd i{height:33px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;border:2px solid #3a3a37;border-radius:7px;font-style:normal}
+.dd i{border:0}
+.tt{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:8px;font-size:19px}
+.tt span{color:#F4C542;font-weight:800} .tt em{font-style:normal;color:#B9B9B4;font-size:16px}
+.truco{font-size:28px;margin-top:18px} .pie{margin-top:16px}
+"""
+
 CSS_CLARO = """
 body{background:#E7E7E3;color:#0A0A0A}
 .tag{background:#0A0A0A;color:#F4C542}
@@ -68,13 +82,24 @@ def build(cfg):
                 f"<div class='row'><div class='cb'></div><div class='n'>{f[0]}</div><div class='lab'>{html.escape(str(f[1]))}</div>"
                 f"<div class='q'>{cel(f[2])}</div><div class='ac'>{cel(f[3])}</div></div>" for f in c) + "</div>")
         out.append("</div>")
+    elif cfg.get("modo") == "calendario":
+        import calendar as _c
+        anyo, ac, meses = int(cfg.get("anyo", 2027)), 0, []
+        nombres = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
+        for mi in range(1, 13):
+            pri, n = _c.monthrange(anyo, mi)  # pri: 0 = lunes
+            tot = n * (n + 1) // 2; ac += tot
+            celdas = "".join("<i></i>" for _ in range(pri)) + "".join(f"<b>{d}</b>" for d in range(1, n + 1))
+            meses.append(f"<div class='mes'><div class='mt'>{nombres[mi-1]}</div><div class='ds'>{''.join(f'<span>{x}</span>' for x in 'LMXJVSD')}</div>"
+                         f"<div class='dd'>{celdas}</div><div class='tt'><span>{tot:,} €</span><em>llevas {ac:,} €</em></div></div>".replace(",", "."))
+        out.append("<div class='cal'>" + "".join(meses) + "</div>")
     else:
         n = int(cfg.get("columnas", 10))
         out.append(f"<div class='grid' style='grid-template-columns:repeat({n},1fr)'>" +
                    "".join(f"<div class='cell'>{html.escape(str(x))}</div>" for x in cfg["casillas"]) + "</div>")
     out.append(f"<div class='truco'>{cfg.get('truco', '')}</div>")
     out.append("<div class='pie'><span>@capital.sin.filtros</span><span>Contenido informativo, no es asesoramiento financiero.</span></div>")
-    css = CSS + (CSS_CLARO if cfg.get("tema", "claro") == "claro" else "")
+    css = CSS + (CSS_CLARO if cfg.get("tema", "claro") == "claro" else "") + (CSS_CAL if cfg.get("modo") == "calendario" else "")
     return f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{''.join(out)}</body></html>"
 
 def main():
