@@ -18,7 +18,7 @@ PUB = ST / "clau_publica.pem"
 NOMBRE = os.environ.get("CSF_CRYPTO_NOMBRE", "estadisticas")  # "nicho" para los datos de tools/nicho.py
 ENC = ST / f"{NOMBRE}.tar.enc"
 KEY = ST / f"{NOMBRE}.clau.enc"
-FILES = ("reels.json", "resum.md", "nicho.json", "conclusiones.md", "formato.json", "referencias.json", "hojas.tar")
+FILES = ("reels.json", "resum.md", "nicho.json", "conclusiones.md", "formato.json", "referencias.json", "hojas.tar", "colabs.json")
 
 def run(*a):
     subprocess.run(a, check=True, capture_output=True)
