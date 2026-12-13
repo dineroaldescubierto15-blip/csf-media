@@ -1,0 +1,179 @@
+{
+ "slug": "csf-96_reel-nunca-3-por-ciento-al-mes-42",
+ "music_seed": 96,
+ "estilo": "v3a",
+ "pasos": [
+  "La cuenta",
+  "Señales",
+  "¿Cuál?"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Versión corta (E4, ~16 s) con gancho de aviso (E1) y cierre de decisión A/B (E7). Idea del banco del nicho I09.",
+  "idea": "Un 3 % al mes «garantizado» es un 42,6 % al año: una rentabilidad alta sin riesgo es la primera señal de chiringuito (CNMV), junto a la prisa y la falta de registro.",
+  "por_que_se_comparte": "Protege a amigos y familia de estafas que circulan por WhatsApp y redes; la encuesta A/B invita a comentar en una letra.",
+  "palabra_clave": "Chiringuito financiero",
+  "idea_banco": "I09",
+  "ganchos": [
+   "Nunca te fíes de un tres por ciento al mes garantizado. (5,5,4,4)",
+   "Un tres por ciento al mes es un cuarenta y dos al año. (4,4,4,3)",
+   "Si te prometen mucho y sin riesgo, desconfía. (3,4,3,3)"
+  ],
+  "gancho": "Nunca te fíes de un tres por ciento al mes garantizado.",
+  "bucle": "La portada plantea la oferta; la cuenta la desmonta y el cierre devuelve la elección (A, la oferta del principio, o B).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "La oferta y el aviso"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "42 % al año (slam)"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Dos señales más"
+   },
+   {
+    "escena": 4,
+    "nivel": "cierre",
+    "que": "¿A o B?"
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (lista): se compensa con alertas que entran una a una y la búsqueda en cnmv.es.",
+  "re_ganchos": [
+   "~3 s: 'cuarenta y dos'",
+   "~7 s: 'Otras señales'",
+   "~13 s: '¿Tú qué eliges?'"
+  ],
+  "recompensa": "Una cuenta rápida para detectar promesas imposibles y dónde comprobar una entidad.",
+  "cta": "Decisión A/B en comentarios (E7). Caption: envíaselo a quien ha recibido una oferta así.",
+  "skills": "estilo v3-A (chat, calculadora, lista de alertas, encuesta), gsap (slam, stamp, type), iconos Lucide, earshot (escucha). Sin 3D.",
+  "visual": "estilo v3-A: chat de mensajes y encuesta (familia: mensajería)",
+  "claridad": "Una sola idea (alta y sin riesgo = alerta); la cuenta se enseña; sin acusar a nadie concreto.",
+  "fuentes": [
+   "Cálculo propio: 1,03^12 − 1 = 42,6 %",
+   "CNMV, decálogo contra los chiringuitos financieros (consultado el 13-12-2026): altas rentabilidades sin riesgo, urgencia, entidad no autorizada"
+  ],
+  "experimentos": [
+   "E1",
+   "E4",
+   "E6",
+   "E7"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Aviso: la promesa de 3 % al mes garantizado",
+    "clave": "3 %",
+    "visual": "chat de número desconocido con la oferta y la cifra",
+    "texto_pantalla": "AVISO / 3 % al mes / GARANTIZADO / nunca te fíes",
+    "cambios": [
+     "0,0 s todo visible (portada)",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "La cuenta: 42 % al año; sin riesgo no existe",
+    "clave": "42 %",
+    "visual": "calculadora con la potencia escrita + 42 % con slam + escudo",
+    "texto_pantalla": "1,03 ^ 12 − 1 = / 42 % / al año / sin riesgo: no existe",
+    "cambios": [
+     "0,0 s cuenta escrita",
+     "0,6 s 42 % slam",
+     "1,4 s al año",
+     "2,1 s sin riesgo",
+     "3,0 s NO EXISTE"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "Otras dos señales de la CNMV",
+    "clave": "CNMV",
+    "visual": "lista de alertas con temporizador + búsqueda en cnmv.es",
+    "texto_pantalla": "OTRAS SEÑALES / Prisa por decidir / Sin registro en la CNMV / cnmv.es → buscar entidad",
+    "cambios": [
+     "0,0 s chip",
+     "1,0 s prisa",
+     "2,3 s registro",
+     "3,6 s búsqueda",
+     "4,6 s icono"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Decisión A/B para comentar (E7)",
+    "clave": "A",
+    "visual": "encuesta A/B + chip",
+    "texto_pantalla": "¿tú qué eliges? / A · 3 % garantizado / B · puede subir o bajar / COMENTA A O B",
+    "cambios": [
+     "0,0 s pregunta",
+     "0,6 s opción A",
+     "1,4 s opción B",
+     "2,0 s chip"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Nunca te fíes de un tres por ciento al mes garantizado.",
+   "texto": "Nunca te fíes de un 3 % al mes garantizado.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:80px\"><div class=\"v3chip\" style=\"font-size:42px\">AVISO</div><div data-win=\"mensajes · número desconocido\"><div class=\"bub\" style=\"font:700 40px/1.3 Inter\">Hola, invierte con nosotros</div><div style=\"text-align:center;margin:20px 0 6px;font:700 34px Inter;color:#CFCFCA\">rentabilidad</div><div class=\"v3big\" style=\"font-size:190px;text-align:center;white-space:nowrap\">3 %</div><div style=\"text-align:center;font:800 76px Inter;color:#F4C542;margin:-10px 0 14px\">al mes</div><div style=\"text-align:center\"><span class=\"v3chip\">GARANTIZADO</span></div></div><div class=\"dark\" style=\"font-size:76px\">nunca te fíes</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Son un cuarenta y dos por ciento al año. Sin riesgo, no existe.",
+   "texto": "Son un 42 % al año. Sin riesgo, no existe.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:28px;margin-top:60px\"><div data-win=\"calculadora\"><div class=\"v3mono\" style=\"font-size:54px;color:#CFCFCA\" data-in=\"0\" data-a=\"type\" data-sfx=\"type\">1,03 ^ 12 − 1 =</div><div data-in=\"0.6\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:220px;text-align:center\">42 %</div></div><div style=\"text-align:center;font:700 36px Inter;color:#CFCFCA\" data-in=\"1.4\" data-a=\"fade\">al año</div></div><div class=\"row\" data-in=\"2.1\" data-a=\"up\" style=\"gap:20px;align-items:center\"><i data-icon=\"lucide:shield-alert\" data-size=\"90\" style=\"color:#0A0A0A\"></i><div class=\"dark\" style=\"font-size:66px\">sin riesgo:</div><div class=\"v3chip\" data-in=\"3.0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">NO EXISTE</div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">1,03 elevado a 12 = 1,426: un 42,6 % al año (cálculo propio). CNMV: «Desconfíe de altas rentabilidades sin riesgo».</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Otras señales: prisa por decidir y que no esté registrado en la ce-ene-eme-uve.",
+   "texto": "Otras señales: prisa por decidir y que no esté registrado en la CNMV.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:28px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">OTRAS SEÑALES</div><div data-win=\"señales de alerta\"><div class=\"lst\" data-in=\"1.0\" data-a=\"left\" data-sfx=\"pop\"><span class=\"ck\">!</span>Prisa por decidir <i data-icon=\"lucide:timer\" data-size=\"56\" class=\"g\"></i></div><div class=\"lst\" data-in=\"2.3\" data-a=\"left\" data-sfx=\"pop\" style=\"margin-top:20px\"><span class=\"ck\">!</span>Sin registro en la CNMV</div><div class=\"v3mono\" data-in=\"3.6\" data-a=\"type\" style=\"margin-top:22px;font-size:38px;color:#F4C542\">cnmv.es → buscar entidad</div><div style=\"text-align:center;margin-top:10px\" data-in=\"4.6\" data-a=\"pop\"><i data-icon=\"lucide:search-check\" data-size=\"80\" class=\"g\"></i></div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">CNMV, decálogo contra los chiringuitos financieros (consultado el 13-12-2026).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Tú qué eliges? A, garantizado. B, puede bajar.",
+   "texto": "¿Tú qué eliges? A, garantizado. B, puede bajar.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px\">¿tú qué eliges?</div><div data-win=\"encuesta\"><div class=\"v3btn n\" style=\"text-align:left;margin-bottom:16px\" data-in=\"0.6\" data-a=\"left\">A · 3 % garantizado</div><div class=\"v3btn n\" style=\"text-align:left\" data-in=\"1.4\" data-a=\"left\">B · puede subir o bajar</div></div><div class=\"v3chip\" data-in=\"2.0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">COMENTA A O B</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut"
+  }
+ ]
+}
