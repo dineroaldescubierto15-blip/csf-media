@@ -29,6 +29,9 @@ español de España, voz en off sintética, sin caras). Mira el vídeo ENTERO co
 6. Gancho: ¿a los 0 s y a los 2,5 s se ve y se entiende el gancho completo? ¿Hay algo que haga deslizar?
 7. Marca: nada de promesas de rentabilidad, urgencia falsa ni recomendaciones personalizadas; aviso legal al final.
 No inventes: si algo está bien, no lo pongas. Sé concreto (segundo exacto y qué se ve/oye).
+Sé exigente, como un editor de una cuenta con millones de seguidores: aunque el vídeo esté bien, añade siempre
+las 2-3 mejoras más útiles para retener más (gravedad "baja"), p. ej. un momento donde el ritmo cae o la pantalla
+se queda quieta demasiado tiempo.
 Responde SOLO JSON con esta forma:
 {"veredicto": "OK" | "CORREGIR", "resumen": "1-2 frases",
  "problemas": [{"t": segundos, "tipo": "texto|sincronia|voz|sonido|movimiento|gancho|marca",
@@ -102,7 +105,8 @@ def main():
         out.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     print(f"Gemini ({MODEL}): {res.get('veredicto')} · {res.get('resumen', '')}")
     for p in sorted(res.get("problemas", []), key=lambda p: p.get("t", 0)):
-        print(f"  {p.get('t', 0):>5.1f}s [{p.get('gravedad')}/{p.get('tipo')}] {p.get('detalle')} → {p.get('arreglo')}")
+        fix = f" → {p['arreglo']}" if p.get("arreglo") else ""
+        print(f"  {p.get('t', 0):>5.1f}s [{p.get('gravedad')}/{p.get('tipo')}] {p.get('detalle')}{fix}")
     sys.exit(0 if res.get("veredicto") == "OK" else 2)
 
 
