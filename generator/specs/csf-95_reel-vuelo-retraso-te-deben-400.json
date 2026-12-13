@@ -1,0 +1,261 @@
+{
+ "slug": "csf-95_reel-vuelo-retraso-te-deben-400",
+ "music_seed": 95,
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "Cuánto",
+  "Cómo"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Explicado en 30 s con caso en tercera persona (E5) y cierre para comentar (E2). Idea del banco del nicho I25.",
+  "idea": "Con 3 h o más de retraso al llegar, la aerolínea debe 250, 400 o 600 € según la distancia (Reglamento 261/2004); Madrid-Canarias, 400 €. Excepto circunstancias extraordinarias. Se reclama gratis: aerolínea y, tras 1 mes, AESA.",
+  "por_que_se_comparte": "Útil justo antes de los viajes de Navidad y dinero que se puede recuperar: se envía a quien vuela estas fiestas y se comenta con la propia experiencia.",
+  "palabra_clave": "Retraso de vuelo",
+  "idea_banco": "I25",
+  "ganchos": [
+   "Lucía llega a Canarias tres horas tarde. La aerolínea le debe cuatrocientos euros. (5,5,4,5)",
+   "Tu vuelo llega tres horas tarde: te pueden deber seiscientos euros. (4,4,4,4)",
+   "¿Sabes cuánto te deben si tu vuelo se retrasa? (2,3,3,3)"
+  ],
+  "gancho": "Lucía llega a Canarias tres horas tarde. La aerolínea le debe cuatrocientos euros.",
+  "bucle": "El chip de portada '¿CUÁNTO TE DEBEN?' se responde por tramos (escena 4) y el cómo (escena 6); el cierre devuelve la pregunta al espectador.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Caso resuelto: le deben 400 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Contraste: no es un favor, es ley"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La condición: 3 h"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "250/400/600 € (punch)"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Ojo: cuándo no"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Cómo reclamar gratis"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "¿Tu peor retraso?"
+   }
+  ],
+  "donde_se_aplana": "Escena 6 (trámite): se compensa con la ventana que se va rellenando (pasos, botón, plazo).",
+  "re_ganchos": [
+   "~5 s: 'No es un favor'",
+   "~10 s: 'La clave'",
+   "~13 s: tabla de euros",
+   "~18 s: 'Ojo'",
+   "~23 s: 'gratis'"
+  ],
+  "recompensa": "Saber cuánto reclamar, cuándo no procede y cómo hacerlo sin pagar.",
+  "cta": "Comenta las horas de tu peor retraso (E2). Caption: envíaselo a quien vuela estas Navidades; guárdalo.",
+  "skills": "estilo v3-A (tarjeta de embarque, panel de llegadas, tabla, ventana de reclamación), gsap (punch, stamp, type), iconos Lucide, earshot (escucha). Sin 3D (estilo v3-A).",
+  "visual": "estilo v3-A: tarjeta de embarque y ventanas (familia: viajes/aeropuerto, nueva)",
+  "claridad": "Una sola regla (3 h al llegar) y tres cifras; se aclara la excepción y el trámite; no se promete que siempre paguen.",
+  "fuentes": [
+   "Reglamento (CE) 261/2004, art. 7 (250/400/600 €) — El Cronista, 18-11-2026: la reforma (Reglamento UE 2026/2202) se aplicará desde el 23-10-2027",
+   "AESA, procedimiento para reclamar (consultado el 13-12-2026): gratuito, primero a la aerolínea, 1 mes, plazo 5 años",
+   "Madrid-Gran Canaria ≈ 1.750 km (dentro de la UE: tramo de 400 €)"
+  ],
+  "experimentos": [
+   "E2",
+   "E3",
+   "E5",
+   "E6"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Caso: Lucía llega 3 h tarde y le deben 400 €",
+    "clave": "400 €",
+    "visual": "tarjeta de embarque MAD→LPA con el retraso y la cifra",
+    "texto_pantalla": "¿CUÁNTO TE DEBEN? / MAD → LPA / Lucía / +3 h 10 min / le deben 400 €",
+    "cambios": [
+     "0,0 s todo visible (portada)",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Es un derecho por norma europea",
+    "clave": "261",
+    "visual": "sello NO ES UN FAVOR + edificio institucional + tarjeta 261/2004",
+    "texto_pantalla": "NO ES UN FAVOR / norma europea / Reglamento (CE) 261/2004",
+    "cambios": [
+     "0,0 s sello",
+     "0,9 s icono",
+     "1,0 s texto",
+     "2,6 s 261/2004"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "La condición: 3 h o más al llegar",
+    "clave": "3 h",
+    "visual": "panel de llegadas con reloj y 3 h",
+    "texto_pantalla": "LA CLAVE / 3 h / o más de retraso / cuenta la hora de llegada",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s reloj",
+     "0,6 s 3 h",
+     "1,4 s fila",
+     "2,2 s fila llegada"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Cuánto según la distancia",
+    "clave": "400 €",
+    "visual": "tabla de compensación por tramos + Madrid-Canarias con punch",
+    "texto_pantalla": "CUÁNTO, SEGÚN LA DISTANCIA / 250 € / 400 € / 600 € / Madrid-Canarias: 400 €",
+    "cambios": [
+     "0,0 s chip",
+     "0,4 s 250 €",
+     "2,3 s 400 €",
+     "2,4 s punch Madrid-Canarias",
+     "3,6 s 600 €"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Excepción: circunstancias extraordinarias",
+    "clave": "COMPENSACIÓN",
+    "visual": "sello OJO + tarjetas tormenta y huelga de controladores",
+    "texto_pantalla": "OJO / Tormenta / Huelga de controladores / NO HAY COMPENSACIÓN",
+    "cambios": [
+     "0,0 s sello",
+     "0,6 s tormenta",
+     "2,0 s huelga",
+     "3,4 s no hay compensación"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Cómo reclamar gratis",
+    "clave": "gratis",
+    "visual": "ventana de reclamación con pasos 1-2, botón y plazo de 1 mes",
+    "texto_pantalla": "SE RECLAMA GRATIS / 1 A la aerolínea / Enviar reclamación / Sin respuesta en 1 mes / 2 AESA · gratis",
+    "cambios": [
+     "0,0 s chip",
+     "0,9 s paso 1",
+     "1,7 s botón",
+     "2,6 s 1 mes",
+     "3,6 s paso 2"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Pregunta para comentar (E2)",
+    "clave": "retraso",
+    "visual": "pregunta + comentario que se escribe",
+    "texto_pantalla": "¿tu peor retraso? / Comenta las horas",
+    "cambios": [
+     "0,0 s pregunta",
+     "0,6 s comentario",
+     "0,7 s se escribe"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Lucía llega a Canarias tres horas tarde. La aerolínea le debe cuatrocientos euros.",
+   "texto": "Lucía llega a Canarias 3 horas tarde. La aerolínea le debe 400 euros.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:40px\">¿CUÁNTO TE DEBEN?</div><div data-win=\"tarjeta_de_embarque\"><div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:10px\"><div><div style=\"font:600 28px Inter;color:#8A8A85\">Madrid</div><div style=\"font:900 90px Inter;color:#F5F5F2\">MAD</div></div><i data-icon=\"lucide:plane\" data-size=\"90\" class=\"w\"></i><div style=\"text-align:right\"><div style=\"font:600 28px Inter;color:#8A8A85\">Gran Canaria</div><div style=\"font:900 90px Inter;color:#F5F5F2\">LPA</div></div></div><div class=\"v3row\"><span>Pasajera</span><b>Lucía</b></div><div class=\"v3row\"><span>Llegada</span><b style=\"color:#FF6B5B\">+3 h 10 min</b></div><div style=\"font:700 34px Inter;color:#CFCFCA;text-align:center;margin-top:18px\">le deben</div><div class=\"v3big\" style=\"font-size:190px;text-align:center\">400 €</div></div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "No es un favor. Es una norma europea: el reglamento doscientos sesenta y uno.",
+   "texto": "No es un favor. Es una norma europea: el reglamento 261.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px;margin-top:110px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">NO ES UN FAVOR</div><i data-icon=\"lucide:landmark\" data-size=\"190\" style=\"color:#0A0A0A\" data-in=\"0.9\" data-a=\"pop\"></i><div class=\"dark\" data-in=\"1.0\" data-a=\"up\" style=\"font-size:80px\">norma europea</div><div class=\"v3c\" data-in=\"2.6\" data-a=\"up\" style=\"padding:30px 50px;text-align:center\"><div style=\"font:700 32px Inter;color:#8A8A85\">Reglamento (CE)</div><div class=\"v3big\" style=\"font-size:170px\">261/2004</div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Reglamento (CE) 261/2004. La reforma (Reglamento UE 2026/2202) se aplicará desde el 23-10-2027 (El Cronista, 18-11-2026).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La clave: tres horas o más de retraso al llegar.",
+   "texto": "La clave: 3 horas o más de retraso al llegar.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">LA CLAVE</div><div data-win=\"panel de llegadas\"><div style=\"display:flex;align-items:center;justify-content:center;gap:30px\"><i data-icon=\"lucide:clock\" data-size=\"150\" class=\"g\" data-in=\"0.3\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"v3big\" style=\"font-size:220px\" data-in=\"0.6\" data-a=\"up\">3 h</div></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>o más de retraso</span><b>✓</b></div><div class=\"v3row\" data-in=\"2.2\" data-a=\"left\" style=\"border:0\"><span>Cuenta la hora de</span><b class=\"g\">llegada</b></div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Retraso de 3 h o más en el destino final, salvo circunstancias extraordinarias (Reglamento 261/2004 y TJUE).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Vuelo corto, doscientos cincuenta euros. Medio, cuatrocientos. Largo, seiscientos.",
+   "texto": "Vuelo corto, 250 euros. Medio, 400. Largo, 600.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px;margin-top:110px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">CUÁNTO, SEGÚN LA DISTANCIA</div><div data-win=\"compensacion_por_pasajero\"><div class=\"v3row\" data-in=\"0.4\" data-a=\"left\" data-sfx=\"pop\"><span>Corto · hasta 1.500 km</span><b style=\"font-size:60px\">250 €</b></div><div class=\"v3chip w\" data-in=\"1.4\" data-a=\"fade\" style=\"margin:6px 0 10px\">POR PASAJERO</div><div class=\"v3row\" data-in=\"2.3\" data-a=\"left\"><span>Medio · 1.500-3.500 km<br><small style=\"font-size:24px;color:#8A8A85\">o más de 1.500 km dentro de la UE</small></span><b style=\"font-size:60px;color:#F4C542\">400 €</b></div><div class=\"v3row\" data-in=\"3.6\" data-a=\"left\" data-sfx=\"pop\" style=\"border:0\"><span>Largo · más de 3.500 km</span><b style=\"font-size:60px\">600 €</b></div></div><div data-in=\"2.4\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"dark\" style=\"font-size:60px\">Madrid-Canarias: <span style=\"color:#C99A1E\">400 €</span></div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Art. 7 del Reglamento 261/2004. Madrid-Gran Canaria ≈ 1.750 km (vuelo dentro de la UE). Con vuelo alternativo, la cifra puede bajar a la mitad.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Ojo: si es por una tormenta o una huelga de controladores, no hay compensación.",
+   "texto": "Ojo: si es por una tormenta o una huelga de controladores, no hay compensación.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">OJO</div><div class=\"row\" style=\"gap:28px;width:900px\"><div class=\"v3c\" data-in=\"0.6\" data-a=\"pop\" style=\"flex:1;text-align:center;padding:34px\"><i data-icon=\"lucide:cloud-lightning\" data-size=\"130\" class=\"w\"></i><div style=\"font:800 40px Inter;color:#F5F5F2;margin-top:12px\">Tormenta</div></div><div class=\"v3c\" data-in=\"2.0\" data-a=\"pop\" style=\"flex:1;text-align:center;padding:34px\"><i data-icon=\"lucide:radio-tower\" data-size=\"130\" class=\"w\"></i><div style=\"font:800 40px Inter;color:#F5F5F2;margin-top:12px\">Huelga de controladores</div></div></div><div class=\"v3big\" data-in=\"3.4\" data-a=\"up\" style=\"font-size:96px;text-align:center;line-height:1.05;color:#0A0A0A;text-shadow:none\">NO HAY<br>COMPENSACIÓN</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Circunstancias extraordinarias. La huelga del personal de la propia aerolínea sí da derecho (TJUE, C-28/20). La asistencia (comida, hotel) se mantiene.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Se reclama gratis: primero a la aerolínea. Si no responde en un mes, a la Agencia de Seguridad Aérea.",
+   "texto": "Se reclama gratis: primero a la aerolínea. Si no responde en un mes, a la Agencia de Seguridad Aérea.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px;margin-top:90px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">SE RECLAMA GRATIS</div><div data-win=\"reclamacion\"><div class=\"lst\" data-in=\"0.9\" data-a=\"left\"><span class=\"ck\">1</span>A la aerolínea <i data-icon=\"lucide:mail\" data-size=\"60\" class=\"g\"></i></div><div class=\"v3btn y\" data-in=\"1.7\" data-a=\"pop\" style=\"margin:18px 0\">Enviar reclamación</div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\"><span>Sin respuesta en</span><b>1 mes</b></div><div class=\"lst\" data-in=\"3.6\" data-a=\"left\" style=\"margin-top:14px\"><span class=\"ck\">2</span>AESA · gratis</div></div><div class=\"row\" data-in=\"4.5\" data-a=\"up\" style=\"gap:20px;align-items:center\"><i data-icon=\"lucide:plane-landing\" data-size=\"80\" style=\"color:#0A0A0A\"></i><div class=\"dark\" style=\"font-size:50px;text-align:left\">Agencia de<br>Seguridad Aérea</div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">AESA (seguridadaerea.gob.es, 13-12-2026): gratuito; primero a la aerolínea. Plazo: 5 años.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Cuál ha sido tu peor retraso? Comenta las horas.",
+   "texto": "¿Cuál ha sido tu peor retraso? Comenta las horas.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:28px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px;line-height:1.05\">¿tu peor<br>retraso?</div><div data-win=\"comentarios\"><div style=\"background:#1E1E1C;border-radius:24px;padding:24px 28px;font:700 44px Inter;color:#F5F5F2\" data-in=\"0.6\" data-a=\"fade\"><span data-in=\"0.7\" data-a=\"type\" data-sfx=\"type\">Comenta las horas: 4 h 30…</span></div></div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento legal ni financiero.</div>",
+   "trans": "cut"
+  }
+ ]
+}
