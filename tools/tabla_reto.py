@@ -11,7 +11,7 @@ reto.json:
    "truco": "Programa una <b>transferencia automática</b> el día de cobro."}
   Opcional: "cabecera": ["Mes", "Este mes", "Acumulado"]; una celda "_" sale como hueco para rellenar a mano.
   o bien "modo": "rejilla", "casillas": ["1 €", "2 €", ...], "columnas": 10   (una casilla por sobre/día)
-Diseño de la marca: fondo #0A0A0A, texto #F5F5F2, dorado #F4C542, Inter. Renderiza con Playwright (Chromium preinstalado).
+Diseño: tema claro v3-A por defecto ("tema": "oscuro" para el de antes); dorado #F4C542, Inter. Renderiza con Playwright (Chromium preinstalado).
 """
 import json, sys, pathlib, html
 
@@ -34,6 +34,19 @@ h1{font-weight:900;font-size:86px;letter-spacing:-3px;line-height:1;margin-top:2
 .blank{display:inline-block;border-bottom:2px solid #666;width:110px;height:1.1em}
 .truco{font-size:34px;line-height:1.35;margin-top:26px} .truco b{color:#F4C542}
 .pie{display:flex;justify-content:space-between;color:#777;font-size:22px;margin-top:30px}
+"""
+
+# Tema claro v3-A (decisión de Pol, 12/13-12-2026): fondo #E7E7E3, tabla en tarjeta negra, dorado solo en las cifras.
+CSS_CLARO = """
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 .g{color:#0A0A0A;display:inline-block;background:#0A0A0A;color:#F4C542;padding:4px 22px 10px;border-radius:22px;margin-top:10px}
+.sub{color:#4A4A47}
+.cols{background:#111110;border-radius:34px;padding:18px 34px;box-shadow:0 24px 60px rgba(10,10,10,.28);color:#F5F5F2;flex:0 0 auto}
+.row{border-bottom:1px solid #262624} .lab{color:#B9B9B4} .hd{border-bottom:2px solid #333} .hd .q,.hd .ac{color:#8a8a86}
+.grid .cell{border-color:#0A0A0A;background:#111110;color:#F5F5F2}
+.truco{margin-top:auto;color:#0A0A0A} .truco b{color:#0A0A0A;background:#F4C542;padding:0 8px;border-radius:6px}
+.pie{color:#5A5A57}
 """
 
 def cel(v):
@@ -61,7 +74,8 @@ def build(cfg):
                    "".join(f"<div class='cell'>{html.escape(str(x))}</div>" for x in cfg["casillas"]) + "</div>")
     out.append(f"<div class='truco'>{cfg.get('truco', '')}</div>")
     out.append("<div class='pie'><span>@capital.sin.filtros</span><span>Contenido informativo, no es asesoramiento financiero.</span></div>")
-    return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{''.join(out)}</body></html>"
+    css = CSS + (CSS_CLARO if cfg.get("tema", "claro") == "claro" else "")
+    return f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{''.join(out)}</body></html>"
 
 def main():
     cfg = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))

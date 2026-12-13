@@ -91,8 +91,11 @@ def imagen(cfg):
     return RAW + re.sub(r"\.pdf$", ".png", cfg["recurso"])
 
 def mensaje_web(cfg):
-    return (f"¡Aquí tienes tu plantilla del {cfg['reto']}! 📩\n{cfg['web']}\n\n"
-            "Pon tus números, marca cada mes y mira cómo suma (se guarda en tu móvil). También la puedes imprimir." + CIERRE)
+    # Las dos versiones en el MISMO mensaje (petición de Pol, 13-12-2026): solo se puede enviar uno por comentario.
+    est = f"\n\n🖨️ Versión para imprimir o guardar en el móvil:\n{imagen(cfg)}" if cfg.get("recurso") else ""
+    return (f"¡Aquí tienes tu plantilla del {cfg['reto']}! 📩\n\n"
+            f"📱 Interactiva (marca tu progreso y ve cuánto llevas; se guarda en tu móvil):\n{cfg['web']}"
+            f"{est}" + CIERRE)
 
 def mensaje(cfg):
     url = imagen(cfg)  # PNG: GitHub sirve los PDF como descarga y no se abren en Instagram (prueba de Pol, 09-12-2026)
