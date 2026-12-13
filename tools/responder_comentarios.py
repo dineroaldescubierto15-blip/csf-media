@@ -25,13 +25,13 @@ BASE = f"https://graph.instagram.com/{VER}"
 RAW = "https://raw.githubusercontent.com/dineroaldescubierto15-blip/csf-media/main/"
 # Respuestas públicas variadas (petición de Pol, 13-12-2026): las idénticas parecen automáticas y una pregunta puede
 # abrir conversación bajo el Reel. Se elige una por comentario (estable: el mismo comentario, la misma frase).
-PUBLICAS = [
-    "¡Enviada! 📩 Mira tus mensajes privados.",
-    "Ya la tienes en privado 📩 ¿Con qué cantidad empiezas?",
-    "📩 Plantilla enviada por privado. ¿Lo haces solo o con alguien?",
-    "¡Hecho! Revisa tus mensajes 📩 ¿Cuál es tu meta para 2027?",
-    "Enviada 📩 Si no la ves, mira en «Solicitudes» de mensajes.",
-    "En tus mensajes privados 📩 ¿Qué reto te gustaría ver mañana?",
+PUBLICAS = [  # todas avisan de «Solicitudes»: si no siguen la cuenta, el privado llega ahí (Pol, 13-12-2026)
+    "¡Enviada! 📩 Mira tus mensajes privados (si no la ves, en «Solicitudes»).",
+    "Ya la tienes en privado 📩 Revisa «Solicitudes» de mensajes. ¿Con qué cantidad empiezas?",
+    "📩 Plantilla enviada: mira en «Solicitudes» de mensajes. ¿Lo haces solo o con alguien?",
+    "¡Hecho! Te ha llegado por privado 📩 (mira en «Solicitudes»). ¿Cuál es tu meta para 2027?",
+    "Enviada 📩 Si no la ves en tus mensajes, está en «Solicitudes».",
+    "En tus mensajes privados 📩 (revisa «Solicitudes»). ¿Qué reto te gustaría ver mañana?",
 ]
 def publica(cid):
     return PUBLICAS[sum(map(ord, cid)) % len(PUBLICAS)]
