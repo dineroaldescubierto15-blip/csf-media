@@ -57,7 +57,13 @@ def serie(slug, linea):
 def franja(ts):
     d = datetime.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").astimezone(MADRID)
     m = d.hour * 60 + d.minute
-    return "13:30" if m < 15 * 60 else "17:00" if m < 19 * 60 else "20:30", d
+    # franjas: 13:30 · 17:00 · 20:30 hasta el 13-12-2026; 9:30 · 13:30 · 19:30 desde entonces
+    franjas = [(9 * 60 + 30, "9:30"), (13 * 60 + 30, "13:30"), (17 * 60, "17:00"), (19 * 60 + 30, "19:30"), (20 * 60 + 30, "20:30")]
+    nom = franjas[0][1]
+    for ini, n in franjas:
+        if m >= ini - 10:
+            nom = n
+    return nom, d
 
 def per_mil(a, b):
     return round(1000 * (a or 0) / b, 1) if b else None
