@@ -1,0 +1,263 @@
+{
+ "slug": "csf-94_reel-reto-calendario-5738",
+ "music_seed": 94,
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "Un mes",
+  "2027"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Reto de ahorro (serie Retos de ahorro 2027, N.º 9), Haz la cuenta",
+  "idea": "Guardar cada día el número del día (el 1, 1 €; el 31, 31 €): un mes de 31 días suma 496 € y 2027 entero, 5.738 €. A la mitad, 2.869 €.",
+  "por_que_se_comparte": "Reto fácil de entender, que cae en propósitos de enero y se propone a alguien ('¿lo hacemos?'); la plantilla por comentario da motivo para comentar y guardar.",
+  "palabra_clave": "Reto de ahorro 2027",
+  "palabra_reto": "CALENDARIO",
+  "ganchos": [
+   "Cinco mil setecientos treinta y ocho euros. Solo mirando el calendario. (5,5,4,5)",
+   "Hoy es trece: guardas trece euros. (4,4,4,3)",
+   "El reto que te dice cuánto ahorrar: el calendario. (3,4,3,3)"
+  ],
+  "gancho": "Cinco mil setecientos treinta y ocho euros. Solo mirando el calendario.",
+  "bucle": "Escena 2 promete la plantilla al final; se paga en la escena 7 enseñando la tabla. La portada (calendario con 5.738 €) empalma con la tabla final.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado: 5.738 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Nombre del reto + plantilla al final"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La regla, con el calendario marcándose"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "496 € en un mes"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "5.738 € (punch)"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Truco: a la mitad, 2.869 €"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Comenta CALENDARIO"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (suma): se compensa con la suma que se escribe, el rodillo y la barra.",
+  "re_ganchos": [
+   "~4 s: 'Al final, la plantilla'",
+   "~8 s: 'Día trece, trece euros'",
+   "~12 s: 'cuatrocientos noventa y seis'",
+   "~20 s: '¿Mucho?'"
+  ],
+  "recompensa": "Cuánto se ahorra en un mes y en el año, la versión a la mitad y la plantilla imprimible.",
+  "cta": "Comenta CALENDARIO y te llega la plantilla gratis (respuesta automática). Caption: guardar y seguir la cuenta.",
+  "skills": "estilo v3-A (interfaz: app de calendario, calculadora, gráfico de barras, interruptor), gsap (wheel, punch, stamp, type, TL), iconos Lucide, tabla_reto.py, earshot (escucha). Sin toma 3D: el estilo v3-A (12-12) es interfaz sin 3D y ahorra un render (petición de ahorro de uso).",
+  "visual": "estilo v3-A: app de calendario (familia nueva: rejilla de días)",
+  "claridad": "Una sola regla (el número del día), cifras dichas cuando se ven, 2027 con febrero de 28 días.",
+  "fuentes": [
+   "Cálculo propio con Python (calendar 2027): 7×496 + 4×465 + 406 = 5.738 €; mitad 2.869 €"
+  ],
+  "experimentos": [
+   "E3",
+   "E6"
+  ],
+  "nota_experimentos": "Reto: grupo de control de E1/E2/E4/E5/E7 (no se aplican a retos). E3 por ser domingo.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Resultado primero: 5.738 € al acabar 2027 solo con el calendario",
+    "clave": "5.738 €",
+    "visual": "app de calendario con la cifra dorada y el mes con días 1, 13 y 31 marcados",
+    "texto_pantalla": "RETOS DE AHORRO 2027 · N.º 9 / 5.738 € / ahorrados en 2027 / solo mirando el calendario",
+    "cambios": [
+     "0,0 s todo visible (portada)",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Nombre del reto y bucle abierto: la plantilla al final",
+    "clave": "PLANTILLA GRATIS",
+    "visual": "icono calendario + título + tarjeta de plantilla",
+    "texto_pantalla": "RETO DEL CALENDARIO / AL FINAL: PLANTILLA GRATIS / PARA IMPRIMIR O EN EL MÓVIL",
+    "cambios": [
+     "0,0 s icono",
+     "0,3 s título",
+     "1,7 s tarjeta plantilla",
+     "2,9 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "La regla: guardas el número del día",
+    "clave": "13 €",
+    "visual": "calendario de enero que se va marcando + tarjetas día 1 y día 13",
+    "texto_pantalla": "LA REGLA: EL NÚMERO DEL DÍA / día 1 1 € / día 13 13 €",
+    "cambios": [
+     "0,0 s chip",
+     "2,0 s día 1 dorado + tarjeta 1 €",
+     "2,9 s días 2-13 se marcan",
+     "3,1 s tarjeta 13 € (rodillo)"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Un mes completo suma 496 €",
+    "clave": "496 €",
+    "visual": "calculadora con la suma escrita + rodillo + barra",
+    "texto_pantalla": "UN MES DE 31 DÍAS / 1 + 2 + … + 31 = / 496 € / en un solo mes",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s suma escrita",
+     "1,7 s 496 €",
+     "1,8 s barra",
+     "2,4 s texto"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Doce meses de 2027: 5.738 €",
+    "clave": "5.738 €",
+    "visual": "gráfico de 12 barras (meses) + 5.738 € con punch",
+    "texto_pantalla": "12 MESES DE 2027 / E F M A M J J A S O N D / 5.738 € / el 31 de diciembre",
+    "cambios": [
+     "0,0 s chip",
+     "0,4 s barras crecen",
+     "2,0 s rodillo 5.738 € (punch)",
+     "3,0 s texto"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Truco: versión a la mitad",
+    "clave": "2.869 €",
+    "visual": "interruptor Completo/A la mitad + fila día 13 = 6,50 € + rodillo",
+    "texto_pantalla": "¿Mucho? / Completo | A la mitad / El día 13 6,50 € / 2.869 € / EL MISMO RETO, LA MITAD DE ESFUERZO",
+    "cambios": [
+     "0,0 s ¿Mucho?",
+     "0,8 s interruptor",
+     "1,0 s fila",
+     "1,6 s 2.869 €",
+     "2,6 s sello"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Cierre: comenta CALENDARIO y llega la plantilla",
+    "clave": "CALENDARIO",
+    "visual": "chip + miniatura de la tabla + texto",
+    "texto_pantalla": "COMENTA «CALENDARIO» / plantilla gratis por mensaje privado",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s tabla",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Cinco mil setecientos treinta y ocho euros. Solo mirando el calendario.",
+   "texto": "5.738 euros. Solo mirando el calendario.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 9</div><div data-win=\"calendario_2027.app\"><div class=\"v3big\" style=\"font-size:200px;text-align:center;white-space:nowrap\">5.738 €</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:4px 0 22px\">en 2027, solo mirando el calendario</div><div style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:10px\"><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#F4C542;color:#0A0A0A\">1</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">2</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">3</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">4</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">5</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">6</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">7</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">8</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">9</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">10</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">11</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">12</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#F4C542;color:#0A0A0A\">13</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">14</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">15</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">16</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">17</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">18</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">19</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">20</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">21</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">22</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">23</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">24</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">25</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">26</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">27</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">28</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">29</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#1E1E1C;color:#CFCFCA\">30</div><div style=\"height:44px;border-radius:14px;display:grid;place-items:center;font:800 18px Inter;background:#F4C542;color:#0A0A0A\">31</div></div></div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Es el reto del calendario. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del calendario. Al final, la plantilla gratis para hacerlo.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><i data-icon=\"lucide:calendar-days\" data-size=\"200\" style=\"color:#0A0A0A\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"v3big\" data-in=\"0.3\" data-a=\"up\" style=\"font-size:120px;text-align:center;line-height:1\">RETO DEL<br>CALENDARIO</div><div class=\"v3c\" data-in=\"1.7\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.9\" data-a=\"left\">PARA IMPRIMIR O EN EL MÓVIL</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La regla: guardas el número del día. Día uno, un euro. Día trece, trece euros.",
+   "texto": "La regla: guardas el número del día. Día 1, 1 euro. Día 13, 13 euros.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA: EL NÚMERO DEL DÍA</div><div data-win=\"enero 2027\" data-in=\"0.9\" data-a=\"up\"><div style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:10px\"><div id=\"d1\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">1</div><div id=\"d2\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">2</div><div id=\"d3\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">3</div><div id=\"d4\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">4</div><div id=\"d5\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">5</div><div id=\"d6\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">6</div><div id=\"d7\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">7</div><div id=\"d8\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">8</div><div id=\"d9\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">9</div><div id=\"d10\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">10</div><div id=\"d11\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">11</div><div id=\"d12\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">12</div><div id=\"d13\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">13</div><div id=\"d14\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">14</div><div id=\"d15\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">15</div><div id=\"d16\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">16</div><div id=\"d17\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">17</div><div id=\"d18\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">18</div><div id=\"d19\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">19</div><div id=\"d20\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">20</div><div id=\"d21\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">21</div><div id=\"d22\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">22</div><div id=\"d23\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">23</div><div id=\"d24\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">24</div><div id=\"d25\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">25</div><div id=\"d26\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">26</div><div id=\"d27\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">27</div><div id=\"d28\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">28</div><div id=\"d29\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">29</div><div id=\"d30\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">30</div><div id=\"d31\" style=\"height:78px;border-radius:14px;display:grid;place-items:center;font:800 32px Inter;background:#1E1E1C;color:#CFCFCA\">31</div></div></div><div class=\"row\" style=\"gap:26px;width:900px\"><div class=\"v3c\" style=\"flex:1;text-align:center\" data-in=\"2.0\" data-a=\"pop\" data-sfx=\"pop\"><div style=\"font:700 34px Inter;color:#8A8A85\">día 1</div><div class=\"v3big\" style=\"font-size:120px\">1 €</div></div><div class=\"v3c\" style=\"flex:1;text-align:center\" data-in=\"3.1\" data-a=\"pop\" data-sfx=\"pop\"><div style=\"font:700 34px Inter;color:#8A8A85\">día 13</div><div class=\"v3big\" style=\"font-size:120px\" data-in=\"3.2\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"13\" data-suf=\" €\"></div></div></div></div><script>{const tl=TL(2);tl.to(\"#d1\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.2},2.0);for(let i=2;i<=13;i++)tl.to(\"#d\"+i,{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},2.9+i*0.03);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Un mes de treinta y un días suma cuatrocientos noventa y seis.",
+   "texto": "Un mes de 31 días suma 496.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">UN MES DE 31 DÍAS</div><div data-win=\"calculadora\"><div class=\"v3mono\" style=\"font-size:52px;color:#CFCFCA\" data-in=\"0.3\" data-a=\"type\" data-sfx=\"type\">1 + 2 + 3 + … + 31 =</div><div class=\"v3big\" style=\"font-size:220px;text-align:center\" data-in=\"1.7\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"496\" data-suf=\" €\"></div><div class=\"v3bar\" data-in=\"1.8\" data-a=\"fade\"><i id=\"b4\" style=\"width:100%\"></i></div></div><div class=\"dark\" data-in=\"2.4\" data-a=\"up\">en un solo mes</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">31 × 32 ÷ 2 = 496 € (cálculo propio).</div><script>{const tl=TL(3);tl.from(\"#b4\",{width:\"0%\",duration:1.2,ease:\"power2.out\"},1.8);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Doce meses de dos mil veintisiete: cinco mil setecientos treinta y ocho euros.",
+   "texto": "12 meses de 2027: 5.738 euros.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">12 MESES DE 2027</div><div data-win=\"ahorro_2027\"><div id=\"bars5\" style=\"display:flex;align-items:flex-end;gap:10px;height:250px\"><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:200px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">E</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:164px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">F</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:200px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">M</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:188px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">A</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:200px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">M</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:188px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">J</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:200px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">J</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:200px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">A</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:188px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">S</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:200px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">O</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:188px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">N</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i class=\"mb\" style=\"display:block;width:100%;height:200px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">D</span></div></div></div><div data-in=\"2.1\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:230px;white-space:nowrap\" data-in=\"2.0\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"5738\" data-suf=\" €\"></div></div><div class=\"dark\" data-in=\"3.0\" data-a=\"up\">el 31 de diciembre</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">2027: 7 meses de 31 días (496 €), 4 de 30 (465 €) y febrero de 28 (406 €) = 5.738 € (cálculo propio). Ahorro, no inversión: sin rentabilidad.</div><script>{const tl=TL(4);tl.from(\"#bars5 i\",{scaleY:0,transformOrigin:\"bottom\",duration:.4,stagger:.08,ease:\"power2.out\"},0.4);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Mucho? Hazlo a la mitad: dos mil ochocientos sesenta y nueve.",
+   "texto": "¿Mucho? Hazlo a la mitad: 2.869.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Mucho?</div><div data-win=\"modo del reto\"><div class=\"tg\"><span id=\"m1\" class=\"on\">Completo</span><span id=\"m2\">A la mitad</span></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>El día 13</span><b>6,50 €</b></div><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"1.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"2869\" data-suf=\" €\"></div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\">EL MISMO RETO, LA MITAD DE ESFUERZO</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">5.738 € ÷ 2 = 2.869 € (cálculo propio).</div><script>{const tl=TL(5);tl.set(\"#m1\",{className:\"\"},0.8);tl.set(\"#m2\",{className:\"on\"},0.8);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Comenta calendario y te llega la plantilla gratis.",
+   "texto": "Comenta CALENDARIO y te llega la plantilla gratis.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">COMENTA «CALENDARIO»</div><img src=\"assets/tabla.png\" data-in=\"0.2\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">plantilla gratis<br>por mensaje privado</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut"
+  }
+ ]
+}

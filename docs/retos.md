@@ -47,8 +47,9 @@ cada reto, y portada de serie.
 | 6 | csf-85 | 7 días: lunes 1 € … domingo 7 € (1.461 € en 2027) · SIETE | `posts/recursos/reto-siete-dias-2027.png` |
 | 7 | csf-88 | Billetes de 5 € (3 a la semana: 156 billetes, 780 €) · BILLETES | `posts/recursos/reto-billetes-5-2027.png` |
 | 8 | csf-91 | Escalera del 1 % (del 1 % al 12 % del sueldo; con 1.200 €: 936 €) · ESCALERA | `posts/recursos/reto-escalera-1-2027.png` + web `plantillas/escalera.html` |
+| 9 | csf-94 | Calendario (el número del día en €: 5.738 € en 2027; a la mitad, 2.869 €) · CALENDARIO | `posts/recursos/reto-calendario-2027.png` |
 
-Siguiente número libre: **9**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **10**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)

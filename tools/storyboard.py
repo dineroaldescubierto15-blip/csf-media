@@ -47,7 +47,10 @@ class Els(HTMLParser):
                     pass
         if "data-icon" in a: self.kinds.append("icono")
         cls = a.get("class", "")
-        if any(c in cls.split() for c in ("big2", "condensed", "tag")) or tag in ("h1", "h2"): self.kinds.append("texto")
+        if any(c in cls.split() for c in ("big2", "condensed", "tag", "v3big", "v3chip", "dark")) or tag in ("h1", "h2"): self.kinds.append("texto")
+        # estilo v3-A: piezas de interfaz (ventana, tarjeta, móvil, barra, interruptor, tabla) cuentan como apoyo visual
+        if "data-win" in a or any(c in cls.split() for c in ("v3c", "v3phone", "v3bar", "tg", "v3row", "v3mono", "bub")): self.kinds.append("interfaz")
+        if tag in ("img", "svg"): self.kinds.append("imagen")
         node["text"] = extra
         self.items.append(node)
         if tag not in VOID: self.stack.append(node)
