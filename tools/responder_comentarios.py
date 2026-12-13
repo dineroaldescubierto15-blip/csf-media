@@ -160,12 +160,9 @@ def main():
                         call("POST", f"{c['id']}/replies", {"message": PUBLICA}, tok)
                         total["enviados"] += 1; n["enviados"] += 1
                         continue
-                    try:  # la plantilla como imagen dentro del mensaje privado
-                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]},
-                             "message": {"attachment": {"type": "image", "payload": {"url": imagen(cfg_c)}}}}, tok)
-                    except RuntimeError as e:  # si Instagram no acepta imagen en la respuesta privada: texto con el enlace al PNG
-                        errores.append(f"{slug}: imagen no aceptada, se envía el enlace: {e}")
-                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg_c)}}, tok)
+                    # Texto con el enlace a la plantilla. NO se intenta la imagen: la respuesta privada solo admite UN
+                    # mensaje por comentario y una imagen rechazada (13-12-2026, subcode 1545121) lo gasta sin entregar nada.
+                    call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg_c)}}, tok)
                     call("POST", f"{c['id']}/replies", {"message": PUBLICA}, tok)
                     total["enviados"] += 1; n["enviados"] += 1
                 except RuntimeError as e:
