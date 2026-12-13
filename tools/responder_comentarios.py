@@ -84,8 +84,22 @@ def slug_por_caption(preferidos=()):
             m[k] = pj.parent.name
     return m
 
+def distancia(a, b):
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
 def contiene(texto, palabra):
-    return re.search(r"(?<!\w)" + re.escape(norm(palabra)) + r"(?!\w)", norm(texto)) is not None
+    """Palabra exacta o, si tiene 8 letras o más, con hasta 2 errores (13-12-2026: "Calendaro", "calendari" o
+    "calendarios" se quedaban sin plantilla). Las cortas (SIETE, SOBRES…) solo exactas: "siente" o "sobre" no cuentan."""
+    p, t = norm(palabra), norm(texto)
+    if re.search(r"(?<!\w)" + re.escape(p) + r"(?!\w)", t):
+        return True
+    return len(p) >= 8 and any(abs(len(w) - len(p)) <= 2 and distancia(w, p) <= 2 for w in re.findall(r"\w+", t))
 
 def imagen(cfg):
     return RAW + re.sub(r"\.pdf$", ".png", cfg["recurso"])
@@ -164,6 +178,8 @@ def main():
                 if prueba:  # palabra de prueba: envía la plantilla de otro Reel (aún no publicado) desde cualquier Reel de la lista
                     cfg_c = claves["reels"].get(claves["pruebas"][prueba], cfg)
                 elif not (contiene(c.get("text"), cfg["palabra"]) or contiene(c.get("text"), comodin)):
+                    if probar:
+                        print(f"  sin palabra ({slug[:6]}): {(c.get('text') or '')[:60]!r}")
                     continue
                 total["con_palabra"] += 1; n["con_palabra"] += 1
                 if any((r.get("from") or {}).get("id") == me_id for r in (c.get("replies") or {}).get("data", [])):

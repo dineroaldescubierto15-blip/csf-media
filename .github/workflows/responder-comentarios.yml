@@ -39,5 +39,5 @@ jobs:
           for i in $(seq 1 10); do
             echo "== Pasada $i ($(date -u +%H:%M) UTC)"
             python3 tools/responder_comentarios.py || echo "pasada $i con errores"
-            [ "$i" -lt 10 ] && sleep 180
+            if [ "$i" -lt 10 ]; then sleep 180; fi
           done
