@@ -1,0 +1,88 @@
+{
+ "id": "reto-meses-2027",
+ "titulo": "Reto de los meses:",
+ "total": "2.382 €",
+ "sub": "Cada día guardas el número del mes: en enero, 1 € al día; en junio, 6 €; en diciembre, 12 €. Marca cada mes al completarlo.",
+ "modo": "filas",
+ "cabecera": [
+  "Mes",
+  "Este mes",
+  "Acumulado"
+ ],
+ "filas": [
+  [
+   1,
+   "enero: 1 €/día × 31",
+   "31 €",
+   "31 €"
+  ],
+  [
+   2,
+   "febrero: 2 €/día × 28",
+   "56 €",
+   "87 €"
+  ],
+  [
+   3,
+   "marzo: 3 €/día × 31",
+   "93 €",
+   "180 €"
+  ],
+  [
+   4,
+   "abril: 4 €/día × 30",
+   "120 €",
+   "300 €"
+  ],
+  [
+   5,
+   "mayo: 5 €/día × 31",
+   "155 €",
+   "455 €"
+  ],
+  [
+   6,
+   "junio: 6 €/día × 30",
+   "180 €",
+   "635 €"
+  ],
+  [
+   7,
+   "julio: 7 €/día × 31",
+   "217 €",
+   "852 €"
+  ],
+  [
+   8,
+   "agosto: 8 €/día × 31",
+   "248 €",
+   "1.100 €"
+  ],
+  [
+   9,
+   "septiembre: 9 €/día × 30",
+   "270 €",
+   "1.370 €"
+  ],
+  [
+   10,
+   "octubre: 10 €/día × 31",
+   "310 €",
+   "1.680 €"
+  ],
+  [
+   11,
+   "noviembre: 11 €/día × 30",
+   "330 €",
+   "2.010 €"
+  ],
+  [
+   12,
+   "diciembre: 12 €/día × 31",
+   "372 €",
+   "2.382 €"
+  ]
+ ],
+ "truco": "¿Mucho? Hazlo <b>a la mitad</b> (en enero, 0,50 € al día): 1.191 € en 2027. Truco: <b>una transferencia automática</b> cada lunes con lo de la semana.",
+ "anyo": 2027
+}
