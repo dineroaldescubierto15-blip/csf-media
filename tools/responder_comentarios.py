@@ -33,13 +33,32 @@ PUBLICAS = [  # todas avisan de «Solicitudes»: si no siguen la cuenta, el priv
     "Enviada 📩 Si no la ves en tus mensajes, está en «Solicitudes».",
     "En tus mensajes privados 📩 (revisa «Solicitudes»). ¿Qué reto te gustaría ver mañana?",
 ]
-def publica(cid):
-    return PUBLICAS[sum(map(ord, cid)) % len(PUBLICAS)]
+# Reels que no son retos (regalo en todos los Reels desde el 14-12-2026, petición de Pol): sin preguntas de retos.
+PUBLICAS_GEN = [
+    "¡Enviado! 📩 Mira tus mensajes privados (si no lo ves, en «Solicitudes»).",
+    "Ya lo tienes en privado 📩 Revisa «Solicitudes» de mensajes.",
+    "📩 Te ha llegado por privado: mira en «Solicitudes» de mensajes. ¿Qué tema te gustaría ver?",
+    "¡Hecho! En tus mensajes privados 📩 (si no aparece, en «Solicitudes»).",
+]
+def publica(cid, cfg=None):
+    lista = PUBLICAS if not cfg or cfg.get("reto") else PUBLICAS_GEN
+    return lista[sum(map(ord, cid)) % len(lista)]
 # Cierre de los mensajes privados: una pregunta para que respondan (conversación real; las respuestas las lee Pol)
 # y una invitación a seguir la cuenta, SIN condición (las normas de spam prohíben "síguenos para recibirla").
 CIERRE = ("\n\n¿Cuánto quieres ahorrar en 2027? Responde a este mensaje con tu cifra 👇\n"
           "Cada día sale un reto nuevo en @capital.sin.filtros, por si te interesa seguir la cuenta.\n"
           "Contenido informativo, no es asesoramiento financiero.")
+CIERRE_GEN = ("\n\n¿Te ha servido? Responde a este mensaje con tu duda y la miramos 👇\n"
+              "Cada día explicamos finanzas sin humo en @capital.sin.filtros, por si te interesa seguir la cuenta.\n"
+              "Contenido informativo, no es asesoramiento financiero.")
+
+def titulo(cfg):
+    """Lo que se regala: "regalo" en claves.json (p. ej. "tu calculadora de alquiler o compra") o la plantilla del reto."""
+    return cfg.get("regalo") or f"tu plantilla del {cfg['reto']}"
+
+def cierre(cfg):
+    return "\n\n" + cfg["cierre"] + "\nContenido informativo, no es asesoramiento financiero." if cfg.get("cierre") else \
+        (CIERRE if cfg.get("reto") else CIERRE_GEN)
 
 def call(method, path, params, tok):
     params = dict(params, access_token=tok)
@@ -107,14 +126,13 @@ def imagen(cfg):
 def mensaje_web(cfg):
     # Las dos versiones en el MISMO mensaje (petición de Pol, 13-12-2026): solo se puede enviar uno por comentario.
     est = f"\n\n🖨️ Versión para imprimir o guardar en el móvil:\n{imagen(cfg)}" if cfg.get("recurso") else ""
-    return (f"¡Aquí tienes tu plantilla del {cfg['reto']}! 📩\n\n"
-            f"📱 Interactiva (marca tu progreso y ve cuánto llevas; se guarda en tu móvil):\n{cfg['web']}"
-            f"{est}" + CIERRE)
+    desc = cfg.get("web_desc") or "Interactiva (marca tu progreso y ve cuánto llevas; se guarda en tu móvil)"
+    return (f"¡Aquí tienes {titulo(cfg)}! 📩\n\n📱 {desc}:\n{cfg['web']}{est}" + cierre(cfg))
 
 def mensaje(cfg):
     url = imagen(cfg)  # PNG: GitHub sirve los PDF como descarga y no se abren en Instagram (prueba de Pol, 09-12-2026)
-    return (f"¡Aquí tienes la plantilla del {cfg['reto']}! 📩\n{url}\n\n"
-            "Imprímela y marca cada casilla al ahorrar." + CIERRE)
+    uso = cfg.get("uso") or "Imprímela y marca cada casilla al ahorrar."
+    return f"¡Aquí tienes {titulo(cfg)}! 📩\n{url}\n\n{uso}" + cierre(cfg)
 
 def main():
     tok = os.environ.get("IG_TOKEN", "").strip()
@@ -192,13 +210,13 @@ def main():
                 try:
                     if cfg_c.get("web"):  # plantilla interactiva (GitHub Pages): un texto con el enlace
                         call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje_web(cfg_c)}}, tok)
-                        call("POST", f"{c['id']}/replies", {"message": publica(c["id"])}, tok)
+                        call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
                         total["enviados"] += 1; n["enviados"] += 1
                         continue
                     # Texto con el enlace a la plantilla. NO se intenta la imagen: la respuesta privada solo admite UN
                     # mensaje por comentario y una imagen rechazada (13-12-2026, subcode 1545121) lo gasta sin entregar nada.
                     call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg_c)}}, tok)
-                    call("POST", f"{c['id']}/replies", {"message": publica(c["id"])}, tok)
+                    call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
                     total["enviados"] += 1; n["enviados"] += 1
                 except RuntimeError as e:
                     errores.append(f"{slug}: responder: {e}"); total["errores"] += 1

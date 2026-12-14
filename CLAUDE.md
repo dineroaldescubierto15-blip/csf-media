@@ -78,6 +78,11 @@ Lo esencial está resumido abajo; si dudas, léelo.
   con **plantilla doble en tema claro**: página interactiva en `docs/plantillas/<reto>.html` (copia la estructura de
   `calendario.html`: progreso guardado, copia en el enlace, aviso de navegador de Instagram) + imagen para imprimir con
   `tools/tabla_reto.py docs/retos/<reto>.json`; en `respuestas/claves.json`, `web` y `recurso`. Ver `docs/retos.md`.
+- **UN REGALO EN CADA REEL (14-12-2026, petición de Pol; `docs/regalos.md`)**: el calendario (csf-94) prometió una plantilla
+  y pasó de 200 comentarios y 10.000 visualizaciones. Todos los Reels, no solo los retos, prometen al principio (escena 1-2,
+  texto y voz) un regalo útil del tema (calculadora interactiva, checklist, plantilla) y lo pagan en el cierre: "Comenta
+  PALABRA y te lo envío gratis". Palabra única por Reel en `respuestas/claves.json` (`palabra`, `regalo`, `web`/`recurso`,
+  `web_desc`); la respuesta por privado es automática. Prueba el regalo antes de enviar el Reel.
 - Crecimiento (cuenta nueva, ver `docs/crecimiento.md`): primera línea del caption con la palabra clave que se busca
   (Euríbor, IRPF, fondo de emergencia…); gancho del Reel en texto en pantalla y voz en el primer segundo; alterna CTA
   y usa "Envíaselo a quien…" cuando el tema se preste; usa series reconocibles ("Mito o realidad", "Tu primer sueldo",

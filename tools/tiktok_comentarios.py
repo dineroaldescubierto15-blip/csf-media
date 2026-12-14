@@ -73,6 +73,8 @@ def main():
                     continue
                 tot["con_palabra"] += 1
                 msg = RESPUESTAS[sum(map(ord, cid)) % len(RESPUESTAS)].format(p=cfg["palabra"])
+                if not cfg.get("reto"):  # regalo que no es plantilla de reto (14-12-2026)
+                    msg = msg.replace("Te la mandamos", "Te lo mandamos").replace("La plantilla se envía", "El regalo se envía").replace("mandarla", "mandarlo").replace("te llega sola", "te llega solo").replace("te enviamos la plantilla", "te lo enviamos").replace("la plantilla", "el regalo").replace("la recibes", "lo recibes")
                 if probar:
                     print(f"{slug}: respondería a {cid}: {msg}"); continue
                 rr = requests.post(f"{API}/inbox/comments/{pid}", headers=h, timeout=60,
