@@ -66,6 +66,10 @@ Siguiente número libre: **11**. Los números no tienen que salir en orden estri
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
+- **SIGUIENTE (pedido por una seguidora, 14-12-2026: "¿alguna para guardar todos los meses 600 €?")**: reto de ahorro
+  mensual a tu medida: "600 € al mes son 7.200 € en 2027" (a la mitad, 300 € → 3.600 €). Plantilla ya hecha:
+  `docs/plantillas/mensual.html` (eliges la cantidad, 12 meses para marcar, por semana y por día). Falta la imagen
+  para imprimir y el Reel (palabra propuesta: MENSUAL). Gancho: la pregunta real de una seguidora, sin datos personales.
 - Reto de las monedas de 2 € (cada moneda de 2 € que te den, a la hucha) · Reto de los 30 días sin compras impulsivas
   (regla de las 72 h) · Reto de la semana sin gastar (1 por mes) ·
   Reto de las suscripciones (darse de baja
