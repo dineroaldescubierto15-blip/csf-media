@@ -24,6 +24,9 @@ comentando una palabra.
 8. Bitcoin y productos: el regalo explica o protege (checklist de seguridad, calculadora de comisiones), **nunca**
    recomienda comprar nada.
 
+**Reutilizar (Pol, 14-12-2026)**: si dos Reels tratan el mismo tema, se puede reutilizar un regalo ya hecho siempre que
+aporte valor y sea interesante para ese Reel (misma `web`/`recurso` en claves.json, con su propia palabra).
+
 ## Banco de regalos por pilar (ideas; reutiliza los que ya existan)
 | Pilar | Regalo |
 |---|---|
