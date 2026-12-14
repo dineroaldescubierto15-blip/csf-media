@@ -51,6 +51,18 @@ CIERRE = ("\n\nCada día sacamos un reto de ahorro nuevo con su plantilla gratis
 # Estilo A elegido por Pol (14-12-2026): invitación a seguir con un motivo, sin condición (las normas de spam prohíben
 # "síguenos para recibirla"), y una pregunta para que respondan.
 
+CIERRE_GEN = ("\n\nCada día sacamos un vídeo nuevo con un regalo gratis como este. Si nos sigues, no te pierdes ninguno 😉\n"
+              "¿Te ha servido? Responde a este mensaje con tu duda y la miramos 👇\n"
+              "Contenido informativo, no es asesoramiento financiero.")
+
+def titulo(cfg):
+    """Lo que se regala: "regalo" en claves.json (p. ej. "tu calculadora de alquiler o compra") o la plantilla del reto."""
+    return cfg.get("regalo") or f"tu plantilla del {cfg['reto']}"
+
+def cierre(cfg):
+    return "\n\n" + cfg["cierre"] + "\nContenido informativo, no es asesoramiento financiero." if cfg.get("cierre") else \
+        (CIERRE if cfg.get("reto") else CIERRE_GEN)
+
 def call(method, path, params, tok):
     params = dict(params, access_token=tok)
     data = None
