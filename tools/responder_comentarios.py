@@ -168,7 +168,8 @@ def main():
     print(f"API: {BASE.split('/')[2]}")
     desde = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)
     caps = slug_por_caption(set(claves["reels"]))
-    media, url, params = [], f"{me_id}/media", {"fields": "id,caption,timestamp,media_product_type", "limit": 50}
+    ncom = {}  # comments_count de Instagram por Reel (diagnóstico, 15-12-2026)
+    media, url, params = [], f"{me_id}/media", {"fields": "id,caption,timestamp,media_product_type,comments_count", "limit": 50}
     while True:
         d = call("GET", url, params, tok)
         stop = False
@@ -178,6 +179,7 @@ def main():
             slug = caps.get(caption_key(m.get("caption")))
             if slug in claves["reels"]:
                 media.append((slug, m["id"]))
+                ncom[m["id"]] = m.get("comments_count")
         nxt = d.get("paging", {}).get("cursors", {}).get("after")
         if stop or not nxt or not d.get("paging", {}).get("next"):
             break
@@ -186,7 +188,7 @@ def main():
     errores = []
     for slug, mid in media:
         cfg = claves["reels"][slug]
-        n = {"con_palabra": 0, "enviados": 0}
+        n = {"con_palabra": 0, "enviados": 0, "api": 0, "propios": 0, "antiguos": 0}
         after = None
         while True:
             p = {"fields": "id,text,timestamp,from{id},replies{from{id}}", "limit": 50}
@@ -196,10 +198,12 @@ def main():
             except RuntimeError as e:
                 errores.append(f"{slug}: leer comentarios: {e}"); total["errores"] += 1; break
             for c in d.get("data", []):
-                total["vistos"] += 1
+                total["vistos"] += 1; n["api"] += 1
                 if (c.get("from") or {}).get("id") == me_id:
+                    n["propios"] += 1
                     continue
                 if datetime.datetime.strptime(c["timestamp"], "%Y-%m-%dT%H:%M:%S%z") < desde:
+                    n["antiguos"] += 1
                     continue
                 cfg_c = cfg
                 prueba = next((k for k in claves.get("pruebas", {}) if contiene(c.get("text"), k)), None)
@@ -239,7 +243,8 @@ def main():
             after = d.get("paging", {}).get("cursors", {}).get("after")
             if not after or not d.get("paging", {}).get("next"):
                 break
-        print(f"{slug}: palabra {cfg['palabra']}: {n['con_palabra']} comentarios con palabra, {n['enviados']} plantillas enviadas")
+        print(f"{slug}: palabra {cfg['palabra']}: {n['con_palabra']} comentarios con palabra, {n['enviados']} plantillas enviadas"
+              f" (Instagram cuenta {ncom.get(mid)}; la API devuelve {n['api']} de primer nivel: {n['propios']} propios, {n['antiguos']} antiguos)")
     print(("PRUEBA (no se envía nada): " if probar else "") + ", ".join(f"{k} {v}" for k, v in total.items()))
     for e in errores[:10]:
         print("ERROR:", e)
