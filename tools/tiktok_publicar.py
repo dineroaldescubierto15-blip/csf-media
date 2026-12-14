@@ -98,11 +98,40 @@ def publicar(carpeta, texto, cuenta):
     return (zernio("POST", "/posts", json=body).get("post") or {}).get("_id", "ok")
 
 
+def sondear_comentarios():
+    """¿Deja Zernio leer y responder comentarios de TikTok? (14-12-2026). Solo imprime códigos y nombres de campos."""
+    h = {"Authorization": f"Bearer {os.environ['ZERNIO_API_KEY']}"}
+    for url in ("https://zernio.com/api/v1/openapi.json", "https://zernio.com/openapi.json", "https://zernio.com/api/openapi.json",
+                "https://docs.zernio.com/openapi.json", "https://zernio.com/llms.txt", "https://docs.zernio.com/llms.txt",
+                "https://docs.zernio.com/llms-full.txt"):
+        try:
+            r = requests.get(url, headers=h, timeout=30)
+            print("DOC", url, r.status_code, len(r.text))
+            if r.ok:
+                for l in r.text.splitlines():
+                    if re.search(r"comment|inbox", l, re.I):
+                        print("   ", l.strip()[:220])
+        except Exception as e:
+            print("DOC", url, "error", type(e).__name__)
+    cuenta = cuenta_tiktok()
+    pid = next(iter(json.loads(ESTADO.read_text()).get("publicados", {}).values()), {}).get("zernio_id", "x")
+    for path in ("/inbox/comments", f"/inbox/comments?accountId={cuenta}", "/comments", f"/comments?accountId={cuenta}",
+                 f"/posts/{pid}/comments", f"/posts/{pid}", f"/inbox/comments/{pid}", f"/accounts/{cuenta}/comments", "/inbox"):
+        r = requests.get(API + path.replace(cuenta, cuenta), headers=h, timeout=30)
+        try:
+            j = r.json(); forma = list(j.keys())[:10] if isinstance(j, dict) else f"lista {len(j)}"
+        except Exception:
+            forma = r.text[:80]
+        msg = j.get("error") or j.get("message") if isinstance(j, dict) and not r.ok else ""
+        print("API", path.replace(cuenta, "<cuenta>").replace(pid, "<post>"), r.status_code, forma, str(msg)[:160])
+
+
 def main():
     probar = "--probar" in sys.argv
     if "--cuentas" in sys.argv:
         for a in zernio("GET", "/accounts").get("accounts", []):
             print(a.get("platform"), a.get("_id"), a.get("username") or a.get("displayName"))
+        sondear_comentarios()
         return
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {"publicados": {}}
     hechos = estado.setdefault("publicados", {})
