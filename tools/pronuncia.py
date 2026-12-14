@@ -115,8 +115,30 @@ def main():
     from faster_whisper import WhisperModel
     guion = " ".join(sc.get("voz", "") for sc in spec["scenes"] if sc.get("voz"))
     wm = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
-    segs, _ = wm.transcribe(x, language="es", beam_size=5, word_timestamps=True, vad_filter=False,
-                            initial_prompt=None, condition_on_previous_text=False)
+    def transcribe(vad):
+        segs, _ = wm.transcribe(x, language="es", beam_size=5, word_timestamps=True, vad_filter=vad,
+                                condition_on_previous_text=False)
+        return list(segs)
+    class W:  # palabra con marcas de tiempo (para el plan B)
+        def __init__(self, word, start, end): self.word, self.start, self.end = word, start, end
+    class S:
+        def __init__(self, words): self.words = words
+    try:
+        segs = transcribe(False)
+    except IndexError:
+        # Fallo conocido de faster-whisper (find_alignment con un trozo de 0 fotogramas): frase a frase y, si una
+        # frase también falla, sus palabras repartidas por letras dentro del tiempo de la frase.
+        base, _ = wm.transcribe(x, language="es", beam_size=5, condition_on_previous_text=False)
+        segs = []
+        for sg in list(base):
+            a, b = sg.start, sg.end
+            try:
+                sub, _ = wm.transcribe(x[int(a * SR):int(b * SR) + SR // 10], language="es", beam_size=5,
+                                       word_timestamps=True, condition_on_previous_text=False)
+                segs.append(S([W(w.word, a + w.start, a + w.end) for s2 in sub for w in s2.words]))
+            except IndexError:
+                ws = sg.text.split(); tot = sum(len(w) for w in ws) or 1; acc = 0
+                segs.append(S([W(w, a + (b - a) * acc / tot, a + (b - a) * (acc := acc + len(w)) / tot) for w in ws]))
     crudas = [[w.word.strip(), w.start, w.end] for s in segs for w in s.words]
     j = []   # Whisper parte las cifras ("5." + "300", "178." + "000"): se juntan
     for w in crudas:
@@ -184,6 +206,8 @@ def main():
         flags = []
         if oido[i] != w and norm(oido[i] or "").replace("-", "") != k:
             flags.append(f"PALABRA: oído «{oido[i]}»")
+        elif oido[i] and oido[i].lower() != w.lower() and norm(oido[i]) == norm(w) and not w.isupper():
+            flags.append(f"TÓNICA: Whisper escribe «{oido[i]}»")   # p. ej. "Daní": la oye con el acento en otra sílaba
         if len(esp) >= 3 and per > 0.5:
             flags.append(f"SONIDOS: /{esp}/ → /{rec}/ ({per:.0%})")
         n, ton = silabas(p)
