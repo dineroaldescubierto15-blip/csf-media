@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Cuenta atrás del halving · Capital Sin Filtros</title>
+<meta name="description" content="Cuánto falta para el próximo halving de bitcoin: bloques, días y fecha estimada, con la historia de la recompensa. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E7E7E3;--fg:#111110;--gold:#F4C542;--muted:#6B6B66;--card:#111110;--cfg:#F5F5F2;--cmuted:#A3A39E;--line:#2A2A28}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--card);color:var(--gold);font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);color:var(--cfg);border-radius:16px;padding:20px;margin-top:18px}
+.card h2{font-size:14px;color:var(--cmuted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.big{font-weight:900;font-size:clamp(46px,14vw,64px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.big small{font-size:.4em;color:var(--cfg);letter-spacing:0;margin-left:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.k{background:#1E1E1C;border-radius:12px;padding:12px}
+.k b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.k span{font-size:12px;color:var(--cmuted)}
+.bar{height:12px;background:#2A2A28;border-radius:7px;overflow:hidden;margin-top:16px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .6s}
+.prog{font-size:13px;color:var(--cmuted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px;text-align:left}
+th{font-size:12px;color:var(--cmuted);font-weight:700}
+td.n{text-align:right;font-weight:800}
+tr.now td{color:var(--gold)}
+tr.next td{color:var(--cmuted);font-style:italic}
+ul{margin:4px 0 0 18px;color:var(--cfg);font-size:15px;line-height:1.55}
+.note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.5}
+.src{font-size:12px;color:var(--cmuted);margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">CAPITAL SIN FILTROS · REGALO</span>
+  <h1>Cuenta atrás del próximo halving</h1>
+  <p class="sub">Cada 210.000 bloques, la recompensa por bloque de bitcoin se parte por la mitad. El próximo, en el bloque 1.050.000: de 3,125 a 1,5625 BTC.</p>
+
+  <section class="card">
+    <h2>Faltan</h2>
+    <div class="big" id="dias">…<small>días</small></div>
+    <div class="grid">
+      <div class="k"><b id="bloques">…</b><span>bloques</span></div>
+      <div class="k"><b id="fecha">…</b><span>fecha estimada</span></div>
+      <div class="k"><b id="altura">…</b><span>bloque actual</span></div>
+      <div class="k"><b id="oferta">…</b><span>bitcoins ya creados</span></div>
+    </div>
+    <div class="bar"><i id="barra"></i></div>
+    <div class="prog" id="prog">Camino desde el último halving (bloque 840.000)</div>
+    <div class="src" id="fuente">Calculando…</div>
+  </section>
+
+  <section class="card">
+    <h2>La recompensa, por etapas</h2>
+    <table>
+      <tr><th>Halving</th><th>Bloque</th><th>Fecha</th><th style="text-align:right">BTC por bloque</th></tr>
+      <tr><td>Inicio</td><td>0</td><td>03/01/2009</td><td class="n">50</td></tr>
+      <tr><td>1.º</td><td>210.000</td><td>28/11/2012</td><td class="n">25</td></tr>
+      <tr><td>2.º</td><td>420.000</td><td>09/07/2016</td><td class="n">12,5</td></tr>
+      <tr><td>3.º</td><td>630.000</td><td>11/05/2020</td><td class="n">6,25</td></tr>
+      <tr class="now"><td>4.º</td><td>840.000</td><td>20/04/2024</td><td class="n">3,125</td></tr>
+      <tr class="next"><td>5.º</td><td>1.050.000</td><td id="f5">~2028</td><td class="n">1,5625</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Lo que conviene saber</h2>
+    <ul>
+      <li>Nadie lo decide: está en el código de bitcoin desde 2009.</li>
+      <li>El máximo es 21 millones. Los últimos se crearán hacia el año 2140.</li>
+      <li>Que salgan menos bitcoins nuevos no garantiza que suba el precio: en el pasado ha habido subidas y caídas fuertes después de cada halving.</li>
+      <li>Si tienes cripto en un monedero propio, guarda la frase de recuperación en papel y en dos sitios. Nunca en una captura.</li>
+    </ul>
+  </section>
+
+  <p class="note">Bloques a ~10 minutos de media: la fecha es una estimación y puede moverse unas semanas. Altura del bloque en directo de mempool.space cuando está disponible; si no, estimada. Contenido informativo, no es asesoramiento financiero ni una recomendación de compra. @capital.sin.filtros</p>
+</main>
+<script>
+(function(){
+  const OBJ=1050000, ULT=840000, T_ULT=Date.UTC(2024,3,20,0,9), MIN=10;
+  const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  function oferta(h){ // BTC creados hasta la altura h
+    let s=0,r=50,b=0; while(b<h){const fin=Math.min(h,(Math.floor(b/210000)+1)*210000); s+=(fin-b)*r; b=fin; r/=2;} return s; }
+  function pinta(h,live){
+    const faltan=Math.max(0,OBJ-h), ms=faltan*MIN*60000, f=new Date(Date.now()+ms);
+    const meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    document.getElementById("dias").innerHTML=fmt(ms/86400000)+" <small>días</small>";
+    document.getElementById("bloques").textContent=fmt(faltan);
+    document.getElementById("fecha").textContent=meses[f.getMonth()]+" "+f.getFullYear();
+    document.getElementById("f5").textContent="~"+meses[f.getMonth()].slice(0,3)+". "+f.getFullYear();
+    document.getElementById("altura").textContent=fmt(h);
+    const o=oferta(h); document.getElementById("oferta").textContent=(o/1e6).toFixed(2).replace(".",",")+" M";
+    const pc=Math.min(100,(h-ULT)/(OBJ-ULT)*100);
+    document.getElementById("barra").style.width=pc.toFixed(1)+"%";
+    document.getElementById("prog").textContent="Llevamos el "+pc.toFixed(1).replace(".",",")+" % del camino desde el último halving · "+(o/21e6*100).toFixed(1).replace(".",",")+" % de los 21 millones ya creados";
+    document.getElementById("fuente").textContent=live?"Bloque actual en directo (mempool.space).":"Bloque actual estimado (sin conexión con mempool.space).";
+  }
+  const est=ULT+Math.floor((Date.now()-T_ULT)/(MIN*60000));
+  pinta(est,false);
+  fetch("https://mempool.space/api/blocks/tip/height").then(r=>r.ok?r.text():Promise.reject()).then(t=>{const h=parseInt(t,10); if(h>ULT&&h<OBJ+100000) pinta(h,true);}).catch(()=>{});
+})();
+</script>
+</body>
+</html>

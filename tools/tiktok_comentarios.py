@@ -69,7 +69,7 @@ def main():
                 if not cid or cid in ya or "capital" in str(quien).lower() or c.get("isOwner") or c.get("fromMe"):
                     continue
                 texto = campo(c, "message", "text", "content") or ""
-                if not (cfg.get("todos") or contiene(texto, cfg["palabra"]) or contiene(texto, claves.get("comodin", "RETO"))):
+                if not (cfg.get("todos") or any(contiene(texto, w) for w in [cfg["palabra"], *cfg.get("alias", [])]) or contiene(texto, claves.get("comodin", "RETO"))):
                     continue
                 tot["con_palabra"] += 1
                 msg = RESPUESTAS[sum(map(ord, cid)) % len(RESPUESTAS)].format(p=cfg["palabra"])
