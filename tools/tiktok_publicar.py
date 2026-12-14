@@ -113,6 +113,13 @@ def main():
     # Del más antiguo al más nuevo y UNO por pasada (14-12-2026): si hay varios pendientes, salen en las franjas siguientes (14:00, 18:00, 20:30)
     # en lugar de todos de golpe.
     reels = sorted(reels_instagram(), key=lambda m: m["timestamp"])
+    if probar:   # qué ha salido en Instagram en las últimas 30 h y si se ha emparejado con su post.json
+        for m in reels:
+            t = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            if (ahora - t).total_seconds() < 30 * 3600:
+                c = idx.get(norm(m.get("caption")))
+                print("IG", m["timestamp"], c.name if c else "SIN post.json: " + (m.get("caption") or "")[:50].replace("\n", " "),
+                      "| TikTok: sí" if c and c.name in hechos else "")
     for m in reels:
         t = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
         carpeta = idx.get(norm(m.get("caption")))
