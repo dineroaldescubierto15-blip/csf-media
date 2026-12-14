@@ -187,6 +187,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
     Avisos (24-11-2026, decisión de Pol): el mismo escenario corre también a las 8:30, 12:30 y 18:30; si no hay
     nada aprobado avisa a Pol por Telegram ("d'aquí a 1 hora…") y, si en una franja no se publica, le dice que no
     se ha publicado nada y el motivo (sin aprobados, o error de Instagram). Coste: ~1 operación por pasada.
+    **Prioridad 3 = publicar ya** (14-12-2026): un reel aprobado con `prioridad` 3 sale en la siguiente pasada del
+    escenario, a cualquier hora (p. ej. al reactivarlo); úsalo solo cuando Pol pida publicar algo en cuanto esté.
     Nunca republica: busca solo registros sin `publicado_en`. El botón "Aprobar" de Telegram tampoco reaprueba un post
     ya publicado (responde "ya está publicado").
   - Series en partes ("Parte 1/3"…): `prioridad` 2 y `fecha` en orden de parte (la parte 1 la más antigua). Las partes
