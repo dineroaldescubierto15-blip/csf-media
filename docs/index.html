@@ -3,53 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capital Sin Filtros · Enlaces</title>
-<meta name="description" content="Finanzas explicadas de forma clara, directa y sin humo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#E7E7E3">
+<title>Capital Sin Filtros · Plantillas gratis y herramientas</title>
+<meta name="description" content="Plantillas y calculadoras gratis de ahorro, y las herramientas de finanzas que usamos, explicadas sin humo. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#CFCFCA;--dim:#6F6F6F;--card:#161616;--line:#2a2a2a}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
-       min-height:100vh;display:flex;justify-content:center;padding:48px 16px 40px}
-  main{width:100%;max-width:440px}
-  .logo{width:84px;height:84px;border-radius:50%;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;
-        font-weight:800;font-size:26px;color:var(--gold);margin:0 auto 18px;letter-spacing:.02em}
-  h1{text-align:center;font-size:24px;font-weight:800;letter-spacing:-.02em}
-  .tag{text-align:center;color:var(--muted);font-size:15px;line-height:1.5;margin:8px 0 28px}
-  .tag b{color:var(--gold);font-weight:600}
-  a.btn{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:16px;
-        padding:16px 18px;margin-bottom:12px;transition:border-color .15s}
-  a.btn:hover,a.btn:focus-visible{border-color:var(--gold);outline:none}
-  a.btn .t{font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-  a.btn .t span.arrow{color:var(--gold)}
-  a.btn .d{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:4px}
-  a.btn.main{border-color:var(--gold)}
-  .pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);
-        background:var(--gold);border-radius:999px;padding:3px 8px;margin-bottom:8px}
-  .sec{color:var(--dim);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:26px 0 10px}
-  .legal{color:var(--dim);font-size:12px;line-height:1.55;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+:root{--bg:#E7E7E3;--fg:#111110;--gold:#F4C542;--muted:#55554F;--card:#111110;--cfg:#F5F5F2;--cm:#A3A39E;--line:#2A2A28}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:26px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:560px}
+.logo{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--card);color:var(--gold);font:900 20px Inter}
+h1{font-weight:900;font-size:clamp(28px,8vw,38px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 6px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+nav{display:flex;gap:8px;overflow-x:auto;margin:18px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+nav a{flex:none;background:#fff;color:var(--fg);text-decoration:none;font:700 13px Inter;padding:8px 12px;border-radius:999px;border:1px solid #d6d6d0}
+section{margin-top:26px}
+h2{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.c{display:block;background:var(--card);color:var(--cfg);text-decoration:none;border-radius:16px;padding:16px 18px;margin-top:10px;box-shadow:0 10px 26px rgba(10,10,10,.16)}
+.c .t{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.c .t span:last-child{margin-left:auto;color:var(--gold)}
+.c p{color:var(--cm);font-size:14px;line-height:1.5;margin-top:6px}
+.c b{color:var(--gold)}
+.tag{display:inline-block;font:700 11px ui-monospace,monospace;letter-spacing:.04em;padding:3px 7px;border-radius:5px;background:#2A2A28;color:#CFCFCA;margin-top:8px}
+.tag.pub{background:var(--gold);color:#111110}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .c{margin-top:0;padding:14px}
+.grid .c .t{font-size:15px}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:26px}
 </style>
 </head>
 <body>
 <main>
-  <div class="logo" aria-hidden="true">CSF</div>
-  <h1>Capital Sin Filtros</h1>
-  <p class="tag">Finanzas explicadas de forma clara, directa y <b>sin humo</b>.<br>Ahorro, inversión, vivienda y deuda para tus primeros años con dinero.</p>
+<div class="logo">CSF</div>
+<h1>Capital Sin Filtros</h1>
+<p class="sub">Finanzas explicadas de forma clara, directa y sin humo. Aquí tienes todas las plantillas gratis de los vídeos y las herramientas que usamos, con sus condiciones.</p>
+<nav>
+ <a href="#regalos">🎁 Gratis</a><a href="#ahorro">💶 Ahorro</a><a href="#invertir">📈 Invertir</a><a href="#viajar">✈️ Viajar</a><a href="#oficial">🧾 Oficial</a><a href="#reels">🎬 Vídeos</a>
+</nav>
 
-  <a class="btn main" href="REF_LINK_MYINVESTOR" rel="sponsored noopener" target="_blank">
-    <span class="pill">Publicidad · enlace de afiliado</span>
-    <div class="t">Fondos indexados con MyInvestor <span class="arrow">→</span></div>
-    <div class="d">La plataforma que uso para invertir en fondos indexados (S&amp;P 500 desde el 0,05-0,06 % anual). Si te das de alta con este enlace, recibo una comisión.</div>
-  </a>
+<section id="regalos">
+ <h2>🎁 Plantillas y calculadoras gratis</h2>
+ <div class="grid">
+  <a class="c" href="plantillas/calendario.html"><div class="t">📅 Reto del calendario</div><p>5.738 € en 2027 (o la mitad)</p></a>
+  <a class="c" href="plantillas/mensual.html"><div class="t">🎯 Tu meta del año</div><p>Pon tu cantidad o tu meta: 600 €/mes, 10.000 €…</p></a>
+  <a class="c" href="plantillas/meses.html"><div class="t">🗓️ Reto de los meses</div><p>2.382 € mirando el mes</p></a>
+  <a class="c" href="plantillas/escalera.html"><div class="t">🪜 Reto de la escalera</div><p>Sube poco a poco</p></a>
+  <a class="c" href="plantillas/pagate.html"><div class="t">💸 Págate primero</div><p>Ahorra antes de gastar</p></a>
+  <a class="c" href="plantillas/redondeo.html"><div class="t">🪙 Reto del redondeo</div><p>Ahorra lo que sobra</p></a>
+  <a class="c" href="plantillas/halving.html"><div class="t">⏳ Cuenta atrás del halving</div><p>Bitcoin: días y bloques</p></a>
+ </div>
+</section>
 
-  <div class="sec">Contenido</div>
-  <a class="btn" href="https://www.instagram.com/capital.sin.filtros/reels/" rel="noopener" target="_blank">
-    <div class="t">Últimos Reels <span class="arrow">→</span></div>
-    <div class="d">Un tema de finanzas explicado en menos de un minuto.</div>
-  </a>
+<section id="ahorro">
+ <h2>💶 Dónde aparcar tus ahorros (cuentas remuneradas)</h2>
+ <a class="c" href="https://traderepublic.com/es-es" rel="noopener">
+  <div class="t">Trade Republic <span>→</span></div>
+  <p><b>4,07 % TAE</b> hasta 20.000 € para clientes nuevos (hasta el 01/03/2027); después y por encima, 2,53 % TAE. Hay que activar los intereses en la app. Banco alemán: depósitos cubiertos hasta 100.000 € por el fondo de garantía de Alemania.</p>
+  <span class="tag">La usamos · sin afiliación por ahora</span>
+ </a>
+ <a class="c" href="https://myinvestor.es" rel="noopener">
+  <div class="t">MyInvestor <span>→</span></div>
+  <p><b>2,50 % TAE</b> 6 meses hasta 70.000 € (cuentas nuevas); después 0,30 % TAE, o más si inviertes cada mes (300 € → 1,25 %; 600 € → 1,75 %; 900 € → 2,50 %). Banco español: FGD hasta 100.000 €.</p>
+  <span class="tag">La usamos · sin afiliación por ahora</span>
+ </a>
+</section>
 
-  <p class="legal">Contenido informativo, no es asesoramiento financiero ni una recomendación personalizada. Invertir conlleva riesgos: puedes perder parte del dinero invertido y las rentabilidades pasadas no garantizan las futuras. Consulta siempre las condiciones vigentes en la web de cada entidad.</p>
+<section id="invertir">
+ <h2>📈 Invertir a largo plazo (fondos indexados y ETF)</h2>
+ <a class="c" href="https://myinvestor.es" rel="noopener">
+  <div class="t">MyInvestor · fondos indexados <span>→</span></div>
+  <p>Fondos indexados de gestoras como Vanguard o Amundi con costes bajos, y traspasos entre fondos sin pagar impuestos hasta que vendes (fiscalidad española).</p>
+  <span class="tag">La usamos · sin afiliación por ahora</span>
+ </a>
+ <a class="c" href="https://traderepublic.com/es-es" rel="noopener">
+  <div class="t">Trade Republic · ETF y planes de inversión <span>→</span></div>
+  <p>Planes de inversión automáticos en ETF desde 1 € al mes. Ojo: los ETF no tienen la ventaja fiscal de los traspasos que tienen los fondos en España.</p>
+  <span class="tag">La usamos · sin afiliación por ahora</span>
+ </a>
+</section>
+
+<section id="viajar">
+ <h2>✈️ Viajar y pagar en otras monedas</h2>
+ <a class="c" href="https://www.revolut.com/es-ES/" rel="noopener">
+  <div class="t">Revolut <span>→</span></div>
+  <p>Cuenta y tarjeta para pagar y sacar dinero en otras divisas. El cambio sin comisión tiene un límite al mes según tu plan y cambia los fines de semana: revísalo antes de viajar. Banco lituano: depósitos cubiertos hasta 100.000 €.</p>
+  <span class="tag">La usamos · sin afiliación por ahora</span>
+ </a>
+</section>
+
+<section id="oficial">
+ <h2>🧾 Herramientas oficiales y gratuitas</h2>
+ <a class="c" href="https://clientebancario.bde.es" rel="noopener"><div class="t">Banco de España · Portal del Cliente Bancario <span>→</span></div><p>Simuladores de hipoteca y préstamos, y cómo reclamar a tu banco.</p></a>
+ <a class="c" href="https://www.cnmv.es/portal/inversor" rel="noopener"><div class="t">CNMV · Portal del Inversor <span>→</span></div><p>Comprueba si una entidad está autorizada antes de invertir y consulta las advertencias sobre chiringuitos.</p></a>
+ <a class="c" href="https://sede.agenciatributaria.gob.es" rel="noopener"><div class="t">Agencia Tributaria <span>→</span></div><p>Renta WEB y el simulador para saber qué te sale en la declaración.</p></a>
+</section>
+
+<section id="reels">
+ <h2>🎬 Los vídeos</h2>
+ <a class="c" href="https://www.instagram.com/capital.sin.filtros/reels/" rel="noopener"><div class="t">@capital.sin.filtros <span>→</span></div><p>Un tema de finanzas explicado en menos de un minuto, y un reto de ahorro nuevo con plantilla gratis cada día.</p></a>
+</section>
+
+<p class="note">Condiciones consultadas el 14/12/2026: cambian a menudo, compruébalas siempre en la web de cada entidad. Ninguna es "la mejor": depende de lo que necesites. Cuando un enlace sea de afiliado lo pondrá en la etiqueta (si lo usas, podemos recibir una comisión y a ti no te cuesta más). Invertir conlleva riesgos: puedes perder parte del dinero invertido y las rentabilidades pasadas no garantizan las futuras. Contenido informativo, no es asesoramiento financiero ni una recomendación personalizada.</p>
 </main>
 </body>
 </html>

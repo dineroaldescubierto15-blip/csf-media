@@ -45,14 +45,17 @@ def publica(cid, cfg=None):
     return lista[sum(map(ord, cid)) % len(lista)]
 # Cierre de los mensajes privados: una pregunta para que respondan (conversación real; las respuestas las lee Pol)
 # y una invitación a seguir la cuenta, SIN condición (las normas de spam prohíben "síguenos para recibirla").
+HUB = "https://dineroaldescubierto15-blip.github.io/csf-media/"  # página de la bio (14-12-2026)
 CIERRE = ("\n\nCada día sacamos un reto de ahorro nuevo con su plantilla gratis. Si nos sigues, no te pierdes ninguno 😉\n"
           "¿Cuánto quieres ahorrar en 2027? Responde a este mensaje con tu cifra 👇\n"
+          "🎁 Todas las plantillas gratis: " + HUB + "\n"
           "Contenido informativo, no es asesoramiento financiero.")
 # Estilo A elegido por Pol (14-12-2026): invitación a seguir con un motivo, sin condición (las normas de spam prohíben
 # "síguenos para recibirla"), y una pregunta para que respondan.
 
 CIERRE_GEN = ("\n\nCada día sacamos un vídeo nuevo con un regalo gratis como este. Si nos sigues, no te pierdes ninguno 😉\n"
               "¿Te ha servido? Responde a este mensaje con tu duda y la miramos 👇\n"
+              "🎁 Todas las plantillas gratis: " + HUB + "\n"
               "Contenido informativo, no es asesoramiento financiero.")
 
 def titulo(cfg):
@@ -60,7 +63,7 @@ def titulo(cfg):
     return cfg.get("regalo") or f"tu plantilla del {cfg['reto']}"
 
 def cierre(cfg):
-    return "\n\n" + cfg["cierre"] + "\nContenido informativo, no es asesoramiento financiero." if cfg.get("cierre") else \
+    return "\n\n" + cfg["cierre"] + "\n🎁 Todas las plantillas gratis: " + HUB + "\nContenido informativo, no es asesoramiento financiero." if cfg.get("cierre") else \
         (CIERRE if cfg.get("reto") else CIERRE_GEN)
 
 def call(method, path, params, tok):
