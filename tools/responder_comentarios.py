@@ -124,7 +124,11 @@ def contiene(texto, palabra):
     p, t = norm(palabra), norm(texto)
     if re.search(r"(?<!\w)" + re.escape(p) + r"(?!\w)", t):
         return True
-    return len(p) >= 8 and any(abs(len(w) - len(p)) <= 2 and distancia(w, p) <= 2 for w in re.findall(r"\w+", t))
+    ws = re.findall(r"\w+", t)
+    if len(p) >= 8:
+        return any(abs(len(w) - len(p)) <= 2 and distancia(w, p) <= 2 for w in ws)
+    # Palabras de 5-7 letras: 1 falta si el comentario es corto (≤ 3 palabras: casi seguro que pide la plantilla)
+    return 5 <= len(p) and len(ws) <= 3 and any(abs(len(w) - len(p)) <= 1 and distancia(w, p) <= 1 for w in ws)
 
 def imagen(cfg):
     return RAW + re.sub(r"\.pdf$", ".png", cfg["recurso"])
@@ -225,6 +229,12 @@ def main():
                     call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
                     total["enviados"] += 1; n["enviados"] += 1
                 except RuntimeError as e:
+                    if "2534025" in str(e):   # ya no admite privado: se contesta en público para no reintentarlo cada pasada
+                        try:
+                            call("POST", f"{c['id']}/replies", {"message": "📩 Te la enviamos por privado: mira en «Solicitudes» de mensajes. Si no te ha llegado, escríbenos por privado y te la pasamos."}, tok)
+                            print(f"{slug}: sin privado posible (2534025), contestado en público"); continue
+                        except RuntimeError:
+                            pass
                     errores.append(f"{slug}: responder: {e}"); total["errores"] += 1
             after = d.get("paging", {}).get("cursors", {}).get("after")
             if not after or not d.get("paging", {}).get("next"):
