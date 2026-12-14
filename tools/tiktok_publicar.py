@@ -3,7 +3,7 @@
 Mismo sistema que mustang-media (decisión de Pol, 13-12-2026). Sin trabajo manual:
   1. Lee los últimos Reels publicados en Instagram (API oficial, IG_TOKEN).
   2. Los empareja con su posts/<slug>/post.json por el caption.
-  3. Si salió hace < 26 h y aún no está en tiktok/publicados.json: sube posts/<slug>/reel.mp4 a Zernio y lo publica
+  3. Si salió hace < 72 h y aún no está en tiktok/publicados.json: sube posts/<slug>/reel.mp4 a Zernio y lo publica
      en el TikTok de la cuenta (público). Texto: posts/<slug>/tiktok.txt si existe; si no, sale del caption.
   4. Lo apunta en tiktok/publicados.json (el workflow lo guarda en el repo) para no repetirlo nunca.
 En los retos, el "Comenta PALABRA" solo funciona en Instagram: el texto de TikTok manda a Instagram a por la plantilla.
@@ -109,13 +109,13 @@ def main():
     idx = posts_por_caption()
     ahora = datetime.datetime.now(datetime.timezone.utc)
     cuenta = None
-    # Del más antiguo al más nuevo y UNO por pasada (14-12-2026): si hay varios pendientes, salen espaciados (~1 h)
+    # Del más antiguo al más nuevo y UNO por pasada (14-12-2026): si hay varios pendientes, salen en las franjas siguientes (14:00, 18:00, 20:30)
     # en lugar de todos de golpe.
     reels = sorted(reels_instagram(), key=lambda m: m["timestamp"])
     for m in reels:
         t = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
         carpeta = idx.get(norm(m.get("caption")))
-        if not carpeta or carpeta.name in hechos or (ahora - t).total_seconds() > 26 * 3600:
+        if not carpeta or carpeta.name in hechos or (ahora - t).total_seconds() > 72 * 3600:
             continue
         if not (carpeta / "reel.mp4").exists():
             print("Sin reel.mp4:", carpeta.name); continue
@@ -129,7 +129,7 @@ def main():
             hechos[carpeta.name] = {"instagram": m.get("permalink"), "zernio_id": pid, "fecha": ahora.isoformat()}
             print("Publicado en TikTok:", carpeta.name, pid)
             break
-        except Exception as e:  # se reintenta en la siguiente pasada (mientras tenga < 26 h)
+        except Exception as e:  # se reintenta en la siguiente pasada (mientras tenga < 72 h)
             print("ERROR:", carpeta.name, e)
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1) + "\n")
 

@@ -13,8 +13,8 @@ límite). Cada Reel que sale en Instagram se publica solo en TikTok, en público
    cuenta). Nunca en el repo ni en el chat.
 
 ## Lo automático
-- Workflow `tiktok-publicar.yml`, cada hora de 8 a 22 (Madrid): `tools/tiktok_publicar.py` mira los últimos Reels de
-  Instagram, los empareja con `posts/<slug>/post.json` y publica en TikTok los de < 26 h que no estén en
+- Workflow `tiktok-publicar.yml`, a las ~14:00, ~18:00 y ~20:30 (Madrid; franjas propias de TikTok, ver abajo): `tools/tiktok_publicar.py` mira los últimos Reels de
+  Instagram, los empareja con `posts/<slug>/post.json` y publica en TikTok UNO (el más antiguo) de < 72 h que no esté en
   `tiktok/publicados.json`.
 - Texto: `posts/<slug>/tiktok.txt` si existe (la tarea diaria puede escribirlo); si no, sale del caption (sin la línea
   📩, hasta 6 hashtags y el aviso legal). En los retos, "comenta PALABRA en Instagram" (la respuesta automática solo
@@ -28,3 +28,11 @@ cada ~9 min) contesta **en público** a los comentarios de los retos con la pala
 `"todos": true`) y los manda a Instagram a comentar la palabra, donde la plantilla llega sola. Vía Zernio
 (`/inbox/comments/{postId}`); contestados en `tiktok/comentarios.json`. Ojo: Zernio dice que algunas acciones de
 comentarios en TikTok solo van con cuentas conectadas por la app "TikTok for Business"; si responder da error, reconectar.
+
+## Horas de TikTok (14-12-2026, investigación para Pol)
+Los estudios no coinciden, pero en España apuntan a la tarde-noche: Metricool (3 M de publicaciones, ~85.000 cuentas)
+da las 20:00 casi todos los días (sábado 18:00); Sprout Social, de martes a jueves de 14 a 18 h; Buffer (7,1 M,
+global), las noches y el mediodía. TikTok aconseja publicar hasta 2 h antes del pico de actividad de tus seguidores
+(TikTok Studio → Espectadores, con ≥ 100 seguidores). Elegido: **~14:00, ~18:00 y ~20:30** (público 18-30 al salir de
+clase/trabajo y por la noche), distinto de Instagram (9:30/13:30/19:30). Con ≥ 100 seguidores y 2-3 semanas de datos,
+revisar con las horas de actividad de TikTok Studio. En horario de verano (UTC+2) el cron sale una hora más tarde: restar 1 a las horas UTC.

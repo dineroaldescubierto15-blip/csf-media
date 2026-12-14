@@ -1,10 +1,12 @@
 # Publica en TikTok (Zernio, plan gratuito) cada Reel que acaba de salir en Instagram. Mismo sistema que mustang-media.
-# Pasa cada hora entre las 8 y las 22 de Madrid (GitHub se retrasa a veces): solo actúa si hay un Reel nuevo.
+# Franjas propias de TikTok (14-12-2026, decisión tras la investigación de horarios; docs/tiktok.md): un vídeo a las
+# ~14:00, ~18:00 y ~20:30 de Madrid. El cron (UTC, horario de invierno) se lanza ~25 min antes porque GitHub se retrasa.
 name: Publicar en TikTok
 
 on:
   schedule:
-    - cron: "40 7-21 * * *"
+    - cron: "35 12,16 * * *"
+    - cron: "5 19 * * *"
   workflow_dispatch:
     inputs:
       probar:
