@@ -17,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = "https://zernio.com/api/v1"
 VER = "v22.0"
 ESTADO = ROOT / "tiktok" / "publicados.json"
+INICIO = datetime.datetime(2026, 12, 13, 12, 0, tzinfo=datetime.timezone.utc)  # TikTok conectado
 LEGAL = "Contenido informativo, no es asesoramiento financiero."
 
 
@@ -115,7 +116,9 @@ def main():
     for m in reels:
         t = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
         carpeta = idx.get(norm(m.get("caption")))
-        if not carpeta or carpeta.name in hechos or (ahora - t).total_seconds() > 72 * 3600:
+        # Solo lo que salió en Instagram desde que existe el TikTok (csf-94 en adelante): los anteriores colaban delante
+        # (14-12-2026 salió csf-74, del día 12, en lugar de csf-92)
+        if not carpeta or carpeta.name in hechos or (ahora - t).total_seconds() > 72 * 3600 or t < INICIO:
             continue
         if not (carpeta / "reel.mp4").exists():
             print("Sin reel.mp4:", carpeta.name); continue
