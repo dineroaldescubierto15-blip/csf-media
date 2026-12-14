@@ -16,7 +16,7 @@ on:
         default: "no"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: responder-comentarios
@@ -32,12 +32,33 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
         run: |
           if [ -z "$IG_TOKEN" ]; then echo "Falta el secreto IG_TOKEN"; exit 0; fi
-          if [ "${{ inputs.probar }}" = "si" ]; then python3 tools/responder_comentarios.py --probar; exit 0; fi
+          python3 -m pip install -q requests 2>/dev/null || true
+          if [ "${{ inputs.probar }}" = "si" ]; then
+            python3 tools/responder_comentarios.py --probar
+            [ -n "$ZERNIO_API_KEY" ] && python3 tools/tiktok_comentarios.py --probar --forma
+            exit 0
+          fi
           # 18 pasadas, una cada 3 minutos (~54 min; 13-12-2026: con 27 min quedaban huecos de 1 h por los retrasos del cron). Un fallo en una pasada no corta las siguientes.
           for i in $(seq 1 18); do
             echo "== Pasada $i ($(date -u +%H:%M) UTC)"
             python3 tools/responder_comentarios.py || echo "pasada $i con errores"
+            # TikTok (14-12-2026): respuesta pública que manda a Instagram, cada 3 pasadas (~9 min)
+            if [ -n "$ZERNIO_API_KEY" ] && [ $((i % 3)) -eq 1 ]; then
+              git fetch -q origin main && git checkout origin/main -- tiktok/publicados.json respuestas/claves.json 2>/dev/null || true
+              python3 tools/tiktok_comentarios.py || echo "TikTok: pasada $i con errores"
+            fi
             if [ "$i" -lt 18 ]; then sleep 180; fi
           done
+      - name: Guardar los comentarios de TikTok contestados
+        if: always()
+        run: |
+          [ -f tiktok/comentarios.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tiktok/comentarios.json
+          git diff --cached --quiet && exit 0
+          git commit -m "TikTok: comentarios contestados"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done

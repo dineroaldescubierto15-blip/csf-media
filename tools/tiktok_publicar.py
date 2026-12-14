@@ -98,37 +98,11 @@ def publicar(carpeta, texto, cuenta):
     return (zernio("POST", "/posts", json=body).get("post") or {}).get("_id", "ok")
 
 
-def sondear_comentarios():
-    """¿Deja Zernio leer y responder comentarios de TikTok? (14-12-2026). Solo imprime la API y la forma de los datos."""
-    h = {"Authorization": f"Bearer {os.environ['ZERNIO_API_KEY']}"}
-    spec = requests.get("https://zernio.com/openapi.json", timeout=60).json()
-    def props(sch):
-        if "$ref" in sch:
-            sch = spec["components"]["schemas"][sch["$ref"].split("/")[-1]]
-        return {k: (v.get("type"), (v.get("description") or "")[:90]) for k, v in sch.get("properties", {}).items()}
-    for path, ops in spec["paths"].items():
-        if "comment" not in path: continue
-        for m, op in ops.items():
-            if m not in ("get", "post", "put", "patch", "delete"): continue
-            print(f"OP {m.upper()} {path} :: {op.get('summary','')}")
-            print("   params:", [(q.get("name"), q.get("in"), q.get("required", False)) for q in op.get("parameters", [])])
-            body = op.get("requestBody", {}).get("content", {}).get("application/json", {}).get("schema")
-            if body: print("   body:", props(body))
-            d = (op.get("description") or "").replace("\n", " ")
-            if re.search(r"tiktok", d, re.I): print("   tiktok:", d[:400])
-    cuenta = cuenta_tiktok()
-    r = requests.get(API + "/inbox/comments", headers=h, params={"accountId": cuenta}, timeout=30).json()
-    print("LISTA", len(r.get("data", [])), r.get("meta"), r.get("pagination"))
-    for it in r.get("data", [])[:3]:
-        print("   item:", {k: (v if k in ("platform", "commentCount", "postId", "id", "_id", "platformPostId", "accountId") else type(v).__name__) for k, v in it.items()})
-
-
 def main():
     probar = "--probar" in sys.argv
     if "--cuentas" in sys.argv:
         for a in zernio("GET", "/accounts").get("accounts", []):
             print(a.get("platform"), a.get("_id"), a.get("username") or a.get("displayName"))
-        sondear_comentarios()
         return
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {"publicados": {}}
     hechos = estado.setdefault("publicados", {})

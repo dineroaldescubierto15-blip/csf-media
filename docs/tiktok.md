@@ -21,3 +21,10 @@ límite). Cada Reel que sale en Instagram se publica solo en TikTok, en público
   existe en Instagram).
 - Varias cuentas de TikTok en el mismo Zernio: elige la que contiene "capital" (o el secreto/variable ZERNIO_TIKTOK_ID).
 - Prueba sin publicar: lanzar el workflow con `probar = si`; ver cuentas conectadas: `cuentas = si`.
+
+## Comentarios en TikTok (14-12-2026, petición de Pol)
+TikTok no deja enviar privados por API. `tools/tiktok_comentarios.py` (dentro del workflow `responder-comentarios.yml`,
+cada ~9 min) contesta **en público** a los comentarios de los retos con la palabra (o a todos si el Reel tiene
+`"todos": true`) y los manda a Instagram a comentar la palabra, donde la plantilla llega sola. Vía Zernio
+(`/inbox/comments/{postId}`); contestados en `tiktok/comentarios.json`. Ojo: Zernio dice que algunas acciones de
+comentarios en TikTok solo van con cuentas conectadas por la app "TikTok for Business"; si responder da error, reconectar.
