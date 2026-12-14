@@ -95,6 +95,8 @@ p.sub,.src{color:#4A4A47}
  <label for="cant">¿Cuánto ahorras al mes?</label>
  <div class="inp"><input id="cant" type="number" inputmode="decimal" min="1" step="1" value="600"><span>€ / mes</span></div>
  <div class="pre"><button data-v="100">100 €</button><button data-v="300">300 €</button><button data-v="600">600 €</button><button data-v="1000">1.000 €</button></div>
+ <label for="metaA" style="margin-top:14px">…o pon tu meta del año</label>
+ <div class="inp"><input id="metaA" type="number" inputmode="decimal" min="1" step="1" placeholder="10000"><span>€ en 2027</span></div>
  <div class="kpis"><div><b id="anual">7.200 €</b><span>en 2027</span></div><div><b id="sem">138 €</b><span>por semana</span></div><div><b id="dia">20 €</b><span>por día</span></div></div>
  <div class="res"><div class="big" id="ahorrado">0 €</div><small>ahorrado de <b id="meta">7.200 €</b></small></div>
  <div class="bar"><i id="barra"></i></div>
@@ -108,18 +110,24 @@ p.sub,.src{color:#4A4A47}
  <p id="copiado" hidden style="color:#F4C542;font-size:13px;margin-top:8px">Copiado. Pégalo en tus notas o envíatelo por mensaje.</p>
 </div>
 <div class="truco"><b>Truco:</b> programa una transferencia automática a una cuenta aparte el mismo día que cobras. Lo que no ves, no lo gastas. Si un mes no llegas, aparta lo que puedas y sigue: lo importante es no abandonar.</div>
-<p class="src">Cálculo propio: cantidad mensual × 12 (por semana: × 12 ÷ 52; por día: × 12 ÷ 365). Es ahorro, no inversión: no da rentabilidad.
+<p class="src">Cálculo propio: cantidad mensual × 12, o meta ÷ 12 (diciembre ajusta los céntimos); por semana ÷ 52, por día ÷ 365. Es ahorro, no inversión: no da rentabilidad.
 Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
 </main>
 <script>
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const K="csf-mensual-2027";
-let st={cant:600,hechos:{}};
+let st={cant:600,meta:0,hechos:{}};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
 // Copia en el enlace: #p=<cantidad>.<12 bits en hexadecimal>; si trae progreso, se une al del móvil
-const mh=location.hash.match(/p=(\d+(?:\.\d+)?)-([0-9a-f]+)/);
-if(mh){st.cant=parseFloat(mh[1])||st.cant;const b=parseInt(mh[2],16);for(let i=0;i<12;i++)if(b>>i&1)st.hechos[i]=1}
-const cod=()=>{let b=0;for(let i=0;i<12;i++)if(st.hechos[i])b|=1<<i;return st.cant+"-"+b.toString(16)};
+// ?meta=10000 en el enlace: meta anual (petición de un seguidor, 14-12-2026)
+const qm=new URLSearchParams(location.search).get("meta");
+const mh=location.hash.match(/p=(m?)(\d+(?:\.\d+)?)-([0-9a-f]+)/);
+if(mh){const v=parseFloat(mh[2]);if(mh[1]){st.meta=v;st.cant=Math.floor(v/12*100)/100}else{st.cant=v||st.cant;st.meta=0}
+ const b=parseInt(mh[3],16);for(let i=0;i<12;i++)if(b>>i&1)st.hechos[i]=1}
+else if(qm&&parseFloat(qm)>0&&!localStorage.getItem(K)){st.meta=parseFloat(qm);st.cant=Math.floor(st.meta/12*100)/100}
+const cod=()=>{let b=0;for(let i=0;i<12;i++)if(st.hechos[i])b|=1<<i;return (st.meta?"m"+st.meta:st.cant)+"-"+b.toString(16)};
+const cuota=i=>st.meta?(i===11?Math.round((st.meta-Math.floor(st.meta/12*100)/100*11)*100)/100:Math.floor(st.meta/12*100)/100):st.cant;
+const total=()=>st.meta||st.cant*12;
 const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
  try{history.replaceState(null,"",location.pathname+location.search+"#p="+cod())}catch(e){}};
 guardar();
@@ -136,27 +144,30 @@ document.getElementById("copiar").onclick=async()=>{guardar();const u=location.h
 const f=n=>{const r=Math.round(n*100)/100;const [e,c]=r.toFixed(r%1?2:0).split(".");return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(c?","+c:"")+" €"};
 const inp=document.getElementById("cant");
 function pintar(){
- const q=st.cant;inp.value=q;
- document.querySelectorAll(".pre button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===q));
- document.getElementById("anual").textContent=f(q*12);
- document.getElementById("meta").textContent=f(q*12);
- document.getElementById("sem").textContent=f(Math.round(q*12/52));
- document.getElementById("dia").textContent=f(Math.round(q*12/365*10)/10);
+ const q=st.cant;if(document.activeElement!==inp)inp.value=q;
+ const mA=document.getElementById("metaA");if(document.activeElement!==mA)mA.value=st.meta||"";
+ document.querySelectorAll(".pre button").forEach(b=>b.setAttribute("aria-pressed",!st.meta&&+b.dataset.v===q));
+ const T=total();
+ document.getElementById("anual").textContent=f(T);
+ document.getElementById("meta").textContent=f(T);
+ document.getElementById("sem").textContent=f(Math.round(T/52));
+ document.getElementById("dia").textContent=f(Math.round(T/365*10)/10);
  let acum=0,ah=0,n=0,h="";
- MESES.forEach((m,i)=>{acum+=q;const ok=!!st.hechos[i];if(ok){ah+=q;n++}
-  h+=`<label class="mes ${ok?"done":""}"><input type="checkbox" data-i="${i}" ${ok?"checked":""}><span class="m">${m}</span><span class="q">${f(q)}</span><span class="a">${f(acum)}</span></label>`});
+ MESES.forEach((m,i)=>{const c=cuota(i);acum+=c;const ok=!!st.hechos[i];if(ok){ah+=c;n++}
+  h+=`<label class="mes ${ok?"done":""}"><input type="checkbox" data-i="${i}" ${ok?"checked":""}><span class="m">${m}</span><span class="q">${f(c)}</span><span class="a">${f(acum)}</span></label>`});
  document.getElementById("lista").innerHTML=h;
  document.getElementById("ahorrado").textContent=f(ah);
  document.getElementById("nm").textContent=n;
- document.getElementById("barra").style.width=(n/12*100)+"%";
+ document.getElementById("barra").style.width=(ah/T*100)+"%";
  const hoy=new Date();
- document.getElementById("hoy").innerHTML=hoy.getFullYear()===2027?"este mes apartas <b>"+f(q)+"</b>":"empiezas en <b>enero</b>";
+ document.getElementById("hoy").innerHTML=hoy.getFullYear()===2027?"este mes apartas <b>"+f(cuota(hoy.getMonth()))+"</b>":"empiezas en <b>enero</b>";
 }
 document.addEventListener("change",e=>{const i=e.target.dataset.i;if(i===undefined)return;
  if(e.target.checked)st.hechos[i]=1;else delete st.hechos[i];guardar();pintar()});
-inp.addEventListener("input",()=>{const v=parseFloat(inp.value);if(v>0){st.cant=Math.round(v*100)/100;guardar();
+document.getElementById("metaA").addEventListener("input",e=>{const v=parseFloat(e.target.value);if(v>0){st.meta=Math.round(v*100)/100;st.cant=Math.floor(st.meta/12*100)/100;guardar();pintar()}});
+inp.addEventListener("input",()=>{const v=parseFloat(inp.value);if(v>0){st.cant=Math.round(v*100)/100;st.meta=0;guardar();
  const pos=inp.selectionStart;pintar();try{inp.setSelectionRange(pos,pos)}catch(e){}}});
-document.querySelectorAll(".pre button").forEach(b=>b.onclick=()=>{st.cant=+b.dataset.v;guardar();pintar()});
+document.querySelectorAll(".pre button").forEach(b=>b.onclick=()=>{st.cant=+b.dataset.v;st.meta=0;guardar();pintar()});
 pintar();
 </script>
 </body></html>
