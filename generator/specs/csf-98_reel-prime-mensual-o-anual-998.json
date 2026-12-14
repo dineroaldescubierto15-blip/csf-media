@@ -1,0 +1,238 @@
+{
+ "slug": "csf-98_reel-prime-mensual-o-anual-998",
+ "music_seed": 98,
+ "estilo": "v3a",
+ "pasos": [
+  "La cuenta",
+  "El giro",
+  "El truco"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Haz la cuenta (A vs B): Prime mensual frente a anual",
+  "idea": "Prime mensual (4,99 €) suma 59,88 € al año; el anual cuesta 49,90 €: 9,98 € menos, pero solo compensa si se usa 10 meses o más; para un uso puntual, un mes y baja.",
+  "por_que_se_comparte": "Casi todo el mundo tiene Prime o lo comparte; dato concreto y accionable para decidir hoy (Navidad), se manda a quien paga la cuenta.",
+  "palabra_clave": "Amazon Prime",
+  "idea_banco": "I24",
+  "ganchos": [
+   "¿Prime al mes o al año? Hay diez euros de diferencia. (4,4,4,4)",
+   "Cincuenta y nueve con ochenta y ocho: lo que pagas por Prime si vas mes a mes. (4,3,4,3)",
+   "Prime cuesta cuarenta y nueve con noventa. Mucha gente paga más. (3,3,3,3)"
+  ],
+  "gancho": "¿Prime al mes o al año? Hay diez euros de diferencia.",
+  "bucle": "La pregunta del principio (¿al mes o al año?) se devuelve al final: ¿tú cuál pagas?",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Dos precios y 10 € de diferencia"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "59,88 € al año pagando al mes"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "−9,98 € (punch)"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Giro: solo desde 10 meses"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Truco: un mes y baja"
+   },
+   {
+    "escena": 6,
+    "nivel": "cierre",
+    "que": "¿Mes o año? Comenta"
+   }
+  ],
+  "donde_se_aplana": "Escena 2 (multiplicación): se compensa con la cuenta escrita y el rodillo.",
+  "re_ganchos": [
+   "~4 s: la cuenta",
+   "~9 s: casi diez euros",
+   "~13 s: 'Pero ojo'",
+   "~17 s: '¿Solo para Navidad?'"
+  ],
+  "recompensa": "Saber qué modalidad compensa según el uso y el truco de pagar solo un mes.",
+  "cta": "E2: pregunta para comentar (MES o AÑO). Caption: guardar y enviar a quien paga Prime.",
+  "skills": "estilo v3-A (tarjetas, calculadora, barras, rejilla de meses, móvil con interruptor), gsap (wheel, punch, stamp, type, TL), Simple Icons (logo de Amazon solo para identificar), earshot (escucha).",
+  "visual": "estilo v3-A: calculadora + rejilla de 12 meses + móvil de suscripción",
+  "claridad": "Dos precios oficiales, una cuenta y un umbral (10 meses).",
+  "fuentes": [
+   "Amazon, nota de prensa 05-05-2026 (Bizum en Prime): 49,90 €/año o 4,99 €/mes",
+   "Cálculo propio: 4,99 × 12 = 59,88; 59,88 − 49,90 = 9,98; 49,90 ÷ 4,99 = 10"
+  ],
+  "experimentos": [
+   "E1",
+   "E2",
+   "E6"
+  ],
+  "nota_experimentos": "E1: gancho en pregunta (con cifra). E2: cierre con pregunta para comentar. Sin E4/E5/E7 (control).",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Dos formas de pagar Prime, 10 € de diferencia",
+    "clave": "10 €",
+    "visual": "logo + pregunta + dos tarjetas de precio + sello",
+    "texto_pantalla": "¿Prime al mes o al año? / 4,99 € al mes / 49,90 € al año / 10 € DE DIFERENCIA",
+    "cambios": [
+     "0,0 s tarjetas entran",
+     "0,6 s late mensual",
+     "1,0 s late anual",
+     "1,6 s sello"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Mensual × 12 = 59,88 €",
+    "clave": "59,88 €",
+    "visual": "calculadora con la cuenta escrita + rodillo",
+    "texto_pantalla": "PAGANDO CADA MES / 4,99 € × 12 meses = / 59,88 € / al año",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s cuenta",
+     "2,0 s 12 recibos",
+     "3,0 s rodillo",
+     "4,2 s texto"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "Anual 49,90: casi 10 € menos",
+    "clave": "−9,98 €",
+    "visual": "dos barras + rodillo con punch",
+    "texto_pantalla": "MENSUAL VS ANUAL / 59,88 € / 49,90 € / −9,98 € / casi 10 € menos",
+    "cambios": [
+     "0,0 s chip y barra",
+     "0,4 s barra anual",
+     "1,9 s rodillo",
+     "2,0 s punch",
+     "2,8 s texto"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Giro: el anual compensa desde 10 meses",
+    "clave": "10 meses",
+    "visual": "12 meses que se iluminan hasta 10 + fila de la división",
+    "texto_pantalla": "Pero ojo. / ENE…DIC / 49,90 € ÷ 4,99 € = 10 meses / EL ANUAL COMPENSA DESDE 10 MESES",
+    "cambios": [
+     "0,0 s Pero ojo",
+     "1,0-2,1 s meses",
+     "2,2 s fila",
+     "2,9 s sello"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Uso puntual: un mes y baja",
+    "clave": "4,99 €",
+    "visual": "móvil con la suscripción y el interruptor de baja",
+    "texto_pantalla": "¿SOLO PARA NAVIDAD? / Diciembre 4,99 € / Renovar | Dar de baja / 4,99 € en vez de 49,90 €",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s móvil",
+     "1,6 s interruptor",
+     "2,2 s cifra",
+     "2,6 s texto"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Cierre: ¿mes o año?",
+    "clave": "MES",
+    "visual": "dos botones + chip",
+    "texto_pantalla": "¿Tú cuál pagas? / MES / AÑO / COMÉNTALO",
+    "cambios": [
+     "0,0 s pregunta",
+     "0,6 s MES",
+     "0,8 s AÑO",
+     "1,0 s chip"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "¿Prime al mes o al año? Hay diez euros de diferencia.",
+   "texto": "¿Prime al mes o al año? Hay 10 euros de diferencia.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:90px\"><i id=\"lg\" data-icon=\"si:amazon\" data-size=\"120\" style=\"color:#0A0A0A\"></i><div class=\"dark\" style=\"font-size:96px;text-align:center;line-height:1.05\">¿Prime al mes<br>o al año?</div><div class=\"row\" style=\"gap:24px;width:860px;justify-content:center\"><div id=\"c1\" class=\"v3c\" style=\"flex:0 0 400px;text-align:center\"><div style=\"font:700 34px Inter;color:#8A8A85\">mensual</div><div class=\"v3big\" style=\"font-size:84px\">4,99 €</div><div style=\"font:700 28px Inter;color:#8A8A85\">al mes</div></div><div id=\"c2\" class=\"v3c\" style=\"flex:0 0 400px;text-align:center\"><div style=\"font:700 34px Inter;color:#8A8A85\">anual</div><div class=\"v3big\" style=\"font-size:84px\">49,90 €</div><div style=\"font:700 28px Inter;color:#8A8A85\">al año</div></div></div><div id=\"se\" class=\"v3chip\" style=\"font-size:52px\">10 € DE DIFERENCIA</div></div><script>{const tl=TL(0);tl.from(\"#lg\",{scale:.8,rotation:-8,duration:.4,ease:\"back.out(2)\"},0);tl.from(\"#c1\",{x:-40,duration:.45,ease:\"power2.out\"},0);tl.from(\"#c2\",{x:40,duration:.45,ease:\"power2.out\"},0.15);tl.to(\"#c1\",{scale:1.06,duration:.15,yoyo:true,repeat:1},0.6);tl.to(\"#c2\",{scale:1.06,duration:.15,yoyo:true,repeat:1},1.0);tl.from(\"#se\",{scale:1.4,duration:.3,ease:\"back.out(2)\"},1.6);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "voz": "Al mes, cuatro con noventa y nueve. Por doce meses, cincuenta y nueve con ochenta y ocho.",
+   "texto": "Al mes, 4,99. Por 12 meses, 59,88.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">PAGANDO CADA MES</div><div data-win=\"calculadora\"><div class=\"v3mono\" style=\"font-size:60px;color:#CFCFCA\" data-in=\"0.2\" data-a=\"type\" data-sfx=\"type\">4,99 € × 12 meses =</div><div class=\"v3big\" style=\"font-size:200px;text-align:center;white-space:nowrap\" data-in=\"3.0\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"59.88\" data-dec=\"2\" data-suf=\" €\"></div></div><div class=\"dark\" data-in=\"4.2\" data-a=\"up\">al año</div><div class=\"v3chip w\" data-in=\"2.0\" data-a=\"stamp\">12 RECIBOS</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Precios de Amazon Prime en España: 4,99 €/mes o 49,90 €/año (nota de prensa de Amazon, 05-05-2026; consultada el 14-12-2026). Cálculo propio.</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Al año, cuarenta y nueve con noventa. Casi diez euros menos.",
+   "texto": "Al año, 49,90. Casi 10 euros menos.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:24px;margin-top:90px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">MENSUAL VS ANUAL</div><div data-win=\"prime_12_meses\"><div class=\"v3row\"><span>Mensual × 12</span><b>59,88 €</b></div><div class=\"v3bar\"><i id=\"p1\" style=\"width:100%\"></i></div><div class=\"v3row\" style=\"margin-top:22px\" data-in=\"0.4\" data-a=\"left\"><span>Anual</span><b>49,90 €</b></div><div class=\"v3bar\" data-in=\"0.4\" data-a=\"fade\"><i id=\"p2\" style=\"width:83%\"></i></div></div><div data-in=\"2.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:170px;white-space:nowrap\" data-in=\"2.2\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"9.98\" data-dec=\"2\" data-pre=\"−\" data-suf=\" €\"></div></div><div class=\"dark\" data-in=\"3.0\" data-a=\"up\">casi 10 € menos</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Precios de Amazon Prime en España: 4,99 €/mes o 49,90 €/año (nota de prensa de Amazon, 05-05-2026; consultada el 14-12-2026). 59,88 − 49,90 = 9,98 € (cálculo propio).</div><script>{const tl=TL(2);tl.from(\"#p1\",{width:\"0%\",duration:.6},0.1);tl.from(\"#p2\",{width:\"0%\",duration:.6},0.5);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Pero ojo. El anual solo compensa si lo usas diez meses o más.",
+   "texto": "Pero ojo. El anual solo compensa si lo usas 10 meses o más.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">Pero ojo.</div><div class=\"v3chip w\" data-in=\"0.9\" data-a=\"left\">MESES QUE LO USAS</div><div data-win=\"punto_de_equilibrio\"><div style=\"display:grid;grid-template-columns:repeat(6,1fr);gap:10px\"><div id=\"q0\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">ENE</div><div id=\"q1\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">FEB</div><div id=\"q2\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">MAR</div><div id=\"q3\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">ABR</div><div id=\"q4\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">MAY</div><div id=\"q5\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">JUN</div><div id=\"q6\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">JUL</div><div id=\"q7\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">AGO</div><div id=\"q8\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">SEP</div><div id=\"q9\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">OCT</div><div id=\"q10\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">NOV</div><div id=\"q11\" style=\"height:84px;border-radius:14px;display:grid;place-items:center;font:800 26px Inter;background:#1E1E1C;color:#CFCFCA\">DIC</div></div><div class=\"v3row\" style=\"margin-top:22px\" data-in=\"2.2\" data-a=\"left\"><span>49,90 € ÷ 4,99 €</span><b>10 meses</b></div></div><div class=\"v3chip\" data-in=\"2.9\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">EL ANUAL COMPENSA DESDE 10 MESES</div></div><script>{const tl=TL(3);for(let i=0;i<10;i++)tl.to(\"#q\"+i,{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},1.0+i*0.11);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "voz": "¿Solo lo quieres para Navidad? Paga un mes y date de baja.",
+   "texto": "¿Solo lo quieres para Navidad? Paga un mes y date de baja.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px;margin-top:60px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">¿SOLO PARA NAVIDAD?</div><div data-win=\"mi_suscripción\" data-in=\"0.3\" data-a=\"up\"><div class=\"v3row\"><span>Diciembre</span><b>4,99 €</b></div><div class=\"tg\" style=\"margin-top:22px\"><span id=\"rn\" class=\"on\">Renovar</span><span id=\"bj\">Dar de baja</span></div></div><div class=\"v3big\" data-in=\"2.2\" data-a=\"pop\" data-sfx=\"pop\" style=\"font-size:140px\">4,99 €</div><div class=\"dark\" data-in=\"2.6\" data-a=\"up\">en vez de 49,90 €</div></div><script>{const tl=TL(4);tl.set(\"#rn\",{className:\"\"},1.6);tl.set(\"#bj\",{className:\"on\"},1.6);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "¿Tú cuál pagas? Comenta mes o año.",
+   "texto": "¿Tú cuál pagas? Comenta MES o AÑO.",
+   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px\">¿Tú cuál pagas?</div><div class=\"row\" style=\"gap:24px\"><div class=\"v3btn y\" data-in=\"0.6\" data-a=\"pop\" data-sfx=\"pop\" style=\"font-size:64px;padding:26px 60px\">MES</div><div class=\"v3btn n\" data-in=\"0.8\" data-a=\"pop\" style=\"font-size:64px;padding:26px 60px\">AÑO</div></div><div class=\"v3chip w\" data-in=\"1.0\" data-a=\"stamp\">COMÉNTALO</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero. Sin relación comercial con Amazon.</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}
