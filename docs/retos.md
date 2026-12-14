@@ -60,8 +60,9 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 7 | csf-88 | Billetes de 5 € (3 a la semana: 156 billetes, 780 €) · BILLETES | `posts/recursos/reto-billetes-5-2027.png` |
 | 8 | csf-91 | Escalera del 1 % (del 1 % al 12 % del sueldo; con 1.200 €: 936 €) · ESCALERA | `posts/recursos/reto-escalera-1-2027.png` + web `plantillas/escalera.html` |
 | 9 | csf-94 | Calendario (el número del día en €: 5.738 € en 2027; a la mitad, 2.869 €) · CALENDARIO | `posts/recursos/reto-calendario-2027.png` |
+| 10 | csf-97 | Meses (cada día, el número del mes: 2.382 € en 2027; a la mitad, 1.191 €) · MESES | `posts/recursos/reto-meses-2027.png` + web `plantillas/meses.html` |
 
-Siguiente número libre: **10**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **11**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
