@@ -1,6 +1,6 @@
 # Publica en TikTok (Zernio, plan gratuito) cada Reel que acaba de salir en Instagram. Mismo sistema que mustang-media.
 # Franjas propias de TikTok (14-12-2026, decisión tras la investigación de horarios; docs/tiktok.md): un vídeo a las
-# ~14:00, ~18:00 y ~20:30 de Madrid. El cron (UTC, horario de invierno) se lanza ~55 min antes porque GitHub se retrasa (Pol, 14-12-2026: media hora antes).
+# ~14:00, ~18:00 y ~20:30 de Madrid. Las lanza a la hora exacta responder-comentarios.yml (corre sin parar); este cron (UTC, invierno) es de reserva.
 name: Publicar en TikTok
 
 on:

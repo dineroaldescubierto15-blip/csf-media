@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: responder-comentarios
@@ -33,6 +34,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$IG_TOKEN" ]; then echo "Falta el secreto IG_TOKEN"; exit 0; fi
           python3 -m pip install -q requests 2>/dev/null || true
@@ -49,6 +51,14 @@ jobs:
             if [ -n "$ZERNIO_API_KEY" ] && [ $((i % 3)) -eq 1 ]; then
               git fetch -q origin main && git checkout origin/main -- tiktok/publicados.json respuestas/claves.json 2>/dev/null || true
               python3 tools/tiktok_comentarios.py || echo "TikTok: pasada $i con errores"
+            fi
+            # Franjas de TikTok a la hora exacta (14-12-2026: el cron de GitHub llegaba con 1-2 h de retraso). Lanza
+            # tiktok-publicar.yml; ese workflow no publica dos en la misma franja.
+            hm=$(TZ=Europe/Madrid date +%H%M)
+            if { [ "$hm" -ge 1355 ] && [ "$hm" -le 1430 ]; } || { [ "$hm" -ge 1755 ] && [ "$hm" -le 1830 ]; } || { [ "$hm" -ge 2025 ] && [ "$hm" -le 2100 ]; }; then
+              if [ "${lanzada:-}" != "${hm:0:2}" ]; then
+                gh api -X POST "repos/${{ github.repository }}/actions/workflows/tiktok-publicar.yml/dispatches" -f ref=main && lanzada=${hm:0:2} && echo "TikTok: franja lanzada ($hm)"
+              fi
             fi
             if [ "$i" -lt 18 ]; then sleep 180; fi
           done

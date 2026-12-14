@@ -110,6 +110,12 @@ def main():
         return
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {"publicados": {}}
     hechos = estado.setdefault("publicados", {})
+    # Como mucho uno por franja (14-12-2026): las franjas las lanza el cron y también responder-comentarios.yml a la
+    # hora exacta; si ya salió uno hace < 150 min, no se publica otro (FORZAR=1 para saltárselo a mano).
+    ult = max((datetime.datetime.fromisoformat(v["fecha"]) for v in hechos.values() if v.get("fecha")), default=None)
+    if not probar and ult and not os.environ.get("FORZAR") and \
+            (datetime.datetime.now(datetime.timezone.utc) - ult).total_seconds() < 150 * 60:
+        print("Ya se publicó uno en TikTok hace menos de 150 min:", ult.isoformat()); return
     idx = posts_por_caption()
     ahora = datetime.datetime.now(datetime.timezone.utc)
     cuenta = None
