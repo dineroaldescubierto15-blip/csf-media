@@ -53,6 +53,9 @@ def reels_instagram():
         r = requests.get(f"{base}/{who}/media", params={"fields": "caption,timestamp,media_product_type,permalink",
                                                          "limit": 12, "access_token": tok}, timeout=60)
         if r.ok:
+            if "--probar" in sys.argv:
+                for m in r.json().get("data", [])[:6]:
+                    print("IGMEDIA", m.get("timestamp"), m.get("media_product_type"), (m.get("caption") or "")[:40].replace("\n", " "))
             return [m for m in r.json().get("data", []) if m.get("media_product_type") == "REELS"]
     raise SystemExit(f"Instagram no responde: {r.status_code} {r.text[:200]}")
 
