@@ -109,7 +109,10 @@ def main():
     idx = posts_por_caption()
     ahora = datetime.datetime.now(datetime.timezone.utc)
     cuenta = None
-    for m in reels_instagram():
+    # Del más antiguo al más nuevo y UNO por pasada (14-12-2026): si hay varios pendientes, salen espaciados (~1 h)
+    # en lugar de todos de golpe.
+    reels = sorted(reels_instagram(), key=lambda m: m["timestamp"])
+    for m in reels:
         t = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
         carpeta = idx.get(norm(m.get("caption")))
         if not carpeta or carpeta.name in hechos or (ahora - t).total_seconds() > 26 * 3600:
@@ -125,6 +128,7 @@ def main():
             pid = publicar(carpeta, texto, cuenta)
             hechos[carpeta.name] = {"instagram": m.get("permalink"), "zernio_id": pid, "fecha": ahora.isoformat()}
             print("Publicado en TikTok:", carpeta.name, pid)
+            break
         except Exception as e:  # se reintenta en la siguiente pasada (mientras tenga < 26 h)
             print("ERROR:", carpeta.name, e)
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1) + "\n")
