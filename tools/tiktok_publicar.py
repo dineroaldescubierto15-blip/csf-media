@@ -99,31 +99,28 @@ def publicar(carpeta, texto, cuenta):
 
 
 def sondear_comentarios():
-    """¿Deja Zernio leer y responder comentarios de TikTok? (14-12-2026). Solo imprime códigos y nombres de campos."""
+    """¿Deja Zernio leer y responder comentarios de TikTok? (14-12-2026). Solo imprime la API y la forma de los datos."""
     h = {"Authorization": f"Bearer {os.environ['ZERNIO_API_KEY']}"}
-    for url in ("https://zernio.com/api/v1/openapi.json", "https://zernio.com/openapi.json", "https://zernio.com/api/openapi.json",
-                "https://docs.zernio.com/openapi.json", "https://zernio.com/llms.txt", "https://docs.zernio.com/llms.txt",
-                "https://docs.zernio.com/llms-full.txt"):
-        try:
-            r = requests.get(url, headers=h, timeout=30)
-            print("DOC", url, r.status_code, len(r.text))
-            if r.ok:
-                for l in r.text.splitlines():
-                    if re.search(r"comment|inbox", l, re.I):
-                        print("   ", l.strip()[:220])
-        except Exception as e:
-            print("DOC", url, "error", type(e).__name__)
+    spec = requests.get("https://zernio.com/openapi.json", timeout=60).json()
+    def props(sch):
+        if "$ref" in sch:
+            sch = spec["components"]["schemas"][sch["$ref"].split("/")[-1]]
+        return {k: (v.get("type"), (v.get("description") or "")[:90]) for k, v in sch.get("properties", {}).items()}
+    for path, ops in spec["paths"].items():
+        if "comment" not in path: continue
+        for m, op in ops.items():
+            if m not in ("get", "post", "put", "patch", "delete"): continue
+            print(f"OP {m.upper()} {path} :: {op.get('summary','')}")
+            print("   params:", [(q.get("name"), q.get("in"), q.get("required", False)) for q in op.get("parameters", [])])
+            body = op.get("requestBody", {}).get("content", {}).get("application/json", {}).get("schema")
+            if body: print("   body:", props(body))
+            d = (op.get("description") or "").replace("\n", " ")
+            if re.search(r"tiktok", d, re.I): print("   tiktok:", d[:400])
     cuenta = cuenta_tiktok()
-    pid = next(iter(json.loads(ESTADO.read_text()).get("publicados", {}).values()), {}).get("zernio_id", "x")
-    for path in ("/inbox/comments", f"/inbox/comments?accountId={cuenta}", "/comments", f"/comments?accountId={cuenta}",
-                 f"/posts/{pid}/comments", f"/posts/{pid}", f"/inbox/comments/{pid}", f"/accounts/{cuenta}/comments", "/inbox"):
-        r = requests.get(API + path.replace(cuenta, cuenta), headers=h, timeout=30)
-        try:
-            j = r.json(); forma = list(j.keys())[:10] if isinstance(j, dict) else f"lista {len(j)}"
-        except Exception:
-            forma = r.text[:80]
-        msg = j.get("error") or j.get("message") if isinstance(j, dict) and not r.ok else ""
-        print("API", path.replace(cuenta, "<cuenta>").replace(pid, "<post>"), r.status_code, forma, str(msg)[:160])
+    r = requests.get(API + "/inbox/comments", headers=h, params={"accountId": cuenta}, timeout=30).json()
+    print("LISTA", len(r.get("data", [])), r.get("meta"), r.get("pagination"))
+    for it in r.get("data", [])[:3]:
+        print("   item:", {k: (v if k in ("platform", "commentCount", "postId", "id", "_id", "platformPostId", "accountId") else type(v).__name__) for k, v in it.items()})
 
 
 def main():
