@@ -1,0 +1,268 @@
+{
+ "slug": "csf-99_reel-buffett-2008-compro-y-cae-26",
+ "music_seed": 99,
+ "estilo": "v3a",
+ "pasos": [
+  "El error",
+  "El giro",
+  "La lección"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Caso en tercera persona (E5) + Mito en 30 s: 'los grandes inversores aciertan el momento'",
+  "idea": "Buffett publicó 'Buy American. I Am.' el 16-10-2008 y la bolsa cayó otro 26 % hasta marzo de 2009: ni él acertó el fondo. Lo que sí tenía: condiciones (10 % fijo en Goldman) y plazo de años; quien compró el índice ese día ganaba un 227 % en 2020.",
+  "por_que_se_comparte": "Rompe la idea de que hay que adivinar el momento; se manda a quien vende en las caídas o espera 'el momento perfecto'.",
+  "palabra_clave": "Warren Buffett",
+  "idea_banco": "I11",
+  "ganchos": [
+   "Octubre de 2008. Buffett escribe 'compro'. Y la bolsa cae otro 26 %. (5,5,4,4)",
+   "Ni Buffett acertó el fondo de 2008. (4,4,3,3)",
+   "Comprar 'en el momento perfecto' no existe: pregúntale a Buffett. (3,4,3,3)"
+  ],
+  "gancho": "Octubre de dos mil ocho. Buffett escribe: compro acciones. Y la bolsa cae otro veintiséis por ciento.",
+  "bucle": "Abre con '¿se equivocó?' implícito (−26 % después de decir compro) y se paga con el +227 % y la lección del plazo.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Buffett: compro (y −26 % en portada)"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "La bolsa cae otro 26 %"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Ni él acertó el fondo"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Giro: 10 % fijo, 500 M$ al año"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Años, no meses"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "+227 % (punch)"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Es el plazo + envío"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (corta, una idea): interruptor meses→años e icono.",
+  "re_ganchos": [
+   "~5 s: 'Ni el inversor más famoso'",
+   "~10 s: 'Pero no compró a ciegas'",
+   "~16 s: 'años, no meses'",
+   "~19 s: '227 %'"
+  ],
+  "recompensa": "Entender que nadie acierta el fondo y que lo que cuenta es el plazo (y las condiciones).",
+  "cta": "Envíaselo a quien vende cuando cae (control de E2/E7).",
+  "skills": "estilo v3-A (ventana de titular, línea de tiempo en tarjetas, filas, interruptor), gsap (wheel, punch, stamp, TL), iconos Lucide, earshot (escucha). Sin foto de Buffett (no se usan fotos de personas públicas descargadas).",
+  "visual": "estilo v3-A: titular en ventana + línea de tiempo de tarjetas",
+  "claridad": "Una idea (nadie acierta el fondo, cuenta el plazo), 3 cifras con fuente.",
+  "fuentes": [
+   "Yahoo Finance (Morning Brief, 14-03-2020): op-ed del 16-10-2008; el S&P 500 cayó otro 26 % hasta marzo de 2009; +227 % el SPY desde ese día",
+   "Goldman Sachs, historia: 23-09-2008, 5.000 M$ en preferentes al 10 % anual",
+   "Cálculo propio: 5.000 × 10 % = 500 M$"
+  ],
+  "experimentos": [
+   "E5",
+   "E6"
+  ],
+  "nota_experimentos": "E5: caso en tercera persona con nombre y cifras. Sin E1/E2/E4/E7 (grupo de control de esos).",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Buffett dice compro y la bolsa cae otro 26 %",
+    "clave": "−26 %",
+    "visual": "ventana con el titular citado + −26 % gigante + sello",
+    "texto_pantalla": "16 DE OCTUBRE DE 2008 / «Buy American. I Am.» / −26 % / LO QUE CAYÓ DESPUÉS",
+    "cambios": [
+     "0,0 s ventana entra",
+     "0,35 s cifra sube",
+     "1,0 s late",
+     "1,6 s sello"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "La bolsa cae otro 26 %",
+    "clave": "26 %",
+    "visual": "barras base 100 → 74 + rodillo con punch",
+    "texto_pantalla": "S&P 500 DESPUÉS DEL ARTÍCULO / 100 / 74 / −26 %",
+    "cambios": [
+     "0,0 s chip",
+     "0,5 s fila",
+     "0,6 s barra baja",
+     "1,2 s rodillo",
+     "1,3 s punch"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "Ni él acertó el fondo",
+    "clave": "FONDO",
+    "visual": "línea de tiempo en 3 tarjetas",
+    "texto_pantalla": "NI ÉL ACERTÓ EL FONDO / octubre 2008 / 5 meses más / marzo 2009: −26 % / Nadie lo acierta.",
+    "cambios": [
+     "0,0 s chip",
+     "0,6 s tarjeta 1",
+     "2,4 s tarjeta 2",
+     "3,2 s tarjeta 3",
+     "4,0 s frase"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Compró con condiciones: 10 % al año",
+    "clave": "500 M$",
+    "visual": "ventana con filas y rodillo",
+    "texto_pantalla": "PERO NO COMPRÓ A CIEGAS / Goldman Sachs 5.000 M$ / 10 % al año / 500 M$",
+    "cambios": [
+     "0,0 s chip",
+     "1,4 s fila 1",
+     "3,0 s fila 2",
+     "3,8 s rodillo",
+     "4,6 s texto"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Plazo en años",
+    "clave": "AÑOS",
+    "visual": "interruptor meses→años + reloj de arena",
+    "texto_pantalla": "Su plazo: / Meses | Años",
+    "cambios": [
+     "0,0 s frase",
+     "0,9 s interruptor",
+     "1,0 s icono"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Quien compró el índice ese día: +227 % en 2020",
+    "clave": "227 %",
+    "visual": "barra de 2008 a 2020 + rodillo con punch",
+    "texto_pantalla": "QUIEN COMPRÓ EL ÍNDICE ESE DÍA / 16-10-2008 compra / marzo 2020 / +227 % / en 12 años",
+    "cambios": [
+     "0,0 s chip",
+     "1,0 s fila y barra",
+     "2,3 s fila",
+     "3,6 s rodillo",
+     "4,6 s texto"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "La lección: el plazo",
+    "clave": "PLAZO",
+    "visual": "frase + sello + CTA",
+    "texto_pantalla": "ES EL PLAZO / no acertar el día / ENVÍASELO A QUIEN VENDE CUANDO CAE",
+    "cambios": [
+     "0,0 s sello",
+     "0,5 s frase",
+     "1,0 s CTA"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Octubre de dos mil ocho. Buffett escribe: compro acciones.",
+   "texto": "Octubre de 2008. Buffett escribe: compro acciones.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">16 DE OCTUBRE DE 2008</div><div id=\"w1\"><div data-win=\"The New York Times · 16/10/2008\"><div style=\"font:900 92px Inter;color:#F5F5F2;line-height:1.05;letter-spacing:-.02em\">«Buy American.<br><span style=\"color:#F4C542\">I Am.</span>»</div><div style=\"font:700 32px Inter;color:#8A8A85;margin-top:14px\">Warren Buffett: «Compro acciones»</div></div></div><div id=\"nm\" class=\"v3big\" style=\"font-size:230px;white-space:nowrap\">−26 %</div><div id=\"se\" class=\"v3chip w\" style=\"font-size:40px\">LO QUE CAYÓ DESPUÉS</div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,rotation:-2,duration:.45,ease:\"power2.out\"},0);tl.from(\"#nm\",{y:40,scale:.85,duration:.5,ease:\"back.out(2)\"},0.35);tl.to(\"#nm\",{scale:1.08,duration:.15,yoyo:true,repeat:1},1.0);tl.from(\"#se\",{scale:1.4,duration:.3,ease:\"back.out(2)\"},1.6);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "voz": "Y la bolsa cae otro veintiséis por ciento.",
+   "texto": "Y la bolsa cae otro 26 %.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">S&amp;P 500 DESPUÉS DEL ARTÍCULO</div><div data-win=\"sp500\"><div class=\"v3row\"><span>16-10-2008</span><b>100</b></div><div class=\"v3bar\"><i style=\"width:100%\"></i></div><div class=\"v3row\" style=\"margin-top:18px\" data-in=\"0.5\" data-a=\"left\"><span>marzo de 2009</span><b>74</b></div><div class=\"v3bar\" data-in=\"0.5\" data-a=\"fade\"><i id=\"dn\" style=\"width:74%;background:#8A8A85\"></i></div></div><div data-in=\"1.3\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:230px;white-space:nowrap\" data-in=\"1.2\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"26\" data-pre=\"−\" data-suf=\" %\"></div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">S&amp;P 500: −26 % hasta el mínimo de marzo de 2009 (Yahoo Finance). Base 100 = día del artículo.</div><script>{const tl=TL(1);tl.from(\"#dn\",{width:\"100%\",duration:.9,ease:\"power2.in\"},0.6);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "voz": "Ni el inversor más famoso acertó el fondo. Cinco meses más cayendo. Nadie lo acierta.",
+   "texto": "Ni el inversor más famoso acertó el fondo. 5 meses más cayendo. Nadie lo acierta.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:60px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\">NI ÉL ACERTÓ EL FONDO</div><div class=\"v3c\" data-in=\"0.6\" data-a=\"left\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:24px 34px;width:860px\"><i data-icon=\"lucide:pen-line\" data-size=\"70\" class=\"g\"></i><div><div style=\"font:700 30px Inter;color:#8A8A85\">octubre de 2008</div><div style=\"font:800 46px Inter;color:#F5F5F2\">Escribe «compro»</div></div></div><div class=\"v3c\" data-in=\"2.4\" data-a=\"left\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:24px 34px;width:860px\"><i data-icon=\"lucide:trending-down\" data-size=\"70\" class=\"g\"></i><div><div style=\"font:700 30px Inter;color:#8A8A85\">5 meses más</div><div style=\"font:800 46px Inter;color:#F5F5F2\">La bolsa sigue cayendo</div></div></div><div class=\"v3c\" data-in=\"3.2\" data-a=\"left\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:24px 34px;width:860px\"><i data-icon=\"lucide:flag\" data-size=\"70\" class=\"g\"></i><div><div style=\"font:700 30px Inter;color:#8A8A85\">marzo de 2009</div><div style=\"font:800 46px Inter;color:#F5F5F2\">Por fin, el fondo</div></div></div><div class=\"dark\" data-in=\"4.0\" data-a=\"up\" style=\"font-size:80px\">Nadie lo acierta.</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">S&amp;P 500: −26 % entre el artículo (16-10-2008) y el mínimo de marzo de 2009 (Yahoo Finance).</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Pero no compró a ciegas. Cinco mil millones en un banco, cobrando un diez por ciento al año.",
+   "texto": "Pero no compró a ciegas. 5.000 millones en un banco, cobrando un 10 % al año.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">PERO NO COMPRÓ A CIEGAS</div><div data-win=\"berkshire_goldman_2008\"><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Goldman Sachs (23-09-2008)</span><b>5.000 M$</b></div><div class=\"v3row\" data-in=\"3.0\" data-a=\"left\"><span>Dividendo fijo</span><b>10 % al año</b></div><div class=\"v3big\" style=\"font-size:170px;text-align:center;white-space:nowrap;margin-top:12px\" data-in=\"3.8\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"500\" data-suf=\" M$\"></div><div data-in=\"4.6\" data-a=\"fade\" style=\"font:700 30px Inter;color:#8A8A85;text-align:center\">cada año, cayera o no la bolsa</div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Goldman Sachs: preferentes de 5.000 M$ con un 10 % anual (goldmansachs.com). 5.000 × 10 % = 500 M$.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Y pensaba en años, no en meses.",
+   "texto": "Y pensaba en años, no en meses.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px\">Su plazo:</div><div data-win=\"horizonte\"><div class=\"tg\"><span id=\"h1\" class=\"on\">Meses</span><span id=\"h2\">Años</span></div></div><i data-icon=\"lucide:hourglass\" data-size=\"160\" style=\"color:#0A0A0A\" data-in=\"1.0\" data-a=\"pop\" data-sfx=\"pop\"></i></div><script>{const tl=TL(4);tl.set(\"#h1\",{className:\"\"},0.9);tl.set(\"#h2\",{className:\"on\"},0.9);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Quien compró el índice ese día ganaba, doce años después, un doscientos veintisiete por ciento.",
+   "texto": "Quien compró el índice ese día ganaba, 12 años después, un 227 %.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:22px;margin-top:110px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">QUIEN COMPRÓ EL ÍNDICE ESE DÍA</div><div data-win=\"sp500_2008_2020\"><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>16-10-2008</span><b>compra</b></div><div class=\"v3bar\"><i id=\"g1\" style=\"width:100%\"></i></div><div class=\"v3row\" data-in=\"2.3\" data-a=\"left\"><span>marzo de 2020</span><b>sigue dentro</b></div></div><div data-in=\"3.7\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:230px;white-space:nowrap\" data-in=\"3.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"227\" data-pre=\"+\" data-suf=\" %\"></div></div><div class=\"dark\" data-in=\"4.6\" data-a=\"up\">en 12 años</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">SPY (S&amp;P 500) del 16-10-2008 a marzo de 2020: +227 % (Yahoo Finance, 14-03-2020). Rentabilidades pasadas no garantizan rentabilidades futuras.</div><script>{const tl=TL(5);tl.from(\"#g1\",{width:\"0%\",duration:1.4,ease:\"power2.inOut\"},1.0);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Es el plazo. Envíaselo a quien vende cuando cae.",
+   "texto": "Es el plazo. Envíaselo a quien vende cuando cae.",
+   "html": "<div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:64px\">ES EL PLAZO</div><div class=\"dark\" data-in=\"0.5\" data-a=\"up\" style=\"font-size:72px;text-align:center\">no acertar el día</div><div class=\"v3chip w\" data-in=\"1.0\" data-a=\"left\">ENVÍASELO A QUIEN VENDE CUANDO CAE</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero. Invertir en bolsa tiene riesgo de pérdidas.</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}
