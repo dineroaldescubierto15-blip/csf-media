@@ -344,6 +344,8 @@ def main():
             a = int((st + LEAD) * SR); vt[a:a + len(c)] += c[: len(vt) - a]
         vt = vt / max(1e-9, np.abs(vt).max()) * 0.9
         vw = tmp / "voice.wav"; wav_out(vw, vt)
+        if os.environ.get("CSF_VOZ_LIMPIA"):   # copia de la voz sola para tools/pronuncia.py (solo lectura; no se sube)
+            shutil.copy(vw, out / "voz.wav")
         inputs += ["-i", str(vw)]; chain += f"[{len(inputs)//2 - 1}:a]aformat=channel_layouts=stereo,volume=1.0[v];"; mix.append("[v]")
     cs = fx.cues(spec, starts, durs)
     if cs:   # efectos de sonido (generator/sfx) en el instante en que aparece cada elemento

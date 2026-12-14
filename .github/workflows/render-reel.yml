@@ -87,7 +87,28 @@ jobs:
           /tmp/assets/bin/python tools/assets.py resolver "generator/specs/$SLUG.json"
 
       - name: Renderizar
+        env:
+          CSF_VOZ_LIMPIA: "1"
         run: python generator/reel.py "generator/specs/$SLUG.json"
+
+      - name: Caché de los modelos de pronunciación
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pron
+          key: pron-whisper-turbo-wav2vec2-espeak-v1
+
+      - name: Revisar la pronunciación palabra a palabra (informe, no bloquea)
+        continue-on-error: true
+        env:
+          HF_HOME: /home/runner/.cache/pron
+        run: |
+          sudo apt-get install -y -q espeak-ng
+          # entorno aparte para no tocar las versiones de la voz (requirements-reel.txt)
+          python -m venv /tmp/pron
+          /tmp/pron/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/pron/bin/pip install -q "faster-whisper==1.*" "transformers==4.57.*" num2words numpy
+          /tmp/pron/bin/python tools/pronuncia.py "$SLUG" --salida "posts/$SLUG/pronuncia.txt" || true
+          rm -f "posts/$SLUG/voz.wav"
 
       - name: Caché de los modelos de escucha (earshot)
         uses: actions/cache@v4
@@ -122,7 +143,7 @@ jobs:
           git config user.name "csf-render-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "posts/$SLUG/reel.mp4" "posts/$SLUG/cover.jpg"
-          for f in "posts/$SLUG/assets" "posts/$SLUG/sfx_cues.json" "posts/$SLUG/escucha.txt"; do [ -e "$f" ] && git add "$f"; done
+          for f in "posts/$SLUG/assets" "posts/$SLUG/sfx_cues.json" "posts/$SLUG/escucha.txt" "posts/$SLUG/pronuncia.txt"; do [ -e "$f" ] && git add "$f"; done
           git commit -m "Reel $SLUG renderizado en GitHub Actions"
           for i in 1 2 3 4 5; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0

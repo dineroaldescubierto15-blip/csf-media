@@ -14,6 +14,15 @@ La voz no se toca (VOZ BLOQUEADA): todo se arregla escribiendo el guion.
    molesta y Whisper a veces parte "1.440" en "1." y "440"): cada aviso se revisa y, si hace falta, se reescribe la frase.
    Antes: `pip install --break-system-packages faster-whisper num2words` y `export HF_HUB_DISABLE_XET=1`.
 
+## Revisión fonética automática (14-12-2026, petición de Pol: "que totes les paraules sonin com han de sonar")
+El workflow `render-reel.yml` deja `posts/<slug>/pronuncia.txt` (`tools/pronuncia.py`, sobre la voz sola): cada
+palabra del guion pasa 3 pruebas: **PALABRA** (Whisper large-v3-turbo la oye igual), **SONIDOS** (un reconocedor de
+fonemas compara lo dicho con los fonemas de espeak-ng) y **TÓNICA** (la sílaba acentuada destaca en volumen y tono).
+Antes de enviar cada Reel, léelo: cada aviso se escucha y, si es real, se reescribe la grafía en `"voz"` o la frase y
+se relanza el render. "<- CORREGIR" (PALABRA + SONIDOS en la misma palabra) = no se envía así. Solo escucha: la voz no
+cambia. Local: `python3 tools/pronuncia.py <slug>` (con `reel.mp4` si no hay `voz.wav`: con música, menos fiable).
+Falsos positivos vistos: tónica de "veinticinco" ante vocal ("veinticinco años") y cifras pegadas ("ciento setenta").
+
 ## Lo que pide Pol (09-12-2026): que suene profesional
 - **Siglas deletreadas letra a letra, sin que se monten**. Elegido por Pol tras escuchar `prueba-pronunciacion-2`
   (09-12-2026): **IRPF = "i-erre-pe-efe"** (con guiones; la variante 3). **S&P 500 = "ese pe quinientos" y AL FINAL DE LA FRASE**

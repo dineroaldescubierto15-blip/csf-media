@@ -51,7 +51,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   un cambio visible cada ≤ 1,8 s; ≥ 3 elementos por escena) → `python3 tools/storyboard.py <spec>` = "Storyboard OK".
 - **Dicción (08-12-2026, ampliada el 09-12-2026; `docs/pronunciacion.md`)**: siglas, números e inglés en grafía fonética
   en `"voz"` y grafía normal en `"texto"`: `tools/diccion.py revisar|aplicar` antes de renderizar y `escuchar` +
-  `tonicas` después. Siglas letra a letra sin montarse (IRPF = "i-erre-pe-efe", elegido por Pol), S&P 500 bien dicho, y la tónica de
+  `tonicas` después, y **`posts/<slug>/pronuncia.txt`** (14-12-2026: revisión palabra a palabra que deja el
+  render: palabra, sonidos y tónica; `tools/pronuncia.py`). Siglas letra a letra sin montarse (IRPF = "i-erre-pe-efe", elegido por Pol), S&P 500 bien dicho, y la tónica de
   cada cifra en su última palabra ("diez MIL"). Con una sigla o una tónica mal dicha, el Reel no se envía.
 - **ESTILO v3-A EN TODOS LOS REELS (12-12-2026, decisión de Pol; `docs/estilo-v3a.md`)**: interfaz clara (fondo #E7E7E3,
   tarjetas negras de interfaz, dorado en la cifra, indicador de pasos arriba), movimiento suave y SIN giros 3D ni sonidos
