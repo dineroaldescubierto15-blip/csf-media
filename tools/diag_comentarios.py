@@ -30,6 +30,13 @@ for m in ms.get("data", []):
     mid = m["id"]
     print(f"\n== {m['timestamp']} {m.get('media_product_type')} comments_count={m.get('comments_count')} "
           f"«{(m.get('caption') or '')[:40]}» id={mid}")
+    if "--versiones" in sys.argv and m.get("comments_count"):
+        for v in ("v17.0", "v19.0", "v21.0", "v22.0", "v24.0"):
+            b2 = base.rsplit("/", 1)[0] + "/" + v
+            for extra in ({}, {"order": "chronological"}, {"filter": "toplevel"}, {"filter": "stream"}):
+                d = get(b2, f"{mid}/comments", dict({"fields": "id,timestamp", "limit": 50}, **extra))
+                print(f"  {v} {extra}: {len(d.get('data', []))}" + (f" ERROR {d.get('_body','')[:120]}" if "_error" in d else ""))
+        continue
     if "--rapido" in sys.argv:
         d = get(base, f"{mid}/comments", {"fields": "id,timestamp", "limit": 50})
         print(f"  API: {len(d.get('data', []))} de primer nivel" + (f" ERROR {d.get('_body','')[:150]}" if "_error" in d else "")); continue
