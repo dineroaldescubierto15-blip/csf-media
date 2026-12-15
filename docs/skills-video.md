@@ -39,6 +39,12 @@ Reel. Pol (15-12-2026): "els objectes queden molt millor, podríem utilitzar-ne 
 un objeto, una toma 3D (modelada con Sculta) dentro de una tarjeta v3-A, con movimiento suave y sin giros.
 Ojo con la sintaxis: no hay comprensiones anidadas (`for … for …`); usa `at=[(x,y,z), …]` para varias copias.
 
+## 1d. BoneDry: personajes con esqueleto y animación (instalada el 15-12-2026, petición de Pol)
+`bonedry` (skill en `.claude/skills/bonedry`; el workflow `render-3d.yml` la compila): anima personajes 3D (andar,
+saludar, señalar…) y 2D desde un SVG (sprites, `.anim.svg`, más cercano al estilo plano v3-A). Pol quiere probar una
+**mascota propia** para que se reconozca el perfil. Flujo: Sculta modela → BoneDry anima → Blender renderiza. Ver
+`.claude/skills/bonedry/NOTA_CSF.md`. Antes de usarla en un Reel, Pol aprueba el diseño del personaje.
+
 ## 2. Las que ya teníamos (qué aporta cada una)
 | Fase | Skill | Úsala para |
 |---|---|---|

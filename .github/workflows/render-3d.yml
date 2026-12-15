@@ -69,6 +69,15 @@ jobs:
           node-version: "22"
       - name: Sculta (modelado 3D por código, 15-12-2026; versión fijada)
         run: npm install -g --no-audit --no-fund sculta-3d@0.4.7 && sculta --version
+      - name: Caché de BoneDry
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/bonedry
+          key: bonedry-d9e347466d24891163e0ead9c23fe6a5d262b4a3
+      - name: BoneDry (esqueleto y animación de personajes, 15-12-2026; commit fijado)
+        run: |
+          [ -x ~/.cargo/bin/bonedry ] || cargo install -q --git https://github.com/wrong-nebula/bonedry.git --rev d9e347466d24891163e0ead9c23fe6a5d262b4a3 --locked bonedry-cli
+          ~/.cargo/bin/bonedry --version || true
       - name: Blender como módulo de Python (bpy 5.3) y fuentes
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q fonts-inter libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6

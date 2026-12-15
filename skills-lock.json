@@ -415,6 +415,14 @@
       "skillPath": "SKILL.md",
       "computedHash": "5efce4f7f1d61d13f17c56e0e3176bc5cbe9826de8dcb174833c0fea2a9c6a27",
       "npm": "sculta-3d@0.4.7"
+    },
+    "bonedry": {
+      "source": "wrong-nebula/bonedry",
+      "commit": "d9e347466d24891163e0ead9c23fe6a5d262b4a3",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "5fb72056803e71dc9be73fbc53ec98e8823c555cf95ea06aa1ee71ee6e990f36",
+      "build": "cargo install --git https://github.com/wrong-nebula/bonedry.git --rev d9e347466d24891163e0ead9c23fe6a5d262b4a3 --locked bonedry-cli"
     }
   }
 }

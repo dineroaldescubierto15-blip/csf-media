@@ -161,7 +161,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   registro de ~450 bloques), `remotion-*`, `earshot`, `real-sound`, `real-sfx`, `find-skills`, y desde el 07-12-2026
   `mcp-for-blender`, `blender-*` (11) y `polyhaven`; desde el 13-12-2026 `animation-principles`, `motion-art-direction`,
   `explainer-video`, `animated-infographic`, `chart-animation`, `javascript-animation` (iart-ai/motion-skills) e `impeccable`
-  (sin scripts); desde el 15-12-2026 `sculta` (modelar objetos 3D por código → `blender3d.sculta()`; más tomas 3D de
+  (sin scripts); desde el 15-12-2026 `sculta` y `bonedry` (personajes con esqueleto y animación; mascota propia en prueba) (modelar objetos 3D por código → `blender3d.sculta()`; más tomas 3D de
   objetos en los Reels, petición de Pol). Inventario y uso: `docs/skills-video.md` §1b.
 - **3D (Blender)**: `generator/blender3d.py` (utilidades bpy: luz, cámara, materiales, render) + `generator/escenas3d/<slug>.py`
   (una escena por Reel, con `--toma`). Vista previa local: venv con `pip install bpy==5.3.0` y `--res 360 640 --samples 8 --frames 1,60`.

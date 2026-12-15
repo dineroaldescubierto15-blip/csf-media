@@ -91,3 +91,5 @@ Desde el 25-11-2026 (decisión de Pol) toda skill nueva se escanea **antes** de 
 - 15-12-2026: **sculta** (wrong-nebula/sculta, commit bdf85539, GPL-3.0): `tools/scan_skills.py` 10/10 SAFE. Solo se
   instala el SKILL.md; el ejecutable llega por npm con la versión fijada (`sculta-3d@0.4.7`) en `render-3d.yml`.
   Corre en local sin red ni claves; solo escribe el .glb en una carpeta temporal.
+- 15-12-2026: **bonedry** (wrong-nebula/bonedry, commit d9e34746, MIT): `tools/scan_skills.py` 15 SAFE. Solo el SKILL.md
+  en el repo; el binario se compila desde el commit fijado en `render-3d.yml`. Sin red ni claves al ejecutarse.
