@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>¿Cuánto Nvidia tienes en tu fondo? · Capital Sin Filtros</title>
+<meta name="description" content="Pon lo que tienes en un fondo indexado del S&P 500 y mira cuánto es de Nvidia, Apple o Microsoft, y cuánto se mueve tu fondo si una cae. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E7E7E3;--fg:#111110;--gold:#F4C542;--muted:#55554F;--card:#111110;--cfg:#F5F5F2;--cm:#A3A39E;--line:#2A2A28}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--card);color:var(--gold);font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);color:var(--cfg);border-radius:16px;padding:20px;margin-top:18px}
+.card h2{font-size:13px;color:var(--cm);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--cm);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:26px;font-weight:800;color:var(--cfg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--cm);font-weight:600}
+.row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row:last-child{border-bottom:0}
+.row .n{flex:1;font-weight:700}
+.row .p{color:var(--cm);font-size:14px;width:62px;text-align:right}
+.row .e{font-weight:800;color:var(--gold);width:110px;text-align:right}
+.big{font-weight:900;font-size:clamp(40px,12vw,54px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+input[type=range]{width:100%;accent-color:var(--gold);margin:14px 0 4px}
+.sel{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sel button{flex:1;min-width:90px;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--cfg);font:800 14px Inter,sans-serif;padding:10px 6px;border-radius:10px;cursor:pointer}
+.sel button[aria-pressed=true]{background:var(--gold);color:#111110;border-color:var(--gold)}
+.res{font-size:16px;line-height:1.5;margin-top:8px;color:var(--cfg)}
+.res b{color:var(--gold)}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:18px}
+.btn{display:block;text-align:center;background:var(--gold);color:#111110;font:800 15px Inter,sans-serif;padding:13px;border-radius:10px;text-decoration:none;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">CAPITAL SIN FILTROS · REGALO</span>
+<h1>¿Cuánto Nvidia tienes en tu fondo?</h1>
+<p class="sub">Si tienes un fondo indexado del S&amp;P 500, tienes un trocito de 500 empresas. Pon cuánto tienes y mira cuánto es de cada una de las grandes.</p>
+
+<section class="card">
+ <label for="cant">Lo que tienes en tu fondo del S&amp;P 500</label>
+ <div class="inp"><input id="cant" type="number" inputmode="decimal" min="0" step="10" value="1000"><span>€</span></div>
+ <div id="lista" style="margin-top:12px"></div>
+</section>
+
+<section class="card">
+ <h2>Si una empresa cae…</h2>
+ <div class="sel" id="emp"></div>
+ <input id="caida" type="range" min="1" max="60" value="10">
+ <div class="big" id="pct">−10 %</div>
+ <div class="res" id="efecto"></div>
+</section>
+
+<a class="btn" href="../">🎁 Más plantillas y calculadoras gratis</a>
+
+<p class="note">Pesos aproximados en el ETF SPY, que replica el S&amp;P 500, a 12/12/2026 (State Street): Apple 8,19 %, Microsoft 5,39 %, Nvidia 4,99 %; las 10 mayores, 35,71 %. Cambian cada día y pueden variar un poco según el fondo. El cálculo supone que el resto del índice no se mueve. Contenido informativo, no es asesoramiento financiero ni una recomendación de compra o venta. @capital.sin.filtros</p>
+</main>
+<script>
+const P=[["Apple",8.19],["Microsoft",5.39],["Nvidia",4.99],["Las 10 más grandes",35.71],["Las otras ~490",64.29]];
+const f=n=>{const r=Math.round(n*100)/100;const [e,c]=r.toFixed(2).split(".");return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+c+" €"};
+const pc=n=>n.toFixed(2).replace(".",",").replace(/,?0+$/,"")+" %";
+let sel=2;
+const cant=document.getElementById("cant"),caida=document.getElementById("caida");
+function pinta(){
+ const q=Math.max(0,parseFloat(cant.value)||0);
+ document.getElementById("lista").innerHTML=P.map(([n,w],i)=>`<div class="row"${i===3?' style="border-top:1px dashed #3a3a3a"':''}><span class="n">${n}</span><span class="p">${pc(w)}</span><span class="e">${f(q*w/100)}</span></div>`).join("");
+ document.getElementById("emp").innerHTML=P.slice(0,3).map(([n],i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${n}</button>`).join("");
+ const [n,w]=P[sel],c=+caida.value,efp=w*c/100,efe=q*efp/100;
+ document.getElementById("pct").textContent="−"+c+" %";
+ document.getElementById("efecto").innerHTML=`Si <b>${n}</b> cae un ${c} %, tu fondo baja un <b>${pc(efp)}</b>: unos <b>${f(efe)}</b> de tus ${f(q)}. No un ${c} %.`;
+}
+cant.addEventListener("input",pinta);caida.addEventListener("input",pinta);
+document.getElementById("emp").addEventListener("click",e=>{const i=e.target.dataset.i;if(i!==undefined){sel=+i;pinta()}});
+pinta();
+</script>
+</body>
+</html>
