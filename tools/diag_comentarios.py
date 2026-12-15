@@ -16,10 +16,10 @@ def get(base, path, params):
     except urllib.error.HTTPError as e:
         return {"_error": e.code, "_body": e.read().decode("utf-8", "replace")[:300]}
 
-for ver in ("v22.0", "v23.0", "v24.0"):
-    base = f"https://graph.instagram.com/{ver}"
-    me = get(base, "me", {"fields": "id,username,account_type"})
-    print("VER", ver, {k: me.get(k) for k in ("id", "username", "account_type", "_error")})
+UID = os.environ.get("IG_USER_ID", "").strip() or "17841428832055293"
+for base, who in (("https://graph.instagram.com/v22.0", "me"), ("https://graph.facebook.com/v22.0", UID)):
+    me = get(base, who, {"fields": "id,username"})
+    print("API", base.split("/")[2], {k: me.get(k) for k in ("id", "username", "_error")})
     if "_error" not in me:
         break
 uid = me["id"]
