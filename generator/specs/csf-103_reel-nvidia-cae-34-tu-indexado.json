@@ -1,0 +1,232 @@
+{
+ "slug": "csf-103_reel-nvidia-cae-34-tu-indexado",
+ "music_seed": 103,
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "fondo": "none",
+ "estilo": "v3a",
+ "pasos": [
+  "Qué pasa",
+  "Tu fondo",
+  "Diversificar"
+ ],
+ "plan": {
+  "formato": "Actualidad explicada con ángulo personal (tu fondo indexado)",
+  "idea": "Nvidia −34 % en 2026 y mínimo de 52 semanas (14/12): ¿cómo afecta a quien tiene un indexado del S&P 500? Peso ~5 % → una caída del 10 % mueve el fondo ~0,5 %. Concentración: top 10 = 35,7 %.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "−34 % ya en pantalla y '¿y tu fondo?'"
+   },
+   {
+    "escena": 2,
+    "nivel": "pico",
+    "que": "Promesa de la calculadora"
+   },
+   {
+    "escena": 3,
+    "nivel": 90,
+    "que": "Por qué: compran chips a crédito"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "¿PAGARÁN? (slam)"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "5 de 100 (slam)"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "−10 % → −0,5 %"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "Top 10 = 35,7 %"
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Comenta NVIDIA"
+   }
+  ],
+  "bucle": "Calculadora prometida en la escena 2 y pagada al final",
+  "donde_se_aplana": "escena 4 (noticia): golpe ¿PAGARÁN?",
+  "regalo": "Calculadora ¿cuánto Nvidia tienes? (docs/plantillas/indexado.html), palabra NVIDIA",
+  "visual": "v3a: tarjetas, ventana de calculadora, filas de pesos, barra de concentración",
+  "skills": [
+   "chart-animation",
+   "animated-infographic"
+  ],
+  "fuentes": "Investing.com y Yahoo Finance (cotización), Evercore/BofA/Melius (rebajas), State Street SPY 12/12/2026 (pesos); consultados el 15/12/2026",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Nvidia ha caído un 34 % este año. Y también está en tu fondo",
+    "clave": "−34 %",
+    "visual": "tarjeta con cifra + chip ¿y tu fondo?",
+    "texto_pantalla": "−34 % / ¿Y TU FONDO?"
+   },
+   {
+    "escena": 2,
+    "idea": "Al final te regalo una calculadora: cuánto Nvidia tienes tú.",
+    "clave": "calculadora",
+    "visual": "ventana calculadora",
+    "texto_pantalla": "REGALO AL FINAL"
+   },
+   {
+    "escena": 3,
+    "idea": "¿Por qué cae? Sus clientes de inteligencia artificial se end",
+    "clave": "deuda",
+    "visual": "2 tarjetas centros de datos/deuda",
+    "texto_pantalla": "COMPRAN CHIPS A CRÉDITO"
+   },
+   {
+    "escena": 4,
+    "idea": "Y el mercado duda de que puedan pagarlos.",
+    "clave": "¿pagarán?",
+    "visual": "titular en ventana",
+    "texto_pantalla": "¿PAGARÁN?"
+   },
+   {
+    "escena": 5,
+    "idea": "Ahora, la cuenta que importa. De cada 100 € de tu fondo, uno",
+    "clave": "5 de 100",
+    "visual": "filas de pesos + barra",
+    "texto_pantalla": "5 de 100"
+   },
+   {
+    "escena": 6,
+    "idea": "Si Nvidia cae un 10 %, tu fondo baja medio punto. No un 10.",
+    "clave": "−0,5 %",
+    "visual": "2 tarjetas comparadas",
+    "texto_pantalla": "NO UN 10 %"
+   },
+   {
+    "escena": 7,
+    "idea": "Eso es diversificar. Ojo: las 10 más grandes ya son más de u",
+    "clave": "35,7 %",
+    "visual": "barra de concentración",
+    "texto_pantalla": "35,7 %"
+   },
+   {
+    "escena": 8,
+    "idea": "Comenta NVIDIA y te envío la calculadora gratis.",
+    "clave": "NVIDIA",
+    "visual": "ventana comenta",
+    "texto_pantalla": "Comenta NVIDIA"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Nvidia ha caído un treinta y cuatro por ciento este año. Y también está en tu fondo del ese pe quinientos.",
+   "texto": "Nvidia ha caído un 34 % este año. Y también está en tu fondo del S&P 500.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:10px\">\n<div class=\"v3chip\" id=\"c0\">NVIDIA EN 2026</div>\n<div class=\"v3c\" id=\"k0\" style=\"width:900px;padding:34px;display:flex;align-items:center;gap:30px\"><i data-icon=\"lucide:cpu\" data-size=\"140\" class=\"w\"></i><div><div style=\"font:700 36px Inter;color:#8A8A85\">Acción de Nvidia</div><div class=\"v3big\" style=\"font-size:170px;line-height:1\">−34 %</div></div></div>\n<div id=\"st0\" style=\"transform:rotate(-3deg)\"><div class=\"v3chip\" style=\"font-size:42px;padding:16px 32px;background:#F4C542;color:#111110\">¿Y TU FONDO?</div></div>\n<div class=\"v3c\" id=\"k1\" style=\"width:900px;display:flex;align-items:center;gap:24px;padding:24px 30px\"><i data-icon=\"lucide:chart-pie\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 46px Inter;color:#F5F5F2\">Fondo indexado S&amp;P 500</div></div></div>\n<div class=\"src\">Cotización ~124 $ el 14/12/2026, mínimo de 52 semanas; −33,7 % en 2026 (Investing.com, consultado el 15/12/2026).</div>\n<script>{const tl=TL(0);tl.from(\"#c0\",{y:-20,duration:.3},0);tl.from(\"#k0\",{scale:.92,rotation:-2,duration:.45,ease:\"back.out(2)\"},0);tl.from(\"#k0 .v3big\",{y:30,duration:.4},0.1);tl.from(\"#st0\",{scale:2.4,opacity:0,duration:.25,ease:\"power3.in\"},1.8);tl.from(\"#k1\",{x:120,opacity:0,duration:.35},1.1);}</script>"
+  },
+  {
+   "voz": "Al final te regalo una calculadora: cuánto Nvidia tienes tú.",
+   "texto": "Al final te regalo una calculadora: cuánto Nvidia tienes tú.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\">\n<div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">CALCULADORA DE REGALO</div>\n<div data-win=\"calculadora.html\">\n <div class=\"v3row\" data-in=\"0.4\" data-a=\"left\"><span>Tu fondo</span><b>1.000 €</b></div>\n <div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>En Nvidia</span><b>?? €</b></div>\n <div class=\"v3row\" data-in=\"1.6\" data-a=\"left\"><span>En Apple</span><b>?? €</b></div></div>\n<i data-icon=\"lucide:gift\" data-size=\"110\" class=\"g\" data-in=\"2.2\" data-a=\"pop\"></i><div class=\"v3chip w\" data-in=\"3.0\" data-a=\"left\">PON TU CANTIDAD</div></div>"
+  },
+  {
+   "voz": "¿Por qué cae? Sus clientes de inteligencia artificial se endeudan para comprar sus chips.",
+   "texto": "¿Por qué cae? Sus clientes de inteligencia artificial se endeudan para comprar sus chips.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:28px\">\n<div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px\">¿por qué?</div>\n<div class=\"row\" style=\"gap:22px;width:920px\"><div class=\"v3c\" data-in=\"0.8\" data-a=\"pop\" style=\"flex:1;display:grid;place-items:center;gap:10px;padding:26px\"><i data-icon=\"lucide:server\" data-size=\"100\" class=\"w\"></i><div style=\"font:700 32px Inter;color:#CFCFCA\">Centros de datos de IA</div></div><div class=\"v3c\" data-in=\"1.6\" data-a=\"pop\" style=\"flex:1;display:grid;place-items:center;gap:10px;padding:26px\"><i data-icon=\"lucide:landmark\" data-size=\"100\" class=\"w\"></i><div style=\"font:700 32px Inter;color:#CFCFCA\">Mucha deuda</div></div></div>\n<i data-icon=\"lucide:credit-card\" data-size=\"70\" class=\"g\" data-in=\"2.2\" data-a=\"pop\"></i><div class=\"v3chip w\" data-in=\"3.9\" data-a=\"pop\">NEOCLOUDS</div>\n<div data-in=\"3.0\" data-a=\"left\"><div class=\"v3chip\" style=\"font-size:38px;padding:14px 28px\">COMPRAN CHIPS A CRÉDITO</div></div></div>\n<div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Evercore ISI y Bank of America rebajan su precio objetivo por la financiación de los «neoclouds» (dic. 2026).</div>"
+  },
+  {
+   "voz": "Y el mercado duda de que puedan pagarlos.",
+   "texto": "Y el mercado duda de que puedan pagarlos.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 1.0,
+     "s": "boom",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:28px\">\n<div data-win=\"noticia\">\n <div style=\"font:800 52px/1.15 Inter;color:#F5F5F2\" data-in=\"0.1\" data-a=\"words\">Nvidia reconoce por primera vez riesgos en la financiación de la IA</div>\n <div style=\"font:600 28px Inter;color:#8A8A85;margin-top:16px\" data-in=\"0.9\" data-a=\"fade\">Informe oficial · diciembre 2026</div></div>\n<div data-in=\"1.0\" data-d=\"0.45\" data-a=\"slam\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:110px\">¿PAGARÁN?</div></div>\n<i data-icon=\"lucide:trending-down\" data-size=\"110\" class=\"w\" data-in=\"1.7\" data-a=\"pop\"></i></div>"
+  },
+  {
+   "voz": "Ahora, la cuenta que importa. De cada cien euros de tu fondo, unos cinco son de Nvidia.",
+   "texto": "Ahora, la cuenta que importa. De cada 100 € de tu fondo, unos 5 son de Nvidia.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\">\n<div class=\"v3chip\" data-in=\"0\" data-a=\"left\">LA CUENTA QUE IMPORTA</div>\n<div data-win=\"tu fondo S&amp;P 500 · 100 €\">\n <div style=\"font:700 30px Inter;color:#8A8A85;margin-bottom:8px\" data-in=\"0.9\" data-a=\"fade\">De cada 100 €:</div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Apple</span><b>8,2 €</b></div>\n <div class=\"v3row\" data-in=\"2.0\" data-a=\"left\"><span>Microsoft</span><b>5,4 €</b></div>\n <div class=\"v3row\" data-in=\"2.6\" data-a=\"left\" style=\"color:#F4C542\"><span>Nvidia</span><b>5,0 €</b></div>\n <div class=\"v3bar\" data-in=\"2.9\" data-a=\"fade\" style=\"margin-top:16px\"><i id=\"nb\" style=\"width:5%\"></i></div></div>\n<div data-in=\"3.3\" data-d=\"0.45\" data-a=\"slam\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:130px\">5 de 100</div></div></div>\n<div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Pesos en el ETF SPY (S&amp;P 500) a 12/12/2026: Apple 8,19 %, Microsoft 5,39 %, Nvidia 4,99 %. Varían cada día.</div>\n<script>{const tl=TL(4);tl.from(\"#nb\",{width:\"0%\",duration:.6},3.0);}</script>"
+  },
+  {
+   "voz": "Si Nvidia cae un diez por ciento, tu fondo baja medio punto. No un diez.",
+   "texto": "Si Nvidia cae un 10 %, tu fondo baja medio punto. No un 10.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\">\n<div class=\"row\" style=\"gap:22px;width:920px\"><div class=\"v3c\" data-in=\"0\" data-a=\"pop\" style=\"flex:1;display:grid;place-items:center;gap:8px;padding:28px\"><div style=\"font:700 32px Inter;color:#8A8A85\">Nvidia</div><div class=\"v3big\" style=\"font-size:110px;color:#F5F5F2;text-shadow:none\">−10 %</div></div><div class=\"v3c\" data-in=\"1.4\" data-a=\"pop\" style=\"flex:1;display:grid;place-items:center;gap:8px;padding:28px\"><div style=\"font:700 32px Inter;color:#8A8A85\">Tu fondo</div><div class=\"v3big\" style=\"font-size:110px\">−0,5 %</div></div></div>\n<div class=\"v3chip w\" data-in=\"2.2\" data-a=\"left\">5 % × 10 % = 0,5 %</div>\n<div data-in=\"2.9\" data-a=\"stamp\" data-sfx=\"pop\"><div class=\"v3chip\" style=\"font-size:44px;padding:16px 32px\">NO UN 10 %</div></div></div>\n<div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cálculo propio con un peso del 5 %, si el resto del índice no se mueve.</div>"
+  },
+  {
+   "voz": "Eso es diversificar. Ojo: las diez más grandes ya son más de un tercio.",
+   "texto": "Eso es diversificar. Ojo: las 10 más grandes ya son más de un tercio.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:28px\">\n<div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">diversificar</div>\n<div data-win=\"S&amp;P 500 · 500 empresas\">\n <div style=\"font:700 34px Inter;color:#CFCFCA\">Las 10 más grandes</div>\n <div class=\"v3big\" data-in=\"1.3\" data-a=\"pop\" style=\"font-size:140px\">35,7 %</div>\n <div class=\"v3bar\" data-in=\"1.7\" data-a=\"fade\" style=\"margin-top:14px\"><i id=\"tb\" style=\"width:35.7%\"></i></div></div>\n<div class=\"v3chip w\" data-in=\"2.6\" data-a=\"left\">MÁS DE UN TERCIO</div></div>\n<div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Peso de las 10 mayores en el ETF SPY a 12/12/2026 (State Street).</div>\n<script>{const tl=TL(6);tl.from(\"#tb\",{width:\"0%\",duration:.8},1.8);}</script>"
+  },
+  {
+   "voz": "Comenta envidia y te la envío gratis.",
+   "texto": "Comenta NVIDIA y te la envío gratis.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:28px\">\n<div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:100px\">gratis para ti</div>\n<div data-win=\"¿cuánto Nvidia tienes?\">\n <div style=\"font:800 60px Inter;color:#F4C542;text-align:center\" data-in=\"0.4\" data-a=\"fade\">Tu fondo → tus €</div>\n <div style=\"background:#1E1E1C;border-radius:24px;padding:24px 28px;font:700 44px Inter;color:#F5F5F2;margin-top:22px\" data-in=\"0.7\" data-a=\"fade\"><span data-in=\"0.8\" data-a=\"type\" data-sfx=\"type\">Comenta NVIDIA</span></div></div>\n<div class=\"v3chip\" data-in=\"1.6\" data-a=\"stamp\" data-sfx=\"pop\">TE LLEGA POR PRIVADO</div></div>\n<div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Sin recomendación de compra ni de venta. Contenido informativo, no es asesoramiento financiero.</div>"
+  }
+ ]
+}
