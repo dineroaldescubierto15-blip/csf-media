@@ -1,0 +1,262 @@
+{
+ "slug": "csf-100_reel-reto-mensual-7200",
+ "music_seed": 100,
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "Al día",
+  "2027"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Reto de ahorro (serie Retos de ahorro 2027, N.º 11), Haz la cuenta; pedido por una seguidora (docs/retos.md, SIGUIENTE)",
+  "idea": "Cada mes, el día de cobro, apartas 600 €: 7.200 € en 2027; a la mitad 3.600 €; o tu propia cifra con la plantilla a tu medida.",
+  "por_que_se_comparte": "Regla de una frase + cifra anual redonda (familia csf-94), viene de una pregunta real de una seguidora, cae en propósitos de enero y la plantilla a tu medida da motivo para comentar.",
+  "palabra_clave": "Reto de ahorro 2027",
+  "palabra_reto": "MENSUAL",
+  "ganchos": [
+   "Siete mil doscientos euros en 2027. Con una transferencia al mes. (5,4,4,5)",
+   "600 € al mes: así llegas a 7.200 € en 2027. (4,4,3,4)",
+   "Una seguidora preguntó cómo guardar 600 € al mes. (3,4,4,3)"
+  ],
+  "gancho": "Siete mil doscientos euros en dos mil veintisiete. Con una transferencia al mes.",
+  "bucle": "Escena 2 promete la plantilla al final; se paga en la escena 7 con la tabla (12 meses → 7.200 €), que empalma con la portada.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado: 7.200 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Lo pidió una seguidora + plantilla al final"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La regla: 600 € el día de cobro"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Menos de 20 € al día"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "7.200 € (punch)"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "A la mitad 3.600 € o tu cifra"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Comenta MENSUAL"
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (la regla): se compensa con filas y botón que aparecen al ritmo de la voz.",
+  "re_ganchos": [
+   "~4 s: 'Lo pidió una seguidora'",
+   "~9 s: 'La regla'",
+   "~13 s: 'menos de veinte euros al día'",
+   "~19 s: '¿Mucho?'"
+  ],
+  "recompensa": "Cuánto se ahorra en el año, cuánto es al día, la versión a la mitad y la plantilla a tu medida (web interactiva + imagen).",
+  "cta": "Comenta MENSUAL y te llega la plantilla gratis (respuesta automática). Caption: guardar y seguir la cuenta.",
+  "skills": "estilo v3-A (ventana de app, burbuja, filas, calculadora, barras, interruptor), gsap (wheel, punch, stamp, type, TL), iconos Lucide, tabla_reto.py, earshot (escucha). Sin 3D: estilo v3-A.",
+  "visual": "estilo v3-A: app del banco con transferencia programada + comentario de seguidora (familia nueva: transferencia/banco)",
+  "claridad": "Una sola regla (600 € el día de cobro), cifras dichas cuando se ven.",
+  "fuentes": [
+   "Cálculo propio con Python: 600 × 12 = 7.200 €; ÷ 365 = 19,73 €/día; mitad 3.600 €; 100 € → 1.200 €"
+  ],
+  "experimentos": [
+   "E6"
+  ],
+  "nota_experimentos": "Reto: grupo de control de E1/E2/E4/E5/E7. Martes: E3 no aplica.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Resultado primero: 7.200 € en 2027 con una transferencia al mes",
+    "clave": "7.200 €",
+    "visual": "app del banco con transferencia programada de 600 € y los 12 meses que se encienden",
+    "texto_pantalla": "RETOS DE AHORRO 2027 · N.º 11 / 600 € cada mes / 7.200 € / UNA TRANSFERENCIA AL MES",
+    "cambios": [
+     "0,0 s todo visible, ventana entra con zoom",
+     "0,15-1,5 s se encienden los meses",
+     "1,6 s sello"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Origen real (pregunta de una seguidora) y bucle abierto",
+    "clave": "PLANTILLA GRATIS",
+    "visual": "burbuja de comentario + tarjeta plantilla + chip",
+    "texto_pantalla": "¿Alguna para guardar todos los meses 600 €? / AL FINAL: PLANTILLA GRATIS / PARA IMPRIMIR O EN EL MÓVIL",
+    "cambios": [
+     "0,0 s comentario",
+     "1,4 s tarjeta",
+     "2,6 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "La regla: el día de cobro apartas 600 €",
+    "clave": "600 €",
+    "visual": "ventana del banco: nómina recibida, apartas 600 €, botón programar",
+    "texto_pantalla": "LA REGLA: EL DÍA DE COBRO / Nómina recibida ✓ / Apartas 600 € / Programar cada mes / antes de gastar nada",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s ventana",
+     "1,3 s fila 600 €",
+     "1,8 s botón",
+     "2,6 s texto"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "En el día a día: menos de 20 €",
+    "clave": "19,73 €",
+    "visual": "calculadora 7.200 ÷ 365 y la cifra con golpe",
+    "texto_pantalla": "600 € AL MES SON… / 7.200 € ÷ 365 días / 19,73 € al día / menos de 20 € al día",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s cuenta escrita",
+     "0,8 s cifra punch",
+     "1,6 s texto"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "12 meses: 7.200 €",
+    "clave": "7.200 €",
+    "visual": "barras acumuladas que suben + rodillo con punch",
+    "texto_pantalla": "12 MESES DE 2027 / barras E…D / 7.200 € / el 31 de diciembre",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s barras",
+     "1,4 s rodillo",
+     "1,5 s punch",
+     "2,6 s texto"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Versión a la mitad y a tu medida",
+    "clave": "3.600 €",
+    "visual": "interruptor 600/mitad + rodillo 3.600 + chip elige tu cifra",
+    "texto_pantalla": "¿Mucho? / 600 €/mes | A la mitad / 3.600 € / O ELIGE TU CIFRA: 100 € → 1.200 €",
+    "cambios": [
+     "0,0 s ¿Mucho?",
+     "0,7 s interruptor",
+     "1,0 s rodillo",
+     "2,2 s chip"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Cierre: comenta MENSUAL",
+    "clave": "MENSUAL",
+    "visual": "chip + miniatura de la tabla + texto",
+    "texto_pantalla": "COMENTA «MENSUAL» / plantilla gratis por mensaje privado",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s tabla",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Siete mil doscientos euros en dos mil veintisiete. Con una transferencia al mes.",
+   "texto": "7.200 euros en 2027. Con una transferencia al mes.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 11</div><div data-win=\"transferencia_programada.app\" id=\"w1\"><div class=\"v3row\"><span>Cada mes, el día de cobro</span><b>600 €</b></div><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap\">7.200 €</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:0 0 20px\">en 2027</div><div style=\"display:grid;grid-template-columns:repeat(6,1fr);gap:10px\"><div id=\"m0\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">ENE<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m1\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">FEB<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m2\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">MAR<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m3\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">ABR<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m4\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">MAY<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m5\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">JUN<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m6\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">JUL<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m7\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">AGO<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m8\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">SEP<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m9\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">OCT<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m10\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">NOV<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div><div id=\"m11\" style=\"height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1C;color:#CFCFCA;font:800 26px Inter;line-height:1.1\">DIC<span style=\"font:700 22px Inter;color:#8A8A85\">600 €</span></div></div></div><div id=\"se1\" class=\"v3chip w\" style=\"font-size:38px\">UNA TRANSFERENCIA AL MES</div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,rotation:-2,duration:.45,ease:\"power2.out\"},0);for(let i=0;i<12;i++)tl.to(\"#m\"+i,{background:\"#F4C542\",color:\"#0A0A0A\",duration:.12},0.15+i*0.12);tl.from(\"#se1\",{scale:1.35,duration:.3,ease:\"back.out(2)\"},1.6);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "voz": "Lo pidió una seguidora. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Lo pidió una seguidora. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><div data-win=\"comentarios\" data-in=\"0\" data-a=\"up\"><div class=\"bub\" style=\"font:700 44px/1.3 Inter\">¿Alguna para guardar todos los meses 600 €?</div><div style=\"font:700 28px Inter;color:#8A8A85;margin-top:10px\">una seguidora</div></div><div class=\"v3c\" data-in=\"1.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.6\" data-a=\"left\">PARA IMPRIMIR O EN EL MÓVIL</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "voz": "La regla: el día que cobras, apartas seiscientos euros. Antes de gastar nada.",
+   "texto": "La regla: el día que cobras, apartas 600 euros. Antes de gastar nada.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA: EL DÍA DE COBRO</div><div data-win=\"banco · hoy\" data-in=\"0.3\" data-a=\"up\"><div class=\"v3row\"><span>Nómina recibida</span><b>✓</b></div><div class=\"v3row\" data-in=\"1.3\" data-a=\"left\"><span>Apartas para 2027</span><b style=\"color:#F4C542\">600 €</b></div><div class=\"v3btn y\" data-in=\"1.8\" data-a=\"pop\" data-sfx=\"click\" style=\"margin-top:20px;text-align:center\">Programar cada mes</div></div><div class=\"dark\" data-in=\"2.6\" data-a=\"up\">antes de gastar nada</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Son menos de veinte euros al día.",
+   "texto": "Son menos de 20 euros al día.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">600 € AL MES SON…</div><div data-win=\"por_dia.calc\"><div class=\"v3mono\" data-in=\"0.2\" data-a=\"type\">7.200 € ÷ 365 días</div><div class=\"v3big\" data-in=\"0.8\" data-a=\"punch\" data-sfx=\"caja\" style=\"font-size:200px;text-align:center;white-space:nowrap\">19,73 €</div><div style=\"text-align:center;font:800 44px Inter;color:#CFCFCA\">al día</div></div><div class=\"dark\" data-in=\"1.6\" data-a=\"up\">menos de 20 € al día</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">600 € × 12 ÷ 365 = 19,73 € al día (cálculo propio).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Doce meses: siete mil doscientos euros el treinta y uno de diciembre.",
+   "texto": "12 meses: 7.200 euros el 31 de diciembre.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">12 MESES DE 2027</div><div data-win=\"ahorro_acumulado\"><div id=\"bars5\" style=\"display:flex;align-items:flex-end;gap:10px;height:270px\"><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:19px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">E</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:38px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">F</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:57px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">M</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:76px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">A</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:95px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">M</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:114px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">J</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:133px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">J</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:152px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">A</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:171px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">S</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:190px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">O</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:209px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">N</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:228px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">D</span></div></div></div><div data-in=\"1.5\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:230px;white-space:nowrap\" data-in=\"1.4\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"7200\" data-suf=\" €\"></div></div><div class=\"dark\" data-in=\"2.6\" data-a=\"up\">el 31 de diciembre</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">600 € × 12 meses = 7.200 € (cálculo propio). Ahorro, no inversión: sin rentabilidad.</div><script>{const tl=TL(4);tl.from(\"#bars5 i\",{scaleY:0,transformOrigin:\"bottom\",duration:.35,stagger:.08,ease:\"power2.out\"},0.2);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "¿Mucho? Hazlo a la mitad: tres mil seiscientos. O elige tu cifra.",
+   "texto": "¿Mucho? Hazlo a la mitad: 3.600. O elige tu cifra.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Mucho?</div><div data-win=\"modo del reto\"><div class=\"tg\"><span id=\"t1\" class=\"on\">600 €/mes</span><span id=\"t2\">A la mitad</span></div><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"1.0\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"3600\" data-suf=\" €\"></div></div><div class=\"v3chip\" data-in=\"2.2\" data-a=\"stamp\" data-sfx=\"pop\">O ELIGE TU CIFRA: 100 € → 1.200 €</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">300 € × 12 = 3.600 €; 100 € × 12 = 1.200 € (cálculo propio).</div><script>{const tl=TL(5);tl.set(\"#t1\",{className:\"\"},0.7);tl.set(\"#t2\",{className:\"on\"},0.7);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "voz": "Comenta mensual y te llega la plantilla gratis.",
+   "texto": "Comenta MENSUAL y te llega la plantilla gratis.",
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «MENSUAL»</div><img src=\"assets/tabla.png\" data-in=\"0.2\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">plantilla gratis<br>por mensaje privado</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}
