@@ -61,12 +61,13 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 8 | csf-91 | Escalera del 1 % (del 1 % al 12 % del sueldo; con 1.200 €: 936 €) · ESCALERA | `posts/recursos/reto-escalera-1-2027.png` + web `plantillas/escalera.html` |
 | 9 | csf-94 | Calendario (el número del día en €: 5.738 € en 2027; a la mitad, 2.869 €) · CALENDARIO | `posts/recursos/reto-calendario-2027.png` |
 | 10 | csf-97 | Meses (cada día, el número del mes: 2.382 € en 2027; a la mitad, 1.191 €) · MESES | `posts/recursos/reto-meses-2027.png` + web `plantillas/meses.html` |
+| 11 | csf-100 | Mensual a tu medida (600 €/mes: 7.200 € en 2027; a la mitad, 3.600 €; pedido por una seguidora) · MENSUAL | `posts/recursos/reto-mensual-2027.png` + web `plantillas/mensual.html` |
 
-Siguiente número libre: **11**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **12**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
-- **SIGUIENTE (pedido por una seguidora, 14-12-2026: "¿alguna para guardar todos los meses 600 €?")**: reto de ahorro
+- **HECHO en csf-100 (15-12-2026). (Pedido por una seguidora, 14-12-2026: "¿alguna para guardar todos los meses 600 €?")**: reto de ahorro
   mensual a tu medida: "600 € al mes son 7.200 € en 2027" (a la mitad, 300 € → 3.600 €). Plantilla ya hecha:
   `docs/plantillas/mensual.html` (eliges la cantidad, 12 meses para marcar, por semana y por día). Falta la imagen
   para imprimir y el Reel (palabra propuesta: MENSUAL). Gancho: la pregunta real de una seguidora, sin datos personales.
