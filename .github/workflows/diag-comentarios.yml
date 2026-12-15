@@ -1,0 +1,21 @@
+# Diagnóstico de comentarios que Instagram cuenta pero la API no devuelve (15-12-2026). Solo lectura.
+name: Diagnóstico de comentarios
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Cuántos Reels recientes revisar"
+        required: false
+        default: "4"
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnóstico
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/diag_comentarios.py "${{ inputs.n }}"
