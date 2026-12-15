@@ -1,0 +1,268 @@
+{
+ "slug": "csf-102_reel-mito-paga-extra-21000",
+ "music_seed": 102,
+ "estilo": "v3a",
+ "pasos": [
+  "14 pagas",
+  "12 pagas",
+  "El truco"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Mito en 30 s (serie 'Mito o realidad') con gancho de aviso/mito (E1); pilar Mitos y errores / Finanzas personales; oportuno: la paga extra de Navidad se cobra estos días",
+  "idea": "La paga extra no es dinero de más: con 21.000 € brutos, 14 pagas de 1.500 € o 12 de 1.750 € suman lo mismo; el truco es decidir antes qué parte va al ahorro.",
+  "por_que_se_comparte": "Cae justo cuando llega la paga extra de Navidad, corrige una creencia muy común y se manda a quien 'ya tiene planes' para la paga.",
+  "palabra_clave": "Paga extra",
+  "palabra_regalo": "PAGAS",
+  "ganchos": [
+   "Mito: tu paga extra no es dinero extra. (5,5,4,4)",
+   "21.000 € al año: en 14 pagas o en 12, lo mismo. (4,4,3,3)",
+   "La paga extra de diciembre la has ganado tú, mes a mes. (3,4,3,3)"
+  ],
+  "gancho": "Mito: tu paga extra no es dinero extra.",
+  "bucle": "Escena 2 promete la calculadora; se paga en la escena 7. El cierre (decidir antes) vuelve a la nómina de la portada.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "MITO sobre la nómina"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Es tu sueldo repartido + calculadora al final"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "14 pagas: 1.500 €"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "12 pagas: 1.750 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Al año, igual (slam)"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "El truco"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Comenta PAGAS"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (12 pagas): barras que crecen y rodillo.",
+  "re_ganchos": [
+   "~3 s: 'Es tu sueldo'",
+   "~8 s: 'veintiún mil'",
+   "~13 s: 'En doce pagas'",
+   "~16 s: 'Al año, lo mismo'",
+   "~20 s: 'El truco'"
+  ],
+  "recompensa": "Entender que la extra es sueldo propio y la calculadora con el plan para la paga extra.",
+  "cta": "Comenta PAGAS y te llega la calculadora gratis (respuesta automática).",
+  "skills": "estilo v3-A (nómina, barras de pagas, comparación, barra, botón), gsap (wheel, punch, slam, stamp, TL), iconos Lucide, earshot (escucha). Sin 3D.",
+  "visual": "estilo v3-A: barras de 14 frente a 12 pagas (familia nueva: pagas en barras) + nómina en la portada",
+  "claridad": "Todo en bruto y dicho ('brutos'); una sola idea; sin cifras de IRPF.",
+  "fuentes": [
+   "Estatuto de los Trabajadores, art. 31 (dos gratificaciones extraordinarias, una en Navidad; prorrateo por convenio)",
+   "Real Decreto 126/2026 (SMI 2026: 1.221 € × 14), en la calculadora",
+   "Cálculo propio con Python: 21.000 ÷ 14 = 1.500; ÷ 12 = 1.750"
+  ],
+  "experimentos": [
+   "E1",
+   "E2",
+   "E6"
+  ],
+  "nota_experimentos": "E1 (gancho de aviso/mito) y E2 (cierre con palabra para comentar). Sin E5: control de E5 hoy (csf-101 lo lleva).",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Mito: la paga extra no es dinero extra",
+    "clave": "MITO",
+    "visual": "nómina de diciembre con la paga extra y sello MITO",
+    "texto_pantalla": "MITO O REALIDAD / Sueldo de diciembre 1.500 € / Paga extra +1.500 € / «Dinero extra» / MITO",
+    "cambios": [
+     "0,0 s ventana con zoom",
+     "0,2-0,5 s filas",
+     "1,5 s sello MITO"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Es tu sueldo repartido + bucle abierto (calculadora)",
+    "clave": "CALCULADORA GRATIS",
+    "visual": "frase grande + tarjeta + chip",
+    "texto_pantalla": "Es tu sueldo, repartido / AL FINAL: CALCULADORA GRATIS / 12 O 14 PAGAS",
+    "cambios": [
+     "0,0 s frase",
+     "1,6 s tarjeta",
+     "2,6 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "21.000 € brutos en 14 pagas: 1.500 €",
+    "clave": "1.500 €",
+    "visual": "14 barras (2 extras doradas) + cifra punch",
+    "texto_pantalla": "21.000 € BRUTOS AL AÑO / 14 barras / 1.500 € / al mes, 14 veces",
+    "cambios": [
+     "0,0 s chip",
+     "0,6 s ventana",
+     "0,8-1,8 s barras",
+     "2,8 s punch",
+     "3,4 s texto"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "En 12 pagas: 1.750 € cada mes",
+    "clave": "1.750 €",
+    "visual": "12 barras iguales + rodillo",
+    "texto_pantalla": "EN 12 PAGAS / 12 barras / 1.750 € / cada mes",
+    "cambios": [
+     "0,0 s chip",
+     "0,3-0,9 s barras",
+     "1,0 s rodillo",
+     "1,8 s texto"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Al año, lo mismo: solo cambia cuándo",
+    "clave": "=",
+    "visual": "comparación 14×1.500 = 12×1.750 + signo igual con golpe",
+    "texto_pantalla": "AL AÑO / 14 × 1.500 € 21.000 € / 12 × 1.750 € 21.000 € / = / solo cambia cuándo lo cobras",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s fila",
+     "0,6 s fila",
+     "1,1 s slam",
+     "2,0 s texto"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Truco: decidir antes qué parte va al ahorro",
+    "clave": "50 %",
+    "visual": "ventana de la paga con barra al ahorro + botón",
+    "texto_pantalla": "EL TRUCO / Al ahorro 50 % / Para gastar 50 % / Decidido antes de cobrar / antes de que llegue",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s ventana",
+     "0,8 s barra",
+     "2,0 s botón",
+     "2,8 s texto"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Cierre: comenta PAGAS",
+    "clave": "PAGAS",
+    "visual": "chip + captura de la calculadora + texto",
+    "texto_pantalla": "COMENTA «PAGAS» / calculadora gratis por mensaje privado",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s captura",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Mito: tu paga extra no es dinero extra.",
+   "texto": "Mito: tu paga extra no es dinero extra.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">MITO O REALIDAD</div><div data-win=\"nomina_diciembre.pdf\" id=\"w1\"><div class=\"v3row\"><span>Sueldo de diciembre</span><b>1.500 €</b></div><div class=\"v3row\"><span>Paga extra de Navidad</span><b style=\"color:#F4C542\">+1.500 €</b></div><div class=\"dark\" style=\"color:#F5F5F2;font-size:64px;text-align:center;margin-top:16px;line-height:1.1\">«Dinero extra»</div></div><div id=\"se1\" class=\"v3big\" style=\"font-size:150px;transform:rotate(-6deg);border:10px solid #0A0A0A;border-radius:24px;padding:0 30px;color:#0A0A0A\">MITO</div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,rotation:-2,duration:.45,ease:\"power2.out\"},0);tl.from(\"#w1 .v3row\",{x:-40,duration:.3,stagger:.3},0.2);tl.from(\"#se1\",{scale:1.3,duration:.3,ease:\"back.out(2)\"},1.5);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "voz": "Es tu sueldo, repartido de otra forma. Al final, la calculadora gratis.",
+   "texto": "Es tu sueldo, repartido de otra forma. Al final, la calculadora gratis.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px;text-align:center;line-height:1.05\">Es tu sueldo,<br>repartido</div><i data-icon=\"lucide:split\" data-size=\"110\" data-in=\"0.8\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><div class=\"v3c\" data-in=\"1.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:calculator\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">CALCULADORA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"3.0\" data-a=\"left\">12 O 14 PAGAS</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "voz": "Con veintiún mil euros brutos al año, en catorce pagas cobras mil quinientos.",
+   "texto": "Con 21.000 euros brutos al año, en 14 pagas cobras 1.500.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:60px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">21.000 € BRUTOS AL AÑO</div><div data-win=\"14 pagas\" data-in=\"0.6\" data-a=\"up\"><div style=\"display:flex;gap:8px;align-items:flex-end;height:160px\"><div id=\"a0\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a1\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a2\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a3\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a4\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a5\" style=\"flex:1;height:150px;border-radius:12px;background:#F4C542;align-self:flex-end\"></div><div id=\"a6\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a7\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a8\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a9\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a10\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a11\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a12\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"a13\" style=\"flex:1;height:150px;border-radius:12px;background:#F4C542;align-self:flex-end\"></div></div><div data-in=\"1.8\" data-a=\"fade\" style=\"display:flex;justify-content:space-between;font:700 24px Inter;color:#8A8A85;margin-top:8px\"><span>ene</span><span>jun + extra</span><span>dic + extra</span></div></div><div data-in=\"2.8\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:180px;white-space:nowrap\">1.500 €</div></div><div class=\"dark\" data-in=\"3.4\" data-a=\"up\">al mes, 14 veces</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">21.000 € ÷ 14 = 1.500 € brutos (cálculo propio).</div><script>{const tl=TL(2);tl.from(\"[id^=a]\",{scaleY:0,transformOrigin:\"bottom\",duration:.25,stagger:.07},0.8);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "En doce pagas, mil setecientos cincuenta. Cada mes.",
+   "texto": "En 12 pagas, 1.750. Cada mes.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:60px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">EN 12 PAGAS</div><div data-win=\"12 pagas · extras prorrateadas\" data-in=\"0.2\" data-a=\"up\"><div style=\"display:flex;gap:8px;align-items:flex-end;height:160px\"><div id=\"b0\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b1\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b2\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b3\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b4\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b5\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b6\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b7\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b8\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b9\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b10\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div><div id=\"b11\" style=\"flex:1;height:110px;border-radius:12px;background:#3A3A37;align-self:flex-end\"></div></div></div><div class=\"v3big\" data-in=\"1.0\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"1750\" data-suf=\" €\" style=\"font-size:180px;white-space:nowrap\"></div><div class=\"dark\" data-in=\"1.8\" data-a=\"up\">cada mes</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">21.000 € ÷ 12 = 1.750 € brutos (cálculo propio).</div><script>{const tl=TL(3);tl.from(\"[id^=b]\",{scaleY:0,transformOrigin:\"bottom\",duration:.25,stagger:.05},0.3);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Al año, lo mismo. Solo cambia cuándo lo cobras.",
+   "texto": "Al año, lo mismo. Solo cambia cuándo lo cobras.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">AL AÑO</div><div data-win=\"comparar\" data-in=\"0.2\" data-a=\"up\"><div class=\"v3row\"><span>14 × 1.500 €</span><b>21.000 €</b></div><div class=\"v3row\" data-in=\"0.6\" data-a=\"left\"><span>12 × 1.750 €</span><b>21.000 €</b></div></div><div data-in=\"1.1\" data-d=\"0.45\" data-a=\"slam\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:190px;white-space:nowrap\">=</div></div><div class=\"dark\" data-in=\"2.0\" data-a=\"up\">solo cambia <b style=\"background:#F4C542;padding:0 10px;border-radius:10px\">cuándo</b> lo cobras</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Estatuto de los Trabajadores, art. 31: dos pagas extra al año (una en Navidad); el convenio puede prorratearlas.</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "El truco: decide qué parte va al ahorro antes de que llegue.",
+   "texto": "El truco: decide qué parte va al ahorro antes de que llegue.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">EL TRUCO</div><div data-win=\"paga extra · diciembre\" data-in=\"0.3\" data-a=\"up\"><div class=\"v3row\"><span>Al ahorro</span><b style=\"color:#F4C542\">50 %</b></div><div class=\"v3bar\"><i id=\"br6\" style=\"width:50%\"></i></div><div class=\"v3row\" style=\"margin-top:14px\"><span>Para gastar</span><b>50 %</b></div><div class=\"v3btn y\" data-in=\"2.0\" data-a=\"pop\" data-sfx=\"click\" style=\"margin-top:18px;text-align:center\">Decidido antes de cobrar</div></div><div class=\"dark\" data-in=\"2.8\" data-a=\"up\">antes de que llegue</div></div><script>{const tl=TL(5);tl.from(\"#br6\",{width:\"0%\",duration:.8},0.8);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "voz": "Comenta pagas y te llega gratis.",
+   "texto": "Comenta PAGAS y te llega gratis.",
+   "html": "<div class=\"col center\" style=\"gap:20px;margin-top:-160px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «PAGAS»</div><img src=\"assets/regalo.png\" data-in=\"0.2\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">calculadora gratis<br>por mensaje privado</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}
