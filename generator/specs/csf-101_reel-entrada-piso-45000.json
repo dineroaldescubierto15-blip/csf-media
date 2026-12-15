@@ -1,0 +1,269 @@
+{
+ "slug": "csf-101_reel-entrada-piso-45000",
+ "music_seed": 101,
+ "estilo": "v3a",
+ "pasos": [
+  "El banco",
+  "Los gastos",
+  "El sistema"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Haz la cuenta con caso en tercera persona (E5); Vivienda; idea del banco del nicho I20 (30.000 € para la entrada: el sistema, mes a mes)",
+  "idea": "Un piso de 150.000 € pide 45.000 € ahorrados (20 % de entrada + ~10 % de impuestos y gastos): 750 € al mes en 5 años, 375 € cada uno en pareja.",
+  "por_que_se_comparte": "Toca la vida real del público (comprar el primer piso), da una cifra para discutir con la pareja y la calculadora gratis da motivo para comentar.",
+  "palabra_clave": "Entrada del piso",
+  "palabra_regalo": "ENTRADA",
+  "ganchos": [
+   "Marta quiere un piso de 150.000 €. Necesita ahorrar 45.000. (5,5,4,4)",
+   "30.000 € para la entrada de un piso: el sistema, mes a mes. (4,4,3,4)",
+   "Antes de la hipoteca, el 30 % del piso. (3,4,3,3)"
+  ],
+  "gancho": "Marta quiere un piso de ciento cincuenta mil euros. Necesita ahorrar cuarenta y cinco mil.",
+  "bucle": "Escena 2 promete la calculadora al final; se paga en la escena 7. El cierre ('para tu caso') reenvía a la cifra de Marta.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado: 45.000 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "¿Por qué tanto? + calculadora al final"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Banco 80 %, ella 30.000"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "+15.000 de gastos"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "750 € al mes"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "En pareja 375 €"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Comenta ENTRADA"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (gastos): lista que entra al ritmo de la voz y cifra grande.",
+  "re_ganchos": [
+   "~4 s: '¿Por qué tanto?'",
+   "~9 s: 'el resto lo pone ella'",
+   "~14 s: 'y súmale'",
+   "~17 s: '¿El sistema?'",
+   "~21 s: '¿Mucho?'"
+  ],
+  "recompensa": "Cuánto hay que ahorrar de verdad para comprar, cuánto al mes y la calculadora para su caso (precio, años, solo o en pareja).",
+  "cta": "Comenta ENTRADA y te llega la calculadora gratis (respuesta automática).",
+  "skills": "estilo v3-A (ficha, barra 80/20, lista ✓, calculadora, rejilla de 60 meses, interruptor), gsap (wheel, punch, stamp, type, TL), iconos Lucide, earshot (escucha). Sin 3D (v3-A).",
+  "visual": "estilo v3-A: ficha de piso + barra 80/20 + rejilla de 60 meses (familia vivienda/hipoteca; la última fue csf-89, hace 3 días, con otra pieza)",
+  "claridad": "Una idea: ahorro previo = 20 % + ~10 %; las cifras se dicen cuando se ven; 'orientativo' en los gastos.",
+  "fuentes": [
+   "CaixaBank, ¿Cuánto dinero necesito para comprar una casa? (financiación habitual hasta el 80 %)",
+   "Qué!, 31-08-2026: 'ahorro previo del 30 %'",
+   "Cálculo propio con Python: 150.000 × 20 % = 30.000; × 10 % = 15.000; 45.000 ÷ 60 = 750; ÷ 2 = 375"
+  ],
+  "experimentos": [
+   "E2",
+   "E5",
+   "E6"
+  ],
+  "idea_banco": "I20",
+  "nota_experimentos": "E5 (caso con nombre en tercera persona) y E2 (cierre con palabra para comentar). Sin E1: control para E1 hoy (el otro Reel lleva E1).",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Caso con nombre: piso de 150.000 €, necesita 45.000 € ahorrados",
+    "clave": "45.000 €",
+    "visual": "ficha de piso en venta con precio y la cifra que late",
+    "texto_pantalla": "EL CASO DE MARTA / Precio del piso 150.000 € / 45.000 € / EL 30 % DEL PRECIO",
+    "cambios": [
+     "0,0 s todo visible, ventana entra con zoom",
+     "0,5 s cifra crece",
+     "1,1 s late",
+     "1,6 s sello"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Pregunta y bucle abierto (regalo)",
+    "clave": "CALCULADORA GRATIS",
+    "visual": "pregunta grande + tarjeta + chip",
+    "texto_pantalla": "¿Por qué tanto? / AL FINAL: CALCULADORA GRATIS / PARA TU CASO",
+    "cambios": [
+     "0,0 s pregunta",
+     "1,0 s tarjeta",
+     "2,2 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "El banco presta hasta el 80 %: el 20 % (30.000 €) lo pone ella",
+    "clave": "30.000 €",
+    "visual": "barra 80/20 que se llena + filas hipoteca/tú + cifra punch",
+    "texto_pantalla": "EL BANCO: HASTA EL 80 % / Banco 80 % | 20 % / Hipoteca 120.000 € / Lo pones tú 30.000 € / 30.000 €",
+    "cambios": [
+     "0,0 s chip",
+     "0,4 s barra banco",
+     "1,2 s fila hipoteca",
+     "2,1 s 20 %",
+     "2,2 s fila tú",
+     "2,6 s punch"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Impuestos y gastos: ~15.000 € más",
+    "clave": "+15.000 €",
+    "visual": "lista de gastos con ✓ + cifra",
+    "texto_pantalla": "Y SÚMALE… / Impuesto / Notaría y registro / Gestoría y tasación / +15.000 €",
+    "cambios": [
+     "0,0 s chip",
+     "0,2-0,8 s lista",
+     "1,4 s cifra",
+     "2,0 s texto"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "El sistema: 45.000 en 5 años = 750 €/mes",
+    "clave": "750 €",
+    "visual": "calculadora + 60 casillas (meses) + rodillo",
+    "texto_pantalla": "EL SISTEMA / 45.000 € ÷ 60 meses / 60 casillas / 750 € al mes",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s cuenta",
+     "0,5-1,7 s casillas",
+     "1,5 s rodillo y punch"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "En pareja: 375 € cada uno",
+    "clave": "375 €",
+    "visual": "interruptor Sola/En pareja + dos iconos + rodillo",
+    "texto_pantalla": "¿Mucho? / Sola | En pareja / 375 € cada uno",
+    "cambios": [
+     "0,0 s ¿Mucho?",
+     "0,6 s interruptor",
+     "0,9 s iconos",
+     "1,3 s rodillo"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Cierre: comenta ENTRADA",
+    "clave": "ENTRADA",
+    "visual": "chip + captura de la calculadora + texto",
+    "texto_pantalla": "COMENTA «ENTRADA» / calculadora gratis por mensaje privado",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s captura",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Marta quiere un piso de ciento cincuenta mil euros. Necesita ahorrar cuarenta y cinco mil.",
+   "texto": "Marta quiere un piso de 150.000 euros. Necesita ahorrar 45.000.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">EL CASO DE MARTA</div><div data-win=\"piso_en_venta\" id=\"w1\"><div class=\"row\" style=\"gap:18px;align-items:center\"><i data-icon=\"lucide:house\" data-size=\"80\" class=\"g\"></i><div class=\"v3row\" style=\"flex:1\"><span>Precio del piso</span><b>150.000 €</b></div></div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin-top:18px\">ahorro antes de la hipoteca</div><div id=\"b1\" class=\"v3big\" style=\"font-size:185px;text-align:center;white-space:nowrap\">45.000 €</div></div><div id=\"se1\" class=\"v3chip w\" style=\"font-size:38px\">EL 30 % DEL PRECIO</div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,rotation:-2,duration:.45,ease:\"power2.out\"},0);tl.from(\"#b1\",{scale:.8,duration:.4,ease:\"back.out(2)\"},0.5);tl.to(\"#b1\",{scale:1.08,duration:.15,yoyo:true,repeat:1},1.1);tl.from(\"#se1\",{scale:1.35,duration:.3,ease:\"back.out(2)\"},1.6);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "voz": "¿Por qué tanto? Al final, la calculadora gratis para tu caso.",
+   "texto": "¿Por qué tanto? Al final, la calculadora gratis para tu caso.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px\">¿Por qué tanto?</div><div class=\"v3c\" data-in=\"1.0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:calculator\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">CALCULADORA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.2\" data-a=\"left\">PARA TU CASO</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "voz": "El banco presta, como mucho, el ochenta por ciento. El resto lo pone ella: treinta mil.",
+   "texto": "El banco presta, como mucho, el 80 %. El resto lo pone ella: 30.000.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:60px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">EL BANCO: HASTA EL 80 %</div><div data-win=\"hipoteca\" data-in=\"0.2\" data-a=\"up\"><div style=\"display:flex;height:120px;border-radius:16px;overflow:hidden;font:800 40px Inter\"><div id=\"pb\" style=\"flex:80;background:#3A3A37;color:#F5F5F2;display:grid;place-items:center\">Banco 80 %</div><div id=\"pt\" style=\"flex:20;background:#F4C542;color:#0A0A0A;display:grid;place-items:center\">20 %</div></div><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\" style=\"margin-top:20px\"><span>Hipoteca</span><b>120.000 €</b></div></div><div data-in=\"2.6\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:170px;white-space:nowrap\">30.000 €</div></div><div class=\"dark\" data-in=\"3.8\" data-a=\"up\" style=\"font-size:52px\">el 20 % del precio</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Lo habitual: hasta el 80 % del valor de tasación o del precio, el menor (CaixaBank).</div><script>{const tl=TL(2);tl.from(\"#pb\",{flex:0,duration:.6},0.4);tl.from(\"#pt\",{flex:0,duration:.4},2.1);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Y súmale impuestos y gastos: unos quince mil más.",
+   "texto": "Y súmale impuestos y gastos: unos 15.000 más.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:24px;margin-top:60px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">Y SÚMALE…</div><div data-win=\"gastos_de_compra\"><div class=\"lst\" data-in=\"0.2\" data-a=\"left\"><span class=\"ck\">✓</span>Impuesto (ITP o IVA)</div><div class=\"lst\" data-in=\"0.5\" data-a=\"left\"><span class=\"ck\">✓</span>Notaría y registro</div><div class=\"lst\" data-in=\"0.8\" data-a=\"left\"><span class=\"ck\">✓</span>Gestoría y tasación</div><div class=\"v3big\" data-in=\"1.4\" data-a=\"up\" style=\"font-size:150px;text-align:center;white-space:nowrap;margin-top:10px\">+15.000 €</div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Orientativo: ~10 % del precio; el impuesto depende de tu comunidad (Qué!, 31-08-2026).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿El sistema? Cinco años, setecientos cincuenta euros al mes.",
+   "texto": "¿El sistema? 5 años, 750 euros al mes.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:22px;margin-top:60px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">EL SISTEMA</div><div data-win=\"plan_5_anos.calc\"><div class=\"v3mono\" data-in=\"0.2\" data-a=\"type\">45.000 € ÷ 60 meses</div><div id=\"g5\" style=\"display:grid;grid-template-columns:repeat(15,1fr);gap:6px;margin:18px 0\"><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span><span style=\"display:block;height:30px;border-radius:6px;background:#F4C542\"></span></div><div data-in=\"1.6\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\" style=\"margin-top:30px;overflow:hidden\"><div class=\"v3big\" style=\"font-size:170px;text-align:center;white-space:nowrap\" data-in=\"1.5\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"750\" data-suf=\" €\"></div></div><div style=\"text-align:center;font:800 44px Inter;color:#CFCFCA\">al mes</div></div><div class=\"v3chip w\" data-in=\"2.2\" data-a=\"stamp\">5 AÑOS · 60 MESES</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">45.000 € ÷ 60 meses = 750 €/mes (cálculo propio, sin rentabilidad).</div><script>{const tl=TL(4);tl.from(\"#g5 span\",{scale:0,duration:.2,stagger:.02},0.5);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "¿Mucho? En pareja, trescientos setenta y cinco cada uno.",
+   "texto": "¿Mucho? En pareja, 375 cada uno.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:22px;margin-top:60px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px\">¿Mucho?</div><div data-win=\"plan en pareja\"><div class=\"tg\"><span id=\"t1\" class=\"on\">Sola</span><span id=\"t2\">En pareja</span></div><div class=\"row\" data-in=\"0.9\" data-a=\"pop\" style=\"justify-content:center;gap:30px;margin:16px 0 40px\"><i data-icon=\"lucide:user\" data-size=\"90\" class=\"g\"></i><i data-icon=\"lucide:user\" data-size=\"90\" class=\"g\"></i></div><div class=\"v3big\" style=\"font-size:170px;text-align:center;white-space:nowrap;overflow:hidden\" data-in=\"1.3\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"375\" data-suf=\" €\"></div><div style=\"text-align:center;font:800 44px Inter;color:#CFCFCA\">cada uno</div></div><div class=\"dark\" data-in=\"2.0\" data-a=\"up\">750 € entre los dos</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">750 € ÷ 2 = 375 € al mes cada uno.</div><script>{const tl=TL(5);tl.set(\"#t1\",{className:\"\"},0.6);tl.set(\"#t2\",{className:\"on\"},0.6);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "voz": "Comenta entrada y te llega gratis.",
+   "texto": "Comenta ENTRADA y te llega gratis.",
+   "html": "<div class=\"col center\" style=\"gap:20px;margin-top:-160px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «ENTRADA»</div><img src=\"assets/regalo.png\" data-in=\"0.2\" data-a=\"pop\" style=\"width:300px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">calculadora gratis<br>por mensaje privado</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Calculadora de la entrada del piso · Capital Sin Filtros</title>
+<meta name="description" content="Cuánto tienes que ahorrar antes de la hipoteca (entrada + impuestos y gastos) y cuánto al mes, solo o en pareja. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+.pre{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pre button{flex:1;min-width:70px;border:1px solid #3a3a3a;background:#0f0f0f;color:#F5F5F2;font:800 15px Inter,sans-serif;padding:10px 4px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.pre button[aria-pressed=true]{background:#F4C542;color:#0A0A0A;border-color:#F4C542}
+.mes{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #262626}
+.mes:last-child{border-bottom:0}
+.mes input{width:24px;height:24px;accent-color:#F4C542}
+.mes .m{flex:1;font-weight:800;font-size:17px;text-transform:capitalize}
+.mes .q{font-weight:700;font-variant-numeric:tabular-nums}
+.mes .a{color:#F4C542;font-weight:800;font-variant-numeric:tabular-nums;min-width:92px;text-align:right}
+.mes.done .m,.mes.done .q{color:#7c7c78}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.kpis div{background:#1E1E1C;border-radius:10px;padding:10px}
+.kpis b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.kpis span{font-size:11px;color:#B9B9B4}
+</style>
+</head>
+<body><main>
+<span class="tag">VIVIENDA · CALCULADORA</span>
+<h1>La entrada <span style="color:var(--gold)">de tu piso</span></h1>
+<p class="sub">Pon el precio del piso y en cuántos años quieres comprarlo. Ves cuánto tienes que tener ahorrado antes de firmar la hipoteca y cuánto apartar cada mes. Se guarda en tu móvil.</p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder tu progreso</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+<div class="card">
+ <label for="precio">Precio del piso</label>
+ <div class="inp"><input id="precio" type="number" inputmode="decimal" min="1" step="1000" value="150000"><span>€</span></div>
+ <div class="pre" id="prePrecio"><button data-v="100000">100.000</button><button data-v="150000">150.000</button><button data-v="200000">200.000</button><button data-v="250000">250.000</button></div>
+ <label for="fin" style="margin-top:14px">Lo que presta el banco (lo normal: hasta el 80 %)</label>
+ <div class="inp"><input id="fin" type="number" inputmode="decimal" min="0" max="100" step="1" value="80"><span>%</span></div>
+ <label for="gas" style="margin-top:14px">Impuestos y gastos (orientativo: ~10 %; depende de tu comunidad)</label>
+ <div class="inp"><input id="gas" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="10"><span>%</span></div>
+ <label for="anos" style="margin-top:14px">¿En cuántos años?</label>
+ <div class="pre" id="preAnos"><button data-v="3">3 años</button><button data-v="5">5 años</button><button data-v="8">8 años</button><button data-v="10">10 años</button></div>
+ <div class="seg" id="seg"><button data-p="1">Solo</button><button data-p="2">En pareja</button></div>
+</div>
+<div class="card">
+ <div class="kpis"><div><b id="ent">30.000 €</b><span>entrada</span></div><div><b id="gst">15.000 €</b><span>impuestos y gastos</span></div><div><b id="hip">120.000 €</b><span>hipoteca</span></div></div>
+ <div class="res"><div class="big" id="tot">45.000 €</div><small>tienes que tener ahorrado antes de firmar</small></div>
+ <div class="res"><div class="big" id="mes" style="font-size:clamp(34px,10vw,46px)">750 €</div><small id="mesTxt">al mes durante 5 años</small></div>
+</div>
+<div class="card">
+ <label for="llevo">¿Cuánto llevas ya ahorrado para el piso?</label>
+ <div class="inp"><input id="llevo" type="number" inputmode="decimal" min="0" step="100" value="0"><span>€</span></div>
+ <div class="bar"><i id="barra"></i></div>
+ <div class="prog" id="prog">—</div>
+</div>
+<div class="card">
+ <b style="font-size:16px">Copia de seguridad</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Tus datos se guardan solo en este móvil y también van dentro del enlace. Guarda el enlace para recuperarlo en cualquier móvil.</p>
+ <button class="btn" id="copiar">Copiar mi enlace</button>
+ <p id="copiado" hidden style="color:#F4C542;font-size:13px;margin-top:8px">Copiado. Pégalo en tus notas o envíatelo por mensaje.</p>
+</div>
+<div class="truco"><b>Truco:</b> aparta la cuota del piso el mismo día que cobras, en una cuenta aparte. Y antes de buscar, pregunta en tu comunidad autónoma: algunas tienen el impuesto rebajado o avales para jóvenes.</div>
+<p class="src">Cálculo propio y orientativo: entrada = precio × (100 − % que presta el banco); impuestos y gastos = precio × % (ITP o IVA y AJD, notaría, registro, gestoría y tasación varían según la comunidad y si es nueva o de segunda mano); al mes = (total − lo que llevas) ÷ meses. Los bancos suelen financiar hasta el 80 % del valor de tasación o del precio, el menor. Referencia: «ahorro previo del 30 %» (CaixaBank; Qué!, 31-08-2026). Datos de diciembre de 2026.
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+const K="csf-entrada-piso";
+let st={precio:150000,fin:80,gas:10,anos:5,p:1,llevo:0};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const mh=location.hash.match(/p=([\d.]+)-([\d.]+)-([\d.]+)-(\d+)-(\d)-([\d.]+)/);
+if(mh){st={precio:+mh[1],fin:+mh[2],gas:+mh[3],anos:+mh[4],p:+mh[5],llevo:+mh[6]}}
+const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+ try{history.replaceState(null,"",location.pathname+location.search+"#p="+[st.precio,st.fin,st.gas,st.anos,st.p,st.llevo].join("-"))}catch(e){}};
+guardar();
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=document.getElementById("iab"),a=document.getElementById("abrir");box.hidden=false;
+ const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else{a.href="x-safari-"+url();document.getElementById("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+document.getElementById("copiar").onclick=async()=>{guardar();const u=location.href;
+ try{await navigator.clipboard.writeText(u)}catch(e){const x=document.createElement("textarea");x.value=u;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}
+ document.getElementById("copiado").hidden=false};
+const f=n=>{const r=Math.round(n);return String(r).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"};
+const $=id=>document.getElementById(id);
+function pintar(){
+ for(const k of ["precio","fin","gas","llevo"]){const el=$(k);if(document.activeElement!==el)el.value=st[k]}
+ document.querySelectorAll("#prePrecio button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===st.precio));
+ document.querySelectorAll("#preAnos button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===st.anos));
+ document.querySelectorAll("#seg button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===st.p));
+ const ent=st.precio*(100-st.fin)/100,gst=st.precio*st.gas/100,tot=ent+gst,hip=st.precio-ent;
+ $("ent").textContent=f(ent);$("gst").textContent=f(gst);$("hip").textContent=f(hip);$("tot").textContent=f(tot);
+ const falta=Math.max(0,tot-st.llevo),meses=st.anos*12,m=falta/meses;
+ $("mes").textContent=f(st.p===2?m/2:m);
+ $("mesTxt").textContent=(st.p===2?"al mes cada uno ("+f(m)+" entre los dos)":"al mes")+" durante "+st.anos+" años";
+ const pc=tot?Math.min(100,st.llevo/tot*100):0;$("barra").style.width=pc+"%";
+ $("prog").innerHTML="Llevas el <b>"+Math.round(pc)+" %</b> · te faltan <b>"+f(falta)+"</b>";
+}
+for(const k of ["precio","fin","gas","llevo"])$(k).addEventListener("input",e=>{const v=parseFloat(e.target.value);if(v>=0){st[k]=v;guardar();pintar()}});
+document.querySelectorAll("#prePrecio button").forEach(b=>b.onclick=()=>{st.precio=+b.dataset.v;guardar();pintar()});
+document.querySelectorAll("#preAnos button").forEach(b=>b.onclick=()=>{st.anos=+b.dataset.v;guardar();pintar()});
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{st.p=+b.dataset.p;guardar();pintar()});
+pintar();
+</script>
+</body></html>
