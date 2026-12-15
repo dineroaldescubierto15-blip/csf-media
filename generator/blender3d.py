@@ -176,3 +176,21 @@ def asset(assets_dir, name):
     for p in sorted(d.glob(name + "*")):
         return p
     return None
+
+
+def sculta(codigo, nombre="sculta", unidad="mm"):
+    """Modela con Sculta (CLI `sculta-3d@0.4.7`, skill .claude/skills/sculta) y lo importa en la escena (15-12-2026).
+    `codigo` es Sculta-Pipe (ver la skill): cada parte con nombre se importa como un objeto con su material.
+    Devuelve la lista de objetos importados. Sculta solo modela: luz, materiales finos y render siguen en Blender.
+    Ejemplo:  monedas = sculta('pila = union([cyl(12, 2.2, segs=64, at=(0, 0, i*2.3)) for i in range(9)])')"""
+    import subprocess, tempfile, shutil, os
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="sculta_"))
+    glb = tmp / f"{nombre}.glb"
+    cli = ["sculta"] if shutil.which("sculta") else ["npx", "-y", "-p", "sculta-3d@0.4.7", "sculta"]
+    r = subprocess.run(cli + ["eval", "--strict", "--scene", "--unit", unidad, "--out", str(glb)],
+                       input=codigo, capture_output=True, text=True, timeout=300)
+    if r.returncode != 0 or not glb.exists():
+        raise RuntimeError(f"Sculta no ha podido modelar «{nombre}»:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(glb))
+    return [o for o in bpy.data.objects if o not in antes]

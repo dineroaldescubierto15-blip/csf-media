@@ -88,3 +88,6 @@ Desde el 25-11-2026 (decisión de Pol) toda skill nueva se escanea **antes** de 
 - 13-12-2026: la n.º 1 del vídeo (Gemini que "ve" el vídeo) se hace sin skill: `tools/gemini_revisar.py` llama a la
   API de Gemini directamente (solo `requests`). La clave es un secreto de red del entorno (cabecera x-goog-api-key),
   nunca en el repo ni en variables; solo se envía el Reel ya renderizado, que es público.
+- 15-12-2026: **sculta** (wrong-nebula/sculta, commit bdf85539, GPL-3.0): `tools/scan_skills.py` 10/10 SAFE. Solo se
+  instala el SKILL.md; el ejecutable llega por npm con la versión fijada (`sculta-3d@0.4.7`) en `render-3d.yml`.
+  Corre en local sin red ni claves; solo escribe el .glb en una carpeta temporal.

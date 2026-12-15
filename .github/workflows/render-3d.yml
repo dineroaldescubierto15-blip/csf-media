@@ -64,6 +64,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Sculta (modelado 3D por código, 15-12-2026; versión fijada)
+        run: npm install -g --no-audit --no-fund sculta-3d@0.4.7 && sculta --version
       - name: Blender como módulo de Python (bpy 5.3) y fuentes
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q fonts-inter libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6

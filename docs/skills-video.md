@@ -30,6 +30,15 @@ Solo guías: no cambian el generador ni el estilo v3-A; ayudan a decidir y a rev
   los fotogramas de la vista previa; `typeset.md`, `colorize.md`, `layout.md` y `quieter.md` para afinar tarjetas v3-A.
 Sus scripts de Remotion/Playwright no se usan: el render sigue siendo `reel.py` + `render-reel.yml`.
 
+## 1c. Sculta: modelar objetos 3D por código (instalada el 15-12-2026, petición de Pol)
+`sculta` (skill en `.claude/skills/sculta`, CLI `sculta-3d@0.4.7`): construye objetos 3D limpios en pocas líneas
+(monedas, hucha, calendario, sobres, billetes, engranajes, texto 3D, `loft`, `revolve`, booleanas). **Solo modela**: en
+`generator/escenas3d/<slug>.py` usa `B.sculta('''…''', "nombre")`, que importa las piezas con su material en Blender;
+la luz, los materiales finos y el render siguen en `blender3d.py` + Poly Haven. Su PNG propio es un boceto: no va al
+Reel. Pol (15-12-2026): "els objectes queden molt millor, podríem utilitzar-ne més als vídeos" → cuando el tema tenga
+un objeto, una toma 3D (modelada con Sculta) dentro de una tarjeta v3-A, con movimiento suave y sin giros.
+Ojo con la sintaxis: no hay comprensiones anidadas (`for … for …`); usa `at=[(x,y,z), …]` para varias copias.
+
 ## 2. Las que ya teníamos (qué aporta cada una)
 | Fase | Skill | Úsala para |
 |---|---|---|
