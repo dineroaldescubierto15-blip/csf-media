@@ -47,6 +47,9 @@ def revisar(spec):
             avisos.append((i, f"sigla o marca «{m}» → «{FON.get(m, '¿?')}»", v))
         for w in re.findall(r"\b\w+\b", v):
             if w.lower() in EN: avisos.append((i, f"palabra «{w}» (puede leerse mal) → «{EN[w.lower()]}»", v))
+        # Frase de la versión fácil de los retos (prueba de variantes de Pol, 16-12-2026)
+        if re.search(r"¿Mucho\?\s*Hazlo a la mitad", v):
+            avisos.append((i, "usa «¿Te parece mucho? Hazlo a la mitad y son …» (la elegida por Pol; la de ahora a veces corta tras «hazlo»)", v))
         # Marcas al principio de frase: énfasis raro (prueba a ciegas de Pol, 16-12-2026: "Nvidia ha caído…")
         for fr in re.findall(r"(?:^|[.?!…]\s+)(\w+)", v):
             if fr.lower() in MARCAS:

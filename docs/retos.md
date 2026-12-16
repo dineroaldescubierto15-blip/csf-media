@@ -40,7 +40,10 @@ cada reto, y portada de serie.
 El primer Reel con más comentarios e interacciones que nunca (14 comentarios con la palabra el primer día, 2 veces
 más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 - **Regla de una frase y cifra concreta y redonda en la portada**: "5.738 € solo mirando el calendario" (cada día, el número del día).
-- **Alternativa fácil dentro del vídeo** ("¿Mucho? Hazlo a la mitad: 2.869 €") y pregunta que invita a opinar ("¿completo o a la mitad?").
+- **Alternativa fácil dentro del vídeo**: en la voz, **"¿Te parece mucho? Hazlo a la mitad y son dos mil ochocientos
+  sesenta y nueve."** (elegida por Pol el 16-12-2026 en la prueba de variantes; segunda opción: "¿Mucho? Haz la mitad:
+  …"). La de antes ("¿Mucho? Hazlo a la mitad: …") a veces cortaba tras "hazlo" o antes de la cifra. En pantalla puede
+  seguir "¿Mucho? A la mitad: 2.869 €" y pregunta que invita a opinar ("¿completo o a la mitad?").
 - **Plantilla doble en el privado**: página interactiva (marca cada día, total acumulado, se guarda en el móvil) + imagen
   para imprimir día a día (tema claro v3-A). Desde ahora, cada reto nuevo lleva su página en `docs/plantillas/` y su
   imagen con `tools/tabla_reto.py` (tema claro por defecto), y las dos en `respuestas/claves.json` (`web` + `recurso`).
