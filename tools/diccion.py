@@ -26,7 +26,7 @@ FON = {
     "FGD": "Fondo de Garantía de Depósitos", "RACE": "Real Automóvil Club", "IA": "inteligencia artificial", "UE": "unión europea",
     "EE. UU.": "Estados Unidos", "IBEX": "íbex", "MSCI": "eme ese ce i", "DAC8": "dac ocho",
     "BTC": "bitcoins", "PIB": "pib", "IBI": "ibi", "IVTM": "impuesto de circulación", "ERE": "ere",
-    "SEPE": "sepe", "DNI": "de ene i", "NIF": "nif", "CNMV": "ce ene eme uve", "OK": "okey",
+    "SEPE": "sepe", "DNI": "de ene i", "NIF": "nif", "CNMV": "ce ene eme uve", "OK": "okey", "Nvidia": "envidia", "NVIDIA": "envidia",
 }
 EN = {"bio": "perfil", "trading": "tráding", "crypto": "cripto", "online": "onláin", "app": "aplicación", "stock": "stock"}
 

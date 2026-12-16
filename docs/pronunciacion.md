@@ -23,6 +23,12 @@ se relanza el render. "<- CORREGIR" (PALABRA + SONIDOS en la misma palabra) = no
 cambia. Local: `python3 tools/pronuncia.py <slug>` (con `reel.mp4` si no hay `voz.wav`: con música, menos fiable).
 Falsos positivos vistos: tónica de "veinticinco" ante vocal ("veinticinco años") y cifras pegadas ("ciento setenta").
 
+## Marcas al principio de frase (16-12-2026, Pol en la prueba a ciegas)
+"Nvidia" a principio de frase ("Nvidia ha caído…") salió con un énfasis raro; a final de frase ("…son de Nvidia") sonó
+bien. Regla: en `"voz"` escribe la marca como suena ("envidia", ya en el diccionario) y **no la pongas la primera palabra
+de la frase**: "Este año, envidia ha caído…" o "Ha caído un treinta y cuatro por ciento: envidia." Vale para cualquier
+marca o nombre extranjero (Apple, Microsoft, Tesla…).
+
 ## Lo que pide Pol (09-12-2026): que suene profesional
 - **Siglas deletreadas letra a letra, sin que se monten**. Elegido por Pol tras escuchar `prueba-pronunciacion-2`
   (09-12-2026): **IRPF = "i-erre-pe-efe"** (con guiones; la variante 3). **S&P 500 = "ese pe quinientos" y AL FINAL DE LA FRASE**
