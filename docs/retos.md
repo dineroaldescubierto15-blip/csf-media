@@ -62,8 +62,9 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 9 | csf-94 | Calendario (el número del día en €: 5.738 € en 2027; a la mitad, 2.869 €) · CALENDARIO | `posts/recursos/reto-calendario-2027.png` |
 | 10 | csf-97 | Meses (cada día, el número del mes: 2.382 € en 2027; a la mitad, 1.191 €) · MESES | `posts/recursos/reto-meses-2027.png` + web `plantillas/meses.html` |
 | 11 | csf-100 | Mensual a tu medida (600 €/mes: 7.200 € en 2027; a la mitad, 3.600 €; pedido por una seguidora) · MENSUAL | `posts/recursos/reto-mensual-2027.png` + web `plantillas/mensual.html` |
+| 12 | csf-104 | Finde (cada sábado y domingo, el número del día: 1.661 € en 2027; a la mitad, 830,50 €) · FINDE | `posts/recursos/reto-finde-2027.png` + web `plantillas/finde.html` |
 
-Siguiente número libre: **12**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **13**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
