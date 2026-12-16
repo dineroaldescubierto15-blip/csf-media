@@ -28,6 +28,8 @@ FON = {
     "BTC": "bitcoins", "PIB": "pib", "IBI": "ibi", "IVTM": "impuesto de circulación", "ERE": "ere",
     "SEPE": "sepe", "DNI": "de ene i", "NIF": "nif", "CNMV": "ce ene eme uve", "OK": "okey", "Nvidia": "envidia", "NVIDIA": "envidia",
 }
+MARCAS = {"nvidia", "envidia", "apple", "microsoft", "tesla", "amazon", "google", "meta", "netflix", "revolut",
+          "myinvestor", "mai", "trade", "openbank", "spotify", "ikea", "zara", "mercadona", "inditex"}
 EN = {"bio": "perfil", "trading": "tráding", "crypto": "cripto", "online": "onláin", "app": "aplicación", "stock": "stock"}
 
 def norm(s):
@@ -45,6 +47,10 @@ def revisar(spec):
             avisos.append((i, f"sigla o marca «{m}» → «{FON.get(m, '¿?')}»", v))
         for w in re.findall(r"\b\w+\b", v):
             if w.lower() in EN: avisos.append((i, f"palabra «{w}» (puede leerse mal) → «{EN[w.lower()]}»", v))
+        # Marcas al principio de frase: énfasis raro (prueba a ciegas de Pol, 16-12-2026: "Nvidia ha caído…")
+        for fr in re.findall(r"(?:^|[.?!…]\s+)(\w+)", v):
+            if fr.lower() in MARCAS:
+                avisos.append((i, f"marca «{fr}» a principio de frase: muévela (\"Este año, {fr} …\" o al final)", v))
     return avisos
 
 def aplicar(path):
