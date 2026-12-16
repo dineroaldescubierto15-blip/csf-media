@@ -8,6 +8,10 @@ on:
       urls:
         description: "Enlaces separados por espacios"
         required: true
+      prosodia:
+        description: "Solo entonación de la voz (si/no)"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
@@ -28,6 +32,7 @@ jobs:
           REF_DIR: ${{ runner.temp }}/ref
           CSF_CRYPTO_NOMBRE: referencias
           URLS: ${{ inputs.urls }}
+          SOLO_PROSODIA: ${{ inputs.prosodia == 'si' && '1' || '0' }}
         run: |
           HF_HUB_DISABLE_XET=1 python3 tools/referencia.py $URLS
           cd "$REF_DIR" && tar cf hojas.tar hojas && cd -

@@ -87,9 +87,18 @@ def transcripcion(f):
 def main():
     (OUT / "hojas").mkdir(parents=True, exist_ok=True)
     res = []
-    for i, url in enumerate([u for u in sys.argv[1:] if u.startswith("https://")], 1):
+    solo_voz = os.environ.get("SOLO_PROSODIA") == "1"   # 16-12-2026: comparar entonaciones sin hojas ni fotogramas
+    for i, url in enumerate([u for u in sys.argv[1:] if u.startswith("https://") or os.path.isfile(u)], 1):
         with tempfile.TemporaryDirectory() as td:
-            f = bajar(url, td)
+            f = url if os.path.isfile(url) else bajar(url, td)
+            if f and solo_voz:
+                import prosodia
+                try:
+                    pr = prosodia.medir(f)
+                except Exception as e:
+                    pr = {"error": str(e)[:200]}
+                res.append({"n": i, "url": url, "prosodia": pr, "transcripcion": transcripcion(f)})
+                print(f"[{i}] prosodia: {pr}"); continue
             if not f: print(f"[{i}] no se pudo bajar: {url}"); res.append({"n": i, "url": url, "error": "no se pudo bajar"}); continue
             m = formato.medir(f); hoja(f, m["duracion"], str(OUT / "hojas" / f"{i}.jpg"))
             c = formato.cortes(f)
