@@ -1,0 +1,265 @@
+{
+ "slug": "csf-104_reel-reto-finde-1661",
+ "music_seed": 104,
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "Cada finde",
+  "2027"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Reto de ahorro (serie Retos de ahorro 2027, N.º 12), Haz la cuenta; familia del calendario (csf-94, csf-97)",
+  "idea": "Cada sábado y domingo guardas el número del día (sábado 2, 2 €; domingo 31, 31 €): 1.661 € en 2027; a la mitad, 830,50 €.",
+  "por_que_se_comparte": "Regla de una frase de la familia del calendario (csf-94, el mejor Reel) y más fácil: solo 104 días; el finde es cuando más se gasta y se comenta con amigos. Plantilla por comentario.",
+  "palabra_clave": "Reto de ahorro 2027",
+  "palabra_reto": "FINDE",
+  "ganchos": [
+   "Mil seiscientos sesenta y un euros en 2027. Solo los findes. (5,5,4,5)",
+   "Sábado y domingo, el número del día. Nada más. (4,4,3,4)",
+   "El calendario, pero solo los findes: 1.661 €. (4,4,3,4)"
+  ],
+  "gancho": "Mil seiscientos sesenta y un euros en dos mil veintisiete. Solo los findes.",
+  "bucle": "Escena 2 promete la plantilla al final; se paga en la escena 7 con la tabla. La portada (semana con S y D en dorado) empalma con la tabla final.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado: 1.661 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Nombre del reto + plantilla al final"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La regla, enero con los findes en dorado"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Sábado 2 = 2 €, domingo 31 = 31 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "1.661 € (punch)"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "A la mitad: 830,50 €"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Comenta FINDE"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (ejemplos): se compensa con barras que crecen al decir cada día.",
+  "re_ganchos": [
+   "~4 s: 'Al final, la plantilla'",
+   "~8 s: 'La regla'",
+   "~13 s: '¿Domingo treinta y uno?'",
+   "~20 s: '¿Mucho?'"
+  ],
+  "recompensa": "Cuánto se ahorra en el año, la versión a la mitad y la plantilla (web interactiva + imagen).",
+  "cta": "Comenta FINDE y te llega la plantilla gratis (respuesta automática). Caption: guardar y seguir la cuenta.",
+  "skills": "estilo v3-A (ventana de app, calendario, barras, interruptor), gsap (wheel, punch, stamp, TL), iconos Lucide, tabla_reto.py, earshot (escucha). Sin 3D: estilo v3-A sin giros 3D.",
+  "visual": "estilo v3-A: semana con sábado y domingo encendidos + calendario de enero con los findes en dorado",
+  "claridad": "Una sola regla (sábado y domingo, el número del día), cifras dichas cuando se ven.",
+  "fuentes": [
+   "Cálculo propio con Python (calendar 2027): 104 días de sábado o domingo, suma de sus números = 1.661 €; mitad 830,50 €"
+  ],
+  "experimentos": [
+   "E6"
+  ],
+  "nota_experimentos": "Reto: grupo de control de E1/E2/E4/E5/E7 (no se aplican a retos). Miércoles: E3 no aplica.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Resultado primero: 1.661 € en 2027 solo con los findes",
+    "clave": "1.661 €",
+    "visual": "ventana de app con la cifra y la semana: L-V se apagan, S y D se encienden",
+    "texto_pantalla": "RETOS DE AHORRO 2027 · N.º 12 / 1.661 € / L M X J V S D / SOLO SÁBADO Y DOMINGO",
+    "cambios": [
+     "0,0 s todo visible y la ventana entra con zoom",
+     "0,15-0,7 s se apagan L-V",
+     "0,85 y 1,1 s se encienden S y D",
+     "1,65 s sello"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Nombre del reto y bucle abierto",
+    "clave": "PLANTILLA GRATIS",
+    "visual": "icono + título + tarjeta plantilla",
+    "texto_pantalla": "RETO DEL FINDE / AL FINAL: PLANTILLA GRATIS / PARA IMPRIMIR O EN EL MÓVIL",
+    "cambios": [
+     "0,0 s icono",
+     "0,3 s título",
+     "1,4 s tarjeta",
+     "2,6 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "La regla: sábado y domingo, el número del día",
+    "clave": "número del día",
+    "visual": "chips sábado + domingo y enero de 2027 con sus findes que se encienden con el euro",
+    "texto_pantalla": "LA REGLA: EL NÚMERO DEL DÍA / SÁBADO + DOMINGO / enero 2027 / ENTRE SEMANA, NADA",
+    "cambios": [
+     "0,0 s chip",
+     "0,7 s sábado + domingo",
+     "1,4 s calendario",
+     "1,7-2,9 s findes en dorado",
+     "3,2 s sello"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Ejemplos: sábado 2 = 2 €, domingo 31 = 31 €",
+    "clave": "31 €",
+    "visual": "filas con barras: sábado 2 y domingo 31",
+    "texto_pantalla": "CADA FINDE, DOS CASILLAS / Sábado 2 2 € / Domingo 31 31 € / el resto de la semana, 0 €",
+    "cambios": [
+     "0,0 s chip y sábado",
+     "0,1 s barra",
+     "1,6 s domingo",
+     "2,6 s texto"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "104 días de finde: 1.661 €",
+    "clave": "1.661 €",
+    "visual": "barras por mes + rodillo con punch",
+    "texto_pantalla": "104 DÍAS DE FINDE EN 2027 / E F M … D / 1.661 € / el 31 de diciembre",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s barras",
+     "1,9 s rodillo",
+     "2,0 s punch",
+     "2,9 s texto"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Versión a la mitad",
+    "clave": "830,50 €",
+    "visual": "interruptor + fila sábado 2 = 1 € + cifra",
+    "texto_pantalla": "¿Mucho? / Completo | A la mitad / Sábado 2 1 € / 830,50 € / EL MISMO RETO, LA MITAD DE ESFUERZO",
+    "cambios": [
+     "0,0 s ¿Mucho?",
+     "0,8 s interruptor",
+     "1,0 s fila",
+     "1,5 s cifra",
+     "2,6 s sello"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Cierre: comenta FINDE",
+    "clave": "FINDE",
+    "visual": "chip + miniatura de la tabla + texto",
+    "texto_pantalla": "COMENTA «FINDE» / plantilla gratis por mensaje privado",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s tabla",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Mil seiscientos sesenta y un euros en dos mil veintisiete. Solo los findes.",
+   "texto": "1.661 euros en 2027. Solo los findes.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 12</div><div id=\"w1\" data-win=\"reto_finde_2027.app\"><div class=\"v3big\" style=\"font-size:220px;text-align:center;white-space:nowrap\">1.661 €</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:4px 0 22px\">en 2027, solo los findes</div><div style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:10px\"><div id=\"k0\" style=\"height:96px;border-radius:12px;display:grid;place-items:center;font:800 34px Inter;background:#1E1E1C;color:#CFCFCA\">L</div><div id=\"k1\" style=\"height:96px;border-radius:12px;display:grid;place-items:center;font:800 34px Inter;background:#1E1E1C;color:#CFCFCA\">M</div><div id=\"k2\" style=\"height:96px;border-radius:12px;display:grid;place-items:center;font:800 34px Inter;background:#1E1E1C;color:#CFCFCA\">X</div><div id=\"k3\" style=\"height:96px;border-radius:12px;display:grid;place-items:center;font:800 34px Inter;background:#1E1E1C;color:#CFCFCA\">J</div><div id=\"k4\" style=\"height:96px;border-radius:12px;display:grid;place-items:center;font:800 34px Inter;background:#1E1E1C;color:#CFCFCA\">V</div><div id=\"k5\" style=\"height:96px;border-radius:12px;display:grid;place-items:center;font:800 34px Inter;background:#1E1E1C;color:#CFCFCA\">S</div><div id=\"k6\" style=\"height:96px;border-radius:12px;display:grid;place-items:center;font:800 34px Inter;background:#1E1E1C;color:#CFCFCA\">D</div></div></div><div id=\"se1\" class=\"v3chip w\" style=\"font-size:38px\">SOLO SÁBADO Y DOMINGO</div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,rotation:-2,duration:.45,ease:\"power2.out\"},0);for(let i=0;i<5;i++)tl.to(\"#k\"+i,{opacity:.35,duration:.12},0.15+i*0.12);tl.to(\"#k5\",{background:\"#F4C542\",color:\"#0A0A0A\",scale:1.12,duration:.18},0.85);tl.to(\"#k6\",{background:\"#F4C542\",color:\"#0A0A0A\",scale:1.12,duration:.18},1.1);tl.from(\"#se1\",{scale:1.35,duration:.3,ease:\"back.out(2)\"},1.65);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "voz": "Es el reto del finde. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del finde. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><i data-icon=\"lucide:calendar-heart\" data-size=\"200\" style=\"color:#0A0A0A\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"v3big\" data-in=\"0.3\" data-a=\"up\" style=\"font-size:130px;text-align:center;line-height:1\">RETO DEL<br>FINDE</div><div class=\"v3c\" data-in=\"1.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.6\" data-a=\"left\">PARA IMPRIMIR O EN EL MÓVIL</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "voz": "La regla: cada sábado y cada domingo, guardas el número del día.",
+   "texto": "La regla: cada sábado y cada domingo, guardas el número del día.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:70px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA: EL NÚMERO DEL DÍA</div><div class=\"row\" style=\"gap:16px\" data-in=\"0.7\" data-a=\"up\"><div class=\"v3chip w\" style=\"font-size:40px\">SÁBADO</div><div class=\"dark\" style=\"font-size:60px\">+</div><div class=\"v3chip w\" style=\"font-size:40px\">DOMINGO</div></div><div data-win=\"enero 2027\" data-in=\"1.4\" data-a=\"up\"><div style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:9px\"><div style=\"text-align:center;font:800 24px Inter;color:#8A8A85\">L</div><div style=\"text-align:center;font:800 24px Inter;color:#8A8A85\">M</div><div style=\"text-align:center;font:800 24px Inter;color:#8A8A85\">X</div><div style=\"text-align:center;font:800 24px Inter;color:#8A8A85\">J</div><div style=\"text-align:center;font:800 24px Inter;color:#8A8A85\">V</div><div style=\"text-align:center;font:800 24px Inter;color:#8A8A85\">S</div><div style=\"text-align:center;font:800 24px Inter;color:#8A8A85\">D</div><div style=\"height:64px\"></div><div style=\"height:64px\"></div><div style=\"height:64px\"></div><div style=\"height:64px\"></div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">1</div><div id=\"j2\" style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA\">2 €</div><div id=\"j3\" style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA\">3 €</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">4</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">5</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">6</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">7</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">8</div><div id=\"j9\" style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA\">9 €</div><div id=\"j10\" style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA\">10 €</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">11</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">12</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">13</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">14</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">15</div><div id=\"j16\" style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA\">16 €</div><div id=\"j17\" style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA\">17 €</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">18</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">19</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">20</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">21</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">22</div><div id=\"j23\" style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA\">23 €</div><div id=\"j24\" style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA\">24 €</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">25</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">26</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">27</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">28</div><div style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA;opacity:.45\">29</div><div id=\"j30\" style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA\">30 €</div><div id=\"j31\" style=\"height:64px;border-radius:12px;display:grid;place-items:center;font:800 24px Inter;background:#1E1E1C;color:#CFCFCA\">31 €</div></div></div><div class=\"v3chip w\" data-in=\"3.2\" data-a=\"stamp\">ENTRE SEMANA, NADA</div></div><script>{const tl=TL(2);tl.to(\"#j2\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},1.70);tl.to(\"#j3\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},1.82);tl.to(\"#j9\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},1.94);tl.to(\"#j10\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},2.06);tl.to(\"#j16\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},2.18);tl.to(\"#j17\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},2.30);tl.to(\"#j23\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},2.42);tl.to(\"#j24\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},2.54);tl.to(\"#j30\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},2.66);tl.to(\"#j31\",{background:\"#F4C542\",color:\"#0A0A0A\",duration:.1},2.78);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "¿Sábado dos? Dos euros. ¿Domingo treinta y uno? Treinta y uno.",
+   "texto": "¿Sábado 2? 2 euros. ¿Domingo 31? 31.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">CADA FINDE, DOS CASILLAS</div><div data-win=\"tu_finde\"><div data-in=\"0\" data-a=\"left\" data-sfx=\"pop\" style=\"margin-top:18px\"><div class=\"v3row\"><span>Sábado 2</span><b>2 €</b></div><div class=\"v3bar\"><i id=\"r1\" style=\"width:6.5%\"></i></div></div><div data-in=\"1.6\" data-a=\"left\" data-sfx=\"pop\" style=\"margin-top:18px\"><div class=\"v3row\"><span>Domingo 31</span><b>31 €</b></div><div class=\"v3bar\"><i id=\"r2\" style=\"width:100%\"></i></div></div></div><div class=\"dark\" data-in=\"2.6\" data-a=\"up\">el resto de la semana, 0 €</div></div><script>{const tl=TL(3);tl.from(\"#r1\",{width:\"0%\",duration:.5},0.1);tl.from(\"#r2\",{width:\"0%\",duration:.9},1.7);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Ciento cuatro días de finde: mil seiscientos sesenta y un euros.",
+   "texto": "104 días de finde: 1.661 euros.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">104 DÍAS DE FINDE EN 2027</div><div data-win=\"ahorro_2027\"><div id=\"bars5\" style=\"display:flex;align-items:flex-end;gap:10px;height:250px\"><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:230px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">E</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:190px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">F</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:190px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">M</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:156px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">A</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:216px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">M</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:178px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">J</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:199px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">J</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:202px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">A</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:167px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">S</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:230px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">O</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:190px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">N</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><i style=\"display:block;width:100%;height:167px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 22px Inter;color:#8A8A85\">D</span></div></div></div><div data-in=\"2.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:230px;white-space:nowrap\" data-in=\"1.9\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"1661\" data-suf=\" €\"></div></div><div class=\"dark\" data-in=\"2.9\" data-a=\"up\">el 31 de diciembre</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">2027: suma de los números de los 104 sábados y domingos = 1.661 € (cálculo propio). Ahorro, no inversión: sin rentabilidad.</div><script>{const tl=TL(4);tl.from(\"#bars5 i\",{scaleY:0,transformOrigin:\"bottom\",duration:.35,stagger:.1,ease:\"power2.out\"},0.3);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "¿Mucho? Hazlo a la mitad: ochocientos treinta con cincuenta.",
+   "texto": "¿Mucho? Hazlo a la mitad: 830,50.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Mucho?</div><div data-win=\"modo del reto\"><div class=\"tg\"><span id=\"t1\" class=\"on\">Completo</span><span id=\"t2\">A la mitad</span></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>Sábado 2</span><b>1 €</b></div><div class=\"v3big\" style=\"font-size:180px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"1.5\" data-a=\"up\">830,50 €</div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\">EL MISMO RETO, LA MITAD DE ESFUERZO</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">1.661 € ÷ 2 = 830,50 € (cálculo propio).</div><script>{const tl=TL(5);tl.set(\"#t1\",{className:\"\"},0.8);tl.set(\"#t2\",{className:\"on\"},0.8);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "voz": "Comenta finde y te llega la plantilla gratis.",
+   "texto": "Comenta FINDE y te llega la plantilla gratis.",
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «FINDE»</div><img src=\"assets/tabla.png\" data-in=\"0.2\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">plantilla gratis<br>por mensaje privado</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Reto del finde · Reto de ahorro 2027</title>
+<meta name="description" content="Cada sábado y domingo guardas el número del día: 1.661 € en 2027 (o 830,50 € a la mitad). Los 104 días de finde, uno a uno. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+</style>
+</head>
+<body><main>
+<span class="tag">RETOS DE AHORRO 2027 · N.º 9</span>
+<h1>Reto del <span style="color:var(--gold)">finde</span></h1>
+<p class="sub">Cada sábado y domingo guardas el número del día: el sábado 2, 2 €; el domingo 31, 31 €. Entre semana, nada. Marca cada día al apartarlo: se guarda en tu móvil.</p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder tu progreso</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+<div class="card">
+ <div class="seg" style="margin-top:0"><button id="bC" aria-pressed="true">Completo</button><button id="bM" aria-pressed="false">A la mitad</button></div>
+ <div class="res"><div class="big" id="ahorrado">0 €</div><small>ahorrado de <b id="meta">1.661 €</b> en 2027</small></div>
+ <div class="bar"><i id="barra"></i></div>
+ <div class="prog"><b id="dias">0</b> de 365 días marcados · <span id="hoy">—</span></div>
+</div>
+<div id="meses"></div>
+<div class="card">
+ <b style="font-size:16px">Copia de seguridad</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Tu progreso se guarda solo en este móvil y también va dentro del enlace. Guarda el enlace (en notas o envíatelo) para recuperarlo en cualquier móvil.</p>
+ <button class="btn" id="copiar">Copiar mi enlace con el progreso</button>
+ <p id="copiado" hidden style="color:#F4C542;font-size:13px;margin-top:8px">Copiado. Pégalo en tus notas o envíatelo por mensaje.</p>
+</div>
+<div class="truco"><b>Truco:</b> si un día no llegas, cámbialo por otro día más bajo del mismo mes. Lo importante es acabar el mes.</div>
+<p class="src">Cálculo propio: suma de los números de los 104 sábados y domingos de 2027. Es ahorro, no inversión: no da rentabilidad.
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DS=["dom","lun","mar","mié","jue","vie","sáb"];
+const K="csf-finde-2027";
+let st={mitad:false,hechos:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+// Copia en el enlace (#p=...): 1 bit por día del año + modo. Si el enlace trae progreso, se une al del móvil.
+const DIAS=[];for(let mi=0;mi<12;mi++){const n=new Date(2027,mi+1,0).getDate();for(let d=1;d<=n;d++){const w=new Date(2027,mi,d).getDay();if(w===0||w===6)DIAS.push(mi+"-"+d)}}
+function codificar(){const by=new Uint8Array(Math.ceil((DIAS.length+1)/8));const bits=[st.mitad?1:0,...DIAS.map(k=>st.hechos[k]?1:0)];
+ bits.forEach((b,i)=>{if(b)by[i>>3]|=1<<(i&7)});return btoa(String.fromCharCode(...by)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decodificar(s){try{const bin=atob(s.replace(/-/g,"+").replace(/_/g,"/"));const bit=i=>(bin.charCodeAt(i>>3)>>(i&7))&1;
+ if(bit(0))st.mitad=true;DIAS.forEach((k,i)=>{if(bit(i+1))st.hechos[k]=1})}catch(e){}}
+const mh=location.hash.match(/p=([\w-]+)/);if(mh)decodificar(mh[1]);
+const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+ try{history.replaceState(null,"",location.pathname+location.search+"#p="+codificar())}catch(e){}};
+guardar();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+// Navegador interno de Instagram/Facebook/TikTok: aviso y botón para abrir fuera
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=document.getElementById("iab"),a=document.getElementById("abrir");box.hidden=false;
+ const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else{a.href="x-safari-"+url();document.getElementById("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+document.getElementById("copiar").onclick=async()=>{guardar();const u=location.href;
+ try{await navigator.clipboard.writeText(u)}catch(e){const x=document.createElement("textarea");x.value=u;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}
+ document.getElementById("copiado").hidden=false};
+const f=n=>{const [e,c]=(Math.round(n*100)/100).toFixed(n%1?2:0).split(".");return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(c?","+c:"")+" €"};
+const imp=d=>st.mitad?d/2:d;
+function pintar(){
+ const cont=document.getElementById("meses");cont.innerHTML="";
+ let acum=0,tot=0,marc=0,ahorr=0;
+ const hoy=new Date();
+ MESES.forEach((m,mi)=>{
+  const n=new Date(2027,mi+1,0).getDate();let sm=0,hm=0;
+  let filas="";
+  for(let d=1;d<=n;d++){
+   {const w=new Date(2027,mi,d).getDay();if(w!==0&&w!==6)continue}
+   const k=mi+"-"+d,q=imp(d),ok=!!st.hechos[k];acum+=q;sm+=q;
+   if(ok){hm+=q;marc++;ahorr+=q}
+   const ds=DS[new Date(2027,mi,d).getDay()];
+   filas+=`<tr class="${ok?"done":""}"><td><input type="checkbox" data-k="${k}" ${ok?"checked":""}></td><td class="d">${ds} ${d}</td><td class="n">${f(q)}</td><td class="a">${f(acum)}</td></tr>`;
+  }
+  tot+=sm;
+  const abierto=(hoy.getFullYear()===2027&&hoy.getMonth()===mi)||(hoy.getFullYear()<2027&&mi===0);
+  cont.insertAdjacentHTML("beforeend",`<details ${abierto?"open":""}><summary><span class="m">${m}</span><span class="t"><b>${f(hm)}</b> / ${f(sm)}</span></summary><table><tr><td></td><td class="d">día</td><td class="n">apartas</td><td class="a">llevas</td></tr>${filas}<tr class="tot"><td></td><td class="d">total ${m}</td><td class="n">${f(sm)}</td><td class="a">${f(acum)}</td></tr></table></details>`);
+ });
+ document.getElementById("ahorrado").textContent=f(ahorr);
+ document.getElementById("meta").textContent=f(tot);
+ document.getElementById("dias").textContent=marc;
+ document.getElementById("barra").style.width=(ahorr/tot*100)+"%";
+ document.getElementById("hoy").innerHTML=hoy.getFullYear()===2027?([0,6].includes(hoy.getDay())?"hoy apartas <b>"+f(imp(hoy.getDate()))+"</b>":"este finde apartas lo del sábado y el domingo"):"empiezas el <b>1 de enero</b>";
+ document.getElementById("bC").setAttribute("aria-pressed",!st.mitad);
+ document.getElementById("bM").setAttribute("aria-pressed",st.mitad);
+}
+document.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;
+ if(e.target.checked)st.hechos[k]=1;else delete st.hechos[k];guardar();
+ const op=[...document.querySelectorAll("details")].map(x=>x.open);pintar();document.querySelectorAll("details").forEach((x,i)=>x.open=op[i]);});
+document.getElementById("bC").onclick=()=>{st.mitad=false;guardar();pintar()};
+document.getElementById("bM").onclick=()=>{st.mitad=true;guardar();pintar()};
+pintar();
+</script>
+</body></html>
