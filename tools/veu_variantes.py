@@ -23,7 +23,9 @@ for n, (f, a) in enumerate(zip(frases, clips), 1):
         h.writeframes((np.clip(a / max(1e-9, np.abs(a).max()) * 0.9, -1, 1) * 32767).astype(np.int16).tobytes())
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-b:a", "160k", str(OUT / f"{n}.mp3")], check=True)
     wav.unlink()
-    segs, _ = w.transcribe(str(OUT / f"{n}.mp3"), language="es", word_timestamps=True)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(OUT / f"{n}.mp3"), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout   # sin av (versión incompatible con la de la voz)
+    segs, _ = w.transcribe(np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768, language="es", word_timestamps=True)
     ws = [x for s in segs for x in s.words]
     pausas = [f"{ws[i].word.strip()}→{ws[i+1].word.strip()} {1000*(ws[i+1].start-ws[i].end):.0f} ms"
               for i in range(len(ws) - 1) if ws[i + 1].start - ws[i].end > 0.15]

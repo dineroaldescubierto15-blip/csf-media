@@ -30,6 +30,12 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: hf-qwen3-tts-1.7b-base-v1
+      - name: Caché de la voz por frase
+        uses: actions/cache@v4
+        with:
+          path: generator/.voice_cache
+          key: voice-variantes-${{ github.run_id }}
+          restore-keys: voice-variantes-
       - run: python tools/veu_variantes.py
       - name: Guardar
         run: |
