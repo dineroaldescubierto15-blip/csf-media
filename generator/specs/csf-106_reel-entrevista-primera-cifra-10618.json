@@ -1,0 +1,272 @@
+{
+ "slug": "csf-106_reel-entrevista-primera-cifra-10618",
+ "music_seed": 106,
+ "estilo": "v3a",
+ "pasos": [
+  "El caso",
+  "La cuenta",
+  "¿A o B?"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Haz la cuenta con caso en tercera persona (E5) y decisión A/B (E7); pilar Finanzas personales (tu primer sueldo)",
+  "idea": "Dos personas, mismo puesto: 24.000 € frente a 26.000 € de entrada; con subidas del 3 % la diferencia suma 10.618 € en 5 años. Matiz: pedir más no garantiza nada; antes, mira cuánto se paga.",
+  "por_que_se_comparte": "Toca a quien busca su primer trabajo o va a una entrevista; se manda a ese amigo y abre debate (¿dices tu cifra primero?).",
+  "palabra_clave": "Sueldo",
+  "palabra_regalo": "SUELDO",
+  "idea_banco": "I13",
+  "ganchos": [
+   "Mismo puesto. Cinco años después, Pablo ha cobrado 10.000 € más. (5,5,4,5)",
+   "En una entrevista, la primera cifra que dices se arrastra años. (4,4,3,4)",
+   "Dos mil euros de diferencia el primer día. Diez mil en cinco años. (4,4,4,4)"
+  ],
+  "gancho": "Mismo puesto. Cinco años después, Pablo ha cobrado diez mil euros más.",
+  "bucle": "Escena 2 promete la calculadora al final; se paga en la escena 8 con la misma tarjeta 24.000/26.000/+10.618.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado: +10.618 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Una frase en la entrevista + calculadora"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "24.000 frente a 26.000"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "La diferencia sube"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "10.618 € (punch)"
+   },
+   {
+    "escena": 6,
+    "nivel": "respiro",
+    "que": "Ojo, no garantiza"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "¿A o B?"
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Comenta SUELDO"
+   }
+  ],
+  "donde_se_aplana": "Escena 6 (matiz): la sostienen el sello OJO y la checklist que entra a 1,6 s.",
+  "re_ganchos": [
+   "~4 s: '¿La diferencia?'",
+   "~9 s: 'Pablo pidió'",
+   "~16 s: 'diez mil seiscientos'",
+   "~24 s: '¿Tú qué haces?'"
+  ],
+  "recompensa": "La cuenta del efecto de la primera cifra y una calculadora con sus números + checklist.",
+  "cta": "Decisión A/B (E7) y Comenta SUELDO y te envío la calculadora (respuesta automática).",
+  "skills": "estilo v3-A (tarjetas de perfil, chat, barras, checklist, botones A/B), gsap (wheel, punch, TL), iconos Lucide.",
+  "visual": "estilo v3-A: dos perfiles + chat de entrevista + barras año a año (familia: perfiles y chat)",
+  "claridad": "Una idea (la diferencia inicial se arrastra con subidas en %), supuesto explícito en pantalla, matiz sin prometer.",
+  "fuentes": [
+   "Cálculo propio: 2.000 € × Σ 1,03^k (k = 0…4) = 10.618 €; supuesto de subida igual del 3 % anual para los dos, importes brutos"
+  ],
+  "experimentos": [
+   "E5",
+   "E7",
+   "E6"
+  ],
+  "nota_experimentos": "E5 (caso con nombres, tercera persona) y E7 (decisión A/B antes del CTA del regalo).",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Resultado primero: mismo puesto, Pablo +10.618 € en 5 años",
+    "clave": "+10.618 €",
+    "visual": "dos tarjetas Lucía/Pablo + cifra + sello",
+    "texto_pantalla": "MISMO PUESTO · 5 AÑOS DESPUÉS / Lucía dijo 24.000 € / Pablo pidió 26.000 € / +10.618 € / PABLO, EN 5 AÑOS",
+    "cambios": [
+     "0,0 s Lucía entra",
+     "0,1 s Pablo",
+     "0,35 s cifra",
+     "1,6 s sello"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "La causa y la promesa del regalo",
+    "clave": "UNA FRASE",
+    "visual": "pregunta + tarjeta frase + tarjeta calculadora",
+    "texto_pantalla": "¿La diferencia? / UNA FRASE EN LA ENTREVISTA / AL FINAL: CALCULADORA GRATIS",
+    "cambios": [
+     "0,0 s pregunta",
+     "0,7 s tarjeta",
+     "2,0 s regalo"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "Lo que dijo cada uno",
+    "clave": "26.000 €",
+    "visual": "chat de la entrevista con dos burbujas",
+    "texto_pantalla": "«¿CUÁNTO QUIERES COBRAR?» / Lucía: 24.000 € / Pablo: 26.000 € / a los dos les dicen que sí",
+    "cambios": [
+     "0,0 s chip y Lucía",
+     "1,5 s Pablo",
+     "2,4 s texto"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Con subidas en %, la diferencia crece",
+    "clave": "3 %",
+    "visual": "barras de la diferencia año a año",
+    "texto_pantalla": "SUBIDAS DEL 3 % AL AÑO / 2.000 … 2.251 / la diferencia también sube",
+    "cambios": [
+     "0,0 s chip",
+     "0,3-1,5 s barras una a una",
+     "2,2 s texto"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Total en 5 años",
+    "clave": "10.618 €",
+    "visual": "suma + rodillo con punch",
+    "texto_pantalla": "EN 5 AÑOS / 2.000 + 2.060 + … / 10.618 € / más para Pablo, en bruto",
+    "cambios": [
+     "0,0 s chip",
+     "0,4 s suma",
+     "1,0 s rodillo",
+     "1,2 s punch",
+     "2,3 s texto"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Matiz: no garantiza nada; mira cuánto se paga",
+    "clave": "no garantiza",
+    "visual": "sello OJO + frase + checklist",
+    "texto_pantalla": "OJO / Pedir más no garantiza nada / Convenio · Portales · Rango",
+    "cambios": [
+     "0,0 s OJO",
+     "0,2 s frase",
+     "1,6 s checklist"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Decisión A/B (E7)",
+    "clave": "Dices tu cifra",
+    "visual": "dos botones A y B",
+    "texto_pantalla": "¿Tú qué haces? / A Dices tu cifra / B Esperas la suya / ELIGE UNA",
+    "cambios": [
+     "0,0 s pregunta",
+     "0,6 s A",
+     "1,4 s B",
+     "2,1 s chip"
+    ]
+   },
+   {
+    "escena": 8,
+    "idea": "Cierre: comenta SUELDO",
+    "clave": "SUELDO",
+    "visual": "chip + tarjeta de la calculadora",
+    "texto_pantalla": "COMENTA «SUELDO» / Te ofrecen 24.000 € · Pides 26.000 € · +10.618 € / calculadora gratis por mensaje privado",
+    "cambios": [
+     "0,0 s chip",
+     "0,2 s tarjeta",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Mismo puesto. Cinco años después, Pablo ha cobrado diez mil euros más.",
+   "texto": "Mismo puesto. 5 años después, Pablo ha cobrado 10.000 euros más.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:40px\">MISMO PUESTO · 5 AÑOS DESPUÉS</div><div class=\"row\" style=\"gap:22px;width:920px\"><div id=\"p1\" class=\"v3c\" style=\"flex:1;text-align:center;padding:26px 18px\"><i data-icon=\"lucide:user\" data-size=\"90\" class=\"\" style=\"color:#8A8A85\"></i><div style=\"font:800 46px Inter;color:#F5F5F2;margin-top:8px\">Lucía</div><div style=\"font:700 30px Inter;color:#8A8A85\">dijo 24.000 €</div></div><div id=\"p2\" class=\"v3c\" style=\"flex:1;text-align:center;padding:26px 18px\"><i data-icon=\"lucide:user-check\" data-size=\"90\" class=\"g\" style=\"\"></i><div style=\"font:800 46px Inter;color:#F5F5F2;margin-top:8px\">Pablo</div><div style=\"font:700 30px Inter;color:#8A8A85\">pidió 26.000 €</div></div></div><div id=\"b1\" class=\"v3big\" style=\"font-size:190px;white-space:nowrap\">+10.618 €</div><div id=\"se1\" class=\"v3chip w\" style=\"font-size:38px\">MÁS DE 10.000 € PARA PABLO</div></div><script>{const tl=TL(0);tl.from(\"#p1\",{x:-60,duration:.4,ease:\"power2.out\"},0);tl.from(\"#p2\",{x:60,duration:.4,ease:\"power2.out\"},0.1);tl.from(\"#b1\",{scale:.85,duration:.45,ease:\"back.out(2)\"},0.35);tl.from(\"#se1\",{scale:1.3,duration:.3,ease:\"back.out(2)\"},1.6);tl.to(\"#b1\",{scale:1.06,yoyo:true,repeat:1,duration:.2},2.7);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "voz": "¿La diferencia? Una frase en la entrevista. Al final, la calculadora gratis.",
+   "texto": "¿La diferencia? Una frase en la entrevista. Al final, la calculadora gratis.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px\">¿La diferencia?</div><div class=\"v3c\" data-in=\"0.7\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:22px;padding:26px 34px\"><i data-icon=\"lucide:message-square-quote\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F5F5F2\">UNA FRASE EN<br>LA ENTREVISTA</div></div><div class=\"v3c\" data-in=\"2.0\" data-a=\"up\" style=\"display:flex;align-items:center;gap:22px;padding:22px 30px\"><i data-icon=\"lucide:calculator\" data-size=\"70\" class=\"g\"></i><div style=\"font:800 44px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">CALCULADORA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"3.2\" data-a=\"left\">CON TUS NÚMEROS</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Lucía dijo veinticuatro mil. Pablo pidió veintiséis mil.",
+   "texto": "Lucía dijo 24.000. Pablo pidió 26.000.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">«¿CUÁNTO QUIERES COBRAR?»</div><div data-win=\"entrevista.chat\"><div class=\"bub\" data-in=\"0\" data-a=\"left\" data-sfx=\"pop\" style=\"font-size:44px\">Lucía: <b style=\"color:#0A0A0A\">24.000 €</b></div><div class=\"bub\" data-in=\"1.5\" data-a=\"left\" data-sfx=\"pop\" style=\"font-size:44px;margin-top:18px\">Pablo: <b style=\"color:#0A0A0A\">26.000 €</b></div></div><div class=\"dark\" data-in=\"2.4\" data-a=\"up\">a los dos les dicen que sí</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Si las subidas son del tres por ciento, la diferencia también sube.",
+   "texto": "Si las subidas son del 3 %, la diferencia también sube.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:28px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">SUBIDAS DEL 3 % AL AÑO</div><div data-win=\"diferencia_al_año\"><div id=\"bars4\" style=\"display:flex;align-items:flex-end;gap:14px;height:300px\"><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><b id=\"y1\" style=\"font:800 28px Inter;color:#F5F5F2\">2.000</b><i style=\"display:block;width:100%;height:204px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 24px Inter;color:#8A8A85\">año 1</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><b id=\"y2\" style=\"font:800 28px Inter;color:#F5F5F2\">2.060</b><i style=\"display:block;width:100%;height:210px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 24px Inter;color:#8A8A85\">año 2</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><b id=\"y3\" style=\"font:800 28px Inter;color:#F5F5F2\">2.122</b><i style=\"display:block;width:100%;height:217px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 24px Inter;color:#8A8A85\">año 3</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><b id=\"y4\" style=\"font:800 28px Inter;color:#F5F5F2\">2.185</b><i style=\"display:block;width:100%;height:223px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 24px Inter;color:#8A8A85\">año 4</span></div><div style=\"display:flex;flex-direction:column;align-items:center;gap:8px;flex:1\"><b id=\"y5\" style=\"font:800 28px Inter;color:#F4C542\">2.251</b><i style=\"display:block;width:100%;height:230px;border-radius:10px;background:linear-gradient(180deg,#F4C542,#C99A1E)\"></i><span style=\"font:700 24px Inter;color:#8A8A85\">año 5</span></div></div></div><div class=\"dark\" data-in=\"1.8\" data-a=\"up\">la diferencia también sube</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Supuesto: la misma subida del 3 % al año para los dos (cálculo propio). Importes brutos.</div><script>{const tl=TL(3);tl.from(\"#bars4 i\",{scaleY:0,transformOrigin:\"bottom\",duration:.35,stagger:.3,ease:\"power2.out\"},0.3);tl.to(\"#y5\",{scale:1.3,yoyo:true,repeat:1,duration:.25},2.9);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "En cinco años: diez mil seiscientos dieciocho euros.",
+   "texto": "En 5 años: 10.618 euros.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">EN 5 AÑOS</div><div data-in=\"1.2\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:220px;white-space:nowrap\" data-in=\"1.0\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"10618\" data-suf=\" €\"></div></div><div class=\"v3row\" data-in=\"0.4\" data-a=\"left\" style=\"width:860px\"><span>2.000 + 2.060 + 2.122 + 2.185 + 2.251</span></div><div class=\"dark\" data-in=\"2.3\" data-a=\"up\">más para Pablo, en bruto</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">2.000 € × (1 + 1,03 + 1,03² + 1,03³ + 1,03⁴) = 10.618 € (cálculo propio).</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Ojo: pedir más no garantiza nada. Antes, mira cuánto se paga.",
+   "texto": "Ojo: pedir más no garantiza nada. Antes, mira cuánto se paga.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">OJO</div><div class=\"dark\" data-in=\"0.2\" data-a=\"up\" style=\"font-size:72px;text-align:center\">Pedir más<br>no garantiza nada</div><div data-win=\"antes_de_decir_tu_cifra\" data-in=\"1.4\" data-a=\"up\"><div class=\"lst\" data-in=\"1.6\" data-a=\"left\"><span class=\"ck\">✓</span>Convenio del sector</div><div class=\"lst\" data-in=\"2.3\" data-a=\"left\"><span class=\"ck\">✓</span>Portales de empleo</div><div class=\"lst\" data-in=\"3.0\" data-a=\"left\"><span class=\"ck\">✓</span>Un rango con fundamento</div></div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Tú qué haces? A, dices tu cifra. B, esperas la suya.",
+   "texto": "¿Tú qué haces? A, dices tu cifra. B, esperas la suya.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:28px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px\">¿Tú qué haces?</div><div class=\"v3c\" data-in=\"0.6\" data-a=\"left\" style=\"width:860px;padding:26px 32px;display:flex;align-items:center;gap:22px\"><div class=\"v3btn y\" style=\"font-size:52px;padding:10px 30px\">A</div><div style=\"font:800 46px Inter;color:#F5F5F2\">Dices tu cifra</div></div><div class=\"v3c\" data-in=\"1.4\" data-a=\"left\" style=\"width:860px;padding:26px 32px;display:flex;align-items:center;gap:22px\"><div class=\"v3btn n\" style=\"font-size:52px;padding:10px 30px\">B</div><div style=\"font:800 46px Inter;color:#F5F5F2\">Esperas la suya</div></div><div class=\"v3chip w\" data-in=\"2.1\" data-a=\"stamp\">ELIGE UNA</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Comenta sueldo y te envío la calculadora.",
+   "texto": "Comenta SUELDO y te envío la calculadora.",
+   "html": "<div class=\"col center\" style=\"gap:24px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:52px\">COMENTA «SUELDO»</div><div class=\"v3c\" data-in=\"0.2\" data-a=\"pop\" style=\"width:760px;padding:26px 30px\"><div class=\"v3row\"><span>Te ofrecen</span><b>24.000 €</b></div><div class=\"v3row\"><span>Pides</span><b>26.000 €</b></div><div class=\"v3row\"><span>En 5 años</span><b class=\"g\">+10.618 €</b></div></div><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:56px\">calculadora gratis<br>por mensaje privado</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}

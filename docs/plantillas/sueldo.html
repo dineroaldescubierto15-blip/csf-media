@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Lo que vale tu primera cifra · Capital Sin Filtros</title>
+<meta name="description" content="Calculadora: cuánto cambia lo que cobras en varios años según el sueldo con el que empiezas. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+
+.fila{display:grid;grid-template-columns:1fr 92px 64px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #262626}
+.fila b{font-size:15px}.fila small{display:block;color:#9a9a95;font-size:12px;margin-top:2px}
+.fila input{all:unset;width:100%;box-sizing:border-box;border:1px solid #3a3a3a;border-radius:8px;padding:8px;background:#0f0f0f;color:#F5F5F2;font:800 17px Inter,sans-serif;text-align:right}
+.hd{display:grid;grid-template-columns:1fr 92px 64px;gap:8px;font-size:12px;color:#9a9a95;text-align:right}.hd span:first-child{text-align:left}
+.rk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #262626;font-size:15px}
+.rk .nm{width:120px}.rk .bb{flex:1;height:12px;background:#222;border-radius:6px;overflow:hidden}.rk .bb i{display:block;height:100%;background:#F4C542}
+.rk .v{width:92px;text-align:right;font-weight:800;color:#F4C542;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body><main>
+<span class="tag">CALCULADORA GRATIS · SUELDO</span>
+<h1>Lo que vale tu <span>primera cifra</span></h1>
+<p class="sub">Si las subidas son en porcentaje, la diferencia del primer día se arrastra cada año. Pon tus números y mira cuánto suma.</p>
+<div class="card">
+ <label>Sueldo que te ofrecen (bruto al año)</label><div class="inp"><input id="a" inputmode="decimal" value="24000"><span>€</span></div>
+ <label style="margin-top:12px">Sueldo que pides (bruto al año)</label><div class="inp"><input id="b" inputmode="decimal" value="26000"><span>€</span></div>
+ <div style="display:flex;gap:10px;margin-top:12px"><div style="flex:1"><label>Subida al año</label><div class="inp"><input id="r" inputmode="decimal" value="3"><span>%</span></div></div>
+ <div style="flex:1"><label>Años</label><div class="inp"><input id="n" inputmode="numeric" value="5"><span>años</span></div></div></div>
+</div>
+<div class="card">
+ <div class="res"><div class="big" id="tot">0 €</div><small id="txt">más en total (bruto)</small></div>
+ <table id="tb"></table>
+</div>
+<div class="card"><b style="font-size:16px">Antes de decir tu cifra</b>
+ <div class="lst" style="margin-top:10px;font-size:15px;line-height:1.6;color:#CFCFCA">✓ Mira cuánto se paga ese puesto: convenio colectivo del sector y portales de empleo.<br>✓ Da un rango con fundamento, no un número al azar.<br>✓ Pregunta por todo: pagas, variable, teletrabajo, formación.</div></div>
+<div class="truco"><b>Ojo:</b> pedir más no garantiza nada y cada empresa negocia distinto. Es una cuenta para entender el efecto, no una promesa.</div>
+<p class="src">Cálculo propio: diferencia del primer año × (1 + subida)^año, sumada año a año. Supuesto: la misma subida en % para los dos sueldos. Importes brutos.
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+const K="csf-sueldo-calc";const ids=["a","b","r","n"];
+try{const g=JSON.parse(localStorage.getItem(K)||"null");if(g)ids.forEach(k=>{if(g[k]!=null)document.getElementById(k).value=g[k]})}catch(e){}
+const num=v=>{const x=parseFloat(String(v).replace(/\./g,"").replace(",","."));return isFinite(x)?x:0};
+const f=n=>(n<0?"−":"")+Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
+function pintar(){const a=num(a_.value),b=num(b_.value),r=num(r_.value.replace(".",","))/100,n=Math.min(40,Math.max(1,Math.round(num(n_.value))));
+ let tot=0,rows='<tr><td class="d">año</td><td class="n">diferencia</td><td class="a">acumulado</td></tr>';
+ for(let k=0;k<n;k++){const d=(b-a)*Math.pow(1+r,k);tot+=d;rows+=`<tr><td class="d">${k+1}</td><td class="n">${f(d)}</td><td class="a">${f(tot)}</td></tr>`}
+ document.getElementById("tot").textContent=f(tot);document.getElementById("txt").textContent=`más en ${n} años (bruto)`;document.getElementById("tb").innerHTML=rows;
+ try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(ids.map(k=>[k,document.getElementById(k).value]))))}catch(e){}}
+const a_=document.getElementById("a"),b_=document.getElementById("b"),r_=document.getElementById("r"),n_=document.getElementById("n");
+document.addEventListener("input",pintar);pintar();
+</script>
+</body></html>
