@@ -1,0 +1,274 @@
+{
+ "calibracion": [
+  {
+   "frase": "Si ahorras cien euros al mes, en un año tienes mil doscientos.",
+   "elegida": {
+    "rng": 12.21,
+    "dur": 4.28,
+    "end": -4.93,
+    "sps": 4.44,
+    "var": 5.99,
+    "f0": 141.63
+   },
+   "ok": true
+  },
+  {
+   "frase": "La hipoteca media en España ronda los ciento setenta y ocho mil euros.",
+   "elegida": {
+    "rng": 12.17,
+    "dur": 4.02,
+    "end": -6.33,
+    "sps": 5.96,
+    "var": 6.55,
+    "f0": 143.27
+   },
+   "ok": true
+  },
+  {
+   "frase": "Ojo: una cuenta remunerada no es una inversión.",
+   "elegida": {
+    "rng": 15.6,
+    "dur": 3.14,
+    "end": -3.15,
+    "sps": 5.74,
+    "var": 5.28,
+    "f0": 130.62
+   },
+   "ok": true
+  },
+  {
+   "frase": "Hoy vamos a ver cuánto te cuesta de verdad un coche al año.",
+   "elegida": {
+    "rng": 18.19,
+    "dur": 3.26,
+    "end": -4.38,
+    "sps": 5.83,
+    "var": 8.49,
+    "f0": 142.04
+   },
+   "ok": true
+  },
+  {
+   "frase": "El reto es sencillo: cada día guardas el número del día.",
+   "elegida": {
+    "rng": 14.48,
+    "dur": 3.42,
+    "end": -8.33,
+    "sps": 5.26,
+    "var": 12.19,
+    "f0": 174.36
+   },
+   "ok": true
+  },
+  {
+   "frase": "Con los doce meses del año, al final tienes cinco mil setecientos treinta y ocho euros.",
+   "elegida": {
+    "rng": 13.4,
+    "dur": 5.39,
+    "end": -6.83,
+    "sps": 5.01,
+    "var": 9.83,
+    "f0": 166.97
+   },
+   "ok": true
+  },
+  {
+   "frase": "No es magia. Es interés compuesto, y funciona mejor cuanto antes empiezas.",
+   "elegida": {
+    "rng": 13.12,
+    "dur": 4.88,
+    "end": -5.09,
+    "sps": 4.72,
+    "var": 9.56,
+    "f0": 136.01
+   },
+   "ok": true
+  },
+  {
+   "frase": "Antes de firmar, mira la letra pequeña: comisiones, plazo y penalizaciones.",
+   "elegida": {
+    "rng": 15.41,
+    "dur": 5.07,
+    "end": -10.21,
+    "sps": 4.93,
+    "var": 9.01,
+    "f0": 158.51
+   },
+   "ok": true
+  },
+  {
+   "frase": "La mayoría de la gente no sabe cuánto paga de comisiones cada año.",
+   "elegida": {
+    "rng": 15.58,
+    "dur": 4.0,
+    "end": -4.29,
+    "sps": 6.01,
+    "var": 6.16,
+    "f0": 166.49
+   },
+   "ok": true
+  },
+  {
+   "frase": "Y aquí viene lo importante: el dinero parado pierde valor con la inflación.",
+   "elegida": {
+    "rng": 14.76,
+    "dur": 4.44,
+    "end": -7.8,
+    "sps": 5.63,
+    "var": 7.47,
+    "f0": 153.56
+   },
+   "ok": true
+  }
+ ],
+ "test": {
+  "A": [
+   {
+    "rng": 20.1,
+    "dur": 3.63,
+    "end": -3.15,
+    "sps": 4.68,
+    "var": 7.63,
+    "f0": 136.01,
+    "ok": true
+   },
+   {
+    "rng": 20.46,
+    "dur": 3.88,
+    "end": -2.64,
+    "sps": 4.64,
+    "var": 10.37,
+    "f0": 157.14,
+    "ok": true
+   },
+   {
+    "rng": 14.09,
+    "dur": 2.85,
+    "end": 2.99,
+    "sps": 5.61,
+    "var": 5.83,
+    "f0": 140.81,
+    "ok": true
+   },
+   {
+    "rng": 16.15,
+    "dur": 5.16,
+    "end": -10.92,
+    "sps": 4.26,
+    "var": 11.64,
+    "f0": 158.06,
+    "ok": true
+   },
+   {
+    "rng": 16.44,
+    "dur": 3.62,
+    "end": -4.6,
+    "sps": 5.8,
+    "var": 7.19,
+    "f0": 128.38,
+    "ok": true
+   }
+  ],
+  "B": [
+   {
+    "rng": 15.21,
+    "dur": 3.25,
+    "end": -7.04,
+    "sps": 5.23,
+    "var": 8.26,
+    "f0": 182.61,
+    "ok": true
+   },
+   {
+    "rng": 15.1,
+    "dur": 3.59,
+    "end": -12.56,
+    "sps": 5.02,
+    "var": 9.12,
+    "f0": 172.36,
+    "ok": true
+   },
+   {
+    "rng": 14.09,
+    "dur": 2.85,
+    "end": 2.99,
+    "sps": 5.61,
+    "var": 5.83,
+    "f0": 140.81,
+    "ok": true
+   },
+   {
+    "rng": 10.22,
+    "dur": 4.38,
+    "end": -3.15,
+    "sps": 5.02,
+    "var": 6.89,
+    "f0": 120.48,
+    "ok": true
+   },
+   {
+    "rng": 16.44,
+    "dur": 3.62,
+    "end": -4.6,
+    "sps": 5.8,
+    "var": 7.19,
+    "f0": 128.38,
+    "ok": true
+   }
+  ],
+  "C": [
+   {
+    "rng": 17.73,
+    "dur": 2.97,
+    "end": -4.76,
+    "sps": 5.72,
+    "var": 4.87,
+    "f0": 158.97,
+    "ok": true
+   },
+   {
+    "rng": 17.0,
+    "dur": 3.44,
+    "end": -5.06,
+    "sps": 5.23,
+    "var": 8.85,
+    "f0": 161.75,
+    "ok": true
+   },
+   {
+    "rng": 12.2,
+    "dur": 2.61,
+    "end": 4.45,
+    "sps": 6.13,
+    "var": 6.06,
+    "f0": 140.81,
+    "ok": true
+   },
+   {
+    "rng": 11.34,
+    "dur": 4.29,
+    "end": -6.59,
+    "sps": 5.13,
+    "var": 8.57,
+    "f0": 153.56,
+    "ok": true
+   },
+   {
+    "rng": 15.6,
+    "dur": 3.33,
+    "end": -5.02,
+    "sps": 6.3,
+    "var": 7.51,
+    "f0": 154.45,
+    "ok": true
+   }
+  ]
+ },
+ "frases_test": [
+  "Nvidia ha caído un treinta y cuatro por ciento este año.",
+  "De cada cien euros de tu fondo, unos cinco son de Nvidia.",
+  "¿Sabes cuánto te queda limpio de tu sueldo cada mes?",
+  "Si ahorras seiscientos euros al mes, en un año son siete mil doscientos.",
+  "Envíaselo a quien todavía cree que alquilar es tirar el dinero."
+ ]
+}
