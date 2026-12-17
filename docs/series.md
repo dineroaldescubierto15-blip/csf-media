@@ -1,0 +1,70 @@
+# Series de Reels y ganchos de intriga (17-12-2026, Pol)
+
+Pol (17-12-2026), tras el análisis del nicho: le parecen bien los temas y añade:
+- **los errores** ("no cometas este error", "si cometes este error…");
+- **los ganchos son lo más importante**: que no dejen indiferente, que no dejen irse del vídeo y que mantengan la intriga hasta el final.
+
+El análisis del nicho le da la razón: el gancho de **aviso/error** rinde ×1,31 sobre la media de cada cuenta y solo lo supera la serie/reto (×1,41).
+El informe completo, con enlaces, es un artifact privado de Pol ("Formats virals de finances"); no se sube al repo porque sale de los datos cifrados del nicho.
+
+## 1. Ganchos de intriga: reglas (mandan en TODOS los Reels, retos incluidos)
+
+### Qué tiene que hacer el gancho
+1. **Consecuencia primero, causa después.** Se dice lo que pasa ("le devolvieron 400 €", "acabó pagando 3.571 €"), nunca cómo ni por qué: eso es el bucle que se paga más tarde.
+2. **Hueco de información.** Una cifra concreta y una pieza que falta: "…y no es el alquiler", "…el n.º 1 casi nadie lo cuenta", "te lo digo al final".
+3. **Choca con lo que creen.** "Ahorrar en la cuenta te hace perder dinero."
+4. **Te señala.** "Si cobras 1.500 €…", "si tienes tarjeta…", "si te casas este año…": quien lo ve tiene que pensar "esto va conmigo".
+5. **Se paga exactamente lo que se promete**, y lo más tarde posible sin que se haga largo (≥ 60 % del vídeo). Es "clickbait honesto": intriga sí, mentira nunca.
+
+### Cómo se monta
+- **Re-gancho cada 3-5 s** con frases puente: "pero eso no es lo peor", "y aquí viene lo raro", "el tercero es el que más cuesta", "espera al final".
+- **Forma**: ≤ 18 sílabas, dicho en ≤ 2,5 s, con cifra o pregunta, y visible ENTERO en pantalla a los 2,5 s, porque es la portada.
+- **Imagen**: el objeto de la historia desde el fotograma 0, con algo tapado o a medias. Una tarjeta con "???", la cifra que gira sin parar o una casilla vacía: la imagen también deja el hueco abierto.
+
+### Prohibido
+- "Hola", "hoy te explico", "¿sabías que…?" sin cifra, contexto primero ("En 2008…") y preguntas de sí/no sin número.
+- Además, lo que prohíbe la marca: "los bancos no quieren que sepas", "el secreto", urgencia inventada, prometer rentabilidades y miedo sin solución. Un error siempre lleva su arreglo.
+
+### Test del gancho (en `plan.ganchos` de cada spec)
+Escribe 3 ganchos y puntúa cada uno de 1 a 5 en:
+- **Intriga**: ¿hay un hueco que obliga a quedarse?
+- **Concreción**: cifra, persona o cosa concreta.
+- **Me toca**: ¿quien lo ve se siente señalado?
+
+Elige el que sume ≥ 12/15; si ninguno llega, reescríbelos. Léelo en voz alta: si suena a anuncio o a clase, no vale.
+
+Ejemplos (de flojo a fuerte):
+- "Hoy te explico la TAE" → "Este préstamo al 6 % sale más caro que el del 7 %. ¿Por qué?"
+- "Consejos para ahorrar" → "Este error le cuesta 1.200 € al año a quien cobra 1.500 €."
+- "El reto de los 52 sobres" → "5.050 euros. Con cien sobres." (fórmula del calendario)
+
+## 2. Las series
+
+Cada serie lleva:
+- número de episodio en la portada ("ERRORES CON EL DINERO · N.º 3");
+- la misma estructura en todos los episodios;
+- regalo solo si vale la pena (`docs/regalos.md`);
+- palabra propia por episodio en `respuestas/claves.json`.
+
+Lleva un registro de episodios al final de este archivo.
+
+| # | Serie | Gancho tipo (≤ 18 sílabas) | Estructura | Regalo |
+|---|---|---|---|---|
+| 0 | **Retos de ahorro 2027** (ya en marcha) | "5.738 euros. Solo mirando el calendario." | fórmula del calendario | plantilla doble |
+| 1 | **Errores con el dinero** (pedida por Pol) | "Este error le cuesta 1.200 € al año a Lucía." / "Si haces esto con tu nómina, pierdes 300 € al año." / "No firmes la hipoteca sin mirar esta línea." | coste del error a la vista → quién lo comete (caso en 3.ª persona) → por qué cuesta (la cuenta) → "pero lo peor es…" (re-gancho) → el arreglo en una frase → "¿Lo habías hecho?" | checklist "10 errores que te cuestan dinero" (web con casillas) o la calculadora del error concreto |
+| 2 | **Te deben dinero** | "Si tu vuelo llegó 3 horas tarde, te deben 400 €." | dinero que te pertenece → caso → cuándo sí y cuándo no → cómo se reclama | plantilla de reclamación rellenable |
+| 3 | **25 años del euro** (desde finales de diciembre) | "En 2002 esto costaba [X] €. Hoy, [Y]." (datos del INE) | precio de 2002 → ahora → frente a los sueldos → "¿y en 2052?" | calculadora "¿cuánto valen hoy tus euros de 2002?" |
+| 4 | **¿A o B?** | Las dos opciones en pantalla: "Mitad o proporcional. Uno de los dos pierde 300 € al mes." | dilema con cifras → la cuenta de cada opción → qué cambia → "Comenta A o B" | calculadora del caso |
+| 5 | **Hacienda te devuelve** | "Si pagas guardería, Hacienda te devuelve hasta [X] €." | deducción → 3 requisitos → ejemplo → dónde se marca | checklist de deducciones por comunidad |
+| 6 | **Adivina la cifra** | "¿Cuánto crees que gasta cada español en Lotería? Al final te lo digo." | pregunta → 3 pistas → respuesta al final → "comenta tu número" | — (entretenimiento) |
+| 7 | **Paradojas del dinero** | "Un billete de 100 € paga las deudas de todo un pueblo. ¿Dónde está el truco?" | adivinanza → historia en 15 s → solución → lección práctica | — |
+| 8 | **Parecer rico vs ser rico** | "Mismo sueldo. Uno conduce 40.000 €; el otro los tiene invertidos." | dos personas → dónde están en 10 años (ejemplo, sin prometer) → matiz | calculadora "¿y si lo invirtieras?" |
+| 9 | **Top 5 que no ves** | "5 gastos que te cuestan más de 1.000 € al año. El n.º 1 casi nadie lo cuenta." | cuenta atrás del 5 al 1 → el 1, la sorpresa | checklist imprimible |
+| 10 | **Tu sueldo al desnudo** | "Con 1.800 € brutos te llegan… esto." | nómina real → a dónde va cada euro → neto al mes y al año → "comenta tu bruto" | calculadora de sueldo neto 2027 |
+| 11 | **Historias de dinero en 30 s** | "Pagó dos pizzas con 10.000 bitcoins. Hoy serían unos 400 millones." | desenlace en portada → el momento tenso → qué pasó → lección | — |
+
+Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del día salen de estas series, sin repetir serie dos días seguidos. Bitcoin: lunes y jueves, mejor como "Historias" o "Errores".
+
+## Registro de episodios
+| Serie | N.º | Reel | Tema |
+|---|---|---|---|

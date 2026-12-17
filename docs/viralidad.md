@@ -98,6 +98,7 @@ lentas, no cambiando la voz.
 12. **Datos**: igual que siempre (fuente consultada hoy, cifras calculadas con Python, fuente en pequeño en pantalla).
 
 ## 4. Banco de ganchos (adaptados a la marca: sin FOMO, sin "secretos", sin prometer)
+**Desde el 17-12-2026 (Pol): ganchos de INTRIGA, reglas y test de 3 ganchos en `docs/series.md` §1** (consecuencia primero, hueco de información, te señala, se paga lo prometido; re-gancho cada 3-5 s). Mandan sobre las plantillas de abajo.
 Plantillas (rellena con datos reales):
 - **Cifra choque**:
   - "Para [algo normal] necesitas cobrar [cifra]."

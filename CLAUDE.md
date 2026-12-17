@@ -83,6 +83,12 @@ Lo esencial está resumido abajo; si dudas, léelo.
   Escena 1: cifra grande en dorado sobre tarjeta negra + el objeto que explica la regla, y la palabra de curiosidad en
   ≤ 18 sílabas (~2,5 s), sin el año en la voz; nunca pantalla vacía (`storyboard.py` antes y `tools/huecos.py` después).
   Objetivo: retener a la mayoría 1/3-1/2 del vídeo.
+- **SERIES Y GANCHOS DE INTRIGA (17-12-2026, Pol; `docs/series.md`)**: los Reels que no son reto salen de las series de
+  `docs/series.md` (Errores con el dinero, Te deben dinero, 25 años del euro, ¿A o B?, Hacienda te devuelve, Adivina la
+  cifra, Paradojas, Parecer rico vs ser rico, Top 5, Tu sueldo al desnudo, Historias), con número de episodio en la
+  portada y sin repetir serie dos días seguidos. El gancho es lo más importante: consecuencia primero, hueco de
+  información, que señale a quien lo ve y que se pague lo prometido; test de 3 ganchos (intriga, concreción, me toca;
+  ≥ 12/15) en `plan.ganchos`. Nunca "hoy te explico" ni contexto primero.
 - **REGALOS SOLO SI VALEN LA PENA (17-12-2026, Pol)**: elaborados y muy útiles (herramienta que calcula su caso,
   plantilla que guarda el progreso); si un Reel del día no tiene un regalo así, va sin regalo. `docs/regalos.md`.
 - **UN REGALO (útil) EN LOS REELS (14-12-2026, petición de Pol; `docs/regalos.md`)**: el calendario (csf-94) prometió una plantilla
