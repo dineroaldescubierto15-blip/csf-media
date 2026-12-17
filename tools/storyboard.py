@@ -34,7 +34,8 @@ class Els(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs); parent_in = self.stack[-1]["in"] if self.stack else 0.0
         t_in = float(a["data-in"]) if a.get("data-in") not in (None, "") else parent_in
-        node = {"tag": tag, "in": t_in, "text": "", "own_in": "data-in" in a}
+        node = {"tag": tag, "in": t_in, "text": "", "own_in": "data-in" in a, "directo": "",
+                "carta": "data-win" in a or any(c in a.get("class", "").split() for c in ("v3c", "v3phone", "v3chip", "v3big"))}
         extra = ""
         if a.get("data-a") == "wheel": extra = (a.get("data-pre", "") + a.get("data-to", "") + a.get("data-suf", ""))
         for k in ("data-chart", "data-news", "data-photo", "data-video"):
@@ -58,6 +59,7 @@ class Els(HTMLParser):
         if self.stack and tag not in VOID: self.stack.pop()
     def handle_data(self, data):
         for n in self.stack: n["text"] += data
+        if self.stack: self.stack[-1]["directo"] += data
 
 def tipo_principal(kinds):
     for k, nombre in (("video", "3D/vídeo"), ("photo", "foto"), ("chart", "gráfico"), ("news", "titular"), ("interfaz", "interfaz"), ("icono", "icono")):
@@ -113,6 +115,18 @@ def main():
             avisos.append(f"Escena {i}: {gap:.1f} s sin un cambio visible (máx. 1,8 s): añade un elemento, un subrayado o un movimiento.")
         if i == 1 and any(n["own_in"] for n in p.items):
             avisos.append("Escena 1: lleva data-in; el gancho tiene que estar completo en el fotograma 0.")
+        # Fórmula csf-94 (17-12-2026, docs/formula-calendario.md): la palabra de la curiosidad antes de ~2,5 s
+        if i == 1:
+            if total_syl > 18:
+                avisos.append(f"Escena 1: {total_syl} sílabas; el gancho entero (cifra + la frase que da curiosidad) en ≤ 18 (≈ 2,5 s).")
+            if re.search(r"dos mil veinti", voz.lower()):
+                avisos.append("Escena 1: quita el año de la voz del gancho (retrasa la curiosidad ~1 s; ya sale en pantalla).")
+        # Nunca pantalla vacía al empezar una escena (hueco de ~0,3 s en csf-94 y csf-104 hacia el segundo 4,5)
+        if i > 1:
+            fijo = [n for n in p.items if n["in"] <= 0.15 and n["tag"] != "script" and (len(n["directo"].strip()) >= 4 or n["carta"])]
+            if not fijo:
+                avisos.append(f"Escena {i}: al empezar solo hay iconos o nada: deja la frase o la tarjeta principal SIN data-in "
+                              "(visible desde el fotograma 0) o anímala con un movimiento que no la oculte.")
         # 5. riqueza visual
         nvis = len(set(p.kinds)) + max(0, len([k for k in p.kinds if k == "texto"]) - 1)
         if nvis < 3 and not ultima:
