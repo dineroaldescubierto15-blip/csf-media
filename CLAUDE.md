@@ -244,6 +244,19 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    formatos, ganchos y temas según el % visto y los envíos; anota 1-2 conclusiones en el resumen.
    Si `cuenta.followers_count` llega a 200 (y otra vez a 1.000), avisa a Pol en el resumen: puede que ya tenga los
    **Trial Reels** (toggle "Prueba" al publicar), para probar 2 ganchos del mismo Reel con no seguidores (13-12-2026).
+2d. **Panell CSF (17-12-2026, petició de Pol)**: https://claude.ai/artifact/A2eTxURH6V4eBKvp1Xyr8c (artefacte de tipus Data:
+   miniatures, totes les mètriques per vídeo, comparativa, què funciona, pendents, audiència i "Anàlisi i propostes").
+   Cada dia, després de 2c: `tools/historial_stats.py <fora del repo>/historial.json` → guarda la cua del data store
+   (key, estado, prioridad, fecha, publicado_en) en un JSON fora del repo → `tools/panel_csf.py <reels.json desxifrat>
+   <historial.json> <cola.json> <sortida>` → si `miniaturas.txt` no és buit, fes miniatures 270×480 del fotograma de 2,5 s
+   (`ffmpeg`), copia-les a una carpeta ignorada dins del repo, puja-les (`Artifact` amb `url` i `asset: true`) i afegeix
+   les URL a `panel/miniaturas.json` (i torna a executar panel_csf.py) → **escriu l'anàlisi del dia** amb
+   `tools/panel_analisis.py <sortida>` com a base: revisa i reescriu les conclusions (`avui`), les propostes (`proposta`) i,
+   si un Reel s'ha disparat (≥ 3× la mediana), una anàlisi a fons com la de csf-94 (`exit`); xifres sempre calculades →
+   puja cada JSON (reels, historial, cuenta, seguidores, cola, audiencia, analisis) amb una crida pròpia → amb
+   `ArtifactData`, `get` + `update` de cada `datasets/<id>` (nova `source.url` i `updated: {at, by: "Claude"}`, amb
+   `if_version`). Llegeix també `data/retencio` (punts de retenció que Pol apunta des de l'app) i usa'ls a l'anàlisi.
+   Al resum, 2-3 línies de l'anàlisi. Mai pugis al repo les dades desxifrades.
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
    de 3 en cola): **1 reto de ahorro** (`docs/retos.md`, prioridad 1), **los lunes y jueves 1 de bitcoin**
    (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 9:30, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 9:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron

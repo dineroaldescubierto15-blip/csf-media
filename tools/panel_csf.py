@@ -23,12 +23,18 @@ def num(slug):
     return m.group(1) if m else None
 
 def pilar(slug, titulo):
-    s = (slug or "") + " " + (titulo or "").lower()
+    for s in ((slug or "")[7:], (titulo or "").split("\n")[0].lower()):   # primero el slug; si no, la primera línea
+        p = _pilar(s)
+        if p:
+            return p
+    return "Altres"
+
+def _pilar(s):
     for k, p in (("reto", "Retos d'estalvi"), ("bitcoin", "Cripto"), ("cripto", "Cripto"), ("mito", "Mites"),
                  ("hipoteca", "Habitatge"), ("alquiler", "Habitatge"), ("piso", "Habitatge"), ("euribor", "Habitatge"),
                  ("invert", "Inversió"), ("indexad", "Inversió"), ("nvidia", "Mercats"), ("bolsa", "Mercats"),
                  ("buffett", "Mercats"), ("prestamo", "Deute"), ("tarjeta", "Deute"), ("revolving", "Deute"),
-                 ("sueldo", "Finances personals"), ("irpf", "Finances personals"), ("nomina", "Finances personals"),
+                 ("sueldo", "Finances personals"), ("salario", "Finances personals"), ("irpf", "Finances personals"), ("nomina", "Finances personals"),
                  ("emergencia", "Estalvi i hàbits"), ("comision", "Inversió"), ("fondo", "Inversió"), ("regla-del-72", "Inversió"), ("chiringuito", "Mites"),
                  ("loteria", "Mites"), ("black-friday", "Mites"), ("tin-vs-tae", "Deute"), ("emancipacion", "Habitatge"),
                  ("ipc", "Actualitat"), ("inflacion", "Actualitat"), ("mil-euros-parados", "Actualitat"),
@@ -37,7 +43,7 @@ def pilar(slug, titulo):
                  ("movil", "Estalvi i hàbits"), ("vuelo", "Finances personals")):
         if k in s:
             return p
-    return "Altres"
+    return None
 
 def spec_info(slug):
     f = ROOT / "generator" / "specs" / f"{slug}.json"
