@@ -19,7 +19,7 @@ total_interactions, follows (seguidores ganados, si está disponible).
 Cuenta ("cuenta" en reels.json): followers_count, follows_count, media_count y, por día (últimos 30), views, reach,
 accounts_engaged, total_interactions, likes, comments, shares, saves, profile_views y nuevos seguidores / dejan de seguir.
 """
-import json, os, re, sys, pathlib, subprocess, datetime, urllib.request, urllib.parse, urllib.error
+import json, os, re, sys, pathlib, subprocess, datetime, urllib.request, urllib.parse, urllib.error, concurrent.futures
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(os.environ.get("STATS_DIR") or (ROOT / "stats"))
@@ -68,10 +68,13 @@ def duration(slug):
     except Exception:
         return None
 
+MALAS = {}   # métrica -> error: si falla en un Reel por no existir, no se vuelve a pedir (antes: ~15 llamadas por Reel)
+
 def insights(base, mid, tok):
     got = {}
+    pedir = [m for m in METRICS if m not in MALAS]
     try:
-        d = get(f"{base}/{mid}/insights", {"metric": ",".join(METRICS), "access_token": tok})
+        d = get(f"{base}/{mid}/insights", {"metric": ",".join(pedir), "access_token": tok})
         for it in d.get("data", []):
             v = it.get("values", [{}])[0].get("value") if it.get("values") else it.get("total_value", {}).get("value")
             got[it["name"]] = v
@@ -79,13 +82,15 @@ def insights(base, mid, tok):
     except RuntimeError:
         pass
     errs = {}
-    for m in METRICS:  # alguna métrica no está disponible: se piden de una en una
+    for m in pedir:  # alguna métrica no está disponible: se piden de una en una
         try:
             d = get(f"{base}/{mid}/insights", {"metric": m, "access_token": tok})
             for it in d.get("data", []):
                 got[it["name"]] = it.get("values", [{}])[0].get("value") if it.get("values") else it.get("total_value", {}).get("value")
         except RuntimeError as e:
             errs[m] = str(e)[:200]
+            if "metric" in str(e).lower() or "(code 100)" in str(e):
+                MALAS[m] = str(e)[:200]
     if errs and not got:
         print(f"  aviso: sin estadísticas para {mid}: {next(iter(errs.values()))}")
     if errs:
@@ -133,8 +138,7 @@ def cuenta(base, me, tok, dias=60):
     except RuntimeError as e:
         out["_errores"]["perfil"] = str(e)[:200]
     hoy = datetime.datetime.now(datetime.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
-    serie = []
-    for i in range(dias, 0, -1):
+    def un_dia(i):
         a = hoy - datetime.timedelta(days=i); b = a + datetime.timedelta(days=1)
         fila = {"dia": a.strftime("%Y-%m-%d")}
         for m in CUENTA_DIA:
@@ -156,8 +160,10 @@ def cuenta(base, me, tok, dias=60):
                         fila[m] = tv.get("value")
             except RuntimeError as e:
                 out["_errores"].setdefault(m, str(e)[:200])
-        serie.append(fila)
-    out["diario"] = serie
+        return fila
+    # 17-12-2026: 60 días x 13 métricas son ~800 llamadas; en paralelo para no pasar el tiempo del workflow
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        out["diario"] = list(ex.map(un_dia, range(dias, 0, -1)))
     try:
         out["audiencia"] = audiencia(base, me, tok)
     except Exception as e:
