@@ -25,7 +25,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(os.environ.get("STATS_DIR") or (ROOT / "stats"))
 VER = "v22.0"
 METRICS = ["views", "reach", "ig_reels_avg_watch_time", "ig_reels_video_view_total_time", "likes", "comments",
-           "shares", "saved", "total_interactions", "follows"]
+           "shares", "saved", "total_interactions", "follows",
+           # 17-12-2026 (panel de Pol): las que la API dé de estas se guardan; las que no, quedan en _errores
+           "reels_skip_rate", "profile_visits", "profile_activity", "facebook_views", "crossposted_views"]
 
 def get(url, params):
     q = urllib.parse.urlencode(params)
@@ -91,9 +93,37 @@ def insights(base, mid, tok):
     return got
 
 CUENTA_DIA = ["views", "reach", "accounts_engaged", "total_interactions", "likes", "comments", "shares", "saves",
-              "profile_views", "follows_and_unfollows"]
+              "profile_views", "follows_and_unfollows", "website_clicks", "profile_links_taps", "replies"]
 
-def cuenta(base, me, tok, dias=30):
+def audiencia(base, me, tok):
+    """Público (17-12-2026, panel de Pol): edad, sexo, ciudad y país de seguidores y de cuentas que interactúan,
+    y a qué hora están conectados los seguidores. La API lo da a partir de ~100 seguidores; si no, queda el error."""
+    out, errs = {}, {}
+    for met in ("follower_demographics", "engaged_audience_demographics", "reached_audience_demographics"):
+        for br in ("age", "gender", "city", "country"):
+            prm = {"metric": met, "period": "lifetime", "metric_type": "total_value", "breakdown": br, "access_token": tok}
+            if met != "follower_demographics":
+                prm["timeframe"] = "this_month"
+            try:
+                d = get(f"{base}/{me}/insights", prm)
+                res = []
+                for it in d.get("data", []):
+                    for b in it.get("total_value", {}).get("breakdowns", []):
+                        for r in b.get("results", []):
+                            res.append({"valor": (r.get("dimension_values") or [""])[0], "n": r.get("value")})
+                out.setdefault(met, {})[br] = res
+            except RuntimeError as e:
+                errs[f"{met}/{br}"] = str(e)[:160]
+    try:
+        d = get(f"{base}/{me}/insights", {"metric": "online_followers", "period": "lifetime", "access_token": tok})
+        out["online_followers"] = (d.get("data") or [{}])[0].get("values", [{}])[-1].get("value")
+    except RuntimeError as e:
+        errs["online_followers"] = str(e)[:160]
+    if errs:
+        out["_errores"] = errs
+    return out
+
+def cuenta(base, me, tok, dias=60):
     """Datos de la cuenta: seguidores ahora (followers_count) y métricas diarias de los últimos `dias` días
     (total_value por día; follows_and_unfollows con desglose seguir/dejar de seguir). Lo que la API no dé, en _errores."""
     out = {"_errores": {}}
@@ -128,6 +158,10 @@ def cuenta(base, me, tok, dias=30):
                 out["_errores"].setdefault(m, str(e)[:200])
         serie.append(fila)
     out["diario"] = serie
+    try:
+        out["audiencia"] = audiencia(base, me, tok)
+    except Exception as e:
+        out["_errores"]["audiencia"] = str(e)[:200]
     if not out["_errores"]:
         out.pop("_errores")
     return out
@@ -136,7 +170,7 @@ def main():
     tok = os.environ.get("IG_TOKEN", "").strip()
     if not tok:
         sys.exit("Falta IG_TOKEN (secreto de GitHub). Ver docs/estadisticas.md.")
-    dias = int(sys.argv[sys.argv.index("--dias") + 1]) if "--dias" in sys.argv else 60
+    dias = int(sys.argv[sys.argv.index("--dias") + 1]) if "--dias" in sys.argv else 120
     # Cuenta de @capital.sin.filtros (ya figura en CLAUDE.md; IG_USER_ID solo la sustituye si hiciera falta)
     uid = os.environ.get("IG_USER_ID", "").strip() or "17841428832055293"
     cands = [(f"https://graph.instagram.com/{VER}", "me"), (f"https://graph.facebook.com/{VER}", uid),
@@ -163,7 +197,8 @@ def main():
     desde = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)
     caps = slugs_by_caption()
     rows, url, params = [], f"{base}/{me}/media", {
-        "fields": "id,caption,media_type,media_product_type,permalink,timestamp", "limit": 50, "access_token": tok}
+        "fields": "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count,thumbnail_url",
+        "limit": 50, "access_token": tok}
     while url:
         d = get(url, params) if params else json.load(urllib.request.urlopen(url, timeout=60))
         params = None
@@ -179,7 +214,7 @@ def main():
             dur = duration(slug)
             avg = (ins.get("ig_reels_avg_watch_time") or 0) / 1000
             reach = ins.get("reach") or 0
-            rows.append({"slug": slug, "fecha": m["timestamp"], "permalink": m.get("permalink"),
+            rows.append({"slug": slug, "fecha": m["timestamp"], "permalink": m.get("permalink"), "ig_id": m["id"],
                          "primera_linea": (m.get("caption") or "").split("\n")[0][:120],
                          "duracion_s": round(dur, 1) if dur else None, "media_vista_s": round(avg, 1),
                          "pct_visto": round(100 * avg / dur) if dur and avg else None,
