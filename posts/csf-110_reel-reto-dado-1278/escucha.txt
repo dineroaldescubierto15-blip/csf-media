@@ -2,7 +2,7 @@
 reel.mp4: 0:00.00-0:30.61 (30.6 s). Loudness -14.8 LUFS integrated, true peak -1.1 dBTP, LRA 2.1 LU; loudest 0:15.00-0:18.00 (-13.4 LUFS short-term). No steady beat grid (pulse clarity 0.02 < 0.15). 2 section(s): 0:00.00-0:15.10 funk music, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration; 0:15.10-0:30.61 glitch hop music?, vocal chop | also: speech synthesizer, single-lens reflex camera (AST) | voice: voice-over narration. 214 events (7.0/s); 20 tagged (11 ui, 4 voice, 2 note, 1 hit, 1 drum, 1 whoosh; tags are hints). Strongest accents over a running bed: 0:24.85 +17 dB, 0:15.75 +17 dB, 0:15.10 +17 dB. Sync to 61 cuts: 62% have an onset within 1 frame (chance 43%), 97% within 100 ms, median |offset| 24 ms; 12% land on a strong accent (>= 11 dB over the bed) within 1 frame (chance 9%); 1 only by a level peak (soft whoosh / swell?); 1 without a hit: 0:14.80.
 
 SECTIONS
-  0:00.00-0:15.10  funk music, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  -15 LUFS  [AST music 0.61, speech 0.53]
+  0:00.00-0:15.10  funk music, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  -15 LUFS  [AST music 0.61, speech 0.54]
   0:15.10-0:30.61  glitch hop music?, vocal chop | also: speech synthesizer, single-lens reflex camera (AST) | voice: voice-over narration  -14 LUFS  [AST music 0.39, speech 0.58]
 
 TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
@@ -80,17 +80,17 @@ TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  
 
 NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.
 
-30.61 s busy, 4.9 onsets/s, loudness range 2 LU. Music (AudioSet Music 0.64). Unvalidated hints - genre: hip hop beat with heavy bass (z +2.8), glitch hop music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): . Sounds most like: a chat message pop (z +2.0), a sub bass drop (z +1.9), a punchy impact hit (z +1.6) [weak reading]. Other readings: footsteps on wood (foley, z +1.4), a busy cafe (ambience, z +1.4). AudioSet: Single-lens reflex camera 0.83, Speech 0.77, Music 0.64. peak -1.1 dBFS, -14.8 LUFS, brightness 1.5 kHz, bandwidth 20.5 kHz, side/mid -26 dB. Windows that read differently: 0:00.00-0:10.00 a wooden block hit (z +2.6; AudioSet Speech 0.72); 0:10.00-0:20.00 a chat message pop (z +1.9; AudioSet Speech 0.48); 0:20.61-0:30.61 a squishy wet squelch (z +2.1; AudioSet Speech 0.73).
+30.61 s busy, 4.9 onsets/s, loudness range 2 LU. Music (AudioSet Music 0.64). Unvalidated hints - genre: hip hop beat with heavy bass (z +2.8), glitch hop music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): . Sounds most like: a chat message pop (z +2.0), a sub bass drop (z +1.9), a punchy impact hit (z +1.6) [weak reading]. Other readings: footsteps on wood (foley, z +1.4), a busy cafe (ambience, z +1.4). AudioSet: Single-lens reflex camera 0.83, Speech 0.77, Music 0.64. peak -1.1 dBFS, -14.8 LUFS, brightness 1.5 kHz, bandwidth 20.5 kHz, side/mid -26 dB. Windows that read differently: 0:00.00-0:10.00 a wooden block hit (z +2.5; AudioSet Speech 0.71); 0:10.00-0:20.00 a chat message pop (z +1.9; AudioSet Speech 0.48); 0:20.61-0:30.61 a squishy wet squelch (z +2.1; AudioSet Speech 0.73).
 
 top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
    +2.0  a chat message pop  [ui]  cos 0.181
-   +1.9  a sub bass drop  [impacts]  cos 0.092
+   +1.9  a sub bass drop  [impacts]  cos 0.093
    +1.6  a punchy impact hit  [impacts]  cos 0.009
    +1.4  footsteps on wood  [foley]  cos 0.001
-   +1.4  a busy cafe  [ambience]  cos -0.063
+   +1.4  a busy cafe  [ambience]  cos -0.062
    +1.1  a wooden block hit  [foley]  cos 0.051
    +1.1  people talking in the background  [ambience]  cos -0.092
-   +1.1  a crackling fire  [ambience]  cos 0.066
+   +1.1  a crackling fire  [ambience]  cos 0.065
 unvalidated hints (music genre / mood, instruments, voice): a man speaking (+3.2), a voice-over narration (+3.0), a vocal chop (+2.9), hip hop beat with heavy bass (+2.8), glitch hop music (+2.7)
 best per category: transitions: a deep cinematic whoosh (+0.6); impacts: a sub bass drop (+1.9); ui: a chat message pop (+2.0); keyboard: an enter key press (+0.9); foley: footsteps on wood (+1.4); water: a liquid bloop (+1.0); nature: an apple falling on grass (+0.8); chimes: a singing bowl (-0.1); ambience: a busy cafe (+1.4); everyday: keys jingling (+1.0); music_genre: hip hop beat with heavy bass (+2.8); music_mood: confident and cool music (+2.2); instruments: a vocal chop (+2.9); voice: a man speaking (+3.2); quality: a boomy sound (+1.9); production: a low bitrate mp3 with artifacts (+2.3)
 audioset: Single-lens reflex camera 0.83, Speech 0.77, Music 0.64, Speech synthesizer 0.45, Chopping (food) 0.10
