@@ -1,0 +1,265 @@
+{
+ "slug": "csf-109_reel-mito-pension-la-mitad",
+ "music_seed": 109,
+ "estilo": "v3a",
+ "pasos": [
+  "El mito",
+  "Dos casos",
+  "2027"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Mito en 30 s (serie Mito o realidad) con casos",
+  "idea": "La pensión no desaparece, pero depende de los años cotizados: con 15 años, el 50 % de la base; con 37 (en 2027), el 100 %. Con una base de 2.000 €, 1.000 € frente a 2.000 € al mes.",
+  "por_que_se_comparte": "Desmonta un rumor que todo joven ha oído y da dos cifras para discutirlo; se envía al amigo pesimista.",
+  "palabra_clave": "Pensión",
+  "ganchos": [
+   "Mito: no vas a cobrar pensión. Pero puede ser la mitad. (5,4,4,5)",
+   "Tu pensión no va a desaparecer. Pero puede ser bastante más pequeña. (4,4,3,4)",
+   "Quince años cotizados: la mitad de pensión. (4,3,4,4)"
+  ],
+  "gancho": "Mito: no vas a cobrar pensión. Pero puede ser la mitad.",
+  "bucle": "Abre con «puede ser la mitad» sin decir de qué depende; se paga con los dos casos y la tabla.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Mito + 50 %"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Dos números la deciden"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Lucía 50 %"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Pablo 100 % (punch)"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "1.000 vs 2.000 €"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Edad 67"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Envíaselo"
+   }
+  ],
+  "donde_se_aplana": "Escena 2 (explicación): dos tarjetas con iconos que entran al nombrarlas.",
+  "re_ganchos": [
+   "~4 s: 'Dos números la deciden'",
+   "~8 s: 'Lucía'",
+   "~13 s: 'Pablo… el cien por cien'",
+   "~16 s: 'mil frente a dos mil'",
+   "~21 s: 'sesenta y siete'"
+  ],
+  "recompensa": "Cómo se decide tu pensión en dos números y la escala de 2027.",
+  "cta": "Envíaselo a quien dice que no cobrará nada (sin regalo: una calculadora de pensión fiable necesitaría tu vida laboral; regla 0 de docs/regalos.md).",
+  "skills": "estilo v3-A (chat, ventanas, tabla, barras), gsap (wheel, punch, stamp, TL), Lucide.",
+  "visual": "estilo v3-A: casos lado a lado con barras de porcentaje",
+  "claridad": "Simplificado: base reguladora = media de bases; complemento a mínimos citado en la fuente. Sin proyecciones de futuro.",
+  "fuentes": [
+   "BBVA Mi Jubilación, novedades 2027 (consultado 17-12-2026): 37 años para el 100 %, 15 años = 50 %, 20 años = 61,40 %, 67 años (65 con 38 años y 6 meses), pensión máxima 2026 3.359,60 €",
+   "Cálculo propio: 2.000 × 50 % = 1.000 €"
+  ],
+  "experimentos": [
+   "E1",
+   "E5",
+   "E6"
+  ],
+  "nota_experimentos": "E1 (gancho «Mito:», aviso/error) y E5 (casos con nombre). Grupo de control de E2 (cierra con envío), E4 y E7.",
+  "idea_banco": "I05",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Mito y realidad de golpe: sí cobrarás, pero puede ser la mitad",
+    "clave": "50 %",
+    "visual": "burbuja con la frase del mito + sello MITO + ventana con 50 % y barra a la mitad",
+    "texto_pantalla": "«No vas a cobrar pensión» / MITO / pero puede ser 50 %",
+    "cambios": [
+     "0 s burbuja escala",
+     "0,5 s sello cae",
+     "0,6 s barra",
+     "1,7 s late el 50 %"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Qué decide la pensión",
+    "clave": "AÑOS COTIZADOS",
+    "visual": "2 tarjetas con icono que entran cuando se nombran",
+    "texto_pantalla": "2 números / AÑOS COTIZADOS / POR CUÁNTO",
+    "cambios": [
+     "0 s título",
+     "0,9 s años",
+     "2,3 s por cuánto"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "Caso Lucía (E5): 15 años → 50 %",
+    "clave": "50 %",
+    "visual": "ventana con fila 15 años + rodillo 50 % + barra",
+    "texto_pantalla": "CASO 1 · LUCÍA / 15 / 50 % / el mínimo para cobrar",
+    "cambios": [
+     "0 s chip",
+     "0,9 s 15",
+     "2,2 s rodillo",
+     "3,2 s texto"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Caso Pablo: 37 años → 100 %",
+    "clave": "100 %",
+    "visual": "ventana con 37 + rodillo 100 % con golpe + barra llena",
+    "texto_pantalla": "CASO 2 · PABLO / 37 / 100 % / la pensión completa",
+    "cambios": [
+     "0 s chip",
+     "0,8 s 37",
+     "1,6 s rodillo + punch",
+     "2,5 s texto"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "En euros: 1.000 frente a 2.000 al mes",
+    "clave": "MISMA BASE",
+    "visual": "dos filas con rodillos que se disparan al decirlos",
+    "texto_pantalla": "MISMA BASE: 2.000 € / Lucía 1.000 € / Pablo 2.000 € / al mes, en 14 pagas",
+    "cambios": [
+     "0 s chip",
+     "0,2 s filas",
+     "1,6 s 1.000",
+     "2,8 s 2.000",
+     "3,4 s texto"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Giro práctico: cada año suma y la edad sube a 67",
+    "clave": "67",
+    "visual": "tabla de porcentaje por años + sello EDAD 67",
+    "texto_pantalla": "15 años 50 % / 20 años 61,40 % / 37 años 100 % / EDAD: 67 / 65 si cotizas 38 años y 6 meses",
+    "cambios": [
+     "0,6 s fila",
+     "1,2 s fila",
+     "2,6 s sello",
+     "3,6 s matiz"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "CTA de envío",
+    "clave": "Envíaselo",
+    "visual": "icono enviar + chip",
+    "texto_pantalla": "ENVÍASELO / a quien dice que no cobrará nada",
+    "cambios": [
+     "0 s icono y chip",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Mito: no vas a cobrar pensión. Pero puede ser la mitad.",
+   "texto": "Mito: «no vas a cobrar pensión». Pero puede ser la mitad.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:60px\"><div class=\"bub\" id=\"q1\" style=\"font-size:54px\">«No vas a cobrar pensión»</div><div class=\"v3chip\" id=\"m1\" style=\"font-size:64px;transform:rotate(-4deg)\">MITO</div><div data-win=\"tu_pension\" id=\"w1\"><div style=\"font:800 40px Inter;color:#8A8A85;text-align:center\">pero puede ser</div><div class=\"v3big\" style=\"font-size:230px;text-align:center;line-height:1\">50 %</div><div class=\"v3bar\"><i id=\"b1\" style=\"width:50%\"></i></div></div></div><div class=\"src\">Seguridad Social; BBVA Mi Jubilación (consultado el 17-12-2026).</div><script>{const tl=TL(0);tl.from(\"#q1\",{scale:.85,duration:.4,ease:\"power2.out\"},0);tl.from(\"#m1\",{scale:1.3,duration:.3,ease:\"power3.in\"},0.5);tl.from(\"#w1\",{y:40,duration:.4},0.2);tl.from(\"#b1\",{width:\"0%\",duration:1.2,ease:\"power2.out\"},0.6);tl.to(\"#w1 .v3big\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Dos números la deciden: cuántos años cotizas y por cuánto.",
+   "texto": "Dos números la deciden: cuántos años cotizas y por cuánto.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:90px\">2 números</div><div class=\"v3c\" data-in=\"0.9\" data-a=\"left\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:calendar-range\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 56px Inter;color:#F5F5F2\">AÑOS COTIZADOS</div></div><div class=\"v3c\" data-in=\"2.3\" data-a=\"left\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:wallet\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 56px Inter;color:#F5F5F2\">POR CUÁNTO</div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">«Por cuánto»: la base reguladora, la media de tus bases de cotización de los últimos ~25 años.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Lucía cotiza quince años: cobra el cincuenta por ciento de su base.",
+   "texto": "Lucía cotiza 15 años: cobra el 50 % de su base.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "pop",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:28px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">CASO 1 · LUCÍA</div><div data-win=\"lucia_pension\"><div class=\"v3row\"><span>Años cotizados</span><b data-in=\"0.9\" data-a=\"pop\">15</b></div><div class=\"v3big\" style=\"font-size:220px;text-align:center\" data-in=\"2.2\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"50\" data-suf=\" %\"></div><div class=\"v3bar\" data-in=\"2.3\" data-a=\"fade\"><i id=\"b3\" style=\"width:50%\"></i></div></div><div class=\"dark\" data-in=\"3.2\" data-a=\"up\">el mínimo para cobrar</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Con 15 años (mínimo exigido), el 50 % de la base reguladora. Seguridad Social; BBVA Mi Jubilación (consultado el 17-12-2026).</div><script>{const tl=TL(2);tl.from(\"#b3\",{width:\"0%\",duration:1,ease:\"power2.out\"},2.3);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Pablo cotiza treinta y siete años: el cien por cien.",
+   "texto": "Pablo cotiza 37 años: el 100 %.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:28px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">CASO 2 · PABLO</div><div data-win=\"pablo_pension\"><div class=\"v3row\"><span>Años cotizados</span><b data-in=\"0.8\" data-a=\"pop\">37</b></div><div data-in=\"1.7\" data-d=\"0.4\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:220px;text-align:center\" data-in=\"1.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"100\" data-suf=\" %\"></div></div><div class=\"v3bar\" data-in=\"1.7\" data-a=\"fade\"><i id=\"b4\" style=\"width:100%\"></i></div></div><div class=\"dark\" data-in=\"2.5\" data-a=\"up\">la pensión completa</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">En 2027 hacen falta 37 años para el 100 % (en 2026, 36 años y 6 meses). Seguridad Social; BBVA Mi Jubilación (consultado el 17-12-2026).</div><script>{const tl=TL(3);tl.from(\"#b4\",{width:\"0%\",duration:1,ease:\"power2.out\"},1.7);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Con una base de dos mil euros: mil euros al mes frente a dos mil.",
+   "texto": "Con una base de 2.000 euros: 1.000 euros al mes frente a 2.000.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">MISMA BASE: 2.000 €</div><div data-win=\"al_mes\"><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\"><span>Lucía · 15 años</span><b class=\"g\" style=\"font-size:72px\" data-in=\"1.6\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"1000\" data-suf=\" €\"></b></div><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\"><span>Pablo · 37 años</span><b class=\"g\" style=\"font-size:72px\" data-in=\"2.8\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"2000\" data-suf=\" €\"></b></div></div><div class=\"dark\" data-in=\"3.4\" data-a=\"up\">al mes, en 14 pagas</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo con base reguladora de 2.000 €; cálculo propio. Si no llegas al mínimo, hay complemento a mínimos. Orientativo.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Cada año cotizado sube tu porcentaje. Y la edad, desde enero, sesenta y siete.",
+   "texto": "Cada año cotizado sube tu porcentaje. Y la edad, desde enero, 67.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div data-win=\"porcentaje_por_anos\"><div class=\"v3row\"><span>15 años</span><b>50 %</b></div><div class=\"v3row\" data-in=\"0.6\" data-a=\"left\"><span>20 años</span><b>61,40 %</b></div><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\"><span>37 años</span><b class=\"g\">100 %</b></div></div><div class=\"v3c\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:24px;padding:26px 40px\"><i data-icon=\"lucide:hourglass\" data-size=\"80\" class=\"g\"></i><div style=\"font:900 64px Inter;color:#F5F5F2\">EDAD: <span style=\"color:#F4C542\">67</span></div></div><div class=\"dark\" data-in=\"3.6\" data-a=\"up\" style=\"font-size:44px\">65 si cotizas 38 años y 6 meses</div><div class=\"v3chip w\" data-in=\"4.6\" data-a=\"left\">CADA AÑO COTIZADO SUMA</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Escala de 2027 (BBVA Mi Jubilación, 16-12-2026). Edad ordinaria desde el 01-01-2027: 67 años.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Envíaselo a quien dice que no cobrará nada.",
+   "texto": "Envíaselo a quien dice que no cobrará nada.",
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:26px\"><i data-icon=\"lucide:send\" data-size=\"150\" style=\"color:#0A0A0A\" data-in=\"0\" data-a=\"pop\"></i><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:52px\">ENVÍASELO</div><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:60px;text-align:center\">a quien dice que<br>no cobrará nada</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut"
+  }
+ ]
+}
