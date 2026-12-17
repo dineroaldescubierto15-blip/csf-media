@@ -1,0 +1,707 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.csf{container-type:inline-size;font-variant-numeric:tabular-nums}
+.csf-wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--cds-gap-xl)}
+.csf-nav{position:sticky;top:8px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.csf-nav .csf-brand{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);margin:0 0 var(--cds-gap-md) 8px}
+.csf-tab{all:unset;cursor:pointer;padding:8px 12px;border-radius:var(--cds-radius);color:var(--color-fg-muted);font-size:var(--cds-font-size-body)}
+.csf-tab:hover{background:var(--color-panel)}
+.csf-tab[aria-current="page"]{background:var(--color-panel);color:var(--color-fg);font-weight:var(--cds-font-weight-medium);box-shadow:inset 3px 0 0 #F4C542}
+.csf-tab:focus-visible{outline:2px solid var(--color-fg)}
+.csf-main{min-width:0}
+.csf h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 4px}
+.csf h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-xl) 0 var(--cds-gap-sm)}
+.csf h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.csf-lead{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);max-width:70ch}
+.csf-lead b{color:var(--color-fg)}
+.csf-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.csf-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.csf-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.csf-kpi .csf-k-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.csf-kpi .csf-k-v{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);line-height:1.15;margin:4px 0 2px;display:block}
+.csf-kpi .csf-k-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.csf-up{color:var(--color-ok)}.csf-down{color:var(--color-bad)}.csf-flat{color:var(--color-fg-muted)}
+.csf-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-md)}
+.csf-chart{position:relative;min-height:220px}
+.csf-chart svg{display:block;width:100%;overflow:visible}
+.csf-chart text{fill:var(--cds-text-secondary);font-size:11px}
+.csf-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 8px;font-size:12px;white-space:pre;z-index:5;color:var(--color-fg)}
+.csf-ctrls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;margin:0 0 var(--cds-gap-md)}
+.csf-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.csf-th{all:unset;cursor:pointer;display:block;border-radius:var(--cds-radius);overflow:hidden;border:1px solid var(--color-border-line);background:var(--color-panel);min-width:0}
+.csf-th:focus-visible{outline:2px solid var(--color-fg)}
+.csf-th.csf-sel{outline:3px solid #F4C542;outline-offset:1px}
+.csf-th .csf-img{position:relative;aspect-ratio:9/16;background:#0A0A0A}
+.csf-th img{width:100%;height:100%;object-fit:cover;display:block}
+.csf-badge{position:absolute;left:6px;top:6px;background:rgba(10,10,10,.78);color:#F5F5F2;border-radius:4px;padding:1px 5px;font-size:11px}
+.csf-badge.csf-hot{background:#F4C542;color:#0A0A0A}
+.csf-th .csf-cap{padding:6px 7px 7px;font-size:11px;line-height:1.35}
+.csf-th .csf-cap b{font-size:13px}
+.csf-th .csf-row{display:flex;justify-content:space-between;color:var(--color-fg-muted)}
+.csf-detail{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--cds-gap-lg);margin-bottom:var(--cds-gap-lg)}
+.csf-detail .csf-big{aspect-ratio:9/16;border-radius:var(--cds-radius);overflow:hidden;background:#0A0A0A}
+.csf-detail .csf-big img{width:100%;height:100%;object-fit:cover;display:block}
+.csf-mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:var(--cds-gap-md) 0}
+.csf-m{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:8px 10px}
+.csf-m .csf-k-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.csf-m .csf-k-v{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);display:block}
+.csf-m .csf-k-s{font-size:11px}
+.csf-bar{height:14px;border-radius:7px;background:var(--cds-chart-grid);position:relative;overflow:hidden;margin:6px 0}
+.csf-bar span{position:absolute;left:0;top:0;bottom:0;background:#F4C542;border-radius:7px}
+.csf-kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-sm)}
+.csf-kv dt{color:var(--color-fg-muted)}.csf-kv dd{margin:0}
+.csf-form{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:end;margin-top:var(--cds-gap-sm)}
+.csf-form label{display:flex;flex-direction:column;gap:3px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.csf-form input{font:inherit;color:var(--color-fg);background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:6px;padding:5px 7px;width:110px}
+.csf-form input.csf-wide{width:220px}
+.csf-btn{font:inherit;cursor:pointer;border:1px solid var(--color-border-line);background:var(--color-fg);color:var(--color-bg);border-radius:6px;padding:6px 12px}
+.csf-tablewrap{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.csf table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.csf th,.csf td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.csf th:nth-child(-n+2),.csf td:nth-child(-n+2){text-align:left}
+.csf th{position:sticky;top:0;background:var(--color-panel);cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.csf th[aria-sort]{box-shadow:inset 0 -2px 0 #F4C542}
+.csf td.csf-t{max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.csf tr.csf-clk{cursor:pointer}
+.csf tr.csf-clk:hover td{background:var(--color-panel)}
+.csf-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.csf-list li{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg)}
+.csf-list li b{display:block;margin-bottom:2px}
+.csf-list li p{margin:0;color:var(--color-fg-muted);white-space:pre-line}
+.csf-queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.csf-q{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start}
+.csf-q .csf-qimg{aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#0A0A0A}
+.csf-q img{width:100%;height:100%;object-fit:cover;display:block}
+.csf-q .csf-ord{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading)}
+.csf-pill{display:inline-block;font-size:11px;border-radius:10px;padding:1px 7px;border:1px solid var(--color-border-line);margin:2px 4px 0 0}
+.csf-pill.csf-ok{border-color:var(--color-ok);color:var(--color-ok)}
+.csf-pill.csf-gold{background:#F4C542;color:#0A0A0A;border-color:#F4C542}
+.csf-err{color:var(--color-bad)}
+@container (max-width:760px){
+ .csf-wrap{grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md)}
+ .csf-nav{position:static;flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+ .csf-nav .csf-brand{display:none}
+ .csf-tab{white-space:nowrap;padding:6px 10px}
+ .csf-tab[aria-current="page"]{box-shadow:inset 0 -3px 0 #F4C542}
+ .csf-detail{grid-template-columns:110px minmax(0,1fr)}
+}
+@media print{.csf-nav{display:none}.csf-wrap{grid-template-columns:1fr}.csf-sec{break-before:page}}
+</style>
+
+<div class="csf" id="csf">
+<div class="csf-wrap">
+<nav class="csf-nav" aria-label="Seccions">
+  <p class="csf-brand">Capital Sin Filtros</p>
+  <button class="csf-tab" data-tab="resum" aria-current="page">Resum</button>
+  <button class="csf-tab" data-tab="videos">Vídeos</button>
+  <button class="csf-tab" data-tab="comparativa">Comparativa</button>
+  <button class="csf-tab" data-tab="patrons">Què funciona</button>
+  <button class="csf-tab" data-tab="analisi">Anàlisi i propostes</button>
+  <button class="csf-tab" data-tab="pendents">Pendents</button>
+  <button class="csf-tab" data-tab="audiencia">Audiència</button>
+</nav>
+
+<div class="csf-main">
+
+<!-- RESUM -->
+<section class="csf-sec" id="resum">
+  <h1>Panell CSF</h1>
+  <p class="csf-lead" id="frase">En els darrers 7 dies amb dades, el compte ha fet <b data-draw="kpi" data-k="views_7d" data-source="kpi" data-field="views_7d" data-row="0">—</b> visualitzacions i ha guanyat <b data-draw="kpi" data-k="seg_7d" data-source="kpi" data-field="seg_7d" data-row="0">—</b> seguidors; el vídeo que més ha crescut en les darreres 24 h és <b data-draw="top24">—</b>.</p>
+
+  <div class="csf-kpis" id="kpis-seg">
+    <div class="csf-card csf-kpi" id="kpi-seguidors" data-embeddable><span class="csf-k-l">Seguidors</span><b class="csf-k-v" data-draw="kpi" data-k="seguidors" data-source="kpi" data-field="seguidors" data-row="0">—</b><span class="csf-k-s"><span data-draw="kpi" data-k="seg_7d_txt">—</span> en 7 dies</span></div>
+    <div class="csf-card csf-kpi" id="kpi-v24"><span class="csf-k-l">Visualitzacions dels Reels · últimes 24 h</span><b class="csf-k-v" data-draw="kpi" data-k="views_24h" data-source="ritme" data-field="views_24h" data-row="0">—</b><span class="csf-k-s">suma del que ha crescut cada Reel</span></div>
+    <div class="csf-card csf-kpi" id="kpi-vdia"><span class="csf-k-l">Visualitzacions · darrer dia (<span data-draw="kpi" data-k="dia_txt">—</span>)</span><b class="csf-k-v" data-draw="kpi" data-k="views_dia" data-source="kpi" data-field="views_dia" data-row="0">—</b><span class="csf-k-s"><span data-draw="kpi" data-k="views_dia_vs">—</span> vs mitjana de 7 dies</span></div>
+    <div class="csf-card csf-kpi" id="kpi-v7"><span class="csf-k-l">Visualitzacions · 7 dies</span><b class="csf-k-v" data-draw="kpi" data-k="views_7d" data-source="kpi" data-field="views_7d" data-row="0">—</b><span class="csf-k-s"><span data-draw="kpi" data-k="views_7d_vs">—</span> vs 7 dies anteriors</span></div>
+    <div class="csf-card csf-kpi" id="kpi-vmes"><span class="csf-k-l">Visualitzacions · aquest mes</span><b class="csf-k-v" data-draw="kpi" data-k="views_mes" data-source="kpi" data-field="views_mes" data-row="0">—</b><span class="csf-k-s">des de l'1 del mes</span></div>
+    <div class="csf-card csf-kpi" id="kpi-vtot"><span class="csf-k-l">Visualitzacions · total Reels</span><b class="csf-k-v" data-draw="kpi" data-k="views_total" data-source="kpi" data-field="views_total" data-row="0">—</b><span class="csf-k-s"><span data-draw="kpi" data-k="n_reels">—</span> Reels publicats</span></div>
+  </div>
+
+  <h2 id="h-perfil">Visites al perfil</h2>
+  <div class="csf-kpis" id="kpis-perfil">
+    <div class="csf-card csf-kpi" id="kpi-pdia"><span class="csf-k-l">Darrer dia</span><b class="csf-k-v" data-draw="kpi" data-k="perfil_dia" data-source="kpi" data-field="perfil_dia" data-row="0">—</b></div>
+    <div class="csf-card csf-kpi" id="kpi-p7"><span class="csf-k-l">7 dies</span><b class="csf-k-v" data-draw="kpi" data-k="perfil_7d" data-source="kpi" data-field="perfil_7d" data-row="0">—</b></div>
+    <div class="csf-card csf-kpi" id="kpi-pmes"><span class="csf-k-l">Aquest mes</span><b class="csf-k-v" data-draw="kpi" data-k="perfil_mes" data-source="kpi" data-field="perfil_mes" data-row="0">—</b></div>
+    <div class="csf-card csf-kpi" id="kpi-ptot"><span class="csf-k-l">Tot el període amb dades</span><b class="csf-k-v" data-draw="kpi" data-k="perfil_total" data-source="kpi" data-field="perfil_total" data-row="0">—</b><span class="csf-k-s"><span data-draw="kpi" data-k="dies">—</span> dies</span></div>
+    <div class="csf-card csf-kpi" id="kpi-conv"><span class="csf-k-l">Seguidors nous per cada 100 visites al perfil (7 dies)</span><b class="csf-k-v" data-draw="kpi" data-k="conv" data-source="kpi" data-field="conv" data-row="0">—</b></div>
+  </div>
+
+  <div class="csf-grid2">
+    <div class="csf-card" id="g-views-dia" data-embeddable data-source="cuenta"><h3>Visualitzacions per dia</h3><div class="csf-chart dash-skeleton" data-draw="ch-views-dia"></div></div>
+    <div class="csf-card" id="g-seguidors" data-embeddable data-source="seguidores cuenta"><h3>Seguidors (total) i seguidors nous per dia</h3><div class="csf-chart dash-skeleton" data-draw="ch-seguidors"></div></div>
+    <div class="csf-card" id="g-perfil-dia" data-embeddable data-source="cuenta"><h3>Visites al perfil per dia</h3><div class="csf-chart dash-skeleton" data-draw="ch-perfil-dia"></div></div>
+    <div class="csf-card" id="g-top7" data-embeddable data-source="ritme"><h3>Els Reels que més creixen ara (últimes 24 h)</h3><div class="csf-chart dash-skeleton" data-draw="ch-top24"></div></div>
+  </div>
+  <p class="csf-muted">Instagram dona les dades del compte amb 1-2 dies de retard; les visualitzacions de les últimes 24 h surten de comparar les fotos diàries de cada Reel.</p>
+</section>
+
+<!-- VÍDEOS -->
+<section class="csf-sec" id="videos" hidden>
+  <h1>Vídeos</h1>
+  <p class="csf-lead">Toca una miniatura per veure'n totes les dades a dalt.</p>
+  <div class="csf-detail" id="detall">
+    <div class="csf-big" data-draw="d-img"></div>
+    <div>
+      <h2 style="margin-top:0" data-draw="dv" data-k="titulo">—</h2>
+      <p class="csf-muted" data-draw="d-meta">—</p>
+      <p class="csf-lead" style="margin:6px 0 0" data-draw="d-lectura">—</p>
+      <div class="csf-mgrid">
+        <div class="csf-m"><span class="csf-k-l">Visualitzacions</span><b class="csf-k-v" data-draw="dv" data-k="views">—</b><span class="csf-k-s" data-draw="dx" data-k="views">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">Comptes únics (abast)</span><b class="csf-k-v" data-draw="dv" data-k="reach">—</b><span class="csf-k-s" data-draw="dx" data-k="reach">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">% del vídeo vist</span><b class="csf-k-v" data-draw="dv" data-k="pct_visto">—</b><span class="csf-k-s" data-draw="dx" data-k="pct_visto">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">M'agrada</span><b class="csf-k-v" data-draw="dv" data-k="likes">—</b><span class="csf-k-s" data-draw="dx" data-k="likes">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">Comentaris</span><b class="csf-k-v" data-draw="dv" data-k="comments">—</b><span class="csf-k-s" data-draw="dx" data-k="comments">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">Compartits</span><b class="csf-k-v" data-draw="dv" data-k="shares">—</b><span class="csf-k-s" data-draw="dx" data-k="shares">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">Desats</span><b class="csf-k-v" data-draw="dv" data-k="saved">—</b><span class="csf-k-s" data-draw="dx" data-k="saved">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">Visualitzacions a 24 h</span><b class="csf-k-v" data-draw="dv" data-k="views_24h">—</b><span class="csf-k-s" data-draw="dx" data-k="views_24h">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">Segons vistos de mitjana</span><b class="csf-k-v" data-draw="dv" data-k="media_vista_s">—</b><span class="csf-k-s" data-draw="dx" data-k="media_vista_s">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">Salten als 3 s</span><b class="csf-k-v" data-draw="dv" data-k="skip_rate">—</b><span class="csf-k-s" data-draw="dx" data-k="skip_rate">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">Reproduccions per compte</span><b class="csf-k-v" data-draw="dv" data-k="views_por_cuenta">—</b><span class="csf-k-s" data-draw="dx" data-k="views_por_cuenta">—</span></div>
+        <div class="csf-m"><span class="csf-k-l">Interaccions / abast</span><b class="csf-k-v" data-draw="dv" data-k="interacc_pct">—</b><span class="csf-k-s" data-draw="dx" data-k="interacc_pct">—</span></div>
+      </div>
+      <h3>Retenció: fins on arriba la persona mitjana</h3>
+      <div class="csf-bar" data-draw="d-ret"></div>
+      <p class="csf-muted" data-draw="d-ret-txt">—</p>
+    </div>
+  </div>
+  <div class="csf-grid2">
+    <div class="csf-card" id="g-creix"><h3>Com han crescut les visualitzacions (hores des de la publicació)</h3><div class="csf-chart dash-skeleton" data-draw="ch-creix" data-source="historial"></div></div>
+    <div class="csf-card" id="g-ratios"><h3>Per cada 1.000 comptes que el veuen, comparat amb la mediana</h3><div class="csf-chart dash-skeleton" data-draw="ch-ratios" data-source="reels"></div></div>
+  </div>
+  <div class="csf-card" style="margin-top:var(--cds-gap-md)" id="d-fitxa">
+    <h3>Fitxa del Reel</h3>
+    <dl class="csf-kv" data-draw="d-fitxa"></dl>
+    <h3 style="margin-top:var(--cds-gap-md)">Punts de retenció de l'app d'Instagram</h3>
+    <p class="csf-muted">L'API no dona la corba de retenció. Si la mires a l'app (Estadístiques del Reel), apunta-la aquí i l'anàlisi diària la farà servir. Vídeo: <b data-draw="ret-video">—</b>. Desat: <span data-draw="ret-desat">—</span></p>
+    <form class="csf-form" id="ret-form">
+      <label>% que segueix als 3 s<input name="r3" inputmode="decimal" placeholder="p. ex. 62"></label>
+      <label>Segon on queda el 50 %<input name="s50" inputmode="decimal" placeholder="p. ex. 6,5"></label>
+      <label>On cau més (segon)<input name="caiguda" inputmode="decimal" placeholder="p. ex. 4"></label>
+      <label>Nota<input class="csf-wide" name="nota" placeholder="què passa en aquell moment"></label>
+      <button class="csf-btn" type="submit">Desa</button>
+    </form>
+    <p class="csf-err" id="ret-unsaved" hidden>No s'ha desat (cal ser editor del panell).</p>
+  </div>
+  <h2 id="h-tots">Tots els Reels</h2>
+  <div class="csf-ctrls">
+    <select class="dash-select" id="f-tipus" aria-label="Tipus"><option value="">Tots</option><option value="Repte">Només reptes</option><option value="Altres">Sense reptes</option></select>
+    <select class="dash-select" id="f-ordre" aria-label="Ordre"><option value="publicado">Més recents</option><option value="views">Més visualitzacions</option><option value="pct_visto">Més % vist</option><option value="comments">Més comentaris</option><option value="shares">Més compartits</option></select>
+  </div>
+  <div class="csf-thumbs dash-skeleton" data-draw="graella" data-source="reels"></div>
+</section>
+
+<!-- COMPARATIVA -->
+<section class="csf-sec" id="comparativa" hidden>
+  <h1>Comparativa</h1>
+  <p class="csf-lead">Tots els Reels en una taula. Toca una capçalera per ordenar i una fila per obrir el vídeo.</p>
+  <div class="csf-card" id="g-scatter" data-embeddable data-source="reels"><h3>% vist i visualitzacions de cada Reel (escala logarítmica)</h3><p class="csf-muted">Daurat: reptes d'estalvi. Gris: la resta. Un Reel amb més del 100 % (algú el va repetir en bucle) surt al 100 %.</p><div class="csf-chart dash-skeleton" style="min-height:320px" data-draw="ch-scatter"></div></div>
+  <div class="csf-tablewrap" style="margin-top:var(--cds-gap-md);max-height:640px" id="taula-reels">
+    <table data-source="reels" data-row-key="id">
+      <thead><tr>
+        <th data-field="id" data-sort="id">Reel</th><th data-field="titulo" data-sort="titulo">Títol</th><th data-field="dia" data-sort="publicado">Dia</th><th data-field="franja" data-sort="franja">Franja</th>
+        <th data-field="views" data-sort="views">Vis.</th><th data-field="reach" data-sort="reach">Abast</th><th data-field="pct_visto" data-sort="pct_visto">% vist</th><th data-field="media_vista_s" data-sort="media_vista_s">Mitjana (s)</th><th data-field="duracion_s" data-sort="duracion_s">Durada</th>
+        <th data-field="likes" data-sort="likes">M'agrada</th><th data-field="comments" data-sort="comments">Coment.</th><th data-field="shares" data-sort="shares">Compart.</th><th data-field="saved" data-sort="saved">Desats</th><th data-field="skip_rate" data-sort="skip_rate">Salten 3 s</th><th data-field="shares_1000" data-sort="shares_1000">Comp./1.000</th><th data-field="views_24h" data-sort="views_24h">Vis. 24 h</th><th data-field="pilar" data-sort="pilar">Pilar</th>
+      </tr></thead>
+      <tbody data-draw="taula"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PATRONS -->
+<section class="csf-sec" id="patrons" hidden>
+  <h1>Què funciona</h1>
+  <p class="csf-lead">Mediana de cada grup (només Reels amb més de 24 h). Entre parèntesis, quants Reels hi ha al grup: amb menys de 5, pren-ho com una pista. Compte: els reptes surten a les 9:30, així que la franja i el repte es barregen.</p>
+  <div class="csf-ctrls"><select class="dash-select" id="f-metrica" aria-label="Mètrica">
+    <option value="views_med">Visualitzacions (mediana)</option><option value="pct_med">% vist (mediana)</option><option value="comments_1000_med">Comentaris per 1.000</option><option value="shares_1000_med">Compartits per 1.000</option><option value="saved_1000_med">Desats per 1.000</option><option value="views_24h_med">Visualitzacions a 24 h</option></select></div>
+  <div class="csf-grid2">
+    <div class="csf-card" id="p-tipus" data-embeddable data-source="grups"><h3>Repte o no</h3><div class="csf-chart dash-skeleton" style="min-height:120px" data-draw="ch-grup" data-dim="tipo"></div></div>
+    <div class="csf-card" id="p-franja" data-embeddable data-source="grups"><h3>Franja de publicació</h3><div class="csf-chart dash-skeleton" style="min-height:120px" data-draw="ch-grup" data-dim="franja"></div></div>
+    <div class="csf-card" id="p-pilar" data-embeddable data-source="grups"><h3>Pilar</h3><div class="csf-chart dash-skeleton" style="min-height:120px" data-draw="ch-grup" data-dim="pilar"></div></div>
+    <div class="csf-card" id="p-dia" data-embeddable data-source="grups"><h3>Dia de la setmana</h3><div class="csf-chart dash-skeleton" style="min-height:120px" data-draw="ch-grup" data-dim="dia_semana"></div></div>
+    <div class="csf-card" id="p-estil" data-embeddable data-source="grups"><h3>Estil visual</h3><div class="csf-chart dash-skeleton" style="min-height:120px" data-draw="ch-grup" data-dim="estilo"></div></div>
+    <div class="csf-card" id="p-regal" data-embeddable data-source="grups"><h3>Amb paraula de regal al final o sense</h3><div class="csf-chart dash-skeleton" style="min-height:120px" data-draw="ch-grup" data-dim="regal"></div></div>
+  </div>
+</section>
+
+<!-- ANÀLISI -->
+<section class="csf-sec" id="analisi" hidden>
+  <h1>Anàlisi i propostes</h1>
+  <p class="csf-lead">L'actualitza cada dia la tasca programada amb les dades noves. Darrera anàlisi: <b data-draw="an-data">—</b>.</p>
+  <h2 id="h-avui">Què diuen les dades avui</h2>
+  <ul class="csf-list dash-skeleton" data-draw="an" data-sec="avui" data-source="analisis"></ul>
+  <h2 id="h-propostes">Propostes</h2>
+  <ul class="csf-list dash-skeleton" data-draw="an" data-sec="proposta" data-source="analisis"></ul>
+  <h2 id="h-exit">Per què va funcionar el calendari (csf-94) i com repetir-ho</h2>
+  <ul class="csf-list dash-skeleton" data-draw="an" data-sec="exit" data-source="analisis"></ul>
+  <h2 id="h-reglas">Regles que ja apliquem</h2>
+  <ul class="csf-list dash-skeleton" data-draw="an" data-sec="regla" data-source="analisis"></ul>
+</section>
+
+<!-- PENDENTS -->
+<section class="csf-sec" id="pendents" hidden>
+  <h1>Pendents</h1>
+  <p class="csf-lead">Primer els aprovats, en l'ordre en què sortiran (9:30, 13:30 i 19:30); després els que esperen que els aprovis. La cua s'actualitza cada dia amb el panell.</p>
+  <h2 id="h-aprovats">Aprovats</h2>
+  <div class="csf-queue dash-skeleton" data-draw="cua" data-estat="aprobado" data-source="cola"></div>
+  <h2 id="h-pendents">Per aprovar</h2>
+  <div class="csf-queue dash-skeleton" data-draw="cua" data-estat="pendiente" data-source="cola"></div>
+</section>
+
+<!-- AUDIÈNCIA -->
+<section class="csf-sec" id="audiencia" hidden>
+  <h1>Audiència</h1>
+  <p class="csf-lead" id="aud-buit" hidden>Instagram encara no dona l'edat, el sexe ni la ciutat dels seguidors: ho fa a partir de 100 seguidors i amb uns dies de marge. Apareixerà aquí sol quan arribi.</p>
+  <div class="csf-grid2" data-draw="aud" data-source="audiencia"></div>
+</section>
+
+</div></div></div>
+
+<script>
+(function(){
+  const loc = d3.formatLocale({decimal: ",", thousands: ".", grouping: [3], currency: ["", " €"]});
+  const f0 = loc.format(",.0f"), f1 = loc.format(",.1f");
+  const C = window.CSF = {
+    sel: null, sort: {k: "publicado", dir: -1},
+    n(v){ return v == null || isNaN(v) ? "—" : f0(v); },
+    n1(v){ return v == null || isNaN(v) ? "—" : f1(v); },
+    pct(v){ return v == null || isNaN(v) ? "—" : f0(v) + " %"; },
+    short(v){ if (v == null) return "—"; if (Math.abs(v) < 10000) return f0(v); const k = v / 1000; return (Number.isInteger(Math.round(k * 10) / 10) ? f0(k) : f1(k)) + " k"; },
+    date(s){ if(!s) return "—"; const d = new Date(s.length <= 10 ? s + "T12:00:00Z" : s); return d.toLocaleDateString("ca-ES", {day: "numeric", month: "short", timeZone: "Europe/Madrid"}); },
+    ok(id){ const d = dash.data(id); return d.status === "ok" ? d.data : null; },
+    ready(el, ids){ const st = ids.map((i) => dash.data(i).status); if (!st.includes("loading")) el.classList.remove("dash-skeleton"); return st; },
+    failMsg(el, ids){ const st = ids.map((i) => dash.data(i).status); if (st.includes("error")) { const p = document.createElement("p"); p.className = "csf-err"; p.textContent = "No s'han pogut carregar aquestes dades."; el.replaceChildren(p); return true; } el.replaceChildren(); el.textContent = "—"; return false; },
+    median(a){ const v = a.filter((x) => x != null && !isNaN(x)); return v.length ? d3.median(v) : null; },
+    img(src, alt){ const i = document.createElement("img"); if (src && src.startsWith("/_blob/")) i.src = src; i.alt = alt || ""; i.loading = "lazy"; return i; },
+    el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; },
+    reel(){ const r = C.ok("reels"); if (!r || !r.length) return null; return r.find((x) => x.id === C.sel) || r[0]; },
+    pick(id){ C.sel = id; ["dv","dx","d-img","d-meta","d-lectura","d-ret","d-ret-txt","ch-creix","ch-ratios","d-fitxa","graella","ret-video","ret-desat"].forEach((n) => dash.draw(n)); C.fillForm(); },
+    tip(box){ let t = box.querySelector(".csf-tip"); if (!t) { t = C.el("div", "csf-tip"); t.hidden = true; box.appendChild(t); }
+      return { show(ev, txt){ t.textContent = txt; t.hidden = false; const r = box.getBoundingClientRect(); let x = ev.clientX - r.left + 12, y = ev.clientY - r.top - 10; if (x + t.offsetWidth > r.width) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 12); t.style.left = x + "px"; t.style.top = Math.max(0, y) + "px"; }, hide(){ t.hidden = true; } }; },
+    svg(el, h){ const w = Math.max(240, el.clientWidth); const s = d3.create("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h).attr("role", "img"); return {s, w}; },
+    vs(v, m, inv){ if (v == null || m == null || !m) return {t: "", c: "csf-flat"}; const r = v / m; const good = inv ? r < 1 : r > 1;
+      const t = r >= 1.15 || r <= 0.87 ? (r >= 1 ? "×" + f1(r) + " la mediana" : f0(100 * r) + " % de la mediana") : "com la mediana"; return {t, c: Math.abs(r - 1) < 0.13 ? "csf-flat" : good ? "csf-up" : "csf-down"}; },
+  };
+
+  /* --- càlculs --- */
+  dash.calc("kpi", {title: "Xifres del resum", description: "Seguidors, visualitzacions i visites al perfil per períodes, a partir de les dades diàries del compte i dels Reels.",
+    inputs: ["cuenta", "seguidores", "reels"], fn: (cuenta, seguidores, reels) => {
+      const c = cuenta.filter((d) => d.views != null).sort((a, b) => d3.ascending(a.dia, b.dia));
+      const last = c[c.length - 1] || {}; const n = c.length;
+      const sum = (arr, k) => d3.sum(arr, (d) => +d[k] || 0);
+      const w = c.slice(-7), w0 = c.slice(-14, -7);
+      const mes = c.filter((d) => last.dia && d.dia.slice(0, 7) === last.dia.slice(0, 7));
+      const s = seguidores.slice().sort((a, b) => d3.ascending(a.foto, b.foto));
+      const sl = s[s.length - 1] || {}; const t7 = sl.foto ? new Date(new Date(sl.foto.replace(" UTC", "Z").replace(" ", "T")).getTime() - 7 * 864e5).toISOString() : "";
+      const s7 = s.filter((x) => x.foto.replace(" ", "T") <= t7).pop() || s[0] || {};
+      const segNous7 = sum(w, "nuevos_seguidores"), perfil7 = sum(w, "profile_views");
+      return [{seguidors: sl.seguidores ?? null, seg_7d: sl.seguidores != null && s7.seguidores != null ? sl.seguidores - s7.seguidores : null,
+        dia: last.dia || null, views_dia: last.views ?? null, views_dia_vs: w.length ? (last.views / (sum(w, "views") / w.length) - 1) * 100 : null,
+        views_7d: sum(w, "views"), views_7d_vs: w0.length === 7 && sum(w0, "views") ? (sum(w, "views") / sum(w0, "views") - 1) * 100 : null,
+        views_mes: sum(mes, "views"), views_total: sum(reels, "views"), n_reels: reels.length,
+        perfil_dia: last.profile_views ?? null, perfil_7d: perfil7, perfil_mes: sum(mes, "profile_views"), perfil_total: sum(c, "profile_views"), dies: n,
+        conv: perfil7 ? Math.round(1000 * segNous7 / perfil7) / 10 : null}];
+    }});
+
+  dash.calc("ritme", {title: "Creixement de les últimes 24 h", description: "Per a cada Reel, visualitzacions de la darrera foto menys les de la foto de fa unes 24 hores.",
+    inputs: ["historial"], fn: (historial) => {
+      const by = d3.group(historial, (h) => h.id); const out = [];
+      for (const [id, rows] of by) {
+        const r = rows.slice().sort((a, b) => d3.ascending(a.foto, b.foto)); const last = r[r.length - 1];
+        const tl = new Date(last.foto).getTime(); const prev = r.filter((x) => new Date(x.foto).getTime() <= tl - 20 * 3600e3).pop();
+        const base = prev ? prev.views : 0; const age = (tl - new Date(r[0].foto).getTime()) / 3600e3;
+        if (!prev && age > 30) continue;
+        out.push({id, creixement: Math.max(0, (last.views || 0) - (base || 0)), foto: last.foto});
+      }
+      out.sort((a, b) => b.creixement - a.creixement);
+      const lastFoto = d3.max(out, (o) => o.foto);
+      const recents = out.filter((o) => lastFoto && new Date(lastFoto) - new Date(o.foto) < 12 * 3600e3);
+      return [{views_24h: d3.sum(recents, (o) => o.creixement), top: recents.slice(0, 8)}];
+    }});
+
+  dash.calc("grups", {title: "Medianes per grup", description: "Mediana de cada mètrica per franja, pilar, tipus, dia, estil i regal, només amb Reels de més de 24 h.",
+    inputs: ["reels"], fn: (reels) => {
+      const rs = reels.filter((r) => r.edad_h >= 24).map((r) => ({...r, regal: r.palabra ? "Amb paraula" : "Sense paraula"}));
+      const med = (a, k) => { const v = a.map((x) => x[k]).filter((x) => x != null); return v.length ? d3.median(v) : null; };
+      const out = [];
+      for (const dim of ["tipo", "franja", "pilar", "dia_semana", "estilo", "regal"]) {
+        for (const [g, a] of d3.group(rs, (r) => r[dim] ?? "—")) {
+          out.push({clau: dim + ":" + g, dim, grup: g, n: a.length, views_med: med(a, "views"), pct_med: med(a, "pct_visto"),
+            comments_1000_med: med(a, "comments_1000"), shares_1000_med: med(a, "shares_1000"), saved_1000_med: med(a, "saved_1000"), views_24h_med: med(a, "views_24h")});
+        }
+      }
+      return out;
+    }});
+
+  /* --- pestanyes --- */
+  function openTab(id, push){
+    const secs = document.querySelectorAll(".csf-sec"); let found = false;
+    secs.forEach((s) => { if (s.id === id) found = true; });
+    if (!found) return;
+    secs.forEach((s) => { s.hidden = s.id !== id; });
+    document.querySelectorAll(".csf-tab").forEach((b) => { if (b.dataset.tab === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    if (push) dash.setLink(id);
+  }
+  C.openTab = openTab;
+  document.querySelectorAll(".csf-tab").forEach((b) => b.addEventListener("click", () => openTab(b.dataset.tab, true)));
+  const h = (location.hash || "").slice(1);
+  if (h) { const sec = document.getElementById(h); if (sec && sec.classList.contains("csf-sec")) openTab(h, false); else if (sec) { const p = sec.closest(".csf-sec"); if (p) openTab(p.id, false); } }
+  let printState = null;
+  window.addEventListener("beforeprint", () => { if (printState) return; printState = []; document.querySelectorAll(".csf-sec").forEach((s) => { printState.push([s, s.hidden]); s.hidden = false; }); });
+  window.addEventListener("afterprint", () => { if (!printState) return; printState.forEach(([s, v]) => { s.hidden = v; }); printState = null; });
+
+  /* --- controls --- */
+  document.querySelectorAll("#f-tipus,#f-ordre").forEach((s) => s.addEventListener("change", () => dash.draw("graella")));
+  document.querySelectorAll("#f-metrica").forEach((s) => s.addEventListener("change", () => dash.draw("ch-grup")));
+  document.querySelectorAll("#taula-reels th[data-sort]").forEach((th) => th.addEventListener("click", () => {
+    const k = th.dataset.sort; C.sort = {k, dir: C.sort.k === k ? -C.sort.dir : (["id", "titulo", "franja", "pilar"].includes(k) ? 1 : -1)};
+    document.querySelectorAll("#taula-reels th").forEach((t) => t.removeAttribute("aria-sort"));
+    th.setAttribute("aria-sort", C.sort.dir > 0 ? "ascending" : "descending"); dash.draw("taula");
+  }));
+})();
+</script>
+
+<script>
+/* --- RESUM --- */
+(function(){
+  const C = window.CSF;
+  dash.draw("kpi", (el) => {
+    const d = dash.data("kpi"); const rt = dash.data("ritme");
+    C.ready(el, ["cuenta", "seguidores", "reels"]);
+    const k = el.dataset.k;
+    if (k === "views_24h") { if (rt.status !== "ok" || !rt.data) { el.textContent = "—"; return; } el.textContent = C.n(rt.data[0].views_24h); return; }
+    if (d.status !== "ok" || !d.data || !d.data[0]) { el.textContent = "—"; return; }
+    const r = d.data[0];
+    const sign = (v, suf) => v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + C.n(Math.abs(v)) + (suf || "");
+    let cls = null;
+    if (k === "seg_7d_txt") { el.textContent = sign(r.seg_7d); cls = r.seg_7d > 0 ? "csf-up" : r.seg_7d < 0 ? "csf-down" : "csf-flat"; }
+    else if (k === "views_dia_vs" || k === "views_7d_vs") { const v = r[k]; el.textContent = sign(v == null ? null : Math.round(v), " %"); cls = v == null ? "csf-flat" : v >= 5 ? "csf-up" : v <= -5 ? "csf-down" : "csf-flat"; }
+    else if (k === "dia_txt") el.textContent = C.date(r.dia);
+    else if (k === "conv") el.textContent = C.n1(r.conv);
+    else if (k === "seg_7d") el.textContent = r.seg_7d == null ? "—" : (r.seg_7d > 0 ? "+" : "") + C.n(r.seg_7d);
+    else el.textContent = C.short(r[k]);
+    if (cls) { el.classList.remove("csf-up", "csf-down", "csf-flat"); el.classList.add(cls); }
+  });
+
+  dash.draw("top24", (el) => {
+    const rt = dash.data("ritme"); const reels = C.ok("reels");
+    if (rt.status !== "ok" || !rt.data || !reels) { el.textContent = "—"; return; }
+    const t = rt.data[0].top[0]; if (!t) { el.textContent = "cap"; return; }
+    const r = reels.find((x) => x.id === t.id);
+    el.textContent = t.id + (r ? " (" + (r.titulo || "").split(":")[0] + ", +" + C.n(t.creixement) + ")" : "");
+  });
+
+  function barsByDay(el, rows, key, color, label){
+    const {s, w} = C.svg(el, 220); const m = {t: 10, r: 8, b: 24, l: 44};
+    const x = d3.scaleBand().domain(rows.map((d) => d.dia)).range([m.l, w - m.r]).padding(0.15);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (d) => +d[key] || 0) || 1]).nice().range([220 - m.b, m.t]);
+    s.attr("aria-label", label);
+    s.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(C.short).tickSize(-(w - m.l - m.r))).call((g) => { g.select(".domain").remove(); g.selectAll("line").attr("stroke", "var(--cds-chart-grid)"); });
+    const every = Math.ceil(rows.length / Math.max(2, Math.floor((w - m.l) / 60)));
+    s.append("g").attr("transform", `translate(0,${220 - m.b})`).call(d3.axisBottom(x).tickValues(rows.map((d) => d.dia).filter((_, i) => i % every === 0)).tickFormat(C.date).tickSize(0)).call((g) => g.select(".domain").attr("stroke", "var(--cds-chart-axis)"));
+    const tip = C.tip(el);
+    s.append("g").selectAll("rect").data(rows).join("rect").attr("x", (d) => x(d.dia)).attr("width", x.bandwidth()).attr("y", (d) => y(+d[key] || 0)).attr("height", (d) => y(0) - y(+d[key] || 0)).attr("rx", 2).style("fill", color)
+      .on("pointermove", (ev, d) => tip.show(ev, C.date(d.dia) + "\n" + label + ": " + C.n(d[key]))).on("pointerleave", () => tip.hide());
+    el.prepend(s.node());
+  }
+
+  dash.draw("ch-views-dia", (el) => {
+    C.ready(el, ["cuenta"]); const c = C.ok("cuenta"); if (!c) { C.failMsg(el, ["cuenta"]); return; }
+    el.replaceChildren(); barsByDay(el, c.filter((d) => d.views != null), "views", dash.colors[0], "Visualitzacions");
+  });
+  dash.draw("ch-perfil-dia", (el) => {
+    C.ready(el, ["cuenta"]); const c = C.ok("cuenta"); if (!c) { C.failMsg(el, ["cuenta"]); return; }
+    el.replaceChildren(); barsByDay(el, c.filter((d) => d.profile_views != null), "profile_views", dash.colors[1] || dash.colors[0], "Visites al perfil");
+  });
+
+  dash.draw("ch-seguidors", (el) => {
+    C.ready(el, ["seguidores", "cuenta"]); const sg = C.ok("seguidores"), c = C.ok("cuenta");
+    if (!sg || !c) { C.failMsg(el, ["seguidores", "cuenta"]); return; }
+    el.replaceChildren();
+    const pts = sg.map((d) => ({t: new Date(d.foto.replace(" UTC", "Z").replace(" ", "T")), v: +d.seguidores})).filter((d) => !isNaN(d.t)).sort((a, b) => a.t - b.t);
+    const nous = c.filter((d) => d.nuevos_seguidores != null).map((d) => ({t: new Date(d.dia + "T12:00:00Z"), v: +d.nuevos_seguidores}));
+    const H = 220, {s, w} = C.svg(el, H), m = {t: 10, r: 40, b: 24, l: 40};
+    const ext = d3.extent([...pts.map((p) => p.t), ...nous.map((p) => p.t)]);
+    const x = d3.scaleUtc().domain(ext).range([m.l, w - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(pts, (p) => p.v) || 1]).nice().range([H - m.b, m.t]);
+    const y2 = d3.scaleLinear().domain([0, d3.max(nous, (p) => p.v) || 1]).nice().range([H - m.b, m.t]);
+    s.attr("aria-label", "Seguidors totals (línia) i seguidors nous per dia (barres)");
+    s.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(C.n).tickSize(-(w - m.l - m.r))).call((g) => { g.select(".domain").remove(); g.selectAll("line").attr("stroke", "var(--cds-chart-grid)"); });
+    s.append("g").attr("transform", `translate(${w - m.r},0)`).call(d3.axisRight(y2).ticks(4).tickFormat(C.n).tickSize(0)).call((g) => g.select(".domain").remove());
+    s.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 90))).tickFormat((d) => C.date(d.toISOString())).tickSize(0)).call((g) => g.select(".domain").attr("stroke", "var(--cds-chart-axis)"));
+    const bw = Math.max(2, (w - m.l - m.r) / Math.max(30, nous.length) * 0.6);
+    const tip = C.tip(el);
+    s.append("g").selectAll("rect").data(nous).join("rect").attr("x", (d) => x(d.t) - bw / 2).attr("width", bw).attr("y", (d) => y2(d.v)).attr("height", (d) => y2(0) - y2(d.v)).style("fill", "var(--cds-chart-muted)")
+      .on("pointermove", (ev, d) => tip.show(ev, C.date(d.t.toISOString()) + "\nSeguidors nous: " + C.n(d.v))).on("pointerleave", () => tip.hide());
+    s.append("path").datum(pts).attr("fill", "none").attr("stroke-width", 2.5).style("stroke", dash.colors[0]).attr("d", d3.line().x((p) => x(p.t)).y((p) => y(p.v)));
+    s.append("g").selectAll("circle").data(pts).join("circle").attr("cx", (p) => x(p.t)).attr("cy", (p) => y(p.v)).attr("r", 3.5).style("fill", dash.colors[0])
+      .on("pointermove", (ev, p) => tip.show(ev, C.date(p.t.toISOString()) + "\nSeguidors: " + C.n(p.v))).on("pointerleave", () => tip.hide());
+    el.prepend(s.node());
+  });
+
+  dash.draw("ch-top24", (el) => {
+    C.ready(el, ["historial", "reels"]); const rt = dash.data("ritme"), reels = C.ok("reels");
+    if (rt.status !== "ok" || !rt.data || !reels) { C.failMsg(el, ["historial", "reels"]); return; }
+    el.replaceChildren();
+    const rows = rt.data[0].top.filter((t) => t.creixement > 0);
+    if (!rows.length) { el.append(C.el("p", "csf-muted", "Cap Reel ha crescut en les últimes 24 h.")); return; }
+    const H = rows.length * 30 + 10, {s, w} = C.svg(el, H), lw = 56, rw = 52;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.creixement)]).range([lw, w - rw]);
+    s.attr("aria-label", "Reels que més visualitzacions han sumat en les últimes 24 hores");
+    const g = s.append("g").selectAll("g").data(rows).join("g").attr("transform", (_, i) => `translate(0,${i * 30 + 5})`).style("cursor", "pointer")
+      .on("click", (_, r) => { C.pick(r.id); C.openTab("videos", true); });
+    g.append("text").attr("x", 0).attr("y", 15).text((r) => r.id);
+    g.append("rect").attr("x", lw).attr("y", 3).attr("height", 18).attr("rx", 3).attr("width", (r) => Math.max(2, x(r.creixement) - lw)).style("fill", (r) => { const rr = reels.find((q) => q.id === r.id); return rr && rr.tipo === "Repte" ? "#F4C542" : dash.colors[0]; });
+    g.append("text").attr("x", (r) => x(r.creixement) + 6).attr("y", 15).text((r) => "+" + C.n(r.creixement));
+    el.prepend(s.node());
+  });
+})();
+</script>
+
+<script>
+/* --- VÍDEOS --- */
+(function(){
+  const C = window.CSF;
+  const meds = {};
+  function medOf(k){ const r = C.ok("reels"); if (!r) return null; const rs = r.filter((x) => x.edad_h >= 24); return C.median(rs.map((x) => x[k])); }
+  const FMT = {media_vista_s: (v) => C.n1(v) + " s", pct_visto: (v) => C.pct(v), skip_rate: (v) => C.pct(v), interacc_pct: (v) => v == null ? "—" : C.n1(v) + " %", views_por_cuenta: (v) => C.n1(v)};
+
+  dash.draw("dv", (el) => {
+    C.ready(el, ["reels"]); const r = C.reel(); const k = el.dataset.k;
+    if (!r) { el.textContent = "—"; return; }
+    el.setAttribute("data-source", "reels"); el.setAttribute("data-field", k); el.setAttribute("data-where", "id=" + encodeURIComponent(r.id));
+    if (k === "titulo") { el.textContent = r.titulo || r.id; return; }
+    el.textContent = (FMT[k] || C.n)(r[k]);
+  });
+  dash.draw("dx", (el) => {
+    const r = C.reel(); const k = el.dataset.k; if (!r) { el.textContent = "—"; return; }
+    if (r[k] == null) { el.textContent = k === "views_24h" ? "encara no hi ha la foto de 24 h" : ""; el.className = "csf-k-s csf-flat"; return; }
+    const v = C.vs(r[k], medOf(k), k === "skip_rate"); el.textContent = r.edad_h < 24 && k !== "pct_visto" ? "té menys de 24 h" : v.t; el.className = "csf-k-s " + (r.edad_h < 24 && k !== "pct_visto" ? "csf-flat" : v.c);
+  });
+  dash.draw("d-img", (el) => { const r = C.reel(); el.replaceChildren(); if (!r) return; const a = r.permalink && /^https:\/\//.test(r.permalink) ? C.el("a") : C.el("div"); if (a.tagName === "A") { a.href = r.permalink; a.target = "_blank"; a.rel = "noopener"; a.title = "Obre a Instagram"; } a.append(C.img(r.miniatura, r.titulo)); el.append(a); });
+  dash.draw("d-meta", (el) => {
+    const r = C.reel(); if (!r) { el.textContent = "—"; return; }
+    const age = r.edad_h < 48 ? Math.round(r.edad_h) + " h" : Math.round(r.edad_h / 24) + " dies";
+    el.textContent = [r.id, r.dia_semana + " " + C.date(r.dia) + " a les " + r.hora, "fa " + age, r.tipo === "Repte" ? "Repte" : r.pilar, r.duracion_s ? C.n1(r.duracion_s) + " s" : null, r.estilo ? "estil " + r.estilo : null].filter(Boolean).join(" · ");
+  });
+  dash.draw("d-lectura", (el) => {
+    const r = C.reel(); const all = C.ok("reels"); if (!r || !all) { el.textContent = "—"; return; }
+    const old = all.filter((x) => x.edad_h >= 24); const rank = old.slice().sort((a, b) => b.views - a.views).findIndex((x) => x.id === r.id) + 1;
+    const mv = medOf("views"), mp = medOf("pct_visto"), mc = medOf("comments_1000");
+    const parts = [];
+    if (r.edad_h < 24) parts.push("Encara és jove (" + Math.round(r.edad_h) + " h): compara'l demà.");
+    else parts.push("És el " + rank + "è de " + old.length + " en visualitzacions" + (mv ? " (" + C.n1(r.views / mv) + " vegades la mediana)." : "."));
+    if (r.pct_visto != null && mp != null) parts.push(r.pct_visto >= mp + 8 ? "Reté molt per sobre de la mitjana: el ganxo i el ritme funcionen." : r.pct_visto <= mp - 6 ? "Reté per sota de la mitjana: es perd gent al principi o el vídeo s'allarga." : "La retenció és similar a la dels altres.");
+    if (r.comments_1000 != null && mc != null && r.comments_1000 > 3 * Math.max(1, mc)) parts.push("Els comentaris es disparen: la paraula del regal funciona.");
+    if (r.shares_1000 != null && r.shares_1000 >= 7) parts.push("Es comparteix molt: el tema es presta a enviar-lo a algú.");
+    el.textContent = parts.join(" ");
+  });
+  dash.draw("d-ret", (el) => {
+    const r = C.reel(); el.replaceChildren(); if (!r || !r.duracion_s) return;
+    const sp = C.el("span"); sp.style.width = Math.min(100, (r.media_vista_s || 0) / r.duracion_s * 100) + "%"; el.append(sp);
+  });
+  dash.draw("d-ret-txt", (el) => {
+    const r = C.reel(); if (!r || !r.duracion_s) { el.textContent = "—"; return; }
+    const ret = (C.ok("retencio") || []).find((x) => x.id === r.id);
+    let t = "De mitjana es miren " + C.n1(r.media_vista_s) + " s dels " + C.n1(r.duracion_s) + " s (" + C.pct(r.pct_visto) + "). La mediana dels Reels és " + C.pct(medOf("pct_visto")) + ".";
+    if (ret) t += " A l'app: " + (ret.r3 != null && ret.r3 !== "" ? ret.r3 + " % passa dels 3 s; " : "") + (ret.s50 ? "el 50 % marxa al segon " + ret.s50 + "; " : "") + (ret.caiguda ? "la caiguda més forta és al segon " + ret.caiguda : "") + (ret.nota ? " (" + ret.nota + ")" : "") + ".";
+    el.textContent = t;
+  });
+
+  dash.draw("ch-creix", (el) => {
+    C.ready(el, ["historial", "reels"]); const hs = C.ok("historial"), r = C.reel();
+    if (!hs || !r) { C.failMsg(el, ["historial", "reels"]); return; }
+    el.replaceChildren();
+    const t0 = new Date(r.publicado.replace("+0000", "Z")).getTime();
+    const pts = hs.filter((h) => h.id === r.id && h.views != null).map((h) => ({h: (new Date(h.foto).getTime() - t0) / 3600e3, v: +h.views, c: +h.comments || 0})).filter((p) => p.h >= 0).sort((a, b) => a.h - b.h);
+    pts.unshift({h: 0, v: 0, c: 0});
+    if (pts.length < 2) { el.append(C.el("p", "csf-muted", "Encara no hi ha prou fotos d'aquest Reel.")); return; }
+    const H = 220, {s, w} = C.svg(el, H), m = {t: 10, r: 10, b: 26, l: 46};
+    const x = d3.scaleLinear().domain([0, d3.max(pts, (p) => p.h)]).range([m.l, w - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(pts, (p) => p.v) || 1]).nice().range([H - m.b, m.t]);
+    s.attr("aria-label", "Visualitzacions acumulades del Reel segons les hores des de la publicació");
+    s.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(C.short).tickSize(-(w - m.l - m.r))).call((g) => { g.select(".domain").remove(); g.selectAll("line").attr("stroke", "var(--cds-chart-grid)"); });
+    s.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 80))).tickFormat((d) => d < 48 ? d + " h" : Math.round(d / 24) + " d").tickSize(0)).call((g) => g.select(".domain").attr("stroke", "var(--cds-chart-axis)"));
+    s.append("path").datum(pts).attr("fill", "none").attr("stroke-width", 2.5).style("stroke", r.tipo === "Repte" ? "#F4C542" : dash.colors[0]).attr("d", d3.line().x((p) => x(p.h)).y((p) => y(p.v)));
+    const tip = C.tip(el);
+    s.append("g").selectAll("circle").data(pts.slice(1)).join("circle").attr("cx", (p) => x(p.h)).attr("cy", (p) => y(p.v)).attr("r", 3.5).style("fill", r.tipo === "Repte" ? "#F4C542" : dash.colors[0])
+      .on("pointermove", (ev, p) => tip.show(ev, (p.h < 48 ? Math.round(p.h) + " h" : C.n1(p.h / 24) + " dies") + "\nVisualitzacions: " + C.n(p.v) + "\nComentaris: " + C.n(p.c))).on("pointerleave", () => tip.hide());
+    el.prepend(s.node());
+  });
+
+  dash.draw("ch-ratios", (el) => {
+    C.ready(el, ["reels"]); const r = C.reel(); if (!r) { C.failMsg(el, ["reels"]); return; }
+    el.replaceChildren();
+    const ks = [["likes_1000", "M'agrada"], ["comments_1000", "Comentaris"], ["shares_1000", "Compartits"], ["saved_1000", "Desats"]];
+    const rows = ks.map(([k, l]) => ({l, v: r[k] || 0, m: medOf(k) || 0}));
+    const H = rows.length * 44 + 10, {s, w} = C.svg(el, H), lw = 84, rw = 70;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (d) => Math.max(d.v, d.m)) || 1]).range([lw, w - rw]);
+    s.attr("aria-label", "Interaccions per cada mil comptes del Reel comparades amb la mediana");
+    const g = s.append("g").selectAll("g").data(rows).join("g").attr("transform", (_, i) => `translate(0,${i * 44 + 4})`);
+    g.append("text").attr("x", 0).attr("y", 14).text((d) => d.l);
+    g.append("rect").attr("x", lw).attr("y", 2).attr("height", 16).attr("rx", 3).attr("width", (d) => Math.max(2, x(d.v) - lw)).style("fill", r.tipo === "Repte" ? "#F4C542" : dash.colors[0]);
+    g.append("rect").attr("x", lw).attr("y", 22).attr("height", 8).attr("rx", 2).attr("width", (d) => Math.max(2, x(d.m) - lw)).style("fill", "var(--cds-chart-muted)");
+    g.append("text").attr("x", (d) => x(d.v) + 6).attr("y", 14).text((d) => C.n1(d.v));
+    g.append("text").attr("x", (d) => x(d.m) + 6).attr("y", 31).text((d) => "mediana " + C.n1(d.m));
+    el.prepend(s.node());
+  });
+
+  dash.draw("d-fitxa", (el) => {
+    const r = C.reel(); el.replaceChildren(); if (!r) return;
+    const add = (k, v) => { if (v == null || v === "") return; el.append(C.el("dt", null, k), C.el("dd", null, String(v))); };
+    add("Ganxo (escena 1)", r.gancho); add("Paraula del regal", r.palabra); add("Regal", r.regalo);
+    add("Escenes · paraules", r.escenas ? r.escenas + " escenes · " + r.palabras + " paraules" : null);
+    add("Experiments aplicats", r.experimentos); add("Visualitzacions a 24 h · 72 h", (r.views_24h != null ? C.n(r.views_24h) : "—") + " · " + (r.views_72h != null ? C.n(r.views_72h) : "—"));
+    add("Mitjana vista", r.media_vista_s != null ? C.n1(r.media_vista_s) + " s" : null); add("TikTok", r.tiktok); add("Fitxer", r.slug);
+  });
+
+  dash.draw("graella", (el) => {
+    C.ready(el, ["reels"]); const all = C.ok("reels"); if (!all) { C.failMsg(el, ["reels"]); return; }
+    const ft = (document.querySelector("#f-tipus") || {}).value || "", fo = (document.querySelector("#f-ordre") || {}).value || "publicado";
+    let rows = all.filter((r) => !ft || r.tipo === ft);
+    rows = rows.slice().sort((a, b) => fo === "publicado" ? d3.descending(a.publicado, b.publicado) : d3.descending(+a[fo] || 0, +b[fo] || 0));
+    const mv = medOf("views");
+    if (!C.sel && all.length) C.sel = all.slice().sort((a, b) => d3.descending(a.publicado, b.publicado))[0].id;
+    el.replaceChildren(...rows.map((r) => {
+      const b = C.el("button", "csf-th" + (r.id === C.sel ? " csf-sel" : "")); b.type = "button"; b.setAttribute("aria-label", r.id + " " + (r.titulo || ""));
+      const im = C.el("div", "csf-img"); im.append(C.img(r.miniatura, ""));
+      const badge = C.el("span", "csf-badge" + (mv && r.views >= 3 * mv ? " csf-hot" : ""), C.pct(r.pct_visto) + " vist"); im.append(badge);
+      const cap = C.el("div", "csf-cap");
+      const r1 = C.el("div", "csf-row"); r1.append(C.el("span", null, r.id), C.el("span", null, C.date(r.dia) + " " + r.hora));
+      const v = C.el("b", null, C.n(r.views)); v.setAttribute("data-source", "reels"); v.setAttribute("data-field", "views"); v.setAttribute("data-where", "id=" + encodeURIComponent(r.id));
+      const r2 = C.el("div"); r2.append(v, document.createTextNode(" vis."));
+      const r3 = C.el("div", "csf-row"); r3.append(C.el("span", null, "♥ " + C.n(r.likes)), C.el("span", null, "💬 " + C.n(r.comments)), C.el("span", null, "↗ " + C.n(r.shares)));
+      cap.append(r1, r2, r3); b.append(im, cap);
+      b.addEventListener("click", () => { C.pick(r.id); const d = document.getElementById("detall"); if (d && d.scrollIntoView) d.scrollIntoView({behavior: "smooth", block: "start"}); });
+      return b;
+    }));
+  });
+
+  /* retenció: formulari fora de les drawings */
+  dash.draw("ret-video", (el) => { const r = C.reel(); el.textContent = r ? r.id : "—"; });
+  dash.draw("ret-desat", (el) => { const r = C.reel(); const ret = r && (C.ok("retencio") || []).find((x) => x.id === r.id); el.textContent = ret ? "sí" : "encara no"; });
+  C.fillForm = () => {
+    const r = C.reel(); const ret = r && (C.ok("retencio") || []).find((x) => x.id === r.id);
+    document.querySelectorAll("#ret-form input").forEach((i) => { i.value = ret && ret[i.name] != null ? String(ret[i.name]) : ""; });
+  };
+  dash.onData(() => { if (!C._filled && C.ok("reels")) { C._filled = true; C.fillForm(); } });
+  document.querySelectorAll("#ret-form").forEach((f) => f.addEventListener("submit", async (ev) => {
+    ev.preventDefault(); const r = C.reel(); if (!r) return;
+    const fd = new FormData(f); const num = (v) => { const t = String(v || "").trim().replace(",", "."); return t === "" ? null : isNaN(+t) ? null : +t; };
+    const row = {id: r.id, r3: num(fd.get("r3")), s50: num(fd.get("s50")), caiguda: num(fd.get("caiguda")), nota: String(fd.get("nota") || "").slice(0, 300), at: new Date().toISOString()};
+    let saved = true;
+    try { const db = await claude.use("db"); await db.doc("data/retencio/" + r.id).set(row); } catch (e) { saved = false; }
+    document.querySelectorAll("#ret-unsaved").forEach((p) => { p.hidden = saved; });
+  }));
+})();
+</script>
+
+<script>
+/* --- COMPARATIVA, PATRONS, ANÀLISI, PENDENTS, AUDIÈNCIA --- */
+(function(){
+  const C = window.CSF;
+
+  dash.draw("taula", (tb) => {
+    const all = C.ok("reels"); tb.replaceChildren(); if (!all) return;
+    const {k, dir} = C.sort;
+    const rows = all.slice().sort((a, b) => { const x = a[k], y = b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * dir; });
+    const cols = [["id"], ["titulo"], ["dia", (r) => C.date(r.dia)], ["franja"], ["views", (r) => C.n(r.views)], ["reach", (r) => C.n(r.reach)], ["pct_visto", (r) => C.pct(r.pct_visto)], ["media_vista_s", (r) => C.n1(r.media_vista_s)], ["duracion_s", (r) => C.n1(r.duracion_s)],
+      ["likes", (r) => C.n(r.likes)], ["comments", (r) => C.n(r.comments)], ["shares", (r) => C.n(r.shares)], ["saved", (r) => C.n(r.saved)], ["skip_rate", (r) => C.pct(r.skip_rate)], ["shares_1000", (r) => C.n1(r.shares_1000)], ["views_24h", (r) => C.n(r.views_24h)], ["pilar"]];
+    for (const r of rows) {
+      const tr = C.el("tr", "csf-clk"); tr.setAttribute("data-key", encodeURIComponent(r.id));
+      for (const [c, f] of cols) { const td = C.el("td", c === "titulo" ? "csf-t" : null, f ? f(r) : (r[c] ?? "—")); if (c === "titulo") td.title = r.titulo || ""; tr.append(td); }
+      tr.addEventListener("click", () => { C.pick(r.id); C.openTab("videos", true); });
+      tb.append(tr);
+    }
+  });
+
+  dash.draw("ch-scatter", (el) => {
+    C.ready(el, ["reels"]); const all = C.ok("reels"); if (!all) { C.failMsg(el, ["reels"]); return; }
+    el.replaceChildren();
+    const rs = all.filter((r) => r.views > 0 && r.pct_visto != null);
+    const H = 320, {s, w} = C.svg(el, H), m = {t: 12, r: 16, b: 30, l: 50};
+    const px = (r) => Math.min(100, r.pct_visto); const x = d3.scaleLinear().domain([0, Math.min(100, Math.max(70, d3.max(rs, px)))]).range([m.l, w - m.r]);
+    const y = d3.scaleLog().domain([Math.max(5, d3.min(rs, (r) => r.views) * 0.8), d3.max(rs, (r) => r.views) * 1.2]).range([H - m.b, m.t]);
+    s.attr("aria-label", "Cada punt és un Reel: horitzontal el percentatge vist, vertical les visualitzacions");
+    s.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000].filter((v) => v >= y.domain()[0] && v <= y.domain()[1])).tickFormat(C.short).tickSize(-(w - m.l - m.r))).call((g) => { g.select(".domain").remove(); g.selectAll("line").attr("stroke", "var(--cds-chart-grid)"); });
+    s.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(w / 90))).tickFormat((v) => v + " %").tickSize(0)).call((g) => g.select(".domain").attr("stroke", "var(--cds-chart-axis)"));
+    const tip = C.tip(el);
+    s.append("g").selectAll("circle").data(rs.sort((a, b) => (a.tipo === "Repte") - (b.tipo === "Repte"))).join("circle").attr("cx", (r) => x(px(r))).attr("cy", (r) => y(r.views)).attr("r", (r) => r.tipo === "Repte" ? 7 : 5)
+      .style("fill", (r) => r.tipo === "Repte" ? "#F4C542" : "var(--cds-chart-muted)").style("stroke", "var(--color-fg)").style("stroke-width", (r) => r.id === C.sel ? 2 : 0).style("cursor", "pointer")
+      .on("pointermove", (ev, r) => tip.show(ev, r.id + " · " + (r.titulo || "").slice(0, 40) + "\n" + C.n(r.views) + " vis. · " + C.pct(r.pct_visto) + " vist · " + C.n(r.comments) + " coment.")).on("pointerleave", () => tip.hide())
+      .on("click", (_, r) => { C.pick(r.id); C.openTab("videos", true); });
+    const top = rs.slice().sort((a, b) => b.views - a.views).slice(0, 4);
+    s.append("g").selectAll("text").data(top).join("text").attr("x", (r) => x(px(r)) + 9).attr("y", (r) => y(r.views) + 4).text((r) => r.id);
+    el.prepend(s.node());
+  });
+
+  dash.draw("ch-grup", (el) => {
+    C.ready(el, ["reels"]); const g = dash.data("grups"); if (g.status !== "ok" || !g.data) { C.failMsg(el, ["reels"]); return; }
+    el.replaceChildren();
+    const met = (document.querySelector("#f-metrica") || {}).value || "views_med";
+    const ordre = {franja: ["9:30", "13:30", "17:00", "19:30"], dia_semana: ["dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte", "diumenge"]}[el.dataset.dim];
+    let rows = g.data.filter((r) => r.dim === el.dataset.dim);
+    rows = ordre ? rows.sort((a, b) => ordre.indexOf(a.grup) - ordre.indexOf(b.grup)) : rows.sort((a, b) => (b[met] || 0) - (a[met] || 0));
+    const fmt = met === "pct_med" ? C.pct : met.includes("1000") ? C.n1 : C.n;
+    const lw = Math.min(130, Math.max(70, d3.max(rows, (r) => (r.grup + " (" + r.n + ")").length) * 6.4)), rw = 56;
+    const H = rows.length * 28 + 6, {s, w} = C.svg(el, H);
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[met] || 0) || 1]).range([lw, w - rw]);
+    s.attr("aria-label", "Mediana per grup");
+    const gg = s.append("g").selectAll("g").data(rows).join("g").attr("transform", (_, i) => `translate(0,${i * 28 + 3})`);
+    gg.append("text").attr("x", 0).attr("y", 15).text((r) => r.grup + " (" + r.n + ")").style("opacity", (r) => r.n < 5 ? 0.6 : 1);
+    gg.append("rect").attr("x", lw).attr("y", 3).attr("height", 18).attr("rx", 3).attr("width", (r) => Math.max(2, x(r[met] || 0) - lw)).style("fill", (r) => r.grup === "Repte" || r.grup === "Retos d'estalvi" ? "#F4C542" : dash.colors[0]).style("opacity", (r) => r.n < 5 ? 0.5 : 1);
+    gg.append("text").attr("x", (r) => x(r[met] || 0) + 6).attr("y", 15).text((r) => fmt(r[met]));
+    el.prepend(s.node());
+  });
+
+  dash.draw("an-data", (el) => { const a = C.ok("analisis"); if (!a) { el.textContent = "—"; return; } const d = a.find((x) => x.seccio === "meta"); el.textContent = d ? d.text : "—"; });
+  dash.draw("an", (el) => {
+    C.ready(el, ["analisis"]); const a = C.ok("analisis"); el.replaceChildren(); if (!a) return;
+    const rows = a.filter((x) => x.seccio === el.dataset.sec).sort((p, q) => p.ordre - q.ordre);
+    for (const x of rows) { const li = C.el("li"); li.append(C.el("b", null, x.titol), C.el("p", null, x.text)); el.append(li); }
+  });
+
+  dash.draw("cua", (el) => {
+    C.ready(el, ["cola"]); const c = C.ok("cola"); el.replaceChildren(); if (!c) return;
+    const rows = c.filter((x) => x.estado === el.dataset.estat);
+    if (!rows.length) { el.append(C.el("p", "csf-muted", el.dataset.estat === "aprobado" ? "No hi ha res aprovat: avui no sortiria res." : "Cap vídeo esperant aprovació.")); return; }
+    for (const x of rows) {
+      const card = C.el("div", "csf-card csf-q"); const im = C.el("div", "csf-qimg"); im.append(C.img(x.miniatura, ""));
+      const tx = C.el("div");
+      if (x.orden) tx.append(C.el("div", "csf-ord", "#" + x.orden));
+      tx.append(C.el("b", null, x.id), C.el("p", "csf-muted", x.titulo));
+      const pills = C.el("div");
+      pills.append(C.el("span", "csf-pill" + (x.tipo === "Repte" ? " csf-gold" : ""), x.tipo === "Repte" ? "Repte" : x.pilar));
+      if (x.prioridad) pills.append(C.el("span", "csf-pill csf-ok", "prioritat " + x.prioridad));
+      if (x.palabra) pills.append(C.el("span", "csf-pill", "paraula " + x.palabra));
+      tx.append(pills); card.append(im, tx); el.append(card);
+    }
+  });
+
+  dash.draw("aud", (el) => {
+    C.ready(el, ["audiencia"]); const a = C.ok("audiencia"); el.replaceChildren();
+    const buit = !a || !a.length;
+    document.querySelectorAll("#aud-buit").forEach((p) => { p.hidden = !buit || dash.data("audiencia").status === "loading"; });
+    if (buit) return;
+    const noms = {age: "Edat", gender: "Sexe", city: "Ciutat", country: "País", hora: "Hora en què es connecten (UTC)"};
+    const parts = [];
+    for (const [key, rows] of d3.group(a, (r) => r.metrica + "|" + r.desglose)) {
+      const card = C.el("div", "csf-card"); const [met, br] = key.split("|");
+      card.append(C.el("h3", null, (noms[br] || br) + (met.includes("engaged") ? " · comptes que interactuen" : met.includes("reached") ? " · comptes abastats" : met === "online_followers" ? "" : " · seguidors")));
+      const box = C.el("div", "csf-chart"); box.style.minHeight = "0"; card.append(box); el.append(card); parts.push([box, br, rows]);
+    }
+    for (const [box, br, rows] of parts) {
+      const rs = br === "hora" ? rows.slice().sort((p, q) => +p.valor - +q.valor) : br === "age" ? rows.slice().sort((p, q) => String(p.valor).localeCompare(String(q.valor))) : rows.slice().sort((p, q) => q.n - p.n).slice(0, 10);
+      const tot = d3.sum(rs, (r) => r.n);
+      const H = rs.length * 24 + 6, {s, w} = C.svg(box, H), lw = 90, rw = 48;
+      const x = d3.scaleLinear().domain([0, d3.max(rs, (r) => r.n) || 1]).range([lw, w - rw]);
+      s.attr("aria-label", noms[br] || br);
+      const g = s.append("g").selectAll("g").data(rs).join("g").attr("transform", (_, i) => `translate(0,${i * 24 + 3})`);
+      g.append("text").attr("x", 0).attr("y", 14).text((r) => br === "gender" ? ({M: "Homes", F: "Dones", U: "No consta"}[r.valor] || r.valor) : String(r.valor).split(",")[0].slice(0, 15));
+      g.append("rect").attr("x", lw).attr("y", 2).attr("height", 16).attr("rx", 3).attr("width", (r) => Math.max(2, x(r.n) - lw)).style("fill", dash.colors[0]);
+      g.append("text").attr("x", (r) => x(r.n) + 6).attr("y", 14).text((r) => br === "hora" ? C.n(r.n) : C.pct(100 * r.n / tot));
+      box.append(s.node());
+    }
+  });
+})();
+</script>

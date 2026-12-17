@@ -6,7 +6,7 @@ Les xifres surten de les dades; els textos són els del 17-12-2026: la tasca di�
   python3 tools/panel_analisis.py <carpeta de panel_csf.py>"""
 import json, statistics as st, sys
 out = sys.argv[1]
-R = json.load(open(out + "/reels.json")); C = json.load(open(out + "/cuenta.json")); SEG = json.load(open(out + "/seguidores.json"))
+R = json.load(open(out + "/reels.json")); AUD = json.load(open(out + "/audiencia.json")); C = json.load(open(out + "/cuenta.json")); SEG = json.load(open(out + "/seguidores.json"))
 r = [x for x in R if x["edad_h"] >= 24]
 def n(v): return f"{v:,.0f}".replace(",", ".")
 def d1(v): return f"{v:.1f}".replace(".", ",")
@@ -38,6 +38,23 @@ if c104:
     add("avui", "El repte dels findes (csf-104) va quedar a mig camí",
         f"Mateixa estructura que el calendari, però {n(c104['pct_visto'])} % vist contra {n(c94['pct_visto'])} %: el ganxo trigava més a dir la xifra i la portada era menys clara. "
         "És la prova que no n'hi ha prou amb copiar l'estructura: la xifra i l'objecte han d'entrar en el primer segon.")
+sk_r, sk_a = med([x for x in ret if x.get("skip_rate") is not None], "skip_rate"), med([x for x in alt if x.get("skip_rate") is not None], "skip_rate")
+if sk_r and sk_a:
+    add("avui", "Als 3 segons ja es veu qui funcionarà",
+        f"Instagram ja dona quanta gent passa de llarg en els 3 primers segons. Reptes: en salta un {n(sk_r)} % (mediana); la resta: un {n(sk_a)} %. "
+        f"El calendari, {n(c94['skip_rate'] or 0)} %. Per sota del 50 % el Reel té opcions; per sobre del 60 %, l'algoritme el deixa de moure.")
+def dist(met, br):
+    rs = [x for x in AUD if x["metrica"] == met and x["desglose"] == br]; t = sum(x["n"] or 0 for x in rs)
+    return {x["valor"]: 100 * (x["n"] or 0) / t for x in rs} if t else {}
+fa, ea = dist("follower_demographics", "age"), dist("engaged_audience_demographics", "age")
+if fa:
+    jove_f = fa.get("18-24", 0) + fa.get("25-34", 0); gran_f = sum(v for k, v in fa.items() if k in ("45-54", "55-64", "65+"))
+    jove_e = ea.get("18-24", 0) + ea.get("25-34", 0)
+    add("avui", "Els seguidors són més grans que el públic de la marca",
+        f"De 18 a 34 anys només hi ha el {n(jove_f)} % dels seguidors; de 45 anys o més, el {n(gran_f)} %. "
+        f"En canvi, entre els que interactuen, els de 18 a 34 són el {n(jove_e)} %. Els reptes d'estalvi atreuen famílies i gent gran (estalviar per a l'any que ve), no només joves.")
+    add("proposta", "7. Decidir per a qui parlem",
+        "Dues opcions: a) acceptar el públic real (35-54 anys, famílies) i fer reptes i temes per a ells (hipoteca, fills, jubilació); b) mantenir els 18-30 i fer reptes pensats per a ells (primer sou, pis compartit, viatges). Proposta: b amb un 30 % de temes a) com a prova durant dues setmanes, i mirar quin grup dona més seguidors.")
 add("avui", "La franja de les 17:00 era la pitjor",
     "Mediana més baixa en visualitzacions i en % vist; ja s'ha canviat per les 9:30. De les 9:30 encara hi ha massa pocs Reels per jutjar-la (cal arribar a 5).")
 add("proposta", "1. Dos reptes al dia mentre duri l'interès pel 2027",
