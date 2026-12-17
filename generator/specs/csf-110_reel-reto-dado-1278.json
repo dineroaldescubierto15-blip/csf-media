@@ -1,0 +1,285 @@
+{
+ "slug": "csf-110_reel-reto-dado-1278",
+ "music_seed": 110,
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "La media",
+  "2027"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Reto de ahorro (serie Retos de ahorro 2027, N.º 14), fórmula del calendario (docs/formula-calendario.md)",
+  "idea": "Cada día tiras un dado y guardas lo que sale (1 € a 6 €). De media 3,50 € al día: unos 1.278 € en 2027; 99 de cada 100 veces, más de 1.200 €. A la mitad, unos 639 €.",
+  "por_que_se_comparte": "Regla de una frase con un objeto-juego (el dado), cifra en la portada, giro de curiosidad (el azar casi no cambia el total), versión fácil y una plantilla con dado virtual que guarda el progreso.",
+  "palabra_clave": "Reto de ahorro 2027",
+  "palabra_reto": "DADO",
+  "ganchos": [
+   "Mil doscientos setenta y ocho euros. Con un dado. (5,5,4,5)",
+   "Cada día tiras un dado y guardas lo que sale. (4,4,3,4)",
+   "El azar no te deja ahorrar menos de mil doscientos. (3,4,4,3)"
+  ],
+  "gancho": "Mil doscientos setenta y ocho euros. Con un dado.",
+  "bucle": "Escena 2 promete la plantilla; se paga en la escena 8 con la tabla y el dado virtual. 'Lo curioso' de la escena 6 abre otra pregunta (¿y si me sale mal?) que se cierra con el 99 %.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado: 1.278 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Nombre + plantilla"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La regla con el dado"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "3,50 € de media"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "1.278 €"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Lo curioso: casi nunca menos de 1.200 (punch)"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "A la mitad, 639 €"
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Comenta DADO"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (la media): se compensa con los 6 dados que aparecen uno a uno y el rodillo.",
+  "re_ganchos": [
+   "~4 s: 'Al final, la plantilla'",
+   "~9 s: 'sale un seis, seis euros'",
+   "~16 s: 'Y lo curioso'",
+   "~19 s: '¿Te parece mucho?'"
+  ],
+  "recompensa": "La media del dado, el total del año, por qué el azar casi no cambia el resultado, la versión a la mitad y la plantilla con dado.",
+  "cta": "Comenta DADO y te llega la plantilla gratis (respuesta automática). Caption: guardar y seguir.",
+  "skills": "estilo v3-A (app, calculadora, campana, interruptor), gsap (wheel, punch, stamp, type, TL), iconos Lucide, tabla_reto.py. Sin 3D (v3-A sin giros 3D; el dado gira en 2D).",
+  "visual": "estilo v3-A: dado de interfaz + campana de probabilidad, familia nueva",
+  "claridad": "Una regla (lo que sale), cifras dichas cuando se ven; el año solo en pantalla.",
+  "fuentes": [
+   "Cálculo propio con Python: media 3,5 × 365 = 1.277,50 €; distribución exacta de la suma de 365 dados: P(< 1.200) = 0,8 %, P(1.200-1.360) = 98,6 %; mitad ≈ 639 €"
+  ],
+  "experimentos": [
+   "E6"
+  ],
+  "nota_experimentos": "Reto: grupo de control de los experimentos que no se aplican a retos. Prueba de franja: Pol quiere probar retos a las 13:30.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Resultado primero",
+    "clave": "1.278 €",
+    "visual": "app con cifra dorada + dado que rueda y cae en 6 = 6 €",
+    "texto_pantalla": "RETOS DE AHORRO 2027 · N.º 14 / 1.278 € / de media en 2027, solo tirando un dado / 6 = 6 €",
+    "cambios": [
+     "0 s ventana",
+     "0,1-1,0 s dado rodando",
+     "1,1 s 6 €",
+     "1,6 s late"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Nombre y promesa",
+    "clave": "plantilla gratis",
+    "visual": "dado + RETO DEL DADO + sello",
+    "texto_pantalla": "RETO DEL DADO / AL FINAL: PLANTILLA GRATIS / CON UN DADO EN EL MÓVIL",
+    "cambios": [
+     "0 s dado y título",
+     "1,7 s sello",
+     "2,9 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "La regla con ejemplos",
+    "clave": "lo que sale",
+    "visual": "3 dados que aparecen + filas 1 € y 6 €",
+    "texto_pantalla": "LA REGLA: LO QUE SALE / sale un 1 · 1 € / sale un 6 · 6 €",
+    "cambios": [
+     "0 s chip",
+     "0,6 s ventana",
+     "0,9-1,5 s dados",
+     "3,0 s fila 1",
+     "4,0 s fila 2",
+     "4,6 s pie"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "La media",
+    "clave": "3,50 €",
+    "visual": "6 caras + suma escrita + rodillo",
+    "texto_pantalla": "LA MEDIA DE UN DADO / (1+…+6) ÷ 6 = 3,50 €",
+    "cambios": [
+     "0,1-0,85 s caras",
+     "0,9 s se escribe",
+     "1,4 s rodillo",
+     "2,0 s pie"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "El año",
+    "clave": "1.278 €",
+    "visual": "rodillo + barra",
+    "texto_pantalla": "365 DÍAS × 3,50 € / 1.278 €",
+    "cambios": [
+     "0,3 s rodillo",
+     "0,4 s barra",
+     "1,4 s pie"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Giro de curiosidad",
+    "clave": "casi nunca menos de 1.200",
+    "visual": "campana de 365 dados con la franja dorada",
+    "texto_pantalla": "Lo curioso / 99 DE CADA 100 AÑOS / más de 1.200 €",
+    "cambios": [
+     "0 s título",
+     "0,3-1,0 s barras",
+     "1,6 s sello",
+     "2,2 s punch"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Versión fácil",
+    "clave": "639 €",
+    "visual": "interruptor + fila 6 → 3 € + rodillo",
+    "texto_pantalla": "¿Mucho? / A la mitad / 639 €",
+    "cambios": [
+     "0,8 s interruptor",
+     "1,0 s fila",
+     "2,2 s rodillo",
+     "3,0 s sello"
+    ]
+   },
+   {
+    "escena": 8,
+    "idea": "Paga la promesa",
+    "clave": "DADO",
+    "visual": "chip + tabla",
+    "texto_pantalla": "COMENTA «DADO» / plantilla gratis con dado incluido",
+    "cambios": [
+     "0 s chip y tabla",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Mil doscientos setenta y ocho euros. Con un dado.",
+   "texto": "1.278 euros. Con un dado.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 14</div><div data-win=\"dado_2027.app\" id=\"w1\"><div class=\"v3big\" style=\"font-size:200px;text-align:center;white-space:nowrap\">1.278 €</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:4px 0 26px\">de media en 2027, solo tirando un dado</div><div id=\"eq1\" style=\"display:flex;gap:18px;justify-content:center;align-items:center\"><div id=\"d1\" style=\"width:130px;height:130px;border-radius:26px;background:#F5F5F2;box-shadow:inset 0 -6px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;flex:none\"><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div style=\"font:900 60px Inter;color:#8A8A85\">=</div><div style=\"min-width:150px;padding:0 22px;height:130px;border-radius:24px;display:grid;place-items:center;font:900 64px Inter;background:#F4C542;color:#0A0A0A\">6 €</div></div><div style=\"font:700 30px Inter;color:#8A8A85;text-align:center;margin-top:20px\">lo que sale = lo que guardas hoy</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#d1\",{rotation:-540,x:-260,duration:.9,ease:\"power3.out\"},0.1);tl.from(\"#eq1>div:nth-child(2)\",{opacity:0,duration:.2},0.9);tl.from(\"#eq1>div:last-child\",{scale:.6,opacity:0,duration:.3,ease:\"back.out(2)\"},1.1);tl.to(\"#eq1>div:last-child\",{scale:1.15,yoyo:true,repeat:1,duration:.2},1.6);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Es el reto del dado. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del dado. Al final, la plantilla gratis para hacerlo.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><div data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\" style=\"width:190px;height:190px;border-radius:38px;background:#F5F5F2;box-shadow:inset 0 -9px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:24px;flex:none\"><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px;text-align:center;line-height:1\">RETO DEL<br>DADO</div><div class=\"v3c\" data-in=\"1.7\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.9\" data-a=\"left\">CON UN DADO EN EL MÓVIL</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La regla: cada día tiras un dado y guardas lo que sale. Sale un uno, un euro. Sale un seis, seis euros.",
+   "texto": "La regla: cada día tiras un dado y guardas lo que sale. Sale un 1, 1 euro. Sale un 6, 6 euros.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA: LO QUE SALE</div><div data-win=\"hoy\" data-in=\"0.6\" data-a=\"up\"><div style=\"display:flex;gap:20px;justify-content:center;margin-bottom:22px\"><div data-in=\"0.9\" data-a=\"pop\" style=\"width:120px;height:120px;border-radius:24px;background:#F5F5F2;box-shadow:inset 0 -6px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:15px;flex:none\"><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div data-in=\"1.2\" data-a=\"pop\" style=\"width:120px;height:120px;border-radius:24px;background:#F5F5F2;box-shadow:inset 0 -6px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:15px;flex:none\"><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div data-in=\"1.5\" data-a=\"pop\" style=\"width:120px;height:120px;border-radius:24px;background:#F5F5F2;box-shadow:inset 0 -6px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:15px;flex:none\"><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:20px;height:20px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div></div><div class=\"v3row\" data-in=\"3.0\" data-a=\"left\"><span>sale un 1</span><b>1 €</b></div><div class=\"v3row\" data-in=\"4.0\" data-a=\"left\"><span>sale un 6</span><b>6 €</b></div></div><div class=\"dark\" data-in=\"4.6\" data-a=\"up\">cada día, una tirada</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Un dado de 6 caras: de 1 € a 6 € al día.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "De media, tres euros y medio al día.",
+   "texto": "De media, 3,50 euros al día.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">LA MEDIA DE UN DADO</div><div data-win=\"calculadora\"><div style=\"display:flex;gap:12px;justify-content:center;margin-bottom:24px\"><div data-in=\"0.10\" data-a=\"pop\" style=\"width:96px;height:96px;border-radius:19px;background:#F5F5F2;box-shadow:inset 0 -4px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;flex:none\"><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i></div><div data-in=\"0.25\" data-a=\"pop\" style=\"width:96px;height:96px;border-radius:19px;background:#F5F5F2;box-shadow:inset 0 -4px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;flex:none\"><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div data-in=\"0.40\" data-a=\"pop\" style=\"width:96px;height:96px;border-radius:19px;background:#F5F5F2;box-shadow:inset 0 -4px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;flex:none\"><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div data-in=\"0.55\" data-a=\"pop\" style=\"width:96px;height:96px;border-radius:19px;background:#F5F5F2;box-shadow:inset 0 -4px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;flex:none\"><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div data-in=\"0.70\" data-a=\"pop\" style=\"width:96px;height:96px;border-radius:19px;background:#F5F5F2;box-shadow:inset 0 -4px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;flex:none\"><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div data-in=\"0.85\" data-a=\"pop\" style=\"width:96px;height:96px;border-radius:19px;background:#F5F5F2;box-shadow:inset 0 -4px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;flex:none\"><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:16px;height:16px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div></div><div class=\"v3mono\" style=\"font-size:46px;color:#CFCFCA;text-align:center\" data-in=\"0.9\" data-a=\"type\" data-sfx=\"type\">(1+2+3+4+5+6) ÷ 6 =</div><div class=\"v3big\" style=\"font-size:200px;text-align:center\" data-in=\"1.4\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"3.5\" data-dec=\"2\" data-suf=\" €\"></div></div><div class=\"dark\" data-in=\"2.0\" data-a=\"up\">al día, de media</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">21 ÷ 6 = 3,50 € (cálculo propio).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "En un año, unos mil doscientos setenta y ocho.",
+   "texto": "En un año, unos 1.278.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">365 DÍAS × 3,50 €</div><div data-win=\"ahorro_2027\"><div class=\"v3big\" style=\"font-size:220px;text-align:center;white-space:nowrap\" data-in=\"0.3\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"1278\" data-suf=\" €\"></div><div class=\"v3bar\" data-in=\"0.4\" data-a=\"fade\"><i id=\"b5\" style=\"width:100%\"></i></div></div><div class=\"dark\" data-in=\"1.4\" data-a=\"up\">el 31 de diciembre</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">3,50 € × 365 = 1.277,50 € (cálculo propio).</div><script>{const tl=TL(4);tl.from(\"#b5\",{width:\"0%\",duration:1.0,ease:\"power2.out\"},0.4);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Y lo curioso: casi nunca baja de mil doscientos.",
+   "texto": "Y lo curioso: casi nunca baja de 1.200.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:80px\">Lo curioso:</div><div data-win=\"si repites el año\"><div id=\"camp\" style=\"display:flex;align-items:flex-end;gap:5px;height:270px\"><i style=\"display:block;flex:1;height:4px;border-radius:6px 6px 0 0;background:#3A3A37\"></i><i style=\"display:block;flex:1;height:4px;border-radius:6px 6px 0 0;background:#3A3A37\"></i><i style=\"display:block;flex:1;height:10px;border-radius:6px 6px 0 0;background:#3A3A37\"></i><i style=\"display:block;flex:1;height:21px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:41px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:70px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:110px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:157px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:204px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:241px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:260px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:255px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:228px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:185px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:138px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:93px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:57px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:32px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:16px;border-radius:6px 6px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:7px;border-radius:6px 6px 0 0;background:#3A3A37\"></i><i style=\"display:block;flex:1;height:4px;border-radius:6px 6px 0 0;background:#3A3A37\"></i><i style=\"display:block;flex:1;height:4px;border-radius:6px 6px 0 0;background:#3A3A37\"></i></div><div style=\"display:flex;justify-content:space-between;font:700 28px Inter;color:#8A8A85;margin-top:10px\"><span>1.170 €</span><span style=\"color:#F4C542\">1.200 € — 1.360 €</span><span>1.390 €</span></div></div><div class=\"v3chip\" data-in=\"1.6\" data-a=\"stamp\" data-sfx=\"pop\">99 DE CADA 100 AÑOS</div><div class=\"v3big\" data-in=\"2.2\" data-a=\"punch\" style=\"font-size:96px;text-align:center\">más de 1.200 €</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Probabilidad exacta de la suma de 365 dados: 99,2 % por encima de 1.200 € (cálculo propio).</div><script>{const tl=TL(5);tl.from(\"#camp>i\",{scaleY:0,transformOrigin:\"bottom\",duration:.5,stagger:.03,ease:\"power2.out\"},0.3);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son unos seiscientos treinta y nueve.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son unos 639.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Mucho?</div><div data-win=\"modo del reto\"><div class=\"tg\"><span id=\"m1\" class=\"on\">Completo</span><span id=\"m2\">A la mitad</span></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>Sale un 6</span><b>3 €</b></div><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"2.2\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"639\" data-suf=\" €\"></div></div><div class=\"v3chip\" data-in=\"3.0\" data-a=\"stamp\" data-sfx=\"pop\">¿COMPLETO O A LA MITAD?</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">1.277,50 € ÷ 2 ≈ 639 € (cálculo propio).</div><script>{const tl=TL(6);tl.set(\"#m1\",{className:\"\"},0.8);tl.set(\"#m2\",{className:\"on\"},0.8);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Comenta dado y te llega la plantilla gratis.",
+   "texto": "Comenta DADO y te llega la plantilla gratis.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «DADO»</div><img src=\"assets/tabla.png\" data-in=\"0\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">plantilla gratis<br>con dado incluido</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut"
+  }
+ ]
+}
