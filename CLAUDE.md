@@ -78,7 +78,14 @@ Lo esencial está resumido abajo; si dudas, léelo.
   con **plantilla doble en tema claro**: página interactiva en `docs/plantillas/<reto>.html` (copia la estructura de
   `calendario.html`: progreso guardado, copia en el enlace, aviso de navegador de Instagram) + imagen para imprimir con
   `tools/tabla_reto.py docs/retos/<reto>.json`; en `respuestas/claves.json`, `web` y `recurso`. Ver `docs/retos.md`.
-- **UN REGALO EN CADA REEL (14-12-2026, petición de Pol; `docs/regalos.md`)**: el calendario (csf-94) prometió una plantilla
+- **LA FÓRMULA DEL CALENDARIO (17-12-2026, Pol; `docs/formula-calendario.md`) MANDA en todos los retos y se adapta al
+  resto**: csf-94 retuvo al 50 % hasta los 6-7 s (59 % visto) y csf-104, con la misma estructura, lo perdió a los 3 s.
+  Escena 1: cifra grande en dorado sobre tarjeta negra + el objeto que explica la regla, y la palabra de curiosidad en
+  ≤ 18 sílabas (~2,5 s), sin el año en la voz; nunca pantalla vacía (`storyboard.py` antes y `tools/huecos.py` después).
+  Objetivo: retener a la mayoría 1/3-1/2 del vídeo.
+- **REGALOS SOLO SI VALEN LA PENA (17-12-2026, Pol)**: elaborados y muy útiles (herramienta que calcula su caso,
+  plantilla que guarda el progreso); si un Reel del día no tiene un regalo así, va sin regalo. `docs/regalos.md`.
+- **UN REGALO (útil) EN LOS REELS (14-12-2026, petición de Pol; `docs/regalos.md`)**: el calendario (csf-94) prometió una plantilla
   y pasó de 200 comentarios y 10.000 visualizaciones. Todos los Reels, no solo los retos, prometen al principio (escena 1-2,
   texto y voz) un regalo útil del tema (calculadora interactiva, checklist, plantilla) y lo pagan en el cierre: "Comenta
   PALABRA y te lo envío gratis". Palabra única por Reel en `respuestas/claves.json` (`palabra`, `regalo`, `web`/`recurso`,

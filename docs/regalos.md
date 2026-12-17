@@ -5,6 +5,14 @@ visualizaciones. La promesa hace que la gente se quede hasta el final (retenció
 Instagram lo reparte más. Desde hoy, **todos los Reels** (no solo los retos) llevan un regalo útil que se pide
 comentando una palabra.
 
+## Regla n.º 0 (17-12-2026, Pol): solo regalos que valgan la pena
+"Si fem regals que no serveixen per res, la gent al final no comentarà." Cada regalo tiene que ser **elaborado y muy
+útil**: algo que la persona usaría de verdad y guardaría (una herramienta interactiva que calcula SU caso, una plantilla
+que se rellena y guarda el progreso, una guía de 1 página con números concretos). Prueba: ¿lo pagaría alguien 2-3 €?
+¿Lo usaría más de una vez? Si la respuesta es no, **ese Reel va sin regalo** (CTA de envío o de seguir la cuenta) y no
+se gasta tiempo en hacerlo. Nunca regalos de relleno (un PDF que repite el vídeo, una lista genérica).
+Los retos siempre llevan plantilla doble (interactiva + imprimir), como el calendario (`docs/formula-calendario.md`).
+
 ## Reglas
 1. **Regalo real y útil**, ligado al tema del Reel, que funcione en el móvil. Mejor una herramienta interactiva
    (`docs/plantillas/<nombre>.html`, tema claro, misma estructura que `calendario.html`) que un PDF. Cifras calculadas
