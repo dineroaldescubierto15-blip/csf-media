@@ -1,0 +1,88 @@
+{
+ "id": "reto-fecha-2027",
+ "titulo": "Reto de la fecha:",
+ "total": "8.120 €",
+ "sub": "Cada día guardas el día más el mes: el 1 de enero, 2 €; el 17 de mayo, 22 €; el 31 de diciembre, 43 €. Marca cada mes al completarlo.",
+ "modo": "filas",
+ "cabecera": [
+  "Mes",
+  "Este mes",
+  "Acumulado"
+ ],
+ "filas": [
+  [
+   1,
+   "enero: del 2 € al 32 €",
+   "527 €",
+   "527 €"
+  ],
+  [
+   2,
+   "febrero: del 3 € al 30 €",
+   "462 €",
+   "989 €"
+  ],
+  [
+   3,
+   "marzo: del 4 € al 34 €",
+   "589 €",
+   "1.578 €"
+  ],
+  [
+   4,
+   "abril: del 5 € al 34 €",
+   "585 €",
+   "2.163 €"
+  ],
+  [
+   5,
+   "mayo: del 6 € al 36 €",
+   "651 €",
+   "2.814 €"
+  ],
+  [
+   6,
+   "junio: del 7 € al 36 €",
+   "645 €",
+   "3.459 €"
+  ],
+  [
+   7,
+   "julio: del 8 € al 38 €",
+   "713 €",
+   "4.172 €"
+  ],
+  [
+   8,
+   "agosto: del 9 € al 39 €",
+   "744 €",
+   "4.916 €"
+  ],
+  [
+   9,
+   "septiembre: del 10 € al 39 €",
+   "735 €",
+   "5.651 €"
+  ],
+  [
+   10,
+   "octubre: del 11 € al 41 €",
+   "806 €",
+   "6.457 €"
+  ],
+  [
+   11,
+   "noviembre: del 12 € al 41 €",
+   "795 €",
+   "7.252 €"
+  ],
+  [
+   12,
+   "diciembre: del 13 € al 43 €",
+   "868 €",
+   "8.120 €"
+  ]
+ ],
+ "truco": "¿Mucho? Hazlo <b>a la mitad</b>: 4.060 € en 2027. Truco: mira la fecha del móvil y aparta la suma <b>cada noche</b>.",
+ "anyo": 2027
+}
