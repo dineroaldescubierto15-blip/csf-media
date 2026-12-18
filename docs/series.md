@@ -68,3 +68,4 @@ Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del d
 ## Registro de episodios
 | Serie | N.º | Reel | Tema |
 |---|---|---|---|
+| Errores con el dinero | 1 | csf-113 | La comisión del 1 % de un fondo: ≈ 32.000 € en 30 años (versión corta, E1+E4) |

@@ -1,0 +1,181 @@
+{
+ "slug": "csf-113_reel-error-comision-fondo-32000",
+ "music_seed": 113,
+ "estilo": "v3a",
+ "pasos": [
+  "La línea",
+  "La cuenta",
+  "El arreglo"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Errores con el dinero N.º 1 (versión corta, E4)",
+  "serie": "Errores con el dinero",
+  "episodio": 1,
+  "idea": "Un 1 % de comisión anual parece poco, pero con 200 €/mes durante 30 años (ejemplo al 6 %) pasa de 194.903 € a 163.075 €: casi 32.000 € menos. Arreglo: comparar los gastos corrientes antes de elegir fondo.",
+  "idea_banco": "I08 (Les comissions: l’1 % que es menja 30 anys)",
+  "por_que_se_comparte": "Aviso que te señala si inviertes o vas a empezar; cifra que sorprende para un 1 %; CTA de envío a quien invierte.",
+  "palabra_clave": "Comisiones de fondos",
+  "ganchos": [
+   "Nunca elijas un fondo sin mirar esta línea. (5,3,4 = 12)",
+   "Un 1 % que te quita 32.000 €. (4,5,4 = 13, con cifra: no vale para E1)",
+   "El error que cuesta casi 32.000 € a quien invierte. (3,5,4 = 12, con cifra: no vale para E1)"
+  ],
+  "gancho": "Nunca elijas un fondo sin mirar esta línea.",
+  "bucle": "'Esta línea' queda tapada (¿?) en la escena 1 y se paga en la 2; la cifra de lo que cuesta se paga en la 5.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Aviso + línea tapada"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Es la comisión: 1 %"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "195.000 € sin comisión"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "163.000 € con 1 %"
+   },
+   {
+    "escena": 5,
+    "nivel": "cierre",
+    "que": "−31.827 € + arreglo + envío"
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (los datos del ejemplo): filas que entran al ritmo de la voz y rodillo.",
+  "re_ganchos": [
+   "~3 s: 'La comisión'",
+   "~6 s: 'Doscientos al mes…'",
+   "~11 s: 'Con un uno por ciento…'"
+  ],
+  "recompensa": "Cuánto se come un 1 % en 30 años y el arreglo: comparar los gastos corrientes.",
+  "cta": "Envíaselo a quien invierte. Sin regalo (versión corta; docs/regalos.md regla 0).",
+  "skills": "estilo v3-A (ficha, filas, rodillos), gsap (TL, wheel, slam, punch), iconos Lucide.",
+  "visual": "estilo v3-A: ficha de fondo con línea marcada + rodillos (familia: documentos/fichas)",
+  "claridad": "Rentabilidad del 6 % solo como ejemplo, dicho en pantalla; sin recomendar productos.",
+  "fuentes": [
+   "Cálculo propio con Python: 200 €/mes, 360 meses, interés compuesto mensual equivalente: 6 % → 194.903 €; 5 % → 163.075 €; diferencia 31.827 €; aportado 72.000 €"
+  ],
+  "experimentos": [
+   "E1",
+   "E4",
+   "E6"
+  ],
+  "nota_experimentos": "E1: gancho de aviso sin cifra en la voz ('Nunca…'). E4: versión corta (~50 palabras). Control de E2, E5 y E7.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Aviso: hay una línea en la ficha del fondo que decide mucho",
+    "clave": "línea",
+    "visual": "Ficha del fondo con la fila 'Comisión anual ¿?' marcada en dorado que late",
+    "texto_pantalla": "ERRORES CON EL DINERO · N.º 1 · ↑ esta línea"
+   },
+   {
+    "escena": 2,
+    "idea": "Es la comisión: 1 % parece poco",
+    "clave": "1",
+    "visual": "1 % enorme con golpe + '¿parece poco?'",
+    "texto_pantalla": "LA COMISIÓN · 1 %"
+   },
+   {
+    "escena": 3,
+    "idea": "Sin comisión: 195.000",
+    "clave": "195.000",
+    "visual": "Filas 200 €/mes, 30 años, 6 % + rodillo 194.903 €",
+    "texto_pantalla": "SIN COMISIÓN · ≈ 195.000 €"
+   },
+   {
+    "escena": 4,
+    "idea": "Con 1 %: 163.000",
+    "clave": "163.000",
+    "visual": "Fila 6 % − 1 % = 5 % + rodillo 163.075 €",
+    "texto_pantalla": "≈ 163.000 €"
+   },
+   {
+    "escena": 5,
+    "idea": "La diferencia + arreglo + envío",
+    "clave": "32.000",
+    "visual": "−31.827 € con golpe, tarjeta ARREGLO, chip de envío",
+    "texto_pantalla": "≈ −32.000 € · ARREGLO"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Nunca elijas un fondo sin mirar esta línea.",
+   "texto": "Nunca elijas un fondo sin mirar esta línea.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">ERRORES CON EL DINERO · N.º 1</div><div data-win=\"ficha_del_fondo.pdf\" id=\"w1\"><div class=\"v3row\"><span>Tipo</span><b>indexado / gestionado</b></div><div class=\"v3row\"><span>Riesgo</span><b>4 de 7</b></div><div id=\"cl\" style=\"margin-top:14px;border:4px solid #F4C542;border-radius:20px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center\"><span style=\"font:800 46px Inter;color:#F5F5F2\">Comisión anual</span><b class=\"v3big\" style=\"font-size:90px\">¿?</b></div></div><div id=\"ar1\" class=\"dark\" style=\"font-size:64px\">↑ esta línea</div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#cl\",{x:-80,duration:.5,ease:\"power3.out\"},0.3);tl.from(\"#ar1\",{y:40,duration:.4},0.6);tl.to(\"#cl\",{scale:1.06,yoyo:true,repeat:3,duration:.25},1.2);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La comisión. Un uno por ciento parece poco.",
+   "texto": "La comisión. Un 1 % parece poco.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:28px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA COMISIÓN</div><div data-win=\"comision\"><div class=\"v3big\" style=\"font-size:240px;text-align:center\" data-in=\"0.8\" data-a=\"slam\">1 %</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center\" data-in=\"1.4\" data-a=\"fade\">al año, cada año</div></div><div class=\"dark\" data-in=\"1.9\" data-a=\"up\">¿parece poco?</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Doscientos al mes, treinta años, al seis por ciento: unos ciento noventa y cinco mil.",
+   "texto": "200 al mes, 30 años, al 6 %: unos 195.000.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:24px;margin-top:60px\"><div class=\"v3chip w\" data-in=\"0\" data-a=\"left\">SIN COMISIÓN</div><div data-win=\"sin_comision\"><div class=\"v3row\" data-in=\"0\" data-a=\"left\"><span>Aportas</span><b>200 €/mes</b></div><div class=\"v3row\" data-in=\"0.9\" data-a=\"left\"><span>Durante</span><b>30 años</b></div><div class=\"v3row\" data-in=\"1.7\" data-a=\"left\"><span>Rentabilidad (ejemplo)</span><b>6 %</b></div><div class=\"v3big\" style=\"font-size:128px;text-align:center;white-space:nowrap;margin-top:10px\" data-in=\"2.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"195000\" data-pre=\"≈ \" data-suf=\" €\"></div></div><div class=\"dark\" data-in=\"3.8\" data-a=\"up\" style=\"font-size:52px\">de 72.000 € aportados</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo ilustrativo, no es una previsión: 6 % anual supuesto. Exacto: 194.903 €. Aportado: 72.000 €.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Con un uno por ciento de comisión: unos ciento sesenta y tres mil.",
+   "texto": "Con un 1 % de comisión: unos 163.000.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:24px;margin-top:60px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">− 1 % DE COMISIÓN</div><div data-win=\"con_comision\"><div class=\"v3row\" data-in=\"0.6\" data-a=\"left\"><span>Te queda (6 % − 1 %)</span><b>5 %</b></div><div class=\"v3big\" style=\"font-size:128px;text-align:center;white-space:nowrap;margin-top:10px\" data-in=\"1.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"163000\" data-pre=\"≈ \" data-suf=\" €\"></div></div><div class=\"dark\" data-in=\"2.4\" data-a=\"up\">mismo dinero aportado</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cálculo propio: 200 €/mes, 30 años, 5 % anual neto: 163.075 €.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Treinta y dos mil menos. Envíaselo a quien invierte.",
+   "texto": "32.000 menos. Envíaselo a quien invierte.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "success",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px;margin-top:20px\"><div class=\"v3big\" data-in=\"0\" data-a=\"punch\" style=\"font-size:136px;text-align:center;white-space:nowrap\">≈ −32.000 €</div><div class=\"v3c\" data-in=\"0.9\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:20px;padding:24px 32px\"><i data-icon=\"lucide:search-check\" data-size=\"70\" class=\"g\"></i><div style=\"font:800 40px Inter;color:#F5F5F2\">ARREGLO: compara los<br><span style=\"color:#F4C542\">gastos corrientes</span> antes</div></div><div class=\"v3chip w\" data-in=\"1.6\" data-a=\"left\">ENVÍASELO A QUIEN INVIERTE</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">194.903 € − 163.075 € = 31.827 € (cálculo propio). Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut"
+  }
+ ]
+}
