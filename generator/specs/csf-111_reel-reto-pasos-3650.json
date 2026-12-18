@@ -1,0 +1,221 @@
+{
+ "slug": "csf-111_reel-reto-pasos-3650",
+ "music_seed": 111,
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "Un mes",
+  "2027"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Reto de ahorro (serie Retos de ahorro 2027, N.º 15), fórmula del calendario (docs/formula-calendario.md)",
+  "idea": "Cada 1.000 pasos que marca el móvil, guardas 1 €. Con 10.000 pasos al día, 10 € al día: 310 € en un mes de 31 días y 3.650 € en 2027. A la mitad, 1.825 €.",
+  "por_que_se_comparte": "Regla de una frase con un objeto que lleva todo el mundo (el contador de pasos del móvil), doble beneficio (caminar y ahorrar), cifra redonda en la portada, versión fácil y plantilla interactiva que suma los pasos de cada día.",
+  "palabra_clave": "Reto de ahorro 2027",
+  "palabra_reto": "PASOS",
+  "ganchos": [
+   "Tres mil seiscientos cincuenta euros. Solo caminando. (5,5,4 = 14)",
+   "Cada mil pasos, un euro a la hucha. (3,4,4 = 11)",
+   "Tu móvil cuenta tus pasos. También puede contar tu ahorro. (3,3,4 = 10)"
+  ],
+  "gancho": "Tres mil seiscientos cincuenta euros. Solo caminando.",
+  "bucle": "Escena 2 promete la plantilla y se paga en la 7 con la tabla; 'solo caminando' abre el ¿cómo? que se cierra con la regla en la escena 3.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado: 3.650 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Nombre + plantilla"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La regla y 2 ejemplos"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Un mes: 310 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "3.650 € (golpe)"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "A la mitad: 1.825 €"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Comenta PASOS"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (un mes): se compensa con los 31 días que se llenan uno a uno y el rodillo.",
+  "re_ganchos": [
+   "~4 s: 'Al final, la plantilla'",
+   "~9 s: 'Cuatro mil pasos, cuatro euros'",
+   "~17 s: 'Doce meses…'",
+   "~21 s: '¿Te parece mucho?'"
+  ],
+  "recompensa": "La regla, el total del mes y del año, la versión a la mitad y la plantilla que suma los pasos.",
+  "cta": "Comenta PASOS y te llega la plantilla gratis (respuesta automática). Caption: guardar y seguir.",
+  "skills": "estilo v3-A (app de pasos, calendario, barras, interruptor), gsap (wheel, punch, stamp, TL), iconos Lucide (footprints), tabla_reto.py. Sin 3D (v3-A sin giros 3D).",
+  "visual": "estilo v3-A: app de pasos con anillo + calendario que se llena (familia nueva: podómetro)",
+  "claridad": "Una regla (1.000 pasos = 1 €), cifras dichas cuando se ven; el año solo en pantalla en la escena 1.",
+  "fuentes": [
+   "Cálculo propio con Python: 10 € × 365 días de 2027 = 3.650 €; enero (31 días) = 310 €; a la mitad, 1.825 €"
+  ],
+  "experimentos": [
+   "E6"
+  ],
+  "nota_experimentos": "Reto: grupo de control de E1, E2, E4, E5 y E7 (que no se aplican a retos).",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Resultado primero: 3.650 € solo caminando",
+    "clave": "3.650",
+    "visual": "App de pasos: cifra dorada, anillo de pasos que se llena, 10.000 pasos = 10 €",
+    "texto_pantalla": "3.650 € · en 2027, solo caminando"
+   },
+   {
+    "escena": 2,
+    "idea": "Nombre del reto + promesa de la plantilla",
+    "clave": "PLANTILLA",
+    "visual": "Icono de huellas, RETO DE LOS PASOS, sello AL FINAL: PLANTILLA GRATIS",
+    "texto_pantalla": "RETO DE LOS PASOS · AL FINAL: PLANTILLA GRATIS"
+   },
+   {
+    "escena": 3,
+    "idea": "La regla en una frase + 2 ejemplos",
+    "clave": "1.000",
+    "visual": "Ventana salud: 1.000 = 1 €, filas 4.000 → 4 €, 12.000 → 12 €",
+    "texto_pantalla": "1.000 = 1 € · 4.000 pasos 4 € · 12.000 pasos 12 €"
+   },
+   {
+    "escena": 4,
+    "idea": "Escalón intermedio: un mes",
+    "clave": "310",
+    "visual": "Calendario de enero que se llena + rodillo 310 €",
+    "texto_pantalla": "10.000 PASOS AL DÍA = 10 € · 310 €"
+   },
+   {
+    "escena": 5,
+    "idea": "Paga la cifra del gancho",
+    "clave": "3.650",
+    "visual": "12 barras de meses que crecen + rodillo 3.650 € + golpe EL 31 DE DICIEMBRE",
+    "texto_pantalla": "12 MESES · 2027 · 3.650 €"
+   },
+   {
+    "escena": 6,
+    "idea": "Versión fácil a la mitad",
+    "clave": "1.825",
+    "visual": "Interruptor Completo / A la mitad, fila 0,50 €, rodillo 1.825 €",
+    "texto_pantalla": "¿Mucho? · 1.825 €"
+   },
+   {
+    "escena": 7,
+    "idea": "Paga la promesa: comenta PASOS",
+    "clave": "PASOS",
+    "visual": "Chip COMENTA «PASOS» + tabla en miniatura",
+    "texto_pantalla": "COMENTA «PASOS» · plantilla gratis"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Tres mil seiscientos cincuenta euros. Solo caminando.",
+   "texto": "3.650 euros. Solo caminando.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 15</div><div data-win=\"pasos_2027.app\" id=\"w1\"><div class=\"v3big\" style=\"font-size:200px;text-align:center;white-space:nowrap\">3.650 €</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:4px 0 26px\">en 2027, solo caminando</div><div id=\"eq1\" style=\"display:flex;gap:22px;justify-content:center;align-items:center\"><svg width=\"150\" height=\"150\" viewBox=\"0 0 150 150\" style=\"flex:none\"><circle cx=\"75\" cy=\"75\" r=\"62\" fill=\"none\" stroke=\"#3A3A37\" stroke-width=\"14\"/><circle id=\"rg1\" cx=\"75\" cy=\"75\" r=\"62\" fill=\"none\" stroke=\"#F4C542\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-dasharray=\"390\" stroke-dashoffset=\"0\" transform=\"rotate(-90 75 75)\"/></svg><div style=\"font:900 50px Inter;color:#F5F5F2;line-height:1.05\">10.000<br><span style=\"font:700 30px Inter;color:#8A8A85\">pasos hoy</span></div><div style=\"font:900 60px Inter;color:#8A8A85\">=</div><div id=\"p1\" style=\"padding:0 22px;height:120px;border-radius:24px;display:grid;place-items:center;font:900 64px Inter;background:#F4C542;color:#0A0A0A\">10 €</div></div><div style=\"font:700 30px Inter;color:#8A8A85;text-align:center;margin-top:20px\">cada 1.000 pasos = 1 € a la hucha</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#rg1\",{attr:{\"stroke-dashoffset\":390},duration:1.1,ease:\"power2.out\"},0.1);tl.from(\"#eq1>div:nth-child(2)\",{x:-40,duration:.4},0.3);tl.from(\"#eq1>div:nth-child(3)\",{opacity:0,duration:.2},0.8);tl.from(\"#p1\",{scale:.6,opacity:0,duration:.3,ease:\"back.out(2)\"},1.0);tl.to(\"#p1\",{scale:1.15,yoyo:true,repeat:1,duration:.2},1.6);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Es el reto de los pasos. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto de los pasos. Al final, la plantilla gratis para hacerlo.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><div class=\"v3c\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\" style=\"padding:34px\"><i data-icon=\"lucide:footprints\" data-size=\"150\" class=\"g\"></i></div><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px;text-align:center;line-height:1\">RETO DE<br>LOS PASOS</div><div class=\"v3c\" data-in=\"1.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.9\" data-a=\"left\">CON EL CONTADOR DEL MÓVIL</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La regla: cada mil pasos que marca tu móvil, guardas un euro. Cuatro mil pasos, cuatro euros. Doce mil, doce euros.",
+   "texto": "La regla: cada 1.000 pasos que marca tu móvil, guardas 1 euro. 4.000 pasos, 4 euros. 12.000, 12 euros.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA</div><div data-win=\"salud · pasos\" data-in=\"0.5\" data-a=\"up\"><div style=\"display:flex;align-items:center;gap:24px;justify-content:center;margin-bottom:24px\"><i data-icon=\"lucide:footprints\" data-size=\"90\" class=\"g\" data-in=\"0.9\" data-a=\"pop\"></i><div class=\"v3big\" data-in=\"1.3\" data-a=\"pop\" style=\"font-size:96px;white-space:nowrap\">1.000 = 1 €</div></div><div data-in=\"2.3\" data-a=\"up\" style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin-bottom:18px\">guardas 1 € a la hucha</div><div class=\"v3row\" data-in=\"3.3\" data-a=\"left\"><span>4.000 pasos</span><b>4 €</b></div><div class=\"v3row\" data-in=\"4.8\" data-a=\"left\"><span>12.000 pasos</span><b>12 €</b></div></div><div class=\"dark\" data-in=\"5.5\" data-a=\"up\">lo que marque el móvil</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cada 1.000 pasos completos, 1 €.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Con diez mil pasos al día, un mes son trescientos diez euros.",
+   "texto": "Con 10.000 pasos al día, un mes son 310 euros.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:90px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">10.000 PASOS AL DÍA = 10 €</div><div data-win=\"enero_2027\"><div id=\"cal4\" style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:20px\"><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i><i style=\"display:block;height:40px;border-radius:8px;background:#F4C542\"></i></div><div class=\"v3big\" style=\"font-size:200px;text-align:center;white-space:nowrap\" data-in=\"1.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"310\" data-suf=\" €\"></div></div><div class=\"dark\" data-in=\"2.3\" data-a=\"up\">en un mes de 31 días</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">10 € × 31 días = 310 € (cálculo propio).</div><script>{const tl=TL(3);tl.from(\"#cal4>i\",{scale:0,opacity:0,duration:.25,stagger:.035,ease:\"back.out(2)\"},0.2);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Doce meses de dos mil veintisiete: tres mil seiscientos cincuenta euros.",
+   "texto": "12 meses de 2027: 3.650 euros.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px;margin-top:90px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">12 MESES · 2027</div><div data-win=\"ahorro_2027\"><div id=\"b5\" style=\"display:flex;align-items:flex-end;gap:10px;height:230px;margin-bottom:10px\"><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:199px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:213px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:213px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:213px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:213px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i></div><div style=\"display:flex;justify-content:space-between;font:700 26px Inter;color:#8A8A85\"><span>ene</span><span>dic</span></div><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap;margin-top:10px\" data-in=\"1.9\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"3650\" data-suf=\" €\"></div></div><div class=\"v3chip\" data-in=\"3.0\" data-a=\"punch\" data-sfx=\"pop\">EL 31 DE DICIEMBRE</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">10 € × 365 días = 3.650 € (cálculo propio).</div><script>{const tl=TL(4);tl.from(\"#b5>i\",{scaleY:0,transformOrigin:\"bottom\",duration:.4,stagger:.08,ease:\"power2.out\"},0.2);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son mil ochocientos veinticinco.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son 1.825.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Mucho?</div><div data-win=\"modo del reto\"><div class=\"tg\"><span id=\"m1\" class=\"on\">Completo</span><span id=\"m2\">A la mitad</span></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>1.000 pasos</span><b>0,50 €</b></div><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"2.2\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"1825\" data-suf=\" €\"></div></div><div class=\"v3chip\" data-in=\"3.2\" data-a=\"stamp\" data-sfx=\"pop\">¿COMPLETO O A LA MITAD?</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">3.650 € ÷ 2 = 1.825 € (cálculo propio).</div><script>{const tl=TL(5);tl.set(\"#m1\",{className:\"\"},0.8);tl.set(\"#m2\",{className:\"on\"},0.8);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Comenta pasos y te llega la plantilla gratis.",
+   "texto": "Comenta PASOS y te llega la plantilla gratis.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «PASOS»</div><img id=\"tb8\" src=\"assets/tabla.png\" data-in=\"0\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">plantilla gratis<br>que suma tus pasos</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(6);tl.to(\"#tb8\",{scale:1.08,duration:3,ease:\"none\"},0.3);}</script>",
+   "trans": "cut"
+  }
+ ]
+}
