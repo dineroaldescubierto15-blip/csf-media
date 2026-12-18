@@ -1,0 +1,218 @@
+{
+ "slug": "csf-112_reel-bce-sube-hipoteca-lucia-700",
+ "music_seed": 112,
+ "estilo": "v3a",
+ "pasos": [
+  "La noticia",
+  "Lucía",
+  "¿Y tú?"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Actualidad en 30 s (con caso en 3.ª persona)",
+  "serie": "Actualidad",
+  "idea": "El BCE sube los tipos al 2,75 % (17-12-2026, tercera subida de 2026). Una hipoteca variable de 150.000 € a 25 años que pasa del 2,5 % al 3,25 % paga 58 € más al mes, casi 700 € al año; la fija no cambia.",
+  "por_que_se_comparte": "Noticia de ayer traducida a euros con un caso cercano; la pregunta fija/variable invita a comentar y a mandárselo a quien tiene hipoteca.",
+  "palabra_clave": "BCE",
+  "ganchos": [
+   "Lucía pagará setecientos euros más al año. (5,5,4 = 14)",
+   "Ayer subió tu hipoteca. Y no la has tocado. (5,3,4 = 12)",
+   "El BCE sube por tercera vez: esto pagas tú. (3,3,4 = 10)"
+  ],
+  "gancho": "Lucía pagará setecientos euros más al año.",
+  "bucle": "El 'por qué' de los 700 € queda abierto en la escena 1 (¿qué pasó ayer?) y se paga en las escenas 5-6 con la cuenta.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "+700 € al año (consecuencia)"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "La noticia: 2,75 %"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Tercera subida (+0,75)"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Caso de Lucía: 150.000 € en variable"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "+58 € al mes"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Casi 700; la fija, 0"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "¿Fija o variable?"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (ficha de la hipoteca): icono, nombre, filas y rodillo de 150.000 € aparecen al ritmo de la voz.",
+  "re_ganchos": [
+   "~3 s: 'Ayer el BCE…'",
+   "~9 s: 'tercera subida'",
+   "~17 s: 'Si su tipo pasa…'",
+   "~24 s: 'Con hipoteca fija…'"
+  ],
+  "recompensa": "Qué ha pasado, cuánto supone en euros en una hipoteca típica y que la fija no cambia.",
+  "cta": "Decisión A/B: 'Comenta: ¿fija o variable?' (E7). Sin regalo: hoy no hay uno que valga la pena (docs/regalos.md, regla 0).",
+  "skills": "estilo v3-A (recibo, titular data-news, filas, rodillos, botones), gsap (TL, wheel, punch), iconos Lucide.",
+  "visual": "estilo v3-A: recibo de hipoteca + titular + filas de tipos (familia: documentos)",
+  "claridad": "Una cifra por escena; el euríbor 'suele' moverse con el BCE (no siempre igual); ejemplo ilustrativo con tipo total 2,5 → 3,25 %.",
+  "fuentes": [
+   "Infobae/EFE, 17-12-2026: depósito 2,75 %, refinanciación 2,90 %, marginal 3,15 %; tercera subida (junio, septiembre, diciembre)",
+   "EcoAvant, 17-12-2026: titular 'El BCE sube los tipos al 2,75% por tercera vez en 2026'",
+   "Cálculo propio: cuota francesa 150.000 € a 25 años: 2,5 % → 672,93 €; 3,25 % → 730,97 €; +58,05 €/mes, 696,59 €/año"
+  ],
+  "experimentos": [
+   "E5",
+   "E7",
+   "E6"
+  ],
+  "nota_experimentos": "E5: abre con caso en 3.ª persona (Lucía). E7: cierre con decisión A/B. Grupo de control de E1 y E4.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Consecuencia primero: +700 € al año para Lucía",
+    "clave": "700",
+    "visual": "Recibo de hipoteca con +700 € y barra que sube; chip ¿QUÉ PASÓ AYER?",
+    "texto_pantalla": "+700 € al año"
+   },
+   {
+    "escena": 2,
+    "idea": "La noticia: el BCE sube al 2,75 %",
+    "clave": "2,75",
+    "visual": "Titular citado (EcoAvant, 17-12-2026) + rodillo 2,75 % + sello +0,25",
+    "texto_pantalla": "2,75 % · +0,25 PUNTOS"
+   },
+   {
+    "escena": 3,
+    "idea": "Tercera subida del año",
+    "clave": "tercera",
+    "visual": "Filas ene 2,00 → dic 2,75 que aparecen con cada mes dicho",
+    "texto_pantalla": "Tercera subida · +0,75 PUNTOS EN 2026"
+   },
+   {
+    "escena": 4,
+    "idea": "Por qué te toca: euríbor + caso de Lucía",
+    "clave": "150.000",
+    "visual": "Chip BCE→euríbor + ficha de la hipoteca: variable, 150.000 €, 25 años",
+    "texto_pantalla": "150.000 € · 25 años"
+   },
+   {
+    "escena": 5,
+    "idea": "La cuenta: +58 € al mes",
+    "clave": "58",
+    "visual": "Filas 673 → 731 €/mes y rodillo +58 €",
+    "texto_pantalla": "+58 € más al mes"
+   },
+   {
+    "escena": 6,
+    "idea": "Al año casi 700; con fija, nada",
+    "clave": "700",
+    "visual": "Rodillo 696 € + candado FIJA: 0 €",
+    "texto_pantalla": "696 € · FIJA: 0 €"
+   },
+   {
+    "escena": 7,
+    "idea": "Decisión A/B en comentarios",
+    "clave": "FIJA",
+    "visual": "Botones FIJA / VARIABLE + chip",
+    "texto_pantalla": "¿Y la tuya? FIJA · VARIABLE"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Lucía pagará setecientos euros más al año.",
+   "texto": "Lucía pagará 700 euros más al año.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">ACTUALIDAD · BCE · 17-12-2026</div><div data-win=\"hipoteca_lucia.pdf\" id=\"w1\"><div style=\"display:flex;align-items:center;gap:22px;margin-bottom:10px\"><i data-icon=\"lucide:house\" data-size=\"80\" class=\"g\"></i><div style=\"font:800 40px Inter;color:#F5F5F2\">Hipoteca variable<br><span style=\"font:700 30px Inter;color:#8A8A85\">recibo de 2027</span></div></div><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap\">+700 €</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center\">al año</div><div class=\"v3bar\" style=\"margin-top:22px\"><i id=\"b1\" style=\"width:86%\"></i></div></div><div id=\"st1\" class=\"v3chip w\" style=\"font-size:40px\">¿QUÉ PASÓ AYER?</div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#b1\",{width:\"10%\",duration:1.2,ease:\"power2.out\"},0.2);tl.from(\"#st1\",{x:-60,duration:.4},0.5);tl.to(\"#w1 .v3big\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.5);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Ayer el Banco Central Europeo subió los tipos al dos coma setenta y cinco por ciento.",
+   "texto": "Ayer el BCE subió los tipos al 2,75 %.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:20px;margin-top:170px\"><div data-news='{\"medio\":\"EcoAvant\",\"fecha\":\"17/12/2026\",\"titular\":\"El BCE sube los tipos al **2,75 %** por tercera vez en 2026\",\"in\":0}'></div><div data-win=\"bce_tipos\"><div style=\"font:700 30px Inter;color:#8A8A85;text-align:center\" data-in=\"1.2\" data-a=\"fade\">tipo de depósito del BCE</div><div class=\"v3big\" style=\"font-size:120px;text-align:center;line-height:1.1;white-space:nowrap\" data-in=\"2.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"2.75\" data-dec=\"2\" data-suf=\" %\"></div><div class=\"v3row\" data-in=\"3.4\" data-a=\"left\"><span>Subida</span><b>+0,25 puntos</b></div><div class=\"v3row\" data-in=\"4.4\" data-a=\"left\"><span>Hipoteca variable</span><b>más cara</b></div></div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Es la tercera subida del año: junio, septiembre y diciembre.",
+   "texto": "Es la tercera subida del año: junio, septiembre y diciembre.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:60px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px\">Tercera subida</div><div data-win=\"tipos_2026\"><div class=\"v3row\" data-in=\"0.3\" data-a=\"left\"><span>ENE</span><b>2,00 %</b></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>JUN</span><b>2,25 %</b></div><div class=\"v3row\" data-in=\"1.8\" data-a=\"left\"><span>SEP</span><b>2,50 %</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\"><span>DIC</span><b>2,75 %</b></div></div><div class=\"v3chip\" data-in=\"3.0\" data-a=\"punch\" data-sfx=\"pop\">+0,75 PUNTOS EN 2026</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Subidas de 0,25 puntos en junio, septiembre y diciembre (Infobae/EFE, 17-12-2026).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "El euríbor suele seguirlo. Lucía: hipoteca variable de ciento cincuenta mil euros a veinticinco años.",
+   "texto": "El euríbor suele seguirlo. Lucía: hipoteca variable de 150.000 euros a 25 años.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:60px\"><div class=\"v3chip w\" data-in=\"0\" data-a=\"left\">BCE ↑ → EURÍBOR ↑ (SUELE SEGUIRLO)</div><div data-win=\"hipoteca_lucia.pdf\" data-in=\"0.8\" data-a=\"up\"><div style=\"display:flex;align-items:center;gap:20px;justify-content:center;margin-bottom:16px\"><i data-icon=\"lucide:user-round\" data-size=\"80\" class=\"g\" data-in=\"1.5\" data-a=\"pop\"></i><div style=\"font:800 50px Inter;color:#F5F5F2\" data-in=\"1.5\" data-a=\"fade\">Lucía</div></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\"><span>Tipo</span><b>variable</b></div><div class=\"v3big\" style=\"font-size:150px;text-align:center;white-space:nowrap\" data-in=\"3.4\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"150000\" data-suf=\" €\"></div><div class=\"v3row\" data-in=\"4.6\" data-a=\"left\"><span>Plazo</span><b>25 años</b></div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo ilustrativo.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Si su tipo pasa del dos coma cinco al tres coma veinticinco, paga cincuenta y ocho euros más al mes.",
+   "texto": "Si su tipo pasa del 2,5 al 3,25, paga 58 euros más al mes.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px;margin-top:60px\"><div data-win=\"cuota_mensual\" data-in=\"0.5\" data-a=\"up\"><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Al 2,5 %</span><b>673 €/mes</b></div><div class=\"v3row\" data-in=\"2.8\" data-a=\"left\"><span>Al 3,25 %</span><b>731 €/mes</b></div><div class=\"v3big\" style=\"font-size:200px;text-align:center;white-space:nowrap;margin-top:12px\" data-in=\"4.0\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"58\" data-pre=\"+\" data-suf=\" €\"></div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center\" data-in=\"4.9\" data-a=\"fade\">más al mes</div></div><div class=\"dark\" data-in=\"0\" data-a=\"up\">+0,75 puntos</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cuota francesa, 150.000 € a 25 años: 672,93 € → 730,97 € (cálculo propio).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Casi setecientos al año. Con hipoteca fija, no cambia nada.",
+   "texto": "Casi 700 al año. Con hipoteca fija, no cambia nada.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px;margin-top:40px\"><div class=\"v3big\" data-a=\"punch\" style=\"font-size:190px;text-align:center;white-space:nowrap\">≈ 700 €</div><div class=\"dark\" data-in=\"0.6\" data-a=\"up\">más al año (variable)</div><div class=\"v3c\" data-in=\"1.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:22px;padding:26px 36px\"><i data-icon=\"lucide:lock\" data-size=\"70\" class=\"g\"></i><div style=\"font:800 46px Inter;color:#F5F5F2\">FIJA: <span style=\"color:#F4C542\">0 €</span> de cambio</div></div><div class=\"v3chip w\" data-in=\"2.4\" data-a=\"left\">EN LA VARIABLE, AL REVISAR</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">58,05 € × 12 = 696,59 € (cálculo propio). En la variable, el cambio llega en la revisión.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Comenta: ¿fija o variable?",
+   "texto": "Comenta: ¿FIJA o VARIABLE?",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:30px;margin-top:-20px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:100px\">¿Y la tuya?</div><div class=\"v3c\" style=\"display:flex;gap:24px;padding:30px\"><div class=\"v3btn y\" data-in=\"0.4\" data-a=\"pop\" style=\"font-size:52px\">FIJA</div><div class=\"v3btn y\" data-in=\"0.7\" data-a=\"pop\" style=\"font-size:52px\">VARIABLE</div></div><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">COMENTA</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut"
+  }
+ ]
+}
