@@ -1,0 +1,253 @@
+{
+ "slug": "csf-114_reel-error-cuota-minima-tarjeta",
+ "music_seed": 114,
+ "estilo": "v3a",
+ "pasos": [
+  "El error",
+  "La cuenta",
+  "El arreglo"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Serie «Errores con el dinero» N.º 2 (docs/series.md), fórmula del calendario adaptada",
+  "idea": "Pagar solo la cuota mínima de la tarjeta: 2.000 € al ~18 % pagando 40 €/mes son 94 meses y 1.724 € de intereses (3.724 € en total). Con 100 €/mes, 24 meses y 396 €: 1.328 € menos.",
+  "por_que_se_comparte": "Error muy común, consecuencia con cifra, arreglo en una frase y calculadora para su caso.",
+  "palabra_clave": "Tarjeta de crédito",
+  "palabra_reto": "TARJETA",
+  "ganchos": [
+   "Compraste por dos mil euros. Pagarás casi el doble. (intriga 5, concreción 4, me toca 4 = 13)",
+   "Este botón de tu tarjeta te cuesta mil setecientos euros. (4,4,4 = 12)",
+   "La cuota mínima: el error que te ata ocho años. (4,3,4 = 11)"
+  ],
+  "gancho": "Compraste por dos mil euros. Pagarás casi el doble.",
+  "bucle": "Escena 1 abre «¿por qué casi el doble?»; se paga en la 3 (30 de 40 € son intereses) y la 4 (8 años). La calculadora prometida en la 2 se paga en la 7.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "3.724 € por 2.000 € de compras"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "El error + calculadora al final"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "30 de 40 € son intereses"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Y lo peor: casi 8 años (punch)"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "Con 100 €: ahorras 1.328 €"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "El arreglo"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Comenta TARJETA"
+   }
+  ],
+  "donde_se_aplana": "Escena 6 (el arreglo): checklist que aparece al ritmo de la voz.",
+  "re_ganchos": [
+   "~3 s: 'El error'",
+   "~9 s: 'treinta de tus cuarenta euros'",
+   "~14 s: 'Y lo peor'",
+   "~17 s: 'te ahorras'"
+  ],
+  "recompensa": "Por qué la deuda dura tanto, cuánto te ahorras subiendo la cuota y la calculadora con su deuda real.",
+  "cta": "Comenta TARJETA y te la envío gratis (la calculadora; respuesta automática).",
+  "skills": "estilo v3-A (tarjeta, extracto, barra 30/10, años, interruptor, checklist), gsap (wheel, punch, stamp, TL), iconos Lucide.",
+  "visual": "estilo v3-A: tarjeta de crédito de interfaz + barra de intereses, familia nueva",
+  "claridad": "Una idea: la cuota mínima alarga la deuda; cifras dichas cuando se ven.",
+  "fuentes": [
+   "Banco de España, Boletín Estadístico, tabla 19.4: tipo medio de tarjetas de crédito y revolving ~18,3 % en 2026 (consultado el 18-12-2026)",
+   "Cálculo propio con Python: 2.000 € al 18 % (1,5 % mensual), cuota fija sin compras nuevas: 40 €/mes → 94 meses, 1.724,47 € de intereses; 100 €/mes → 24 meses, 395,65 €; ahorro 1.328,82 €"
+  ],
+  "experimentos": [
+   "E6"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Consecuencia primero",
+    "clave": "3.724 €",
+    "visual": "tarjeta + 2.000 € tachado + 3.724 € dorado",
+    "texto_pantalla": "ERRORES CON EL DINERO · N.º 2 / 2.000 € en compras / 3.724 € / pagando 40 € al mes",
+    "cambios": [
+     "0 s ventana",
+     "0,1 s tarjeta entra",
+     "0,5 s 2.000 €",
+     "0,9 s 3.724 €",
+     "1,3 s subtítulo",
+     "1,7 s late"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Nombrar el error + promesa",
+    "clave": "cuota mínima",
+    "visual": "EL ERROR + pago total/cuota mínima + sello calculadora",
+    "texto_pantalla": "EL ERROR / Cuota mínima 40 € / AL FINAL: CALCULADORA GRATIS",
+    "cambios": [
+     "0 s título y ventana",
+     "1,0 s late la cuota",
+     "2,2 s sello"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "Por qué cuesta",
+    "clave": "30 €",
+    "visual": "barra 30/10",
+    "texto_pantalla": "INTERÉS ~18 % / 30 € intereses · 10 € deuda",
+    "cambios": [
+     "0 s chip",
+     "0,4 s ventana",
+     "3,0 s barra crece",
+     "3,4 s etiquetas",
+     "4,4 s pie"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Re-gancho: lo peor",
+    "clave": "casi 8 años",
+    "visual": "años 2027-2034 + punch",
+    "texto_pantalla": "Y lo peor: / 7 años y 10 meses",
+    "cambios": [
+     "0,2-1,1 s años",
+     "1,2 s punch"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "Comparación",
+    "clave": "1.328 €",
+    "visual": "interruptor 40→100 € + filas + rodillo",
+    "texto_pantalla": "100 € al mes / 2 años / 396 € / te ahorras 1.328 €",
+    "cambios": [
+     "0,6 s interruptor",
+     "1,0 s fila",
+     "1,6 s fila",
+     "2,4 s rodillo"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "El arreglo",
+    "clave": "pago total",
+    "visual": "checklist",
+    "texto_pantalla": "EL ARREGLO / Sube la cuota / Pago total / Mira la TAE",
+    "cambios": [
+     "0 s chip",
+     "0,6/1,7/3,0 s filas",
+     "3,8 s pie"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Paga la promesa",
+    "clave": "TARJETA",
+    "visual": "chip + captura de la calculadora",
+    "texto_pantalla": "COMENTA «TARJETA» / calculadora gratis",
+    "cambios": [
+     "0 s chip e imagen",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Compraste por dos mil euros. Pagarás casi el doble.",
+   "texto": "Compraste por 2.000 euros. Pagarás casi el doble.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:38px\">ERRORES CON EL DINERO · N.º 2</div><div data-win=\"tarjeta.app\" id=\"w1\"><div style=\"display:flex;gap:24px;align-items:center;justify-content:center;margin-bottom:18px\"><div id=\"cc\" style=\"width:300px;height:186px;border-radius:22px;background:linear-gradient(135deg,#1E1E1C,#0A0A0A);border:2px solid #F4C542;position:relative;flex:none\"><i style=\"position:absolute;left:26px;top:58px;width:52px;height:40px;border-radius:8px;background:linear-gradient(135deg,#F4C542,#C99A1E)\"></i><span style=\"position:absolute;left:26px;bottom:22px;font:700 22px ui-monospace,monospace;color:#CFCFCA;letter-spacing:2px\">•••• 4021</span></div><div style=\"text-align:left\"><div id=\"ant\" style=\"font:800 64px Inter;color:#8A8A85;text-decoration:line-through\">2.000 €</div><div style=\"font:700 28px Inter;color:#8A8A85\">en compras</div></div></div><div class=\"v3big\" id=\"tot\" style=\"font-size:190px;text-align:center;white-space:nowrap\">3.724 €</div><div id=\"sub1\" style=\"font:700 32px Inter;color:#8A8A85;text-align:center\">pagando 40 € al mes</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#cc\",{x:-220,rotation:-8,duration:.6,ease:\"power3.out\"},0.1);tl.from(\"#ant\",{y:20,duration:.3},0.3);tl.from(\"#tot\",{scale:.8,duration:.4,ease:\"back.out(2)\"},0.1);tl.to(\"#sub1\",{color:\"#F4C542\",duration:.3},1.3);tl.to(\"#tot\",{scale:1.08,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "El error: pagar solo la cuota mínima. Al final, la calculadora para tu caso.",
+   "texto": "El error: pagar solo la cuota mínima. Al final, la calculadora para tu caso.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px;text-align:center;line-height:1\">EL ERROR</div><div data-win=\"pago de la tarjeta\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\"><span>Pago total</span><b>2.000 €</b></div><div class=\"v3row\" id=\"min2\" style=\"color:#F4C542\"><span>Cuota mínima</span><b>40 €</b></div></div><div class=\"v3chip w\" data-in=\"1.1\" data-a=\"left\">LO QUE PAGA CASI TODO EL MUNDO</div><div class=\"v3c\" data-in=\"2.2\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:calculator\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">CALCULADORA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"3.6\" data-a=\"left\">CON TU DEUDA Y TU CUOTA</div></div><script>{const tl=TL(1);tl.to(\"#min2\",{scale:1.06,duration:.25,yoyo:true,repeat:1},1.0);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La tarjeta cobra un dieciocho por ciento al año. El primer mes, treinta de tus cuarenta euros son intereses.",
+   "texto": "La tarjeta cobra un 18 % al año. El primer mes, 30 de tus 40 euros son intereses.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">INTERÉS: ~18 % AL AÑO</div><div data-win=\"extracto · mes 1\" data-in=\"0.4\" data-a=\"up\"><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\"><span>Tu cuota</span><b>40 €</b></div><div data-in=\"2.4\" data-a=\"fade\" style=\"display:flex;height:90px;border-radius:18px;overflow:hidden;margin:22px 0 14px\"><div id=\"bi\" style=\"flex:30;background:#F4C542;display:grid;place-items:center;font:900 44px Inter;color:#0A0A0A\">30 €</div><div id=\"bd\" style=\"flex:10;background:#F5F5F2;display:grid;place-items:center;font:900 34px Inter;color:#0A0A0A\">10 €</div></div><div style=\"display:flex;justify-content:space-between;font:700 30px Inter;color:#CFCFCA\"><span data-in=\"3.4\" data-a=\"fade\">intereses</span><span data-in=\"3.9\" data-a=\"fade\">deuda</span></div></div><div class=\"dark\" data-in=\"4.4\" data-a=\"up\">3 de cada 4 euros, para el banco</div><div class=\"v3chip w\" data-in=\"5.3\" data-a=\"left\">solo 10 € bajan la deuda</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Tipo medio de tarjetas de crédito y revolving: en torno al 18 % (Banco de España, tabla 19.4, 2026). 2.000 € × 18 % ÷ 12 = 30 €.</div><script>{const tl=TL(2);tl.from(\"#bi\",{flex:0.01,duration:.6,ease:\"power2.out\"},2.5);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Y lo peor: tardas casi ocho años en pagarla.",
+   "texto": "Y lo peor: tardas casi 8 años en pagarla.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:28px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:90px\">Y lo peor:</div><div data-win=\"cuánto tardas\"><div id=\"yrs\" style=\"display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:780px\"><span style=\"font:800 34px Inter;padding:10px 16px;border-radius:12px;background:#1E1E1C;color:#F5F5F2\">2027</span><span style=\"font:800 34px Inter;padding:10px 16px;border-radius:12px;background:#1E1E1C;color:#F5F5F2\">2028</span><span style=\"font:800 34px Inter;padding:10px 16px;border-radius:12px;background:#1E1E1C;color:#F5F5F2\">2029</span><span style=\"font:800 34px Inter;padding:10px 16px;border-radius:12px;background:#1E1E1C;color:#F5F5F2\">2030</span><span style=\"font:800 34px Inter;padding:10px 16px;border-radius:12px;background:#1E1E1C;color:#F5F5F2\">2031</span><span style=\"font:800 34px Inter;padding:10px 16px;border-radius:12px;background:#1E1E1C;color:#F5F5F2\">2032</span><span style=\"font:800 34px Inter;padding:10px 16px;border-radius:12px;background:#1E1E1C;color:#F5F5F2\">2033</span><span style=\"font:800 34px Inter;padding:10px 16px;border-radius:12px;background:#1E1E1C;color:#F5F5F2\">2034</span></div><div class=\"v3big\" data-in=\"1.2\" data-a=\"punch\" style=\"font-size:96px;text-align:center;margin-top:22px;white-space:nowrap\">7 años y 10 meses</div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">2.000 € al 18 % pagando 40 € al mes: 94 cuotas (cálculo propio).</div><script>{const tl=TL(3);tl.from(\"#yrs>span\",{opacity:0,scale:.6,duration:.2,stagger:.12},0.2);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Pagando cien al mes, acabas en dos años y te ahorras más de mil trescientos.",
+   "texto": "Pagando 100 al mes, acabas en 2 años y te ahorras más de 1.300.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:28px\"><div data-win=\"¿y si pagas más?\"><div class=\"tg\"><span id=\"c1\" class=\"on\">40 € al mes</span><span id=\"c2\">100 € al mes</span></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>Acabas en 2 años</span><b>396 € de intereses</b></div><div style=\"font:700 30px Inter;color:#8A8A85;text-align:center;margin-top:10px\" data-in=\"1.8\" data-a=\"fade\">te ahorras</div><div class=\"v3big\" style=\"font-size:160px;text-align:center;white-space:nowrap\" data-in=\"2.4\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"1328\" data-suf=\" €\"></div></div><div class=\"v3chip\" data-in=\"3.2\" data-a=\"stamp\" data-sfx=\"pop\">MÁS DE 1.300 € MENOS EN INTERESES</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Con 100 € al mes: 24 cuotas y 396 € de intereses, frente a 1.724 € (cálculo propio).</div><script>{const tl=TL(4);tl.set(\"#c1\",{className:\"\"},0.6);tl.set(\"#c2\",{className:\"on\"},0.6);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "El arreglo: sube la cuota o pasa a pago total. Y mira la tae, no la cuota.",
+   "texto": "El arreglo: sube la cuota o pasa a pago total. Y mira la TAE, no la cuota.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">EL ARREGLO</div><div data-win=\"checklist\"><div class=\"v3row\" data-in=\"0.6\" data-a=\"left\"><span><i data-icon=\"lucide:circle-check\" data-size=\"44\" class=\"g\"></i> Sube la cuota</span><b>↑</b></div><div class=\"v3row\" data-in=\"1.7\" data-a=\"left\"><span><i data-icon=\"lucide:circle-check\" data-size=\"44\" class=\"g\"></i> Pago total a fin de mes</span><b>0 €</b></div><div class=\"v3row\" data-in=\"3.0\" data-a=\"left\"><span><i data-icon=\"lucide:circle-check\" data-size=\"44\" class=\"g\"></i> Mira la TAE, no la cuota</span><b>%</b></div></div><div class=\"dark\" data-in=\"3.8\" data-a=\"up\">sin compras nuevas mientras tanto</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Comenta tarjeta y te la envío gratis.",
+   "texto": "Comenta TARJETA y te la envío gratis.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «TARJETA»</div><img id=\"im7\" src=\"assets/calc.png\" data-in=\"0\" data-a=\"pop\" style=\"width:360px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:56px\">calculadora gratis<br>para tu caso</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(6);tl.to(\"#im7\",{scale:1.08,duration:3,ease:\"none\"},0.3);}</script>",
+   "trans": "cut"
+  }
+ ]
+}

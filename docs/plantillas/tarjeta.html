@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Calculadora de la tarjeta · Capital Sin Filtros</title>
+<meta name="description" content="¿Cuánto tardas en pagar tu tarjeta y cuánto te cuesta en intereses? Pon tu deuda, el interés y tu cuota. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.cmp td,.cmp th{padding:9px 4px;border-bottom:1px solid #262626;font-size:15px;text-align:right}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp th{color:#B9B9B4;font-weight:600;font-size:13px}
+.cmp tr.yo td{color:#F4C542;font-weight:800}
+.warn{background:#3a1d1d;border:1px solid #b3261e;color:#ffd7d2;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.bar2{height:14px;border-radius:7px;overflow:hidden;display:flex;margin-top:12px;background:#222}
+.bar2 i{display:block;height:100%}
+.ley{display:flex;gap:14px;font-size:13px;color:#B9B9B4;margin-top:6px}.ley b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body><main>
+<span class="tag">ERRORES CON EL DINERO · N.º 2</span>
+<h1>¿Cuánto te cuesta <span style="color:var(--gold)">tu tarjeta</span>?</h1>
+<p class="sub">Pon lo que debes, el interés de tu tarjeta (lo encuentras en el contrato o en el extracto) y lo que pagas cada mes. Se guarda en tu móvil.</p>
+<div class="card">
+ <div class="grid2">
+  <div><label for="deuda">Lo que debes</label><div class="inp"><input id="deuda" inputmode="decimal" value="2000"><span>€</span></div></div>
+  <div><label for="tasa">Interés anual (TIN)</label><div class="inp"><input id="tasa" inputmode="decimal" value="18"><span>%</span></div></div>
+ </div>
+ <div style="margin-top:12px"><label for="cuota">Lo que pagas al mes</label><div class="inp"><input id="cuota" inputmode="decimal" value="40"><span>€</span></div></div>
+ <div class="res"><div class="big" id="total">—</div><small id="tiempo">—</small></div>
+ <div class="bar2"><i id="bD" style="background:#F5F5F2"></i><i id="bI" style="background:#F4C542"></i></div>
+ <div class="ley"><span><b style="background:#F5F5F2"></b>lo que compraste</span><span><b style="background:#F4C542"></b>intereses</span></div>
+ <div class="warn" id="nunca" hidden>Con esta cuota no pagas ni los intereses: la deuda no baja nunca. Sube la cuota.</div>
+</div>
+<div class="card">
+ <b style="font-size:16px">¿Y si pagas un poco más?</b>
+ <table class="cmp"><thead><tr><th>Cuota al mes</th><th>Tardas</th><th>Intereses</th></tr></thead><tbody id="cmp"></tbody></table>
+ <p style="color:#B9B9B4;font-size:13px;margin-top:10px" id="ahorro"></p>
+</div>
+<div class="truco"><b>El arreglo:</b> sube la cuota todo lo que puedas o pasa la tarjeta a <b>pago total a fin de mes</b>. Y antes de usarla para aplazar, mira la <b>TAE</b>, no la cuota.</div>
+<p class="src">Cálculo propio: interés mensual = TIN ÷ 12 sobre lo que queda por pagar, cuota fija y sin compras nuevas ni comisiones (en la realidad suele ser algo más). Tipo medio de las tarjetas de crédito y revolving en España, en torno al 18 % en 2026 (Banco de España, Boletín Estadístico, tabla 19.4).
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+const K="csf-tarjeta";const $=id=>document.getElementById(id);
+const num=s=>{const v=parseFloat(String(s).replace(/\./g,"").replace(",","."));return isFinite(v)?v:0};
+const f=n=>{const [e,c]=(Math.round(n*100)/100).toFixed(n%1?2:0).split(".");return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(c?","+c:"")+" €"};
+const f0=n=>f(Math.round(n));
+try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s)["deuda","tasa","cuota"].forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}catch(e){}
+function plan(d,t,c){const r=t/100/12;let m=0,i=0;if(c<=d*r+0.005)return null;while(d>0.005&&m<1200){const it=d*r;i+=it;d=d+it-c;m++}return{m,i}}
+const dur=m=>{const a=Math.floor(m/12),mm=m%12;return (a?a+(a>1?" años":" año"):"")+(a&&mm?" y ":"")+(mm?mm+(mm>1?" meses":" mes"):"")};
+function pintar(){const d=num($("deuda").value),t=num($("tasa").value),c=num($("cuota").value);
+ try{localStorage.setItem(K,JSON.stringify({deuda:$("deuda").value,tasa:$("tasa").value,cuota:$("cuota").value}))}catch(e){}
+ const p=plan(d,t,c);$("nunca").hidden=!!p||!(d>0);
+ if(!p||!(d>0)){$("total").textContent="—";$("tiempo").textContent="";$("bD").style.width="0";$("bI").style.width="0";}
+ else{$("total").textContent=f0(d+p.i);$("tiempo").innerHTML="pagas en total en <b>"+dur(p.m)+"</b>: "+f0(p.i)+" son intereses";
+  $("bD").style.width=(d/(d+p.i)*100)+"%";$("bI").style.width=(p.i/(d+p.i)*100)+"%";}
+ const filas=[];const base=Math.max(c,Math.ceil(d*t/100/12)+5);
+ [c,c+20,c+50,c*2,c*5].filter((v,i,a)=>v>0&&a.indexOf(v)===i).sort((x,y)=>x-y).forEach((v,ix)=>{const q=plan(d,t,v);filas.push('<tr class="'+(v===c?"yo":"")+'"><td>'+f0(v)+(v===c?" (la tuya)":"")+'</td><td>'+(q?dur(q.m):"nunca")+'</td><td>'+(q?f0(q.i):"—")+'</td></tr>')});
+ $("cmp").innerHTML=filas.join("");
+ const q2=plan(d,t,c*2);$("ahorro").textContent=p&&q2?"Pagando el doble al mes te ahorras "+f0(p.i-q2.i)+" en intereses.":"";}
+["deuda","tasa","cuota"].forEach(k=>$(k).addEventListener("input",pintar));
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;})();
+pintar();
+</script>
+</body></html>
