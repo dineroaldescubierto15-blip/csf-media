@@ -68,8 +68,9 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 12 | csf-104 | Finde (cada sábado y domingo, el número del día: 1.661 € en 2027; a la mitad, 830,50 €) · FINDE | `posts/recursos/reto-finde-2027.png` + web `plantillas/finde.html` |
 | 13 | csf-107 | Fecha (cada día, el día + el mes: 8.120 € en 2027; a la mitad, 4.060 €) · FECHA | `posts/recursos/reto-fecha-2027.png` + web `plantillas/fecha.html` |
 | 14 | csf-110 | Dado (cada día tiras un dado y guardas lo que sale: de media 1.278 € en 2027, 99 % por encima de 1.200 €; a la mitad, ~639 €) · DADO | `posts/recursos/reto-dado-2027.png` + web `plantillas/dado.html` (dado virtual) |
+| 15 | csf-111 | Pasos (cada 1.000 pasos que marca el móvil, 1 €: con 10.000 al día, 3.650 € en 2027; a la mitad, 1.825 €) · PASOS | `posts/recursos/reto-pasos-2027.png` + web `plantillas/pasos.html` |
 
-Siguiente número libre: **14**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **16**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
