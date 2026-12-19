@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Calculadora de presupuesto de Navidad</title>
+<meta name="description" content="Pon tu límite de Navidad, apunta los regalos persona a persona y el resto de gastos: te dice cuánto te queda y si te pasas. Media de referencia: 818 € por persona (OCU, 2026). Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+td.n input{all:unset;width:92px;text-align:right;border:1px solid #3a3a3a;border-radius:8px;padding:6px 8px;background:#0f0f0f;color:#F5F5F2;font-weight:700;font-size:15px}
+.quick{display:flex;gap:8px;margin-top:12px}.quick .inp{flex:1}.quick .btn{width:auto;padding:0 18px}
+td.c{width:40px}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+select{all:unset;flex:1;font-size:18px;font-weight:700;color:#F5F5F2}
+.it{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #262626}
+.it input[type=text]{all:unset;flex:1;min-width:0;font-size:15px;color:#F5F5F2;border-bottom:1px dashed #3a3a3a;padding:4px 0}
+.it input.e{all:unset;width:70px;text-align:right;border:1px solid #3a3a3a;border-radius:8px;padding:6px 8px;background:#0f0f0f;color:#F5F5F2;font-weight:700;font-size:15px}
+.it input[type=checkbox]{width:20px;height:20px;accent-color:#F4C542}
+.it .x{all:unset;color:#7c7c78;font-size:18px;cursor:pointer;padding:0 4px}
+.it small{color:#7c7c78;font-size:12px;display:block}
+.over{color:#ff7a6b!important}
+.add{all:unset;display:block;margin-top:12px;color:#F4C542;font-weight:800;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body><main>
+<span class="tag">CAPITAL SIN FILTROS · REGALO</span>
+<h1>Presupuesto de <span style="color:var(--gold)">Navidad</span></h1>
+<p class="sub">Pon un límite antes de comprar, apunta cada regalo y el resto de gastos y mira cuánto te queda. Se guarda en tu móvil.</p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder lo que apuntes</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+<div class="card">
+ <label>Tu límite para estas fiestas</label>
+ <div class="inp"><input id="lim" inputmode="numeric" placeholder="500"><span>€</span></div>
+ <div class="res"><div class="big" id="queda">0 €</div><small id="qtxt">te queda</small></div>
+ <div class="bar"><i id="barra"></i></div>
+ <div class="prog">Previsto: <b id="prev">0 €</b> · ya gastado: <b id="gast">0 €</b></div>
+</div>
+<div class="card"><b style="font-size:17px">Regalos</b> <span style="color:#B9B9B4;font-size:13px">(media OCU: 367 €)</span>
+ <div id="regs"></div><button class="add" id="addR">+ Añadir persona</button></div>
+<div class="card"><b style="font-size:17px">Otros gastos</b> <span style="color:#B9B9B4;font-size:13px">(la media, para comparar)</span>
+ <div id="otros"></div><button class="add" id="addO">+ Añadir gasto</button></div>
+<div class="card">
+ <b style="font-size:16px">Copia de seguridad</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Lo que apuntas se guarda solo en este móvil y también va dentro del enlace. Guárdalo para recuperarlo en otro móvil.</p>
+ <button class="btn" id="copiar">Copiar mi enlace</button>
+ <p id="copiado" hidden style="color:#F4C542;font-size:13px;margin-top:8px">Copiado. Pégalo en tus notas o envíatelo por mensaje.</p>
+</div>
+<div class="truco"><b>Truco:</b> decide el límite de cada regalo <b>antes</b> de entrar en la tienda y marca la casilla al comprarlo. Si te pasas en uno, lo restas de otro.</div>
+<p class="src">Medias por persona de la encuesta de Navidad de la OCU (10-12-2026): 818 € en total; regalos 367 €, comidas y cenas 134 €, viajes 133 €, celebraciones 77 €, lotería 72 €, decoración 35 €. Son medias, no un objetivo.
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+const K="csf-navidad-2026";
+const MEDIA=[["Comidas y cenas",134],["Viajes y desplazamientos",133],["Nochebuena, Nochevieja y Reyes",77],["Lotería",72],["Decoración",35]];
+let st={lim:0,r:[["",0,0],["",0,0],["",0,0]],o:MEDIA.map(m=>[m[0],0,0,m[1]])};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+const mh=location.hash.match(/p=([\w-]+)/);if(mh){try{const o=dec(mh[1]);if(o&&o.r)st=o}catch(e){}}
+const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+ try{history.replaceState(null,"",location.pathname+location.search+"#p="+enc(st))}catch(e){}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=document.getElementById("iab"),a=document.getElementById("abrir");box.hidden=false;
+ const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else{a.href="x-safari-"+url();document.getElementById("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+document.getElementById("copiar").onclick=async()=>{guardar();const u=location.href;
+ try{await navigator.clipboard.writeText(u)}catch(e){const x=document.createElement("textarea");x.value=u;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}
+ document.getElementById("copiado").hidden=false};
+const f=n=>{const s=n<0?"-":"";n=Math.abs(n);const [e,c]=(Math.round(n*100)/100).toFixed(n%1?2:0).split(".");return s+e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(c?","+c:"")+" €"};
+const num=v=>{const n=parseFloat(String(v).replace(/\./g,"").replace(",","."));return isNaN(n)?0:Math.min(Math.max(n,0),99999)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fila(t,i,x,ph){const m=x[3]?`<small>media: ${f(x[3])}</small>`:"";
+ return `<div class="it"><input type="checkbox" data-t="${t}" data-i="${i}" data-c="2" ${x[2]?"checked":""} title="Comprado / pagado"><div style="flex:1;min-width:0"><input type="text" data-t="${t}" data-i="${i}" data-c="0" value="${esc(x[0])}" placeholder="${ph}">${m}</div><input class="e" inputmode="decimal" data-t="${t}" data-i="${i}" data-c="1" value="${x[1]||""}" placeholder="0"><button class="x" data-del="${t}" data-i="${i}" aria-label="Quitar">×</button></div>`}
+function pintar(){
+ document.getElementById("regs").innerHTML=st.r.map((x,i)=>fila("r",i,x,"Persona")).join("");
+ document.getElementById("otros").innerHTML=st.o.map((x,i)=>fila("o",i,x,"Gasto")).join("");
+ calc()}
+function calc(){let prev=0,gast=0;[...st.r,...st.o].forEach(x=>{prev+=x[1]||0;if(x[2])gast+=x[1]||0});
+ const q=st.lim-prev;document.getElementById("lim").value=st.lim||"";
+ document.getElementById("prev").textContent=f(prev);document.getElementById("gast").textContent=f(gast);
+ const big=document.getElementById("queda");big.textContent=st.lim?f(Math.abs(q)):"—";
+ big.classList.toggle("over",st.lim>0&&q<0);
+ document.getElementById("qtxt").textContent=!st.lim?"pon tu límite arriba":(q<0?"te pasas del límite":"te queda por repartir");
+ document.getElementById("barra").style.background=(st.lim>0&&q<0)?"#ff7a6b":"";document.getElementById("barra").style.width=(st.lim?Math.min(100,prev/st.lim*100):0)+"%"}
+document.addEventListener("input",e=>{const d=e.target.dataset;if(!d.t)return;const x=st[d.t][+d.i];
+ if(d.c==="0")x[0]=e.target.value.slice(0,40);else if(d.c==="1")x[1]=num(e.target.value);guardar();calc()});
+document.addEventListener("change",e=>{const d=e.target.dataset;if(d.c==="2"){st[d.t][+d.i][2]=e.target.checked?1:0;guardar();calc()}});
+document.addEventListener("click",e=>{const d=e.target.dataset;if(d.del){st[d.del].splice(+d.i,1);guardar();pintar()}});
+document.getElementById("addR").onclick=()=>{st.r.push(["",0,0]);guardar();pintar()};
+document.getElementById("addO").onclick=()=>{st.o.push(["",0,0]);guardar();pintar()};
+document.getElementById("lim").addEventListener("input",e=>{st.lim=num(e.target.value);guardar();calc()});
+guardar();pintar();
+</script>
+</body></html>
