@@ -36,6 +36,30 @@ def norm(s):
     s = unicodedata.normalize("NFD", s.lower())
     return "".join(c for c in s if unicodedata.category(c) != "Mn")
 
+NUM = set("""cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis
+diecisiete dieciocho diecinueve veinte veintiún veintiuno veintiuna veintidós veintitrés veinticuatro veinticinco veintiséis
+veintisiete veintiocho veintinueve treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento doscientos
+doscientas trescientos trescientas cuatrocientos cuatrocientas quinientos quinientas seiscientos seiscientas setecientos
+setecientas ochocientos ochocientas novecientos novecientas mil millón millones coma""".split())
+
+def cifras_compuestas(v):
+    """[(cifra, palabra que la sigue o "")] para cifras de 2 o más palabras ("setenta y dos", "dos mil")."""
+    toks = re.findall(r"[\wáéíóúüñÁÉÍÓÚÜÑ]+|[.?!…,;:]", v)
+    out, k = [], 0
+    while k < len(toks):
+        if toks[k].lower() in NUM:
+            j = k
+            while j + 1 < len(toks) and (toks[j + 1].lower() in NUM or (toks[j + 1].lower() == "y" and j + 2 < len(toks) and toks[j + 2].lower() in NUM)):
+                j += 2 if toks[j + 1].lower() == "y" else 1
+            run = toks[k:j + 1]
+            if len([t for t in run if t.lower() != "y"]) >= 2:
+                sig = toks[j + 1] if j + 1 < len(toks) else ""
+                out.append((" ".join(run), sig if re.match(r"\w", sig) else ""))
+            k = j + 1
+        else:
+            k += 1
+    return out
+
 def revisar(spec):
     avisos = []
     for i, sc in enumerate(spec["scenes"], 1):
@@ -50,6 +74,12 @@ def revisar(spec):
         # Frase de la versión fácil de los retos (prueba de variantes de Pol, 16-12-2026)
         if re.search(r"¿Mucho\?\s*Hazlo a la mitad", v):
             avisos.append((i, "usa «¿Te parece mucho? Hazlo a la mitad y son …» (la elegida por Pol; la de ahora a veces corta tras «hazlo»)", v))
+        # Tónica de las cifras compuestas (Pol, 19-12-2026: "72" y "367" mal dichos en csf-116 y "32.000" en csf-113):
+        # la tónica va siempre a la ÚLTIMA palabra ("setenta y DOS", "trescientos sesenta y SIETE", "treinta y dos MIL").
+        # La voz solo lo hace bien si la cifra acaba la frase: nada detrás ("euros", "menos"…), solo el punto.
+        for c in cifras_compuestas(v):
+            if c[1] and c[1].lower() != "por":   # "… por ciento" se queda como está
+                avisos.append((i, f"cifra «{c[0]}» seguida de «{c[1]}»: acaba la frase con la cifra (\"… {c[0]}.\") para que la tónica caiga en la última palabra", v))
         # Marcas al principio de frase: énfasis raro (prueba a ciegas de Pol, 16-12-2026: "Nvidia ha caído…")
         for fr in re.findall(r"(?:^|[.?!…]\s+)(\w+)", v):
             if fr.lower() in MARCAS:
