@@ -1,0 +1,260 @@
+{
+ "slug": "csf-117_reel-cuenta-remunerada-280",
+ "music_seed": 117,
+ "estilo": "v3a",
+ "pasos": [
+  "El BCE",
+  "Las cuentas",
+  "Ojo"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Actualidad + producto real (cuentas remuneradas) con PUBLICIDAD visible; idea de Pol (19-12-2026) tras la subida del BCE",
+  "idea": "El BCE sube al 2,75 %: con 10.000 € en una cuenta normal ganas 0 €; en Trade Republic (2,79 % TAE clientes actuales) unos 279 € al año; en MyInvestor 2,50 % TAE 6 meses. Hacienda 19 %; garantía 100.000 €. Enlaces de invitación en el perfil.",
+  "por_que_se_comparte": "Dinero concreto con poco esfuerzo, justo después de la noticia; condiciones completas.",
+  "palabra_clave": "Cuenta remunerada",
+  "ganchos": [
+   "¿Quieres ganar casi doscientos ochenta euros al año? (intriga 4, concreción 5, me toca 4 = 13; frase pedida por Pol)",
+   "Diez mil euros en tu cuenta te dan cero. (4,4,4 = 12)",
+   "El BCE sube tipos: tus ahorros pueden darte doscientos ochenta. (3,4,4 = 11)"
+  ],
+  "gancho": "¿Quieres ganar casi doscientos ochenta euros al año?",
+  "bucle": "¿Cómo? Se paga en la escena 4 (Trade Republic 279 €). El enlace prometido en la 2 se paga en la 7.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "279 € al año con 10.000 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Solo con tus ahorros + enlaces"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "BCE al 2,75 % (punch)"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "0 € vs 279 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "MyInvestor 2,50 %"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Ojo: 19 % y garantía"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "Enlaces en el perfil"
+   }
+  ],
+  "donde_se_aplana": "Escena 5 (condiciones): tres filas al ritmo de la voz.",
+  "re_ganchos": [
+   "~3 s: 'solo con tus ahorros'",
+   "~7 s: 'acaba de subir'",
+   "~12 s: 'te dan cero'",
+   "~20 s: 'Ojo'"
+  ],
+  "recompensa": "Cuánto se gana de verdad, con qué condiciones y lo que se queda Hacienda.",
+  "cta": "Enlaces en el perfil (al principio y al final, petición de Pol).",
+  "skills": "estilo v3-A (app de ahorro, noticia BCE, filas comparativas, checklist), gsap (punch, stamp, TL), iconos Lucide.",
+  "visual": "estilo v3-A: app de ahorros + comparativa de cuentas",
+  "claridad": "Una idea: el dinero parado no da nada; condiciones completas en pantalla.",
+  "fuentes": [
+   "BCE 17-12-2026: depósito 2,75 % (Infobae/EFE, como en csf-112)",
+   "Trade Republic: 2,75 % TIN / 2,79 % TAE clientes actuales desde el 23-12-2026; nuevos clientes 4,07 % TAE hasta 20.000 € (roams.es, 18-12-2026)",
+   "MyInvestor: 2,50 % TAE 6 meses, hasta 70.000 €, después 0,30 % TAE (finect / ahorrainversion, 2026)",
+   "Cálculo propio: 10.000 € × 2,79 % TAE = 279 €; IRPF 19 % → 226 €; MyInvestor 6 meses = 124 €"
+  ],
+  "publicidad": "Enlaces de invitación de Pol (Trade Republic y MyInvestor) en docs/index.html: 'Publicidad' visible en todas las escenas.",
+  "experimentos": [
+   "E6"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Gancho de Pol con cifra",
+    "clave": "279 €",
+    "visual": "app de ahorros 10.000 € → 279 € al año",
+    "texto_pantalla": "PUBLICIDAD · ENLACES EN EL PERFIL / 10.000 € / 279 € / al año",
+    "cambios": [
+     "0 s ventana",
+     "0,1 s cifra",
+     "0,3 s barra",
+     "1,2 s subtítulo dorado",
+     "1,7 s late"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Sin esfuerzo + enlaces",
+    "clave": "enlace en el perfil",
+    "visual": "hucha + sello enlace",
+    "texto_pantalla": "SOLO CON TUS AHORROS / ENLACE EN EL PERFIL / TRADE REPUBLIC · MYINVESTOR",
+    "cambios": [
+     "0 s icono y título",
+     "1,4 s sello",
+     "2,6 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "La noticia",
+    "clave": "2,75 %",
+    "visual": "2,50 % tachado → 2,75 %",
+    "texto_pantalla": "17 DE DICIEMBRE / 2,50 % → 2,75 %",
+    "cambios": [
+     "0 s chip",
+     "0,3 s ventana",
+     "1,0/1,4/1,8 s",
+     "2,6 s pie"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Comparación",
+    "clave": "279 €",
+    "visual": "filas 0 € vs 279 €",
+    "texto_pantalla": "10.000 € DURANTE UN AÑO / Cuenta normal 0 € / Trade Republic 279 €",
+    "cambios": [
+     "0 s chip",
+     "0,4 s fila",
+     "2,4 s fila",
+     "3,4 s pie"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "MyInvestor y condiciones",
+    "clave": "2,50 %",
+    "visual": "tres filas",
+    "texto_pantalla": "2,50 % TAE 6 meses / hasta 70.000 € / después 0,30 %",
+    "cambios": [
+     "0 s chip",
+     "0,6/1,8/2,8 s filas"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Matiz",
+    "clave": "19 %",
+    "visual": "Hacienda −53 €, quedan 226 €, garantía 100.000 €",
+    "texto_pantalla": "OJO / −53 € / 226 € / 100.000 €",
+    "cambios": [
+     "0 s chip",
+     "0,3/1,2/2,6 s filas",
+     "3,4 s pie"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "Repetir enlace",
+    "clave": "perfil",
+    "visual": "tarjetas de enlace",
+    "texto_pantalla": "ENLACES EN EL PERFIL / Publicidad",
+    "cambios": [
+     "0 s chip y tarjetas",
+     "0,4 s aviso"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "¿Quieres ganar casi doscientos ochenta euros al año?",
+   "texto": "¿Quieres ganar casi 280 euros al año?",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:36px\">PUBLICIDAD · ENLACES EN EL PERFIL</div><div data-win=\"mis_ahorros.app\" id=\"w1\"><div style=\"display:flex;justify-content:space-between;font:700 34px Inter;color:#8A8A85\"><span>Ahorros</span><b style=\"color:#F5F5F2\">10.000 €</b></div><div class=\"v3big\" id=\"g1\" style=\"font-size:200px;text-align:center;white-space:nowrap;margin-top:10px\">279 €</div><div id=\"s1\" style=\"font:700 34px Inter;color:#8A8A85;text-align:center\">casi 280 € al año, solo por tenerlos ahí</div><div class=\"v3bar\" style=\"margin-top:22px\"><i id=\"b1\" style=\"width:100%\"></i></div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#g1\",{scale:.8,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#b1\",{width:\"0%\",duration:1.2,ease:\"power2.out\"},0.3);tl.to(\"#s1\",{color:\"#F4C542\",duration:.3},1.2);tl.to(\"#g1\",{scale:1.08,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Solo con tus ahorros. Las dos cuentas están en el enlace del perfil.",
+   "texto": "Solo con tus ahorros. Las dos cuentas están en el enlace del perfil.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><i data-icon=\"lucide:piggy-bank\" data-size=\"190\" style=\"color:#0A0A0A\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px;text-align:center;line-height:1\">SOLO CON<br>TUS AHORROS</div><div class=\"v3c\" data-in=\"1.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:link\" data-size=\"80\" class=\"g\"></i><div style=\"font:800 50px Inter;color:#F4C542\">LAS DOS CUENTAS:<br><span style=\"color:#F5F5F2\">ENLACE EN EL PERFIL</span></div></div><div class=\"v3chip w\" data-in=\"2.6\" data-a=\"left\">TRADE REPUBLIC · MYINVESTOR</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Publicidad · enlaces de invitación de Trade Republic y MyInvestor en el perfil. </div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "El Banco Central Europeo acaba de subir los tipos al dos coma setenta y cinco.",
+   "texto": "El BCE acaba de subir los tipos al 2,75 %.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">17 DE DICIEMBRE DE 2026</div><div data-win=\"Banco Central Europeo\" data-in=\"0.3\" data-a=\"up\"><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center\">tipo de la facilidad de depósito</div><div style=\"display:flex;align-items:center;justify-content:center;gap:26px;margin-top:10px\"><span style=\"font:800 60px Inter;color:#8A8A85;text-decoration:line-through;white-space:nowrap\" data-in=\"1.0\" data-a=\"fade\">2,50 %</span><i data-icon=\"lucide:arrow-right\" data-size=\"70\" class=\"g\" data-in=\"1.4\" data-a=\"left\"></i><span class=\"v3big\" style=\"font-size:150px\" data-in=\"1.8\" data-a=\"punch\">2,75 %</span></div></div><div class=\"dark\" data-in=\"2.6\" data-a=\"up\">tercera subida de 2026</div><div class=\"v3chip w\" data-in=\"3.7\" data-a=\"left\">LAS CUENTAS REMUNERADAS SUBEN CON ÉL</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Publicidad · enlaces de invitación de Trade Republic y MyInvestor en el perfil. Fuente: BCE, decisión del 17-12-2026 (Infobae/EFE).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Diez mil euros en una cuenta normal te dan cero. En Treid Ripáblic, casi doscientos ochenta.",
+   "texto": "10.000 euros en una cuenta normal te dan 0. En Trade Republic, casi 280.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"10.000 € durante un año\"><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\"><span>Cuenta normal<br><small style=\"font-size:26px;color:#8A8A85\">10.000 € al 0 %</small></span><b>0 €</b></div><div class=\"v3row\" data-in=\"1.9\" data-a=\"left\"><span>Trade Republic<br><small style=\"font-size:26px;color:#8A8A85\">2,79 % TAE (2,75 % TIN)</small></span><b>279 €</b></div></div><div class=\"dark\" data-in=\"3.1\" data-a=\"up\">casi 280 € más al año</div><div class=\"v3chip w\" data-in=\"4.2\" data-a=\"left\">INTERESES CADA MES</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Publicidad · enlaces de invitación de Trade Republic y MyInvestor en el perfil. Trade Republic: 2,79 % TAE clientes actuales desde el 23-12-2026 (roams.es, 18-12-2026).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "En mai invéstor, un dos coma cinco por ciento los seis primeros meses.",
+   "texto": "En MyInvestor, un 2,5 % los 6 primeros meses.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"MyInvestor · cuenta remunerada\"><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\"><span><i data-icon=\"lucide:badge-percent\" data-size=\"44\" class=\"g\"></i> 2,50 % TAE<br><small style=\"font-size:26px;color:#8A8A85\">los 6 primeros meses</small></span><b>124 €</b></div><div class=\"v3row\" data-in=\"1.8\" data-a=\"left\"><span>Hasta<br><small style=\"font-size:26px;color:#8A8A85\">70.000 € de saldo</small></span><b>✓</b></div><div class=\"v3row\" data-in=\"2.8\" data-a=\"left\"><span>Después<br><small style=\"font-size:26px;color:#8A8A85\">0,30 % TAE (más si inviertes cada mes)</small></span><b>↓</b></div></div><div class=\"dark\" data-in=\"3.6\" data-a=\"up\">124 € en 6 meses</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Publicidad · enlaces de invitación de Trade Republic y MyInvestor en el perfil. MyInvestor: cuentas nuevas, datos a 19-12-2026 (finect, ahorrainversion).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Ojo: Hacienda se queda un diecinueve por ciento. Y está protegido hasta cien mil.",
+   "texto": "Ojo: Hacienda se queda un 19 %. Y está protegido hasta 100.000.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">OJO</div><div data-win=\"lo que te queda\"><div class=\"v3row\" data-in=\"0.15\" data-a=\"left\"><span>Hacienda (19 %)</span><b>−53 €</b></div><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\"><span>Te quedan</span><b style=\"color:#F4C542\">226 €</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\"><span><i data-icon=\"lucide:shield-check\" data-size=\"44\" class=\"g\"></i> Garantía de depósitos</span><b>100.000 €</b></div></div><div class=\"dark\" data-in=\"3.4\" data-a=\"up\">por titular y entidad</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Publicidad · enlaces de invitación de Trade Republic y MyInvestor en el perfil. IRPF del ahorro: 19 % hasta 6.000 € de rendimientos. Garantía: Trade Republic (Alemania) y MyInvestor (FGD, España), hasta 100.000 €.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Los dos enlaces, en el perfil.",
+   "texto": "Los dos enlaces, en el perfil.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-140px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">ENLACES EN EL PERFIL</div><div data-win=\"capitalsinfiltros\" data-in=\"0\" data-a=\"pop\" style=\"width:640px\"><div class=\"v3row\" data-in=\"0\" data-a=\"left\"><span>Trade Republic<br><small style=\"font-size:26px;color:#8A8A85\">cuenta remunerada</small></span><b>→</b></div><div class=\"v3row\" data-in=\"0\" data-a=\"left\"><span>MyInvestor<br><small style=\"font-size:26px;color:#8A8A85\">cuenta remunerada</small></span><b>→</b></div></div><div data-in=\"0.4\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B;text-align:center;max-width:820px\">Publicidad: enlaces de invitación. Datos a 19-12-2026, pueden cambiar.<br>Contenido informativo, no es asesoramiento financiero.</div></div>",
+   "trans": "cut"
+  }
+ ]
+}
