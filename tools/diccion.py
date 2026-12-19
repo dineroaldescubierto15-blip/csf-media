@@ -79,7 +79,7 @@ def revisar(spec):
         # La voz solo lo hace bien si la cifra acaba la frase: nada detrás ("euros", "menos"…), solo el punto.
         for c in cifras_compuestas(v):
             if c[1] and c[1].lower() != "por":   # "… por ciento" se queda como está
-                avisos.append((i, f"cifra «{c[0]}» seguida de «{c[1]}»: acaba la frase con la cifra (\"… {c[0]}.\") para que la tónica caiga en la última palabra", v))
+                avisos.append((i, f"cifra «{c[0]}» seguida de «{c[1]}»: acaba la frase con la cifra tras una palabra (\"Son {c[0]}.\") o junta la última parte (\"setentaidós euros\"): la tónica va a la última palabra", v))
         # Marcas al principio de frase: énfasis raro (prueba a ciegas de Pol, 16-12-2026: "Nvidia ha caído…")
         for fr in re.findall(r"(?:^|[.?!…]\s+)(\w+)", v):
             if fr.lower() in MARCAS:
