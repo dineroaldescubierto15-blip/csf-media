@@ -1,0 +1,248 @@
+{
+ "slug": "csf-115_reel-reto-edad-1300",
+ "music_seed": 115,
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "Tu edad",
+  "2027"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Reto de ahorro (serie Retos de ahorro 2027, N.º 16), fórmula del calendario (docs/formula-calendario.md)",
+  "idea": "Cada lunes guardas tu edad en euros. 2027 tiene 52 lunes: con 25 años, 1.300 €; con 18, 936 €; con 30, 1.560 €. A la mitad, 650 €.",
+  "por_que_se_comparte": "Te señala (tu edad), regla de una frase, cada uno calcula su cifra y la comenta o se la manda a un amigo de su edad; plantilla interactiva que calcula con tu edad y cumpleaños.",
+  "palabra_clave": "Reto de ahorro 2027",
+  "palabra_reto": "EDAD",
+  "ganchos": [
+   "Mil trescientos euros. Solo con tu edad. (5,5,5 = 15)",
+   "Cada lunes, tu edad a la hucha. (3,4,5 = 12)",
+   "¿Cuántos años tienes? Eso es lo que guardas cada lunes. (4,3,5 = 12)"
+  ],
+  "gancho": "Mil trescientos euros. Solo con tu edad.",
+  "bucle": "Escena 2 promete la plantilla y se paga en la 8; 'solo con tu edad' abre el ¿cómo? que se cierra con la regla en la 3.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "Resultado: 1.300 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Nombre + plantilla"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La regla y 2 ejemplos"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Enero: 100 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "1.300 € (golpe)"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "¿Y tú? 18 y 30 años"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "A la mitad: 650 €"
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Comenta EDAD"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (enero): se compensa con los 4 lunes que se encienden uno a uno y el rodillo.",
+  "re_ganchos": [
+   "~4 s: 'Al final, la plantilla'",
+   "~9 s: 'Veinte años, veinte euros'",
+   "~18 s: '¿Tienes dieciocho?'",
+   "~22 s: '¿Te parece mucho?'"
+  ],
+  "recompensa": "La regla, la cifra según tu edad, la versión a la mitad y la plantilla que calcula con tu edad.",
+  "cta": "Comenta EDAD y te llega la plantilla gratis (respuesta automática). Caption: guardar y seguir.",
+  "skills": "estilo v3-A (ventanas, calendario, barras, filas, interruptor), gsap (wheel, punch, stamp, TL), iconos Lucide (cake, calendar-check), tabla_reto.py. Sin 3D (v3-A sin giros 3D).",
+  "visual": "estilo v3-A: tarta con la edad + 52 lunes en rejilla + calendario de enero con los lunes encendidos (familia nueva: edad/cumpleaños)",
+  "claridad": "Una regla (cada lunes, tu edad en €), cifras dichas cuando se ven; el año solo en pantalla en la escena 1.",
+  "fuentes": [
+   "Cálculo propio con Python: 2027 tiene 52 lunes (4 de enero a 27 de diciembre); 25 × 52 = 1.300 €; enero, 4 lunes = 100 €; 18 × 52 = 936 €; 30 × 52 = 1.560 €; a la mitad, 650 €"
+  ],
+  "experimentos": [
+   "E6"
+  ],
+  "nota_experimentos": "Reto: grupo de control de E1, E2, E4, E5 y E7 (que no se aplican a retos). E3: sábado, reto + 1 tema con más potencial.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Resultado primero: 1.300 € solo con tu edad",
+    "clave": "1.300",
+    "visual": "Ventana con cifra dorada, tarta 25 años = 25 € cada lunes, rejilla de 52 lunes",
+    "texto_pantalla": "1.300 € · en 2027, solo con tu edad"
+   },
+   {
+    "escena": 2,
+    "idea": "Nombre + promesa de plantilla",
+    "clave": "PLANTILLA",
+    "visual": "Icono tarta, RETO DE LA EDAD, sello AL FINAL: PLANTILLA GRATIS",
+    "texto_pantalla": "RETO DE LA EDAD · AL FINAL: PLANTILLA GRATIS"
+   },
+   {
+    "escena": 3,
+    "idea": "La regla + 2 ejemplos",
+    "clave": "LUNES",
+    "visual": "Ventana: LUNES = TU EDAD, filas 20 años 20 €, 30 años 30 €",
+    "texto_pantalla": "LUNES = TU EDAD · 20 € · 30 €"
+   },
+   {
+    "escena": 4,
+    "idea": "Escalón: un mes",
+    "clave": "100",
+    "visual": "Calendario de enero con los 4 lunes encendidos + rodillo 100 €",
+    "texto_pantalla": "CON 25 AÑOS · 100 €"
+   },
+   {
+    "escena": 5,
+    "idea": "Paga la cifra del gancho",
+    "clave": "1.300",
+    "visual": "12 barras (lunes por mes) + rodillo 1.300 € + golpe EL 27 DE DICIEMBRE",
+    "texto_pantalla": "52 LUNES · 1.300 €"
+   },
+   {
+    "escena": 6,
+    "idea": "Me toca: tu edad",
+    "clave": "936",
+    "visual": "¿Y tú? + filas 18, 25, 30 años con sus totales",
+    "texto_pantalla": "936 € · 1.560 €"
+   },
+   {
+    "escena": 7,
+    "idea": "Versión fácil a la mitad",
+    "clave": "650",
+    "visual": "Interruptor Completo / A la mitad, fila 12,50 €, rodillo 650 €",
+    "texto_pantalla": "¿Mucho? · 650 €"
+   },
+   {
+    "escena": 8,
+    "idea": "Paga la promesa: comenta EDAD",
+    "clave": "EDAD",
+    "visual": "Chip COMENTA «EDAD» + tabla en miniatura",
+    "texto_pantalla": "COMENTA «EDAD» · plantilla gratis"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Mil trescientos euros. Solo con tu edad.",
+   "texto": "1.300 euros. Solo con tu edad.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 16</div><div data-win=\"reto_edad_2027\" id=\"w1\"><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap\">1.300 €</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:4px 0 24px\">en 2027, solo con tu edad</div><div id=\"eq1\" style=\"display:flex;gap:22px;justify-content:center;align-items:center\"><div style=\"display:flex;align-items:center;gap:14px\"><i data-icon=\"lucide:cake\" data-size=\"96\" class=\"g\"></i><div style=\"font:900 56px Inter;color:#F5F5F2;line-height:1\">25<br><span style=\"font:700 30px Inter;color:#8A8A85\">años</span></div></div><div style=\"font:900 60px Inter;color:#8A8A85\">=</div><div id=\"p1\" style=\"padding:0 24px;height:120px;border-radius:24px;display:grid;place-items:center;font:900 52px Inter;background:#F4C542;color:#0A0A0A;text-align:center;line-height:1\">25 €<br><span style=\"font:800 26px Inter\">cada lunes</span></div></div><div id=\"g1\" style=\"display:grid;grid-template-columns:repeat(13,1fr);gap:7px;margin-top:26px\"><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i><i style=\"display:block;height:26px;border-radius:6px;background:#F4C542\"></i></div><div style=\"font:700 28px Inter;color:#8A8A85;text-align:center;margin-top:12px\">52 lunes</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#eq1>div:first-child\",{x:-40,duration:.4},0.2);tl.from(\"#p1\",{scale:.6,duration:.3,ease:\"back.out(2)\"},0.6);tl.from(\"#g1>i\",{opacity:.15,duration:.15,stagger:.02},0.3);tl.to(\"#p1\",{scale:1.12,yoyo:true,repeat:1,duration:.2},1.5);}</script>",
+   "trans": "cut",
+   "dur": 3.2
+  },
+  {
+   "voz": "Es el reto de la edad. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto de la edad. Al final, la plantilla gratis para hacerlo.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><div class=\"v3c\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\" style=\"padding:34px\"><i data-icon=\"lucide:cake\" data-size=\"150\" class=\"g\"></i></div><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px;text-align:center;line-height:1\">RETO DE<br>LA EDAD</div><div class=\"v3c\" data-in=\"1.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.8\" data-a=\"left\">CADA LUNES, TU EDAD EN €</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La regla: cada lunes guardas tu edad en euros. Veinte años, veinte euros. Treinta años, treinta.",
+   "texto": "La regla: cada lunes guardas tu edad en euros. 20 años, 20 euros. 30 años, 30.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA</div><div data-win=\"cada lunes\" data-in=\"0.3\" data-a=\"up\"><div style=\"display:flex;align-items:center;gap:24px;justify-content:center;margin-bottom:26px\"><i data-icon=\"lucide:calendar-check\" data-size=\"90\" class=\"g\" data-in=\"0.8\" data-a=\"pop\"></i><div class=\"v3big\" data-in=\"1.2\" data-a=\"pop\" style=\"font-size:84px;white-space:nowrap\">LUNES = TU EDAD</div></div><div class=\"v3row\" data-in=\"2.9\" data-a=\"left\" data-sfx=\"pop\"><span>20 años</span><b>20 €</b></div><div class=\"v3row\" data-in=\"4.1\" data-a=\"left\" data-sfx=\"pop\"><span>30 años</span><b>30 €</b></div></div><div class=\"v3chip w\" data-in=\"1.9\" data-a=\"up\">EN EUROS, A LA HUCHA</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Con veinticinco años, enero tiene cuatro lunes: cien euros.",
+   "texto": "Con 25 años, enero tiene 4 lunes: 100 euros.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:80px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">CON 25 AÑOS · 25 € CADA LUNES</div><div data-win=\"enero_2027\"><div id=\"cal4\" style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:18px\"><div style=\"font:800 26px Inter;color:#8A8A85;text-align:center\">L</div><div style=\"font:800 26px Inter;color:#8A8A85;text-align:center\">M</div><div style=\"font:800 26px Inter;color:#8A8A85;text-align:center\">X</div><div style=\"font:800 26px Inter;color:#8A8A85;text-align:center\">J</div><div style=\"font:800 26px Inter;color:#8A8A85;text-align:center\">V</div><div style=\"font:800 26px Inter;color:#8A8A85;text-align:center\">S</div><div style=\"font:800 26px Inter;color:#8A8A85;text-align:center\">D</div><div></div><div></div><div></div><div></div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">1</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">2</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">3</div><div class=\"mon\" style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:900 30px Inter;background:#F4C542;color:#0A0A0A\">4</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">5</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">6</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">7</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">8</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">9</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">10</div><div class=\"mon\" style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:900 30px Inter;background:#F4C542;color:#0A0A0A\">11</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">12</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">13</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">14</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">15</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">16</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">17</div><div class=\"mon\" style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:900 30px Inter;background:#F4C542;color:#0A0A0A\">18</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">19</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">20</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">21</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">22</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">23</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">24</div><div class=\"mon\" style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:900 30px Inter;background:#F4C542;color:#0A0A0A\">25</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">26</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">27</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">28</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">29</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">30</div><div style=\"height:62px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#F5F5F2;background:#262624\">31</div></div><div class=\"v3big\" style=\"font-size:190px;text-align:center;white-space:nowrap\" data-in=\"1.9\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"100\" data-suf=\" €\"></div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Enero de 2027: lunes 4, 11, 18 y 25. 4 × 25 € = 100 €.</div><script>{const tl=TL(3);tl.from(\"#cal4 .mon\",{scale:.4,opacity:.2,duration:.3,stagger:.25,ease:\"back.out(2)\"},1.0);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Los cincuenta y dos lunes del año: mil trescientos euros.",
+   "texto": "Los 52 lunes del año: 1.300 euros.",
+   "sfx": [],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px;margin-top:90px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">52 LUNES · 2027</div><div data-win=\"ahorro_2027\"><div id=\"b5\" style=\"display:flex;align-items:flex-end;gap:10px;height:230px;margin-bottom:10px\"><i style=\"display:block;flex:1;height:176px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:176px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:176px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:176px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:176px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:176px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:176px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:176px;border-radius:8px 8px 0 0;background:#F4C542\"></i></div><div style=\"display:flex;justify-content:space-between;font:700 26px Inter;color:#8A8A85\"><span>ene</span><span>dic</span></div><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap;margin-top:10px\" data-in=\"1.3\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"1300\" data-suf=\" €\"></div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"punch\" data-sfx=\"pop\">EL 27 DE DICIEMBRE</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">25 € × 52 lunes = 1.300 € (cálculo propio).</div><script>{const tl=TL(4);tl.from(\"#b5>i\",{scaleY:0,transformOrigin:\"bottom\",duration:.4,stagger:.07,ease:\"power2.out\"},0.1);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Tienes dieciocho? Novecientos treinta y seis. ¿Treinta? Mil quinientos sesenta.",
+   "texto": "¿Tienes 18? 936. ¿30? 1.560.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Y tú?</div><div data-win=\"tu_edad_en_2027\"><div class=\"v3row\" data-in=\"0\" data-a=\"left\"><span>18 años</span><b style=\"font-size:64px\" data-in=\"0.9\" data-a=\"pop\" data-sfx=\"pop\">936 €</b></div><div class=\"v3row\" style=\"opacity:.55\"><span>25 años</span><b>1.300 €</b></div><div class=\"v3row\" data-in=\"2.3\" data-a=\"left\"><span>30 años</span><b style=\"font-size:64px\" data-in=\"2.9\" data-a=\"pop\" data-sfx=\"pop\">1.560 €</b></div></div><div class=\"v3chip\" data-in=\"3.6\" data-a=\"stamp\">TU EDAD × 52</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">18 × 52 = 936 €; 30 × 52 = 1.560 € (cálculo propio).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son seiscientos cincuenta.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son 650.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Mucho?</div><div data-win=\"modo del reto\"><div class=\"tg\"><span id=\"m1\" class=\"on\">Completo</span><span id=\"m2\">A la mitad</span></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>25 años, cada lunes</span><b>12,50 €</b></div><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"2.1\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"650\" data-suf=\" €\"></div></div><div class=\"v3chip\" data-in=\"3.1\" data-a=\"stamp\" data-sfx=\"pop\">¿COMPLETO O A LA MITAD?</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">1.300 € ÷ 2 = 650 € (cálculo propio).</div><script>{const tl=TL(6);tl.set(\"#m1\",{className:\"\"},0.8);tl.set(\"#m2\",{className:\"on\"},0.8);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Comenta edad y te llega la plantilla gratis.",
+   "texto": "Comenta EDAD y te llega la plantilla gratis.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «EDAD»</div><img id=\"tb8\" src=\"assets/tabla.png\" data-in=\"0\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">plantilla gratis<br>con tu edad</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(7);tl.to(\"#tb8\",{scale:1.08,duration:3,ease:\"none\"},0.3);}</script>",
+   "trans": "cut"
+  }
+ ]
+}
