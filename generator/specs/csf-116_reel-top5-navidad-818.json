@@ -16,7 +16,7 @@
   "idea": "La OCU (10-12-2026) prevé 818 € de gasto navideño por persona. Cuenta atrás: lotería 72 €, celebraciones 77 €, viajes 133 €, comidas 134 € y regalos 367 € (casi la mitad). El 52 % cree que gastará más de lo previsto: el truco es poner un límite antes de comprar. Regalo: calculadora de presupuesto de Navidad.",
   "por_que_se_comparte": "Tema de esta semana, todos lo viven, cada uno compara su gasto con la media y se lo manda a quien se pasa con los regalos; calculadora útil antes del 24.",
   "idea_banco": "I14 (El que gastem per Nadal)",
-  "palabra": "NAVIDAD",
+  "palabra": "LIMITE",
   "ganchos": [
    "¿Cuánto gastas en Navidad? Ochocientos dieciocho euros. (4,5,5 = 14)",
    "Ochocientos dieciocho euros por persona. El primero se lleva la mitad. (4,5,4 = 13)",
@@ -58,7 +58,7 @@
    {
     "escena": 7,
     "nivel": "cierre",
-    "que": "Comenta NAVIDAD"
+    "que": "Comenta LÍMITE"
    }
   ],
   "donde_se_aplana": "Escena 4 (#3 y #2 casi iguales): se compensa con el chip CASI EMPATADOS y la cuenta atrás que acerca el #1.",
@@ -69,7 +69,7 @@
    "~21 s: 'Ojo'"
   ],
   "recompensa": "El reparto del gasto medio, el #1 y una calculadora para ponerse límite.",
-  "cta": "Comenta NAVIDAD y te envío la calculadora gratis (respuesta automática). Caption: envíaselo a quien se pasa con los regalos.",
+  "cta": "Comenta LÍMITE y te envío la calculadora gratis (respuesta automática). Caption: envíaselo a quien se pasa con los regalos.",
   "skills": "estilo v3-A (ventanas, filas, barra, interruptor), gsap (wheel, slam, stamp, TL), iconos Lucide (gift, ticket, party-popper, train-front, utensils, lock, calculator).",
   "visual": "estilo v3-A: lista de cuenta atrás con filas tapadas + regalo (familia nueva: ranking de gastos)",
   "claridad": "Una cifra por momento, dicha cuando aparece; fuente OCU en cada escena con dato.",
@@ -128,10 +128,10 @@
    },
    {
     "escena": 7,
-    "idea": "Paga la promesa: comenta NAVIDAD",
-    "clave": "NAVIDAD",
+    "idea": "Paga la promesa: comenta LÍMITE (palabra distinta de «Navidad» para no confundirla con felicitaciones)",
+    "clave": "LÍMITE",
     "visual": "Chip COMENTA «NAVIDAD» + ventana de la calculadora con te quedan 130 €",
-    "texto_pantalla": "COMENTA «NAVIDAD»"
+    "texto_pantalla": "COMENTA «LÍMITE»"
    }
   ]
  },
@@ -210,8 +210,8 @@
    "trans": "cut"
   },
   {
-   "voz": "Comenta Navidad y te llega la calculadora.",
-   "texto": "Comenta NAVIDAD y te llega la calculadora.",
+   "voz": "Comenta límite y te llega la calculadora.",
+   "texto": "Comenta LÍMITE y te llega la calculadora.",
    "sfx": [
     {
      "t": 0.2,
@@ -219,7 +219,7 @@
      "v": 0.5
     }
    ],
-   "html": "<div class=\"col center\" style=\"gap:26px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «NAVIDAD»</div><div data-win=\"presupuesto_navidad\" data-in=\"0\" data-a=\"pop\" id=\"w7\" style=\"width:760px\"><div class=\"v3row\"><span>Tu límite</span><b>400 €</b></div><div class=\"v3row\"><span>Regalos</span><b>180 €</b></div><div class=\"v3row\"><span>Comidas</span><b>90 €</b></div><div class=\"v3big\" style=\"font-size:96px;text-align:center;margin-top:10px\">Te quedan 130 €</div></div><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:54px\">calculadora gratis por privado</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(6);tl.to(\"#w7\",{scale:1.05,duration:3,ease:\"none\"},0.3);}</script>",
+   "html": "<div class=\"col center\" style=\"gap:26px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «LÍMITE»</div><div data-win=\"presupuesto_navidad\" data-in=\"0\" data-a=\"pop\" id=\"w7\" style=\"width:760px\"><div class=\"v3row\"><span>Tu límite</span><b>400 €</b></div><div class=\"v3row\"><span>Regalos</span><b>180 €</b></div><div class=\"v3row\"><span>Comidas</span><b>90 €</b></div><div class=\"v3big\" style=\"font-size:96px;text-align:center;margin-top:10px\">Te quedan 130 €</div></div><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:54px\">calculadora gratis por privado</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(6);tl.to(\"#w7\",{scale:1.05,duration:3,ease:\"none\"},0.3);}</script>",
    "trans": "cut"
   }
  ]
