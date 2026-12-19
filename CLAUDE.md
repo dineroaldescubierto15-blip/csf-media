@@ -89,6 +89,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   portada y sin repetir serie dos días seguidos. El gancho es lo más importante: consecuencia primero, hueco de
   información, que señale a quien lo ve y que se pague lo prometido; test de 3 ganchos (intriga, concreción, me toca;
   ≥ 12/15) en `plan.ganchos`. Nunca "hoy te explico" ni contexto primero.
+- **E2 ADOPTADO (19-12-2026)**: todos los Reels cierran con una palabra para comentar (146 vs 80 reproducciones de mediana fuera de los retos); con regalo útil si lo hay, si no, pregunta de una palabra o A/B (`docs/viralidad.md` §12).
 - **REGALOS SOLO SI VALEN LA PENA (17-12-2026, Pol)**: elaborados y muy útiles (herramienta que calcula su caso,
   plantilla que guarda el progreso); si un Reel del día no tiene un regalo así, va sin regalo. `docs/regalos.md`.
 - **UN REGALO (útil) EN LOS REELS (14-12-2026, petición de Pol; `docs/regalos.md`)**: el calendario (csf-94) prometió una plantilla

@@ -1,111 +1,127 @@
 {
-  "_nota": "Experiments en curs. La tasca diària aplica el 'canvi' a la part dels Reels que diu, anota l'id a plan.experimentos del spec i, amb >= 5 Reels a cada grup, decideix: funciona (>= +15 % a la mètrica) -> regla fixa; no funciona (<= -10 %) -> es descarta. Ho mostra el panell (calc exp_resultat).",
-  "rows": [
-    {
-      "id": "E1",
-      "nom": "Ganxo d’avís o pregunta",
-      "hipotesi": "Un ganxo d’error/avís o de pregunta reté més que una xifra o una afirmació.",
-      "canvi": "1 de cada 2 Reels que no siguin repte obre amb un avís («Nunca…», «El error de…», «Mito:…») o una pregunta.",
-      "campo": "gancho_tipo",
-      "valores": [
-        "aviso/error",
-        "pregunta"
-      ],
-      "metrica": "pct_visto",
-      "metrica_nom": "% vist",
-      "inicio": "2026-12-13",
-      "estado": "en prova",
-      "evidencia": "Nínxol: avís/error ×1,33 i pregunta ×1,14; afirmació ×0,86."
-    },
-    {
-      "id": "E2",
-      "nom": "«Comenta» fora dels reptes",
-      "hipotesi": "Demanar un comentari concret augmenta l’abast també fora dels reptes.",
-      "canvi": "1 de cada 2 Reels que no siguin repte tanca amb una pregunta o paraula per comentar.",
-      "campo": "cta_tipo",
-      "valores": [
-        "comenta"
-      ],
-      "metrica": "reproducciones",
-      "metrica_nom": "reproduccions",
-      "inicio": "2026-12-13",
-      "estado": "en prova",
-      "evidencia": "Nínxol: els posts amb «comenta…» ×1,10 vs ×0,98."
-    },
-    {
-      "id": "E3",
-      "nom": "El millor, el cap de setmana",
-      "hipotesi": "Els Reels de dissabte i diumenge arriben a més gent.",
-      "canvi": "Dissabte i diumenge: el repte + el tema amb més potencial del dia.",
-      "campo": "finde",
-      "valores": [
-        "sí"
-      ],
-      "metrica": "reproducciones",
-      "metrica_nom": "reproduccions",
-      "inicio": "2026-12-13",
-      "estado": "en prova",
-      "evidencia": "Nínxol: dissabte ×1,16 i diumenge ×1,52; dimecres ×0,78."
-    },
-    {
-      "id": "E4",
-      "nom": "Versió curta (12-18 s)",
-      "hipotesi": "Un Reel curt es mira més sencer i s’envia més.",
-      "canvi": "1 de cada 4 Reels en versió curta: 12-18 s, 40-50 paraules, una sola idea.",
-      "campo": "tramo",
-      "valores": [
-        "<20 s"
-      ],
-      "metrica": "pct_visto",
-      "metrica_nom": "% vist",
-      "inicio": "2026-12-13",
-      "estado": "en prova",
-      "evidencia": "Nínxol TikTok: menys de 15 s ×1,22 vs 30-60 s ×0,95."
-    },
-    {
-      "id": "E5",
-      "nom": "Cas en tercera persona",
-      "hipotesi": "Un cas concret («Laura cobra 1.400 €…») enganxa més que una xifra soltera.",
-      "canvi": "1 de cada 4 Reels obre amb un cas amb nom i xifres (mai en primera persona).",
-      "campo": "experimentos",
-      "valores": [
-        "E5"
-      ],
-      "metrica": "pct_visto",
-      "metrica_nom": "% vist",
-      "inicio": "2026-12-13",
-      "estado": "en prova",
-      "evidencia": "Nínxol: la història personal és el ganxo que més es surt (×2,09)."
-    },
-    {
-      "id": "E6",
-      "nom": "Estil clar d’interfície (v3-A) a tots els Reels",
-      "hipotesi": "Un llenç que es transforma (interfícies, targetes amb llum, comptadors) reté més que tipografia sobre negre.",
-      "canvi": "Adoptat per decisió de Pol el 12-12-2026: estil v3-A a TOTS els Reels (docs/estilo-v3a.md). Es mesura l’efecte comparant els Reels nous amb els d’abans (abans/després) a la pestanya Experiments.",
-      "campo": "experimentos",
-      "valores": [
-        "E6"
-      ],
-      "metrica": "pct_visto",
-      "metrica_nom": "% vist",
-      "inicio": "2026-12-12",
-      "estado": "adoptat",
-      "evidencia": "Format: els vídeos que més es surten tenen +16 % de moviment i +13 % de saturació; nosaltres, 4,9 de moviment i 11 de saturació (nínxol: 10-12 i 70-80). Referències de Pol (12-12)."
-    },
-    {
-      "id": "E7",
-      "nom": "Decisió A/B als comentaris",
-      "hipotesi": "Acabar amb una decisió («¿Tú qué harías: A o B? Comenta A o B») genera més comentaris i abast.",
-      "canvi": "1 de cada 4 Reels que no siguin repte tanca amb una decisió A/B concreta en lloc del CTA habitual.",
-      "campo": "experimentos",
-      "valores": [
-        "E7"
-      ],
-      "metrica": "comentarios",
-      "metrica_nom": "comentaris",
-      "inicio": "2026-12-13",
-      "estado": "en prova",
-      "evidencia": "Referència de Pol (Fórmula 1, joc de decisió amb vot) i C3 (demanar comentar suma)."
-    }
-  ]
+ "_nota": "Experiments en curs. La tasca diària aplica el 'canvi' a la part dels Reels que diu, anota l'id a plan.experimentos del spec i, amb >= 5 Reels a cada grup, decideix: funciona (>= +15 % a la mètrica) -> regla fixa; no funciona (<= -10 %) -> es descarta. Ho mostra el panell (calc exp_resultat).",
+ "rows": [
+  {
+   "id": "E1",
+   "nom": "Ganxo d’avís o pregunta",
+   "hipotesi": "Un ganxo d’error/avís o de pregunta reté més que una xifra o una afirmació.",
+   "canvi": "1 de cada 2 Reels que no siguin repte obre amb un avís («Nunca…», «El error de…», «Mito:…») o una pregunta.",
+   "campo": "gancho_tipo",
+   "valores": [
+    "aviso/error",
+    "pregunta"
+   ],
+   "metrica": "pct_visto",
+   "metrica_nom": "% vist",
+   "inicio": "2026-12-13",
+   "estado": "en prova",
+   "evidencia": "Nínxol: avís/error ×1,33 i pregunta ×1,14; afirmació ×0,86."
+  },
+  {
+   "id": "E2",
+   "nom": "«Comenta» fora dels reptes",
+   "hipotesi": "Demanar un comentari concret augmenta l’abast també fora dels reptes.",
+   "canvi": "1 de cada 2 Reels que no siguin repte tanca amb una pregunta o paraula per comentar.",
+   "campo": "cta_tipo",
+   "valores": [
+    "comenta"
+   ],
+   "metrica": "reproducciones",
+   "metrica_nom": "reproduccions",
+   "inicio": "2026-12-13",
+   "estado": "adoptat",
+   "evidencia": "Nínxol: els posts amb «comenta…» ×1,10 vs ×0,98.",
+   "resultat": "19-12-2026: 5 Reels amb «comenta» (fora dels reptes, des del 13-12) vs 5 sense: mediana de reproduccions 146 vs 80 (+82 %). Adoptat: tots els Reels tanquen amb paraula per comentar (amb regal útil si n’hi ha). Ull: al control hi ha 2 de bitcoin, que ja rendeixen menys."
+  },
+  {
+   "id": "E3",
+   "nom": "El millor, el cap de setmana",
+   "hipotesi": "Els Reels de dissabte i diumenge arriben a més gent.",
+   "canvi": "Dissabte i diumenge: el repte + el tema amb més potencial del dia.",
+   "campo": "finde",
+   "valores": [
+    "sí"
+   ],
+   "metrica": "reproducciones",
+   "metrica_nom": "reproduccions",
+   "inicio": "2026-12-13",
+   "estado": "en prova",
+   "evidencia": "Nínxol: dissabte ×1,16 i diumenge ×1,52; dimecres ×0,78."
+  },
+  {
+   "id": "E4",
+   "nom": "Versió curta (12-18 s)",
+   "hipotesi": "Un Reel curt es mira més sencer i s’envia més.",
+   "canvi": "1 de cada 4 Reels en versió curta: 12-18 s, 40-50 paraules, una sola idea.",
+   "campo": "tramo",
+   "valores": [
+    "<20 s"
+   ],
+   "metrica": "pct_visto",
+   "metrica_nom": "% vist",
+   "inicio": "2026-12-13",
+   "estado": "en prova",
+   "evidencia": "Nínxol TikTok: menys de 15 s ×1,22 vs 30-60 s ×0,95."
+  },
+  {
+   "id": "E5",
+   "nom": "Cas en tercera persona",
+   "hipotesi": "Un cas concret («Laura cobra 1.400 €…») enganxa més que una xifra soltera.",
+   "canvi": "1 de cada 4 Reels obre amb un cas amb nom i xifres (mai en primera persona).",
+   "campo": "experimentos",
+   "valores": [
+    "E5"
+   ],
+   "metrica": "pct_visto",
+   "metrica_nom": "% vist",
+   "inicio": "2026-12-13",
+   "estado": "en prova",
+   "evidencia": "Nínxol: la història personal és el ganxo que més es surt (×2,09)."
+  },
+  {
+   "id": "E6",
+   "nom": "Estil clar d’interfície (v3-A) a tots els Reels",
+   "hipotesi": "Un llenç que es transforma (interfícies, targetes amb llum, comptadors) reté més que tipografia sobre negre.",
+   "canvi": "Adoptat per decisió de Pol el 12-12-2026: estil v3-A a TOTS els Reels (docs/estilo-v3a.md). Es mesura l’efecte comparant els Reels nous amb els d’abans (abans/després) a la pestanya Experiments.",
+   "campo": "experimentos",
+   "valores": [
+    "E6"
+   ],
+   "metrica": "pct_visto",
+   "metrica_nom": "% vist",
+   "inicio": "2026-12-12",
+   "estado": "adoptat",
+   "evidencia": "Format: els vídeos que més es surten tenen +16 % de moviment i +13 % de saturació; nosaltres, 4,9 de moviment i 11 de saturació (nínxol: 10-12 i 70-80). Referències de Pol (12-12)."
+  },
+  {
+   "id": "E7",
+   "nom": "Decisió A/B als comentaris",
+   "hipotesi": "Acabar amb una decisió («¿Tú qué harías: A o B? Comenta A o B») genera més comentaris i abast.",
+   "canvi": "1 de cada 4 Reels que no siguin repte tanca amb una decisió A/B concreta en lloc del CTA habitual.",
+   "campo": "experimentos",
+   "valores": [
+    "E7"
+   ],
+   "metrica": "comentarios",
+   "metrica_nom": "comentaris",
+   "inicio": "2026-12-13",
+   "estado": "en prova",
+   "evidencia": "Referència de Pol (Fórmula 1, joc de decisió amb vot) i C3 (demanar comentar suma)."
+  },
+  {
+   "id": "E8",
+   "nom": "Preus d’abans vs ara",
+   "hipotesi": "La comparació en el temps (abans vs ara) reté més, com als vídeos que més es surten del nínxol en anglès (C10).",
+   "canvi": "1 de cada 4 Reels que no siguin repte compara un preu o un sou d’abans amb el d’ara (sèrie «25 años del euro»: 2002 vs 2026, dades de l’INE).",
+   "campo": "experimentos",
+   "valores": [
+    "E8"
+   ],
+   "metrica": "pct_visto",
+   "metrica_nom": "% vist",
+   "inicio": "2026-12-20",
+   "estado": "en prova",
+   "evidencia": "Nínxol (C10): «1990 vs 2026: preus del McDonald’s» i la cultura pop fan sortir els diners."
+  }
+ ]
 }

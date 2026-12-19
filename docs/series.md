@@ -70,3 +70,4 @@ Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del d
 |---|---|---|---|
 | Errores con el dinero | 1 | csf-113 | La comisión del 1 % de un fondo: ≈ 32.000 € en 30 años (versión corta, E1+E4) |
 | Errores con el dinero | 2 | csf-114 | Pagar solo la cuota mínima de la tarjeta (2.000 € → 3.724 €) · TARJETA |
+| Top 5 que no ves | 1 | csf-116 | Gastos de Navidad (OCU 2026): 818 € por persona; el n.º 1, regalos 367 € · LIMITE (calculadora de presupuesto) |

@@ -252,3 +252,6 @@ Reglas que salen de aquí (hasta tener estadísticas que digan otra cosa):
    tienen 47 % visto de media, ~944 de alcance y 12 envíos; los 8 de bitcoin, 24 % visto, ~67 de alcance y 0 envíos;
    los otros 18, 27 % visto, ~68 de alcance y 2 envíos. csf-75 (100 sobres, toma 3D) llega al 61 % visto. Se confirma:
    reto accionable en positivo, como mínimo 1 de cada 3 Reels; bitcoin no supera al resto.
+
+## 12. Experimentos adoptados
+- **E2 (19-12-2026)**: fuera de los retos, los Reels que cierran con una palabra para comentar tuvieron una mediana de 146 reproducciones frente a 80 sin ella (5 contra 5, +82 %). Regla fija: **todos los Reels cierran con «Comenta PALABRA…»** (palabra única en `respuestas/claves.json`); con regalo útil cuando lo haya (`docs/regalos.md`) y, si no, con una pregunta de una palabra o una decisión A/B.
