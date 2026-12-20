@@ -139,37 +139,79 @@
   {
    "voz": "El Gordo de hoy te deja menos que el de dos mil dos.",
    "texto": "El Gordo de hoy te deja menos que el de 2002.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">25 AÑOS DEL EURO · N.º 2</div><div data-win=\"gordo.app\" id=\"w1\"><div style=\"font:700 36px Inter;color:#CFCFCA;text-align:center\">El Gordo de 2002, hoy</div><div class=\"v3big\" id=\"a1\" style=\"font-size:140px;text-align:center;white-space:nowrap;\">540.000 €</div><div style=\"height:3px;background:#2A2A27;margin:18px 40px\"></div><div style=\"font:700 36px Inter;color:#CFCFCA;text-align:center\">El Gordo de hoy te deja</div><div class=\"v3big\" id=\"a2\" style=\"font-size:140px;text-align:center;white-space:nowrap;color:#F5F5F2\">328.000 €</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#a1\",{x:-140,duration:.4,ease:\"power3.out\"},0.1);tl.from(\"#a2\",{x:140,duration:.4,ease:\"power3.out\"},0.3);tl.to(\"#a2\",{color:\"#F4C542\",duration:.3},1.5);tl.to(\"#a1\",{opacity:.55,duration:.3},1.6);}</script>"
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">25 AÑOS DEL EURO · N.º 2</div><div data-win=\"gordo.app\" id=\"w1\"><div style=\"font:700 36px Inter;color:#CFCFCA;text-align:center\">El Gordo de 2002, hoy</div><div class=\"v3big\" id=\"a1\" style=\"font-size:140px;text-align:center;white-space:nowrap;\">540.000 €</div><div style=\"height:3px;background:#2A2A27;margin:18px 40px\"></div><div style=\"font:700 36px Inter;color:#CFCFCA;text-align:center\">El Gordo de hoy te deja</div><div class=\"v3big\" id=\"a2\" style=\"font-size:140px;text-align:center;white-space:nowrap;color:#F5F5F2\">328.000 €</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#a1\",{x:-140,duration:.4,ease:\"power3.out\"},0.1);tl.from(\"#a2\",{x:140,duration:.4,ease:\"power3.out\"},0.3);tl.to(\"#a2\",{color:\"#F4C542\",duration:.3},1.5);tl.to(\"#a1\",{opacity:.55,duration:.3},1.6);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ]
   },
   {
    "voz": "Veinticinco años del euro. Y al final, el giro del décimo.",
    "texto": "Veinticinco años del euro. Y al final, el giro del décimo.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:104px;text-align:center;white-space:nowrap;\">Menos que antes</div><div class=\"v3chip w\" data-in=\"0.9\" data-a=\"left\">SUBIDA DE PRECIOS + IMPUESTO</div><div class=\"v3c\" data-in=\"2.2\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:ticket\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 50px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">EL GIRO DEL DÉCIMO</span></div></div></div>"
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:104px;text-align:center;white-space:nowrap;\">Menos que antes</div><div class=\"v3chip w\" data-in=\"0.9\" data-a=\"left\">SUBIDA DE PRECIOS + IMPUESTO</div><div class=\"v3c\" data-in=\"2.2\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:ticket\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 50px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">EL GIRO DEL DÉCIMO</span></div></div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ]
   },
   {
    "voz": "En dos mil dos, el Gordo daba unos trescientos mil por décimo. Y sin impuesto.",
    "texto": "En 2002, el Gordo daba unos 300.000 por décimo. Y sin impuesto.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:56px\">2002</div><div data-win=\"el Gordo de 2002\"><div class=\"v3row\" data-in=\"0.5\" data-a=\"left\"><span>Por décimo</span><b>≈ 300.000 €</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\" id=\"i3\" style=\"color:#F4C542\"><span>Impuesto</span><b>0 €</b></div></div><div data-in=\"1.4\" data-a=\"pop\"><i data-icon=\"lucide:banknote\" data-size=\"100\" class=\"\" style=\"color:#0A0A0A\"></i></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Gordo: 300.000 € por décimo hasta 2010; 400.000 € desde 2011 (ARA). Impuesto sobre premios desde el 1-1-2013 (Ley 16/2012).</div><script>{const tl=TL(2);tl.to(\"#i3\",{scale:1.06,yoyo:true,repeat:1,duration:.2},3.2);}</script>"
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:56px\">2002</div><div data-win=\"el Gordo de 2002\"><div class=\"v3row\" data-in=\"0.5\" data-a=\"left\"><span>Por décimo</span><b>≈ 300.000 €</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\" id=\"i3\" style=\"color:#F4C542\"><span>Impuesto</span><b>0 €</b></div></div><div data-in=\"1.4\" data-a=\"pop\"><i data-icon=\"lucide:banknote\" data-size=\"100\" class=\"\" style=\"color:#0A0A0A\"></i></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Gordo: 300.000 € por décimo hasta 2010; 400.000 € desde 2011 (ARA). Impuesto sobre premios desde el 1-1-2013 (Ley 16/2012).</div><script>{const tl=TL(2);tl.to(\"#i3\",{scale:1.06,yoyo:true,repeat:1,duration:.2},3.2);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
   },
   {
    "voz": "Con la subida de precios, hoy serían quinientos cuarenta mil.",
    "texto": "Con la subida de precios, hoy serían 540.000.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:24px\"><div data-win=\"con la subida de precios\"><div class=\"v3row\" data-in=\"0.3\" data-a=\"left\"><span>300.000 € de 2002</span><b>× 1,8 (IPC)</b></div><div class=\"v3big\" style=\"font-size:150px;text-align:center;white-space:nowrap\" data-in=\"1.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"540000\" data-suf=\" €\"></div><div data-in=\"1.7\" data-a=\"fade\" style=\"font:700 28px Inter;color:#8A8A85;text-align:center\">en euros de hoy</div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"stamp\">+80 % DESDE 2002</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">IPC general del INE: 100 € de enero de 2002 = 179,93 € en octubre de 2026. 300.000 × 1,7993 ≈ 540.000 € (cálculo propio).</div>"
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:24px\"><div data-win=\"con la subida de precios\"><div class=\"v3row\" data-in=\"0.3\" data-a=\"left\"><span>300.000 € de 2002</span><b>× 1,8 (IPC)</b></div><div class=\"v3big\" style=\"font-size:150px;text-align:center;white-space:nowrap\" data-in=\"1.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"540000\" data-suf=\" €\"></div><div data-in=\"1.7\" data-a=\"fade\" style=\"font:700 28px Inter;color:#8A8A85;text-align:center\">en euros de hoy</div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"stamp\">+80 % DESDE 2002</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">IPC general del INE: 100 € de enero de 2002 = 179,93 € en octubre de 2026. 300.000 × 1,7993 ≈ 540.000 € (cálculo propio).</div>",
+   "trans": "cut"
   },
   {
    "voz": "El de hoy es de cuatrocientos mil. Tras Hacienda, te deja trescientos veintiocho.",
    "texto": "El de hoy es de 400.000. Tras Hacienda, te deja 328.000.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:22px\"><div data-win=\"el Gordo de hoy\"><div class=\"v3row\"><span>Por décimo</span><b>400.000 €</b></div><div class=\"v3row\" data-in=\"1.6\" data-a=\"left\"><span>Hacienda (20 % de lo que pasa de 40.000)</span><b>−72.000 €</b></div><div class=\"v3big\" style=\"font-size:150px;text-align:center;white-space:nowrap\" data-in=\"2.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"328000\" data-suf=\" €\"></div><div data-in=\"2.7\" data-a=\"fade\" style=\"font:700 28px Inter;color:#8A8A85;text-align:center\">te deja</div></div><div class=\"v3chip\" data-in=\"3.8\" data-a=\"stamp\">−39 % FRENTE A 2002</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">400.000 − 0,2 × (400.000 − 40.000) = 328.000 €; 328.000 / 540.000 = 0,61 (cálculo propio).</div>"
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:22px\"><div data-win=\"el Gordo de hoy\"><div class=\"v3row\"><span>Por décimo</span><b>400.000 €</b></div><div class=\"v3row\" data-in=\"1.6\" data-a=\"left\"><span>Hacienda (20 % de lo que pasa de 40.000)</span><b>−72.000 €</b></div><div class=\"v3big\" style=\"font-size:150px;text-align:center;white-space:nowrap\" data-in=\"2.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"328000\" data-suf=\" €\"></div><div data-in=\"2.7\" data-a=\"fade\" style=\"font:700 28px Inter;color:#8A8A85;text-align:center\">te deja</div></div><div class=\"v3chip\" data-in=\"3.8\" data-a=\"stamp\">−39 % FRENTE A 2002</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">400.000 − 0,2 × (400.000 − 40.000) = 328.000 €; 328.000 / 540.000 = 0,61 (cálculo propio).</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ]
   },
   {
    "voz": "¿Y el décimo? Cuesta veinte euros desde dos mil dos. Con los precios de hoy, serían treinta y seis.",
    "texto": "¿Y el décimo? Cuesta 20 euros desde 2002. Con los precios de hoy, serían 36.",
-   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px;text-align:center;white-space:nowrap;\">¿Y el décimo?</div><div data-win=\"precio del décimo\"><div class=\"v3row\" data-in=\"0.8\" data-a=\"left\"><span>Desde 2002</span><b>20 €</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\" style=\"color:#F4C542\"><span>Con el IPC, hoy</span><b>36 €</b></div></div><div class=\"v3chip\" data-in=\"3.6\" data-a=\"stamp\">NUNCA HA SIDO TAN BARATO</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">El décimo cuesta 20 € desde 2002 (antes, 3.000 pesetas). 20 × 1,7993 = 35,99 € (cálculo propio).</div>"
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px;text-align:center;white-space:nowrap;\">¿Y el décimo?</div><div data-win=\"precio del décimo\"><div class=\"v3row\" data-in=\"0.8\" data-a=\"left\"><span>Desde 2002</span><b>20 €</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\" style=\"color:#F4C542\"><span>Con el IPC, hoy</span><b>36 €</b></div></div><div class=\"v3chip\" data-in=\"3.6\" data-a=\"stamp\">NUNCA HA SIDO TAN BARATO</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">El décimo cuesta 20 € desde 2002 (antes, 3.000 pesetas). 20 × 1,7993 = 35,99 € (cálculo propio).</div>",
+   "trans": "cut"
   },
   {
    "voz": "¿Juegas más que antes? Comenta más o menos.",
    "texto": "¿Juegas más que antes? Comenta MÁS o MENOS.",
-   "html": "<div class=\"col center\" style=\"gap:20px;margin-top:-160px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «MÁS o MENOS»</div><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:56px\">¿juegas más<br>que antes?</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div>"
+   "html": "<div class=\"col center\" style=\"gap:20px;margin-top:-160px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «MÁS o MENOS»</div><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:56px\">¿juegas más<br>que antes?</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
   }
  ]
 }

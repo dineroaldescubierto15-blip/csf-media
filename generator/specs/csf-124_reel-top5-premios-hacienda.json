@@ -149,42 +149,92 @@
   {
    "voz": "Te toca el cuarto: son veinte mil. Hacienda: cero.",
    "texto": "Te toca el cuarto: son 20.000. Hacienda: 0.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:40px\">TOP 5 · N.º 2</div><div data-win=\"4.º premio\" id=\"w1\"><div style=\"font:700 38px Inter;color:#CFCFCA;text-align:center\">Te toca el cuarto</div><div class=\"v3big\" id=\"c1\" style=\"font-size:150px;text-align:center;white-space:nowrap;\">20.000 €</div><div id=\"hz\" style=\"display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px\"><i data-icon=\"lucide:landmark\" data-size=\"70\" class=\"g\"></i><div style=\"font:800 56px Inter;color:#F5F5F2\">Hacienda: <span style=\"color:#F4C542\">0 €</span></div></div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#c1\",{scale:.7,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#hz\",{y:30,duration:.35},0.4);tl.to(\"#hz\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.7);}</script>"
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:40px\">TOP 5 · N.º 2</div><div data-win=\"4.º premio\" id=\"w1\"><div style=\"font:700 38px Inter;color:#CFCFCA;text-align:center\">Te toca el cuarto</div><div class=\"v3big\" id=\"c1\" style=\"font-size:150px;text-align:center;white-space:nowrap;\">20.000 €</div><div id=\"hz\" style=\"display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px\"><i data-icon=\"lucide:landmark\" data-size=\"70\" class=\"g\"></i><div style=\"font:800 56px Inter;color:#F5F5F2\">Hacienda: <span style=\"color:#F4C542\">0 €</span></div></div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#c1\",{scale:.7,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#hz\",{y:30,duration:.35},0.4);tl.to(\"#hz\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ]
   },
   {
    "voz": "Top cinco: lo que se lleva Hacienda de cada premio. Al final, la calculadora.",
    "texto": "Top 5: lo que se lleva Hacienda de cada premio. Al final, la calculadora.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:100px;text-align:center;white-space:nowrap;\">¿Cuánto se lleva?</div><div class=\"v3chip w\" data-in=\"0.9\" data-a=\"left\">DE CADA PREMIO, DEL 5 AL 1</div><div class=\"v3c\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:calculator\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">CALCULADORA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"3.8\" data-a=\"left\">CON TU PREMIO Y TU PARTE</div></div>"
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:100px;text-align:center;white-space:nowrap;\">¿Cuánto se lleva?</div><div class=\"v3chip w\" data-in=\"0.9\" data-a=\"left\">DE CADA PREMIO, DEL 5 AL 1</div><div class=\"v3c\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:calculator\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">CALCULADORA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"3.8\" data-a=\"left\">CON TU PREMIO Y TU PARTE</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ]
   },
   {
    "voz": "Quinto: seis mil, y cuarto: veinte mil. A Hacienda, cero en los dos.",
    "texto": "Quinto: 6.000, y cuarto: 20.000. A Hacienda, 0 en los dos.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\">N.º 5 Y N.º 4</div><div data-win=\"quinto y cuarto\"><div class=\"v3row\" data-in=\"0.3\" data-a=\"left\"><span>5.º premio</span><b>6.000 €</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>4.º premio</span><b>20.000 €</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\" style=\"color:#F4C542\"><span>Hacienda</span><b>0 €</b></div></div><div data-in=\"3.2\" data-a=\"pop\"><i data-icon=\"lucide:circle-check\" data-size=\"90\" class=\"\" style=\"color:#0A0A0A\"></i></div></div>"
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\">N.º 5 Y N.º 4</div><div data-win=\"quinto y cuarto\"><div class=\"v3row\" data-in=\"0.3\" data-a=\"left\"><span>5.º premio</span><b>6.000 €</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>4.º premio</span><b>20.000 €</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\" style=\"color:#F4C542\"><span>Hacienda</span><b>0 €</b></div></div><div data-in=\"3.2\" data-a=\"pop\"><i data-icon=\"lucide:circle-check\" data-size=\"90\" class=\"\" style=\"color:#0A0A0A\"></i></div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
   },
   {
    "voz": "Tercero: cincuenta mil. Hacienda, dos mil.",
    "texto": "Tercero: 50.000. Hacienda, 2.000.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:56px\">N.º 3</div><div data-win=\"3.º premio\"><div class=\"v3row\"><span>Premio por décimo</span><b>50.000 €</b></div><div class=\"v3row\" data-in=\"1.3\" data-a=\"left\" id=\"h4\" style=\"color:#F4C542\"><span>Hacienda</span><b>−2.000 €</b></div></div><div class=\"v3chip w\" data-in=\"2.2\" data-a=\"stamp\">EMPIEZA A PAGAR</div></div><script>{const tl=TL(3);tl.to(\"#h4\",{scale:1.06,yoyo:true,repeat:1,duration:.2},1.9);}</script>"
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:56px\">N.º 3</div><div data-win=\"3.º premio\"><div class=\"v3row\"><span>Premio por décimo</span><b>50.000 €</b></div><div class=\"v3row\" data-in=\"1.3\" data-a=\"left\" id=\"h4\" style=\"color:#F4C542\"><span>Hacienda</span><b>−2.000 €</b></div></div><div class=\"v3chip w\" data-in=\"2.2\" data-a=\"stamp\">EMPIEZA A PAGAR</div></div><script>{const tl=TL(3);tl.to(\"#h4\",{scale:1.06,yoyo:true,repeat:1,duration:.2},1.9);}</script>",
+   "trans": "cut"
   },
   {
    "voz": "Segundo: ciento veinticinco mil. Hacienda, diecisiete mil.",
    "texto": "Segundo: 125.000. Hacienda, 17.000.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:56px\">N.º 2</div><div data-win=\"2.º premio\"><div class=\"v3row\"><span>Premio por décimo</span><b>125.000 €</b></div><div class=\"v3row\" data-in=\"1.6\" data-a=\"left\" id=\"h5\" style=\"color:#F4C542\"><span>Hacienda</span><b>−17.000 €</b></div></div><div class=\"v3chip w\" data-in=\"2.8\" data-a=\"stamp\">TE QUEDAN 108.000 €</div></div><script>{const tl=TL(4);tl.to(\"#h5\",{scale:1.06,yoyo:true,repeat:1,duration:.2},2.1);}</script>"
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:56px\">N.º 2</div><div data-win=\"2.º premio\"><div class=\"v3row\"><span>Premio por décimo</span><b>125.000 €</b></div><div class=\"v3row\" data-in=\"1.6\" data-a=\"left\" id=\"h5\" style=\"color:#F4C542\"><span>Hacienda</span><b>−17.000 €</b></div></div><div class=\"v3chip w\" data-in=\"2.8\" data-a=\"stamp\">TE QUEDAN 108.000 €</div></div><script>{const tl=TL(4);tl.to(\"#h5\",{scale:1.06,yoyo:true,repeat:1,duration:.2},2.1);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ]
   },
   {
    "voz": "Y el Gordo: cuatrocientos mil. Hacienda se lleva setenta y dos mil.",
    "texto": "Y el Gordo: 400.000. Hacienda se lleva 72.000.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3big\" data-in=\"0\" data-a=\"slam\" style=\"font-size:96px;text-align:center;white-space:nowrap;\">N.º 1: EL GORDO</div><div data-win=\"Gordo premio\"><div class=\"v3row\"><span>Premio por décimo</span><b>400.000 €</b></div><div class=\"v3row\" data-in=\"1.6\" data-a=\"left\" id=\"h6\" style=\"color:#F4C542\"><span>Hacienda</span><b>−72.000 €</b></div></div><div class=\"v3chip w\" data-in=\"2.9\" data-a=\"stamp\">TE QUEDAN 328.000 €</div></div><script>{const tl=TL(5);tl.to(\"#h6\",{scale:1.08,yoyo:true,repeat:1,duration:.2},2.3);}</script>"
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3big\" data-in=\"0\" data-a=\"slam\" style=\"font-size:96px;text-align:center;white-space:nowrap;\">N.º 1: EL GORDO</div><div data-win=\"Gordo premio\"><div class=\"v3row\"><span>Premio por décimo</span><b>400.000 €</b></div><div class=\"v3row\" data-in=\"1.6\" data-a=\"left\" id=\"h6\" style=\"color:#F4C542\"><span>Hacienda</span><b>−72.000 €</b></div></div><div class=\"v3chip w\" data-in=\"2.9\" data-a=\"stamp\">TE QUEDAN 328.000 €</div></div><script>{const tl=TL(5);tl.to(\"#h6\",{scale:1.08,yoyo:true,repeat:1,duration:.2},2.3);}</script>",
+   "trans": "cut"
   },
   {
    "voz": "Solo pagan los tres primeros: lo que pasa de cuarenta mil, al veinte por ciento. Y no va a la renta.",
    "texto": "Solo pagan los tres primeros: lo que pasa de 40.000, al 20 %. Y no va a la renta.",
-   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\">LA REGLA</div><div data-win=\"solo los 3 primeros\"><div class=\"v3row\" data-in=\"0.8\" data-a=\"left\"><span>Exento por décimo</span><b>40.000 €</b></div><div class=\"v3row\" data-in=\"2.4\" data-a=\"left\" id=\"r7\" style=\"color:#F4C542\"><span>Lo que pasa de ahí</span><b>20 %</b></div></div><div class=\"v3chip w\" data-in=\"1.6\" data-a=\"stamp\">SOLO 1.º, 2.º Y 3.º</div><div class=\"dark\" data-in=\"3.6\" data-a=\"up\" style=\"font-size:56px\">y no va a la renta</div></div><script>{const tl=TL(6);tl.to(\"#r7\",{scale:1.06,yoyo:true,repeat:1,duration:.2},4.7);}</script><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Gravamen especial: 40.000 € exentos por décimo y 20 % del resto, retenido al cobrar; no se declara en el IRPF (Agencia Tributaria). Premios por décimo: SELAE 2026.</div>"
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\">LA REGLA</div><div data-win=\"solo los 3 primeros\"><div class=\"v3row\" data-in=\"0.8\" data-a=\"left\"><span>Exento por décimo</span><b>40.000 €</b></div><div class=\"v3row\" data-in=\"2.4\" data-a=\"left\" id=\"r7\" style=\"color:#F4C542\"><span>Lo que pasa de ahí</span><b>20 %</b></div></div><div class=\"v3chip w\" data-in=\"1.6\" data-a=\"stamp\">SOLO 1.º, 2.º Y 3.º</div><div class=\"dark\" data-in=\"3.6\" data-a=\"up\" style=\"font-size:56px\">y no va a la renta</div></div><script>{const tl=TL(6);tl.to(\"#r7\",{scale:1.06,yoyo:true,repeat:1,duration:.2},4.7);}</script><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Gravamen especial: 40.000 € exentos por décimo y 20 % del resto, retenido al cobrar; no se declara en el IRPF (Agencia Tributaria). Premios por décimo: SELAE 2026.</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ]
   },
   {
    "voz": "Comenta premio y te la envío gratis.",
    "texto": "Comenta PREMIO y te la envío gratis.",
-   "html": "<div class=\"col center\" style=\"gap:20px;margin-top:-160px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «PREMIO»</div><img id=\"imc\" src=\"assets/calc.png\" data-in=\"0\" data-a=\"pop\" style=\"width:300px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:56px\">calculadora gratis:<br>cuánto te queda</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div><script>{const tl=TL(7);tl.to('#imc',{scale:1.08,duration:3,ease:'none'},0.3);}</script>"
+   "html": "<div class=\"col center\" style=\"gap:20px;margin-top:-160px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «PREMIO»</div><img id=\"imc\" src=\"assets/calc.png\" data-in=\"0\" data-a=\"pop\" style=\"width:300px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:56px\">calculadora gratis:<br>cuánto te queda</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div><script>{const tl=TL(7);tl.to('#imc',{scale:1.08,duration:3,ease:'none'},0.3);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
   }
  ]
 }
