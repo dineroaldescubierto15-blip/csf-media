@@ -1,0 +1,229 @@
+{
+ "slug": "csf-119_reel-euro-25-menu-del-dia-1470",
+ "music_seed": 119,
+ "estilo": "v3a",
+ "pasos": [
+  "2002",
+  "El menú",
+  "Hoy"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Serie «25 años del euro» N.º 1 (docs/series.md, serie 3): antes vs ahora con el IPC del INE",
+  "idea": "Con el IPC, 10 € de enero de 2002 son 17,99 € en octubre de 2026 (×1,8). El menú del día pasó de como mucho 1.000 pesetas (6,01 €) a 14,70 € de media (×2,45): si hubiera subido como el IPC, costaría 10,81 €.",
+  "por_que_se_comparte": "Generacional y oportuno (el 1 de enero se cumplen 25 años de las monedas de euro), todo el mundo conoce el menú del día y discute si come fuera o lleva táper.",
+  "palabra_clave": "Menú del día",
+  "ganchos": [
+   "Lo que costaba diez euros en dos mil dos, hoy cuesta dieciocho. (4,5,4 = 13)",
+   "El menú del día costaba mil pesetas. Hoy, catorce con setenta. (3,5,4 = 12)",
+   "Tu menú del día debería costar diez con ochenta. (4,4,4 = 12)"
+  ],
+  "gancho": "Lo que costaba diez euros en dos mil dos, hoy cuesta dieciocho.",
+  "bucle": "La escena 1 abre '¿Y el menú del día?' (chip en pantalla) y la 2 promete 'algo que ha subido mucho más'; se paga en la 5-6 con 14,70 € y ×2,4.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "10 € → 18 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Algo subió mucho más"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "1.000 pesetas"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Lo normal: 10,80 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "De verdad: 14,70 €"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "×2,4 vs ×1,8"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "¿Menú o táper?"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (la cuenta): se compensa con la calculadora que se escribe y el rodillo.",
+  "re_ganchos": [
+   "~4 s: 'Pero hay algo que ha subido mucho más'",
+   "~8 s: 'como mucho, mil pesetas'",
+   "~12 s: 'Si hubiera subido como los demás precios'",
+   "~17 s: 'Pero el menú medio ya cuesta…'"
+  ],
+  "recompensa": "La cuenta del IPC aplicada a algo cotidiano y el contraste ×2,4 frente a ×1,8.",
+  "cta": "Decisión A/B (E7): '¿Tú, menú o táper? Coméntalo' (pantalla: COMENTA «MENÚ» O «TÁPER») (E2: palabra para comentar). Sin regalo (no hay uno que valga la pena: docs/regalos.md).",
+  "skills": "estilo v3-A (ventanas, barras, calculadora type, filas, interruptor), gsap (wheel, slam, stamp, TL), iconos Lucide (utensils, arrow-right).",
+  "visual": "estilo v3-A: comparador 2002 → hoy + ticket de menú + calculadora (familia nueva: antes vs ahora)",
+  "claridad": "Una idea: el menú subió más que los precios. Cifras dichas cuando se ven; el año 2002 en la voz es parte del gancho (no es reto).",
+  "fuentes": [
+   "INE, IPC general (serie IPC290751): 100 € de enero de 2002 = 179,93 € en octubre de 2026 (calcmycompound.com, consultado el 20-12-2026)",
+   "Hostelería de España y Edenred, octubre de 2026: menú del día 14,70 € de media; País Vasco 16,30 € (Qué!, 30-11-2026)",
+   "Menú antes del euro: 'mil pesetas daban para un menú del día y algo más' (Ultima Hora, 15-12-2026); unas 700 pesetas (Bankinter)",
+   "Cálculo propio: 6,01 × 1,7993 = 10,81 €; 14,70 ÷ 6,01 = 2,45"
+  ],
+  "experimentos": [
+   "E8",
+   "E7",
+   "E2",
+   "E6"
+  ],
+  "nota_experimentos": "E8 (serie 25 años del euro); E7 cierre A/B; sin E1 (el anterior no-reto, csf-117, tampoco: alterna con csf-116), sin E4 ni E5. E3: domingo, reto + este tema.",
+  "idea_banco": "I21",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Consecuencia: 10 € de 2002 = 18 € hoy",
+    "clave": "18",
+    "visual": "Ventana 2002 10 € → HOY 18 € dorado, barra IPC +80 %, chip ¿Y EL MENÚ DEL DÍA?",
+    "texto_pantalla": "10 € → 18 € · +80 %"
+   },
+   {
+    "escena": 2,
+    "idea": "Re-gancho: algo ha subido mucho más",
+    "clave": "MENÚ DEL DÍA",
+    "visual": "MUCHO MÁS + icono cubiertos + MENÚ DEL DÍA en sello",
+    "texto_pantalla": "MUCHO MÁS · MENÚ DEL DÍA"
+   },
+   {
+    "escena": 3,
+    "idea": "Antes del euro: como mucho 1.000 pesetas",
+    "clave": "6",
+    "visual": "Ventana menu_2001.txt con filas y ≈ 6 €",
+    "texto_pantalla": "1.000 pts · ≈ 6 €"
+   },
+   {
+    "escena": 4,
+    "idea": "Lo normal según el IPC",
+    "clave": "10,80",
+    "visual": "Calculadora 6,01 × 1,80 escrita + rodillo 10,80 €",
+    "texto_pantalla": "10,80 €"
+   },
+   {
+    "escena": 5,
+    "idea": "Lo que cuesta de verdad",
+    "clave": "14,70",
+    "visual": "Rodillo 14,70 €, barras IPC vs real, fila País Vasco 16,30 €",
+    "texto_pantalla": "14,70 € · 16,30 €"
+   },
+   {
+    "escena": 6,
+    "idea": "Remate: ×2,4 frente a ×1,8",
+    "clave": "×2,4",
+    "visual": "Fila ×2,4 con golpe + fila ×1,8",
+    "texto_pantalla": "×2,4 · ×1,8"
+   },
+   {
+    "escena": 7,
+    "idea": "Decisión A/B para comentar",
+    "clave": "TÁPER",
+    "visual": "Interruptor Menú/Táper que cambia + chip COMENTA",
+    "texto_pantalla": "COMENTA «MENÚ» O «TÁPER»"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Lo que costaba diez euros en dos mil dos, hoy cuesta dieciocho.",
+   "texto": "Lo que costaba 10 euros en 2002, hoy cuesta 18.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "dur": 3.4,
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">25 AÑOS DEL EURO · N.º 1</div><div data-win=\"precios_2002_vs_2026\" id=\"w1\"><div style=\"display:flex;align-items:center;justify-content:space-between;gap:20px\"><div id=\"a1\" style=\"text-align:center\"><div style=\"font:800 34px Inter;color:#8A8A85\">2002</div><div style=\"font:900 130px Inter;color:#F5F5F2;line-height:1\">10 €</div></div><i data-icon=\"lucide:arrow-right\" data-size=\"100\" class=\"g\" id=\"ar1\"></i><div id=\"b1\" style=\"text-align:center\"><div style=\"font:800 34px Inter;color:#8A8A85\">HOY</div><div class=\"v3big\" style=\"font-size:170px;line-height:1\">18 €</div></div></div><div class=\"v3bar\" style=\"margin-top:30px\"><i id=\"br1\" style=\"width:100%\"></i></div><div style=\"display:flex;justify-content:space-between;font:800 30px Inter;color:#8A8A85;margin-top:10px\"><span>precios (IPC)</span><span id=\"pc1\" style=\"color:#F4C542\">+80 %</span></div></div><div class=\"v3chip w\" id=\"q1\" style=\"font-size:42px\">¿Y EL MENÚ DEL DÍA?</div></div><div class=\"src\">INE, IPC general: 100 € de enero de 2002 = 179,93 € en octubre de 2026.</div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#a1\",{scale:.8,duration:.35},0.1);tl.from(\"#ar1\",{x:-30,duration:.3},0.4);tl.from(\"#b1\",{scale:.7,duration:.35,ease:\"back.out(2)\"},0.7);tl.from(\"#br1\",{width:\"55%\",duration:.8,ease:\"power2.out\"},0.6);tl.from(\"#q1\",{y:30,duration:.3},1.0);tl.to(\"#b1\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.6);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Pero hay algo que ha subido mucho más. El menú del día.",
+   "texto": "Pero hay algo que ha subido mucho más. El menú del día.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:34px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px;text-align:center\">MUCHO MÁS</div><div class=\"v3c\" data-in=\"0.6\" data-a=\"pop\" data-sfx=\"pop\" style=\"padding:40px\"><i data-icon=\"lucide:utensils\" data-size=\"170\" class=\"g\"></i></div><div class=\"v3big\" data-in=\"1.7\" data-a=\"stamp\" style=\"font-size:110px;text-align:center;line-height:1\">MENÚ DEL DÍA</div><div class=\"v3chip w\" data-in=\"2.4\" data-a=\"left\">PRIMERO · SEGUNDO · POSTRE</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Antes del euro costaba, como mucho, mil pesetas. Seis euros.",
+   "texto": "Antes del euro costaba, como mucho, 1.000 pesetas. 6 euros.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">ANTES DEL EURO</div><div data-win=\"menu_2001.txt\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\" data-in=\"0.4\" data-a=\"left\"><span>Primero + segundo</span><b>✓</b></div><div class=\"v3row\" data-in=\"0.8\" data-a=\"left\"><span>Postre, pan y bebida</span><b>✓</b></div><div class=\"v3row\" data-in=\"1.6\" data-a=\"left\" data-sfx=\"pop\"><span>Precio, como mucho</span><b style=\"font-size:60px\">1.000 pts</b></div><div class=\"v3big\" style=\"font-size:190px;text-align:center;white-space:nowrap;margin-top:10px\" data-in=\"2.6\" data-a=\"pop\" data-sfx=\"pop\">≈ 6 €</div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">1.000 pesetas = 6,01 €. Precio orientativo: Ultima Hora (15-12-2026) y Bankinter (unas 700 pesetas).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Si hubiera subido como los demás precios, hoy costaría diez con ochenta.",
+   "texto": "Si hubiera subido como los demás precios, hoy costaría 10,80.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:60px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">SI SUBIERA COMO EL IPC</div><div data-win=\"calculadora_ipc\"><div class=\"v3mono\" data-in=\"0.3\" data-a=\"type\" style=\"font-size:52px;text-align:center\">6,01 € × 1,80</div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>IPC desde 2002</span><b>+80 %</b></div><div class=\"v3big\" style=\"font-size:200px;text-align:center;white-space:nowrap;margin-top:16px\" data-in=\"2.4\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"10.8\" data-dec=\"2\" data-suf=\" €\">10,80 €</div></div><div class=\"v3chip w\" data-in=\"3.4\" data-a=\"up\">LO \"NORMAL\"</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">6,01 € × 1,7993 (IPC enero 2002-octubre 2026, INE) = 10,81 €.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Pero el menú medio ya cuesta catorce con setenta. En el País Vasco, dieciséis con treinta.",
+   "texto": "Pero el menú medio ya cuesta 14,70. En el País Vasco, 16,30.",
+   "sfx": [],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:22px;margin-top:110px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">MENÚ DEL DÍA · 2026</div><div data-win=\"hosteleria_2026\"><div class=\"v3big\" style=\"font-size:180px;text-align:center;white-space:nowrap\" data-in=\"1.1\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"14.7\" data-dec=\"2\" data-suf=\" €\">14,70 €</div><div style=\"margin-top:20px\"><div style=\"display:flex;justify-content:space-between;font:800 30px Inter;color:#8A8A85\"><span>Como el IPC</span><span>10,80 €</span></div><div class=\"v3bar\" style=\"margin:8px 0 18px\"><i id=\"ba5\" style=\"width:66%;background:#8A8A85\"></i></div><div style=\"display:flex;justify-content:space-between;font:800 30px Inter;color:#F4C542\"><span>De verdad</span><span>14,70 €</span></div><div class=\"v3bar\" style=\"margin-top:8px\"><i id=\"bb5\" style=\"width:90%\"></i></div></div><div class=\"v3row\" id=\"pv5\" data-in=\"3.0\" data-a=\"left\" data-sfx=\"pop\" style=\"margin-top:20px\"><span>País Vasco</span><b style=\"font-size:60px\">16,30 €</b></div></div><div class=\"v3chip\" data-in=\"2.2\" data-a=\"punch\" data-sfx=\"pop\">≈ 3,90 € MÁS DE LO \"NORMAL\"</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Hostelería de España y Edenred, octubre de 2026.</div><script>{const tl=TL(4);tl.from(\"#ba5\",{width:\"0%\",duration:.6},0.3);tl.from(\"#bb5\",{width:\"0%\",duration:.8},1.3);tl.to(\"#pv5\",{scale:1.06,yoyo:true,repeat:1,duration:.25},4.2);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Casi dos veces y media lo de antes. Los precios, menos de dos.",
+   "texto": "Casi 2,5 veces lo de antes. Los precios, menos de 2.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px;margin-top:130px\"><div class=\"v3c\" data-in=\"0\" data-a=\"pop\" style=\"padding:26px\"><i data-icon=\"lucide:utensils\" data-size=\"110\" class=\"g\"></i></div><div data-win=\"desde_2002\"><div class=\"v3row\"><span>Menú del día</span><b data-in=\"0.2\" data-a=\"slam\" data-sfx=\"boom\" style=\"font-size:120px;color:#F4C542\">×2,4</b></div><div class=\"v3row\" data-in=\"2.0\" data-a=\"left\" style=\"border:0\"><span>Precios en general</span><b style=\"font-size:90px\">×1,8</b></div></div><div class=\"v3chip\" data-in=\"2.8\" data-a=\"stamp\" data-sfx=\"pop\">25 AÑOS DE EURO</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">14,70 € ÷ 6,01 € = 2,45; IPC ×1,80 (INE). Cálculo propio.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Tú, menú o táper? Coméntalo.",
+   "texto": "¿Tú, menú o táper? Coméntalo.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:28px;margin-top:-20px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px\">¿Y tú?</div><div class=\"tg\" data-in=\"0\" data-a=\"pop\" style=\"font-size:56px\"><span id=\"t7a\" class=\"on\">Menú</span><span id=\"t7b\">Táper</span></div><div class=\"v3chip\" data-in=\"0.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">COMENTA «MENÚ» O «TÁPER»</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(6);tl.set(\"#t7a\",{className:\"\"},0.9);tl.set(\"#t7b\",{className:\"on\"},0.9);tl.set(\"#t7a\",{className:\"on\"},1.6);tl.set(\"#t7b\",{className:\"\"},1.6);}</script>",
+   "trans": "cut"
+  }
+ ]
+}
