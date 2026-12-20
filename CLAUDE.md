@@ -206,7 +206,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
       publicar (aunque alguien lo apruebe otra vez). No la borres ni la cambies; no reutilices un slug publicado.
     - `config-telegram` (no tocar).
   - Escenario "Aprobar o rechazar desde Telegram" (webhook del bot): cambia `estado` a aprobado/rechazado y guarda feedback.
-  - Escenario "Publicar en Instagram": a las 9:30, a las 13:30 y a las 19:30 (desde el 13-12-2026, decisión de Pol tras ver que la franja de las 17:00 rendía la mitad) publica un reel `aprobado` (mayor `prioridad` y luego
+  - Escenario "Publicar en Instagram": a las 9:30, a las 13:30 y a las 19:30 (desde el 13-12-2026, decisión de Pol tras ver que la franja de las 17:00 rendía la mitad; **el 20-12-2026 Pol pidió pasar la de la mañana a las 10:30**, con el aviso a las 9:30: pendiente de que reconecte el conector de Make con permiso para editar escenarios; cuando esté, cambia en el escenario el `restrict` 08:30→09:30 y 09:30→10:30 y en los filtros la hora "8"→"9" y "9"→"10", y actualiza esta línea) publica un reel `aprobado` (mayor `prioridad` y luego
     más antiguo), con portada en el fotograma de 2,5 s. Los carruseles no se publican mientras dure "solo Reels".
     Avisos (24-11-2026, decisión de Pol): el mismo escenario corre también a las 8:30, 12:30 y 18:30; si no hay
     nada aprobado avisa a Pol por Telegram ("d'aquí a 1 hora…") y, si en una franja no se publica, le dice que no
@@ -288,14 +288,15 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    des del Studio amb nota a `notes/<id>` = refés-lo amb la nota.
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
    de 3 en cola): **1 reto de ahorro** (`docs/retos.md`, prioridad 1), **los lunes y jueves 1 de bitcoin**
-   (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 9:30, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 9:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
+   (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: franja de la mañana, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 9:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
    (guion propio, datos revisados hoy) y después temas nuevos. Lanza los workflows de render en paralelo.
 4. Actualidad: busca noticias financieras de las últimas 24 h relevantes para el público (BCE, Euríbor, IPC,
    fiscalidad, grandes movimientos de mercado o de Bitcoin, cambios en productos de ahorro populares en España).
    Solo si hay algo **realmente relevante**, crea además un Reel de actualidad con `prioridad` = 1.
-   Orden del día (09-12-2026, sustituye al del 27-11): el **reto** sale el primero (9:30) y, si hay una noticia
-   **muy importante**, su Reel sale el **segundo** (13:30). Cómo: los dos con `prioridad` 1 y el reto registrado
-   antes (`fecha` más antigua); el resto (bitcoin incluido), `prioridad` 0. Tras crear los registros, envía a Pol la lista de la cola
+   Orden del día (20-12-2026, decisión de Pol: la franja de las 13:30 es la que mejor funciona): el **reto** sale el
+   **segundo** (13:30). El primero (franja de la mañana) es la noticia **muy importante** si la hay o, si no, el mejor
+   de los otros. Cómo: los dos con `prioridad` 1 y el de la mañana registrado antes (`fecha` más antigua); el resto
+   (bitcoin incluido), `prioridad` 0. Si quedan aprobados de días anteriores, ajusta prioridad y fecha para que el reto caiga a las 13:30. Tras crear los registros, envía a Pol la lista de la cola
    (aprobados en orden de publicación con número y tema, y pendientes) con `tools/send_msg.py`.
 5. Elige temas sin repetir los publicados/pendientes recientes (mira los slugs de la cola). Varía pilares.
 6. Para cada carrusel o reel: lee `docs/skills-video.md` y prepara las skills útiles (3D con Blender/Poly Haven si hay un objeto); investiga y verifica datos (WebSearch), calcula cifras con Python, escribe el spec con
