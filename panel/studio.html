@@ -210,7 +210,7 @@ $('#newidea').onclick=()=>{go('inici',true);setTimeout(()=>{const t=$('#ideatxt'
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&VIEWS[h])go(h,false)});
 try{const p=localStorage.getItem('csf-pal');if(p)document.documentElement.dataset.pal=p}catch(e){}
 
-const thumb=(t,badge,hot)=>`<div class="thumb">${t?`<img src="${esc(t)}" alt="" loading="lazy">`:''}${badge?`<span class="badge${hot?' hot':''}">${esc(badge)}</span>`:''}</div>`;
+const thumb=(t,badge,hot)=>`<div class="thumb">${t?`<img src="${esc(t)}" alt="" loading="lazy" onerror="this.remove()">`:''}${badge?`<span class="badge${hot?' hot':''}">${esc(badge)}</span>`:''}</div>`;
 const title=c=>(c||'').split('\n')[0];
 const serieTag=s=>s?`<span class="tag">${esc(s)}</span>`:'';
 const reelsSorted=()=>D.reels.slice().sort((a,b)=>b.publicado.localeCompare(a.publicado));
@@ -353,7 +353,7 @@ function wireLive(){const b=$('#livebtn');if(b)b.onclick=()=>loadLive(true);if(!
 async function loadLive(manual){const st=$('#livest');if(st)st.textContent='Llegint la cua de Make…';
  try{const recs=await allRecords();const old={};D.cola.forEach(c=>old[c.slug||c.id]=c);
   const cola=recs.filter(r=>r.data&&r.data.tipo==='post'&&r.data.media==='reel'&&!r.data.publicado_en&&['pendiente','aprobado'].includes(r.data.estado)).map(r=>{const d=r.data,o=old[r.key]||{};
-   return {...o,id:o.id||(r.key.match(/^csf-\d+/)||[r.key])[0],slug:r.key,estado:d.estado,prioridad:d.prioridad||0,fecha:d.fecha,caption:d.caption||'',video_url:d.video_url||'',thumb:o.thumb||(RAW+encodeURIComponent(r.key)+'/cover.jpg')}});
+   return {...o,id:o.id||(r.key.match(/^csf-\d+/)||[r.key])[0],slug:r.key,estado:d.estado,prioridad:d.prioridad||0,fecha:d.fecha,caption:d.caption||'',video_url:d.video_url||'',thumb:o.thumb||('thumbs/'+((r.key.match(/^csf-\d+/)||[r.key])[0])+'.jpg')}});
   D.cola=cola;LIVE={tried:1,st:'Cua llegida de Make ara mateix ('+new Date().toLocaleTimeString('ca-ES',{hour:'2-digit',minute:'2-digit',timeZone:TZ})+').',at:Date.now()};
   if(['pendents','aprovats','inici'].includes(cur))go(cur,false);else $('#nav').innerHTML=navHTML(cur)}
  catch(e){LIVE.st=manual?errTxt(e):'Dades de la última càrrega del tauler.';const s2=$('#livest');if(s2)s2.textContent=LIVE.st}}
