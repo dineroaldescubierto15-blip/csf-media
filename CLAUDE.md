@@ -286,6 +286,9 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    de Pol (aprobado / rechazado / pendiente) i ho anota a la col·lecció `decisions` (`via`="make"). Si no va poder
    connectar, `via`="pendent": aplica-ho tu al data store (mai si té `publicado_en`) i posa `via`="aplicat". Un rebutjat
    des del Studio amb nota a `notes/<id>` = refés-lo amb la nota.
+   **Revisions en directe (20-12-2026)**: des de «Pendents» Pol envia revisions (fonètica, temàtica, disseny, altres) a la
+   col·lecció `revisions`; la pàgina engega la tasca «CSF – revisions des del Studio» (sense horari) i la pestanya
+   «Revisions en directe» mostra els `passos`. Procediment a `docs/revisions.md`; la tasca diària processa les `nova` que trobi.
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
    de 3 en cola): **1 reto de ahorro** (`docs/retos.md`, prioridad 1), **los lunes y jueves 1 de bitcoin**
    (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 10:30, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 10:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
