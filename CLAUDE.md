@@ -271,7 +271,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    resultats, audiència, estrateg/nínxol, competència, guionista/idees, ganxos, sèries, regals, experiments, cervell, paleta).
    Cada dia, després de 2d: `tools/studio_datos.py <sortida de panel_csf + panel_analisis> <nínxol desxifrat> <sortida>`
    (miniatures de `posts/<slug>/cover.jpg`) i torna a publicar l'artifact amb `Artifact` (`url` de dalt, `file_path` =
-   l'index.html, que es baixa amb `Artifact read` si no el tens, `root` = la sortida i `files` = `studio.json` + `thumbs/*.jpg`).
+   una còpia de `panel/studio.html` posada a la sortida com a `index.html`, `root` = la sortida i `files` = `studio.json` + `thumbs/*.jpg`).
    **Llegeix-ne la base de dades** amb `ArtifactData` (`list`): `idees` (idees que Pol apunta: fes-les i posa `estado`="fet"
    quan surti el Reel), `fer` (ids del banc `nicho/ideas.json` que Pol vol primer), `notes` (nota per Reel pendent: aplica-la
    i rehaz el vídeo) i `marca` (fets que el "cervell" ha de saber: passa'ls a CLAUDE.md o als docs). Dades desxifrades mai al repo.

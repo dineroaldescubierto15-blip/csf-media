@@ -1,0 +1,419 @@
+<title>CSF Studio</title>
+<meta name="claude:search" content="Tauler de treball de Capital Sin Filtros amb l'aspecte d'un Content Hub: barra lateral bordeus i targetes rosades. Mostra els Reels pendents i aprovats amb la seva franja, calendari, resultats, audiència, el millor del nínxol, competència, idees, ganxos, sèries, regals, experiments i el cervell de la marca. També s'hi poden apuntar idees i notes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sb1:#7b1430;--sb2:#470a1b;--acc:#8c1a3c;--acc-ink:#fff;--bg:#f7f0ee;--bg2:#fbe6ea;--card:rgba(255,255,255,.74);--tint:#f6e3e6;--line:#ecd6d9;--ink:#1d1416;--mut:#76686a;--chip:#f3dfe3;--ok:#1f7a45;--bad:#b3261e;--warn:#a16207}
+:root[data-pal=capital]{--sb1:#121211;--sb2:#050505;--acc:#c99a1e;--acc-ink:#0a0a0a;--bg:#efeee9;--bg2:#f6efd6;--tint:#f3ecd6;--line:#e3ddca;--chip:#f1e8cd}
+:root[data-pal=taronja]{--sb1:#c2410c;--sb2:#7c2d12;--acc:#c2410c;--bg:#fbf2ec;--bg2:#fde4d3;--tint:#fbe7da;--line:#f1d8c8;--chip:#fbe2d1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#160f10;--bg2:#2a1418;--card:rgba(38,26,29,.86);--tint:#2e1d21;--line:#3d2a2e;--ink:#f5ecea;--mut:#b9a7aa;--chip:#3a2529}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#160f10;--bg2:#2a1418;--card:rgba(38,26,29,.86);--tint:#2e1d21;--line:#3d2a2e;--ink:#f5ecea;--mut:#b9a7aa;--chip:#3a2529}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);font-weight:600}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+/* barra lateral */
+.sb{position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,var(--sb1),var(--sb2));color:#f7e9ec;padding:18px 12px calc(14px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:2px}
+.brand{padding:2px 10px 12px}.brand b{display:block;font:800 19px/1.1 "Inter Tight",Inter,sans-serif;color:#fff;letter-spacing:-.01em}.brand span{font-size:12px;opacity:.75}
+.newbtn{margin:0 4px 10px;border:0;border-radius:999px;padding:10px 14px;background:rgba(255,255,255,.95);color:var(--sb1);font-weight:700;display:flex;gap:6px;align-items:center;justify-content:center;min-height:40px}
+:root[data-pal=capital] .newbtn{color:#0a0a0a;background:#F4C542}
+.sec{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.6;padding:12px 12px 4px}
+.nav{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;font-size:14px;color:#f7e9ec;cursor:pointer;min-height:36px}
+.nav svg{width:16px;height:16px;flex:none;opacity:.9}
+.nav:hover{background:rgba(255,255,255,.1)}
+.nav[aria-current=page]{background:rgba(255,255,255,.95);color:var(--sb1);font-weight:700}
+:root[data-pal=capital] .nav[aria-current=page]{color:#0a0a0a}
+.nav .ct{margin-left:auto;font-size:11px;opacity:.85;background:rgba(255,255,255,.16);border-radius:999px;padding:0 7px}
+.nav[aria-current=page] .ct{background:var(--chip);color:var(--sb1)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 8px 2px;border-top:1px solid rgba(255,255,255,.14)}
+.av{width:36px;height:36px;border-radius:50%;background:#F4C542;color:#0a0a0a;display:grid;place-items:center;font:800 13px "Inter Tight",sans-serif;flex:none}
+.me small{display:block;opacity:.75;font-size:11.5px}
+/* principal */
+.main{position:relative;padding:14px max(4vw,16px,env(safe-area-inset-right,0px)) 48px max(3vw,16px);background:radial-gradient(1100px 520px at 70% -10%,var(--bg2),transparent 70%),var(--bg)}
+.top{display:flex;align-items:center;gap:12px;min-height:38px}
+.pill{margin:0 auto;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--mut);text-align:center}
+.pill b{color:var(--acc)}
+.date{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.burger{display:none;border:0;background:var(--card);border-radius:10px;width:40px;height:40px;color:var(--ink)}
+.view{max-width:1180px;margin:0 auto;padding-top:14px}
+h1{font:800 clamp(30px,4.2vw,46px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;margin:6px 0 6px}
+h1.c{text-align:center}
+.sub{font:italic 700 clamp(17px,2vw,22px)/1.2 "Inter Tight",Inter,sans-serif;color:var(--acc);margin:0 0 22px}
+.sub.c{text-align:center}
+h2{font:800 20px/1.2 "Inter Tight",Inter,sans-serif;margin:28px 0 12px;letter-spacing:-.01em}
+.lead{color:var(--mut);max-width:72ch;margin:-2px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 24px rgba(80,20,35,.05)}
+.tint{background:linear-gradient(180deg,var(--card),var(--tint))}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.lab{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.hc h3{margin:4px 0 2px;font:700 16px/1.25 Inter,sans-serif}
+.hc p{margin:0;color:var(--mut);font-size:13px}
+.hc{cursor:pointer;transition:transform .15s}
+.hc:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.hc{transition:none}.hc:hover{transform:none}}
+.idea{margin:18px auto 8px;max-width:760px}
+.idea textarea{width:100%;border:0;background:transparent;resize:vertical;min-height:52px;font:16px/1.4 Inter,sans-serif;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12.5px;min-height:32px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.go{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);font-size:20px;display:grid;place-items:center}
+.btn{border:0;border-radius:999px;background:var(--acc);color:var(--acc-ink);padding:8px 14px;font-weight:600;font-size:13px;min-height:36px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.hint{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;max-width:980px;margin:14px auto 0}
+.step{padding:12px}.step b{display:block;font:800 24px "Inter Tight",sans-serif}.step span{font-size:12px;color:var(--mut)}
+.thumb{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#0a0a0a;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:6px;top:6px;background:rgba(10,10,10,.75);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}
+.badge.hot{background:#F4C542;color:#0a0a0a}
+.vc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
+.vc h3{margin:2px 0 4px;font:700 15px/1.3 Inter,sans-serif}
+.meta{font-size:12px;color:var(--mut)}
+.tag{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;background:var(--chip);margin:2px 4px 0 0}
+.tag.acc{background:var(--acc);color:var(--acc-ink)}
+.tag.ok{background:#dff3e6;color:#14532d}.tag.warn{background:#fdf0d5;color:#713f12}.tag.bad{background:#fde2e1;color:#7f1d1d}
+details summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:13px}
+details pre{white-space:pre-wrap;font:13px/1.5 Inter,sans-serif;background:var(--tint);border-radius:10px;padding:10px;margin:8px 0 0}
+textarea.note,input.inp,select.inp{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font:15px Inter,sans-serif;color:var(--ink)}
+textarea.note{min-height:64px}
+.saved{font-size:12px;color:var(--ok)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tc{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tc .thumb{border-radius:0}
+.tc .cap{padding:8px 10px 10px;font-size:12px}
+.tc .cap b{display:block;font-size:14px}
+.tc .cap .t{color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kpi b{display:block;font:800 28px/1.1 "Inter Tight",sans-serif;margin:4px 0 2px}
+.kpi span{font-size:12px;color:var(--mut)}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:12px;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.bars .b{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--acc);opacity:.85}
+.bars .b em{font-style:normal;text-align:right;color:var(--mut)}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--mut);font-size:11px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .d{min-height:96px;padding:6px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:12px}
+.cal .d.o{opacity:.35}.cal .d.t{outline:2px solid var(--acc)}
+.cal .d .ms{display:flex;gap:3px;flex-wrap:wrap;margin-top:4px}
+.cal .d img{width:28px;height:50px;object-fit:cover;border-radius:4px;display:block}
+.cal .d .sch{outline:2px dashed var(--acc);outline-offset:1px}
+.cal .hd{font-size:11px;color:var(--mut);text-align:center;font-weight:700}
+.brain{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px}
+.ring{width:96px;height:96px;margin:6px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--chip) 0)}
+.ring div{width:78px;height:78px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 22px "Inter Tight",sans-serif}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.bk .bar{grid-column:1/3;height:6px;border-radius:3px;background:var(--chip);overflow:hidden}.bk .bar i{display:block;height:100%;background:var(--acc)}
+.bk p{grid-column:1/3;margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.pal button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:16px;border:2px solid var(--line);overflow:hidden;background:var(--card)}
+.pal button[aria-pressed=true]{border-color:var(--acc)}
+.pal .sw{height:90px;display:grid;grid-template-columns:30% 70%}
+.pal .nm{padding:10px 12px;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(20,8,12,.45);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .card{max-width:760px;width:100%;max-height:90vh;overflow:auto;background:var(--bg)}
+.x{float:right;border:0;background:var(--chip);border-radius:50%;width:36px;height:36px;font-size:18px;color:var(--ink)}
+.empty{color:var(--mut);font-size:14px;padding:18px;text-align:center}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
+.src{font-size:12px;color:var(--mut);margin-top:10px}
+@media (max-width:820px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .sb{position:fixed;inset:0 auto 0 0;width:270px;z-index:30;transform:translateX(-105%);transition:transform .2s;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+ .sb.open{transform:none}
+ .burger{display:grid;place-items:center}
+ .pill{display:none}
+ .vc{grid-template-columns:96px minmax(0,1fr)}
+ .brain{grid-template-columns:minmax(0,1fr)}
+ .cal .d{min-height:70px;padding:4px}.cal .d img{width:20px;height:36px}
+ .bars .b{grid-template-columns:7em minmax(0,1fr) 4em}
+}
+@media (max-width:600px){table{font-size:12px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:2px 8px;padding-inline-start:7.5em;text-align:start!important;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+
+<div class="app">
+ <aside class="sb" id="sb" aria-label="Menú">
+  <div class="brand"><b>CSF Studio</b><span>el teu equip de contingut</span></div>
+  <button class="newbtn" id="newidea" type="button">＋ Nova idea</button>
+  <nav id="nav"></nav>
+  <div class="me"><div class="av">CSF</div><div><b style="font-size:13px">@capital.sin.filtros</b><small id="mefoll">—</small></div></div>
+ </aside>
+ <main class="main">
+  <div class="top"><button class="burger" id="burger" aria-label="Obre el menú" type="button">☰</button><div class="pill" id="pill">CSF Studio coneix el <b>—</b> de la marca · cada guió el llegeix primer</div><div class="date" id="date"></div></div>
+  <div class="view" id="view"><p class="empty">Carregant…</p></div>
+ </main>
+</div>
+<div id="modal"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const nf=new Intl.NumberFormat('ca-ES');const n=v=>v==null||isNaN(v)?'—':nf.format(Math.round(v));
+const n1=v=>v==null||isNaN(v)?'—':new Intl.NumberFormat('ca-ES',{maximumFractionDigits:1}).format(v);
+const TZ='Europe/Madrid';
+const dshort=s=>{if(!s)return'—';const d=new Date(s.length<=10?s+'T12:00:00Z':s);return d.toLocaleDateString('ca-ES',{day:'numeric',month:'short',timeZone:TZ})};
+const dlong=s=>new Date(s).toLocaleString('ca-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const med=a=>{a=a.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const sum=a=>a.reduce((s,x)=>s+(+x||0),0);
+const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={home:I('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),clock:I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),check:I('<path d="M20 6L9 17l-5-5"/>'),cal:I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'),grid:I('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>'),chart:I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),users:I('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/>'),star:I('<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>'),eye:I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),pen:I('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>'),hook:I('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),layers:I('<path d="M12 2l10 6-10 6L2 8z"/><path d="M2 16l10 6 10-6"/>'),gift:I('<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>'),flask:I('<path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1L14 9V3"/>'),brain:I('<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>'),pal:I('<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/>'),globe:I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')};
+const NAV=[
+ {s:null,items:[['inici','Inici','home']]},
+ {s:'El teu contingut',items:[['pendents','Pendents d’aprovació','clock'],['aprovats','Aprovats','check'],['calendari','Calendari','cal'],['reels','Els meus reels','grid'],['resultats','Resultats','chart'],['audiencia','Audiència','users']]},
+ {s:'El teu equip',items:[['estrateg','Estrateg · nínxol','star'],['competencia','Competència','eye'],['guionista','Guionista · idees','pen'],['ganxos','Banc de ganxos','hook'],['series','Sèries i reptes','layers'],['regals','Regals','gift'],['experiments','Experiments','flask']]},
+ {s:'La marca',items:[['cervell','Cervell','brain'],['paleta','Paleta','pal']]}];
+let D=null,DB=null,STATE={idees:[],notes:{},fer:{},marca:[]};
+const BRAIN=[
+ ['Veu i to',100,'Tracte de tu, espanyol d’Espanya, directe i sobri; amic informat, mai gurú. Veu oficial «csf», bloquejada.'],
+ ['Públic',85,'18-30 anys a Espanya. Ull: el 59 % dels seguidors té 45 anys o més; els reptes atrauen famílies.'],
+ ['Pilars',100,'Estalvi, inversió, habitatge, deute, mercats, finances personals, mites, actualitat i cripto (només explicatiu, 2 per setmana).'],
+ ['Què funciona',90,'Reptes d’estalvi (×11 la resta), fórmula del calendari, regal útil amb paraula, franja de les 13:30.'],
+ ['Ganxos',85,'Conseqüència primer, buit d’informació, que t’assenyali i que es pagui el que es promet. Test de 3 ganxos ≥ 12/15.'],
+ ['Pronunciació',90,'Sigles lletra a lletra, xifres compostes al final de la frase («Son trescientos sesenta y siete.»).'],
+ ['Estil visual',100,'v3-A: fons clar, targetes negres, daurat a la xifra, sense girs 3D.'],
+ ['Regals',80,'Només si valen la pena: calculadora o plantilla que guarda el progrés.'],
+ ['Objectius 2027',30,'Encara sense xifra: quants seguidors volem i quan. Afegeix-ho a les notes de sota.'],
+ ['Monetització',40,'Enllaços d’invitació (Trade Republic, MyInvestor) amb «Publicidad» visible. Sense acords amb marques.']];
+const brainPct=Math.round(sum(BRAIN.map(b=>b[1]))/BRAIN.length);
+
+function navHTML(cur){
+ const cnt={pendents:D?D.cola.filter(c=>c.estado==='pendiente').length:0,aprovats:D?D.cola.filter(c=>c.estado==='aprobado').length:0,guionista:D?(D.ideas.filter(i=>i.estado==='pendent').length+STATE.idees.filter(i=>i.estado!=='fet').length):0};
+ return NAV.map(g=>(g.s?`<div class="sec">${g.s}</div>`:'')+g.items.map(([id,l,ic])=>`<button class="nav" data-go="${id}" ${id===cur?'aria-current="page"':''}>${IC[ic]}<span>${l}</span>${cnt[id]?`<span class="ct">${cnt[id]}</span>`:''}</button>`).join('')).join('');
+}
+function go(id,push){if(!VIEWS[id])id='inici';cur=id;$('#nav').innerHTML=navHTML(id);$('#view').innerHTML=VIEWS[id]();after[id]&&after[id]();if(push){try{history.replaceState(null,'','#'+id)}catch(e){}}$('#sb').classList.remove('open');window.scrollTo(0,0)}
+let cur='inici';const after={};
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,true);return}
+ const r=e.target.closest('[data-reel]');if(r){openReel(r.dataset.reel);return}
+ if(e.target.closest('[data-close]')||e.target.id==='modalbg'){$('#modal').innerHTML='';return}
+});
+$('#burger').onclick=()=>$('#sb').classList.toggle('open');
+$('#newidea').onclick=()=>{go('inici',true);setTimeout(()=>{const t=$('#ideatxt');t&&t.focus()},50)};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&VIEWS[h])go(h,false)});
+try{const p=localStorage.getItem('csf-pal');if(p)document.documentElement.dataset.pal=p}catch(e){}
+
+const thumb=(t,badge,hot)=>`<div class="thumb">${t?`<img src="${esc(t)}" alt="" loading="lazy">`:''}${badge?`<span class="badge${hot?' hot':''}">${esc(badge)}</span>`:''}</div>`;
+const title=c=>(c||'').split('\n')[0];
+const serieTag=s=>s?`<span class="tag">${esc(s)}</span>`:'';
+const reelsSorted=()=>D.reels.slice().sort((a,b)=>b.publicado.localeCompare(a.publicado));
+const medViews=()=>med(D.reels.filter(r=>r.edad_h>=24).map(r=>r.views));
+
+/* ---------- INICI ---------- */
+const VIEWS={};
+VIEWS.inici=()=>{
+ const h=+new Date().toLocaleString('en-GB',{hour:'2-digit',hour12:false,timeZone:TZ});
+ const hola=h<6?'Bona nit':h<13?'Bon dia':h<20?'Bona tarda':'Bon vespre';
+ const pend=D.cola.filter(c=>c.estado==='pendiente'),apr=D.cola.filter(c=>c.estado==='aprobado');
+ const sg=D.seguidores_hist,s7=sg.length>7?sg[sg.length-1].seguidores-sg[Math.max(0,sg.length-8)].seguidores:null;
+ const ideas=D.ideas.filter(i=>i.estado==='pendent').length+STATE.idees.filter(i=>i.estado!=='fet').length;
+ const avui=new Date().toLocaleDateString('sv-SE',{timeZone:TZ});
+ const avuiN=apr.filter(c=>c.sale&&new Date(c.sale).toLocaleDateString('sv-SE',{timeZone:TZ})===avui).length;
+ const last=reelsSorted().slice(0,6);
+ return `<h1 class="c">${hola}, Pol.</h1><p class="sub c">Què publiquem avui?</p>
+ <div class="grid g4">
+  <div class="card tint hc" data-go="pendents"><div class="lab">Comença aquí</div><h3>${pend.length} per aprovar</h3><p>Mira’ls i aprova’ls a Telegram</p></div>
+  <div class="card tint hc" data-go="estrateg"><div class="lab">Estrateg</div><h3>Què funciona al nínxol</h3><p>El 10 % que més destaca, ordenat per vegades la seva mitjana</p></div>
+  <div class="card tint hc" data-go="guionista"><div class="lab">Guionista</div><h3>${ideas} idees per fer</h3><p>Banc del nínxol i les teves</p></div>
+  <div class="card tint hc" data-go="resultats"><div class="lab">Resultats</div><h3>${s7==null?'—':(s7>=0?'+':'')+n(s7)} seguidors en 7 dies</h3><p>${n(D.seguidores)} en total</p></div>
+ </div>
+ <form class="card idea" id="ideaform"><label for="ideatxt" class="lab">Nova idea</label><textarea id="ideatxt" placeholder="Escriu una idea… p. ex. «reto de los céntimos al revés» o «error: pagar en euros fuera de España»"></textarea>
+  <div class="row"><button type="button" class="chip" data-k="Repte" aria-pressed="true">Repte</button><button type="button" class="chip" data-k="Sèrie" aria-pressed="false">Sèrie</button><button type="button" class="chip" data-k="Actualitat" aria-pressed="false">Actualitat</button><button type="button" class="chip" data-k="No ho sé" aria-pressed="false">No ho sé</button><button class="go" aria-label="Desa la idea" type="submit">＋</button></div>
+  <p class="hint" id="ideamsg">La tasca de cada matí llegeix les idees que deixis aquí.</p></form>
+ <p class="hint">Cada Reel fa el mateix camí: idea → guió → render → revisió → aprovat → publicat.</p>
+ <div class="steps">
+  <div class="card step hc" data-go="guionista"><b>${ideas}</b><span>Idees</span></div>
+  <div class="card step hc" data-go="pendents"><b>${pend.length}</b><span>Per aprovar</span></div>
+  <div class="card step hc" data-go="aprovats"><b>${apr.length}</b><span>Aprovats</span></div>
+  <div class="card step hc" data-go="aprovats"><b>${avuiN}/3</b><span>Franges d’avui cobertes</span></div>
+  <div class="card step hc" data-go="reels"><b>${D.reels.length}</b><span>Publicats</span></div>
+ </div>
+ <h2>Properes publicacions</h2>
+ ${apr.length?`<div class="grid g3">${apr.map(c=>`<div class="card vc">${thumb(c.thumb)}<div><div class="lab">${esc(dlong(c.sale))}</div><h3>${esc(title(c.caption))}</h3><div class="meta">${esc(c.id)} ${serieTag(c.serie)}</div></div></div>`).join('')}</div>`:`<div class="card empty">No hi ha res aprovat: la propera franja sortirà buida.</div>`}
+ <h2>Últims publicats</h2>
+ <div class="thumbs">${last.map(tcard).join('')}</div>`;
+};
+after.inici=()=>{
+ let kind='Repte';
+ document.querySelectorAll('#ideaform .chip').forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll('#ideaform .chip').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#ideaform').onsubmit=async e=>{e.preventDefault();const t=$('#ideatxt').value.trim();if(!t)return;const m=$('#ideamsg');
+  if(!DB){m.textContent='No s’ha pogut desar (cal obrir el tauler amb la sessió iniciada).';return}
+  try{await DB.collection('idees').add({text:t.slice(0,600),tipus:kind,estado:'nova',at:new Date().toISOString()});$('#ideatxt').value='';m.textContent='Desada. Demà al matí la tasca la tindrà en compte.'}catch(err){m.textContent='No s’ha pogut desar.'}};
+};
+function tcard(r){const mv=medViews();return `<button class="tc" data-reel="${esc(r.id)}" aria-label="${esc(r.id)}">${thumb(r.thumb,r.pct_visto!=null?r.pct_visto+' % vist':'',mv&&r.views>=3*mv)}<div class="cap"><div class="row" style="justify-content:space-between"><span class="meta">${esc(r.id)}</span><span class="meta">${dshort(r.dia)}</span></div><b>${n(r.views)} vis.</b><span class="t">${esc(r.titulo)}</span></div></button>`}
+
+/* ---------- PENDENTS ---------- */
+VIEWS.pendents=()=>{const p=D.cola.filter(c=>c.estado==='pendiente');
+ return `<h1>Pendents d’aprovació</h1><p class="lead">${p.length} vídeos esperant. Aprova’ls o rebutja’ls des de Telegram; aquí pots mirar-los i deixar una nota del que s’ha de canviar: la tasca del matí la llegeix.</p>
+ ${p.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">${p.map(c=>`<div class="card vc">${thumb(c.thumb)}<div>
+ <div class="meta">${esc(c.id)} · creat ${dshort(c.fecha)} ${c.prioridad?`<span class="tag acc">prioritat ${c.prioridad}</span>`:''}</div>
+ <h3>${esc(title(c.caption))}</h3><div>${serieTag(c.serie)}${c.regalo?`<span class="tag">regal: ${esc(c.regalo)}</span>`:''}</div>
+ <div class="row" style="margin:8px 0">${url(c.video_url)?`<a class="btn" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}${url(c.web)?`<a class="btn ghost" href="${url(c.web)}" target="_blank" rel="noopener">Regal</a>`:''}</div>
+ <details><summary>Text del post</summary><pre>${esc(c.caption)}</pre></details>
+ <label class="meta" for="nt-${esc(c.id)}" style="display:block;margin-top:8px">Què hauria de canviar?</label><textarea class="note" id="nt-${esc(c.id)}" data-note="${esc(c.id)}" placeholder="p. ex. la tònica del 72, el ganxo massa llarg…">${esc((STATE.notes[c.id]||{}).text||'')}</textarea>
+ <div class="row"><button class="btn ghost" type="button" data-savenote="${esc(c.id)}">Desa la nota</button><span class="saved" data-ok="${esc(c.id)}"></span></div></div></div>`).join('')}</div>`:'<div class="card empty">No hi ha res per aprovar.</div>'}`;};
+after.pendents=()=>document.querySelectorAll('[data-savenote]').forEach(b=>b.onclick=async()=>{const id=b.dataset.savenote,t=document.querySelector(`[data-note="${CSS.escape(id)}"]`).value.trim(),ok=document.querySelector(`[data-ok="${CSS.escape(id)}"]`);
+ if(!DB){ok.textContent='No s’ha pogut desar.';return}try{await DB.doc('notes/'+id).set({text:t.slice(0,1000),at:new Date().toISOString()});ok.textContent='Desada'}catch(e){ok.textContent='No s’ha pogut desar.'}});
+
+/* ---------- APROVATS ---------- */
+VIEWS.aprovats=()=>{const a=D.cola.filter(c=>c.estado==='aprobado');
+ const slots=[];const now=new Date();let d=new Date(now);for(let k=0;slots.length<9&&k<10;k++){const ds=new Date(now.getTime()+k*864e5).toLocaleDateString('sv-SE',{timeZone:TZ});for(const hm of ['09:30','13:30','19:30']){const t=new Date(ds+'T'+hm+':00+01:00');if(t>now&&slots.length<9)slots.push(t)}}
+ const byT={};a.forEach(c=>{if(c.sale)byT[new Date(c.sale).getTime()]=c});
+ return `<h1>Aprovats</h1><p class="lead">L’ordre en què sortiran: primer la prioritat més alta i, a igualtat, el més antic. Make publica a les 9:30, 13:30 i 19:30.</p>
+ <div class="grid" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+ <div>${a.length?a.map((c,i)=>`<div class="card vc" style="margin-bottom:10px">${thumb(c.thumb)}<div><div class="lab">#${i+1} · ${esc(c.sale?dlong(c.sale):'—')}</div><h3>${esc(title(c.caption))}</h3><div class="meta">${esc(c.id)} ${serieTag(c.serie)} ${c.prioridad?`<span class="tag acc">prioritat ${c.prioridad}</span>`:''}</div><div class="row" style="margin-top:8px">${url(c.video_url)?`<a class="btn ghost" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}</div></div></div>`).join(''):'<div class="card empty">No hi ha res aprovat.</div>'}</div>
+ <div class="card"><div class="lab">Pla de publicació</div>${slots.map(t=>{const c=byT[t.getTime()];return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span>${esc(dlong(t.toISOString()))}</span>${c?`<span class="tag ok">${esc(c.id)}</span>`:'<span class="tag warn">buida</span>'}</div>`}).join('')}<p class="src">Les franges buides s’omplen amb el que aprovis.</p></div></div>`;};
+
+/* ---------- CALENDARI ---------- */
+let calM=null;
+VIEWS.calendari=()=>{const now=new Date();if(!calM)calM=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1));
+ const y=calM.getUTCFullYear(),m=calM.getUTCMonth(),first=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ const pub={},sch={};D.reels.forEach(r=>{(pub[r.dia]=pub[r.dia]||[]).push(r)});D.cola.filter(c=>c.sale).forEach(c=>{const k=new Date(c.sale).toLocaleDateString('sv-SE',{timeZone:TZ});(sch[k]=sch[k]||[]).push(c)});
+ const today=now.toLocaleDateString('sv-SE',{timeZone:TZ});let cells='';
+ for(let i=0;i<first;i++)cells+='<div class="d o"></div>';
+ for(let d=1;d<=days;d++){const k=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const ps=pub[k]||[],ss=sch[k]||[];
+  cells+=`<div class="d${k===today?' t':''}"><b>${d}</b><div class="ms">${ps.map(r=>`<button class="tc" style="border-radius:4px" data-reel="${esc(r.id)}" aria-label="${esc(r.id)}">${r.thumb?`<img src="${esc(r.thumb)}" alt="">`:esc(r.id)}</button>`).join('')}${ss.map(c=>c.thumb?`<img class="sch" src="${esc(c.thumb)}" alt="${esc(c.id)} programat">`:'').join('')}</div></div>`}
+ const name=calM.toLocaleDateString('ca-ES',{month:'long',year:'numeric',timeZone:'UTC'});
+ return `<h1>Calendari</h1><p class="lead">Publicats i programats (vora discontínua). Toca una miniatura per veure’n les dades.</p>
+ <div class="filters"><button class="chip" id="calp" type="button">‹ Anterior</button><b style="text-transform:capitalize;min-width:10em;text-align:center">${esc(name)}</b><button class="chip" id="caln" type="button">Següent ›</button></div>
+ <div class="cal">${['Dl','Dt','Dc','Dj','Dv','Ds','Dg'].map(x=>`<div class="hd">${x}</div>`).join('')}${cells}</div>`;};
+after.calendari=()=>{$('#calp').onclick=()=>{calM=new Date(Date.UTC(calM.getUTCFullYear(),calM.getUTCMonth()-1,1));go('calendari')};$('#caln').onclick=()=>{calM=new Date(Date.UTC(calM.getUTCFullYear(),calM.getUTCMonth()+1,1));go('calendari')}};
+
+/* ---------- ELS MEUS REELS ---------- */
+let rf={f:'Tots',q:'',s:'recents'};
+const fam=r=>r.serie==='Retos de ahorro 2027'?'Reptes':r.serie==='Errores con el dinero'?'Errors':r.serie==='Top 5'?'Top 5':r.serie==='Bitcoin'||(r.slug||'').includes('bitcoin')?'Bitcoin':r.serie==='Mito o realidad'?'Mites':'Altres';
+VIEWS.reels=()=>{let rs=reelsSorted();if(rf.f!=='Tots')rs=rs.filter(r=>fam(r)===rf.f);if(rf.q){const q=rf.q.toLowerCase();rs=rs.filter(r=>(r.titulo+' '+r.id).toLowerCase().includes(q))}
+ const k={recents:null,vis:'views',vist:'pct_visto',com:'comments',comp:'shares'}[rf.s];if(k)rs.sort((a,b)=>(b[k]||0)-(a[k]||0));
+ return `<h1>Els meus reels</h1><p class="lead">${D.reels.length} Reels publicats. Daurat: més de 3 vegades la mediana de visualitzacions.</p>
+ <div class="filters">${['Tots','Reptes','Errors','Top 5','Mites','Bitcoin','Altres'].map(x=>`<button class="chip" type="button" data-rf="${x}" aria-pressed="${rf.f===x}">${x}</button>`).join('')}
+ <input class="inp" id="rq" placeholder="Cerca per títol" value="${esc(rf.q)}" style="max-width:220px"><select class="inp" id="rs" style="max-width:190px" aria-label="Ordre"><option value="recents">Més recents</option><option value="vis">Més vistos</option><option value="vist">Més % vist</option><option value="com">Més comentaris</option><option value="comp">Més compartits</option></select></div>
+ <div class="thumbs">${rs.map(tcard).join('')||'<p class="empty">Cap resultat.</p>'}</div>`;};
+after.reels=()=>{document.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{rf.f=b.dataset.rf;go('reels')});const q=$('#rq');q.oninput=()=>{rf.q=q.value;clearTimeout(q._t);q._t=setTimeout(()=>{go('reels');const r=$('#rq');r.focus();r.setSelectionRange(r.value.length,r.value.length)},350)};const s=$('#rs');s.value=rf.s;s.onchange=()=>{rf.s=s.value;go('reels')}};
+function openReel(id){const r=D.reels.find(x=>x.id===id);if(!r)return;const mv=medViews(),mp=med(D.reels.filter(x=>x.edad_h>=24).map(x=>x.pct_visto));
+ const hs=D.historial.filter(h=>h.id===id).sort((a,b)=>a.foto.localeCompare(b.foto));const t0=new Date(r.publicado.replace('+0000','Z')).getTime();
+ const pts=[[0,0],...hs.map(h=>[(new Date(h.foto)-t0)/36e5,h.views])].filter(p=>p[0]>=0);
+ const W=600,H=160,mx=Math.max(1,...pts.map(p=>p[0])),my=Math.max(1,...pts.map(p=>p[1]));
+ const line=pts.map((p,i)=>(i?'L':'M')+(40+p[0]/mx*(W-50)).toFixed(1)+','+(H-20-p[1]/my*(H-35)).toFixed(1)).join('');
+ const M=(l,v,s)=>`<div class="card kpi"><span>${l}</span><b>${v}</b><span>${s||''}</span></div>`;
+ const g=D.ganchos.find(x=>x.id===id);
+ $('#modal').innerHTML=`<div class="modal" id="modalbg"><div class="card" role="dialog" aria-label="${esc(id)}"><button class="x" data-close aria-label="Tanca">×</button>
+ <div class="vc" style="grid-template-columns:140px minmax(0,1fr)">${thumb(r.thumb)}<div><div class="meta">${esc(r.id)} · ${esc(r.dia_semana)} ${dshort(r.dia)} a les ${esc(r.hora)} ${serieTag(r.serie)}</div><h2 style="margin:6px 0">${esc(r.titulo)}</h2>${g?`<p class="meta">Ganxo: «${esc(g.gancho)}»</p>`:''}${url(r.permalink)?`<a class="btn" href="${url(r.permalink)}" target="_blank" rel="noopener">Obre a Instagram</a>`:''}</div></div>
+ <div class="grid g6" style="margin-top:14px">${M('Visualitzacions',n(r.views),mv?`×${n1(r.views/mv)} la mediana`:'')}${M('% vist',r.pct_visto==null?'—':r.pct_visto+' %',mp!=null?`mediana ${mp} %`:'')}${M('Salten als 3 s',r.skip_rate==null?'—':n1(r.skip_rate)+' %','')}${M('M’agrada',n(r.likes))}${M('Comentaris',n(r.comments))}${M('Compartits',n(r.shares))}${M('Desats',n(r.saved))}${M('Abast',n(r.reach))}</div>
+ <div class="card chart" style="margin-top:12px"><div class="lab">Com han crescut les visualitzacions</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visualitzacions acumulades"><path d="${line}" fill="none" stroke="var(--acc)" stroke-width="2.5"/><text x="4" y="14">${n(my)}</text><text x="40" y="${H-4}">0 h</text><text x="${W-60}" y="${H-4}">${mx<48?Math.round(mx)+' h':Math.round(mx/24)+' dies'}</text></svg></div></div></div>`;}
+
+/* ---------- RESULTATS ---------- */
+VIEWS.resultats=()=>{const c=D.cuenta.filter(d=>d.views!=null),w=c.slice(-7),w0=c.slice(-14,-7),mes=c.filter(d=>c.length&&d.dia.slice(0,7)===c[c.length-1].dia.slice(0,7));
+ const sg=D.seguidores_hist,s7=sg.length>7?sg[sg.length-1].seguidores-sg[Math.max(0,sg.length-8)].seguidores:null;
+ const v7=sum(w.map(d=>d.views)),v0=sum(w0.map(d=>d.views)),old=D.reels.filter(r=>r.edad_h>=24);
+ const K=(l,v,s,cls)=>`<div class="card kpi"><span>${l}</span><b>${v}</b><span class="${cls||''}">${s||''}</span></div>`;
+ const by=(f,list)=>{const g={};list.forEach(r=>{const k=f(r);if(k)(g[k]=g[k]||[]).push(r)});return Object.entries(g).map(([k,a])=>[k,med(a.map(r=>r.views)),a.length]).sort((a,b)=>b[1]-a[1])};
+ const bars=rows=>{const mx=Math.max(1,...rows.map(r=>r[1]||0));return `<div class="bars">${rows.map(([k,v,c])=>`<div class="b"><span>${esc(k)} <small class="meta">(${c})</small></span><i style="width:${(v||0)/mx*100}%"></i><em>${n(v)}</em></div>`).join('')}</div>`};
+ const sec=s=>D.analisis.filter(x=>x.seccio===s).sort((a,b)=>a.ordre-b.ordre).map(x=>`<div class="card" style="margin-bottom:8px"><b>${esc(x.titol)}</b><p class="meta" style="margin:4px 0 0;font-size:13.5px">${esc(x.text)}</p></div>`).join('');
+ return `<h1>Resultats</h1><p class="lead">Dades d’Instagram del ${dshort(D.actualizado)} (les del compte arriben amb 1-2 dies de retard).</p>
+ <div class="grid g6">${K('Seguidors',n(D.seguidores),s7==null?'':(s7>=0?'+':'')+n(s7)+' en 7 dies',s7>0?'up':'')}${K('Visualitzacions 7 dies',n(v7),v0?((v7/v0-1)*100>=0?'+':'')+n((v7/v0-1)*100)+' % vs 7 anteriors':'',v7>=v0?'up':'down')}${K('Aquest mes',n(sum(mes.map(d=>d.views))),'visualitzacions')}${K('Visites al perfil 7 d',n(sum(w.map(d=>d.profile_views))),'')}${K('% vist (mediana)',n(med(old.map(r=>r.pct_visto)))+' %','Reels de més de 24 h')}${K('Total Reels',n(sum(D.reels.map(r=>r.views))),'visualitzacions')}</div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:12px">
+ <div class="card chart"><div class="lab">Visualitzacions per dia</div>${dayBars(c,'views')}</div>
+ <div class="card chart"><div class="lab">Seguidors</div>${follLine(sg)}</div>
+ <div class="card"><div class="lab">Per franja (mediana de vis.)</div>${bars(by(r=>r.franja,old))}</div>
+ <div class="card"><div class="lab">Per tipus (mediana de vis.)</div>${bars(by(fam,old))}</div></div>
+ <h2>Què diuen les dades</h2>${sec('avui')}<h2>Propostes</h2>${sec('proposta')}<h2>Per què va funcionar el calendari</h2>${sec('exit')}
+ <h2>Tots els Reels</h2><div class="tw"><table class="stack"><thead><tr><th>Reel</th><th>Títol</th><th class="n">Vis.</th><th class="n">% vist</th><th class="n">Salten 3 s</th><th class="n">Coment.</th><th class="n">Compart.</th><th class="n">Desats</th></tr></thead><tbody>${reelsSorted().map(r=>`<tr><td data-l="Reel"><a href="#" data-reel="${esc(r.id)}">${esc(r.id)}</a></td><td data-l="Títol">${esc(r.titulo.slice(0,70))}</td><td class="n" data-l="Vis.">${n(r.views)}</td><td class="n" data-l="% vist">${r.pct_visto??'—'} %</td><td class="n" data-l="Salten 3 s">${r.skip_rate==null?'—':n1(r.skip_rate)+' %'}</td><td class="n" data-l="Coment.">${n(r.comments)}</td><td class="n" data-l="Compart.">${n(r.shares)}</td><td class="n" data-l="Desats">${n(r.saved)}</td></tr>`).join('')}</tbody></table></div>`;};
+function dayBars(c,k){const W=600,H=170,rows=c.slice(-60),mx=Math.max(1,...rows.map(d=>d[k]||0)),bw=(W-40)/Math.max(1,rows.length);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visualitzacions per dia">${rows.map((d,i)=>{const h=(d[k]||0)/mx*(H-30);return `<rect x="${36+i*bw}" y="${H-18-h}" width="${Math.max(1,bw-2)}" height="${h}" rx="2" fill="var(--acc)" opacity=".85"><title>${esc(dshort(d.dia))}: ${n(d[k])}</title></rect>`}).join('')}<text x="2" y="12">${n(mx)}</text><text x="36" y="${H-3}">${esc(dshort(rows[0]?.dia))}</text><text x="${W-70}" y="${H-3}">${esc(dshort(rows[rows.length-1]?.dia))}</text></svg>`}
+function follLine(sg){const W=600,H=170;const p=sg.map(s=>({t:new Date(String(s.foto).replace(' UTC','Z').replace(' ','T')).getTime(),v:s.seguidores})).filter(x=>!isNaN(x.t));if(p.length<2)return '<p class="empty">Encara poques dades.</p>';
+ const t0=p[0].t,t1=p[p.length-1].t,mx=Math.max(...p.map(x=>x.v));const d=p.map((x,i)=>(i?'L':'M')+(36+(x.t-t0)/(t1-t0||1)*(W-46)).toFixed(1)+','+(H-18-x.v/mx*(H-30)).toFixed(1)).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seguidors"><path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5"/><text x="2" y="12">${n(mx)}</text></svg>`}
+
+/* ---------- AUDIÈNCIA ---------- */
+VIEWS.audiencia=()=>{const a=D.audiencia;if(!a.length)return '<h1>Audiència</h1><div class="card empty">Instagram encara no en dona dades.</div>';
+ const nm={follower_demographics:'Seguidors',engaged_audience_demographics:'Comptes que interactuen',reached_audience_demographics:'Comptes abastats'},br={age:'Edat',gender:'Sexe',city:'Ciutat',country:'País'};
+ const G={};a.forEach(r=>{(G[r.metrica+'|'+r.desglose]=G[r.metrica+'|'+r.desglose]||[]).push(r)});
+ return `<h1>Audiència</h1><p class="lead">Qui et mira, segons Instagram. Ull: els reptes atrauen un públic més gran que el de la marca (18-30).</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${Object.entries(G).filter(([k])=>!k.startsWith('online')).map(([k,rs])=>{const[m,b]=k.split('|');const tot=sum(rs.map(r=>r.n));rs=b==='age'?rs.slice().sort((x,y)=>String(x.valor).localeCompare(String(y.valor))):rs.slice().sort((x,y)=>y.n-x.n).slice(0,8);const mx=Math.max(...rs.map(r=>r.n));
+ return `<div class="card"><div class="lab">${esc(br[b]||b)} · ${esc(nm[m]||m)}</div><div class="bars">${rs.map(r=>`<div class="b"><span>${esc(b==='gender'?({M:'Homes',F:'Dones',U:'No consta'}[r.valor]||r.valor):String(r.valor).split(',')[0])}</span><i style="width:${r.n/mx*100}%"></i><em>${n(r.n/tot*100)} %</em></div>`).join('')}</div></div>`}).join('')}</div>`;};
+
+/* ---------- ESTRATEG ---------- */
+let nf_={f:'Espanyol'};
+VIEWS.estrateg=()=>{let t=D.nicho_top;if(nf_.f==='Espanyol')t=t.filter(x=>x.es);if(nf_.f==='TikTok')t=t.filter(x=>x.plataforma==='tiktok');if(nf_.f==='Instagram')t=t.filter(x=>x.plataforma==='instagram');t=t.slice().sort((a,b)=>b.mult-a.mult);
+ return `<h1>Estrateg</h1><p class="lead">El 10 % de publicacions que més es surten de la mitjana de cada compte del nínxol (recollida del ${dshort(D.nicho_fecha)}). Instagram no dona les visualitzacions dels altres: allà es mesura amb m’agrada + 3 × comentaris.</p>
+ <div class="filters">${['Espanyol','Tots','TikTok','Instagram'].map(x=>`<button class="chip" type="button" data-nf="${x}" aria-pressed="${nf_.f===x}">${x}</button>`).join('')}</div>
+ <div class="grid g3">${t.slice(0,48).map(x=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="meta">@${esc(x.cuenta)} · ${esc(x.plataforma)}</span><b style="font:800 20px 'Inter Tight',sans-serif;color:var(--acc)">×${n1(x.mult)}</b></div><p style="margin:6px 0;font-size:13.5px">${esc(x.caption)||'<i class=meta>sense text</i>'}</p><div class="meta">${x.vistas?n(x.vistas)+' vis. · ':''}${n(x.likes)} m’agrada · ${n(x.comentarios)} coment. · ${dshort(x.fecha)}</div>${url(x.url)?`<a href="${url(x.url)}" target="_blank" rel="noopener">Obre el vídeo ↗</a>`:''}</div>`).join('')||'<p class="empty">Cap resultat.</p>'}</div>
+ <h2>Més vistos per cerca</h2><div class="tw"><table class="stack"><thead><tr><th>Compte</th><th>Cerca</th><th class="n">Vis.</th><th>Text</th><th></th></tr></thead><tbody>${D.nicho_busqueda.slice(0,20).map(x=>`<tr><td data-l="Compte">@${esc(x.cuenta)}</td><td data-l="Cerca">${esc(x.busqueda)}</td><td class="n" data-l="Vis.">${n(x.vistas)}</td><td data-l="Text">${esc(x.caption.slice(0,110))}</td><td>${url(x.url)?`<a href="${url(x.url)}" target="_blank" rel="noopener">↗</a>`:''}</td></tr>`).join('')}</tbody></table></div>
+ <h2>Conclusions del nínxol</h2><div class="grid g3">${D.conclusiones.map(c=>`<div class="card"><b>${esc(c.titol)}</b><p class="meta" style="margin:4px 0 0">${esc(c.text)}</p>${c.experiment?`<span class="tag">${esc(c.experiment)}</span>`:''}</div>`).join('')}</div>`;};
+after.estrateg=()=>document.querySelectorAll('[data-nf]').forEach(b=>b.onclick=()=>{nf_.f=b.dataset.nf;go('estrateg')});
+
+/* ---------- COMPETÈNCIA ---------- */
+let cf={es:true};
+VIEWS.competencia=()=>{let c=D.competencia;if(cf.es)c=c.filter(x=>x.es);
+ return `<h1>Competència</h1><p class="lead">Els comptes que seguim al nínxol: mida, ritme de publicació i els seus 3 millors posts recents.</p>
+ <div class="filters"><button class="chip" type="button" id="ces" aria-pressed="${cf.es}">Només en espanyol</button></div>
+ <div class="grid g3">${c.map(x=>`<div class="card"><div class="row"><div class="av" style="background:var(--chip);color:var(--acc)">${esc((x.cuenta[0]||'?').toUpperCase())}</div><div><b>${esc(x.nombre.slice(0,40))}</b><div class="meta">${url(x.url)?`<a href="${url(x.url)}" target="_blank" rel="noopener">@${esc(x.cuenta)}</a>`:'@'+esc(x.cuenta)} · ${esc(x.plataforma)}</div></div></div>
+ <div class="grid" style="grid-template-columns:repeat(3,1fr);margin:10px 0;gap:6px;text-align:center"><div><b>${x.seguidores?n(x.seguidores):'—'}</b><div class="meta">seguidors</div></div><div><b>${n1(x.por_semana)}</b><div class="meta">posts/setm.</div></div><div><b>${x.med_vistas?n(x.med_vistas):n(x.med_likes)}</b><div class="meta">${x.med_vistas?'vis. mediana':'m’agrada med.'}</div></div></div>
+ ${x.top.map(t=>`<div style="font-size:12.5px;border-top:1px solid var(--line);padding:6px 0"><b style="color:var(--acc)">×${n1(t.mult)}</b> ${esc(t.caption.slice(0,90))} ${url(t.url)?`<a href="${url(t.url)}" target="_blank" rel="noopener">↗</a>`:''}</div>`).join('')}</div>`).join('')}</div>`;};
+after.competencia=()=>{$('#ces').onclick=()=>{cf.es=!cf.es;go('competencia')}};
+
+/* ---------- GUIONISTA ---------- */
+VIEWS.guionista=()=>{const mine=STATE.idees;const bank=D.ideas.slice().sort((a,b)=>(a.estado==='pendent'?0:1)-(b.estado==='pendent'?0:1));
+ return `<h1>Guionista</h1><p class="lead">Les teves idees i el banc d’idees que surt del nínxol. Marca «Fes-la» i la tasca del matí la farà primer.</p>
+ <h2>Les teves idees</h2>${mine.length?`<div class="grid g3">${mine.map(i=>`<div class="card"><span class="tag acc">${esc(i.tipus||'idea')}</span> <span class="meta">${dshort(i.at)}</span><p style="margin:6px 0">${esc(i.text)}</p><div class="row"><span class="tag ${i.estado==='fet'?'ok':'warn'}">${i.estado==='fet'?'feta':'per fer'}</span><button class="chip" type="button" data-del="${esc(i._id)}">Esborra</button></div></div>`).join('')}</div>`:`<div class="card empty">Encara no n’has apuntat cap. <a href="#inici" data-go="inici">Apunta’n una</a>.</div>`}
+ <h2>Banc d’idees del nínxol</h2><div class="grid g3">${bank.map(i=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="tag ${i.estado==='pendent'?'warn':i.estado==='publicat'?'ok':''}">${esc(i.estado)}${i.reel?' · '+esc(String(i.reel).slice(0,7)):''}</span><span class="meta">${esc(i.pilar||'')}</span></div><h3 style="margin:6px 0 2px;font-size:15px">${esc(i.titol)}</h3><p style="margin:0 0 6px;font-size:13.5px">«${esc(i.gancho)}»</p><p class="meta" style="margin:0">${esc(i.formato||'')}</p><p class="meta">${esc(i.per_que||'')}</p><div class="row">${url(i.url)?`<a href="${url(i.url)}" target="_blank" rel="noopener">Original ↗</a>`:''}${i.estado==='pendent'?`<button class="chip" type="button" data-fer="${esc(i.id)}" aria-pressed="${!!STATE.fer[i.id]}">${STATE.fer[i.id]?'Marcada ✓':'Fes-la'}</button>`:''}</div></div>`).join('')}</div>`;};
+after.guionista=()=>{document.querySelectorAll('[data-fer]').forEach(b=>b.onclick=async()=>{if(!DB)return;const id=b.dataset.fer;try{if(STATE.fer[id])await DB.doc('fer/'+id).delete();else await DB.doc('fer/'+id).set({at:new Date().toISOString()})}catch(e){}});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!DB)return;try{await DB.doc('idees/'+b.dataset.del).delete()}catch(e){}})};
+
+/* ---------- GANXOS ---------- */
+let gs='pct_visto';
+VIEWS.ganxos=()=>{const g=D.ganchos.filter(x=>x.views!=null).slice().sort((a,b)=>(b[gs]||0)-(a[gs]||0));
+ return `<h1>Banc de ganxos</h1><p class="lead">El ganxo (escena 1) de cada Reel publicat, ordenat pel que vulguis. Les regles: conseqüència primer, un buit d’informació, que t’assenyali, i que es pagui el que es promet.</p>
+ <div class="filters"><span class="meta">Ordena per:</span>${[['pct_visto','% vist'],['views','Visualitzacions'],['comments','Comentaris']].map(([k,l])=>`<button class="chip" type="button" data-gs="${k}" aria-pressed="${gs===k}">${l}</button>`).join('')}</div>
+ <div class="tw"><table class="stack"><thead><tr><th></th><th>Ganxo</th><th class="n">% vist</th><th class="n">Salten 3 s</th><th class="n">Vis.</th><th class="n">Coment.</th><th>Sèrie</th></tr></thead><tbody>${g.map(x=>`<tr><td style="width:44px">${x.thumb?`<img src="${esc(x.thumb)}" alt="" style="width:36px;height:64px;object-fit:cover;border-radius:6px;display:block">`:''}</td><td data-l="Ganxo"><a href="#" data-reel="${esc(x.id)}">${esc(x.gancho)}</a></td><td class="n" data-l="% vist">${x.pct_visto??'—'} %</td><td class="n" data-l="Salten 3 s">${x.skip_rate==null?'—':n1(x.skip_rate)+' %'}</td><td class="n" data-l="Vis.">${n(x.views)}</td><td class="n" data-l="Coment.">${n(x.comments)}</td><td data-l="Sèrie">${esc(x.serie||'')}</td></tr>`).join('')}</tbody></table></div>`;};
+after.ganxos=()=>document.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>{gs=b.dataset.gs;go('ganxos')});
+
+/* ---------- SÈRIES I REPTES ---------- */
+VIEWS.series=()=>{const cnt=nm=>nm.startsWith('Retos')?D.retos.length:D.episodios.filter(e=>e.serie.startsWith(nm.split(' ')[0])).length;
+ return `<h1>Sèries i reptes</h1><p class="lead">Les sèries amb número d’episodi a la portada. Els reptes surten cada dia; les altres sèries s’alternen sense repetir dos dies seguits.</p>
+ <div class="grid g3">${D.series.map(s=>{const c=cnt(s.nom);return `<div class="card tint"><div class="row" style="justify-content:space-between"><span class="lab">Sèrie ${s.n}</span><span class="tag ${c?'ok':''}">${c} episodis</span></div><h3 style="margin:6px 0 4px">${esc(s.nom)}</h3><p style="font-size:13.5px;margin:0 0 6px">${esc(s.gancho.replace(/"/g,'«').slice(0,160))}</p><p class="meta" style="margin:0 0 4px">${esc(s.estructura)}</p><span class="tag">regal: ${esc(s.regalo)}</span><div class="meta" style="margin-top:6px">Proper: n.º ${c+1}</div></div>`}).join('')}</div>
+ <h2>Registre de reptes</h2><div class="tw"><table class="stack"><thead><tr><th>N.º</th><th>Reel</th><th>Repte</th></tr></thead><tbody>${D.retos.slice().reverse().map(r=>`<tr><td data-l="N.º">${r.n}</td><td data-l="Reel">${D.reels.some(x=>x.id===r.id)?`<a href="#" data-reel="${esc(r.id)}">${esc(r.id)}</a>`:esc(r.id)}</td><td data-l="Repte">${esc(r.reto)}</td></tr>`).join('')}</tbody></table></div>
+ <h2>Episodis de les altres sèries</h2><div class="tw"><table class="stack"><thead><tr><th>Sèrie</th><th>N.º</th><th>Reel</th><th>Tema</th></tr></thead><tbody>${D.episodios.map(e=>`<tr><td data-l="Sèrie">${esc(e.serie)}</td><td data-l="N.º">${e.n}</td><td data-l="Reel">${esc(e.id)}</td><td data-l="Tema">${esc(e.tema)}</td></tr>`).join('')}</tbody></table></div>`;};
+
+/* ---------- REGALS ---------- */
+VIEWS.regals=()=>`<h1>Regals</h1><p class="lead">Cada paraula que la gent comenta i el regal que li arriba per privat, automàticament.</p>
+ <div class="tw"><table class="stack"><thead><tr><th>Paraula</th><th>Regal</th><th>Reel</th><th>Enllaç</th></tr></thead><tbody>${D.regalos.map(r=>`<tr><td data-l="Paraula"><b>${esc(r.palabra)}</b></td><td data-l="Regal">${esc(r.regalo||'')}</td><td data-l="Reel">${D.reels.some(x=>x.id===r.id)?`<a href="#" data-reel="${esc(r.id)}">${esc(r.id)}</a>`:esc(r.id)}</td><td data-l="Enllaç">${url(r.web)?`<a href="${url(r.web)}" target="_blank" rel="noopener">Obre ↗</a>`:'<span class="meta">imatge</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+
+/* ---------- EXPERIMENTS ---------- */
+VIEWS.experiments=()=>`<h1>Experiments</h1><p class="lead">Coses del nínxol que provem amb grup de control. Amb 5 Reels a cada grup, el resultat decideix si passa a norma.</p>
+ <div class="grid g3">${D.experimentos.map(e=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(e.id)} · ${esc(e.nom)}</b><span class="tag ${e.estado==='adoptat'?'ok':e.estado==='descartat'?'bad':'warn'}">${esc(e.estado)}</span></div><p style="font-size:13.5px;margin:6px 0">${esc(e.hipotesi)}</p><p class="meta" style="margin:0">Canvi: ${esc(e.canvi)}</p><p class="meta" style="margin:4px 0 0">Mètrica: ${esc(e.metrica_nom||e.metrica)} · des del ${dshort(e.inicio)}</p></div>`).join('')}</div>`;
+
+/* ---------- CERVELL ---------- */
+VIEWS.cervell=()=>`<h1>Cervell</h1><p class="lead">El que el teu equip sap de la marca. Cada guió i cada vídeo llegeixen això primer.</p>
+ <div class="brain"><div class="card" style="text-align:center"><div class="av" style="width:64px;height:64px;margin:0 auto;font-size:18px">CSF</div><h3 style="margin:8px 0 0">Capital Sin Filtros</h3><div class="meta">@capital.sin.filtros</div><div class="ring" style="--p:${brainPct}"><div>${brainPct} %</div></div><div class="meta">coneguda</div>
+ <label class="meta" for="brainnote" style="display:block;margin-top:12px;text-align:left">Afegeix el que l’equip hauria de saber</label><textarea class="note" id="brainnote" placeholder="p. ex. objectiu: 1.000 seguidors el 31 de gener"></textarea><button class="btn" id="brainsave" type="button" style="margin-top:6px">Desa</button><p class="saved" id="brainok"></p></div>
+ <div>${BRAIN.map(([t,p,d])=>`<div class="bk"><b>${esc(t)}</b><span class="meta" style="text-align:right">${p} %</span><div class="bar"><i style="width:${p}%"></i></div><p>${esc(d)}</p></div>`).join('')}
+ ${STATE.marca.length?`<h2>Les teves notes</h2>${STATE.marca.map(m=>`<div class="card" style="margin-bottom:8px"><p style="margin:0">${esc(m.text)}</p><span class="meta">${dshort(m.at)}</span></div>`).join('')}`:''}</div></div>`;
+after.cervell=()=>{$('#brainsave').onclick=async()=>{const t=$('#brainnote').value.trim();if(!t)return;if(!DB){$('#brainok').textContent='No s’ha pogut desar.';return}try{await DB.collection('marca').add({text:t.slice(0,800),at:new Date().toISOString()});$('#brainnote').value='';$('#brainok').textContent='Desat'}catch(e){$('#brainok').textContent='No s’ha pogut desar.'}}};
+
+/* ---------- PALETA ---------- */
+const PALS=[['','Bordeus','#7b1430','#f7f0ee'],['capital','Capital (negre i or)','#0a0a0a','#F4C542'],['taronja','Taronja','#c2410c','#fbf2ec']];
+VIEWS.paleta=()=>{const p=document.documentElement.dataset.pal||'';return `<h1>Paleta</h1><p class="lead">El color del teu Studio. Es queda guardat en aquest navegador.</p><div class="pal">${PALS.map(([k,nm,a,b])=>`<button type="button" data-pal="${k}" aria-pressed="${p===k}"><div class="sw"><span style="background:${a}"></span><span style="background:${b}"></span></div><div class="nm">${nm}</div></button>`).join('')}</div>`};
+after.paleta=()=>document.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{const k=b.dataset.pal;if(k)document.documentElement.dataset.pal=k;else delete document.documentElement.dataset.pal;try{localStorage.setItem('csf-pal',k)}catch(e){}go('paleta')});
+
+/* ---------- arrencada ---------- */
+function frame(){$('#date').textContent=new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long',timeZone:TZ});$('#pill').innerHTML=`CSF Studio coneix el <b>${brainPct} %</b> de la marca · cada guió el llegeix primer`;$('#mefoll').textContent=n(D.seguidores)+' seguidors'}
+fetch('studio.json').then(r=>r.json()).then(d=>{D=d;frame();const h=location.hash.slice(1);go(VIEWS[h]?h:'inici',false);connect()}).catch(()=>{$('#view').innerHTML='<div class="card empty">No s’han pogut carregar les dades.</div>'});
+async function connect(){try{const db=await window.claude?.use?.('db');if(!db)return;DB=db;
+ const rer=()=>{if(['inici','guionista','cervell'].includes(cur)&&!document.activeElement?.matches('textarea,input'))go(cur,false);else $('#nav').innerHTML=navHTML(cur)};
+ db.collection('idees').orderBy('at','desc').onSnapshot(s=>{STATE.idees=s.docs.map(x=>({_id:x.id,...x.data()}));rer()},()=>{});
+ db.collection('fer').onSnapshot(s=>{STATE.fer={};s.docs.forEach(x=>STATE.fer[x.id]=x.data());if(cur==='guionista')go('guionista',false)},()=>{});
+ db.collection('marca').orderBy('at','desc').onSnapshot(s=>{STATE.marca=s.docs.map(x=>x.data());if(cur==='cervell'&&!document.activeElement?.matches('textarea'))go('cervell',false)},()=>{});
+ db.collection('notes').onSnapshot(s=>{STATE.notes={};s.docs.forEach(x=>STATE.notes[x.id]=x.data());if(cur==='pendents'&&!document.activeElement?.matches('textarea'))go('pendents',false)},()=>{});
+}catch(e){}}
+}
+</script>
