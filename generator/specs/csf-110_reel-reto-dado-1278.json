@@ -18,12 +18,12 @@
   "palabra_clave": "Reto de ahorro 2027",
   "palabra_reto": "DADO",
   "ganchos": [
-   "Mil doscientos setenta y ocho euros. Con un dado. (5,5,4,5)",
-   "Cada día tiras un dado y guardas lo que sale. (4,4,3,4)",
-   "El azar no te deja ahorrar menos de mil doscientos. (3,4,4,3)"
+   "Mil doscientos setentaiocho euros. Solo tirando un dado. (5,5,4,5) — fórmula «CIFRA €. Solo + acción cotidiana» (docs/ganchos.md §1.1)",
+   "Mil doscientos setentaiocho euros. Con un dado. (5,4,4,4)",
+   "Cada día tiras un dado y guardas lo que sale. (4,4,3,4)"
   ],
-  "gancho": "Mil doscientos setenta y ocho euros. Con un dado.",
-  "bucle": "Escena 2 promete la plantilla; se paga en la escena 8 con la tabla y el dado virtual. 'Lo curioso' de la escena 6 abre otra pregunta (¿y si me sale mal?) que se cierra con el 99 %.",
+  "gancho": "Mil doscientos setentaiocho euros. Solo tirando un dado.",
+  "bucle": "La escena 2 promete dos cosas: que el azar casi no te deja fallar (se paga en la escena 6 con «casi nunca baja de 1.200») y la plantilla (escena 8).",
   "arco": [
    {
     "escena": 1,
@@ -91,7 +91,7 @@
     "idea": "Resultado primero",
     "clave": "1.278 €",
     "visual": "app con cifra dorada + dado que rueda y cae en 6 = 6 €",
-    "texto_pantalla": "RETOS DE AHORRO 2027 · N.º 14 / 1.278 € / de media en 2027, solo tirando un dado / 6 = 6 €",
+    "texto_pantalla": "RETOS DE AHORRO 2027 · N.º 14 / 1.278 € / Solo tirando un dado. De media, en 2027. / 6 = 6 €",
     "cambios": [
      "0 s ventana",
      "0,1-1,0 s dado rodando",
@@ -101,14 +101,14 @@
    },
    {
     "escena": 2,
-    "idea": "Nombre y promesa",
-    "clave": "plantilla gratis",
+    "idea": "Nombre + doble promesa",
+    "clave": "fallar",
     "visual": "dado + RETO DEL DADO + sello",
-    "texto_pantalla": "RETO DEL DADO / AL FINAL: PLANTILLA GRATIS / CON UN DADO EN EL MÓVIL",
+    "texto_pantalla": "RETO DEL DADO / El azar casi no te deja fallar / AL FINAL: PLANTILLA GRATIS",
     "cambios": [
      "0 s dado y título",
-     "1,7 s sello",
-     "2,9 s chip"
+     "1,1 s chip del azar",
+     "3,0 s sello plantilla"
     ]
    },
    {
@@ -188,12 +188,15 @@
      "0,6 s texto"
     ]
    }
-  ]
+  ],
+  "ganxo_tipus": "reto",
+  "marc": "ganancia",
+  "rehecho_20_12": "Formato nuevo de ganchos (docs/ganchos.md §1): gancho «CIFRA €. Solo + acción», tónica de la cifra (setentaiocho euros), la escena 2 promete el pago mayor (el azar casi no deja fallar → escena 6) además de la plantilla; una sola petición en el cierre."
  },
  "scenes": [
   {
-   "voz": "Mil doscientos setenta y ocho euros. Con un dado.",
-   "texto": "1.278 euros. Con un dado.",
+   "voz": "Mil doscientos setentaiocho euros. Solo tirando un dado.",
+   "texto": "1.278 euros. Solo tirando un dado.",
    "sfx": [
     {
      "t": 0.02,
@@ -201,12 +204,12 @@
      "v": 0.7
     }
    ],
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 14</div><div data-win=\"dado_2027.app\" id=\"w1\"><div class=\"v3big\" style=\"font-size:200px;text-align:center;white-space:nowrap\">1.278 €</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:4px 0 26px\">de media en 2027, solo tirando un dado</div><div id=\"eq1\" style=\"display:flex;gap:18px;justify-content:center;align-items:center\"><div id=\"d1\" style=\"width:130px;height:130px;border-radius:26px;background:#F5F5F2;box-shadow:inset 0 -6px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;flex:none\"><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div style=\"font:900 60px Inter;color:#8A8A85\">=</div><div style=\"min-width:150px;padding:0 22px;height:130px;border-radius:24px;display:grid;place-items:center;font:900 64px Inter;background:#F4C542;color:#0A0A0A\">6 €</div></div><div style=\"font:700 30px Inter;color:#8A8A85;text-align:center;margin-top:20px\">lo que sale = lo que guardas hoy</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#d1\",{rotation:-540,x:-260,duration:.9,ease:\"power3.out\"},0.1);tl.from(\"#eq1>div:nth-child(2)\",{opacity:0,duration:.2},0.9);tl.from(\"#eq1>div:last-child\",{scale:.6,opacity:0,duration:.3,ease:\"back.out(2)\"},1.1);tl.to(\"#eq1>div:last-child\",{scale:1.15,yoyo:true,repeat:1,duration:.2},1.6);}</script>",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 14</div><div data-win=\"dado_2027.app\" id=\"w1\"><div class=\"v3big\" style=\"font-size:200px;text-align:center;white-space:nowrap\">1.278 €</div><div style=\"font:800 52px Inter;color:#F5F5F2;text-align:center;margin:6px 0 4px\">Solo tirando un dado.</div><div style=\"font:700 28px Inter;color:#8A8A85;text-align:center;margin:0 0 22px\">De media, en 2027</div><div id=\"eq1\" style=\"display:flex;gap:18px;justify-content:center;align-items:center\"><div id=\"d1\" style=\"width:130px;height:130px;border-radius:26px;background:#F5F5F2;box-shadow:inset 0 -6px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;flex:none\"><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:22px;height:22px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div style=\"font:900 60px Inter;color:#8A8A85\">=</div><div style=\"min-width:150px;padding:0 22px;height:130px;border-radius:24px;display:grid;place-items:center;font:900 64px Inter;background:#F4C542;color:#0A0A0A\">6 €</div></div><div style=\"font:700 30px Inter;color:#8A8A85;text-align:center;margin-top:20px\">lo que sale = lo que guardas hoy</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#d1\",{rotation:-540,x:-260,duration:.9,ease:\"power3.out\"},0.1);tl.from(\"#eq1>div:nth-child(2)\",{opacity:0,duration:.2},0.9);tl.from(\"#eq1>div:last-child\",{scale:.6,opacity:0,duration:.3,ease:\"back.out(2)\"},1.1);tl.to(\"#eq1>div:last-child\",{scale:1.15,yoyo:true,repeat:1,duration:.2},1.6);}</script>",
    "trans": "cut"
   },
   {
-   "voz": "Es el reto del dado. Al final, la plantilla gratis para hacerlo.",
-   "texto": "Es el reto del dado. Al final, la plantilla gratis para hacerlo.",
+   "voz": "Es el reto del dado: el azar casi no te deja fallar. Y al final, la plantilla gratis.",
+   "texto": "Es el reto del dado: el azar casi no te deja fallar. Y al final, la plantilla gratis.",
    "sfx": [
     {
      "t": 0.05,
@@ -214,7 +217,7 @@
      "v": 0.6
     }
    ],
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><div data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\" style=\"width:190px;height:190px;border-radius:38px;background:#F5F5F2;box-shadow:inset 0 -9px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:24px;flex:none\"><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px;text-align:center;line-height:1\">RETO DEL<br>DADO</div><div class=\"v3c\" data-in=\"1.7\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.9\" data-a=\"left\">CON UN DADO EN EL MÓVIL</div></div>",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><div id=\"dd2\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\" style=\"width:190px;height:190px;border-radius:38px;background:#F5F5F2;box-shadow:inset 0 -9px 0 #CFCFCA;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:24px;flex:none\"><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:transparent;place-self:center\"></i><i style=\"display:block;width:32px;height:32px;border-radius:50%;background:#0A0A0A;place-self:center\"></i></div><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px;text-align:center;line-height:1\">RETO DEL<br>DADO</div><div id=\"st2\" class=\"v3c\" data-in=\"3.0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"1.1\" data-a=\"left\" style=\"font-size:44px;padding:14px 28px\">El azar casi no te deja fallar</div></div><script>{const tl=TL(1);tl.to(\"#dd2\",{rotation:360,duration:.5,ease:\"power2.inOut\"},2.0);tl.to(\"#st2\",{scale:1.06,yoyo:true,repeat:1,duration:.2},4.3);}</script>",
    "trans": "cut"
   },
   {

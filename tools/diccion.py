@@ -45,11 +45,14 @@ setecientas ochocientos ochocientas novecientos novecientas mil millón millones
 def cifras_compuestas(v):
     """[(cifra, palabra que la sigue o "")] para cifras de 2 o más palabras ("setenta y dos", "dos mil")."""
     toks = re.findall(r"[\wáéíóúüñÁÉÍÓÚÜÑ]+|[.?!…,;:]", v)
+    # "setentaidós", "treintaiocho"…: la última parte ya va junta (forma correcta); cuenta como cifra
+    juntas = lambda t: bool(re.fullmatch(r"(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)i\w+", t.lower()))
+    NUMX = NUM | {t.lower() for t in toks if juntas(t)}
     out, k = [], 0
     while k < len(toks):
-        if toks[k].lower() in NUM:
+        if toks[k].lower() in NUMX:
             j = k
-            while j + 1 < len(toks) and (toks[j + 1].lower() in NUM or (toks[j + 1].lower() == "y" and j + 2 < len(toks) and toks[j + 2].lower() in NUM)):
+            while j + 1 < len(toks) and (toks[j + 1].lower() in NUMX or (toks[j + 1].lower() == "y" and j + 2 < len(toks) and toks[j + 2].lower() in NUMX)):
                 j += 2 if toks[j + 1].lower() == "y" else 1
             run = toks[k:j + 1]
             if len([t for t in run if t.lower() != "y"]) >= 2:
@@ -78,6 +81,9 @@ def revisar(spec):
         # la tónica va siempre a la ÚLTIMA palabra ("setenta y DOS", "trescientos sesenta y SIETE", "treinta y dos MIL").
         # La voz solo lo hace bien si la cifra acaba la frase: nada detrás ("euros", "menos"…), solo el punto.
         for c in cifras_compuestas(v):
+            junta = re.fullmatch(r"(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)i\w+", c[0].split()[-1].lower())
+            if junta and c[1].lower() == "euros":   # "mil doscientos setentaiocho euros": forma correcta
+                continue
             if c[1] and c[1].lower() != "por":   # "… por ciento" se queda como está
                 avisos.append((i, f"cifra «{c[0]}» seguida de «{c[1]}»: acaba la frase con la cifra tras una palabra (\"Son {c[0]}.\") o junta la última parte (\"setentaidós euros\"): la tónica va a la última palabra", v))
         # Marcas al principio de frase: énfasis raro (prueba a ciegas de Pol, 16-12-2026: "Nvidia ha caído…")
