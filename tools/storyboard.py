@@ -71,6 +71,9 @@ def main():
     tail = 0.25 if spec.get("ritmo") else 0.5
     ana = {a.get("escena"): a for a in spec.get("plan", {}).get("guion_analisis", [])}
     avisos = []; t0 = 0.0; prev_tipo = None
+    plan = spec.get("plan", {})
+    if not plan.get("ganxo_tipus") or not plan.get("marc"):
+        avisos.append("Falta plan.ganxo_tipus (resultado, contraste, dato, pregunta-paradoja, caso, A/B, error+arreglo, reto) o plan.marc (ganancia/pérdida/neutro): docs/ganchos.md §7.")
     if not ana: avisos.append("Falta plan.guion_analisis: analiza el guion (idea, clave, visual y texto en pantalla por escena) ANTES de diseñar los visuales.")
     for i, sc in enumerate(spec["scenes"], 1):
         voz = sc.get("voz", ""); texto = sc.get("texto", voz); ultima = i == len(spec["scenes"])
@@ -124,8 +127,13 @@ def main():
             # Ganchos (20-12-2026, docs/ganchos.md): concreto, sin relleno, sin mayúsculas gritadas
             if re.search(r"\b(hola|hoy te (explico|cuento|enseño)|mira esto|tienes que ver esto|en este v[ií]deo)\b", voz.lower()):
                 avisos.append("Escena 1: quita el relleno («hoy te explico», «mira esto»…): empieza por el resultado o el dato.")
-            if not re.search(r"\d", texto + " " + shown) and not re.search(r"\b(sab[ií]as|nunca|error|mito|por qu[eé]|cu[aá]nto|qui[eé]n)\b", voz.lower()):
-                avisos.append("Escena 1: sin cifra ni dato que choque. El gancho con número o «dato sorpresa» retiene más en educativo (docs/ganchos.md §1).")
+            if not re.search(r"\d", texto + " " + shown) and not re.search(r"\b(error|por qu[eé]|cu[aá]nto|qui[eé]n)\b", voz.lower()):
+                avisos.append("Escena 1: sin cifra ni dato concreto. Retos: «CIFRA €. Solo + acción»; resto: dos datos que chocan (docs/ganchos.md §1).")
+            v0 = voz.lower().lstrip("¿¡ ")
+            if re.match(r"(mito\b|nunca\b|sab[ií]as que)", v0):
+                avisos.append("Escena 1: no abras con «Mito:», «Nunca…» ni «¿Sabías que…?» (rinden peor en nuestros datos): abre con el dato que lo desmonta (docs/ganchos.md §1.6-7).")
+            if re.match(r"(tienes|eres|cobras|vives|pagas)\b[^?]*\?", v0):
+                avisos.append("Escena 1: pregunta que filtra («¿Tienes…?»): usa una situación concreta («Si cobras 1.500 €…») o una paradoja (docs/ganchos.md §1.6).")
             if len([w for w in re.findall(r"[A-ZÁÉÍÓÚÑ]{4,}", texto)]) >= 2:
                 avisos.append("Escena 1: texto en MAYÚSCULAS; en tipo frase con UNA palabra destacada en dorado (docs/ganchos.md §2).")
         if ultima:

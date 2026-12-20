@@ -17,9 +17,10 @@ import json, re, sys, pathlib, datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NUM = r"\d|\b(uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|doscient|trescient|quinient|mil|millones|millón|por ciento)\b"
 
-def gancho_tipo(h, tags):
+def gancho_tipo(h, tags, plan_tipo=None):
     l = (h or "").lower().strip()
     if "E5" in tags: return "caso"
+    if plan_tipo: return plan_tipo   # plan.ganxo_tipus del spec (20-12-2026, docs/ganchos.md §7)
     if not l: return "sin texto"
     if "?" in l or l.startswith(("¿", "qué", "cómo", "cuánto", "por qué", "sabías")): return "pregunta"
     if re.search(NUM, l): return "cifra"
@@ -48,7 +49,7 @@ def main():
         tags = [t for t in (p.get("experimentos") or []) if isinstance(t, str)]
         d = datetime.date.fromisoformat(r["dia"]) if r.get("dia") else None
         dur = r.get("duracion_s")
-        res.append({**r, "gancho_tipo": gancho_tipo(p.get("gancho"), tags), "cta_tipo": cta_tipo(p.get("cta")),
+        res.append({**r, "gancho_tipo": gancho_tipo(p.get("gancho"), tags, p.get("ganxo_tipus")), "marc": p.get("marc"), "cta_tipo": cta_tipo(p.get("cta")),
                     "tramo": None if not dur else "<20 s" if dur < 20 else "20-35 s" if dur <= 35 else ">35 s",
                     "finde": None if not d else ("sí" if d.weekday() >= 5 else "no"),
                     "experimentos": ",".join(tags), "gancho": (p.get("gancho") or "")[:160]})

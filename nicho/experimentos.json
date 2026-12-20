@@ -3,19 +3,18 @@
  "rows": [
   {
    "id": "E1",
-   "nom": "Ganxo d’avís o pregunta",
-   "hipotesi": "Un ganxo d’error/avís o de pregunta reté més que una xifra o una afirmació.",
-   "canvi": "1 de cada 2 Reels que no siguin repte obre amb un avís («Nunca…», «El error de…», «Mito:…») o una pregunta.",
+   "nom": "Ganxo d’error amb cost i arranjament",
+   "hipotesi": "«Error que cuesta X € + el arreglo» reté més que el ganxo de dada o contrast. (Reformulat el 20-12-2026: «Mito:» i «Nunca…» ja no funcionaven a les dades pròpies.)",
+   "canvi": "1 de cada 2 Reels que no siguin repte obre amb un error concret que costa X € i diu que hi ha arranjament (plan.ganxo_tipus = «error+arreglo»); l’altre, amb dada o contrast intern (control). Mai «Mito:» ni «Nunca…» d’entrada.",
    "campo": "gancho_tipo",
    "valores": [
-    "aviso/error",
-    "pregunta"
+    "error+arreglo"
    ],
    "metrica": "pct_visto",
    "metrica_nom": "% vist",
-   "inicio": "2026-12-13",
+   "inicio": "2026-12-20",
    "estado": "en prova",
-   "evidencia": "Nínxol: avís/error ×1,33 i pregunta ×1,14; afirmació ×0,86."
+   "evidencia": "Nínxol: avís útil ×1,3 (ES ×1,44). Pròpies: «Mito:» vrel 0,76 (n=8), «Nunca te fíes…» 84,6 % de salts. Informe «Ganxos per a Reels de finances» (20-12-2026). Mínim 10 per grup per adoptar."
   },
   {
    "id": "E2",

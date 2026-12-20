@@ -92,11 +92,12 @@ Lo esencial está resumido abajo; si dudas, léelo.
   portada y sin repetir serie dos días seguidos. El gancho es lo más importante: consecuencia primero, hueco de
   información, que señale a quien lo ve y que se pague lo prometido; test de 3 ganchos (intriga, concreción, me toca;
   ≥ 12/15) en `plan.ganchos`. Nunca "hoy te explico" ni contexto primero.
-- **GANCHOS CON EVIDENCIA (20-12-2026, Pol; `docs/ganchos.md`)**: en educativo ganan el dato sorpresa (hasta ×3), la cifra
-  (+22-32 %) y el resultado primero (1,12× frente a 0,73× del gancho de dolor); máx. 2 tipos por gancho; texto de 5-9
-  palabras, sin MAYÚSCULAS y con una palabra en dorado; voz y texto se complementan; la imagen debe poder demostrar lo
-  que promete; el gancho se escribe al final (el segundo más convincente, delante); planos > 3,5 s solo sobre un «recibo»
-  legible; caption con segundo gancho de 5-12 palabras. Diagnóstico con la curva de retención (§7) en el análisis diario.
+- **GANCHOS (20-12-2026, recerca a fons de Pol; `docs/ganchos.md` §0-§1, manda)**: concreto y creíble antes que
+  ingenioso. Retos: «CIFRA €. Solo + acción cotidiana». Resto: contraste interno de dos datos en ≤ 2 frases, resultado
+  primero, marco de ganancia (una pérdida, solo como «error que cuesta X € + arreglo»); nunca una noticia de mercado,
+  «Mito:», «Nunca…», «¿Sabías que…?» retórico ni preguntas que filtran (solo preguntas-paradoja o con cifra). Respuesta
+  al «¿cómo?» antes del 40 % y un pago mayor al final. En el spec, `plan.ganxo_tipus` y `plan.marc`.
+  Experimentos: con 5 Reels por grupo es lectura preliminar; para adoptar, ≥ 10 por grupo.
 - **E2 ADOPTADO (19-12-2026)**: todos los Reels cierran con una palabra para comentar (146 vs 80 reproducciones de mediana fuera de los retos); con regalo útil si lo hay, si no, pregunta de una palabra o A/B (`docs/viralidad.md` §12).
 - **REGALOS SOLO SI VALEN LA PENA (17-12-2026, Pol)**: elaborados y muy útiles (herramienta que calcula su caso,
   plantilla que guarda el progreso); si un Reel del día no tiene un regalo así, va sin regalo. `docs/regalos.md`.
@@ -242,7 +243,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    - Experimentos `en prova` de `nicho/experimentos.json`: aplica su `canvi` a la parte de los Reels que dice (alternando
      para que haya grupo de control) y anota en el spec `plan.experimentos` los ids aplicados (p. ej. `["E1","E4"]`).
      E4 (versión corta 12-18 s, 40-50 palabras) es una excepción permitida a los 20-35 s.
-   - Con ≥ 5 Reels en cada grupo, el panel da el veredicto (≥ +15 % en su métrica: funciona; ≤ −10 %: no funciona).
+   - Con ≥ 5 Reels en cada grupo, el panel da una lectura preliminar; el veredicto, con ≥ 10 por grupo (20-12-2026, `docs/ganchos.md` §7) (≥ +15 % en su métrica: funciona; ≤ −10 %: no funciona).
      Funciona → pásalo a regla fija (CLAUDE.md / `docs/viralidad.md`), `estado`="adoptat"; no funciona →
      `estado`="descartat"; en ambos casos abre el siguiente experimento con lo que diga el nicho y avisa a Pol en el resumen.
    - **Aplicar lo que funciona (petición de Pol, 12-12-2026: "a mida que vagis trobant coses que funcionen ves aplicant-les

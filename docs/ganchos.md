@@ -8,20 +8,43 @@ Fiabilidad: casi todo son blogs de empresas que venden herramientas. Los únicos
 (300.000 ganchos, «breakout» = 10 % mejor de su nicho; correlación, no causa) y un análisis de 8 Reels de CreatorFlow
 (orientativo). Las cifras de «el 85 % ve sin sonido» o «<20 % de saltos es bueno» no tienen fuente primaria: no las usamos.
 
-## 1. Qué tipo de gancho (por orden de evidencia para un canal educativo de finanzas)
-1. **Dato sorpresa** («¿Sabías que…?» o, mejor, el dato a pelo): hasta ×3 de probabilidad de salirse (Growy). La prueba:
-   si quitas «¿Sabías que…?», ¿el dato sigue sorprendiendo? Si no, no vale. Se paga rápido.
-2. **Cifra en el gancho**: +22-32 % en vídeos educativos (Growy). Ya es nuestra regla (cifra grande en la escena 1).
-3. **Resultado primero** (el «después» antes del «antes»): 1,12× la mediana frente a 0,73× del gancho de dolor
-   (CreatorFlow). Encaja con «consecuencia primero» del arco moderno.
-4. **Problema o error**: +27 % en educativo (Growy), pero rinde menos si quien lo ve aún no sabe que tiene el problema.
-   Constructivo y no en todos los Reels (lo mide E1).
-5. **Promesa de rapidez** («en 20 segundos»): +18 % si es creíble.
-6. **Pregunta**: casi neutra (+2 %). Solo si el vídeo la responde, y nunca una que se conteste sola («¿quieres ahorrar?»).
-   Decide antes para qué es: o retención (se responde en el vídeo) o comentarios (se responde abajo), no las dos.
-- **Máximo 2 tipos combinados** en un gancho (cifra + error, dato + pregunta). Tres promesas suenan a ruido.
-- El vídeo con voz en off y gráficos (nuestro formato) es de los que más se salen (+13 %); los montajes de estilo de
-  vida y los «POV» de humor, de los que menos.
+## 0. Recerca a fons del 20-12-2026 (manda sobre el resto de este archivo)
+Informe completo (privado, fuera del repo): «Ganxos per a Reels de finances». Base: 71 Reels propios con su tasa de
+salto, 1.972 vídeos del nicho, datos de plataforma y estudios académicos. Lo esencial:
+- Lo que más pesa no es el tipo de gancho en abstracto, sino que sea **concreto** y **creíble para alguien que viene a
+  aprender**: el público de la marca castiga lo que suena a alarma, a sermón o a noticia ajena.
+- Datos propios (correlación, n pequeño): retos 49,7 % de salto (n=12) frente a 67,8 % del resto (n=59); la tasa de
+  salto va ligada al alcance (−0,65). Fuera de los retos: resultado primero vrel 1,88 (n=5); marco de ganancia 1,49 (n=6)
+  frente a pérdida 0,89 (n=36); actualidad 0,59 y 75 % de salto (n=11); «Mito:» 0,76 (n=8).
+- Las cifras de Growy («300.000 ganchos», «×3», «−11 % mayúsculas») **no se han podido verificar**: se mantienen como
+  orientación, no como hechos. Lo de ≤ 18 sílabas no se relaciona con el salto en nuestros datos (n=59): se queda como
+  regla de claridad.
+
+## 1. Reglas del gancho (por orden de evidencia)
+1. **Retos: «CIFRA €. Solo + acción cotidiana.» en el fotograma 0**, cifra en ganancia y el objeto de la regla a la
+   vista («Solo mirando el calendario» es la mejor variante). Propia + nicho (series/retos ×1,3-1,4).
+2. **Fuera de los retos, contraste interno: dos datos que chocan en ≤ 2 frases** («420 € para caprichos. Y aun así,
+   ahorras.»). Es la forma por defecto. Propia (los 5 mejores no-reto lo llevan) + curiosidad (académica).
+3. **Resultado o consecuencia primero**; nunca contexto, saludo ni «oye», «el otro día». Propia + nicho.
+4. **Ganancia o curiosidad por defecto.** Si el tema es una pérdida, dale la vuelta («esto te devuelve», «aun así
+   ahorras») o conviértelo en **«error que cuesta X € + el arreglo en una frase»**. Nunca una pérdida sola.
+5. **Ninguna noticia de mercado como gancho**: la noticia va dentro; el gancho es lo que significa para quien mira
+   («tu hipoteca, 58 € más al mes», no «el BCE sube los tipos»).
+6. **Preguntas, solo de paradoja o con cifra** («Si bitcoin es tan escaso, ¿por qué se desploma?»). Nada de «¿Sabías
+   que…?» retórico ni preguntas que filtran («¿Tienes hipoteca variable?»: 78 % de salto).
+7. **Nada de «Mito:» ni «Nunca…» de entrada.** El mito puede ir dentro si el gancho es el dato que lo desmonta.
+   (El nicho dice lo contrario del aviso útil: lo mide E1 reformulado.)
+8. **«Me toca» con una situación concreta** («Si cobras 1.500 €…»), no con «tú» en cada frase.
+9. **Cifra o palabra clave grande; subtítulo pequeño y secundario** (voz + clave en pantalla ayuda; repetir toda la
+   voz como elemento principal, no: principios de Mayer).
+10. **Responde pronto el «¿cómo?» del gancho (antes del 40 %) y guarda para el final un pago mayor ya prometido en la
+   escena 2** (la cifra final, la versión fácil o el regalo). Así se resuelve el choque entre «respuesta antes del 40 %»
+   y «pagar la promesa al final» (csf-94 lo hace).
+11. **Nada que la marca o la CNMV no permitan** (guía «Finfluencers», 25-05-2026): urgencia, «secreto», «nadie te
+   dice», rentabilidades, «duplica», «el mejor».
+12. **Frases propias, no plantillas copiadas del nicho** (las más usadas rinden peor por saturación).
+- Máximo 2 tipos combinados en un gancho. Nuestro formato (voz en off + gráficos) no necesita cara si el fotograma 0
+  ya lleva la cifra y el hueco de información se abre en ~1,5 s.
 
 ## 2. Los 3 primeros segundos
 - **Voz**: ✔ ≤ 18 sílabas hasta la palabra de curiosidad (ya en `storyboard.py`); ✔ sin relleno («hola», «hoy te explico»,
@@ -72,5 +95,10 @@ literales: dejan de sorprender). Un gancho que retiene a todo el mundo pero no m
   - salto alto y bajada continua → tema o formato que no interesa a este público;
   - salto bajo, curva plana y poco alcance → faltan envíos: mejor CTA o tema más compartible.
 - Señales que más pesan (Mosseri, enero de 2025): tiempo de visionado, **envíos por alcance** y me gusta por alcance.
+- **Etiqueta cada spec**: `plan.ganxo_tipus` (resultado, contraste, dato, pregunta-paradoja, caso, A/B, error+arreglo,
+  reto) y `plan.marc` (ganancia / pérdida / neutro); `tools/experimentos.py` los usa.
+- **Tamaño de muestra**: la tasa de salto varía ~12 puntos entre Reels. Con 5 por grupo solo se ven diferencias de
+  ~20 puntos (lectura preliminar); para adoptar, ≥ 10 por grupo, y ≥ 20 si la diferencia es < 15 puntos. Métricas
+  siempre a la misma edad del Reel (72 h) y el alcance en vrel (contra la mediana de los Reels de esos días).
 - Probar ganchos: mismo tema, duración y franja; cambiar solo los 3 primeros segundos. Con los Trial Reels (cuando la
   cuenta los tenga), 2-3 versiones del mismo Reel. Un tipo de gancho que gana en 4 temas distintos pasa a regla.
