@@ -32,7 +32,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   rato: un cambio visible cada 1,5-3 s, tipos de plano variados, efectos de sonido sincronizados, subtítulos.
   1080×1920, **20-35 s (60-100 palabras)**, escenas cortas, **estilo v2 por defecto** (`"subtitulos": "karaoke"`, `"ritmo": true`, `"grano": true`; ver Infraestructura), voz en off oficial ("csf"). Guion dinámico y cercano
   (preguntas, frases cortas, contrastes), números EN LETRAS en la voz. Gancho completo en el **fotograma 0** (cifra o frase concreta, sin `data-in` en la escena 1); respuesta antes del 40 %.
-  Contenido en la zona segura (no tapar abajo ni a la derecha). Cierre ≤ 3 s: remate + CTA de envío ("Envíaselo a quien…") + aviso legal en pequeño.
+  Contenido en la zona segura (no tapar abajo ni a la derecha). Cierre ≤ 3 s: remate + **una sola petición en la voz** ("Comenta PALABRA…";
+  "Envíaselo a quien…" y "sigue la cuenta" van al caption o en pequeño en pantalla) + aviso legal en pequeño.
 - **Kit de skills por Reel (desde el 07-12-2026, decisión de Pol)**: antes de cada vídeo, lee `docs/skills-video.md` y usa todo lo
   que aporte. Incluye las 3 del clip de referencia de Pol: `mcp-for-blender` (Blender desde Claude), `blender-*` (luz, hora del
   día, materiales, render) y `polyhaven` (HDRIs, texturas y modelos CC0): **tomas 3D reales** detrás del dato cuando el tema
@@ -42,7 +43,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   2) sube a 90 entre los 3 y los 10 s (contraste, opinión contraria o dato que choca); 3) sin clímax en medio: picos
   pequeños apilados cada 3-5 s hasta el final; bucle abierto que se paga al final. En el spec: `plan.arco`, `plan.bucle`,
   `plan.donde_se_aplana`, y `python3 tools/arco.py <spec> <curva.png>` debe dar "Arco OK" antes de renderizar.
-  CTA: alterna "Envíaselo a quien…" con seguir la cuenta con un motivo (series: "Un reto nuevo cada semana: sigue la cuenta").
+  CTA del caption (en la voz solo "Comenta PALABRA", `docs/ganchos.md` §4): alterna "Envíaselo a quien…" con seguir la cuenta con un motivo (series: "Un reto nuevo cada semana: sigue la cuenta").
 - **LOS 3 PRIMEROS SEGUNDOS (13-12-2026, petición de Pol)**: escena 1 con movimiento desde el fotograma 0, algo nuevo cada
   0,3-0,5 s, sello de la idea a ~1,8 s y primer cambio antes de ~3,2 s; nunca pantalla vacía entre escenas (`docs/viralidad.md` §0b).
 - **ORDEN DE TRABAJO DE CADA REEL (09-12-2026, petición de Pol; `docs/reels.md`, recuadro inicial)**: herramientas →
@@ -91,6 +92,11 @@ Lo esencial está resumido abajo; si dudas, léelo.
   portada y sin repetir serie dos días seguidos. El gancho es lo más importante: consecuencia primero, hueco de
   información, que señale a quien lo ve y que se pague lo prometido; test de 3 ganchos (intriga, concreción, me toca;
   ≥ 12/15) en `plan.ganchos`. Nunca "hoy te explico" ni contexto primero.
+- **GANCHOS CON EVIDENCIA (20-12-2026, Pol; `docs/ganchos.md`)**: en educativo ganan el dato sorpresa (hasta ×3), la cifra
+  (+22-32 %) y el resultado primero (1,12× frente a 0,73× del gancho de dolor); máx. 2 tipos por gancho; texto de 5-9
+  palabras, sin MAYÚSCULAS y con una palabra en dorado; voz y texto se complementan; la imagen debe poder demostrar lo
+  que promete; el gancho se escribe al final (el segundo más convincente, delante); planos > 3,5 s solo sobre un «recibo»
+  legible; caption con segundo gancho de 5-12 palabras. Diagnóstico con la curva de retención (§7) en el análisis diario.
 - **E2 ADOPTADO (19-12-2026)**: todos los Reels cierran con una palabra para comentar (146 vs 80 reproducciones de mediana fuera de los retos); con regalo útil si lo hay, si no, pregunta de una palabra o A/B (`docs/viralidad.md` §12).
 - **REGALOS SOLO SI VALEN LA PENA (17-12-2026, Pol)**: elaborados y muy útiles (herramienta que calcula su caso,
   plantilla que guarda el progreso); si un Reel del día no tiene un regalo así, va sin regalo. `docs/regalos.md`.
@@ -275,6 +281,10 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    **Llegeix-ne la base de dades** amb `ArtifactData` (`list`): `idees` (idees que Pol apunta: fes-les i posa `estado`="fet"
    quan surti el Reel), `fer` (ids del banc `nicho/ideas.json` que Pol vol primer), `notes` (nota per Reel pendent: aplica-la
    i rehaz el vídeo) i `marca` (fets que el "cervell" ha de saber: passa'ls a CLAUDE.md o als docs). Dades desxifrades mai al repo.
+   **Aprovar i rebutjar des del Studio (20-12-2026)**: la pàgina canvia `estado` al data store amb el connector de Make
+   de Pol (aprobado / rechazado / pendiente) i ho anota a la col·lecció `decisions` (`via`="make"). Si no va poder
+   connectar, `via`="pendent": aplica-ho tu al data store (mai si té `publicado_en`) i posa `via`="aplicat". Un rebutjat
+   des del Studio amb nota a `notes/<id>` = refés-lo amb la nota.
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
    de 3 en cola): **1 reto de ahorro** (`docs/retos.md`, prioridad 1), **los lunes y jueves 1 de bitcoin**
    (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 9:30, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 9:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron

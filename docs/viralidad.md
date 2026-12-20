@@ -45,6 +45,11 @@ Referencias de Pol (13-12-2026): Dg4kkL3ItcQ y Dg4nN6SNMZ3 (objeto que entra de 
 sello "NO FUE SUERTE" a 2,5 s, corte a 3,2 s, barra de progreso con las partes del vídeo).
 Revisión: `tools/gemini_revisar.py` mira también el gancho a 0 y 2,5 s.
 
+## 0c. GANCHOS CON EVIDENCIA (20-12-2026, petición de Pol)
+Resumen de 7 guías y de los datos de Growy (300.000 ganchos) en `docs/ganchos.md`: tipo de gancho por evidencia (dato
+sorpresa, cifra, resultado primero), texto de 5-9 palabras sin mayúsculas, una sola petición en la voz del cierre,
+planos largos solo sobre un «recibo» y cómo leer la curva de retención. `tools/storyboard.py` avisa de lo comprobable.
+
 ## 1. Lo que premia Instagram (con fuentes)
 - Lo que Adam Mosseri (jefe de Instagram) ha dicho en público: las señales clave de los Reels son el **tiempo de
   visualización**, los **"me gusta" por alcance** y los **envíos por alcance** (sends per reach). Para llegar a gente que

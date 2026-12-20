@@ -25,6 +25,9 @@ El informe completo, con enlaces, es un artifact privado de Pol ("Formats virals
 - "Hola", "hoy te explico", "¿sabías que…?" sin cifra, contexto primero ("En 2008…") y preguntas de sí/no sin número.
 - Además, lo que prohíbe la marca: "los bancos no quieren que sepas", "el secreto", urgencia inventada, prometer rentabilidades y miedo sin solución. Un error siempre lleva su arreglo.
 
+Además (20-12-2026): qué tipo de gancho tiene más evidencia, cuántas palabras, mayúsculas y cierre con una sola
+petición, en `docs/ganchos.md`.
+
 ### Test del gancho (en `plan.ganchos` de cada spec)
 Escribe 3 ganchos y puntúa cada uno de 1 a 5 en:
 - **Intriga**: ¿hay un hueco que obliga a quedarse?

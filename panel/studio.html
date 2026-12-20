@@ -64,6 +64,8 @@ h2{font:800 20px/1.2 "Inter Tight",Inter,sans-serif;margin:28px 0 12px;letter-sp
 .chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .go{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);font-size:20px;display:grid;place-items:center}
 .btn{border:0;border-radius:999px;background:var(--acc);color:var(--acc-ink);padding:8px 14px;font-weight:600;font-size:13px;min-height:36px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:calc(100vw - 32px)}#toast.show{opacity:1;transform:translateX(-50%)}
+.btn:disabled{opacity:.5}
 .btn.ghost{background:var(--chip);color:var(--ink)}
 .hint{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;max-width:980px;margin:14px auto 0}
@@ -222,7 +224,7 @@ VIEWS.inici=()=>{
  const last=reelsSorted().slice(0,6);
  return `<h1 class="c">${hola}, Pol.</h1><p class="sub c">Què publiquem avui?</p>
  <div class="grid g4">
-  <div class="card tint hc" data-go="pendents"><div class="lab">Comença aquí</div><h3>${pend.length} per aprovar</h3><p>Mira’ls i aprova’ls a Telegram</p></div>
+  <div class="card tint hc" data-go="pendents"><div class="lab">Comença aquí</div><h3>${pend.length} per aprovar</h3><p>Mira’ls i aprova’ls aquí</p></div>
   <div class="card tint hc" data-go="estrateg"><div class="lab">Estrateg</div><h3>Què funciona al nínxol</h3><p>El 10 % que més destaca, ordenat per vegades la seva mitjana</p></div>
   <div class="card tint hc" data-go="guionista"><div class="lab">Guionista</div><h3>${ideas} idees per fer</h3><p>Banc del nínxol i les teves</p></div>
   <div class="card tint hc" data-go="resultats"><div class="lab">Resultats</div><h3>${s7==null?'—':(s7>=0?'+':'')+n(s7)} seguidors en 7 dies</h3><p>${n(D.seguidores)} en total</p></div>
@@ -254,25 +256,64 @@ function tcard(r){const mv=medViews();return `<button class="tc" data-reel="${es
 
 /* ---------- PENDENTS ---------- */
 VIEWS.pendents=()=>{const p=D.cola.filter(c=>c.estado==='pendiente');
- return `<h1>Pendents d’aprovació</h1><p class="lead">${p.length} vídeos esperant. Aprova’ls o rebutja’ls des de Telegram; aquí pots mirar-los i deixar una nota del que s’ha de canviar: la tasca del matí la llegeix.</p>
+ return `<h1>Pendents d’aprovació</h1><p class="lead">${p.length} vídeos esperant. Aprova’ls o rebutja’ls aquí mateix (o des de Telegram). Si cal canviar alguna cosa, deixa-hi una nota: la tasca del matí la llegeix i el refà.</p>${liveBar()}
  ${p.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">${p.map(c=>`<div class="card vc">${thumb(c.thumb)}<div>
  <div class="meta">${esc(c.id)} · creat ${dshort(c.fecha)} ${c.prioridad?`<span class="tag acc">prioritat ${c.prioridad}</span>`:''}</div>
  <h3>${esc(title(c.caption))}</h3><div>${serieTag(c.serie)}${c.regalo?`<span class="tag">regal: ${esc(c.regalo)}</span>`:''}</div>
- <div class="row" style="margin:8px 0">${url(c.video_url)?`<a class="btn" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}${url(c.web)?`<a class="btn ghost" href="${url(c.web)}" target="_blank" rel="noopener">Regal</a>`:''}</div>
+ <div class="row" style="margin:8px 0"><button class="btn" type="button" data-dec="aprobado" data-id="${esc(c.slug||c.id)}">Aprova</button><button class="btn ghost" type="button" data-dec="rechazado" data-id="${esc(c.slug||c.id)}">Rebutja</button>${url(c.video_url)?`<a class="btn ghost" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}${url(c.web)?`<a class="btn ghost" href="${url(c.web)}" target="_blank" rel="noopener">Regal</a>`:''}</div>
  <details><summary>Text del post</summary><pre>${esc(c.caption)}</pre></details>
  <label class="meta" for="nt-${esc(c.id)}" style="display:block;margin-top:8px">Què hauria de canviar?</label><textarea class="note" id="nt-${esc(c.id)}" data-note="${esc(c.id)}" placeholder="p. ex. la tònica del 72, el ganxo massa llarg…">${esc((STATE.notes[c.id]||{}).text||'')}</textarea>
- <div class="row"><button class="btn ghost" type="button" data-savenote="${esc(c.id)}">Desa la nota</button><span class="saved" data-ok="${esc(c.id)}"></span></div></div></div>`).join('')}</div>`:'<div class="card empty">No hi ha res per aprovar.</div>'}`;};
-after.pendents=()=>document.querySelectorAll('[data-savenote]').forEach(b=>b.onclick=async()=>{const id=b.dataset.savenote,t=document.querySelector(`[data-note="${CSS.escape(id)}"]`).value.trim(),ok=document.querySelector(`[data-ok="${CSS.escape(id)}"]`);
- if(!DB){ok.textContent='No s’ha pogut desar.';return}try{await DB.doc('notes/'+id).set({text:t.slice(0,1000),at:new Date().toISOString()});ok.textContent='Desada'}catch(e){ok.textContent='No s’ha pogut desar.'}});
+ <div class="row"><button class="btn ghost" type="button" data-savenote="${esc(c.id)}">Desa la nota</button><span class="saved" data-ok="${esc(c.id)}"></span></div><p class="saved" data-decmsg="${esc(c.slug||c.id)}" role="status"></p></div></div>`).join('')}</div>`:'<div class="card empty">No hi ha res per aprovar.</div>'}`;};
+after.pendents=()=>{wireDec();wireLive();document.querySelectorAll('[data-savenote]').forEach(b=>b.onclick=async()=>{const id=b.dataset.savenote,t=document.querySelector(`[data-note="${CSS.escape(id)}"]`).value.trim(),ok=document.querySelector(`[data-ok="${CSS.escape(id)}"]`);
+ if(!DB){ok.textContent='No s’ha pogut desar.';return}try{await DB.doc('notes/'+id).set({text:t.slice(0,1000),at:new Date().toISOString()});ok.textContent='Desada'}catch(e){ok.textContent='No s’ha pogut desar.'}})};
 
 /* ---------- APROVATS ---------- */
-VIEWS.aprovats=()=>{const a=D.cola.filter(c=>c.estado==='aprobado');
+VIEWS.aprovats=()=>{const a=D.cola.filter(c=>c.estado==='aprobado').sort((x,y)=>(y.prioridad||0)-(x.prioridad||0)||String(x.fecha).localeCompare(String(y.fecha)));
  const slots=[];const now=new Date();let d=new Date(now);for(let k=0;slots.length<9&&k<10;k++){const ds=new Date(now.getTime()+k*864e5).toLocaleDateString('sv-SE',{timeZone:TZ});for(const hm of ['09:30','13:30','19:30']){const t=new Date(ds+'T'+hm+':00+01:00');if(t>now&&slots.length<9)slots.push(t)}}
- const byT={};a.forEach(c=>{if(c.sale)byT[new Date(c.sale).getTime()]=c});
- return `<h1>Aprovats</h1><p class="lead">L’ordre en què sortiran: primer la prioritat més alta i, a igualtat, el més antic. Make publica a les 9:30, 13:30 i 19:30.</p>
+ a.forEach((c,i)=>{c.sale=slots[i]?slots[i].toISOString():null});const byT={};a.forEach(c=>{if(c.sale)byT[new Date(c.sale).getTime()]=c});
+ return `<h1>Aprovats</h1><p class="lead">L’ordre en què sortiran: primer la prioritat més alta i, a igualtat, el més antic. Make publica a les 9:30, 13:30 i 19:30. Si un no ha de sortir, torna’l a pendents.</p>${liveBar()}
  <div class="grid" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
- <div>${a.length?a.map((c,i)=>`<div class="card vc" style="margin-bottom:10px">${thumb(c.thumb)}<div><div class="lab">#${i+1} · ${esc(c.sale?dlong(c.sale):'—')}</div><h3>${esc(title(c.caption))}</h3><div class="meta">${esc(c.id)} ${serieTag(c.serie)} ${c.prioridad?`<span class="tag acc">prioritat ${c.prioridad}</span>`:''}</div><div class="row" style="margin-top:8px">${url(c.video_url)?`<a class="btn ghost" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}</div></div></div>`).join(''):'<div class="card empty">No hi ha res aprovat.</div>'}</div>
+ <div>${a.length?a.map((c,i)=>`<div class="card vc" style="margin-bottom:10px">${thumb(c.thumb)}<div><div class="lab">#${i+1} · ${esc(c.sale?dlong(c.sale):'—')}</div><h3>${esc(title(c.caption))}</h3><div class="meta">${esc(c.id)} ${serieTag(c.serie)} ${c.prioridad?`<span class="tag acc">prioritat ${c.prioridad}</span>`:''}</div><div class="row" style="margin-top:8px">${url(c.video_url)?`<a class="btn ghost" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}<button class="btn ghost" type="button" data-dec="pendiente" data-id="${esc(c.slug||c.id)}">Torna a pendents</button><button class="btn ghost" type="button" data-dec="rechazado" data-id="${esc(c.slug||c.id)}">Rebutja</button></div><p class="saved" data-decmsg="${esc(c.slug||c.id)}" role="status"></p></div></div>`).join(''):'<div class="card empty">No hi ha res aprovat.</div>'}</div>
  <div class="card"><div class="lab">Pla de publicació</div>${slots.map(t=>{const c=byT[t.getTime()];return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span>${esc(dlong(t.toISOString()))}</span>${c?`<span class="tag ok">${esc(c.id)}</span>`:'<span class="tag warn">buida</span>'}</div>`}).join('')}<p class="src">Les franges buides s’omplen amb el que aprovis.</p></div></div>`;};
+
+after.aprovats=()=>{wireDec();wireLive()};
+
+/* ---------- APROVAR I REBUTJAR (Make, via el connector) ---------- */
+const DS=265346,MK=['Make CSF','Make'];let MCP,MKS=null,LIVE={st:'',at:null};
+const RAW='https://raw.githubusercontent.com/dineroaldescubierto15-blip/csf-media/main/posts/';
+async function mcpGet(){if(MCP===undefined){try{MCP=await window.claude?.use?.('mcp')||null}catch(e){MCP=null}}return MCP}
+async function mk(tool,input){const m=await mcpGet();if(!m)throw{code:'no_mcp'};let last;
+ for(const s of (MKS?[MKS]:MK)){try{const r=await m.callTool(s,tool,input,{cache:false});MKS=s;return r.payload}catch(e){last=e;if(!['server_not_connected','server_not_found','not_in_manifest','blocked_by_policy'].includes(e&&e.code))throw e}}throw last}
+async function allRecords(){const first=await mk('data_store_record_list',{dataStoreId:DS,offset:0});let recs=first.records||[];const tot=first.total||recs.length;
+ for(let o=50;o<tot;o+=50){const p=await mk('data_store_record_list',{dataStoreId:DS,offset:o});recs=recs.concat(p.records||[])}return recs}
+const errTxt=e=>({no_mcp:'Aquí no es pot connectar amb Make.',needs_reauth:'Torna a connectar Make a claude.ai (Configuració → Connectors).',server_not_connected:'Make no està connectat: mira claude.ai (Configuració → Connectors).',not_in_manifest:'No has donat permís a Make per a aquesta pàgina.',approval_required:'Cal que ho permetis quan claude.ai t’ho pregunti.',tool_error:'Make ha retornat un error: '+((e&&e.message)||'').slice(0,140),server_unavailable:'Make no respon. Mira Telegram o torna-ho a provar d’aquí a una estona.'}[e&&e.code]||'No s’ha pogut fer ('+((e&&e.code)||'error')+').');
+function liveBar(){return `<div class="row" style="margin:-6px 0 14px"><button class="chip" type="button" id="livebtn">Actualitza des de Make</button><span class="meta" id="livest">${esc(LIVE.st||'Dades de la última càrrega del tauler.')}</span></div>`}
+function wireLive(){const b=$('#livebtn');if(b)b.onclick=()=>loadLive(true);if(!LIVE.at&&!LIVE.tried){LIVE.tried=1;loadLive(false)}}
+async function loadLive(manual){const st=$('#livest');if(st)st.textContent='Llegint la cua de Make…';
+ try{const recs=await allRecords();const old={};D.cola.forEach(c=>old[c.slug||c.id]=c);
+  const cola=recs.filter(r=>r.data&&r.data.tipo==='post'&&r.data.media==='reel'&&!r.data.publicado_en&&['pendiente','aprobado'].includes(r.data.estado)).map(r=>{const d=r.data,o=old[r.key]||{};
+   return {...o,id:o.id||(r.key.match(/^csf-\d+/)||[r.key])[0],slug:r.key,estado:d.estado,prioridad:d.prioridad||0,fecha:d.fecha,caption:d.caption||'',video_url:d.video_url||'',thumb:o.thumb||(RAW+encodeURIComponent(r.key)+'/cover.jpg')}});
+  D.cola=cola;LIVE={tried:1,st:'Cua llegida de Make ara mateix ('+new Date().toLocaleTimeString('ca-ES',{hour:'2-digit',minute:'2-digit',timeZone:TZ})+').',at:Date.now()};
+  if(['pendents','aprovats','inici'].includes(cur))go(cur,false);else $('#nav').innerHTML=navHTML(cur)}
+ catch(e){LIVE.st=manual?errTxt(e):'Dades de la última càrrega del tauler.';const s2=$('#livest');if(s2)s2.textContent=LIVE.st}}
+const DEC_TXT={aprobado:'Aprovat: sortirà a la propera franja que li toqui.',rechazado:'Rebutjat: ja no és a la llista.',pendiente:'Tornat a pendents.'};
+function wireDec(){document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=async()=>{const id=b.dataset.id,acc=b.dataset.dec,msg=document.querySelector(`[data-decmsg="${CSS.escape(id)}"]`);
+ if(acc==='rechazado'&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Segur? Toca per rebutjar';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Rebutja'}},5000);return}
+ const row=b.parentElement;row.querySelectorAll('button').forEach(x=>x.disabled=true);if(msg)msg.textContent='Enviant a Make…';
+ try{await decide(id,acc);const c=D.cola.find(x=>(x.slug||x.id)===id);if(c){c.estado=acc;if(acc==='rechazado')D.cola=D.cola.filter(x=>x!==c)}
+  if(DB){try{await DB.doc('decisions/'+id.replace(/[^A-Za-z0-9_.-]/g,'_')).set({slug:id,estado:acc,via:'make',at:new Date().toISOString()})}catch(e){}}
+  toast(DEC_TXT[acc]);go(cur,false)}
+ catch(e){if(e&&e.code==='publicat'){if(msg)msg.textContent='Ja està publicat: no es pot canviar.';return}
+  if(DB&&['no_mcp','server_not_connected','needs_reauth','not_in_manifest','blocked_by_policy'].includes(e&&e.code)){try{await DB.doc('decisions/'+id.replace(/[^A-Za-z0-9_.-]/g,'_')).set({slug:id,estado:acc,via:'pendent',at:new Date().toISOString()});if(msg)msg.textContent=errTxt(e)+' L’he apuntat: la tasca del matí ho aplicarà.';row.querySelectorAll('button').forEach(x=>x.disabled=false);return}catch(e2){}}
+  if(msg)msg.textContent=errTxt(e)+(e&&['server_unavailable','upstream_error'].includes(e.code)?' Potser s’ha aplicat igualment: toca «Actualitza des de Make» abans de tornar-ho a provar.':'');row.querySelectorAll('button').forEach(x=>x.disabled=false)}})}
+async function decide(key,estado){let rec=null;const first=await mk('data_store_record_list',{dataStoreId:DS,offset:0});const tot=first.total||0;
+ const look=p=>(p.records||[]).find(r=>r.key===key);rec=look(first);
+ for(let o=Math.max(0,tot-50);!rec&&o>0;o=Math.max(0,o-50)){rec=look(await mk('data_store_record_list',{dataStoreId:DS,offset:o}));if(o===0)break}
+ if(!rec)throw{code:'tool_error',message:'No trobo '+key+' a la cua.'};
+ if(rec.data.publicado_en||rec.data.estado==='publicado')throw{code:'publicat'};
+ const data={...rec.data,estado};Object.keys(data).forEach(k=>{if(data[k]===null||data[k]===undefined)delete data[k]});
+ await mk('data_store_record_update',{dataStoreId:DS,key,data})}
+function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.className='show';clearTimeout(toast._t);toast._t=setTimeout(()=>el.className='',3500)}
 
 /* ---------- CALENDARI ---------- */
 let calM=null;

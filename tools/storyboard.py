@@ -121,6 +121,17 @@ def main():
                 avisos.append(f"Escena 1: {total_syl} sílabas; el gancho entero (cifra + la frase que da curiosidad) en ≤ 18 (≈ 2,5 s).")
             if re.search(r"dos mil veinti", voz.lower()):
                 avisos.append("Escena 1: quita el año de la voz del gancho (retrasa la curiosidad ~1 s; ya sale en pantalla).")
+            # Ganchos (20-12-2026, docs/ganchos.md): concreto, sin relleno, sin mayúsculas gritadas
+            if re.search(r"\b(hola|hoy te (explico|cuento|enseño)|mira esto|tienes que ver esto|en este v[ií]deo)\b", voz.lower()):
+                avisos.append("Escena 1: quita el relleno («hoy te explico», «mira esto»…): empieza por el resultado o el dato.")
+            if not re.search(r"\d", texto + " " + shown) and not re.search(r"\b(sab[ií]as|nunca|error|mito|por qu[eé]|cu[aá]nto|qui[eé]n)\b", voz.lower()):
+                avisos.append("Escena 1: sin cifra ni dato que choque. El gancho con número o «dato sorpresa» retiene más en educativo (docs/ganchos.md §1).")
+            if len([w for w in re.findall(r"[A-ZÁÉÍÓÚÑ]{4,}", texto)]) >= 2:
+                avisos.append("Escena 1: texto en MAYÚSCULAS; en tipo frase con UNA palabra destacada en dorado (docs/ganchos.md §2).")
+        if ultima:
+            pide = [k for k, rx in (("comenta", r"\bcomenta\b"), ("envíaselo", r"env[ií]a(selo|lo)"), ("sigue", r"\bsigue (la cuenta|para)"), ("guárdalo", r"\bgu[aá]rda(lo|te)\b")) if re.search(rx, voz.lower())]
+            if len(pide) > 1:
+                avisos.append(f"Cierre: {len(pide)} peticiones en la voz ({', '.join(pide)}). Una sola en la voz («Comenta PALABRA…»); las demás, en el caption (docs/ganchos.md §4).")
         # Nunca pantalla vacía al empezar una escena (hueco de ~0,3 s en csf-94 y csf-104 hacia el segundo 4,5)
         if i > 1:
             fijo = [n for n in p.items if n["in"] <= 0.15 and n["tag"] != "script" and (len(n["directo"].strip()) >= 4 or n["carta"])]
