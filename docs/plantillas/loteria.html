@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Tus décimos en números · Capital Sin Filtros</title>
+<meta name="description" content="Calculadora de la Lotería de Navidad: probabilidad real del Gordo y de cualquier premio con tus décimos, y cuánto vuelve de media. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.cmp td,.cmp th{padding:9px 4px;border-bottom:1px solid #262626;font-size:15px;text-align:right}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp th{color:#B9B9B4;font-weight:600;font-size:13px}
+.cmp tr.yo td{color:#F4C542;font-weight:800}
+.warn{background:#3a1d1d;border:1px solid #b3261e;color:#ffd7d2;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.bar2{height:14px;border-radius:7px;overflow:hidden;display:flex;margin-top:12px;background:#222}
+.bar2 i{display:block;height:100%}
+.ley{display:flex;gap:14px;font-size:13px;color:#B9B9B4;margin-top:6px}.ley b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+.pp{display:grid;grid-template-columns:1fr 110px 34px;gap:8px;align-items:center;margin-top:8px}
+.pp input{all:unset;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f;color:#F5F5F2;font-size:16px;font-weight:700;min-width:0}
+.pp input.n{text-align:right}
+.pp button{border:0;background:#262626;color:#F5F5F2;border-radius:8px;height:38px;cursor:pointer;font-size:18px}
+.add{margin-top:12px;border:1px dashed #555;background:transparent;color:#F5F5F2;border-radius:10px;padding:10px;width:100%;font:700 14px Inter;cursor:pointer}
+pre.doc{white-space:pre-wrap;background:#F5F5F2;color:#0A0A0A;border-radius:10px;padding:16px;font:500 14px/1.55 ui-monospace,monospace;margin-top:10px}
+.ok{color:#9be29b;font-size:13px;margin-top:8px;min-height:18px}
+@media print{body *{visibility:hidden}#doc,#doc *{visibility:visible}#doc{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">CAPITAL SIN FILTROS · LOTERÍA</span>
+<h1>Tus décimos, <span>en números</span></h1>
+<p class="sub">Pon cuántos décimos llevas y si son del mismo número o de números distintos. Te dice la probabilidad real de cada premio y cuánto vuelve, de media, de lo que gastas.</p>
+<div class="card">
+ <div class="grid2"><div><label for="n">Décimos</label><div class="inp"><input id="n" inputmode="numeric" value="3"></div></div>
+ <div><label for="p">Precio por décimo</label><div class="inp"><input id="p" inputmode="decimal" value="20"><span>€</span></div></div></div>
+ <div class="seg" role="group" aria-label="Números"><button type="button" id="dist" aria-pressed="true">Números distintos</button><button type="button" id="mismo" aria-pressed="false">Mismo número</button></div>
+</div>
+<div class="card res">
+ <label>Gastas</label><div class="big" id="gasto">60 €</div><small id="vuelve"></small>
+ <div class="bar2"><i id="bv" style="background:#F4C542"></i><i id="bn" style="background:#3a3a3a"></i></div>
+ <div class="ley"><span><b style="background:#F4C542"></b>vuelve en premios (media)</span><span><b style="background:#3a3a3a"></b>no vuelve</span></div>
+ <table class="cmp" id="t"></table>
+</div>
+<div class="card">
+ <label>Para hacerte una idea</label>
+ <p class="sub" id="idea" style="color:#F5F5F2"></p>
+</div>
+<p class="truco"><b>Lo que no cambia nada</b>: el número, la administración o la terminación. Todos los números tienen la misma probabilidad. Comprar varios décimos del <b>mismo</b> número no sube la probabilidad: sube el premio si toca.</p>
+<p class="src">100.000 números (00000-99999). La Lotería de Navidad destina el 70 % de lo vendido a premios. Probabilidad de algún premio por número: ≈ 13,8 % (incluye el reintegro, 10 %); Gordo 1/100.000. Fuentes: SELAE (programa del sorteo 2026), Diari Més y Bankinter (consultado el 20-12-2026). Cálculos orientativos.</p>
+<footer>Capital Sin Filtros · Contenido informativo, no es asesoramiento financiero. Juega con moderación: si el juego te preocupa, jugarbien.es. Tus datos se guardan solo en este navegador.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),K="csf-loteria-v1";
+const eur=v=>v.toLocaleString("es-ES",{maximumFractionDigits:2,minimumFractionDigits:v%1?2:0})+" €";
+const pct=v=>v<0.001?("1 entre "+Math.round(1/v).toLocaleString("es-ES")):((v*100).toLocaleString("es-ES",{maximumFractionDigits:2})+" %");
+let mismo=false;
+try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s){$("n").value=s.n;$("p").value=s.p;mismo=!!s.m}}catch(e){}
+function calc(){const n=Math.max(1,Math.min(1000,parseInt($("n").value)||1)),p=parseFloat(String($("p").value).replace(",","."))||20;
+ $("dist").setAttribute("aria-pressed",!mismo);$("mismo").setAttribute("aria-pressed",mismo);
+ const g=n*p,v=0.7*g;$("gasto").textContent=eur(g);$("vuelve").textContent="De media vuelven "+eur(Math.round(v*100)/100)+" en premios y no vuelven "+eur(Math.round((g-v)*100)/100)+".";
+ $("bv").style.width="70%";$("bn").style.width="30%";
+ const k=mismo?1:Math.min(n,100000),P=(q)=>1-Math.pow(1-q,k);
+ const rowsD=[["El Gordo",P(1/100000)],["Algún premio de los 5 primeros",P(13/100000)],["Recuperar algo (reintegro incluido)",P(0.138)],["Al menos el reintegro",P(0.10)]];
+ $("t").innerHTML="<tr><th></th><th>Probabilidad</th></tr>"+rowsD.map(r=>"<tr><td>"+r[0]+"</td><td>"+pct(r[1])+"</td></tr>").join("");
+ const pg=P(1/100000);$("idea").textContent="Con "+(mismo?"este número":k+(k===1?" número":" números distintos"))+", la probabilidad del Gordo es "+pct(pg)+". Si jugaras así cada Navidad, tardarías de media unos "+Math.round(1/pg).toLocaleString("es-ES")+" años en que te tocara."+(mismo&&n>1?" Con "+n+" décimos del mismo número, si toca, cobras "+n+" veces el premio.":"");
+ try{localStorage.setItem(K,JSON.stringify({n:$("n").value,p:$("p").value,m:mismo}))}catch(e){}}
+$("n").oninput=calc;$("p").oninput=calc;$("dist").onclick=()=>{mismo=false;calc()};$("mismo").onclick=()=>{mismo=true;calc()};calc();
+</script>
+</body>
+</html>

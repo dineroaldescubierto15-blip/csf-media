@@ -75,3 +75,6 @@ Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del d
 | Errores con el dinero | 2 | csf-114 | Pagar solo la cuota mínima de la tarjeta (2.000 € → 3.724 €) · TARJETA |
 | Top 5 que no ves | 1 | csf-116 | Gastos de Navidad (OCU 2026): 818 € por persona; el n.º 1, regalos 367 € · LIMITE (calculadora de presupuesto) |
 | 25 años del euro | 1 | csf-119 | El menú del día: como mucho 1.000 pesetas (6 €) → 14,70 € (×2,4) frente al IPC ×1,8 · cierre A/B menú o táper (E7, E8) |
+| Errores con el dinero | 3 | csf-120 | Décimo compartido cobrado por uno solo: Hacienda lo ve suyo (Gordo 328.000 € netos → 82.000 € ×4) · DÉCIMO |
+| Adivina la cifra | 1 | csf-121 | Lotería: Gordo 1 entre 100.000, algo ≈ 1 de cada 7; de cada 20 € vuelven 14 · SUERTE |
+| Historias de dinero en 30 s | 1 | csf-122 | Sodeto 2011: 120 millones a todo el pueblo menos a Costis; Hacienda 0 € (impuesto desde 2013) |
