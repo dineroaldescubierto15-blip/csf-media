@@ -206,9 +206,9 @@ Lo esencial está resumido abajo; si dudas, léelo.
       publicar (aunque alguien lo apruebe otra vez). No la borres ni la cambies; no reutilices un slug publicado.
     - `config-telegram` (no tocar).
   - Escenario "Aprobar o rechazar desde Telegram" (webhook del bot): cambia `estado` a aprobado/rechazado y guarda feedback.
-  - Escenario "Publicar en Instagram": a las 9:30, a las 13:30 y a las 19:30 (desde el 13-12-2026, decisión de Pol tras ver que la franja de las 17:00 rendía la mitad; **el 20-12-2026 Pol pidió pasar la de la mañana a las 10:30**, con el aviso a las 9:30: pendiente de que reconecte el conector de Make con permiso para editar escenarios; cuando esté, cambia en el escenario el `restrict` 08:30→09:30 y 09:30→10:30 y en los filtros la hora "8"→"9" y "9"→"10", y actualiza esta línea) publica un reel `aprobado` (mayor `prioridad` y luego
+  - Escenario "Publicar en Instagram": a las **10:30** (desde el 21-12-2026, petición de Pol; antes 9:30), a las 13:30 y a las 19:30 (desde el 13-12-2026, decisión de Pol tras ver que la franja de las 17:00 rendía la mitad) publica un reel `aprobado` (mayor `prioridad` y luego
     más antiguo), con portada en el fotograma de 2,5 s. Los carruseles no se publican mientras dure "solo Reels".
-    Avisos (24-11-2026, decisión de Pol): el mismo escenario corre también a las 8:30, 12:30 y 18:30; si no hay
+    Avisos (24-11-2026, decisión de Pol): el mismo escenario corre también a las 9:30, 12:30 y 18:30; si no hay
     nada aprobado avisa a Pol por Telegram ("d'aquí a 1 hora…") y, si en una franja no se publica, le dice que no
     se ha publicado nada y el motivo (sin aprobados, o error de Instagram). Coste: ~1 operación por pasada.
     **Prioridad 3 = publicar ya** (14-12-2026): un reel aprobado con `prioridad` 3 sale en la siguiente pasada del
@@ -216,7 +216,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
     Nunca republica: busca solo registros sin `publicado_en`. El botón "Aprobar" de Telegram tampoco reaprueba un post
     ya publicado (responde "ya está publicado").
   - Series en partes ("Parte 1/3"…): `prioridad` 2 y `fecha` en orden de parte (la parte 1 la más antigua). Las partes
-    aprobadas con prioridad 2 ocupan **todas las franjas seguidas** (9:30, 13:30 y 19:30, sea carrusel o reel) hasta acabar,
+    aprobadas con prioridad 2 ocupan **todas las franjas seguidas** (10:30, 13:30 y 19:30, sea carrusel o reel) hasta acabar,
     sin nada entre medias. Cada parte debe entenderse sola (gancho propio) y enlazar con la siguiente; en el caption,
     "las siguientes salen en las próximas publicaciones del perfil" (nunca "mañana": depende de cuándo apruebe Pol).
     Pide aprobarlas juntas.
@@ -288,7 +288,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    des del Studio amb nota a `notes/<id>` = refés-lo amb la nota.
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
    de 3 en cola): **1 reto de ahorro** (`docs/retos.md`, prioridad 1), **los lunes y jueves 1 de bitcoin**
-   (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: franja de la mañana, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 9:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
+   (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 10:30, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 10:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
    (guion propio, datos revisados hoy) y después temas nuevos. Lanza los workflows de render en paralelo.
 4. Actualidad: busca noticias financieras de las últimas 24 h relevantes para el público (BCE, Euríbor, IPC,
    fiscalidad, grandes movimientos de mercado o de Bitcoin, cambios en productos de ahorro populares en España).

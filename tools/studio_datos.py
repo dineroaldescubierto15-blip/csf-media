@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAD = ZoneInfo("Europe/Madrid")
-FRANJAS = [(9, 30), (13, 30), (19, 30)]
+FRANJAS = [(10, 30), (13, 30), (19, 30)]
 # Comptes de finances personals en espanyol (els de notícies, política o història queden a "Tots")
 ES = {"metododinero", "mispropiasfinanzas", "franromerooriginal", "proyectostriunfadores", "dmj_finance",
       "invertirjoven", "finect", "pitu.tax", "economipedia", "kevin_vidaenequilibrio", "andresgarzam", "br.entrenadorfinanciero",
