@@ -6,7 +6,7 @@
  "grano": true,
  "fondo": "none",
  "plan": {
-  "formato": "Serie Fondos indexados 1/2 con el ARCO MODERNO. Visual: curvas 3D luminosas sobre suelo negro (comun_curva).",
+  "formato": "Serie Fondos indexados 1/2 con el ARCO MODERNO. Estilo v3-A.",
   "idea": "El 97 % de los fondos activos de bolsa en Europa quedó por debajo de su índice a 10 años (SPIVA Europe, cierre de 2025). El fondo indexado copia el índice y cobra poco: 10.000 € a 30 años al 6 % bruto → 54.271 € con 0,2 % de comisión frente a 34.358 € con 1,8 %.",
   "gancho": "Noventa y siete de cada cien fondos de bolsa lo hacen peor que un fondo que no elige nada.",
   "arco": [
@@ -42,27 +42,106 @@
    }
   ],
   "bucle": "Escena 2 promete 'por un motivo muy simple'; se paga en la 4.",
-  "donde_se_aplana": "Escena 3 (definición) va con chips que se escriben y la curva 3D detrás.",
+  "donde_se_aplana": "Escena 3 (definición): ventana con filas que se escriben y sello.",
   "claridad": "Se nombra siempre al sujeto ('el fondo indexado'), sin pronombres ambiguos.",
   "cta": "Parte dos en el perfil: sigue la cuenta.",
-  "skills": "comun_curva (Blender), type, wheel, slam.",
-  "visual": "3D curvas luminosas"
+  "skills": "estilo v3-A (data-dock, data-win), type, wheel, punch.",
+  "visual": "estilo v3-A (claro, interfaz): tarjetas negras sobre #E7E7E3, cuadrícula de 100 puntos, ventanas y barras (pasado de las curvas 3D al estilo v3-A por revisión de Pol, 21-12-2026)",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "97 de 100 pierden contra el índice",
+    "clave": "97",
+    "visual": "cifra dorada + cuadrícula de 100 puntos (3 dorados)",
+    "texto_pantalla": "97 de 100 / pierden contra el índice",
+    "cambios": [
+     "0,0 s todo visible",
+     "zoom de ritmo"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "Eligen vs copia",
+    "clave": "copia",
+    "visual": "dos tarjetas negras con icono",
+    "texto_pantalla": "eligen / vs / copia",
+    "cambios": [
+     "0,1 s eligen",
+     "1,0 s vs",
+     "1,6 s copia",
+     "3,0 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "Compra todo el índice",
+    "clave": "500 empresas",
+    "visual": "título + ventana con filas",
+    "texto_pantalla": "Compra todo el índice / 500 empresas / ninguna",
+    "cambios": [
+     "0,0 s título",
+     "0,9 s fila",
+     "1,6 s fila",
+     "2,6 s sello"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "Cobra menos: 54.271 vs 34.358",
+    "clave": "54.271 €",
+    "visual": "rodillo + dos barras",
+    "texto_pantalla": "0,2 % 54.271 € / 1,8 % 34.358 €",
+    "cambios": [
+     "0,0 s chip",
+     "0,3 s fila",
+     "1,3 s rodillo",
+     "3,4 s segunda fila"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "El riesgo sigue",
+    "clave": "cae el fondo",
+    "visual": "icono bajista en ventana + texto",
+    "texto_pantalla": "OJO / cae la bolsa, cae el fondo",
+    "cambios": [
+     "0,0 s sello",
+     "0,6 s icono",
+     "1,4 s texto"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "Cierre parte 2",
+    "clave": "Seguir",
+    "visual": "ventana perfil + botón",
+    "texto_pantalla": "FONDOS INDEXADOS · 2/2 / Parte dos en el perfil / Seguir",
+    "cambios": [
+     "0,0 s sello",
+     "0,3 s fila",
+     "1,2 s botón"
+    ]
+   }
+  ],
+  "ganxo_tipus": "dato",
+  "marc": "neutro"
  },
  "scenes": [
   {
    "voz": "Noventa y siete de cada cien fondos de bolsa lo hacen peor que un fondo que no elige nada.",
-   "html": "<div data-video='{\"src\": \"3d/curva.mp4\", \"dim\": 0.45, \"desde\": 2.4, \"velocidad\": 0.4, \"zoom\": 1.05}'></div><div class=\"col center\" style=\"margin-top:-300px\"><div class=\"tag g\" style=\"font-size:38px\">FONDOS INDEXADOS · 1/2</div><div class=\"big2 g\" style=\"font-size:200px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.75)\">97 de 100</div><h1 class=\"condensed\" style=\"font-size:92px;text-shadow:0 10px 60px rgba(0,0,0,.75)\">pierden contra<br>el índice</h1><div class=\"src\" data-in=\"0\" data-a=\"fade\">S&amp;P Dow Jones Indices, SPIVA Europe, cierre de 2025: 97 % de los fondos activos de bolsa por debajo de su índice a 10 años.</div></div>",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:18px;margin-top:90px\"><div class=\"v3chip\">FONDOS INDEXADOS · 1/2</div><div class=\"v3big\" style=\"font-size:170px;white-space:nowrap\">97 de 100</div><div class=\"dark\" style=\"font-size:66px;font-weight:800;text-align:center;line-height:1.05\">fondos de bolsa<br>pierden contra el índice</div><div style=\"display:grid;grid-template-columns:repeat(10,36px);gap:8px\"><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#0A0A0A\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#F4C542\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#F4C542\"></i><i style=\"display:block;width:36px;height:36px;border-radius:9px;background:#F4C542\"></i></div><div class=\"src\">S&amp;P Dow Jones Indices, SPIVA Europe, cierre de 2025: 97 % de los fondos activos de bolsa por debajo de su índice a 10 años.</div></div>",
    "sfx": [
     {
      "t": 0.02,
      "s": "boom",
      "v": 0.9
     }
-   ]
+   ],
+   "trans": "cut"
   },
   {
    "voz": "Los profesionales eligen acciones. El fondo indexado no elige: copia. Y gana por un motivo muy simple.",
-   "html": "<div class=\"col center\"><div class=\"row\" style=\"gap:50px;justify-content:center\"><div class=\"col center\" data-in=\"0.1\" data-a=\"up\"><i data-icon=\"lucide:user-search\" data-size=\"150\" class=\"w\"></i><h2 style=\"font-size:58px\">eligen</h2></div><div class=\"big2 m\" data-in=\"1.0\" data-a=\"pop\" style=\"font-size:120px\">vs</div><div class=\"col center\" data-in=\"1.6\" data-a=\"up\"><i data-icon=\"lucide:copy\" data-size=\"150\" class=\"g\"></i><h2 style=\"font-size:58px\" class=\"g\">copia</h2></div></div><div class=\"tag\" data-in=\"3.0\" data-a=\"fade\">el motivo, en 15 segundos</div></div>",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"row\" style=\"gap:28px;width:900px\"><div class=\"v3c\" style=\"flex:1;padding:36px;display:flex;flex-direction:column;align-items:center;gap:16px\" data-in=\"0.1\" data-a=\"up\"><i data-icon=\"lucide:user-search\" data-size=\"150\" class=\"w\"></i><div style=\"font:800 56px Inter;color:#F5F5F2\">eligen</div><div style=\"font:600 28px Inter;color:#8A8A85\">profesionales</div></div><div class=\"v3c\" style=\"flex:1;padding:36px;display:flex;flex-direction:column;align-items:center;gap:16px\" data-in=\"1.6\" data-a=\"up\" data-sfx=\"pop\"><i data-icon=\"lucide:copy\" data-size=\"150\" class=\"g\"></i><div style=\"font:800 56px Inter;color:#F4C542\">copia</div><div style=\"font:600 28px Inter;color:#8A8A85\">fondo indexado</div></div></div><div class=\"dark\" style=\"font-size:90px;font-weight:800\" data-in=\"1.0\" data-a=\"pop\">vs</div><div class=\"v3chip\" data-in=\"3.0\" data-a=\"left\">EL MOTIVO, EN 15 SEGUNDOS</div><div class=\"v3chip\" data-in=\"4.4\" data-a=\"left\">NO ELIGE: COPIA EL ÍNDICE</div><div class=\"dark\" style=\"font-size:50px;font-weight:800\" data-in=\"5.6\" data-a=\"up\">y gana por un motivo simple</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -74,8 +153,8 @@
   },
   {
    "voz": "Un fondo indexado compra todo el índice. Por ejemplo, las quinientas empresas del ese and pi quinientos.",
-   "html": "<div data-video='{\"src\": \"3d/curva.mp4\", \"dim\": 0.55, \"velocidad\": 0.5}'></div><div class=\"col\" style=\"gap:22px;margin-top:-380px;align-items:flex-start\"><h1 class=\"condensed\" data-in=\"0\" data-a=\"left\" style=\"font-size:108px\">Compra<br><span class=\"g\">todo el índice</span></h1><div class=\"tag \" data-in=\"0.9\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"0.98\" data-a=\"type\" data-sfx=\"type\">S&amp;P 500 → 500 empresas</span></div><div class=\"tag g\" data-in=\"1.6\" data-d=\"0.25\" data-a=\"left\" ><span data-in=\"1.68\" data-a=\"type\" data-sfx=\"type\">sin elegir → sin apostar</span></div></div>",
-   "trans": "whip",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"dark\" style=\"font-size:96px;font-weight:800;text-align:center;line-height:1.05\" data-in=\"0\" data-a=\"up\">Compra<br>todo el índice</div><div data-win=\"indice\"><div class=\"v3row\" data-in=\"0.9\" data-a=\"left\" data-sfx=\"pop\"><span>S&amp;P 500</span><b><span data-in=\"1.0\" data-a=\"type\" data-sfx=\"type\">500 empresas</span></b></div><div class=\"v3row\" style=\"border:0\" data-in=\"1.6\" data-a=\"left\" data-sfx=\"pop\"><span>Elige entre ellas</span><b class=\"g\"><span data-in=\"1.7\" data-a=\"type\" data-sfx=\"type\">ninguna</span></b></div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"stamp\">SIN ELEGIR, SIN APOSTAR</div><div class=\"dark\" style=\"font-size:46px;font-weight:700\" data-in=\"3.8\" data-a=\"up\">500 empresas, de golpe</div><div class=\"v3chip w\" data-in=\"5.0\" data-a=\"pop\">DIVERSIFICADO</div></div>",
+   "trans": "cut",
    "sfx": [
     {
      "t": 0.05,
@@ -87,12 +166,12 @@
   },
   {
    "voz": "¿El motivo? Cobra menos. Diez mil euros a treinta años: cincuenta y cuatro mil, frente a treinta y cuatro mil.",
-   "html": "<div data-video='{\"src\": \"3d/curva.mp4\", \"dim\": 0.25, \"desde\": 0.6}'></div><div class=\"col center\" style=\"gap:14px;margin-top:-480px\"><div class=\"tag g\" data-in=\"1.2\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:46px\"><span data-in=\"1.28\" data-a=\"type\" data-sfx=\"type\">comisión 0,2 %</span></div><div class=\"big2 g\" data-in=\"2.6\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"54271\" data-suf=\" €\" data-sfx=\"caja\" style=\"font-size:170px;text-shadow:0 10px 60px rgba(0,0,0,.75)\"></div><div class=\"tag \" data-in=\"3.8\" data-d=\"0.25\" data-a=\"left\" style=\"font-size:42px\"><span data-in=\"3.88\" data-a=\"type\" data-sfx=\"type\">comisión 1,8 % → 34.358 €</span></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Cálculo propio: 10.000 € a 30 años con un 6 % bruto anual menos la comisión, sin impuestos ni inflación. Ejemplo ilustrativo.</div></div>",
-   "trans": "zoom"
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:22px;margin-top:60px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">10.000 € A 30 AÑOS</div><div data-win=\"comisión\"><div class=\"v3row\" data-in=\"0.3\" data-a=\"left\"><span>Comisión 0,2 %</span><span class=\"v3big\" style=\"font-size:96px\" data-in=\"1.3\" data-d=\"0.8\" data-a=\"wheel\" data-to=\"54271\" data-suf=\" €\" data-sfx=\"caja\"></span></div><div class=\"v3bar\" data-in=\"0.4\" data-a=\"fade\"><i id=\"c1\" style=\"width:100%\"></i></div><div class=\"v3row\" style=\"margin-top:20px;border:0\" data-in=\"3.4\" data-a=\"left\"><span>Comisión 1,8 %</span><b style=\"font-size:76px;color:#F5F5F2\">34.358 €</b></div><div class=\"v3bar\" data-in=\"3.5\" data-a=\"fade\"><i id=\"c2\" style=\"width:63%;background:#8A8A85\"></i></div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cálculo propio: 10.000 € a 30 años con un 6 % bruto anual menos la comisión, sin impuestos ni inflación. Ejemplo ilustrativo.<div class=\"v3chip\" data-in=\"2.4\" data-a=\"pop\">0,2 % VS 1,8 %</div><div class=\"dark\" style=\"font-size:46px;font-weight:800\" data-in=\"5.0\" data-a=\"up\">la comisión se come la diferencia</div></div><script>{const tl=TL(3);tl.from(\"#c1\",{width:\"0%\",duration:1.2,ease:\"power2.out\"},0.5);tl.from(\"#c2\",{width:\"0%\",duration:.9,ease:\"power2.out\"},3.6);}</script>",
+   "trans": "cut"
   },
   {
    "voz": "Ojo. Que copie la bolsa no quita el riesgo. Si la bolsa cae, el fondo cae.",
-   "html": "<div class=\"bgword\">RIESGO</div><div class=\"col center\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\">OJO</div><div data-in=\"0.6\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><i data-icon=\"lucide:trending-down\" data-size=\"230\" class=\"g\"></i></div><h1 class=\"condensed\" data-in=\"1.4\" data-a=\"words\" style=\"font-size:110px\">cae la bolsa,<br>cae <span class=\"g\">el fondo</span></h1><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Rentabilidades pasadas no garantizan las futuras.</div></div>",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">OJO</div><div data-win=\"fondo indexado\"><div style=\"display:grid;place-items:center;padding:30px 0\" data-in=\"0.6\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><i data-icon=\"lucide:trending-down\" data-size=\"230\" class=\"g\"></i></div></div><div class=\"dark\" style=\"font-size:96px;font-weight:800;text-align:center;line-height:1.05\" data-in=\"1.4\" data-a=\"words\">cae la bolsa,<br>cae el fondo</div></div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\">Rentabilidades pasadas no garantizan las futuras.<div class=\"v3chip w\" data-in=\"2.6\" data-a=\"left\">SI LA BOLSA CAE, EL FONDO CAE</div></div>",
    "trans": "cut",
    "sfx": [
     {
@@ -104,8 +183,8 @@
   },
   {
    "voz": "En la parte dos, dónde se contrata. Sigue la cuenta.",
-   "html": "<div class=\"col center\" style=\"gap:30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">FONDOS INDEXADOS · 2/2</div><div class=\"row\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><i data-icon=\"lucide:user-plus\" data-size=\"110\" class=\"g\"></i><h2 style=\"margin:0\">Parte dos en el perfil</h2></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
-   "trans": "fade",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\">FONDOS INDEXADOS · 2/2</div><div data-win=\"perfil\"><div class=\"v3row\" style=\"border:0;align-items:center\" data-in=\"0.3\" data-a=\"slide\" data-sfx=\"swoosh\"><span style=\"display:flex;align-items:center;gap:20px\"><i data-icon=\"lucide:user-plus\" data-size=\"90\" class=\"g\"></i>Parte dos en el perfil</span></div></div><div class=\"v3btn y\" data-in=\"1.2\" data-a=\"pop\">Seguir</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>",
+   "trans": "cut",
    "sfx": [
     {
      "t": 0.2,
@@ -115,60 +194,10 @@
    ]
   }
  ],
- "escenas3d": {
-  "script": "generator/escenas3d/comun_curva.py",
-  "tomas": {
-   "curva": 150
-  },
-  "res": [
-   720,
-   1280
-  ],
-  "samples": 24,
-  "trozo": 30,
-  "curva": {
-   "series": [
-    [
-     10000,
-     11843,
-     14025,
-     16610,
-     19671,
-     23296,
-     27589,
-     32674,
-     38695,
-     45826,
-     54271
-    ],
-    [
-     10000,
-     11314,
-     12800,
-     14481,
-     16384,
-     18536,
-     20971,
-     23726,
-     26843,
-     30369,
-     34358
-    ]
-   ],
-   "colores": [
-    "oro",
-    "gris"
-   ],
-   "etiquetas": [
-    "0,2 %",
-    "1,8 %"
-   ]
-  },
-  "polyhaven": {
-   "hdri": [
-    "studio_small_09",
-    "brown_photostudio_02"
-   ]
-  }
- }
+ "estilo": "v3a",
+ "pasos": [
+  "El dato",
+  "El motivo",
+  "El riesgo"
+ ]
 }
