@@ -55,7 +55,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   render: palabra, sonidos y tónica; `tools/pronuncia.py`). Siglas letra a letra sin montarse (IRPF = "i-erre-pe-efe", elegido por Pol), S&P 500 bien dicho, y la tónica de
   cada cifra en su última palabra ("diez MIL"). **Cifras compuestas (19-12-2026, error muy frecuente)**: la cifra cierra la frase tras una
   palabra ("Son trescientos sesenta y siete.") o, si va seguida de "euros", con la última parte junta ("setentaidós euros");
-  nunca "setenta y dos euros" ni la cifra al principio seguida de otra palabra. Con una sigla o una tónica mal dicha, el Reel no se envía.
+  nunca "setenta y dos euros" ni la cifra al principio seguida de otra palabra. **Misma cifra dos veces seguidas (20-12-2026, Pol)**: la segunda con otra palabra delante y "euros" detrás ("El viernes veintinueve, guardas veintinueve euros"), nunca "veintinueve, veintinueve". Con una sigla o una tónica mal dicha, el Reel no se envía.
 - **ESTILO v3-A EN TODOS LOS REELS (12-12-2026, decisión de Pol; `docs/estilo-v3a.md`)**: interfaz clara (fondo #E7E7E3,
   tarjetas negras de interfaz, dorado en la cifra, indicador de pasos arriba), movimiento suave y SIN giros 3D ni sonidos
   extra. En el spec `"estilo": "v3a"` y `"pasos"`, con los atajos `data-dock` y `data-win`: el CSS ya lo pone el

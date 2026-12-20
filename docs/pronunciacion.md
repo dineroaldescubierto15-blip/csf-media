@@ -35,6 +35,9 @@ marca o nombre extranjero (Apple, Microsoft, Tesla…).
   (variante D de `prueba-pronunciacion-3`, elegida por Pol: así la "pe" no carga la tónica). Ejemplo: "Inviertes en el
   ese pe quinientos." Nunca a mitad de frase ("Un fondo del ese pe quinientos que…").
   Para otras siglas deletreadas, la misma forma con guiones ("i-pe-ce" si "i pe ce" se monta).
+- **MISMA CIFRA DOS VECES SEGUIDAS (20-12-2026, Pol, csf-118)**: "Viernes veintinueve, veintinueve." no se entiende y suena igual.
+  La segunda vez lleva una palabra distinta delante y "euros" detrás: "El viernes veintinueve, **guardas veintinueve euros**."
+  (o "…, son veintinueve euros."). Vale para cualquier ejemplo "día N, N €" de los retos.
 - **TÓNICA DE LAS CIFRAS COMPUESTAS (19-12-2026, prueba de Pol con 8 variantes; error muy frecuente)**: la tónica va SIEMPRE
   a la última palabra ("setenta y DOS", "trescientos sesenta y SIETE", "treinta y dos MIL"). Lo que Pol dio por bueno:
   1. la cifra cierra la frase, detrás de una palabra: "Y el número uno: los regalos. **Son trescientos sesenta y siete.**";
