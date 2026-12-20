@@ -266,6 +266,15 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    `ArtifactData`, `get` + `update` de cada `datasets/<id>` (nova `source.url` i `updated: {at, by: "Claude"}`, amb
    `if_version`). Llegeix també `data/retencio` (punts de retenció que Pol apunta des de l'app) i usa'ls a l'anàlisi.
    Al resum, 2-3 línies de l'anàlisi. Mai pugis al repo les dades desxifrades.
+2e. **CSF Studio (20-12-2026, petició de Pol)**: https://claude.ai/artifact/7twvfqAeLf5nYTMyg65K8v, el tauler de treball amb
+   l'aspecte del "Content Hub" dels vídeos de referència de Pol (pendents, aprovats amb franja, calendari, els meus reels,
+   resultats, audiència, estrateg/nínxol, competència, guionista/idees, ganxos, sèries, regals, experiments, cervell, paleta).
+   Cada dia, després de 2d: `tools/studio_datos.py <sortida de panel_csf + panel_analisis> <nínxol desxifrat> <sortida>`
+   (miniatures de `posts/<slug>/cover.jpg`) i torna a publicar l'artifact amb `Artifact` (`url` de dalt, `file_path` =
+   l'index.html, que es baixa amb `Artifact read` si no el tens, `root` = la sortida i `files` = `studio.json` + `thumbs/*.jpg`).
+   **Llegeix-ne la base de dades** amb `ArtifactData` (`list`): `idees` (idees que Pol apunta: fes-les i posa `estado`="fet"
+   quan surti el Reel), `fer` (ids del banc `nicho/ideas.json` que Pol vol primer), `notes` (nota per Reel pendent: aplica-la
+   i rehaz el vídeo) i `marca` (fets que el "cervell" ha de saber: passa'ls a CLAUDE.md o als docs). Dades desxifrades mai al repo.
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
    de 3 en cola): **1 reto de ahorro** (`docs/retos.md`, prioridad 1), **los lunes y jueves 1 de bitcoin**
    (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 9:30, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 9:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
