@@ -1,0 +1,248 @@
+{
+ "slug": "csf-118_reel-reto-laborables-4077",
+ "music_seed": 118,
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "Un mes",
+  "2027"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Reto de ahorro (serie Retos de ahorro 2027, N.º 17), fórmula del calendario (docs/formula-calendario.md)",
+  "idea": "De lunes a viernes guardas el número del día; el finde, nada. 261 días en 2027 = 4.077 €; a la mitad, 2.038,50 €. Con el reto del finde (N.º 12) suma el calendario entero (5.738 €, csf-94).",
+  "por_que_se_comparte": "Regla de una frase ligada a la semana de trabajo o clase, cifra redonda en portada, enlaza con el calendario (el mejor Reel) y deja el finde libre: se propone a compañeros de trabajo o de piso.",
+  "palabra_clave": "Reto de ahorro 2027",
+  "palabra_reto": "LUNES",
+  "ganchos": [
+   "Son cuatro mil setenta y siete. Solo de lunes a viernes. (5,5,4 = 14)",
+   "El finde no guardas nada. Y aun así, 4.077 €. (4,4,4 = 12)",
+   "Cada día que trabajas, el número del día a la hucha. (3,3,5 = 11)"
+  ],
+  "gancho": "Son cuatro mil setenta y siete. Solo de lunes a viernes.",
+  "bucle": "Escena 2 promete la plantilla y se paga en la 8; 'solo de lunes a viernes' abre el ¿cómo? que cierra la regla en la 3; la 6 conecta con el reto del finde y el calendario.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "4.077 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Nombre + plantilla"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "Regla y 2 ejemplos"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "Enero 331 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "4.077 € (golpe)"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Con el finde: 5.738 €"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "A la mitad"
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Comenta LUNES"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (enero): se compensa con los 21 días que se encienden uno a uno y el rodillo.",
+  "re_ganchos": [
+   "~4 s: 'Al final, la plantilla'",
+   "~9 s: 'Lunes cuatro, cuatro euros'",
+   "~18 s: '¿Y si le sumas el reto del finde?'",
+   "~24 s: '¿Te parece mucho?'"
+  ],
+  "recompensa": "La regla, la cifra anual, la conexión con el calendario, la versión a la mitad y la plantilla (página que guarda el progreso + tabla para imprimir).",
+  "cta": "Comenta LUNES y te llega la plantilla gratis (respuesta automática). Caption: guardar y seguir.",
+  "skills": "estilo v3-A (ventanas, calendario, barras, filas, interruptor), gsap (wheel, punch, slam, stamp, TL), iconos Lucide (briefcase, calendar-check), tabla_reto.py. Sin 3D (v3-A sin giros 3D).",
+  "visual": "estilo v3-A: calendario de enero con L-V en dorado y finde apagado (familia calendario; la última fue csf-104, hace 6 retos)",
+  "claridad": "Una regla (L-V, el número del día), cifras dichas cuando se ven; el año solo en pantalla en la escena 1.",
+  "fuentes": [
+   "Cálculo propio con Python: 261 días de lunes a viernes en 2027, suma de sus números = 4.077 €; enero 331 €; finde 1.661 €; total 5.738 €; a la mitad 2.038,50 €"
+  ],
+  "experimentos": [
+   "E6"
+  ],
+  "nota_experimentos": "Reto: grupo de control de E1, E4, E5, E7 y E8. E3: domingo, reto + 1 tema con más potencial.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Resultado primero: 4.077 € solo de lunes a viernes",
+    "clave": "4.077",
+    "visual": "Ventana con cifra dorada + enero con los días L-V en dorado y el finde apagado + chips L-V / finde 0 €",
+    "texto_pantalla": "4.077 € · solo de lunes a viernes"
+   },
+   {
+    "escena": 2,
+    "idea": "Nombre + promesa de plantilla",
+    "clave": "PLANTILLA",
+    "visual": "Icono maletín, RETO DE LUNES A VIERNES, sello AL FINAL: PLANTILLA GRATIS",
+    "texto_pantalla": "AL FINAL: PLANTILLA GRATIS"
+   },
+   {
+    "escena": 3,
+    "idea": "La regla + 2 ejemplos",
+    "clave": "DÍA N.º = N €",
+    "visual": "Ventana: DÍA N.º = N €, filas lunes 4 → 4 €, viernes 29 → 29 €, finde 0 €",
+    "texto_pantalla": "DÍA N.º = N € · 4 € · 29 €"
+   },
+   {
+    "escena": 4,
+    "idea": "Escalón: un mes",
+    "clave": "331",
+    "visual": "Enero: los 21 días L-V se encienden + rodillo 331 €",
+    "texto_pantalla": "331 €"
+   },
+   {
+    "escena": 5,
+    "idea": "Paga la cifra del gancho",
+    "clave": "4.077",
+    "visual": "12 barras por mes + rodillo 4.077 € + golpe EL 31 DE DICIEMBRE",
+    "texto_pantalla": "4.077 €"
+   },
+   {
+    "escena": 6,
+    "idea": "Giro de serie: con el finde, el calendario entero",
+    "clave": "5.738",
+    "visual": "Filas 4.077 + 1.661, rodillo 5.738 €, golpe = EL RETO DEL CALENDARIO",
+    "texto_pantalla": "5.738 €"
+   },
+   {
+    "escena": 7,
+    "idea": "Versión fácil a la mitad",
+    "clave": "2.038,50",
+    "visual": "Interruptor Completo / A la mitad, fila 2 €, rodillo 2.038,50 €",
+    "texto_pantalla": "¿Mucho? · 2.038,50 €"
+   },
+   {
+    "escena": 8,
+    "idea": "Paga la promesa: comenta LUNES",
+    "clave": "LUNES",
+    "visual": "Chip COMENTA «LUNES» + tabla en miniatura",
+    "texto_pantalla": "COMENTA «LUNES»"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son cuatro mil setenta y siete. Solo de lunes a viernes.",
+   "texto": "Son 4.077. Solo de lunes a viernes.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "dur": 3.2,
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 17</div><div data-win=\"reto_lunes_a_viernes_2027\" id=\"w1\"><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap\">4.077 €</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:4px 0 20px\">en 2027, solo de lunes a viernes</div><div id=\"c1\" style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:7px\"><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">L</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">M</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">X</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">J</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">V</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">S</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">D</div><div></div><div></div><div></div><div></div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">1</div><div style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:700 24px Inter;color:#55554F;background:#1C1C1A\">2</div><div style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:700 24px Inter;color:#55554F;background:#1C1C1A\">3</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">4</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">5</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">6</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">7</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">8</div><div style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:700 24px Inter;color:#55554F;background:#1C1C1A\">9</div><div style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:700 24px Inter;color:#55554F;background:#1C1C1A\">10</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">11</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">12</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">13</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">14</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">15</div><div style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:700 24px Inter;color:#55554F;background:#1C1C1A\">16</div><div style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:700 24px Inter;color:#55554F;background:#1C1C1A\">17</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">18</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">19</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">20</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">21</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">22</div><div style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:700 24px Inter;color:#55554F;background:#1C1C1A\">23</div><div style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:700 24px Inter;color:#55554F;background:#1C1C1A\">24</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">25</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">26</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">27</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">28</div><div class=\"lv\" style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:900 24px Inter;background:#F4C542;color:#0A0A0A\">29</div><div style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:700 24px Inter;color:#55554F;background:#1C1C1A\">30</div><div style=\"height:52px;border-radius:12px;display:grid;place-items:center;font:700 24px Inter;color:#55554F;background:#1C1C1A\">31</div></div><div style=\"display:flex;gap:16px;justify-content:center;margin-top:20px\"><div id=\"p1\" style=\"padding:12px 26px;border-radius:18px;font:900 40px Inter;background:#F4C542;color:#0A0A0A\">L-V: el número del día</div><div id=\"p2\" style=\"padding:12px 26px;border-radius:18px;font:800 40px Inter;background:#262624;color:#8A8A85\">finde: 0 €</div></div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#c1 .lv\",{scale:.7,duration:.15,stagger:.02},0.15);tl.from(\"#p1\",{x:-60,duration:.3},0.5);tl.from(\"#p2\",{x:60,duration:.3},0.8);tl.to(\"#p1\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.5);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Es el reto de lunes a viernes. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto de lunes a viernes. Al final, la plantilla gratis para hacerlo.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:34px\"><div class=\"v3c\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\" style=\"padding:34px\"><i data-icon=\"lucide:briefcase\" data-size=\"150\" class=\"g\"></i></div><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:112px;text-align:center;line-height:1\">RETO DE LUNES<br>A VIERNES</div><div class=\"v3c\" data-in=\"1.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.8\" data-a=\"left\">261 DÍAS · EL FINDE, LIBRE</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La regla: de lunes a viernes, el número del día. Lunes cuatro, cuatro euros. Viernes veintinueve, veintinueve.",
+   "texto": "La regla: de lunes a viernes, el número del día. Lunes 4, 4 euros. Viernes 29, 29.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA</div><div data-win=\"de lunes a viernes\" data-in=\"0.2\" data-a=\"up\"><div style=\"display:flex;align-items:center;gap:24px;justify-content:center;margin-bottom:26px\"><i data-icon=\"lucide:calendar-check\" data-size=\"90\" class=\"g\" data-in=\"0.8\" data-a=\"pop\"></i><div class=\"v3big\" data-in=\"1.2\" data-a=\"pop\" style=\"font-size:80px;white-space:nowrap\">DÍA N.º = N €</div></div><div class=\"v3row\" data-in=\"2.9\" data-a=\"left\" data-sfx=\"pop\"><span>Lunes 4 de enero</span><b>4 €</b></div><div class=\"v3row\" data-in=\"4.4\" data-a=\"left\" data-sfx=\"pop\"><span>Viernes 29 de enero</span><b>29 €</b></div><div class=\"v3row\" data-in=\"5.6\" data-a=\"left\" style=\"opacity:.6\"><span>Sábado y domingo</span><b>0 €</b></div></div><div class=\"v3chip w\" data-in=\"2.0\" data-a=\"up\">EN EUROS, A LA HUCHA</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Enero suma trescientos treinta y uno.",
+   "texto": "Enero suma 331.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:80px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">ENERO · 21 DÍAS DE LUNES A VIERNES</div><div data-win=\"enero_2027\"><div id=\"c4\" style=\"display:grid;grid-template-columns:repeat(7,1fr);gap:7px\"><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">L</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">M</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">X</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">J</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">V</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">S</div><div style=\"font:800 24px Inter;color:#8A8A85;text-align:center\">D</div><div></div><div></div><div></div><div></div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">1</div><div style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#55554F;background:#1C1C1A\">2</div><div style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#55554F;background:#1C1C1A\">3</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">4</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">5</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">6</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">7</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">8</div><div style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#55554F;background:#1C1C1A\">9</div><div style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#55554F;background:#1C1C1A\">10</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">11</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">12</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">13</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">14</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">15</div><div style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#55554F;background:#1C1C1A\">16</div><div style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#55554F;background:#1C1C1A\">17</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">18</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">19</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">20</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">21</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">22</div><div style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#55554F;background:#1C1C1A\">23</div><div style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#55554F;background:#1C1C1A\">24</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">25</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">26</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">27</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">28</div><div class=\"lv\" style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:900 28px Inter;background:#F4C542;color:#0A0A0A\">29</div><div style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#55554F;background:#1C1C1A\">30</div><div style=\"height:60px;border-radius:12px;display:grid;place-items:center;font:700 28px Inter;color:#55554F;background:#1C1C1A\">31</div></div><div class=\"v3big\" style=\"font-size:190px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"1.1\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"331\" data-suf=\" €\"></div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Enero de 2027: 21 días de lunes a viernes; 1+4+5+6+7+8+11+… = 331 € (cálculo propio).</div><script>{const tl=TL(3);tl.from(\"#c4 .lv\",{scale:.4,opacity:.2,duration:.2,stagger:.04,ease:\"back.out(2)\"},0.1);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Todo el año: cuatro mil setenta y siete.",
+   "texto": "Todo el año: 4.077.",
+   "sfx": [],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px;margin-top:90px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">261 DÍAS · 2027</div><div data-win=\"ahorro_2027\"><div id=\"b5\" style=\"display:flex;align-items:flex-end;gap:10px;height:230px;margin-bottom:10px\"><i style=\"display:block;flex:1;height:193px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:157px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:210px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:206px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:199px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:197px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:206px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:205px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:201px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:193px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:192px;border-radius:8px 8px 0 0;background:#F4C542\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#F4C542\"></i></div><div style=\"display:flex;justify-content:space-between;font:700 26px Inter;color:#8A8A85\"><span>ene</span><span>dic</span></div><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap;margin-top:10px\" data-in=\"0.9\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"4077\" data-suf=\" €\"></div></div><div class=\"v3chip\" data-in=\"2.0\" data-a=\"punch\" data-sfx=\"pop\">EL 31 DE DICIEMBRE</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Suma de los números de los 261 días de lunes a viernes de 2027 = 4.077 € (cálculo propio).</div><script>{const tl=TL(4);tl.from(\"#b5>i\",{scaleY:0,transformOrigin:\"bottom\",duration:.4,stagger:.06,ease:\"power2.out\"},0.1);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Y si le sumas el reto del finde? El calendario entero: cinco mil setecientos treinta y ocho.",
+   "texto": "¿Y si le sumas el reto del finde? El calendario entero: 5.738.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:22px;margin-top:40px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:100px\">¿Y el finde?</div><div data-win=\"calendario_completo\"><div class=\"v3row\" data-in=\"0\" data-a=\"left\"><span>Lunes a viernes</span><b>4.077 €</b></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\" data-sfx=\"pop\"><span>+ Reto del finde (N.º 12)</span><b>1.661 €</b></div><div style=\"height:4px;background:#F4C542;border-radius:2px;margin:10px 0\" data-in=\"2.0\" data-a=\"left\"></div><div class=\"v3big\" style=\"font-size:200px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"3.0\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"5738\" data-suf=\" €\"></div></div><div class=\"v3chip\" id=\"ch6\" data-in=\"3.9\" data-a=\"slam\" data-sfx=\"pop\">= EL RETO DEL CALENDARIO</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">4.077 € + 1.661 € = 5.738 € (cálculo propio).</div><script>{const tl=TL(5);tl.to(\"#ch6\",{scale:1.08,yoyo:true,repeat:1,duration:.25},4.9);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son casi dos mil cuarenta.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son casi 2.040.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px;margin-top:110px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Mucho?</div><div data-win=\"modo del reto\"><div class=\"tg\"><span id=\"m1\" class=\"on\">Completo</span><span id=\"m2\">A la mitad</span></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>Lunes 4 de enero</span><b>2 €</b></div><div class=\"v3big\" style=\"font-size:140px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"2.0\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"2038.5\" data-dec=\"2\" data-suf=\" €\"></div><div class=\"v3row\" data-in=\"2.8\" data-a=\"left\"><span>Casi</span><b>2.040 €</b></div></div><div class=\"v3chip\" data-in=\"3.3\" data-a=\"stamp\" data-sfx=\"pop\">¿COMPLETO O A LA MITAD?</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">4.077 € ÷ 2 = 2.038,50 € (cálculo propio).</div><script>{const tl=TL(6);tl.set(\"#m1\",{className:\"\"},0.8);tl.set(\"#m2\",{className:\"on\"},0.8);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Comenta lunes y te llega la plantilla gratis.",
+   "texto": "Comenta LUNES y te llega la plantilla gratis.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «LUNES»</div><img id=\"tb8\" src=\"assets/tabla.png\" data-in=\"0\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">plantilla gratis<br>día a día</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(7);tl.to(\"#tb8\",{scale:1.08,duration:3,ease:\"none\"},0.3);}</script>",
+   "trans": "cut"
+  }
+ ]
+}

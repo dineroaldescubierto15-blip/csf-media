@@ -70,8 +70,9 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 14 | csf-110 | Dado (cada día tiras un dado y guardas lo que sale: de media 1.278 € en 2027, 99 % por encima de 1.200 €; a la mitad, ~639 €) · DADO | `posts/recursos/reto-dado-2027.png` + web `plantillas/dado.html` (dado virtual) |
 | 15 | csf-111 | Pasos (cada 1.000 pasos que marca el móvil, 1 €: con 10.000 al día, 3.650 € en 2027; a la mitad, 1.825 €) · PASOS | `posts/recursos/reto-pasos-2027.png` + web `plantillas/pasos.html` |
 | 16 | csf-115 | Edad (cada lunes, tu edad en euros: 52 lunes en 2027; con 25 años, 1.300 €; con 18, 936 €; con 30, 1.560 €; a la mitad, 650 €) · EDAD | `posts/recursos/reto-edad-2027.png` + web `plantillas/edad.html` (con tu edad y tu cumpleaños) |
+| 17 | csf-118 | Lunes a viernes (de lunes a viernes, el número del día: 261 días, 4.077 € en 2027; con el finde, 5.738 €; a la mitad, 2.038,50 €) · LUNES | `posts/recursos/reto-laborables-2027.png` + web `plantillas/laborables.html` |
 
-Siguiente número libre: **17**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **18**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
