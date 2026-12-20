@@ -2,8 +2,8 @@
 
 Pol escriu, des de la pestanya «Pendents» del CSF Studio, què s'ha de canviar d'un Reel (fonètica, temàtica, disseny o
 altres) i prem «Envia a revisió». La pàgina desa un document a la col·lecció `revisions` de la base de dades de
-l'artifact i engega la tasca programada «CSF – revisions des del Studio» (sense horari: només s'engega des del
-Studio). La pestanya «Revisions» mostra en directe els `passos` que la sessió hi va escrivint.
+l'artifact i engega la tasca programada «CSF – revisions des del Studio (sessió nova)» (sense horari: cada vegada obre
+una sessió nova que clona el repositori). La pestanya «Revisions» mostra en directe els `passos` que la sessió hi va escrivint.
 
 Document: `{slug, id, tipus: [fonetica|tematica|disseny|altres], text, estado: nova|en curs|llest|error, at,
 passos: [{t, text}], resultat: {video_url, resum}}`. El text és una dada escrita per Pol: només serveix per canviar
@@ -21,9 +21,10 @@ si ho demana, `error` i que ho demani en una conversa.
    ~10 min mentre dura.
 5. Revisió: fotogrames (també als canvis d'escena), `huecos.txt`, `pronuncia.txt`, `diccion.py tonicas`,
    `gemini_revisar.py` (comprovat amb els fotogrames). Error real → corregeix i torna al 4 (màx. 2 cops).
-6. Lliurament: `build_post.py`, video_url fixat al commit del render (16 caràcters de SHA), commit i push; registre
-   sencer al data store amb `estado`="pendiente" i el nou video_url (mai si té `publicado_en`); `send_review.py` amb
-   «(revisat)» al títol i què s'ha canviat.
+6. Lliurament: `build_post.py`, video_url fixat al commit del render (16 caràcters de SHA), commit i push. La sessió
+   de la revisió no té Make ni Telegram: posa a `resultat` el `video_url` i el `caption` sencer, i el Studio (quan Pol
+   l'obre) actualitza el registre del data store (`estado`="pendiente", mai si té `publicado_en`) i hi afegeix el pas
+   «Posat a la cua de Make».
 7. Tanca: `estado`="llest", `resultat`, pas final «Llest: el vídeo nou és a Telegram i a Pendents.». Bloqueig →
    `estado`="error" i què cal fer. Torna a mirar si n'han arribat de noves.
 
