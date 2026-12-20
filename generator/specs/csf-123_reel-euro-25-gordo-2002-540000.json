@@ -1,0 +1,175 @@
+{
+ "slug": "csf-123_reel-euro-25-gordo-2002-540000",
+ "music_seed": 123,
+ "estilo": "v3a",
+ "pasos": [
+  "2002",
+  "Hoy",
+  "El décimo"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Serie «25 años del euro» N.º 2 (docs/series.md), actualidad (sorteo del 22-12)",
+  "idea": "El Gordo de 2002 (300.000 € por décimo, sin impuesto) equivale hoy a unos 540.000 € con el IPC (×1,8). El de 2026 es de 400.000 € y tras Hacienda deja 328.000 € (−39 %). Giro: el décimo cuesta 20 € desde 2002; con el IPC serían 36 €.",
+  "por_que_se_comparte": "Contraste con cifras redondas, nostalgia de 2002 y un giro final que nadie espera (el décimo, más barato que nunca).",
+  "palabra_clave": "Lotería de Navidad",
+  "palabra_reto": "MÁS o MENOS",
+  "ganxo_tipus": "contraste",
+  "marc": "neutro",
+  "experimentos": [
+   "E8"
+  ],
+  "ganchos": [
+   "El Gordo de hoy te deja menos que el de dos mil dos. (5,4,4 = 13)",
+   "El Gordo de dos mil dos, hoy, serían quinientos cuarenta mil. (4,5,3 = 12)",
+   "Veinte euros desde dos mil dos: el décimo nunca fue tan barato. (4,4,3 = 11)"
+  ],
+  "gancho": "El Gordo de hoy te deja menos que el de dos mil dos.",
+  "bucle": "La escena 2 promete «el giro del décimo»: se paga en la 6.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "540.000 frente a 328.000"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "Menos que antes + giro al final"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "2002: 300.000 sin impuesto"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "540.000 (wheel)"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "328.000, −39 %"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "El décimo: 20 → 36 €"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "Comenta MÁS o MENOS"
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (2002): billete que entra e impuesto 0 € que late.",
+  "re_ganchos": [
+   "~3 s: 'menos que antes'",
+   "~10 s: 'y sin impuesto'",
+   "~14 s: 'quinientos cuarenta mil'",
+   "~22 s: '¿y el décimo?'"
+  ],
+  "recompensa": "Entender cuánto ha perdido el Gordo con la inflación y el impuesto, y el dato del décimo.",
+  "cta": "¿Compras más décimos que antes o menos? Comenta MÁS o MENOS (E2, sin regalo).",
+  "skills": "estilo v3-A (marcador doble, filas, wheel), gsap (wheel, stamp, TL), iconos Lucide.",
+  "visual": "estilo v3-A: marcador antes/ahora, familia ya usada en csf-119 (no seguido)",
+  "claridad": "Una idea: con la inflación y el impuesto, el Gordo de hoy vale menos que el de 2002.",
+  "fuentes": [
+   "ARA (12-2026): el Gordo pasó de 300.000 a 400.000 € por décimo en 2011; el décimo cuesta 20 € desde 2002",
+   "INE, IPC general: 100 € de enero de 2002 = 179,93 € en octubre de 2026 (calculadora, consultado el 20-12-2026)",
+   "Ley 16/2012: gravamen especial desde el 1-1-2013; hoy 40.000 € exentos y 20 % del resto (Agencia Tributaria)"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Contraste",
+    "clave": "2002",
+    "visual": "540.000 € / 328.000 €",
+    "texto_pantalla": "25 AÑOS DEL EURO · N.º 2 / El Gordo de 2002, hoy 540.000 € / El Gordo de hoy te deja 328.000 €"
+   },
+   {
+    "escena": 2,
+    "idea": "Promesa",
+    "clave": "décimo",
+    "visual": "Menos que antes + sello",
+    "texto_pantalla": "Menos que antes / AL FINAL: EL GIRO DEL DÉCIMO"
+   },
+   {
+    "escena": 3,
+    "idea": "2002",
+    "clave": "300.000",
+    "visual": "filas 2002",
+    "texto_pantalla": "2002 / ≈ 300.000 € / Impuesto 0 €"
+   },
+   {
+    "escena": 4,
+    "idea": "Inflación",
+    "clave": "540.000",
+    "visual": "× 1,8 + wheel",
+    "texto_pantalla": "× 1,8 (IPC) / 540.000 € / +80 %"
+   },
+   {
+    "escena": 5,
+    "idea": "Hoy",
+    "clave": "400.000",
+    "visual": "filas + wheel 328.000",
+    "texto_pantalla": "400.000 € / −72.000 € / 328.000 € / −39 %"
+   },
+   {
+    "escena": 6,
+    "idea": "Giro",
+    "clave": "20",
+    "visual": "20 € → 36 €",
+    "texto_pantalla": "¿Y el décimo? / 20 € / 36 € / NUNCA HA SIDO TAN BARATO"
+   },
+   {
+    "escena": 7,
+    "idea": "CTA",
+    "clave": "más",
+    "visual": "pregunta",
+    "texto_pantalla": "COMENTA «MÁS o MENOS»"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "El Gordo de hoy te deja menos que el de dos mil dos.",
+   "texto": "El Gordo de hoy te deja menos que el de 2002.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">25 AÑOS DEL EURO · N.º 2</div><div data-win=\"gordo.app\" id=\"w1\"><div style=\"font:700 36px Inter;color:#CFCFCA;text-align:center\">El Gordo de 2002, hoy</div><div class=\"v3big\" id=\"a1\" style=\"font-size:140px;text-align:center;white-space:nowrap;\">540.000 €</div><div style=\"height:3px;background:#2A2A27;margin:18px 40px\"></div><div style=\"font:700 36px Inter;color:#CFCFCA;text-align:center\">El Gordo de hoy te deja</div><div class=\"v3big\" id=\"a2\" style=\"font-size:140px;text-align:center;white-space:nowrap;color:#F5F5F2\">328.000 €</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#a1\",{x:-140,duration:.4,ease:\"power3.out\"},0.1);tl.from(\"#a2\",{x:140,duration:.4,ease:\"power3.out\"},0.3);tl.to(\"#a2\",{color:\"#F4C542\",duration:.3},1.5);tl.to(\"#a1\",{opacity:.55,duration:.3},1.6);}</script>"
+  },
+  {
+   "voz": "Veinticinco años del euro. Y al final, el giro del décimo.",
+   "texto": "Veinticinco años del euro. Y al final, el giro del décimo.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:104px;text-align:center;white-space:nowrap;\">Menos que antes</div><div class=\"v3chip w\" data-in=\"0.9\" data-a=\"left\">SUBIDA DE PRECIOS + IMPUESTO</div><div class=\"v3c\" data-in=\"2.2\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:ticket\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 50px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">EL GIRO DEL DÉCIMO</span></div></div></div>"
+  },
+  {
+   "voz": "En dos mil dos, el Gordo daba unos trescientos mil por décimo. Y sin impuesto.",
+   "texto": "En 2002, el Gordo daba unos 300.000 por décimo. Y sin impuesto.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:56px\">2002</div><div data-win=\"el Gordo de 2002\"><div class=\"v3row\" data-in=\"0.5\" data-a=\"left\"><span>Por décimo</span><b>≈ 300.000 €</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\" id=\"i3\" style=\"color:#F4C542\"><span>Impuesto</span><b>0 €</b></div></div><div data-in=\"1.4\" data-a=\"pop\"><i data-icon=\"lucide:banknote\" data-size=\"100\" class=\"\" style=\"color:#0A0A0A\"></i></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Gordo: 300.000 € por décimo hasta 2010; 400.000 € desde 2011 (ARA). Impuesto sobre premios desde el 1-1-2013 (Ley 16/2012).</div><script>{const tl=TL(2);tl.to(\"#i3\",{scale:1.06,yoyo:true,repeat:1,duration:.2},3.2);}</script>"
+  },
+  {
+   "voz": "Con la subida de precios, hoy serían quinientos cuarenta mil.",
+   "texto": "Con la subida de precios, hoy serían 540.000.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:24px\"><div data-win=\"con la subida de precios\"><div class=\"v3row\" data-in=\"0.3\" data-a=\"left\"><span>300.000 € de 2002</span><b>× 1,8 (IPC)</b></div><div class=\"v3big\" style=\"font-size:150px;text-align:center;white-space:nowrap\" data-in=\"1.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"540000\" data-suf=\" €\"></div><div data-in=\"1.7\" data-a=\"fade\" style=\"font:700 28px Inter;color:#8A8A85;text-align:center\">en euros de hoy</div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"stamp\">+80 % DESDE 2002</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">IPC general del INE: 100 € de enero de 2002 = 179,93 € en octubre de 2026. 300.000 × 1,7993 ≈ 540.000 € (cálculo propio).</div>"
+  },
+  {
+   "voz": "El de hoy es de cuatrocientos mil. Tras Hacienda, te deja trescientos veintiocho.",
+   "texto": "El de hoy es de 400.000. Tras Hacienda, te deja 328.000.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:22px\"><div data-win=\"el Gordo de hoy\"><div class=\"v3row\"><span>Por décimo</span><b>400.000 €</b></div><div class=\"v3row\" data-in=\"1.6\" data-a=\"left\"><span>Hacienda (20 % de lo que pasa de 40.000)</span><b>−72.000 €</b></div><div class=\"v3big\" style=\"font-size:150px;text-align:center;white-space:nowrap\" data-in=\"2.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"328000\" data-suf=\" €\"></div><div data-in=\"2.7\" data-a=\"fade\" style=\"font:700 28px Inter;color:#8A8A85;text-align:center\">te deja</div></div><div class=\"v3chip\" data-in=\"3.8\" data-a=\"stamp\">−39 % FRENTE A 2002</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">400.000 − 0,2 × (400.000 − 40.000) = 328.000 €; 328.000 / 540.000 = 0,61 (cálculo propio).</div>"
+  },
+  {
+   "voz": "¿Y el décimo? Cuesta veinte euros desde dos mil dos. Con los precios de hoy, serían treinta y seis.",
+   "texto": "¿Y el décimo? Cuesta 20 euros desde 2002. Con los precios de hoy, serían 36.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:96px;text-align:center;white-space:nowrap;\">¿Y el décimo?</div><div data-win=\"precio del décimo\"><div class=\"v3row\" data-in=\"0.8\" data-a=\"left\"><span>Desde 2002</span><b>20 €</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\" style=\"color:#F4C542\"><span>Con el IPC, hoy</span><b>36 €</b></div></div><div class=\"v3chip\" data-in=\"3.6\" data-a=\"stamp\">NUNCA HA SIDO TAN BARATO</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">El décimo cuesta 20 € desde 2002 (antes, 3.000 pesetas). 20 × 1,7993 = 35,99 € (cálculo propio).</div>"
+  },
+  {
+   "voz": "¿Juegas más que antes? Comenta más o menos.",
+   "texto": "¿Juegas más que antes? Comenta MÁS o MENOS.",
+   "html": "<div class=\"col center\" style=\"gap:20px;margin-top:-160px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «MÁS o MENOS»</div><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:56px\">¿juegas más<br>que antes?</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div>"
+  }
+ ]
+}
