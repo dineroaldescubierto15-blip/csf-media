@@ -103,6 +103,9 @@ def main():
             m = formato.medir(f); hoja(f, m["duracion"], str(OUT / "hojas" / f"{i}.jpg"))
             c = formato.cortes(f)
             detalle(f, c, str(OUT / "hojas" / f"{i}_animacion.jpg"))
+            if os.environ.get("REF_FULL") == "1":   # 20-12-2026: fotogramas a resolución completa para leer pantallas (cifrados)
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-vf", "fps=2", "-q:v", "3",
+                                str(OUT / "hojas" / f"{i}_full_%03d.jpg")], timeout=300)
             res.append({"n": i, "url": url, **m, "cortes_t": [round(x, 1) for x in c], "paleta": paleta(f, m["duracion"]),
                         "transcripcion": transcripcion(f)})
             print(f"[{i}] {m['duracion']} s · {m['cortes']} cortes · {m.get('palabras_s')} pal/s · cara {m['cara_pct']} %")

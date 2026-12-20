@@ -12,6 +12,10 @@ on:
         description: "Solo entonación de la voz (si/no)"
         required: false
         default: "no"
+      completo:
+        description: "Fotogramas a resolución completa cada 0,5 s (si/no)"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
@@ -33,6 +37,7 @@ jobs:
           CSF_CRYPTO_NOMBRE: referencias
           URLS: ${{ inputs.urls }}
           SOLO_PROSODIA: ${{ inputs.prosodia == 'si' && '1' || '0' }}
+          REF_FULL: ${{ inputs.completo == 'si' && '1' || '0' }}
         run: |
           HF_HUB_DISABLE_XET=1 python3 tools/referencia.py $URLS
           cd "$REF_DIR" && tar cf hojas.tar hojas && cd -
