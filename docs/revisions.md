@@ -28,4 +28,9 @@ si ho demana, `error` i que ho demani en una conversa.
 7. Tanca: `estado`="llest", `resultat`, pas final «Llest: el vídeo nou és a Telegram i a Pendents.». Bloqueig →
    `estado`="error" i què cal fer. Torna a mirar si n'han arribat de noves.
 
+**Branques (21-12-2026)**: les sessions de la tasca només poden pujar a la seva branca `claude/...`. Per això el
+render es llança amb `ref=<la branca>` i `render-reel.yml` torna el vídeo a la mateixa branca (no a `main`). El
+video_url (jsDelivr amb el SHA del commit) funciona igual. Al pas final, la sessió escriu quina branca cal fusionar;
+la fusió a `main` la fa una persona (o una conversa amb Pol), no cap procés automàtic.
+
 La tasca diària (CLAUDE.md, pas 2e) també processa les `nova` que hi hagi quan comença.
