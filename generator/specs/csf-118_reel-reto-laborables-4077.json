@@ -173,8 +173,8 @@
    "trans": "cut"
   },
   {
-   "voz": "La regla: de lunes a viernes, el número del día. Lunes cuatro, cuatro euros. Viernes veintinueve, veintinueve.",
-   "texto": "La regla: de lunes a viernes, el número del día. Lunes 4, 4 euros. Viernes 29, 29.",
+   "voz": "La regla: de lunes a viernes, el número del día. El lunes cuatro, cuatro euros. El viernes veintinueve, guardas veintinueve euros.",
+   "texto": "La regla: de lunes a viernes, el número del día. El lunes 4, 4 euros. El viernes 29, guardas 29 euros.",
    "sfx": [
     {
      "t": 0.05,
@@ -182,7 +182,7 @@
      "v": 0.5
     }
    ],
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA</div><div data-win=\"de lunes a viernes\" data-in=\"0.2\" data-a=\"up\"><div style=\"display:flex;align-items:center;gap:24px;justify-content:center;margin-bottom:26px\"><i data-icon=\"lucide:calendar-check\" data-size=\"90\" class=\"g\" data-in=\"0.8\" data-a=\"pop\"></i><div class=\"v3big\" data-in=\"1.2\" data-a=\"pop\" style=\"font-size:80px;white-space:nowrap\">DÍA N.º = N €</div></div><div class=\"v3row\" data-in=\"2.9\" data-a=\"left\" data-sfx=\"pop\"><span>Lunes 4 de enero</span><b>4 €</b></div><div class=\"v3row\" data-in=\"4.4\" data-a=\"left\" data-sfx=\"pop\"><span>Viernes 29 de enero</span><b>29 €</b></div><div class=\"v3row\" data-in=\"5.6\" data-a=\"left\" style=\"opacity:.6\"><span>Sábado y domingo</span><b>0 €</b></div></div><div class=\"v3chip w\" data-in=\"2.0\" data-a=\"up\">EN EUROS, A LA HUCHA</div></div>",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA</div><div data-win=\"de lunes a viernes\" data-in=\"0.2\" data-a=\"up\"><div style=\"display:flex;align-items:center;gap:24px;justify-content:center;margin-bottom:26px\"><i data-icon=\"lucide:calendar-check\" data-size=\"90\" class=\"g\" data-in=\"0.8\" data-a=\"pop\"></i><div class=\"v3big\" data-in=\"1.2\" data-a=\"pop\" style=\"font-size:80px;white-space:nowrap\">DÍA N.º = N €</div></div><div class=\"v3row\" data-in=\"3.0\" data-a=\"left\" data-sfx=\"pop\"><span>Lunes 4 de enero</span><b>4 €</b></div><div class=\"v3row\" data-in=\"4.6\" data-a=\"left\" data-sfx=\"pop\"><span>Viernes 29 de enero</span><b>29 €</b></div><div class=\"v3row\" data-in=\"6.4\" data-a=\"left\" style=\"opacity:.6\"><span>Sábado y domingo</span><b>0 €</b></div></div><div class=\"v3chip w\" data-in=\"2.0\" data-a=\"up\">EN EUROS, A LA HUCHA</div></div>",
    "trans": "cut"
   },
   {
