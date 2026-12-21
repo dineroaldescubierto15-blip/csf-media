@@ -1,0 +1,275 @@
+{
+ "slug": "csf-126_reel-paradoja-billete-100-paga-500",
+ "music_seed": 126,
+ "estilo": "v3a",
+ "pasos": [
+  "El billete",
+  "El truco",
+  "Tu grupo"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Serie «Paradojas» N.º 1 (docs/series.md): historia + explicación + herramienta",
+  "idea": "Un billete de 100 € recorre un círculo de 5 deudas de 100 €, las borra todas (500 €) y vuelve a su dueño: se compensan saldos que ya eran cero. Lo mismo sirve para las cuentas de un grupo de amigos.",
+  "por_que_se_comparte": "Acertijo que se cuenta en la mesa + herramienta para las cenas y viajes de estas fechas.",
+  "palabra_clave": "Paradoja del billete de 100 euros",
+  "palabra_reto": "CUENTAS",
+  "ganchos": [
+   "Cien euros pagan quinientos de deudas. Y el billete vuelve a su dueño. (5,5,3 = 13)",
+   "Un billete pagó las deudas de todo un pueblo. Y nadie ganó nada. (5,3,3 = 11)",
+   "Tres amigos, 180 € de gastos, un solo pago de 30 €. (3,5,4 = 12)"
+  ],
+  "gancho": "Cien euros pagan quinientos de deudas. Y el billete vuelve.",
+  "ganxo_tipus": "contraste",
+  "marc": "ganancia",
+  "bucle": "La escena 1 abre «¿cómo?»; el recorrido se ve en la 4-6 y el truco se paga en la 7; la herramienta prometida en la 2 se paga en la 9.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "100 € pagan 500 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "¿Dónde está el truco? + herramienta"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "La señal"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "4 deudas pagadas"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "El billete vuelve"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "500 € → 0 €"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "Saldo cero"
+   },
+   {
+    "escena": 8,
+    "nivel": "pico",
+    "que": "180 € con un pago de 30 €"
+   },
+   {
+    "escena": 9,
+    "nivel": "cierre",
+    "que": "Comenta CUENTAS"
+   }
+  ],
+  "donde_se_aplana": "Escena 3 (la señal): el billete viaja de la maleta al hotel.",
+  "re_ganchos": [
+   "~4 s: '¿Dónde está el truco?'",
+   "~9 s: la cadena",
+   "~20 s: '¿El truco?'",
+   "~25 s: 'Tu grupo, igual'"
+  ],
+  "recompensa": "Entender la paradoja y una herramienta que dice quién paga a quién.",
+  "cta": "Comenta CUENTAS (respuesta automática).",
+  "skills": "estilo v3-A (ventanas, filas), gsap (stamp, slam, punch, TL), iconos Lucide.",
+  "visual": "estilo v3-A: billete que recorre una lista de deudas (familia nueva: cadena de deudas)",
+  "claridad": "Una idea: compensar saldos.",
+  "fuentes": [
+   "Historia popular (paradoja del billete de 100 euros), de autor desconocido; cálculo propio con Python"
+  ],
+  "experimentos": [
+   "E6"
+  ],
+  "idea_banc": "I02",
+  "nota_experimentos": "Control de E1, E4, E5, E7, E8 y E9 (gancho de contraste).",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "100 € borran 500 €",
+    "clave": "500",
+    "visual": "Billete = 500 € + 5 iconos",
+    "texto_pantalla": "100 € = 500 €"
+   },
+   {
+    "escena": 2,
+    "idea": "Promesa",
+    "clave": "truco",
+    "visual": "Pregunta + sello",
+    "texto_pantalla": "¿Dónde está el truco?"
+   },
+   {
+    "escena": 3,
+    "idea": "Entra el billete",
+    "clave": "100",
+    "visual": "Maleta → hotel",
+    "texto_pantalla": "Señal 100 €"
+   },
+   {
+    "escena": 4,
+    "idea": "La cadena",
+    "clave": "pagado",
+    "visual": "Lista con sellos al decir cada uno",
+    "texto_pantalla": "pagado ✓"
+   },
+   {
+    "escena": 5,
+    "idea": "Se cierra",
+    "clave": "vuelta entera",
+    "visual": "Pintor → hotel",
+    "texto_pantalla": "vuelta entera"
+   },
+   {
+    "escena": 6,
+    "idea": "Resultado",
+    "clave": "500",
+    "visual": "500 € → 0 €",
+    "texto_pantalla": "0 €"
+   },
+   {
+    "escena": 7,
+    "idea": "Por qué",
+    "clave": "saldo",
+    "visual": "−100 +100 = 0",
+    "texto_pantalla": "0 €"
+   },
+   {
+    "escena": 8,
+    "idea": "Tu caso",
+    "clave": "30",
+    "visual": "Tres gastos y un pago",
+    "texto_pantalla": "Luis → Ana 30 €"
+   },
+   {
+    "escena": 9,
+    "idea": "CTA",
+    "clave": "CUENTAS",
+    "visual": "Captura de la herramienta",
+    "texto_pantalla": "Comenta «CUENTAS»"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Cien euros pagan quinientos de deudas. Y el billete vuelve.",
+   "texto": "100 euros pagan 500 de deudas. Y el billete vuelve.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">Paradojas del dinero · N.º 1</div><div data-win=\"deudas_del_pueblo\" id=\"w1\"><div style=\"display:flex;align-items:center;justify-content:center;gap:26px\"><div id=\"b1\" style=\"width:360px;height:180px;border-radius:20px;background:#F4C542;position:relative;display:grid;place-items:center;font:900 86px Inter;color:#0A0A0A;flex:none\"><i style=\"position:absolute;inset:12px;border:3px solid #0A0A0A;border-radius:12px;opacity:.35\"></i>100 €</div><div style=\"font:900 70px Inter;color:#8A8A85\">=</div><div style=\"text-align:center\"><div style=\"font:700 34px Inter;color:#8A8A85\">paga deudas de</div><div class=\"v3big\" id=\"q1\" style=\"font-size:132px;white-space:nowrap\">500 €</div></div></div><div id=\"r1\" style=\"display:flex;justify-content:space-between;margin-top:34px\"><div class=\"nd\" style=\"width:140px;height:140px;border-radius:28px;background:#262624;display:grid;place-items:center\"><i data-icon=\"lucide:hotel\" data-size=\"76\" class=\"g\" ></i></div><div class=\"nd\" style=\"width:140px;height:140px;border-radius:28px;background:#262624;display:grid;place-items:center\"><i data-icon=\"lucide:beef\" data-size=\"76\" class=\"g\" ></i></div><div class=\"nd\" style=\"width:140px;height:140px;border-radius:28px;background:#262624;display:grid;place-items:center\"><i data-icon=\"lucide:tractor\" data-size=\"76\" class=\"g\" ></i></div><div class=\"nd\" style=\"width:140px;height:140px;border-radius:28px;background:#262624;display:grid;place-items:center\"><i data-icon=\"lucide:wrench\" data-size=\"76\" class=\"g\" ></i></div><div class=\"nd\" style=\"width:140px;height:140px;border-radius:28px;background:#262624;display:grid;place-items:center\"><i data-icon=\"lucide:paint-roller\" data-size=\"76\" class=\"g\" ></i></div></div><div id=\"k1\" style=\"margin-top:28px;text-align:center;font:900 46px Inter;color:#0A0A0A;background:#F5F5F2;border-radius:18px;padding:14px\">y el billete vuelve a su dueño</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#b1\",{x:-120,rotation:-8,duration:.5,ease:\"back.out(1.6)\"},0);tl.from(\"#r1>.nd\",{y:40,scale:.7,duration:.25,stagger:.14},0.35);tl.to(\"#q1\",{scale:1.12,yoyo:true,repeat:1,duration:.2},1.2);tl.to(\"#k1\",{scale:1.06,yoyo:true,repeat:1,duration:.22},1.75);tl.to(\"#r1>.nd\",{backgroundColor:\"#F4C542\",duration:.2,stagger:.16},2.3);[0,1,2,3,4].forEach(k=>tl.to(\"#r1>.nd:nth-child(\"+(k+1)+\") *\",{color:\"#0A0A0A\",stroke:\"#0A0A0A\",duration:.15},2.3+k*.16));tl.to(\"#b1\",{x:-26,rotation:-5,yoyo:true,repeat:1,duration:.3},3.1);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Al final, la herramienta para hacerlo con tus amigos.",
+   "texto": "Al final, la herramienta para hacerlo con tus amigos.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px;text-align:center;line-height:1\">¿Dónde está<br>el truco?</div><div class=\"v3c\" data-in=\"0.3\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:calculator\" data-size=\"90\" class=\"g\" ></i><div id=\"sg2\" style=\"font:800 52px Inter;color:#F4C542\">Al final:<br><span style=\"color:#F5F5F2\">herramienta gratis</span></div></div><div class=\"v3chip w\" data-in=\"1.5\" data-a=\"left\">cenas · viajes · regalos · piso</div></div><script>{const tl=TL(1);tl.to(\"#sg2\",{scale:1.06,yoyo:true,repeat:1,duration:.25},2.5);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Un turista deja cien euros de señal en un hotel.",
+   "texto": "Un turista deja 100 euros de señal en un hotel.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:28px;margin-top:40px\"><div data-win=\"recepción del hotel\"><div style=\"display:flex;align-items:center;justify-content:space-between;padding:0 20px\"><div style=\"text-align:center\" data-in=\"0\" data-a=\"left\"><i data-icon=\"lucide:luggage\" data-size=\"150\" class=\"g\" ></i><div style=\"font:800 36px Inter;color:#F5F5F2\">turista</div></div><div id=\"b3\" style=\"width:250px;height:125px;border-radius:20px;background:#F4C542;position:relative;display:grid;place-items:center;font:900 60px Inter;color:#0A0A0A;flex:none\"><i style=\"position:absolute;inset:12px;border:3px solid #0A0A0A;border-radius:12px;opacity:.35\"></i>100 €</div><div style=\"text-align:center\" data-in=\"0\" data-a=\"right\"><i data-icon=\"lucide:hotel\" data-size=\"150\" class=\"g\" ></i><div style=\"font:800 36px Inter;color:#F5F5F2\">hotel</div></div></div><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\" style=\"margin-top:26px\"><span>Señal de la reserva</span><b>100 €</b></div></div><div class=\"v3chip w\" data-in=\"2.1\" data-a=\"up\">Si no le gusta, se la devuelven</div></div><script>{const tl=TL(2);tl.fromTo(\"#b3\",{x:-150,scale:.7},{x:150,scale:.8,duration:1.1,ease:\"power2.inOut\"},0.3);tl.to(\"#b3\",{x:0,scale:1,duration:.4},1.8);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La hotelera paga al carnicero. Él, al granjero. Y así, hasta el pintor.",
+   "texto": "La hotelera paga al carnicero. Él, al granjero. Y así, hasta el pintor.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:22px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">Con ese mismo billete</div><div data-win=\"deudas_del_pueblo\"><div class=\"v3row\" style=\"position:relative\"><span style=\"font-size:36px;display:flex;align-items:center;gap:16px\"><i data-icon=\"lucide:hotel\" data-size=\"46\" class=\"g\" ></i> La hotelera debe al carnicero</span><b style=\"color:#8A8A85;font-size:40px\" id=\"d40\">100 €</b><span data-in=\"0.7\" data-a=\"stamp\" data-sfx=\"pop\" style=\"position:absolute;right:0;background:#F4C542;color:#0A0A0A;border-radius:12px;padding:6px 16px;font:900 36px Inter\">pagado ✓</span></div><div class=\"v3row\" style=\"position:relative\"><span style=\"font-size:36px;display:flex;align-items:center;gap:16px\"><i data-icon=\"lucide:beef\" data-size=\"46\" class=\"g\" ></i> El carnicero debe al granjero</span><b style=\"color:#8A8A85;font-size:40px\" id=\"d41\">100 €</b><span data-in=\"1.9\" data-a=\"stamp\" data-sfx=\"pop\" style=\"position:absolute;right:0;background:#F4C542;color:#0A0A0A;border-radius:12px;padding:6px 16px;font:900 36px Inter\">pagado ✓</span></div><div class=\"v3row\" style=\"position:relative\"><span style=\"font-size:36px;display:flex;align-items:center;gap:16px\"><i data-icon=\"lucide:tractor\" data-size=\"46\" class=\"g\" ></i> El granjero debe a la mecánica</span><b style=\"color:#8A8A85;font-size:40px\" id=\"d42\">100 €</b><span data-in=\"2.9\" data-a=\"stamp\" data-sfx=\"pop\" style=\"position:absolute;right:0;background:#F4C542;color:#0A0A0A;border-radius:12px;padding:6px 16px;font:900 36px Inter\">pagado ✓</span></div><div class=\"v3row\" style=\"position:relative\"><span style=\"font-size:36px;display:flex;align-items:center;gap:16px\"><i data-icon=\"lucide:wrench\" data-size=\"46\" class=\"g\" ></i> La mecánica debe al pintor</span><b style=\"color:#8A8A85;font-size:40px\" id=\"d43\">100 €</b><span data-in=\"3.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"position:absolute;right:0;background:#F4C542;color:#0A0A0A;border-radius:12px;padding:6px 16px;font:900 36px Inter\">pagado ✓</span></div><div class=\"v3row\" style=\"position:relative\"><span style=\"font-size:36px;display:flex;align-items:center;gap:16px\"><i data-icon=\"lucide:paint-roller\" data-size=\"46\" class=\"g\" ></i> El pintor debe al hotel</span><b style=\"color:#8A8A85;font-size:40px\" id=\"d44\">100 €</b></div></div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "El pintor debía cien al hotel. El billete ha vuelto.",
+   "texto": "El pintor debía 100 al hotel. El billete ha vuelto.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div data-win=\"deudas_del_pueblo\"><div class=\"v3row\" style=\"position:relative\"><span style=\"font-size:36px;display:flex;align-items:center;gap:16px\"><i data-icon=\"lucide:paint-roller\" data-size=\"46\" class=\"g\" ></i> El pintor debe al hotel</span><b style=\"color:#8A8A85;font-size:40px\" id=\"d54\">100 €</b><span data-in=\"0.9\" data-a=\"stamp\" data-sfx=\"pop\" style=\"position:absolute;right:0;background:#F4C542;color:#0A0A0A;border-radius:12px;padding:6px 16px;font:900 36px Inter\">pagado ✓</span></div><div style=\"display:flex;align-items:center;justify-content:space-between;padding:26px 20px 6px\"><i data-icon=\"lucide:paint-roller\" data-size=\"120\" class=\"g\" data-in=\"0\" data-a=\"left\"></i><div id=\"b5\" style=\"width:280px;height:140px;border-radius:20px;background:#F4C542;position:relative;display:grid;place-items:center;font:900 66px Inter;color:#0A0A0A;flex:none\"><i style=\"position:absolute;inset:12px;border:3px solid #0A0A0A;border-radius:12px;opacity:.35\"></i>100 €</div><i data-icon=\"lucide:hotel\" data-size=\"120\" class=\"g\" data-in=\"0.2\" data-a=\"right\"></i></div></div><div class=\"v3chip\" data-in=\"1.9\" data-a=\"punch\" data-sfx=\"pop\">Ha dado la vuelta entera</div></div><script>{const tl=TL(4);tl.fromTo(\"#b5\",{x:-120,scale:.7},{x:120,scale:.75,duration:.9,ease:\"power2.inOut\"},0.6);tl.to(\"#b5\",{x:0,scale:1.05,duration:.35},1.9);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "El turista se lo lleva. Quinientos euros de deudas, a cero.",
+   "texto": "El turista se lo lleva. 500 euros de deudas, a cero.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:28px;margin-top:40px\"><div style=\"display:flex;align-items:center;gap:26px\" data-in=\"0\" data-a=\"up\"><span style=\"color:#0A0A0A\"><i data-icon=\"lucide:luggage\" data-size=\"110\" class=\"\" style=\"color:#0A0A0A\"></i></span><div id=\"b6\" style=\"width:260px;height:130px;border-radius:20px;background:#F4C542;position:relative;display:grid;place-items:center;font:900 62px Inter;color:#0A0A0A;flex:none\"><i style=\"position:absolute;inset:12px;border:3px solid #0A0A0A;border-radius:12px;opacity:.35\"></i>100 €</div></div><div data-win=\"deudas_del_pueblo\"><div style=\"font:700 36px Inter;color:#8A8A85;text-align:center\">deudas que quedan</div><div style=\"position:relative;height:210px\"><div class=\"v3big\" id=\"x6\" style=\"font-size:190px;text-align:center;position:absolute;left:0;right:0\">500 €</div><div class=\"v3big\" id=\"y6\" style=\"font-size:190px;text-align:center;position:absolute;left:0;right:0;opacity:0\">0 €</div></div><div style=\"display:flex;justify-content:space-between\" id=\"r6\"><div class=\"nd\" style=\"width:130px;height:96px;border-radius:20px;background:#262624;display:grid;place-items:center\"><i data-icon=\"lucide:hotel\" data-size=\"56\" class=\"g\" ></i></div><div class=\"nd\" style=\"width:130px;height:96px;border-radius:20px;background:#262624;display:grid;place-items:center\"><i data-icon=\"lucide:beef\" data-size=\"56\" class=\"g\" ></i></div><div class=\"nd\" style=\"width:130px;height:96px;border-radius:20px;background:#262624;display:grid;place-items:center\"><i data-icon=\"lucide:tractor\" data-size=\"56\" class=\"g\" ></i></div><div class=\"nd\" style=\"width:130px;height:96px;border-radius:20px;background:#262624;display:grid;place-items:center\"><i data-icon=\"lucide:wrench\" data-size=\"56\" class=\"g\" ></i></div><div class=\"nd\" style=\"width:130px;height:96px;border-radius:20px;background:#262624;display:grid;place-items:center\"><i data-icon=\"lucide:paint-roller\" data-size=\"56\" class=\"g\" ></i></div></div></div></div><script>{const tl=TL(5);tl.to(\"#b6\",{x:60,duration:.5},0.4);tl.to(\"#r6>.nd\",{backgroundColor:\"#F4C542\",duration:.2,stagger:.12},1.2);[0,1,2,3,4].forEach(k=>tl.to(\"#r6>.nd:nth-child(\"+(k+1)+\") *\",{color:\"#0A0A0A\",stroke:\"#0A0A0A\",duration:.15},1.2+k*.12));tl.to(\"#x6\",{opacity:0,y:-60,duration:.25},2.5);tl.to(\"#y6\",{opacity:1,duration:.2},2.6);tl.from(\"#y6\",{scale:1.6,duration:.35,ease:\"back.out(2)\"},2.6);}</script>",
+   "trans": "cut",
+   "sfx": []
+  },
+  {
+   "voz": "¿El truco? Todos debían cien, y a todos les debían cien. Su saldo ya era cero.",
+   "texto": "¿El truco? Todos debían 100, y a todos les debían 100. Su saldo ya era cero.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:100px\">¿El truco?</div><div data-win=\"saldo de cada uno\"><div class=\"v3row\" data-in=\"0.7\" data-a=\"left\" data-sfx=\"pop\"><span>Debe</span><b>−100 €</b></div><div class=\"v3row\" data-in=\"2.2\" data-a=\"left\" data-sfx=\"pop\"><span>Le deben</span><b>+100 €</b></div><div style=\"height:4px;background:#F4C542;border-radius:2px;margin:12px 0\" data-in=\"3.4\" data-a=\"left\"></div><div class=\"v3big\" style=\"font-size:180px;text-align:center\" data-in=\"4.0\" data-a=\"punch\">0 €</div></div><div class=\"v3chip w\" data-in=\"4.7\" data-a=\"up\">El billete solo lo hizo visible</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Tu grupo, igual. Cena, taxi y copas. Son ciento ochenta. Y se arregla con un solo pago de treinta.",
+   "texto": "Tu grupo, igual. Cena, taxi y copas. Son 180. Y se arregla con un solo pago de 30.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:20px;margin-top:140px\"><div data-win=\"cuentas claras · 3 amigos\"><div class=\"v3row\" data-in=\"0\" data-a=\"left\"><span><i data-icon=\"lucide:utensils\" data-size=\"44\" class=\"g\" ></i> Ana paga la cena</span><b data-in=\"1.2\" data-a=\"pop\" data-sfx=\"pop\">90 €</b></div><div class=\"v3row\" data-in=\"0.3\" data-a=\"left\"><span><i data-icon=\"lucide:car-taxi-front\" data-size=\"44\" class=\"g\" ></i> Luis, el taxi</span><b data-in=\"1.8\" data-a=\"pop\" data-sfx=\"pop\">30 €</b></div><div class=\"v3row\" data-in=\"0.6\" data-a=\"left\"><span><i data-icon=\"lucide:martini\" data-size=\"44\" class=\"g\" ></i> Marta, las copas</span><b data-in=\"2.3\" data-a=\"pop\" data-sfx=\"pop\">60 €</b></div><div class=\"v3row\" data-in=\"3.0\" data-a=\"left\"><span>Total · 60 € cada uno</span><b>180 €</b></div></div><div class=\"v3c\" data-in=\"4.7\" data-a=\"slam\" data-sfx=\"pop\" style=\"padding:20px 48px;text-align:center\"><div style=\"font:800 42px Inter;color:#F5F5F2\">Luis → Ana</div><div class=\"v3big\" style=\"font-size:120px\">30 €</div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ana: +30 €. Luis: −30 €. Marta: 0 € (cálculo propio).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Comenta cuentas y te la envío gratis.",
+   "texto": "Comenta CUENTAS y te la envío gratis.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:20px;margin-top:-160px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">Comenta «CUENTAS»</div><img id=\"im9\" src=\"assets/calc.png\" data-in=\"0\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:56px\">quién paga a quién,<br>en un minuto</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div><script>{const tl=TL(8);tl.to(\"#im9\",{scale:1.08,duration:3,ease:\"none\"},0.3);}</script>",
+   "trans": "cut"
+  }
+ ]
+}

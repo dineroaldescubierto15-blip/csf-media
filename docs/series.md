@@ -81,3 +81,4 @@ Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del d
 | 25 años del euro | 2 | csf-123 | El Gordo de 2002 (300.000 €) hoy serían 540.000 €; el de hoy deja 328.000 €; el décimo, 20 € desde 2002 |
 | Top 5 que no ves | 2 | csf-124 | Lo que se lleva Hacienda de cada premio de Navidad (cuarto: 0 €; Gordo: 72.000 €) · PREMIO |
 | Adivina la cifra | 2 | csf-125 | Lotería: 4.100 M€ jugados, 2.870 M€ vuelven, 1.230 M€ no; impuesto hasta 187 M€ |
+| Paradojas | 1 | csf-126 | El billete de 100 € que paga 500 € de deudas y vuelve a su dueño: compensar saldos · CUENTAS (herramienta de gastos en grupo) |

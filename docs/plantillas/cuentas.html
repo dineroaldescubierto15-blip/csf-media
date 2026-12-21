@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Cuentas claras: quién paga a quién · Capital Sin Filtros</title>
+<meta name="description" content="Apunta los gastos del grupo (cena, viaje, regalo, piso) y te dice quién paga a quién con los mínimos movimientos. Gratis y sin registro. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.cmp td,.cmp th{padding:9px 4px;border-bottom:1px solid #262626;font-size:15px;text-align:right}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp th{color:#B9B9B4;font-weight:600;font-size:13px}
+.cmp tr.yo td{color:#F4C542;font-weight:800}
+.warn{background:#3a1d1d;border:1px solid #b3261e;color:#ffd7d2;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.bar2{height:14px;border-radius:7px;overflow:hidden;display:flex;margin-top:12px;background:#222}
+.bar2 i{display:block;height:100%}
+.ley{display:flex;gap:14px;font-size:13px;color:#B9B9B4;margin-top:6px}.ley b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+.pp{display:grid;grid-template-columns:1fr 110px 34px;gap:8px;align-items:center;margin-top:8px}
+.pp input{all:unset;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f;color:#F5F5F2;font-size:16px;font-weight:700;min-width:0}
+.pp input.n{text-align:right}
+.pp button{border:0;background:#262626;color:#F5F5F2;border-radius:8px;height:38px;cursor:pointer;font-size:18px}
+.add{margin-top:12px;border:1px dashed #555;background:transparent;color:#F5F5F2;border-radius:10px;padding:10px;width:100%;font:700 14px Inter;cursor:pointer}
+pre.doc{white-space:pre-wrap;background:#F5F5F2;color:#0A0A0A;border-radius:10px;padding:16px;font:500 14px/1.55 ui-monospace,monospace;margin-top:10px}
+.ok{color:#9be29b;font-size:13px;margin-top:8px;min-height:18px}
+@media print{body *{visibility:hidden}#doc,#doc *{visibility:visible}#doc{position:absolute;left:0;top:0;width:100%}}
+.gg{border-bottom:1px solid #262626;padding:12px 0}
+.gg .f1{display:grid;grid-template-columns:1fr 104px 34px;gap:8px;align-items:center}
+.gg input{all:unset;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f;color:#F5F5F2;font-size:16px;font-weight:700;min-width:0}
+.gg input.n{text-align:right}.gg button.x,.pp button{border:0;background:#262626;color:#F5F5F2;border-radius:8px;height:38px;cursor:pointer;font-size:18px}
+.lin{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px;color:#B9B9B4}
+.lin .ch{border:1px solid #3a3a3a;background:#0f0f0f;color:#8f8f8a;border-radius:999px;padding:7px 12px;font:700 14px Inter,sans-serif;cursor:pointer}
+.lin .ch[aria-pressed=true]{background:#F4C542;color:#0A0A0A;border-color:#F4C542}
+.lin .de[aria-pressed=true]{background:#F5F5F2;border-color:#F5F5F2}
+.pp{grid-template-columns:1fr 34px}
+.pg{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #262626;font-size:17px;font-weight:700}
+.pg b{margin-left:auto;color:#F4C542;font-size:22px;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">CAPITAL SIN FILTROS · GRUPOS</span>
+<h1>Cuentas <span>claras</span></h1>
+<p class="sub">Cena, viaje, regalo o piso: apunta quién ha pagado qué y te dice quién paga a quién, con todo compensado. Los datos solo están en tu móvil y en el enlace que tú compartas.</p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder tus cuentas</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+<div class="card">
+ <label>1. ¿Quiénes sois?</label>
+ <div id="pps"></div>
+ <button class="add" id="addp" type="button">+ Añadir persona</button>
+</div>
+<div class="card">
+ <label>2. ¿Quién ha pagado qué?</label>
+ <div id="gs"></div>
+ <button class="add" id="addg" type="button">+ Añadir gasto</button>
+</div>
+<div class="card res">
+ <label>3. Quién paga a quién</label>
+ <div class="big" id="np">0 pagos</div><small id="tot"></small>
+ <div id="pagos"></div>
+ <table class="cmp" id="tabla"></table>
+ <div class="btns"><button id="copy" type="button">Copiar resumen para WhatsApp</button><button id="link" type="button">Copiar enlace con las cuentas</button></div>
+ <div class="btns"><button id="reset" type="button">Empezar de cero</button></div>
+ <div class="ok" id="ok" role="status"></div>
+</div>
+<p class="truco"><b>Cómo funciona</b>: suma lo que ha puesto cada uno, le resta su parte y compensa los saldos. Como mucho hace falta un pago menos que personas sois. Es la misma idea del billete de 100 €: si debes 100 y te deben 100, tu saldo es cero.</p>
+<p class="src">Reparto a partes iguales entre las personas marcadas en cada gasto, al céntimo. Herramienta orientativa y gratuita.</p>
+<footer>Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),K="csf-cuentas-v1";
+const eur=c=>(c/100).toLocaleString("es-ES",{maximumFractionDigits:2,minimumFractionDigits:c%100?2:0})+" €";
+const base=()=>({p:["Ana","Luis","Marta"],g:[{t:"Cena",c:"90",q:0,e:[0,1,2]},{t:"Taxi",c:"30",q:1,e:[0,1,2]},{t:"Copas",c:"60",q:2,e:[0,1,2]}]});
+const vale=s=>s&&Array.isArray(s.p)&&Array.isArray(s.g)&&s.p.length>0&&s.g.every(g=>Array.isArray(g.e));
+let S=base();
+try{const s=JSON.parse(localStorage.getItem(K)||"null");if(vale(s))S=s}catch(e){}
+const cod=()=>btoa(unescape(encodeURIComponent(JSON.stringify(S)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+try{const m=location.hash.match(/d=([\w-]+)/);if(m){const s=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));if(vale(s))S=s}}catch(e){}
+const cent=s=>{const v=parseFloat(String(s).replace(/\s/g,"").replace(",","."));return isFinite(v)&&v>0?Math.round(v*100):0};
+const nom=i=>(S.p[i]||"").trim()||"Persona "+(i+1);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+function personas(){$("pps").innerHTML="";S.p.forEach((n,i)=>{const d=el("div","pp"),a=el("input"),x=el("button","","×");a.value=n;a.placeholder="Nombre "+(i+1);a.setAttribute("aria-label","Nombre");x.type="button";x.setAttribute("aria-label","Quitar persona");
+ a.oninput=()=>{S.p[i]=a.value;gastos();calc()};
+ x.onclick=()=>{if(S.p.length<3)return;S.p.splice(i,1);S.g.forEach(g=>{g.e=g.e.filter(k=>k!==i).map(k=>k>i?k-1:k);if(g.q===i)g.q=0;else if(g.q>i)g.q--});todo()};
+ d.append(a,x);$("pps").appendChild(d)})}
+function gastos(){$("gs").innerHTML="";S.g.forEach((g,gi)=>{const d=el("div","gg"),f=el("div","f1"),t=el("input"),c=el("input","n"),x=el("button","x","×");
+ t.value=g.t;t.placeholder="Concepto";t.setAttribute("aria-label","Concepto");c.value=g.c;c.placeholder="0 €";c.inputMode="decimal";c.setAttribute("aria-label","Euros");x.type="button";x.setAttribute("aria-label","Quitar gasto");
+ t.oninput=()=>{g.t=t.value;calc()};c.oninput=()=>{g.c=c.value;calc()};x.onclick=()=>{S.g.splice(gi,1);todo()};f.append(t,c,x);
+ const l1=el("div","lin"),l2=el("div","lin");l1.append(el("span","","Pagó:"));l2.append(el("span","","Entre:"));
+ S.p.forEach((_,i)=>{const b=el("button","ch",nom(i));b.type="button";b.setAttribute("aria-pressed",g.q===i);b.onclick=()=>{g.q=i;gastos();calc()};l1.append(b);
+  const h=el("button","ch de",nom(i));h.type="button";h.setAttribute("aria-pressed",g.e.includes(i));h.onclick=()=>{g.e=g.e.includes(i)?g.e.filter(k=>k!==i):[...g.e,i].sort((a,b)=>a-b);if(!g.e.length)g.e=[i];gastos();calc()};l2.append(h)});
+ d.append(f,l1,l2);$("gs").appendChild(d)})}
+function saldos(){const s=S.p.map(()=>0),pu=S.p.map(()=>0);S.g.forEach(g=>{const c=cent(g.c);if(!c||!g.e.length)return;pu[g.q]+=c;s[g.q]+=c;const q=Math.floor(c/g.e.length);let r=c-q*g.e.length;g.e.forEach(i=>{s[i]-=q+(r-->0?1:0)})});return{s,pu}}
+function pagos(s){const b=s.map((v,i)=>({v,i})),out=[];for(;;){const a=b.reduce((m,x)=>x.v<m.v?x:m),c=b.reduce((m,x)=>x.v>m.v?x:m);if(c.v<=0||a.v>=0)break;const k=Math.min(c.v,-a.v);out.push([a.i,c.i,k]);a.v+=k;c.v-=k}return out}
+let P=[],T=0;
+function calc(){const {s,pu}=saldos();P=pagos(s);T=pu.reduce((a,b)=>a+b,0);
+ $("np").textContent=P.length===0?(T?"Estáis en paz":"0 pagos"):P.length+(P.length===1?" pago":" pagos");$("tot").textContent="gasto total del grupo: "+eur(T);
+ $("pagos").innerHTML="";P.forEach(([a,c,k])=>{const d=el("div","pg");d.append(el("span","",nom(a)+" → "+nom(c)),el("b","",eur(k)));$("pagos").appendChild(d)});
+ const t=$("tabla");t.innerHTML="<tr><th>Nombre</th><th>Ha pagado</th><th>Su parte</th><th>Saldo</th></tr>";S.p.forEach((_,i)=>{const r=el("tr");r.append(el("td","",nom(i)),el("td","",eur(pu[i])),el("td","",eur(pu[i]-s[i])),el("td","",(s[i]>0?"+":s[i]<0?"−":"")+eur(Math.abs(s[i]))));t.appendChild(r)});
+ try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+ try{history.replaceState(null,"",location.pathname+location.search+"#d="+cod())}catch(e){}}
+function todo(){personas();gastos();calc()}
+async function copia(t,m){let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const x=el("textarea");x.value=t;document.body.appendChild(x);x.select();try{ok=document.execCommand("copy")}catch(_){ok=false}x.remove()}$("ok").textContent=ok?m:"No se ha podido copiar."}
+$("addp").onclick=()=>{S.p.push("");const n=S.p.length-1;S.g.forEach(g=>{if(g.e.length===n)g.e.push(n)});todo()};
+$("addg").onclick=()=>{S.g.push({t:"",c:"",q:0,e:S.p.map((_,i)=>i)});todo()};
+$("reset").onclick=()=>{S={p:["","",""],g:[{t:"",c:"",q:0,e:[0,1,2]}]};todo()};
+$("copy").onclick=()=>copia("Cuentas claras ("+eur(T)+" en total)\n"+(P.length?P.map(([a,c,k])=>"• "+nom(a)+" paga "+eur(k)+" a "+nom(c)).join("\n"):"Estamos en paz: nadie debe nada."),"Copiado: pégalo en el grupo.");
+$("link").onclick=()=>{calc();copia(location.href,"Enlace copiado: quien lo abra verá estas cuentas.")};
+todo();
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=document.getElementById("iab"),a=document.getElementById("abrir");box.hidden=false;
+ const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else{a.href="x-safari-"+url();document.getElementById("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+</script>
+</body>
+</html>

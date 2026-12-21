@@ -50,5 +50,6 @@ el alcance y los envíos de los Reels de bitcoin frente al resto, y cuéntaselo 
 | 21 | Índice de miedo y codicia: qué mide y por qué no predice (hecho: csf-60, con 13/100 el 03-12-2026) | Explicado | "El termómetro de bitcoin marca trece sobre cien. Miedo extremo." |
 | 22 | Computación cuántica y la firma de bitcoin (curva elíptica, criptografía poscuántica) (hecho: csf-69, 9.000 BTC de 2009-2010 movidos del 3 al 5-12-2026 por miedo cuántico: claves públicas a la vista en P2PK; antes csf-63, caída del 10 % por la alerta de la NSA del 02/03-12-2026) | Actualidad | "Bitcoin ha caído un diez por ciento en un día. La culpa: un aviso cuántico." |
 | 23 | Apalancamiento y liquidaciones: por qué una caída del 10 % borra una apuesta a diez por uno (hecho: csf-66, con −15 % y 3.620 M$ liquidados el 04/05-12-2026) | Haz la cuenta | "Bitcoin cae un quince por ciento en un día. Y casi medio millón de personas, liquidadas." |
+| 24 | Stefan Thomas: 7.002 BTC cobrados en 2011 por un vídeo, contraseña perdida, 8 de 10 intentos gastados (hecho: csf-128, ≈ 304 M€ a ~43.400 € el 21-12-2026; versión corta) | Historia | "Son trescientos millones. Y le quedan dos intentos." |
 
 Cuando uses un tema, márcalo como hecho con el slug. Si Pol manda feedback, ajusta el banco.

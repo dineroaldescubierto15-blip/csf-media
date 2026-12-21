@@ -1,0 +1,157 @@
+{
+ "slug": "csf-128_reel-bitcoin-dos-intentos-300m",
+ "music_seed": 128,
+ "estilo": "v3a",
+ "pasos": [
+  "El caso",
+  "8 de 10",
+  "¿Tú?"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "plan": {
+  "formato": "Bitcoin, historia/curiosidad (docs/bitcoin.md), versión corta (E4) con caso real (E5) y cierre A/B (E7)",
+  "idea": "Stefan Thomas cobró 7.002 BTC en 2011 por un vídeo, perdió la contraseña de su memoria cifrada y lleva 8 de 10 intentos: ~300 M€ bloqueados.",
+  "por_que_se_comparte": "Dilema que se discute: ¿probarías o esperarías?",
+  "palabra_clave": "Bitcoin",
+  "ganchos": [
+   "Trescientos millones de euros. Y le quedan dos intentos. (5,5,3 = 13)",
+   "Cobró siete mil bitcoins por un vídeo. Y perdió la contraseña. (4,5,2 = 11)",
+   "¿Usarías tus dos últimos intentos? (4,3,4 = 11)"
+  ],
+  "gancho": "Son trescientos millones. Y le quedan dos intentos.",
+  "ganxo_tipus": "caso",
+  "marc": "neutro",
+  "bucle": "«Dos intentos» abre «¿de qué?»: se paga en la 2-3; el dilema final vuelve a los dos intentos del principio.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "300 M€ y 2 intentos"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "7.002 BTC y contraseña perdida"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "8 de 10; se borra"
+   },
+   {
+    "escena": 4,
+    "nivel": "cierre",
+    "que": "A o B"
+   }
+  ],
+  "donde_se_aplana": "No se aplana: 4 escenas cortas.",
+  "re_ganchos": [
+   "~4 s: el vídeo",
+   "~9 s: 'Ha fallado ocho veces'",
+   "~12 s: '¿Tú qué harías?'"
+  ],
+  "recompensa": "La historia y el dilema.",
+  "cta": "Comenta A o B (sin regalo).",
+  "skills": "estilo v3-A (ventana, botones), gsap (wheel, slam, stamp, TL), logo de bitcoin para identificar, iconos Lucide.",
+  "visual": "estilo v3-A: pantalla de contraseña con 10 intentos (familia nueva)",
+  "claridad": "Una idea: sin contraseña no hay acceso, y le quedan dos.",
+  "fuentes": [
+   "The New York Times (12-01-2021) y WIRED (24-10-2023), citados por Bitcoin.com News (17-07-2026) y MEXC Learn: 7.002 BTC, 2011, 8 de 10 intentos, sin recuperación confirmada",
+   "Precio: KuCoin, 46.441,80 $ (21-12-2026, 00:00 UTC); EUR/USD ~1,07 (18-12-2026): 7.002 × 46.441,80 / 1,07 ≈ 304 M€"
+  ],
+  "experimentos": [
+   "E4",
+   "E5",
+   "E6",
+   "E7"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "Resultado: 300 M€ y 2 intentos",
+    "clave": "2 intentos",
+    "visual": "Pantalla de contraseña + 10 casillas",
+    "texto_pantalla": "300 M€ · Le quedan 2 intentos"
+   },
+   {
+    "escena": 2,
+    "idea": "Cómo llegó ahí",
+    "clave": "7.002",
+    "visual": "Ficha + logo + papel perdido",
+    "texto_pantalla": "7.002"
+   },
+   {
+    "escena": 3,
+    "idea": "Lo que se juega",
+    "clave": "8 de 10",
+    "visual": "8 de 10 + papelera",
+    "texto_pantalla": "8 de 10"
+   },
+   {
+    "escena": 4,
+    "idea": "Dilema",
+    "clave": "A o B",
+    "visual": "Encuesta",
+    "texto_pantalla": "Comenta A o B"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son trescientos millones. Y le quedan dos intentos.",
+   "texto": "Son 300 millones. Y le quedan dos intentos.",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "dur": 3.3,
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:38px\">Bitcoin · historia real</div><div data-win=\"memoria_cifrada.usb\" id=\"w1\"><div style=\"display:flex;align-items:center;justify-content:center;gap:24px\"><i data-icon=\"lucide:lock\" data-size=\"110\" class=\"g\" id=\"lk\"></i><div class=\"v3big\" style=\"font-size:170px;white-space:nowrap\">300 M€</div></div><div id=\"pw\" style=\"margin:22px auto 0;width:760px;border:3px solid #3a3a3a;border-radius:18px;padding:20px 28px;font:800 44px Inter;color:#8A8A85;letter-spacing:10px\">● ● ● ● ● ● ●</div><div id=\"d1\" style=\"display:flex;gap:12px;justify-content:center;margin-top:22px\"><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#F4C542;color:#0A0A0A\">9</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#F4C542;color:#0A0A0A\">10</div></div><div id=\"t1\" style=\"font:900 52px Inter;color:#F4C542;text-align:center;margin-top:24px\">Le quedan 2 intentos</div></div></div><div class=\"src\">7.002 BTC a ~43.400 € (21-12-2026, 01:00 h). El precio cambia cada minuto.</div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#lk\",{rotation:-20,duration:.4,ease:\"back.out(2)\"},0);tl.from(\"#d1>.dt\",{scale:.4,duration:.2,stagger:.11},0.3);tl.to(\"#pw\",{x:14,yoyo:true,repeat:5,duration:.06},1.45);tl.to(\"#t1\",{scale:1.12,yoyo:true,repeat:1,duration:.22},1.9);tl.to(\"#d1>.dt:nth-child(n+9)\",{scale:1.15,yoyo:true,repeat:1,duration:.25},2.4);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "En dos mil once, cobró siete mil bitcoins por un vídeo. Y perdió la contraseña.",
+   "texto": "En 2011, cobró 7.000 bitcoins por un vídeo. Y perdió la contraseña.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:30px\"><div data-win=\"Stefan Thomas · programador\"><div class=\"v3row\" data-in=\"0\" data-a=\"left\"><span><i data-icon=\"lucide:video\" data-size=\"46\" class=\"g\" ></i> Un vídeo: «¿Qué es bitcoin?»</span><b>2011</b></div><div style=\"display:flex;align-items:center;justify-content:center;gap:22px;margin:26px 0 8px\"><i data-icon=\"si:bitcoin\" data-size=\"120\" class=\"g\" data-in=\"0.8\" data-a=\"pop\"></i><div class=\"v3big\" style=\"font-size:150px;white-space:nowrap\" data-in=\"1.3\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"7002\" data-suf=\"\"></div></div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center\" data-in=\"2.2\" data-a=\"fade\">bitcoins · entonces, unos miles de dólares</div></div><div class=\"v3c\" data-in=\"3.4\" data-a=\"slam\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:28px 40px\"><i data-icon=\"lucide:sticky-note\" data-size=\"86\" class=\"g\" ></i><div style=\"font:800 46px Inter;color:#F5F5F2\">El papel con la<br>contraseña, <span style=\"color:#F4C542\">perdido</span></div></div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Ha fallado ocho veces. Si falla diez, se borra todo.",
+   "texto": "Ha fallado 8 veces. Si falla 10, se borra todo.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:28px;margin-top:30px\"><div data-win=\"intentos\"><div class=\"v3big\" style=\"font-size:210px;text-align:center;white-space:nowrap\" id=\"k3\">8 de 10</div><div id=\"d3\" style=\"display:flex;gap:12px;justify-content:center;margin-top:22px\"><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#262624;color:#8A8A85\">✕</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#F4C542;color:#0A0A0A\">9</div><div class=\"dt\" style=\"width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:900 40px Inter;background:#F4C542;color:#0A0A0A\">10</div></div></div><div class=\"v3c\" data-in=\"1.7\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:28px 40px\"><i data-icon=\"lucide:trash-2\" data-size=\"86\" class=\"g\" ></i><div style=\"font:800 50px Inter;color:#F5F5F2\">Al décimo fallo,<br><span style=\"color:#F4C542\">se borra la clave</span></div></div><div class=\"v3chip w\" data-in=\"2.7\" data-a=\"up\">Aquí no hay «he olvidado mi contraseña»</div></div><script>{const tl=TL(2);tl.from(\"#d3>.dt\",{scale:.3,duration:.2,stagger:.1,ease:\"back.out(2)\"},0.1);tl.to(\"#d3>.dt:nth-child(n+9)\",{scale:1.18,yoyo:true,repeat:3,duration:.2},1.8);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Tú qué harías? A, probar. B, esperar. Comenta A o B.",
+   "texto": "¿Tú qué harías? A, probar. B, esperar. Comenta A o B.",
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px;margin-top:-40px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:92px;text-align:center\">¿Tú qué harías?</div><div data-win=\"encuesta\"><div class=\"v3btn y\" data-in=\"0\" data-a=\"left\" style=\"font-size:54px;margin-bottom:18px\" id=\"ba\">A · Probar ya</div><div class=\"v3btn n\" data-in=\"0.2\" data-a=\"right\" style=\"font-size:54px\" id=\"bb\">B · Esperar a que lo abran</div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">Comenta A o B</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Fuentes: The New York Times (2021), WIRED (2023). Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(3);tl.to(\"#ba\",{scale:1.06,yoyo:true,repeat:1,duration:.2},1.1);tl.to(\"#bb\",{scale:1.06,yoyo:true,repeat:1,duration:.2},1.9);}</script>",
+   "trans": "cut"
+  }
+ ]
+}
