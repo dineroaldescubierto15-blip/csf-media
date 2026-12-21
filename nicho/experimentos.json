@@ -141,15 +141,15 @@
    "id": "E10",
    "nom": "Un carrusel a la setmana",
    "hipotesi": "Amb el compte més gran, els carrusels poden tornar a tenir abast (abans 0 visualitzacions amb el compte nou).",
-   "canvi": "1 carrusel per setmana durant 4 setmanes (1080×1350, 6-9 slides), a més dels Reels.",
+   "canvi": "1 carrusel per setmana (dimecres) durant 4 setmanes (1080×1350, 6-9 slides), a més dels Reels. Al data store, media=carousel i prioridad=2: l'escenari de Make ja el publica a la franja següent sense canvis (filtre de prioritat 2).",
    "campo": "media",
    "valores": [
     "carousel"
    ],
    "metrica": "reach",
    "metrica_nom": "Abast",
-   "inicio": "pendent (cal activar la publicació de carrusels a Make)",
-   "estado": "preparant",
+   "inicio": "2026-12-23",
+   "estado": "en prova",
    "evidencia": "Decisió de Pol (21-12-2026)."
   }
  ]
