@@ -72,3 +72,11 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "TikTok: comentarios contestados"
           for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+      # Encadenar (21-12-2026): el cron de GitHub se saltaba horas (08:43-17:48 sin pasadas y comentarios de LUNES sin
+      # respuesta). Al acabar, la pasada lanza la siguiente; la concurrencia evita que se solapen con el cron.
+      - name: Lanzar la siguiente pasada
+        if: always() && github.event.inputs.probar != 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/responder-comentarios.yml/dispatches" -f ref=main -f 'inputs[probar]=no' || echo "no se pudo encadenar: queda el cron"
