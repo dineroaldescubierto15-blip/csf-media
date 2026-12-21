@@ -1,0 +1,186 @@
+{
+ "slug": "csf-129_reel-loteria-vs-fondo-indexado",
+ "music_seed": 129,
+ "estilo": "v3a",
+ "pasos": [
+  "La lotería",
+  "El fondo",
+  "¿Quién gana?"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "voice": "csf",
+ "plan": {
+  "formato": "Serie «¿A o B?» (docs/series.md), actualidad (sorteo del 22-12-2026)",
+  "idea": "Lotería de Navidad vs fondo indexado durante 30 años con 4 décimos al año (≈ gasto medio previsto de 76,49 €): se gastan 2.400 €, lo normal es recuperar 860 €; el fondo al 6 % daría 6.704 €; la lotería gana solo en 1 de cada 76 simulaciones.",
+  "por_que_se_comparte": "Toca a casi todo el mundo el día del sorteo, abre debate (comentarios) y da una cifra propia que no está en otros medios.",
+  "palabra_clave": "Lotería de Navidad",
+  "ganxo_tipus": "primera_persona",
+  "marc": "ganancia",
+  "experimentos": [
+   "E9",
+   "E7"
+  ],
+  "ganchos": [
+   "Lotería o fondo indexado. He hecho los números. (4,4,5 = 13)",
+   "Lotería o fondo indexado: solo uno de cada setenta y seis gana con la lotería. (4,5,4 = 13)",
+   "Dos mil cuatrocientos en décimos. ¿Cuánto vuelve? (4,4,4 = 12)"
+  ],
+  "gancho": "Lotería o fondo indexado. He hecho los números.",
+  "bucle": "La escena 1 pregunta «¿quién acaba con más?» y se paga en la 5 (1 de cada 76).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "2.400 € vs 80 €/año"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "20 € → 13 €"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "−1.540 € (punch)"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "6.704 € en el fondo"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "1 de cada 76 (slam)"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "ilusión vs tiempo"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "Comenta LOTERÍA o FONDO"
+   }
+  ],
+  "donde_se_aplana": "Escena 6 (frase): dos tarjetas que entran al ritmo de la voz.",
+  "re_ganchos": [
+   "~6 s: «de media, trece»",
+   "~7 s: «recuperar ochocientos sesenta»",
+   "~12 s: «seis mil setecientos»",
+   "~18 s: «una de cada setenta y seis»"
+  ],
+  "recompensa": "Saber cuánto cuesta de verdad la tradición del décimo y una cifra propia para el debate.",
+  "regalo": "sin regalo (Pol no lo ha pedido; cierre A/B)",
+  "visual": "interfaz v3-A: décimo, barras, gráfico de línea, rejilla de 76 cuadros",
+  "skills": [
+   "chart-animation",
+   "animated-infographic"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "planteamiento",
+    "clave": "LOTERÍA",
+    "visual": "dos tarjetas que flotan",
+    "pantalla": "LOTERÍA vs FONDO"
+   },
+   {
+    "escena": 2,
+    "idea": "valor esperado",
+    "clave": "13 €",
+    "visual": "ventana décimo con filas y contador",
+    "pantalla": "13 €"
+   },
+   {
+    "escena": 3,
+    "idea": "30 años de lotería",
+    "clave": "860 €",
+    "visual": "dos barras",
+    "pantalla": "−1.540 €"
+   },
+   {
+    "escena": 4,
+    "idea": "el fondo",
+    "clave": "6.704 €",
+    "visual": "gráfico de línea",
+    "pantalla": "6.704 €"
+   },
+   {
+    "escena": 5,
+    "idea": "probabilidad",
+    "clave": "1 de cada 76",
+    "visual": "rejilla de 76 con uno dorado",
+    "pantalla": "1 de cada 76"
+   },
+   {
+    "escena": 6,
+    "idea": "remate",
+    "clave": "tiempo",
+    "visual": "dos tarjetas con icono",
+    "pantalla": "ilusión · tiempo"
+   },
+   {
+    "escena": 7,
+    "idea": "CTA A/B",
+    "clave": "COMENTA",
+    "visual": "interruptor",
+    "pantalla": "COMENTA"
+   }
+  ],
+  "fuentes": [
+   "SELAE, Dossier Navidad 2026 (70 % a premios, tabla de premios)",
+   "Estimación SELAE de gasto medio 2026: 76,49 € (RTVC, 10-12-2026)",
+   "Retención del 20 % por encima de 40.000 € (Agencia Tributaria)",
+   "Cálculo propio: 400.000 simulaciones (Python)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Lotería o fondo indexado. He hecho los números.",
+   "texto": "Lotería o fondo indexado. He hecho los números.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:10px\"><div class=\"v3chip\" style=\"font-size:34px\">¿A O B? · 30 AÑOS</div><div style=\"font:900 78px Inter;color:#0A0A0A;text-align:center;line-height:1.02\">LOTERÍA<br><span style=\"color:#B8860B\">vs FONDO</span></div><div style=\"display:flex;gap:26px;justify-content:center\"><div class=\"v3c\" id=\"ca\" style=\"width:400px;text-align:center;padding:30px 20px\"><i data-icon=\"lucide:ticket\" data-size=\"90\" class=\"g\"></i><div class=\"v3big\" style=\"font-size:92px\">2.400 €</div><div style=\"font:700 30px Inter;color:#C9C9C4\">en décimos</div></div><div class=\"v3c\" id=\"cb\" style=\"width:400px;text-align:center;padding:30px 20px\"><i data-icon=\"lucide:trending-up\" data-size=\"90\" class=\"g\"></i><div class=\"v3big\" style=\"font-size:92px\">80 €</div><div style=\"font:700 30px Inter;color:#C9C9C4\">al año en un fondo</div></div></div><div class=\"dark\" style=\"font-size:60px\">¿Quién acaba con más?</div></div><script>{const tl=TL(0);tl.fromTo('#ca',{y:0,rotation:-2},{y:-14,rotation:2,duration:.45,yoyo:true,repeat:7,ease:'sine.inOut'},0);tl.fromTo('#cb',{y:-14},{y:0,duration:.45,yoyo:true,repeat:7,ease:'sine.inOut'},0);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Cuatro décimos al año, durante treinta años. Cada décimo cuesta veinte euros, y de media te devuelve trece.",
+   "texto": "4 décimos al año, durante 30 años. Cada décimo cuesta 20 euros, y de media te devuelve 13.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:16px;margin-top:60px\"><div data-win=\"décimo · Navidad 2026\"><div class=\"v3row\"><span><i data-icon=\"lucide:ticket\" data-size=\"40\" class=\"g\"></i> Cada año</span><b>4 décimos · 30 años</b></div><div class=\"v3row\" data-in=\"1.8\" data-a=\"left\"><span>Precio del décimo</span><b>20 €</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\"><span>Se reparte en premios</span><b>70 %</b></div><div class=\"v3row\" data-in=\"3.4\" data-a=\"left\"><span>Retención de Hacienda</span><b>−0,91 €</b></div><div class=\"v3big\" style=\"font-size:130px;text-align:center\" data-in=\"4.3\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"13\" data-suf=\" €\"></div><div data-in=\"4.4\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center\">vuelve de media por décimo (13,09 €)</div></div><div data-in=\"5.4\" data-a=\"up\" style=\"font:800 40px Inter;color:#0A0A0A;text-align:center\">Cada décimo: <span style=\"color:#B8860B\">−7 €</span> de media</div><div class=\"src\" style=\"font:600 24px Inter;color:#6F6F6B;text-align:center\">Fuente: SELAE, dossier Navidad 2026 (70 % a premios). Cálculo propio con la tabla de premios y el IRPF.</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "En treinta años gastas dos mil cuatrocientos. Lo más normal es recuperar ochocientos sesenta.",
+   "texto": "En 30 años gastas 2.400. Lo más normal es recuperar 860.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">EN 30 AÑOS</div><div data-win=\"30 años de décimos\"><div class=\"v3row\"><span>Gastado</span><b>2.400 €</b></div><div class=\"v3bar\"><i id=\"b1\" style=\"width:100%\"></i></div><div class=\"v3row\" data-in=\"1.6\" data-a=\"left\"><span>Recuperado (lo más normal)</span><b style=\"color:#F4C542\">860 €</b></div><div class=\"v3bar\" data-in=\"1.6\" data-a=\"fade\"><i id=\"b2\" style=\"width:36%\"></i></div><div class=\"v3big\" style=\"font-size:120px;text-align:center\" data-in=\"2.8\" data-a=\"punch\" data-sfx=\"boom\">−1.540 €</div></div><div data-in=\"4.0\" data-a=\"up\" style=\"font:800 40px Inter;color:#0A0A0A;text-align:center\">Se pierde el <span style=\"color:#B8860B\">64 %</span></div><div class=\"src\" style=\"font:600 24px Inter;color:#6F6F6B;text-align:center\">Simulación de 400.000 jugadores: 4 décimos al año (gasto medio previsto en 2026: 76,49 €, SELAE).</div></div><script>{const tl=TL(2);tl.from('#b1',{width:'0%',duration:1.2},0.2);tl.from('#b2',{width:'0%',duration:1},1.7);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Y si esos ochenta euros al año van a un fondo indexado? Con un seis por ciento anual, son seis mil setecientos.",
+   "texto": "¿Y si esos 80 euros al año van a un fondo indexado? Con un 6 % anual, son 6.700.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:12px;margin-top:40px\"><div data-win=\"fondo indexado · 80 €/año\"><div data-chart='{\"type\": \"line\", \"data\": [85, 478, 1118, 1974, 3119, 4653, 6704], \"labels\": [\"1\", \"5\", \"10\", \"15\", \"20\", \"25\", \"30\"], \"unit\": \" \\u20ac\", \"in\": 0.6, \"d\": 2.6, \"h\": 260, \"sfx\": \"riser\"}'></div><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\"><span>Aportas cada año</span><b>80 € · 30 años</b></div><div class=\"v3chip\" data-in=\"2.4\" data-a=\"stamp\" style=\"font-size:36px;margin:8px auto\">6 % ANUAL · SUPUESTO</div><div class=\"v3big\" style=\"font-size:150px;text-align:center\" data-in=\"3.9\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"6704\" data-suf=\" €\"></div><div data-in=\"5.2\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center\">≈ 6.700 € tras 30 años</div></div><div class=\"src\" style=\"font:600 24px Inter;color:#6F6F6B;text-align:center\">Supuesto: 6 % anual, por debajo del histórico del MSCI World. Rentabilidades pasadas no garantizan las futuras.</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "He simulado vidas enteras: cuatrocientas mil. La lotería gana al fondo en una de cada setenta y seis.",
+   "texto": "He simulado vidas enteras: 400.000. La lotería gana al fondo en 1 de cada 76.",
+   "html": "<style>.gr76{display:grid;grid-template-columns:repeat(13,46px);gap:8px;justify-content:center}.gr76 .sq{width:46px;height:46px;border-radius:12px;background:#2A2A28}.gr76 .g1{background:#F4C542}</style><div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:24px\"><div data-win=\"400.000 vidas simuladas\"><div class=\"v3chip\" data-in=\"1.0\" data-a=\"stamp\" style=\"font-size:36px;margin:0 auto 14px;display:table\">400.000 VIDAS</div><div class=\"gr76\" id=\"gr\"><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq g1\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i><i class=\"sq\"></i></div><div data-in=\"2.2\" data-a=\"fade\" style=\"font:700 28px Inter;color:#C9C9C4;text-align:center;margin-top:10px\">cada cuadro, 1 de cada 76 vidas</div><div class=\"v3big\" style=\"font-size:110px;text-align:center\" data-in=\"3.4\" data-a=\"slam\" data-sfx=\"boom\">1 de cada 76</div><div data-in=\"3.6\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center\">acaba con más dinero que el fondo</div><div data-in=\"5.0\" data-a=\"up\" style=\"font:800 36px Inter;color:#F5F5F2;text-align:center;margin-top:8px\">Las otras 75: <span style=\"color:#F4C542\">gana el fondo</span></div></div><div class=\"src\" style=\"font:600 24px Inter;color:#6F6F6B;text-align:center\">Simulación propia: 4 décimos al año durante 30 años vs 80 €/año al 6 %.</div></div><script>{const tl=TL(4);tl.from('#gr .sq',{scale:0,duration:.25,stagger:.02},0.2);tl.to('#gr .g1',{scale:1.25,duration:.3,yoyo:true,repeat:3},3.0);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La lotería compra ilusión. El fondo compra tiempo.",
+   "texto": "La lotería compra ilusión. El fondo compra tiempo.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3chip\" data-in=\"0.8\" data-a=\"stamp\" style=\"font-size:40px\">ILUSIÓN vs TIEMPO</div><div class=\"v3c\" style=\"display:flex;align-items:center;gap:26px;padding:34px 44px\"><i data-icon=\"lucide:sparkles\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 60px Inter;color:#F5F5F2\">Lotería: ilusión</div></div><div class=\"v3c\" data-in=\"1.3\" data-a=\"up\" style=\"display:flex;align-items:center;gap:26px;padding:34px 44px\"><i data-icon=\"lucide:hourglass\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 60px Inter;color:#F5F5F2\">Fondo: <span style=\"color:#F4C542\">tiempo</span></div></div><div data-in=\"2.2\" data-a=\"up\" style=\"font:800 40px Inter;color:#0A0A0A;text-align:center\">Y el tiempo <span style=\"color:#B8860B\">suma</span></div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Tú qué eliges? Comenta lotería o fondo.",
+   "texto": "¿Tú qué eliges? Comenta LOTERÍA o FONDO.",
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-160px\"><div class=\"dark\" style=\"font-size:66px\">¿Tú qué eliges?</div><div class=\"tg\"><span class=\"on\">LOTERÍA</span><span>FONDO</span></div><div class=\"v3chip\" data-in=\"0.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">COMENTA «LOTERÍA» O «FONDO»</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div><script>{const tl=TL(6);tl.call(()=>{const s=document.querySelectorAll('.tg span');s[0].classList.remove('on');s[1].classList.add('on');},null,1.2);}</script>",
+   "trans": "cut"
+  }
+ ]
+}
