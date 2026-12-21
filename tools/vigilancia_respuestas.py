@@ -27,6 +27,7 @@ def gh(path):
     return json.load(urllib.request.urlopen(req, timeout=20))
 
 def hueco():
+    print("Telegram configurado:", "sí" if os.environ.get("CSF_TG_TOKEN") and os.environ.get("CSF_TG_CHAT") else "NO (faltan los secretos)")
     repo, yo = os.environ["GITHUB_REPOSITORY"], int(os.environ.get("GITHUB_RUN_ID", "0"))
     runs = gh(f"repos/{repo}/actions/workflows/responder-comentarios.yml/runs?per_page=10&status=completed")["workflow_runs"]
     previas = [r for r in runs if r["id"] != yo and (r.get("conclusion") != "cancelled")]
