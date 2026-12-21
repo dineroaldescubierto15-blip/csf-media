@@ -9,8 +9,10 @@ Lo esencial está resumido abajo; si dudas, léelo.
 
 ## Marca en 20 líneas
 - Promesa: "Finanzas explicadas de forma clara, directa y sin humo". Educación, no riqueza rápida.
-- Público: 18-30 años, España, español de España, tratamiento de **tú**. La marca no habla en primera persona.
+- Público: 18-30 años, España, español de España, tratamiento de **tú**. La marca no habla en primera persona, salvo en la **prueba E9** (21-12-2026, decisión de Pol; `docs/ganchos.md` §0b).
 - Tono: directo, racional, sobrio, cercano, crítico con mitos, práctico. Amigo informado, nunca gurú.
+- **E9 en prueba (21-12-2026, Pol)**: ganchos en primera persona (solo afirmaciones verdaderas: «He hecho los números…», «me habría costado…»; nunca
+  experiencias inventadas), «Nadie te cuenta…» (seguido de un hecho verificable) y fechas límite reales («antes del 31 de diciembre»). Reglas en `docs/ganchos.md` §0b.
 - Prohibido: FOMO, urgencia inventada, "secretos", "los bancos no quieren que sepas", prometer rentabilidades,
   ocultar riesgos, opiniones como hechos, afirmaciones absolutas, recomendaciones personalizadas.
 - Pilares (alternarlos, no repetir concepto+ángulo seguidos): Ahorro y hábitos · Inversión · Vivienda ·
@@ -253,7 +255,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
      nuevo (E6, E7…) con un `canvi` concreto y medible (máximo 6 abiertos a la vez). Lo `adoptat` se aplica a TODOS los
      Reels desde el día siguiente y se escribe como regla en este archivo y en `docs/viralidad.md`.
    - Banco de ideas (`nicho/ideas.json`): cada día, al menos 1 Reel sale de una idea `pendent` que encaje con el pilar del
-     día (datos verificados hoy, adaptada a la marca: nunca en primera persona). Pon `estado`="en cua" y `reel`=slug;
+     día (datos verificados hoy, adaptada a la marca; primera persona solo dentro de E9). Pon `estado`="en cua" y `reel`=slug;
      al publicarse, "publicat".
 2c. Estadísticas: si existe `stats/estadisticas.tar.enc` (workflow `stats-reels.yml`), descífralo FUERA del repo con la
    clave del registro `config-stats` (`docs/estadisticas.md`), lee `resum.md` y ajusta

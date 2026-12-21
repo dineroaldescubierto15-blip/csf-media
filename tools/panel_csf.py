@@ -113,7 +113,7 @@ def main(reels_f, hist_f, cola_f, out):
             "skip_rate": r.get("reels_skip_rate"), "visitas_perfil": r.get("profile_visits"), "follows": r.get("follows"),
             "views_por_cuenta": round(r["views"] / reach, 2) if reach and r.get("views") else None,
             "likes_1000": per("likes"), "comments_1000": per("comments"), "shares_1000": per("shares"),
-            "saved_1000": per("saved"), "interacc_pct": round(100 * (r.get("total_interactions") or 0) / reach, 1) if reach else None,
+            "saved_1000": per("saved"), "follows_1000": per("follows"), "interacc_pct": round(100 * (r.get("total_interactions") or 0) / reach, 1) if reach else None,
             "views_24h": a_las(24), "views_72h": a_las(72),
             "palabra": cfg.get("palabra"), "regalo": cfg.get("regalo") or (f"Plantilla del {cfg['reto']}" if cfg.get("reto") else None),
             "gancho": info.get("gancho"), "escenas": info.get("escenas"), "palabras": info.get("palabras"),

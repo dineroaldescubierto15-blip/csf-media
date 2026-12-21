@@ -121,6 +121,36 @@
    "inicio": "2026-12-20",
    "estado": "en prova",
    "evidencia": "Nínxol (C10): «1990 vs 2026: preus del McDonald’s» i la cultura pop fan sortir els diners."
+  },
+  {
+   "id": "E9",
+   "nom": "Ganxos en primera persona, «Nadie te cuenta» i data límit",
+   "hipotesi": "Els ganxos de confessió, «ningú no t'ho explica» i data límit real retenen més (fórmules d'un paquet de skills d'Instagram, 26 fórmules).",
+   "canvi": "1 de cada 4 Reels que no siguin repte obre amb una d'aquestes fórmules, sempre amb afirmacions verdaderes (docs/ganchos.md §0b).",
+   "campo": "experimentos",
+   "valores": [
+    "E9"
+   ],
+   "metrica": "pct_visto",
+   "metrica_nom": "% vist",
+   "inicio": "2026-12-22",
+   "estado": "en prova",
+   "evidencia": "Decisió de Pol (21-12-2026): provar-ho com a mínim. Excepció al límit de 6 experiments oberts."
+  },
+  {
+   "id": "E10",
+   "nom": "Un carrusel a la setmana",
+   "hipotesi": "Amb el compte més gran, els carrusels poden tornar a tenir abast (abans 0 visualitzacions amb el compte nou).",
+   "canvi": "1 carrusel per setmana durant 4 setmanes (1080×1350, 6-9 slides), a més dels Reels.",
+   "campo": "media",
+   "valores": [
+    "carousel"
+   ],
+   "metrica": "reach",
+   "metrica_nom": "Abast",
+   "inicio": "pendent (cal activar la publicació de carrusels a Make)",
+   "estado": "preparant",
+   "evidencia": "Decisió de Pol (21-12-2026)."
   }
  ]
 }

@@ -20,6 +20,33 @@ salto, 1.972 vídeos del nicho, datos de plataforma y estudios académicos. Lo e
   orientación, no como hechos. Lo de ≤ 18 sílabas no se relaciona con el salto en nuestros datos (n=59): se queda como
   regla de claridad.
 
+## 0b. Fórmulas nuevas (21-12-2026, Pol; de un repositorio de skills de Instagram revisado, MIT)
+**Prueba E9 (decisión de Pol: «ho hauríem de provar com a mínim»)**, 1 de cada 4 Reels que no sean reto, alternando con control:
+- **Primera persona verdadera**: «He hecho los números de…», «Este error me habría costado 3.200 €». La marca puede hablar
+  de lo que ha calculado o comprobado ella misma. **Nunca** inventar una experiencia personal («perdí 18.000 €», «mi
+  sueldo»): la voz es sintética y sería un testimonio falso (engaña al público y lo prohíbe la publicidad). Un caso de
+  otra persona, en tercera persona y con fuente (E5).
+- **«Nadie te cuenta…»**: solo si va seguido de un hecho verificable con fuente en pantalla. Sigue prohibido el tono de
+  conspiración («los bancos no quieren que sepas»).
+- **Fecha límite real**: «Hasta el 31 de diciembre puedes…» con la fecha oficial citada. La urgencia inventada sigue prohibida.
+En el spec: `plan.experimentos` con "E9" y `plan.ganxo_tipus` = "primera_persona" | "nadie_te_cuenta" | "fecha_limite".
+
+**Fórmulas que encajan sin prueba** (añádelas al test de 3 ganchos): «El sustituto» (esto sustituye a X por Y €),
+«Permiso» (no necesitas X para…), «Antes/después en pantalla» (se enseña el cambio y luego se explica), «Lista con
+favorito» (5 cosas…, la n.º 3 es la que nadie usa; serie Top 5).
+
+**Texto en pantalla ≠ voz**: el texto de pantalla se escribe aparte, ≤ 6 palabras, más seco que la frase dicha.
+
+**Responder con un Reel**: si una pregunta se repite en nuestros comentarios, el Reel responde a ese comentario (Pol
+elige «Responder con un Reel» al publicar; en el spec `plan.responde_a` con el texto del comentario). Es un gancho ya
+escrito con demanda demostrada.
+
+**Radar (lunes)**: al leer los vídeos que más se salen del nicho, clasifica su gancho con estas fórmulas (Confesión de
+coste, Orden negativa, Nadie te cuenta, Sustituto, Colapso de tiempo, Recibos, Mal/bien, Filtración, Roba esto, Si te
+pasa X, Lista con favorito, Objeción, Antes/después, Llamada a un grupo, Fracasos, Pregunta literal, A vs B, Demo en
+frío, Fecha límite, Permiso, Empezar a media frase, Refrán invertido, Estadística, Revelación, Resultado ajeno,
+Superlativo) y anota en `nicho/conclusiones.json` cuáles dominan en español.
+
 ## 1. Reglas del gancho (por orden de evidencia)
 1. **Retos: «CIFRA €. Solo + acción cotidiana.» en el fotograma 0**, cifra en ganancia y el objeto de la regla a la
    vista («Solo mirando el calendario» es la mejor variante). Propia + nicho (series/retos ×1,3-1,4).
@@ -78,7 +105,8 @@ salto, 1.972 vídeos del nicho, datos de plataforma y estudios académicos. Lo e
 
 ## 5. Caption
 - La primera línea es un **segundo gancho de 5-12 palabras** con la palabra clave que se busca: una afirmación concreta o
-  una pregunta, nunca un resumen ni «hoy hablamos de…». Instagram solo enseña 2-3 líneas.
+  una pregunta, nunca un resumen ni «hoy hablamos de…». Instagram solo enseña **los primeros ~125 caracteres** antes de
+  «más»: el gancho y la palabra clave caben ahí (compruébalo con `len()`).
 - El caption **añade** lo que no cabía en el vídeo (matiz, fuente, ejemplo); no repite el texto de la pantalla.
 
 ## 6. De dónde sacar ganchos
