@@ -29,12 +29,21 @@ jobs:
     timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
+      - name: Vigilancia (hueco desde la pasada anterior)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CSF_TG_TOKEN: ${{ secrets.CSF_TG_TOKEN }}
+          CSF_TG_CHAT: ${{ secrets.CSF_TG_CHAT }}
+        run: python3 tools/vigilancia_respuestas.py hueco
       - name: Responder
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          CSF_TG_TOKEN: ${{ secrets.CSF_TG_TOKEN }}
+          CSF_TG_CHAT: ${{ secrets.CSF_TG_CHAT }}
         run: |
           if [ -z "$IG_TOKEN" ]; then echo "Falta el secreto IG_TOKEN"; exit 0; fi
           python3 -m pip install -q requests 2>/dev/null || true
@@ -44,9 +53,12 @@ jobs:
             exit 0
           fi
           # 18 pasadas, una cada 3 minutos (~54 min; 13-12-2026: con 27 min quedaban huecos de 1 h por los retrasos del cron). Un fallo en una pasada no corta las siguientes.
+          nerr=0
           for i in $(seq 1 18); do
             echo "== Pasada $i ($(date -u +%H:%M) UTC)"
-            python3 tools/responder_comentarios.py || echo "pasada $i con errores"
+            python3 tools/responder_comentarios.py > pasada.log 2>&1 && rc=0 || rc=$?
+            cat pasada.log
+            if [ "$rc" -ne 0 ] || grep -q "^ERROR:" pasada.log; then nerr=$((nerr+1)); echo "pasada $i con errores"; fi
             # TikTok (14-12-2026): respuesta pública que manda a Instagram, cada 3 pasadas (~9 min)
             if [ -n "$ZERNIO_API_KEY" ] && [ $((i % 3)) -eq 1 ]; then
               git fetch -q origin main && git checkout origin/main -- tiktok/publicados.json respuestas/claves.json 2>/dev/null || true
@@ -62,6 +74,7 @@ jobs:
             fi
             if [ "$i" -lt 18 ]; then sleep 180; fi
           done
+          python3 tools/vigilancia_respuestas.py errores "$nerr" || true
       - name: Guardar los comentarios de TikTok contestados
         if: always()
         run: |
@@ -79,4 +92,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -X POST "repos/${{ github.repository }}/actions/workflows/responder-comentarios.yml/dispatches" -f ref=main -f 'inputs[probar]=no' || echo "no se pudo encadenar: queda el cron"
+          # Si esta pasada duró menos de 10 min (algo falló al empezar), espera 5 min para no entrar en bucle rápido.
+          ini=$(date -u -d "$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .run_started_at)" +%s 2>/dev/null || echo 0)
+          if [ $(( $(date -u +%s) - ini )) -lt 600 ]; then sleep 300; fi
+          for i in 1 2 3 4 5; do
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/responder-comentarios.yml/dispatches" -f ref=main -f 'inputs[probar]=no' && exit 0
+            sleep 30
+          done
+          echo "no se pudo encadenar: queda el cron"
