@@ -133,16 +133,64 @@ def contiene(texto, palabra):
 def imagen(cfg):
     return RAW + re.sub(r"\.pdf$", ".png", cfg["recurso"])
 
-def mensaje_web(cfg):
+# Mensaje persuasivo de los retos (opción A, aprobada por Pol el 21-12-2026: «pot ser persuasiu amb tècniques de
+# màrqueting… el que no vull és mentir»). Todo lo que dice es verdad: la cifra del Reel, el reto que lo completa, la
+# fecha de inicio y la urgencia solo mientras sea cierta (antes de empezar el reto / mientras dure la serie diaria).
+COMPLETA = {  # reto que completa a otro (cifras de los Reels)
+    "LUNES": ("el reto del finde", "5.738 €", "el calendario entero"),
+    "FINDE": ("el reto de lunes a viernes", "5.738 €", "el calendario entero"),
+}
+INICIO = {"LUNES": ("2027-01-04", "el lunes 4 de enero"), "EDAD": ("2027-01-04", "el lunes 4 de enero"),
+          "FINDE": ("2027-01-02", "el sábado 2 de enero"), "ZAPATO": ("2027-01-03", "el domingo 3 de enero")}
+SERIE_HASTA = datetime.date(2027, 1, 4)  # «un reto nuevo cada día hasta enero» (CLAUDE.md)
+
+def _total(cfg):
+    if cfg.get("total"):
+        return cfg["total"]
+    m = re.search(r"-(\d{3,5})$", cfg.get("_slug", ""))
+    return f"{int(m.group(1)):,} €".replace(",", ".") if m else None
+
+def cierre_reto(cfg, hoy=None):
+    hoy = hoy or datetime.date.today()
+    pal = cfg.get("palabra", "").upper()
+    tot = _total(cfg)
+    out = []
+    if tot:
+        lin = f"Con este reto puedes llegar a {tot} en 2027."
+        if pal in COMPLETA:
+            r, t2, q = COMPLETA[pal]
+            lin += f" Pero hay otro que lo completa: {r}. Juntos, {t2}, {q}. 📅"
+        out.append(lin)
+    iso, txt = INICIO.get(pal, ("2027-01-01", "el 1 de enero"))
+    if hoy < SERIE_HASTA:
+        lin = "⏳ Hasta enero sale un reto nuevo cada día, cada uno con su plantilla gratis."
+        if hoy < datetime.date.fromisoformat(iso):
+            lin += f" Empiezas {txt}: te quedan pocos días para elegir los tuyos."
+    else:
+        lin = "⏳ Siguen saliendo retos nuevos, cada uno con su plantilla gratis."
+    out.append(lin)
+    out.append("Si no sigues @capital.sin.filtros, lo normal es que Instagram no te los enseñe. "
+               "Síguenos y los tendrás todos en tu inicio 👉")
+    out.append(f"¿Vas a por los {tot} o a la mitad? Responde aquí con tu plan 👇" if tot else
+               "¿Cuánto quieres ahorrar en 2027? Responde aquí con tu cifra 👇")
+    out.append("Contenido informativo, no es asesoramiento financiero.")
+    return "\n\n" + "\n".join(out)
+
+def saludo(user):
+    return f"¡@{user}, aquí tienes" if user else "¡Aquí tienes"
+
+def mensaje_web(cfg, user=""):
     # Las dos versiones en el MISMO mensaje (petición de Pol, 13-12-2026): solo se puede enviar uno por comentario.
     est = f"\n\n🖨️ Versión para imprimir o guardar en el móvil:\n{imagen(cfg)}" if cfg.get("recurso") else ""
     desc = cfg.get("web_desc") or "Interactiva (marca tu progreso y ve cuánto llevas; se guarda en tu móvil)"
-    return (f"¡Aquí tienes {titulo(cfg)}! 📩\n\n📱 {desc}:\n{cfg['web']}{est}" + cierre(cfg))
+    fin = cierre_reto(cfg) if cfg.get("reto") and not cfg.get("cierre") else cierre(cfg)
+    return (f"{saludo(user)} {titulo(cfg)}! 📩\n\n📱 {desc}:\n{cfg['web']}{est}" + fin)
 
-def mensaje(cfg):
+def mensaje(cfg, user=""):
     url = imagen(cfg)  # PNG: GitHub sirve los PDF como descarga y no se abren en Instagram (prueba de Pol, 09-12-2026)
     uso = cfg.get("uso") or "Imprímela y marca cada casilla al ahorrar."
-    return f"¡Aquí tienes {titulo(cfg)}! 📩\n{url}\n\n{uso}" + cierre(cfg)
+    fin = cierre_reto(cfg) if cfg.get("reto") and not cfg.get("cierre") else cierre(cfg)
+    return f"{saludo(user)} {titulo(cfg)}! 📩\n{url}\n\n{uso}" + fin
 
 def main():
     tok = os.environ.get("IG_TOKEN", "").strip()
@@ -191,7 +239,7 @@ def main():
         n = {"con_palabra": 0, "enviados": 0, "api": 0, "propios": 0, "antiguos": 0}
         after = None
         while True:
-            p = {"fields": "id,text,timestamp,from{id},replies{from{id}}", "limit": 50}
+            p = {"fields": "id,text,timestamp,username,from{id,username},replies{from{id}}", "limit": 50}
             if after: p["after"] = after
             try:
                 d = call("GET", f"{mid}/comments", p, tok)
@@ -221,15 +269,17 @@ def main():
                     continue
                 if probar:
                     continue
+                cfg_c = dict(cfg_c, _slug=claves["pruebas"][prueba] if prueba else slug)
+                user = c.get("username") or (c.get("from") or {}).get("username") or ""
                 try:
                     if cfg_c.get("web"):  # plantilla interactiva (GitHub Pages): un texto con el enlace
-                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje_web(cfg_c)}}, tok)
+                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje_web(cfg_c, user)}}, tok)
                         call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
                         total["enviados"] += 1; n["enviados"] += 1
                         continue
                     # Texto con el enlace a la plantilla. NO se intenta la imagen: la respuesta privada solo admite UN
                     # mensaje por comentario y una imagen rechazada (13-12-2026, subcode 1545121) lo gasta sin entregar nada.
-                    call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg_c)}}, tok)
+                    call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg_c, user)}}, tok)
                     call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
                     total["enviados"] += 1; n["enviados"] += 1
                 except RuntimeError as e:

@@ -57,3 +57,9 @@ Review) para `instagram_manage_messages` o usar ManyChat. Al renovar el token (c
 Con `"todos": true` en el Reel de `respuestas/claves.json`, se envía la plantilla a **cualquier** comentario de ese Reel,
 lleve la palabra o no (mejor contestar a quien no la quería que dejar a alguien sin respuesta). Activo en csf-94
 (calendario). Además, las palabras de 8 letras o más se aceptan con hasta 2 faltas ("calendatio", "calendari").
+
+## Mensaje persuasivo de los retos (21-12-2026, opción A aprobada por Pol)
+Los retos cierran el privado con `cierre_reto()` en `tools/responder_comentarios.py`: saludo con @usuario, cifra del Reel
+(número final del slug o `"total"` en claves.json), reto que lo completa (`COMPLETA`), urgencia real (serie diaria hasta
+el 4-1-2027 y fecha de inicio de `INICIO`; desaparece sola cuando deja de ser cierta), motivo para seguir la cuenta y
+pregunta. Regla de Pol: persuasivo sí, mentir nunca. Un `"cierre"` propio en claves.json lo sustituye.
