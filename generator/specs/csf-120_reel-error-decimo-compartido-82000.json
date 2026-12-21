@@ -23,11 +23,11 @@
    "E1"
   ],
   "ganchos": [
-   "Os toca el Gordo a cuatro. Hacienda ve solo a uno. (5,4,5 = 14)",
+   "No compartas un décimo sin escuchar esto. Os toca el Gordo a cuatro. (5,4,5 = 14)",
    "Compartís un décimo y lo cobra uno solo: error. (4,3,5 = 12)",
    "Ochenta y dos mil para cada uno… si lo cobráis bien. (4,4,4 = 12)"
   ],
-  "gancho": "Os toca el Gordo a cuatro. Hacienda ve solo a uno.",
+  "gancho": "No compartas un décimo sin escuchar esto. Os toca el Gordo a cuatro. Hacienda ve solo a uno.",
   "bucle": "La escena 1 abre «¿por qué solo a uno?» (se paga en la 3) y la 2 promete la plantilla (se paga en la 6). Pago mayor: el arreglo en 4 pasos.",
   "arco": [
    {
@@ -122,13 +122,14 @@
     "visual": "plantilla",
     "texto_pantalla": "COMENTA «DÉCIMO»"
    }
-  ]
+  ],
+  "revision": "21-12 Pol: arranque más clickbait. Sin «nunca» (regla de ganchos)."
  },
  "scenes": [
   {
-   "voz": "Os toca el Gordo a cuatro. Hacienda ve solo a uno.",
-   "texto": "Os toca el Gordo a cuatro. Hacienda ve solo a uno.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">ERRORES CON EL DINERO · N.º 3</div><div data-win=\"décimo.app\" id=\"w1\"><div id=\"tk\" style=\"border:3px dashed #F4C542;border-radius:22px;padding:18px 28px;margin:0 auto 18px;max-width:640px;text-align:center\"><div style=\"font:700 28px Inter;color:#8A8A85\">LOTERÍA DE NAVIDAD · 22-12</div><div style=\"font:900 64px ui-monospace,monospace;color:#F5F5F2;letter-spacing:6px\">GORDO</div></div><div class=\"v3big\" id=\"g1\" style=\"font-size:150px;text-align:center;white-space:nowrap;\">400.000 €</div><div id=\"pp\" style=\"display:flex;gap:26px;justify-content:center;margin:18px 0 8px\"><i data-icon=\"lucide:user\" data-size=\"86\" class=\"g\" id=\"p0\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:user\" data-size=\"86\" class=\"g\" id=\"p1\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:user\" data-size=\"86\" class=\"g\" id=\"p2\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:user\" data-size=\"86\" class=\"g\" id=\"p3\" style=\"color:#F4C542\"></i></div><div id=\"ha\" style=\"font:800 50px Inter;color:#F5F5F2;text-align:center\">Hacienda ve solo a uno</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#tk\",{y:-60,rotation:-4,duration:.5,ease:\"back.out(2)\"},0.05);tl.from(\"#pp i\",{y:30,stagger:.1,duration:.3},0.2);tl.to(\"#p1,#p2,#p3\",{color:\"#55554F\",duration:.3},1.5);tl.to(\"#p0\",{scale:1.3,duration:.25,yoyo:true,repeat:1},1.6);tl.to(\"#ha\",{color:\"#F4C542\",duration:.3},1.7);}</script>",
+   "voz": "No compartas un décimo sin escuchar esto. Os toca el Gordo a cuatro. Hacienda ve solo a uno.",
+   "texto": "No compartas un décimo sin escuchar esto. Os toca el Gordo a cuatro. Hacienda ve solo a uno.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:10px;margin-top:20px\"><div class=\"v3chip\" style=\"font-size:34px\">ERRORES CON EL DINERO · N.º 3</div><div id=\"hk\" style=\"font:900 66px Inter;color:#0A0A0A;text-align:center;line-height:1.05\">NO COMPARTAS UN DÉCIMO<br><span id=\"hk2\" style=\"color:#B8860B\">SIN ESCUCHAR ESTO</span></div><div data-win=\"décimo.app\" id=\"w1\"><div id=\"tk\" style=\"border:3px dashed #F4C542;border-radius:22px;padding:8px 28px;margin:0 auto 8px;max-width:640px;text-align:center\"><div style=\"font:700 28px Inter;color:#8A8A85\">LOTERÍA DE NAVIDAD · 22-12</div><div style=\"font:900 64px ui-monospace,monospace;color:#F5F5F2;letter-spacing:6px\">GORDO</div></div><div class=\"v3big\" id=\"g1\" style=\"font-size:118px;text-align:center;white-space:nowrap;\">400.000 €</div><div id=\"pp\" style=\"display:flex;gap:26px;justify-content:center;margin:8px 0 4px\"><i data-icon=\"lucide:user\" data-size=\"60\" class=\"g\" id=\"p0\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:user\" data-size=\"60\" class=\"g\" id=\"p1\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:user\" data-size=\"60\" class=\"g\" id=\"p2\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:user\" data-size=\"60\" class=\"g\" id=\"p3\" style=\"color:#F4C542\"></i></div><div id=\"ha\" style=\"font:800 44px Inter;color:#F5F5F2;text-align:center\">Hacienda ve solo a uno</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#tk\",{y:-60,rotation:-4,duration:.5,ease:\"back.out(2)\"},0.05);tl.from(\"#pp i\",{y:30,stagger:.1,duration:.3},0.2);tl.from(\"#hk\",{y:-30,duration:.35,ease:\"power2.out\"},0);tl.to(\"#hk2\",{scale:1.08,duration:.2,yoyo:true,repeat:1},1.2);tl.to(\"#p1,#p2,#p3\",{color:\"#55554F\",duration:.3},4.0);tl.to(\"#p0\",{scale:1.3,duration:.25,yoyo:true,repeat:1},4.1);tl.to(\"#ha\",{color:\"#F4C542\",duration:.3},4.4);}</script>",
    "trans": "cut",
    "sfx": [
     {
