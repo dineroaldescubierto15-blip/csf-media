@@ -513,7 +513,11 @@ def _syl(w):
 def subs_timing(scenes, voice_durs, lead):
     """Si la escena tiene "texto", los subtítulos muestran ese texto (grafía normal) en lugar de la grafía fonética de "voz". Reparte cada palabra de "voz" en el tiempo de su clip, en proporción a sus sílabas (y pausas en la puntuación)."""
     out = []
-    for sc, vd in zip(scenes, voice_durs):
+    for i, (sc, vd) in enumerate(zip(scenes, voice_durs)):
+        # Portada limpia (21-12-2026, Pol): sin subtítulos en la escena 1, que da el fotograma de 2,5 s de la portada
+        # (thumb_offset 2500); el título ya dice lo mismo. "subs": true en la escena 1 los recupera.
+        if i == 0 and not sc.get("subs"):
+            out.append([]); continue
         # "texto": lo que se lee en los subtítulos cuando la voz usa una grafía fonética (p. ej. voz "i te uve", texto "ITV")
         words = (sc.get("texto") or sc.get("voz") or "").split()
         if not words or not vd:

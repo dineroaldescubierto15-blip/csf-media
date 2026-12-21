@@ -30,3 +30,7 @@ el fondo claro. Usa `"trans": "cut"` entre escenas (parece un solo lienzo).
 - Fotograma 0 completo en la escena 1 (sin `data-in`) y portada legible a los 2,5 s.
 - Cada escena = una pieza de interfaz que enseña lo que dice la voz; una sola idea por pantalla.
 - Revisa con `--sin-voz --frames` (≤ 8 fotogramas, mosaico pequeño) antes de renderizar.
+
+## Portada sin subtítulos (21-12-2026, Pol)
+El karaoke empieza en la escena 2: en la escena 1 (portada, fotograma de 2,5 s) solo se ve el título y la tarjeta.
+La voz de la escena 1 se sigue oyendo; si la escena 1 necesita subtítulos, `"subs": true` en esa escena.

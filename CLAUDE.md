@@ -116,6 +116,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   Mientras dure, no se generan ni se publican carruseles. Portada del Reel: Make usa el fotograma de 2,5 s
   (`thumb_offset` 2500), así que la escena 1 debe mostrar el gancho **completo** a los 2,5 s (todos los `data-in` ≤ 1,8 s)
   y durar ≥ 3,2 s. Es lo que se ve en la cuadrícula del perfil y en búsquedas: el título del Reel, nunca negro.
+  **Portada limpia (21-12-2026, Pol)**: el generador no pone subtítulos karaoke en la escena 1 (la portada salía con trozos de
+  frase); el texto de la escena 1 debe bastar sin ellos. `"subs": true` en la escena 1 los recupera.
 - Carrusel (en pausa): 1080×1350, 6-9 slides. 1 Hook → 2 Contexto → 3-6 Desarrollo → 7-8 Ejemplo/contraste → Conclusión + CTA.
 - Caption: hook 1-2 líneas → desarrollo breve (no repetir slides) → matiz → CTA único (guardar/compartir/comentar)
   → 3-5 hashtags específicos → última línea fija: `Contenido informativo, no es asesoramiento financiero.`
