@@ -88,18 +88,18 @@ TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  
 
 NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.
 
-35.11 s busy, 5.0 onsets/s, loudness range 1 LU. Music (AudioSet Music 0.65). Unvalidated hints - genre: funk music (z +2.8), hip hop beat with heavy bass (z +2.7); mood (wrong for ~1 in 5 tracks in a test): confident and cool music (z +2.3). Sounds most like: a sub bass drop (z +2.1), a chat message pop (z +1.9), a busy cafe (z +1.5) [weak reading]. Other readings: bubbles underwater (water, z +1.3), a knock on a door (everyday, z +1.2). AudioSet: Speech 0.74, Music 0.65, Speech synthesizer 0.62. peak -1.1 dBFS, -14.5 LUFS, brightness 1.5 kHz, bandwidth 20.5 kHz, side/mid -28 dB. Windows that read differently: 0:10.00-0:20.00 a sub bass drop (z +1.9; AudioSet Speech 0.74); 0:25.00-0:35.00 a chat message pop (z +2.1; AudioSet Speech 0.71).
+35.11 s busy, 5.0 onsets/s, loudness range 1 LU. Music (AudioSet Music 0.64). Unvalidated hints - genre: funk music (z +2.8), hip hop beat with heavy bass (z +2.7); mood (wrong for ~1 in 5 tracks in a test): confident and cool music (z +2.3). Sounds most like: a sub bass drop (z +2.1), a chat message pop (z +1.9), a busy cafe (z +1.5) [weak reading]. Other readings: bubbles underwater (water, z +1.3), a knock on a door (everyday, z +1.2). AudioSet: Speech 0.73, Music 0.64, Speech synthesizer 0.62. peak -1.1 dBFS, -14.5 LUFS, brightness 1.5 kHz, bandwidth 20.5 kHz, side/mid -28 dB. Windows that read differently: 0:10.00-0:20.00 a sub bass drop (z +1.9; AudioSet Speech 0.73); 0:25.00-0:35.00 a chat message pop (z +2.1; AudioSet Speech 0.71).
 
 top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
    +2.1  a sub bass drop  [impacts]  cos 0.084
    +1.9  a chat message pop  [ui]  cos 0.155
-   +1.5  a busy cafe  [ambience]  cos -0.075
-   +1.4  a punchy impact hit  [impacts]  cos -0.026
+   +1.5  a busy cafe  [ambience]  cos -0.074
+   +1.4  a punchy impact hit  [impacts]  cos -0.027
    +1.4  a phone vibration buzz  [ui]  cos 0.017
-   +1.4  people talking in the background  [ambience]  cos -0.097
-   +1.3  bubbles underwater  [water]  cos 0.018
-   +1.2  a knock on a door  [everyday]  cos -0.013
-unvalidated hints (music genre / mood, instruments, voice): a voice-over narration (+3.4), a man speaking (+3.2), funk music (+2.8), a vocal chop (+2.7), hip hop beat with heavy bass (+2.7)
+   +1.4  people talking in the background  [ambience]  cos -0.096
+   +1.3  bubbles underwater  [water]  cos 0.017
+   +1.2  a knock on a door  [everyday]  cos -0.014
+unvalidated hints (music genre / mood, instruments, voice): a voice-over narration (+3.4), a man speaking (+3.2), funk music (+2.8), hip hop beat with heavy bass (+2.7), a vocal chop (+2.7)
 best per category: transitions: cloth whipping through the air (+0.5); impacts: a sub bass drop (+2.1); ui: a chat message pop (+1.9); keyboard: an enter key press (+0.3); foley: footsteps on wood (+1.2); water: bubbles underwater (+1.3); nature: an apple falling on grass (+1.0); chimes: a glass ting (+0.0); ambience: a busy cafe (+1.5); everyday: a knock on a door (+1.2); music_genre: funk music (+2.8); music_mood: confident and cool music (+2.3); instruments: a vocal chop (+2.7); voice: a voice-over narration (+3.4); quality: a boomy sound (+1.7); production: a low bitrate mp3 with artifacts (+2.0)
-audioset: Speech 0.74, Music 0.65, Speech synthesizer 0.62, Synthesizer 0.11
+audioset: Speech 0.73, Music 0.64, Speech synthesizer 0.62, Synthesizer 0.11
 measurements: duration 35.115, peak_dbfs -1.1, true_peak_dbtp -1.1, rms_dbfs -17.4, lufs -14.5, lra_lu 1.2, attack_ms 74.0, decay_ms 1802.0, brightness_hz 1496, bandwidth_hz 20480, noise_floor_dbfs -25.3, flatness 0.0003, harmonic_ratio 0.392, onset_count 174, onsets_per_s 4.96, width side/mid -28 dB, digital_silence_frac 0.0004
