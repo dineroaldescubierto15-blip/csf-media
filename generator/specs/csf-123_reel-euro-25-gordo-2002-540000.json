@@ -17,7 +17,7 @@
   "por_que_se_comparte": "Contraste con cifras redondas, nostalgia de 2002 y un giro final que nadie espera (el décimo, más barato que nunca).",
   "palabra_clave": "Lotería de Navidad",
   "palabra_reto": "MÁS o MENOS",
-  "ganxo_tipus": "contraste",
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
   "marc": "neutro",
   "experimentos": [
    "E8"
@@ -27,7 +27,7 @@
    "El Gordo de dos mil dos, hoy, serían quinientos cuarenta mil. (4,5,3 = 12)",
    "Veinte euros desde dos mil dos: el décimo nunca fue tan barato. (4,4,3 = 11)"
   ],
-  "gancho": "El Gordo de hoy te deja menos que el de dos mil dos.",
+  "gancho": "¿Por qué el Gordo de hoy vale menos? Te deja menos que el de dos mil dos.",
   "bucle": "La escena 2 promete «el giro del décimo»: se paga en la 6.",
   "arco": [
    {
@@ -137,9 +137,9 @@
  },
  "scenes": [
   {
-   "voz": "El Gordo de hoy te deja menos que el de dos mil dos.",
-   "texto": "El Gordo de hoy te deja menos que el de 2002.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">25 AÑOS DEL EURO · N.º 2</div><div data-win=\"gordo.app\" id=\"w1\"><div style=\"font:700 36px Inter;color:#CFCFCA;text-align:center\">El Gordo de 2002, hoy</div><div class=\"v3big\" id=\"a1\" style=\"font-size:140px;text-align:center;white-space:nowrap;\">540.000 €</div><div style=\"height:3px;background:#2A2A27;margin:18px 40px\"></div><div style=\"font:700 36px Inter;color:#CFCFCA;text-align:center\">El Gordo de hoy te deja</div><div class=\"v3big\" id=\"a2\" style=\"font-size:140px;text-align:center;white-space:nowrap;color:#F5F5F2\">328.000 €</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#a1\",{x:-140,duration:.4,ease:\"power3.out\"},0.1);tl.from(\"#a2\",{x:140,duration:.4,ease:\"power3.out\"},0.3);tl.to(\"#a2\",{color:\"#F4C542\",duration:.3},1.5);tl.to(\"#a1\",{opacity:.55,duration:.3},1.6);}</script>",
+   "voz": "¿Por qué el Gordo de hoy vale menos? Te deja menos que el de dos mil dos.",
+   "texto": "¿Por qué el Gordo de hoy vale menos? Te deja menos que el de 2002.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:26px\">25 AÑOS DEL EURO · N.º 2</div><div class=\"hookq\" style=\"font:900 60px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:4px 0 6px\">¿POR QUÉ EL GORDO DE HOY<br><span style=\"color:#B8860B\">VALE MENOS?</span></div><div data-win=\"gordo.app\" id=\"w1\"><div style=\"font:700 36px Inter;color:#CFCFCA;text-align:center\">El Gordo de 2002, hoy</div><div class=\"v3big\" id=\"a1\" style=\"font-size:140px;text-align:center;white-space:nowrap;\">540.000 €</div><div style=\"height:3px;background:#2A2A27;margin:18px 40px\"></div><div style=\"font:700 36px Inter;color:#CFCFCA;text-align:center\">El Gordo de hoy te deja</div><div class=\"v3big\" id=\"a2\" style=\"font-size:140px;text-align:center;white-space:nowrap;color:#F5F5F2\">328.000 €</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#a1\",{x:-140,duration:.4,ease:\"power3.out\"},0.1);tl.from(\"#a2\",{x:140,duration:.4,ease:\"power3.out\"},0.3);tl.to(\"#a2\",{color:\"#F4C542\",duration:.3},1.5);tl.to(\"#a1\",{opacity:.55,duration:.3},1.6);}</script>",
    "trans": "cut",
    "sfx": [
     {

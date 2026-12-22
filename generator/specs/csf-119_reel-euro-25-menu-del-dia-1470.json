@@ -21,7 +21,7 @@
    "El menú del día costaba mil pesetas. Hoy, catorce con setenta. (3,5,4 = 12)",
    "Tu menú del día debería costar diez con ochenta. (4,4,4 = 12)"
   ],
-  "gancho": "Lo que costaba diez euros en dos mil dos, hoy cuesta dieciocho.",
+  "gancho": "¿Por qué el menú del día cuesta ya más del doble que antes?",
   "bucle": "La escena 1 abre '¿Y el menú del día?' (chip en pantalla) y la 2 promete 'algo que ha subido mucho más'; se paga en la 5-6 con 14,70 € y ×2,4.",
   "arco": [
    {
@@ -136,12 +136,14 @@
     "visual": "Interruptor Menú/Táper que cambia + chip COMENTA",
     "texto_pantalla": "COMENTA «MENÚ» O «TÁPER»"
    }
-  ]
+  ],
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
+  "marc": "pérdida con dato"
  },
  "scenes": [
   {
-   "voz": "Lo que costaba diez euros en dos mil dos, hoy cuesta dieciocho.",
-   "texto": "Lo que costaba 10 euros en 2002, hoy cuesta 18.",
+   "voz": "¿Por qué el menú del día cuesta ya más del doble que antes?",
+   "texto": "¿Por qué el menú del día cuesta ya más del doble que antes?",
    "sfx": [
     {
      "t": 0.02,
@@ -150,7 +152,7 @@
     }
    ],
    "dur": 3.4,
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:40px\">25 AÑOS DEL EURO · N.º 1</div><div data-win=\"precios_2002_vs_2026\" id=\"w1\"><div style=\"display:flex;align-items:center;justify-content:space-between;gap:20px\"><div id=\"a1\" style=\"text-align:center\"><div style=\"font:800 34px Inter;color:#8A8A85\">2002</div><div style=\"font:900 130px Inter;color:#F5F5F2;line-height:1\">10 €</div></div><i data-icon=\"lucide:arrow-right\" data-size=\"100\" class=\"g\" id=\"ar1\"></i><div id=\"b1\" style=\"text-align:center\"><div style=\"font:800 34px Inter;color:#8A8A85\">HOY</div><div class=\"v3big\" style=\"font-size:170px;line-height:1\">18 €</div></div></div><div class=\"v3bar\" style=\"margin-top:30px\"><i id=\"br1\" style=\"width:100%\"></i></div><div style=\"display:flex;justify-content:space-between;font:800 30px Inter;color:#8A8A85;margin-top:10px\"><span>precios (IPC)</span><span id=\"pc1\" style=\"color:#F4C542\">+80 %</span></div></div><div class=\"v3chip w\" id=\"q1\" style=\"font-size:42px\">¿Y EL MENÚ DEL DÍA?</div></div><div class=\"src\">INE, IPC general: 100 € de enero de 2002 = 179,93 € en octubre de 2026.</div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#a1\",{scale:.8,duration:.35},0.1);tl.from(\"#ar1\",{x:-30,duration:.3},0.4);tl.from(\"#b1\",{scale:.7,duration:.35,ease:\"back.out(2)\"},0.7);tl.from(\"#br1\",{width:\"55%\",duration:.8,ease:\"power2.out\"},0.6);tl.from(\"#q1\",{y:30,duration:.3},1.0);tl.to(\"#b1\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.6);}</script>",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:26px\">25 AÑOS DEL EURO · N.º 1</div><div class=\"hookq\" style=\"font:900 60px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:4px 0 6px\">¿POR QUÉ EL MENÚ DEL DÍA<br><span style=\"color:#B8860B\">CUESTA MÁS DEL DOBLE?</span></div><div data-win=\"precios_2002_vs_2026\" id=\"w1\"><div style=\"display:flex;align-items:center;justify-content:space-between;gap:20px\"><div id=\"a1\" style=\"text-align:center\"><div style=\"font:800 34px Inter;color:#8A8A85\">2002</div><div style=\"font:900 130px Inter;color:#F5F5F2;line-height:1\">10 €</div></div><i data-icon=\"lucide:arrow-right\" data-size=\"100\" class=\"g\" id=\"ar1\"></i><div id=\"b1\" style=\"text-align:center\"><div style=\"font:800 34px Inter;color:#8A8A85\">HOY</div><div class=\"v3big\" style=\"font-size:170px;line-height:1\">18 €</div></div></div><div class=\"v3bar\" style=\"margin-top:30px\"><i id=\"br1\" style=\"width:100%\"></i></div><div style=\"display:flex;justify-content:space-between;font:800 30px Inter;color:#8A8A85;margin-top:10px\"><span>precios (IPC)</span><span id=\"pc1\" style=\"color:#F4C542\">+80 %</span></div></div><div class=\"v3chip w\" id=\"q1\" style=\"font-size:42px\">¿Y EL MENÚ DEL DÍA?</div></div><div class=\"src\">INE, IPC general: 100 € de enero de 2002 = 179,93 € en octubre de 2026.</div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#a1\",{scale:.8,duration:.35},0.1);tl.from(\"#ar1\",{x:-30,duration:.3},0.4);tl.from(\"#b1\",{scale:.7,duration:.35,ease:\"back.out(2)\"},0.7);tl.from(\"#br1\",{width:\"55%\",duration:.8,ease:\"power2.out\"},0.6);tl.from(\"#q1\",{y:30,duration:.3},1.0);tl.to(\"#b1\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.6);}</script>",
    "trans": "cut"
   },
   {

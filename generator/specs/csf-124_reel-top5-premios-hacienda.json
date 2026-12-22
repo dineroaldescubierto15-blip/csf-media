@@ -17,7 +17,7 @@
   "por_que_se_comparte": "El día del sorteo todo el mundo mira premios; dato que sorprende (el cuarto llega entero) y calculadora para su premio y su parte.",
   "palabra_clave": "Lotería de Navidad",
   "palabra_reto": "PREMIO",
-  "ganxo_tipus": "contraste",
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
   "marc": "ganancia",
   "experimentos": [],
   "ganchos": [
@@ -25,7 +25,7 @@
    "Hacienda se lleva setenta y dos mil del Gordo. Del cuarto, nada. (4,4,4 = 12)",
    "Cinco premios, y solo tres pagan a Hacienda. (3,4,4 = 11)"
   ],
-  "gancho": "Te toca el cuarto: son veinte mil. Hacienda: cero.",
+  "gancho": "¿Por qué Hacienda no toca el cuarto premio? Ni un euro.",
   "bucle": "Cuenta atrás del 5 al 1 (¿cuánto se lleva del Gordo?), y la calculadora prometida en la 2 se paga en la 8.",
   "arco": [
    {
@@ -147,9 +147,9 @@
  },
  "scenes": [
   {
-   "voz": "Te toca el cuarto: son veinte mil. Hacienda: cero.",
-   "texto": "Te toca el cuarto: son 20.000. Hacienda: 0.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:40px\">TOP 5 · N.º 2</div><div data-win=\"4.º premio\" id=\"w1\"><div style=\"font:700 38px Inter;color:#CFCFCA;text-align:center\">Te toca el cuarto</div><div class=\"v3big\" id=\"c1\" style=\"font-size:150px;text-align:center;white-space:nowrap;\">20.000 €</div><div id=\"hz\" style=\"display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px\"><i data-icon=\"lucide:landmark\" data-size=\"70\" class=\"g\"></i><div style=\"font:800 56px Inter;color:#F5F5F2\">Hacienda: <span style=\"color:#F4C542\">0 €</span></div></div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#c1\",{scale:.7,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#hz\",{y:30,duration:.35},0.4);tl.to(\"#hz\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
+   "voz": "¿Por qué Hacienda no toca el cuarto premio? Ni un euro.",
+   "texto": "¿Por qué Hacienda no toca el cuarto premio? Ni un euro.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:26px\">TOP 5 · N.º 2</div><div class=\"hookq\" style=\"font:900 60px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:4px 0 6px\">¿POR QUÉ HACIENDA NO TOCA<br><span style=\"color:#B8860B\">EL CUARTO PREMIO?</span></div><div data-win=\"4.º premio\" id=\"w1\"><div style=\"font:700 38px Inter;color:#CFCFCA;text-align:center\">Te toca el cuarto</div><div class=\"v3big\" id=\"c1\" style=\"font-size:150px;text-align:center;white-space:nowrap;\">20.000 €</div><div id=\"hz\" style=\"display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px\"><i data-icon=\"lucide:landmark\" data-size=\"70\" class=\"g\"></i><div style=\"font:800 56px Inter;color:#F5F5F2\">Hacienda: <span style=\"color:#F4C542\">0 €</span></div></div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#c1\",{scale:.7,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#hz\",{y:30,duration:.35},0.4);tl.to(\"#hz\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
    "trans": "cut",
    "sfx": [
     {

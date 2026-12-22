@@ -17,7 +17,7 @@
   "por_que_se_comparte": "Historia real con desenlace en portada, intriga (¿qué pasó con él?) y un dato que sorprende (sin impuesto). Sin regalo: no hay uno que valga la pena.",
   "palabra_clave": "Lotería de Navidad",
   "palabra_reto": "SÍ o NO",
-  "ganxo_tipus": "caso",
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
   "marc": "ganancia",
   "experimentos": [],
   "ganchos": [
@@ -25,7 +25,7 @@
    "Todo el pueblo, millonario. Menos Costis. (5,3,3 = 11)",
    "Ciento veinte millones y ni un euro para Hacienda. (4,4,3 = 11)"
   ],
-  "gancho": "Un pueblo ganó ciento veinte millones. Menos un vecino.",
+  "gancho": "¿Por qué ganó un pueblo entero y un vecino no?",
   "bucle": "La escena 2 pregunta qué pasó con el único que se quedó fuera: se paga en la 5 y en la 7. Pago extra: Hacienda, 0 € (escena 6).",
   "arco": [
    {
@@ -148,9 +148,9 @@
  },
  "scenes": [
   {
-   "voz": "Un pueblo ganó ciento veinte millones. Menos un vecino.",
-   "texto": "Un pueblo ganó 120 millones. Menos un vecino.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">HISTORIAS DE DINERO · N.º 1</div><div data-win=\"22-12-2011\" id=\"w1\"><div class=\"v3big\" id=\"g1\" style=\"font-size:140px;text-align:center;white-space:nowrap;\">120 millones</div><div style=\"font:700 34px Inter;color:#CFCFCA;text-align:center\">un pueblo entero</div><div id=\"hs\" style=\"display:flex;gap:14px;justify-content:center;margin:22px 0 10px;flex-wrap:wrap;max-width:820px\"><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h0\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h1\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h2\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h3\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h4\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h5\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h6\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h7\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h8\" style=\"color:#F4C542\"></i></div><div id=\"mv\" style=\"font:800 42px Inter;color:#F5F5F2;text-align:center\">menos un vecino</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#g1\",{scale:.75,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#hs i\",{y:30,stagger:.07,duration:.25},0.2);tl.to(\"#h5\",{color:\"#55554F\",scale:1.25,duration:.3},1.6);tl.to(\"#mv\",{color:\"#F4C542\",duration:.3},1.8);}</script>",
+   "voz": "¿Por qué ganó un pueblo entero y un vecino no?",
+   "texto": "¿Por qué ganó un pueblo entero y un vecino no?",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:26px\">HISTORIAS DE DINERO · N.º 1</div><div class=\"hookq\" style=\"font:900 60px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:4px 0 6px\">¿POR QUÉ GANÓ UN PUEBLO ENTERO<br><span style=\"color:#B8860B\">Y UN VECINO NO?</span></div><div data-win=\"22-12-2011\" id=\"w1\"><div class=\"v3big\" id=\"g1\" style=\"font-size:140px;text-align:center;white-space:nowrap;\">120 millones</div><div style=\"font:700 34px Inter;color:#CFCFCA;text-align:center\">un pueblo entero</div><div id=\"hs\" style=\"display:flex;gap:14px;justify-content:center;margin:22px 0 10px;flex-wrap:wrap;max-width:820px\"><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h0\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h1\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h2\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h3\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h4\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h5\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h6\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h7\" style=\"color:#F4C542\"></i><i data-icon=\"lucide:house\" data-size=\"64\" class=\"g\" id=\"h8\" style=\"color:#F4C542\"></i></div><div id=\"mv\" style=\"font:800 42px Inter;color:#F5F5F2;text-align:center\">menos un vecino</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#g1\",{scale:.75,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#hs i\",{y:30,stagger:.07,duration:.25},0.2);tl.to(\"#h5\",{color:\"#55554F\",scale:1.25,duration:.3},1.6);tl.to(\"#mv\",{color:\"#F4C542\",duration:.3},1.8);}</script>",
    "trans": "cut",
    "sfx": [
     {

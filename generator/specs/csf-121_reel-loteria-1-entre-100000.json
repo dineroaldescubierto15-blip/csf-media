@@ -17,7 +17,7 @@
   "por_que_se_comparte": "Dato que choca, visual (estadio), útil antes del sorteo y calculadora para su caso. Sin decir «no juegues»: informa.",
   "palabra_clave": "Lotería de Navidad",
   "palabra_reto": "SUERTE",
-  "ganxo_tipus": "contraste",
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
   "marc": "neutro",
   "experimentos": [],
   "ganchos": [
@@ -25,7 +25,7 @@
    "Pagas veinte euros. De media vuelven catorce. (4,5,4 = 13)",
    "Un asiento entre cien mil: ese es tu décimo. (4,4,4 = 12)"
   ],
-  "gancho": "El Gordo, uno entre cien mil. Algo, uno de cada siete.",
+  "gancho": "¿Por qué no te va a tocar el Gordo? Es uno entre cien mil.",
   "bucle": "La escena 2 pregunta «¿cuánto vuelve de tus 20 €?» y promete la calculadora: se paga en la 6 (14 €) y en la 7.",
   "arco": [
    {
@@ -136,9 +136,9 @@
  },
  "scenes": [
   {
-   "voz": "El Gordo, uno entre cien mil. Algo, uno de cada siete.",
-   "texto": "El Gordo, 1 entre 100.000. Algo, 1 de cada 7.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:38px\">ADIVINA LA CIFRA · N.º 1</div><div data-win=\"sorteo.app\" id=\"w1\"><div style=\"font:700 40px Inter;color:#CFCFCA;text-align:center\">El Gordo</div><div class=\"v3big\" id=\"g1\" style=\"font-size:104px;text-align:center;white-space:nowrap;\">1 entre 100.000</div><div id=\"sep\" style=\"height:3px;background:#2A2A27;margin:20px 40px\"></div><div style=\"font:700 40px Inter;color:#CFCFCA;text-align:center\">Que te toque algo</div><div class=\"v3big\" id=\"g2\" style=\"font-size:100px;text-align:center;white-space:nowrap;color:#F5F5F2\">≈ 1 de cada 7</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#g1\",{scale:.7,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#g2\",{x:-120,duration:.4,ease:\"power3.out\"},0.3);tl.to(\"#g1\",{scale:1.08,yoyo:true,repeat:1,duration:.2},0.9);tl.to(\"#g2\",{color:\"#F4C542\",duration:.3},1.7);}</script>",
+   "voz": "¿Por qué no te va a tocar el Gordo? Es uno entre cien mil.",
+   "texto": "¿Por qué no te va a tocar el Gordo? Es 1 entre 100.000.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:26px\">ADIVINA LA CIFRA · N.º 1</div><div class=\"hookq\" style=\"font:900 60px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:4px 0 6px\">¿POR QUÉ NO TE VA A<br><span style=\"color:#B8860B\">TOCAR EL GORDO?</span></div><div data-win=\"sorteo.app\" id=\"w1\"><div style=\"font:700 40px Inter;color:#CFCFCA;text-align:center\">El Gordo</div><div class=\"v3big\" id=\"g1\" style=\"font-size:104px;text-align:center;white-space:nowrap;\">1 entre 100.000</div><div id=\"sep\" style=\"height:3px;background:#2A2A27;margin:20px 40px\"></div><div style=\"font:700 40px Inter;color:#CFCFCA;text-align:center\">Que te toque algo</div><div class=\"v3big\" id=\"g2\" style=\"font-size:100px;text-align:center;white-space:nowrap;color:#F5F5F2\">≈ 1 de cada 7</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#g1\",{scale:.7,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#g2\",{x:-120,duration:.4,ease:\"power3.out\"},0.3);tl.to(\"#g1\",{scale:1.08,yoyo:true,repeat:1,duration:.2},0.9);tl.to(\"#g2\",{color:\"#F4C542\",duration:.3},1.7);}</script>",
    "trans": "cut",
    "sfx": [
     {

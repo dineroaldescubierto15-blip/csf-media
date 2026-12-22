@@ -22,7 +22,7 @@
    "Ochocientos dieciocho euros por persona. El primero se lleva la mitad. (4,5,4 = 13)",
    "Cinco gastos de Navidad. El número uno es casi la mitad. (4,3,4 = 11)"
   ],
-  "gancho": "¿Cuánto gastas en Navidad? Ochocientos dieciocho euros.",
+  "gancho": "¿Por qué la Navidad te cuesta ochocientos dieciocho?",
   "bucle": "El #1 tapado (???) desde el fotograma 0 se paga en la escena 5; la calculadora prometida en la 2 se paga en la 7.",
   "arco": [
    {
@@ -133,12 +133,14 @@
     "visual": "Chip COMENTA «NAVIDAD» + ventana de la calculadora con te quedan 130 €",
     "texto_pantalla": "COMENTA «LÍMITE»"
    }
-  ]
+  ],
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
+  "marc": "pérdida con dato"
  },
  "scenes": [
   {
-   "voz": "¿Cuánto gastas en Navidad? Son ochocientos dieciocho.",
-   "texto": "¿Cuánto gastas en Navidad? Son 818.",
+   "voz": "¿Por qué la Navidad te cuesta ochocientos dieciocho?",
+   "texto": "¿Por qué la Navidad te cuesta 818 €?",
    "sfx": [
     {
      "t": 0.02,
@@ -147,7 +149,7 @@
     }
    ],
    "dur": 3.4,
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:60px\"><div class=\"v3chip\" style=\"font-size:40px\">TOP 5 · N.º 1 · NAVIDAD</div><div data-win=\"navidad_2026\" id=\"w1\"><div style=\"display:flex;align-items:center;justify-content:center;gap:20px\"><i data-icon=\"lucide:gift\" data-size=\"120\" class=\"g\" id=\"ic1\"></i><div class=\"v3big\" style=\"font-size:200px;white-space:nowrap\">818 €</div></div><div style=\"font:700 36px Inter;color:#8A8A85;text-align:center;margin:0 0 20px\">de media por persona, estas fiestas</div><div id=\"q1\" style=\"display:flex;gap:12px\"><div style=\"flex:1;height:120px;border-radius:18px;background:#262624;display:flex;flex-direction:column;align-items:center;justify-content:center\"><span style=\"font:900 34px Inter;color:#8A8A85\">#5</span><span style=\"font:900 40px Inter;color:#F4C542\">???</span></div><div style=\"flex:1;height:120px;border-radius:18px;background:#262624;display:flex;flex-direction:column;align-items:center;justify-content:center\"><span style=\"font:900 34px Inter;color:#8A8A85\">#4</span><span style=\"font:900 40px Inter;color:#F4C542\">???</span></div><div style=\"flex:1;height:120px;border-radius:18px;background:#262624;display:flex;flex-direction:column;align-items:center;justify-content:center\"><span style=\"font:900 34px Inter;color:#8A8A85\">#3</span><span style=\"font:900 40px Inter;color:#F4C542\">???</span></div><div style=\"flex:1;height:120px;border-radius:18px;background:#262624;display:flex;flex-direction:column;align-items:center;justify-content:center\"><span style=\"font:900 34px Inter;color:#8A8A85\">#2</span><span style=\"font:900 40px Inter;color:#F4C542\">???</span></div><div style=\"flex:1;height:120px;border-radius:18px;background:#262624;display:flex;flex-direction:column;align-items:center;justify-content:center\"><span style=\"font:900 34px Inter;color:#8A8A85\">#1</span><span style=\"font:900 40px Inter;color:#F4C542\">???</span></div></div></div></div></div><div class=\"src\" style=\"opacity:1\">Encuesta de Navidad de la OCU (10-12-2026), gasto previsto por persona.</div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#ic1\",{rotation:-25,scale:.6,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#q1>div\",{x:-50,opacity:.2,duration:.25,stagger:.25},0.3);}</script>",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:60px\"><div class=\"v3chip\" style=\"font-size:26px\">TOP 5 · N.º 1 · NAVIDAD</div><div class=\"hookq\" style=\"font:900 60px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:4px 0 6px\">¿POR QUÉ LA NAVIDAD<br><span style=\"color:#B8860B\">TE CUESTA 818 €?</span></div><div data-win=\"navidad_2026\" id=\"w1\"><div style=\"display:flex;align-items:center;justify-content:center;gap:20px\"><i data-icon=\"lucide:gift\" data-size=\"120\" class=\"g\" id=\"ic1\"></i><div class=\"v3big\" style=\"font-size:200px;white-space:nowrap\">818 €</div></div><div style=\"font:700 36px Inter;color:#8A8A85;text-align:center;margin:0 0 20px\">de media por persona, estas fiestas</div><div id=\"q1\" style=\"display:flex;gap:12px\"><div style=\"flex:1;height:120px;border-radius:18px;background:#262624;display:flex;flex-direction:column;align-items:center;justify-content:center\"><span style=\"font:900 34px Inter;color:#8A8A85\">#5</span><span style=\"font:900 40px Inter;color:#F4C542\">???</span></div><div style=\"flex:1;height:120px;border-radius:18px;background:#262624;display:flex;flex-direction:column;align-items:center;justify-content:center\"><span style=\"font:900 34px Inter;color:#8A8A85\">#4</span><span style=\"font:900 40px Inter;color:#F4C542\">???</span></div><div style=\"flex:1;height:120px;border-radius:18px;background:#262624;display:flex;flex-direction:column;align-items:center;justify-content:center\"><span style=\"font:900 34px Inter;color:#8A8A85\">#3</span><span style=\"font:900 40px Inter;color:#F4C542\">???</span></div><div style=\"flex:1;height:120px;border-radius:18px;background:#262624;display:flex;flex-direction:column;align-items:center;justify-content:center\"><span style=\"font:900 34px Inter;color:#8A8A85\">#2</span><span style=\"font:900 40px Inter;color:#F4C542\">???</span></div><div style=\"flex:1;height:120px;border-radius:18px;background:#262624;display:flex;flex-direction:column;align-items:center;justify-content:center\"><span style=\"font:900 34px Inter;color:#8A8A85\">#1</span><span style=\"font:900 40px Inter;color:#F4C542\">???</span></div></div></div></div></div><div class=\"src\" style=\"opacity:1\">Encuesta de Navidad de la OCU (10-12-2026), gasto previsto por persona.</div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#ic1\",{rotation:-25,scale:.6,duration:.4,ease:\"back.out(2)\"},0.1);tl.from(\"#q1>div\",{x:-50,opacity:.2,duration:.25,stagger:.25},0.3);}</script>",
    "trans": "cut"
   },
   {

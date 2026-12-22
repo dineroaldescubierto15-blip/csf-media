@@ -22,7 +22,7 @@
    "Este botón de tu tarjeta te cuesta mil setecientos euros. (4,4,4 = 12)",
    "La cuota mínima: el error que te ata ocho años. (4,3,4 = 11)"
   ],
-  "gancho": "Compraste por dos mil euros. Pagarás casi el doble.",
+  "gancho": "¿Por qué pagarás casi el doble con tu tarjeta? Por un error.",
   "bucle": "Escena 1 abre «¿por qué casi el doble?»; se paga en la 3 (30 de 40 € son intereses) y la 4 (8 años). La calculadora prometida en la 2 se paga en la 7.",
   "arco": [
    {
@@ -169,12 +169,14 @@
      "0,6 s texto"
     ]
    }
-  ]
+  ],
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
+  "marc": "pérdida con dato"
  },
  "scenes": [
   {
-   "voz": "Compraste por dos mil euros. Pagarás casi el doble.",
-   "texto": "Compraste por 2.000 euros. Pagarás casi el doble.",
+   "voz": "¿Por qué pagarás casi el doble con tu tarjeta? Por un error.",
+   "texto": "¿Por qué pagarás casi el doble con tu tarjeta? Por un error.",
    "sfx": [
     {
      "t": 0.02,
@@ -182,7 +184,7 @@
      "v": 0.7
     }
    ],
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:38px\">ERRORES CON EL DINERO · N.º 2</div><div data-win=\"tarjeta.app\" id=\"w1\"><div style=\"display:flex;gap:24px;align-items:center;justify-content:center;margin-bottom:18px\"><div id=\"cc\" style=\"width:300px;height:186px;border-radius:22px;background:linear-gradient(135deg,#1E1E1C,#0A0A0A);border:2px solid #F4C542;position:relative;flex:none\"><i style=\"position:absolute;left:26px;top:58px;width:52px;height:40px;border-radius:8px;background:linear-gradient(135deg,#F4C542,#C99A1E)\"></i><span style=\"position:absolute;left:26px;bottom:22px;font:700 22px ui-monospace,monospace;color:#CFCFCA;letter-spacing:2px\">•••• 4021</span></div><div style=\"text-align:left\"><div id=\"ant\" style=\"font:800 64px Inter;color:#8A8A85;text-decoration:line-through\">2.000 €</div><div style=\"font:700 28px Inter;color:#8A8A85\">en compras</div></div></div><div class=\"v3big\" id=\"tot\" style=\"font-size:190px;text-align:center;white-space:nowrap\">3.724 €</div><div id=\"sub1\" style=\"font:700 32px Inter;color:#8A8A85;text-align:center\">pagando 40 € al mes</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#cc\",{x:-220,rotation:-8,duration:.6,ease:\"power3.out\"},0.1);tl.from(\"#ant\",{y:20,duration:.3},0.3);tl.from(\"#tot\",{scale:.8,duration:.4,ease:\"back.out(2)\"},0.1);tl.to(\"#sub1\",{color:\"#F4C542\",duration:.3},1.3);tl.to(\"#tot\",{scale:1.08,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div class=\"v3chip\" style=\"font-size:26px\">ERRORES CON EL DINERO · N.º 2</div><div class=\"hookq\" style=\"font:900 60px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:4px 0 6px\">¿POR QUÉ PAGARÁS CASI<br><span style=\"color:#B8860B\">EL DOBLE CON TU TARJETA?</span></div><div data-win=\"tarjeta.app\" id=\"w1\"><div style=\"display:flex;gap:24px;align-items:center;justify-content:center;margin-bottom:18px\"><div id=\"cc\" style=\"width:300px;height:186px;border-radius:22px;background:linear-gradient(135deg,#1E1E1C,#0A0A0A);border:2px solid #F4C542;position:relative;flex:none\"><i style=\"position:absolute;left:26px;top:58px;width:52px;height:40px;border-radius:8px;background:linear-gradient(135deg,#F4C542,#C99A1E)\"></i><span style=\"position:absolute;left:26px;bottom:22px;font:700 22px ui-monospace,monospace;color:#CFCFCA;letter-spacing:2px\">•••• 4021</span></div><div style=\"text-align:left\"><div id=\"ant\" style=\"font:800 64px Inter;color:#8A8A85;text-decoration:line-through\">2.000 €</div><div style=\"font:700 28px Inter;color:#8A8A85\">en compras</div></div></div><div class=\"v3big\" id=\"tot\" style=\"font-size:190px;text-align:center;white-space:nowrap\">3.724 €</div><div id=\"sub1\" style=\"font:700 32px Inter;color:#8A8A85;text-align:center\">pagando 40 € al mes</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#cc\",{x:-220,rotation:-8,duration:.6,ease:\"power3.out\"},0.1);tl.from(\"#ant\",{y:20,duration:.3},0.3);tl.from(\"#tot\",{scale:.8,duration:.4,ease:\"back.out(2)\"},0.1);tl.to(\"#sub1\",{color:\"#F4C542\",duration:.3},1.3);tl.to(\"#tot\",{scale:1.08,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
    "trans": "cut"
   },
   {
