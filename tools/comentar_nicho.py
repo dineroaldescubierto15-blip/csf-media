@@ -121,15 +121,18 @@ def main():
     if not items:
         print("Nada que enviar")
     else:
-        partes = [f"💬 Comentaris per publicar ara ({len(items)}) — posts acabats de sortir. Copia, obre l'enllaç i enganxa:"]
+        # Un missatge per post i el comentari SOL en un missatge a part: a Telegram, mantenir premut → Copiar (22-12-2026, Pol)
+        msgs = [f"💬 {len(items)} comentari(s) per publicar ara a posts acabats de sortir.\n"
+                "Per a cada un: 1) obre l'enllaç, 2) copia el missatge que comença per 👉 (mantén premut → Copiar),\n"
+                "3) enganxa'l com a comentari a Instagram i treu el 👉."]
         for i, (p, b) in enumerate(items, 1):
-            tema = p["caption"].split("\n")[0][:90]
-            partes.append(f"\n{i}. @{p['cuenta']} · fa {p['min']} min · {p['comentarios']} comentaris\n{p['url']}\n"
-                          f"De què va: {tema}\n👉 {b}")
-        texto = "\n".join(partes)
-        print(texto)
+            tema = p["caption"].split("\n")[0][:140]
+            msgs.append(f"{i}/{len(items)} · @{p['cuenta']} · fa {p['min']} min\n{p['url']}\nDe què va el post: «{tema}»")
+            msgs.append(f"👉 {b}")
+        print("\n\n".join(msgs))
         if not PROBAR:
-            telegram(texto)
+            for m in msgs:
+                telegram(m)
         est["dias"][hoy] = hechos_hoy + len(items)
     if not PROBAR:
         est["enviados"] = est["enviados"][-500:]
