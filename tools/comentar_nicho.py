@@ -15,7 +15,7 @@ Uso (lo llama el workflow responder-comentarios.yml cada ~30 min):
   IG_TOKEN=… GEMINI_API_KEY=… CSF_TG_TOKEN=… CSF_TG_CHAT=… python3 tools/comentar_nicho.py [--probar]
 --probar: no envía a Telegram ni guarda nada, solo imprime.
 """
-import datetime, json, os, pathlib, sys, urllib.parse, urllib.request
+import datetime, json, os, pathlib, re, sys, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -103,7 +103,9 @@ def main():
     if cupo <= 0:
         print(f"Cupo del día lleno ({hechos_hoy}/{MAX_DIA})"); return
     vistos = set(est["enviados"])
-    cand = [p for p in recientes(tok, ahora) if p["id"] not in vistos]
+    # Política fuera (22-12-2026, Pol: un post sobre Milei «no crec que ens convingui comentar»): se descarta sin preguntar a Gemini
+    POLITICA = re.compile(r"\b(milei|trump|biden|maduro|petro|bukele|sheinbaum|lula|s[áa]nchez|feij[óo]o|abascal|ayuso|d[íi]az|puigdemont|psoe|pp|vox|podemos|sumar|junts|kirchner|peronis\w*|congreso|senado|elecciones|izquierda|derecha|comunis\w*|socialis\w*|fascis\w*)\b", re.I)
+    cand = [p for p in recientes(tok, ahora) if p["id"] not in vistos and not POLITICA.search(p["caption"])]
     print(f"Posts de ≤ {EDAD_MAX} min sin enviar: {len(cand)}")
     items = []
     for p in cand:
