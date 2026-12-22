@@ -1,0 +1,204 @@
+{
+ "slug": "csf-130_reel-por-que-no-comprar-loteria",
+ "music_seed": 130,
+ "estilo": "v3a",
+ "pasos": [
+  "La lotería",
+  "El fondo",
+  "¿Quién gana?"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "voice": "csf",
+ "plan": {
+  "formato": "Serie «¿A o B?» (docs/series.md), actualidad (sorteo del 22-12-2026). Sustituye a csf-129 (petición de Pol: gancho directo).",
+  "idea": "Pregunta provocadora con datos: con la lotería pierden dinero 98 de cada 100 personas en 30 años; con un fondo indexado (años buenos y malos), 3 de cada 100; la lotería acaba con más en 1 de cada 100.",
+  "por_que_se_comparte": "Toca a casi todo el mundo el día del sorteo, abre debate (comentarios) y da cifras propias.",
+  "palabra_clave": "Lotería de Navidad",
+  "ganxo_tipus": "pregunta_provocadora (decisión de Pol, 22-12-2026)",
+  "marc": "pérdida con dato + alternativa",
+  "experimentos": [
+   "E7"
+  ],
+  "ganchos": [
+   "¿Por qué no deberías comprar lotería? (5,4,5 = 14)",
+   "¿Por qué pierdes dinero con la lotería? (4,4,5 = 13)",
+   "Con la lotería pierde dinero casi todo el mundo. Con un fondo, casi nadie. (4,4,4 = 12)"
+  ],
+  "gancho": "¿Por qué no deberías comprar lotería?",
+  "bucle": "La escena 1 promete el porqué y se paga en la 2 (98 de 100); la comparación con el fondo se paga en la 7 (1 de cada 100).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "pregunta + 98 de 100"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "98 en gris"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "20 → 13 €"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "−1.540 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "fondo: 3 de 100"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "7.000 €"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "1 de cada 100"
+   },
+   {
+    "escena": 8,
+    "nivel": "pico",
+    "que": "Comenta LOTERÍA o FONDO"
+   }
+  ],
+  "donde_se_aplana": "Escena 6 (corta): curva + contador.",
+  "re_ganchos": [
+   "~3 s: «noventa y ocho»",
+   "~9 s: «trece»",
+   "~14 s: «ochocientos sesenta»",
+   "~20 s: «tres de cada cien»",
+   "~27 s: «una de cada cien»"
+  ],
+  "recompensa": "Saber cuánto cuesta de verdad la lotería frente a invertir lo mismo.",
+  "regalo": "sin regalo (cierre A/B)",
+  "visual": "interfaz v3-A: rejillas de 100 personas, décimo, barras, curva con caídas",
+  "skills": [
+   "chart-animation",
+   "animated-infographic"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "gancho",
+    "clave": "LOTERÍA",
+    "visual": "título + 98 de 100",
+    "pantalla": "¿POR QUÉ NO DEBERÍAS COMPRAR LOTERÍA?"
+   },
+   {
+    "escena": 2,
+    "idea": "98 pierden",
+    "clave": "98",
+    "visual": "100 personas, 98 en gris",
+    "pantalla": "98"
+   },
+   {
+    "escena": 3,
+    "idea": "valor esperado",
+    "clave": "13",
+    "visual": "ventana décimo",
+    "pantalla": "13"
+   },
+   {
+    "escena": 4,
+    "idea": "30 años",
+    "clave": "860",
+    "visual": "barras",
+    "pantalla": "860"
+   },
+   {
+    "escena": 5,
+    "idea": "fondo",
+    "clave": "3",
+    "visual": "100 personas, 3 en gris",
+    "pantalla": "3"
+   },
+   {
+    "escena": 6,
+    "idea": "mediana fondo",
+    "clave": "7.000",
+    "visual": "curva con caídas",
+    "pantalla": "7.000"
+   },
+   {
+    "escena": 7,
+    "idea": "quién gana",
+    "clave": "100",
+    "visual": "100 cuadros, uno dorado",
+    "pantalla": "1 de cada 100"
+   },
+   {
+    "escena": 8,
+    "idea": "CTA",
+    "clave": "COMENTA",
+    "visual": "interruptor",
+    "pantalla": "COMENTA"
+   }
+  ],
+  "fuentes": [
+   "SELAE, Dossier Navidad 2026 (70 % a premios, tabla de premios)",
+   "Gasto medio previsto 2026: 76,49 € (SELAE)",
+   "Retención del 20 % por encima de 40.000 € (AEAT)",
+   "Simulación propia: 300.000 personas (Python); fondo con media aritmética 7,5 % y desviación 16 % (≈ 6 % compuesto)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "¿Por qué no deberías comprar lotería?",
+   "texto": "¿Por qué no deberías comprar lotería?",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:20px\"><div class=\"v3chip\" style=\"font-size:34px\">LOTERÍA vs FONDO · 30 AÑOS</div><div style=\"font:900 84px Inter;color:#0A0A0A;text-align:center;line-height:1.02\">¿POR QUÉ NO<br>DEBERÍAS COMPRAR<br><span style=\"color:#B8860B\">LOTERÍA?</span></div><div class=\"v3c\" id=\"tk\" style=\"text-align:center;padding:30px 50px\"><div class=\"v3big\" style=\"font-size:120px\">98 de 100</div><div style=\"font:800 40px Inter;color:#F5F5F2\">pierden dinero</div></div></div><script>{const tl=TL(0);tl.fromTo('#tk',{scale:.96,rotation:-1.5},{scale:1.03,rotation:1.5,duration:.4,yoyo:true,repeat:7,ease:'sine.inOut'},0);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Porque de cada cien personas que juegan treinta años, pierden dinero noventa y ocho.",
+   "texto": "Porque de cada 100 personas que juegan 30 años, pierden dinero 98.",
+   "html": "<style>.g100{display:grid;grid-template-columns:repeat(10,36px);gap:7px;justify-content:center}.g100 .cp{width:36px;height:36px;border-radius:50%;background:#F4C542}.g100 .cp.off{background:#3A3A37}.g100 .gg{background:#F4C542!important;box-shadow:0 0 24px #F4C542}</style><div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:14px;margin-top:70px\"><div data-win=\"100 personas · 30 años de lotería\"><div class=\"v3chip\" data-in=\"0.6\" data-a=\"stamp\" style=\"font-size:28px;margin:0 auto 12px;display:table\">30 AÑOS · 4 DÉCIMOS AL AÑO</div><div class=\"g100\" id=\"ga\"><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i></div><div data-in=\"1.3\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center;margin-top:10px\">cada círculo, una persona</div><div data-in=\"2.3\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center;margin-top:10px\">solo 2 recuperan lo jugado</div><div class=\"v3big\" style=\"font-size:96px;text-align:center;margin-top:14px\" data-in=\"3.4\" data-a=\"slam\" data-sfx=\"boom\">98 pierden</div></div></div><script>{const tl=TL(1);tl.from('#ga .cp',{scale:0,duration:.2,stagger:.008},0.1);tl.call(()=>{document.querySelectorAll('#ga .cp').forEach((e,i)=>{if(i>1)e.style.background='#3A3A37'});},null,3.2);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Cada décimo cuesta veinte euros. De media, te devuelve trece.",
+   "texto": "Cada décimo cuesta 20 euros. De media, te devuelve 13.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:18px;margin-top:40px\"><div data-win=\"décimo · Navidad 2026\"><div class=\"v3row\"><span><i data-icon=\"lucide:ticket\" data-size=\"40\" class=\"g\"></i> Precio del décimo</span><b>20 €</b></div><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\"><span>Se reparte en premios</span><b>70 %</b></div><div class=\"v3row\" data-in=\"2.0\" data-a=\"left\"><span>Retención de Hacienda</span><b>−0,91 €</b></div><div class=\"v3big\" style=\"font-size:140px;text-align:center;overflow:hidden;line-height:1.15\" data-in=\"2.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"13\" data-suf=\" €\"></div><div data-in=\"2.7\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center\">vuelve de media por décimo (13,09 €)</div></div><div data-in=\"3.6\" data-a=\"up\" style=\"font:800 40px Inter;color:#0A0A0A;text-align:center\">Cada décimo: <span style=\"color:#B8860B\">−7 €</span> de media</div><div class=\"src\" style=\"font:600 24px Inter;color:#6F6F6B;text-align:center\">Fuente: SELAE, dossier Navidad 2026 (70 % a premios). Cálculo propio con la tabla de premios y el IRPF.</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Cuatro décimos al año, treinta años: gastas dos mil cuatrocientos. Lo normal es recuperar ochocientos sesenta.",
+   "texto": "4 décimos al año, 30 años: gastas 2.400. Lo normal es recuperar 860.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:40px\">EN 30 AÑOS</div><div data-win=\"30 años de décimos\"><div class=\"v3row\"><span>Gastado</span><b>2.400 €</b></div><div class=\"v3bar\"><i id=\"b1\" style=\"width:100%\"></i></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\"><span>Recuperado (lo más normal)</span><b style=\"color:#F4C542\">860 €</b></div><div class=\"v3bar\" data-in=\"2.6\" data-a=\"fade\"><i id=\"b2\" style=\"width:36%\"></i></div><div class=\"v3big\" style=\"font-size:120px;text-align:center\" data-in=\"3.8\" data-a=\"punch\" data-sfx=\"boom\">−1.540 €</div></div><div data-in=\"4.8\" data-a=\"up\" style=\"font:800 40px Inter;color:#0A0A0A;text-align:center\">Se pierde el <span style=\"color:#B8860B\">64 %</span></div></div><script>{const tl=TL(3);tl.from('#b1',{width:'0%',duration:1.2},0.8);tl.from('#b2',{width:'0%',duration:1},2.7);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Ahora, el mismo dinero en un fondo indexado, con años buenos y malos. ¿Cuántos pierden? Tres de cada cien.",
+   "texto": "Ahora, el mismo dinero en un fondo indexado, con años buenos y malos. ¿Cuántos pierden? 3 de cada 100.",
+   "html": "<style>.g100{display:grid;grid-template-columns:repeat(10,36px);gap:7px;justify-content:center}.g100 .cp{width:36px;height:36px;border-radius:50%;background:#F4C542}.g100 .cp.off{background:#3A3A37}.g100 .gg{background:#F4C542!important;box-shadow:0 0 24px #F4C542}</style><div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:14px;margin-top:70px\"><div data-win=\"100 personas · 30 años en un fondo\"><div class=\"v3chip\" data-in=\"0.6\" data-a=\"stamp\" style=\"font-size:28px;margin:0 auto 12px;display:table\">30 AÑOS · FONDO INDEXADO</div><div class=\"g100\" id=\"gb\"><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#F4C542\"></i></div><div data-in=\"1.4\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center;margin-top:10px\">mismos 80 € al año</div><div data-in=\"2.8\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center;margin-top:10px\">con años de caídas incluidos</div><div data-in=\"4.0\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center;margin-top:10px\">¿cuántos pierden?</div><div class=\"v3big\" style=\"font-size:96px;text-align:center;margin-top:14px\" data-in=\"5.0\" data-a=\"slam\" data-sfx=\"boom\">3 pierden</div></div></div><script>{const tl=TL(4);tl.from('#gb .cp',{scale:0,duration:.2,stagger:.008},0.1);tl.call(()=>{document.querySelectorAll('#gb .cp').forEach((e,i)=>{if(i<3)e.style.background='#3A3A37'});},null,4.8);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Y lo normal es acabar con unos siete mil.",
+   "texto": "Y lo normal es acabar con unos 7.000.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:16px;margin-top:40px\"><div data-win=\"fondo indexado · un caso típico\"><div data-chart='{\"type\": \"line\", \"data\": [85, 548, 1443, 2987, 4992, 5340, 7449], \"labels\": [\"1\", \"5\", \"10\", \"15\", \"20\", \"25\", \"30\"], \"unit\": \" \\u20ac\", \"in\": 0.1, \"d\": 1.6, \"h\": 300}'></div><div class=\"v3big\" style=\"font-size:140px;text-align:center;overflow:hidden;line-height:1.15\" data-in=\"1.2\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"7000\" data-suf=\" €\"></div><div data-in=\"1.4\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center\">lo más normal (mediana: 7.351 €)</div></div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Y quién acaba con más? La lotería gana al fondo en una de cada cien.",
+   "texto": "¿Y quién acaba con más? La lotería gana al fondo en 1 de cada 100.",
+   "html": "<style>.g100{display:grid;grid-template-columns:repeat(10,36px);gap:7px;justify-content:center}.g100 .cp{width:36px;height:36px;border-radius:50%;background:#3A3A37}.g100 .cp.off{background:#3A3A37}.g100 .gg{background:#F4C542!important;box-shadow:0 0 24px #F4C542}</style><div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:14px;margin-top:110px\"><div data-win=\"¿quién acaba con más?\"><div class=\"v3chip\" data-in=\"1.3\" data-a=\"stamp\" style=\"font-size:34px;margin:0 auto 16px;display:table\">LOTERÍA vs FONDO</div><div class=\"g100\" id=\"gc\"><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp gg\" style=\"background:#F4C542\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i><i class=\"cp\" style=\"background:#3A3A37\"></i></div><div class=\"v3big\" style=\"font-size:100px;text-align:center;margin-top:14px\" data-in=\"3.0\" data-a=\"slam\" data-sfx=\"boom\">1 de cada 100</div><div data-in=\"3.2\" data-a=\"fade\" style=\"font:700 30px Inter;color:#C9C9C4;text-align:center\">la lotería acaba con más que el fondo</div><div style=\"font:600 20px Inter;color:#8A8A85;text-align:center;margin-top:10px;max-width:820px\">Simulación de 300.000 personas: 4 décimos al año durante 30 años vs 80 €/año en un fondo con media del 6 % anual y años de caídas. Rentabilidades pasadas no garantizan las futuras.</div></div><div data-in=\"4.2\" data-a=\"up\" style=\"font:800 40px Inter;color:#0A0A0A;text-align:center\">Las otras 99: <span style=\"color:#B8860B\">gana el fondo</span></div></div><script>{const tl=TL(6);tl.from('#gc .cp',{scale:0,duration:.2,stagger:.008},0.1);tl.to('#gc .gg',{scale:1.35,duration:.3,yoyo:true,repeat:3},2.6);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Tú qué eliges? Comenta lotería o fondo.",
+   "texto": "¿Tú qué eliges? Comenta LOTERÍA o FONDO.",
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-160px\"><div class=\"dark\" style=\"font-size:66px\">¿Tú qué eliges?</div><div class=\"tg\"><span class=\"on\">LOTERÍA</span><span>FONDO</span></div><div class=\"v3chip\" data-in=\"0.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">COMENTA «LOTERÍA» O «FONDO»</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div><script>{const tl=TL(7);tl.call(()=>{const s=document.querySelectorAll('.tg span');s[0].classList.remove('on');s[1].classList.add('on');},null,1.2);}</script>",
+   "trans": "cut"
+  }
+ ]
+}
