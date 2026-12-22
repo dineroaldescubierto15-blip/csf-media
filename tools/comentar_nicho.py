@@ -106,10 +106,14 @@ def main():
     for p in cand:
         if len(items) >= cupo:
             break
-        try:
-            b = borrador(p, key)
-        except Exception as e:
-            print(f"  Gemini falló con @{p['cuenta']}: {str(e)[:80]}"); continue
+        b, err = None, None
+        for intento in range(3):  # Gemini a veces da 503 (sobrecarga): reintenta
+            try:
+                b = borrador(p, key); err = None; break
+            except Exception as e:
+                err = e; __import__("time").sleep(8 * (intento + 1))
+        if err:
+            print(f"  Gemini falló con @{p['cuenta']}: {str(err)[:80]}"); continue
         vistos.add(p["id"])  # no se repite aunque se salte
         est["enviados"].append(p["id"])
         if b:
