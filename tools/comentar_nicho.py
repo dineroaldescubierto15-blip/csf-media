@@ -63,7 +63,10 @@ Reglas: español de España, tuteo; 1-3 frases y máximo 220 caracteres; un mati
 frecuente o una pregunta que abra conversación sobre el tema del post; sin enlaces, sin hashtags, sin «sígueme», sin
 mencionar nuestra cuenta, sin emojis o como mucho uno; nada de promesas de rentabilidad ni recomendaciones personalizadas;
 NO inventes cifras ni datos (si das un dato, solo uno muy conocido y seguro, como el FGD de 100.000 €); no halagues por
-halagar («¡gran post!»). Si el post no va de dinero o no se puede aportar nada útil, responde solo: SALTAR.
+halagar («¡gran post!»); nada de política ni de opinar sobre partidos, gobiernos o personajes públicos; nada de frases de
+relleno («más allá de…», «es importante…», «interesante reflexión»). El comentario tiene que dejar a quien lo lea algo que
+pueda USAR con su dinero: un cálculo sencillo, un paso concreto, un error típico y cómo evitarlo, o una pregunta concreta
+sobre su caso. Si el post es de política, no va de dinero personal o no se puede aportar eso, responde solo: SALTAR.
 Texto del post ({tipo}):
 ---
 {caption}
