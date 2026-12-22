@@ -43,14 +43,27 @@ def serie(slug, cap):
     return None, None
 
 def miniatura(slug, out):
-    src = ROOT / "posts" / slug / "cover.jpg"
-    if not src.exists():
-        return ""
+    """Miniatura del tauler (22-12-2026, Pol: «assegura't sempre que surten les miniatures»): el fotograma de 2,5 s del
+    reel.mp4 (la mateixa portada que posa Make a Instagram) o, si no hi ha vídeo, cover.jpg. Es refà si el vídeo o la
+    portada són més nous que la miniatura (abans es quedava la versió antiga o sortia en negre)."""
+    d = ROOT / "posts" / slug
+    mp4, cov = d / "reel.mp4", d / "cover.jpg"
+    src = mp4 if mp4.exists() else cov if cov.exists() else None
+    if not src:
+        FALTEN.append(slug); return ""
     dst = out / "thumbs" / f"{num(slug)}.jpg"
-    if not dst.exists():
+    if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime or dst.stat().st_size < 2000:
         dst.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-vf", "scale=216:384", "-q:v", "5", str(dst)])
-    return f"thumbs/{num(slug)}.jpg" if dst.exists() else ""
+        pre = ["-ss", "2.5"] if src == mp4 else []
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *pre, "-i", str(src), "-frames:v", "1",
+                        "-vf", "scale=216:384", "-q:v", "5", str(dst)])
+        if (not dst.exists() or dst.stat().st_size < 2000) and src == mp4 and cov.exists():
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(cov), "-vf", "scale=216:384", "-q:v", "5", str(dst)])
+    if not dst.exists() or dst.stat().st_size < 2000:
+        FALTEN.append(slug); return ""
+    return f"thumbs/{num(slug)}.jpg"
+
+FALTEN = []
 
 def franjas(desde, n):
     out, d = [], desde.astimezone(MAD)
@@ -171,6 +184,9 @@ def main(raw, nicho_dir, out):
     (out / "studio.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"OK: {len(reels)} reels, {len(cola)} a la cua ({len(ap)} aprovats), {len(top)} destacats del nínxol, {len(comp)} comptes, "
           f"{len(data['ideas'])} idees, {len(series)} sèries, {len(regalos)} regals, {len(list((out / 'thumbs').glob('*.jpg')))} miniatures")
+    if FALTEN:  # el tauler no pot sortir amb miniatures en negre (Pol, 22-12-2026)
+        print("ERROR: falten miniatures de:", ", ".join(sorted(set(FALTEN))), "(cal reel.mp4 o cover.jpg)")
+        sys.exit(2)
 
 if __name__ == "__main__":
     main(*sys.argv[1:4])

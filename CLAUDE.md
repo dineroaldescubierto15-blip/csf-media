@@ -290,6 +290,10 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    Cada dia, després de 2d: `tools/studio_datos.py <sortida de panel_csf + panel_analisis> <nínxol desxifrat> <sortida>`
    (miniatures de `posts/<slug>/cover.jpg`) i torna a publicar l'artifact amb `Artifact` (`url` de dalt, `file_path` =
    una còpia de `panel/studio.html` posada a la sortida com a `index.html`, `root` = la sortida i `files` = `studio.json` + `thumbs/*.jpg`).
+   **Miniatures SEMPRE (22-12-2026, Pol)**: `studio_datos.py` fa cada miniatura del fotograma de 2,5 s del `reel.mp4` (la portada
+   d'Instagram), la refà si el vídeo és nou i acaba amb error si en falta alguna: no publiquis el Studio fins que surti sense
+   error, i puja SEMPRE tots els `thumbs/*.jpg` (també quan un Reel es refà o arriba nou a la cua). Al Panell CSF, el mateix:
+   `miniaturas.txt` ha de quedar buit abans de publicar.
    **Llegeix-ne la base de dades** amb `ArtifactData` (`list`): `idees` (idees que Pol apunta: fes-les i posa `estado`="fet"
    quan surti el Reel), `fer` (ids del banc `nicho/ideas.json` que Pol vol primer), `notes` (nota per Reel pendent: aplica-la
    i rehaz el vídeo) i `marca` (fets que el "cervell" ha de saber: passa'ls a CLAUDE.md o als docs). Dades desxifrades mai al repo.
