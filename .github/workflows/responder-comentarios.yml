@@ -41,6 +41,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           CSF_TG_TOKEN: ${{ secrets.CSF_TG_TOKEN }}
           CSF_TG_CHAT: ${{ secrets.CSF_TG_CHAT }}
@@ -59,6 +60,9 @@ jobs:
             python3 tools/responder_comentarios.py > pasada.log 2>&1 && rc=0 || rc=$?
             cat pasada.log
             if [ "$rc" -ne 0 ] || grep -q "^ERROR:" pasada.log; then nerr=$((nerr+1)); echo "pasada $i con errores"; fi
+            # Borradores de comentarios para posts recién publicados del nicho (22-12-2026, Pol): cada ~30 min.
+            # Solo los manda a Pol por Telegram; nunca comenta (lo publica Pol a mano).
+            if [ $((i % 10)) -eq 1 ]; then python3 tools/comentar_nicho.py || echo "Comentarios del nicho: error"; fi
             # TikTok (14-12-2026): respuesta pública que manda a Instagram, cada 3 pasadas (~9 min)
             if [ -n "$ZERNIO_API_KEY" ] && [ $((i % 3)) -eq 1 ]; then
               git fetch -q origin main && git checkout origin/main -- tiktok/publicados.json respuestas/claves.json 2>/dev/null || true
@@ -78,10 +82,9 @@ jobs:
       - name: Guardar los comentarios de TikTok contestados
         if: always()
         run: |
-          [ -f tiktok/comentarios.json ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tiktok/comentarios.json
+          for f in tiktok/comentarios.json nicho/comentados.json; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && exit 0
           git commit -m "TikTok: comentarios contestados"
           for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
