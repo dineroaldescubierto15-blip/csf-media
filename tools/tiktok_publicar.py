@@ -19,6 +19,10 @@ VER = "v22.0"
 ESTADO = ROOT / "tiktok" / "publicados.json"
 INICIO = datetime.datetime(2026, 12, 13, 12, 0, tzinfo=datetime.timezone.utc)  # TikTok conectado
 LEGAL = "Contenido informativo, no es asesoramiento financiero."
+# 22-12-2026: TikTok eliminó csf-125 (lotería) por sus normas sobre juegos de azar y restringió publicar hasta el 24-12 20:45.
+# Pausa hasta pasada la restricción y, para siempre, nada de lotería/apuestas en TikTok (Pol): se marcan como omitidos.
+PAUSA_HASTA = datetime.datetime(2026, 12, 25, 8, 0, tzinfo=datetime.timezone.utc)
+AZAR = re.compile(r"loter|d[ée]cimo|el gordo|sorteo|apuesta|casino|bingo|quiniela|euromill|primitiva|tragaperr", re.I)
 
 
 def zernio(method, path, **kw):
@@ -110,6 +114,8 @@ def main():
         return
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {"publicados": {}}
     hechos = estado.setdefault("publicados", {})
+    if not probar and datetime.datetime.now(datetime.timezone.utc) < PAUSA_HASTA:
+        print("TikTok en pausa hasta", PAUSA_HASTA.isoformat(), "(restricción de TikTok)"); return
     # Como mucho uno por franja (14-12-2026): las franjas las lanza el cron y también responder-comentarios.yml a la
     # hora exacta; si ya salió uno hace < 100 min, no se publica otro (FORZAR=1 para saltárselo a mano).
     ult = max((datetime.datetime.fromisoformat(v["fecha"]) for v in hechos.values() if v.get("fecha")), default=None)
@@ -135,6 +141,11 @@ def main():
         # Solo lo que salió en Instagram desde que existe el TikTok (csf-94 en adelante): los anteriores colaban delante
         # (14-12-2026 salió csf-74, del día 12, en lugar de csf-92)
         if not carpeta or carpeta.name in hechos or (ahora - t).total_seconds() > 72 * 3600 or t < INICIO:
+            continue
+        if AZAR.search(carpeta.name) or AZAR.search(m.get("caption") or ""):
+            print("Omitido en TikTok (lotería/azar):", carpeta.name)
+            if not probar:
+                hechos[carpeta.name] = {"instagram": m.get("permalink"), "omitido": "azar", "fecha": None}
             continue
         if not (carpeta / "reel.mp4").exists():
             print("Sin reel.mp4:", carpeta.name); continue

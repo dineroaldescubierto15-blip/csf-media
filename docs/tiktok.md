@@ -36,3 +36,8 @@ global), las noches y el mediodía. TikTok aconseja publicar hasta 2 h antes del
 (TikTok Studio → Espectadores, con ≥ 100 seguidores). Elegido: **~14:00, ~18:00 y ~20:30** (público 18-30 al salir de
 clase/trabajo y por la noche), distinto de Instagram (9:30/13:30/19:30). Con ≥ 100 seguidores y 2-3 semanas de datos,
 revisar con las horas de actividad de TikTok Studio. En horario de verano (UTC+2) el cron sale una hora más tarde: restar 1 a las horas UTC.
+
+## Restricción de TikTok (22-12-2026)
+TikTok eliminó csf-125 (lotería) por sus normas de juegos de azar y bloqueó publicar hasta el 24-12-2026 20:45.
+`tools/tiktok_publicar.py` está en pausa hasta el 25-12 09:00 y **nunca** sube a TikTok Reels de lotería, décimos, sorteos o
+apuestas (se marcan como omitidos). En Instagram se siguen publicando.
