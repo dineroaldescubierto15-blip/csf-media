@@ -1,251 +1,128 @@
 {
  "slug": "csf-93_reel-nunca-cuota-mas-baja-prestamo-3571",
  "music_seed": 93,
+ "estilo": "v3a",
+ "pasos": [
+  "La cuota",
+  "El total",
+  "El arreglo"
+ ],
+ "fondo": "none",
  "subtitulos": "karaoke",
  "ritmo": true,
  "grano": true,
- "fondo": "none",
- "escenas3d": {
-  "script": "generator/escenas3d/comun_curva.py",
-  "tomas": {
-   "curva": 150
-  },
-  "res": [
-   720,
-   1280
-  ],
-  "samples": 24,
-  "trozo": 30,
-  "curva": {
-   "series": [
-    [
-     0,
-     766.39,
-     1455.59,
-     2061.19,
-     2576.26,
-     2993.28,
-     3304.11,
-     3499.93,
-     3571.21
-    ],
-    [
-     0,
-     689.0,
-     1123.09,
-     1281.09,
-     1281.09,
-     1281.09,
-     1281.09,
-     1281.09,
-     1281.09
-    ]
-   ],
-   "colores": [
-    "oro",
-    "blanco"
-   ],
-   "etiquetas": [
-    "8 años: 3.571 €",
-    "3 años: 1.281 €"
-   ]
-  },
-  "polyhaven": {
-   "hdri": [
-    "studio_small_09",
-    "brown_photostudio_02"
-   ]
-  }
- },
+ "voice": "csf",
  "plan": {
-  "formato": "Versión corta (E4, 12-18 s) de 'Lo que cuesta de verdad' con gancho de aviso (E1).",
-  "idea": "Préstamo de 10.000 € al 8 % TIN: a 3 años, 313 €/mes y 1.281 € de intereses; a 8 años, 141 €/mes pero 3.571 € de intereses (2,8 veces más).",
-  "por_que_se_comparte": "Decisión que mucha gente joven toma (coche, máster, móvil a plazos) mirando solo la cuota; el dato es fácil de recordar y se envía a quien va a pedir un préstamo.",
-  "palabra_clave": "Préstamo personal",
+  "formato": "Serie «Errores con el dinero»",
+  "idea": "Préstamo de 10.000 € al 8 %: a 3 años 313 €/mes y 1.281 € de intereses; a 8 años 141 €/mes y 3.571 €.",
+  "gancho": "¿Por qué la cuota baja te sale más cara? Casi el triple.",
   "ganchos": [
-   "Nunca elijas un préstamo por la cuota más baja. (5, 4, 4, 4)",
-   "La cuota más baja es la que más cuesta. (4, 5, 4, 3)",
-   "Diez mil euros prestados. Tres mil quinientos de intereses. (4, 4, 4, 5)"
+   "¿Por qué la cuota más baja te sale más cara? (5,4,5 = 14)"
   ],
-  "gancho": "Nunca elijas un préstamo por la cuota más baja.",
-  "bucle": "El aviso del principio ('nunca por la cuota') se explica con los números y se cierra con 'mira el total'.",
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
+  "marc": "pérdida con dato + arreglo",
+  "bucle": "La escena 1 pregunta el porqué y se paga con el dato en las escenas 2-4.",
   "arco": [
    {
     "escena": 1,
     "nivel": 70,
-    "que": "Aviso directo: nunca por la cuota más baja."
+    "que": "×2,8"
    },
    {
     "escena": 2,
     "nivel": 90,
-    "que": "El ejemplo: 313 € al mes a 3 años (rodillo)."
+    "que": "313 €"
    },
    {
     "escena": 3,
     "nivel": "pico",
-    "que": "A 8 años solo 141 €: parece mejor (escena clara)."
+    "que": "141 €"
    },
    {
     "escena": 4,
     "nivel": "pico",
-    "que": "Giro: 3.571 € de intereses, casi el triple; mira el total (slam + curvas 3D)."
+    "que": "3.571 €"
    },
    {
     "escena": 5,
-    "nivel": "cierre",
-    "que": "Envíaselo a quien va a pedir uno."
+    "nivel": "pico",
+    "que": "TAE"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "Comenta"
    }
   ],
-  "donde_se_aplana": "Ninguna escena pasa de 4 s; la 3 (cuota baja) es el respiro aparente antes del golpe.",
-  "re_ganchos": [
-   "~3 s: 'Diez mil euros'",
-   "~6 s: 'A ocho años'",
-   "~9 s: 'Pero'"
-  ],
-  "recompensa": "El coste real de alargar el plazo, en euros.",
-  "cta": "Envíaselo a quien va a pedir uno (grupo de control de E2).",
-  "skills": "Blender (comun_curva: curvas luminosas de intereses acumulados, suelo negro con rejilla), polyhaven (HDRI), gsap/hyperframes (wheel, slam, stamp), earshot (escucha).",
-  "visual": "3D curvas luminosas (suelo negro con rejilla) + tipografía enorme + escena clara",
-  "claridad": "Ejemplo único (10.000 €, 8 % TIN, sin comisiones) escrito en pantalla; 'cuota' y 'intereses' se distinguen; sin recomendar ningún producto ni plazo concreto.",
-  "fuentes": [
-   "Cálculo propio con Python (sistema francés): 10.000 € al 8 % TIN, 36 cuotas de 313,36 € (intereses 1.281,09 €) y 96 cuotas de 141,37 € (intereses 3.571,21 €)"
-  ],
-  "experimentos": [
-   "E1",
-   "E4"
-  ],
+  "donde_se_aplana": "La escena del truco: filas al ritmo de la voz.",
   "guion_analisis": [
    {
     "escena": 1,
-    "idea": "Aviso: no decidir por la cuota",
-    "clave": "NUNCA",
-    "visual": "tipografía enorme + palabra de fondo CUOTA + chips",
-    "texto_pantalla": "PRÉSTAMOS · OJO / NUNCA elijas por la cuota más baja / MIRA ESTO ANTES DE FIRMAR",
-    "cambios": [
-     "0,0 s todo visible (portada)",
-     "zoom de ritmo"
-    ]
+    "clave": "×2,8"
    },
    {
     "escena": 2,
-    "idea": "El ejemplo a 3 años",
-    "clave": "313",
-    "visual": "chip préstamo + barras de cuota 3 vs 8 años + 313 € en rodillo",
-    "texto_pantalla": "PRÉSTAMO: 10.000 € / a 3 años / 313 € / AL MES",
-    "cambios": [
-     "0,0 s chip",
-     "0,7 s barras",
-     "1,0 s texto",
-     "1,8 s rodillo",
-     "2,6 s chip"
-    ]
+    "clave": "313 €"
    },
    {
     "escena": 3,
-    "idea": "A 8 años la cuota baja",
-    "clave": "141",
-    "visual": "escena clara: icono pulgar + 141 € en rodillo + chip",
-    "texto_pantalla": "A 8 AÑOS / 141 € / PARECE MEJOR",
-    "cambios": [
-     "0,0 s chip",
-     "0,5 s icono",
-     "1,0 s rodillo",
-     "1,8 s chip"
-    ]
+    "clave": "141 €"
    },
    {
     "escena": 4,
-    "idea": "Los intereses: casi el triple",
-    "clave": "3.571",
-    "visual": "toma 3D: curvas de intereses acumulados (8 años dorada, 3 años blanca) + 3.571 € con slam",
-    "texto_pantalla": "INTERESES / A 8 AÑOS / 3.571 € / A 3 AÑOS: 1.281 € / casi el triple / MIRA EL TOTAL",
-    "cambios": [
-     "0,0 s chip",
-     "1,0 s chip",
-     "2,0 s slam 3.571",
-     "2,8 s chip",
-     "3,4 s texto",
-     "4,3 s sello"
-    ]
+    "clave": "3.571 €"
    },
    {
     "escena": 5,
-    "idea": "Envío",
-    "clave": "pedir uno",
-    "visual": "icono enviar + texto + chip de la fórmula",
-    "texto_pantalla": "envíaselo a quien va a pedir uno / CUOTA × MESES = TOTAL",
-    "cambios": [
-     "0,0 s icono",
-     "0,3 s texto",
-     "1,0 s chip"
-    ]
+    "clave": "TAE"
+   },
+   {
+    "escena": 6,
+    "clave": "Comenta"
    }
+  ],
+  "experimentos": [],
+  "visual": "interfaz v3-A",
+  "skills": [
+   "animated-infographic"
   ]
  },
  "scenes": [
   {
-   "voz": "Nunca elijas un préstamo por la cuota más baja.",
-   "texto": "Nunca elijas un préstamo por la cuota más baja.",
-   "sfx": [
-    {
-     "t": 0.02,
-     "s": "boom",
-     "v": 0.9
-    }
-   ],
-   "html": "<div class=\"bgword\">CUOTA</div><div class=\"col center\" style=\"gap:22px;margin-top:-180px\"><div class=\"tag g\" style=\"font-size:44px\">PRÉSTAMOS · OJO</div><h1 class=\"condensed\" style=\"font-size:150px;line-height:.92;text-align:center\"><span class=\"g\">NUNCA</span><br>elijas por<br>la cuota<br>más baja</h1><div class=\"tag\" style=\"font-size:40px\">MIRA ESTO ANTES DE FIRMAR</div></div>"
+   "voz": "¿Por qué la cuota baja te sale más cara? Casi el triple.",
+   "texto": "¿Por qué la cuota baja te sale más cara? Casi el triple.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:70px\"><div class=\"v3chip\" style=\"font-size:30px\">ERRORES CON EL DINERO · PRÉSTAMO</div><div style=\"font:900 72px Inter;color:#0A0A0A;text-align:center;line-height:1.03\">¿POR QUÉ LA CUOTA MÁS BAJA<br><span style=\"color:#B8860B\">TE SALE MÁS CARA?</span></div><div class=\"v3c\" id=\"hk\" style=\"text-align:center;padding:28px 50px\"><div class=\"v3big\" style=\"font-size:130px\">×2,8</div><div style=\"font:800 36px Inter;color:#F5F5F2\">de intereses</div></div></div><script>{const tl=TL(0);tl.fromTo('#hk',{scale:.96,rotation:-1.5},{scale:1.03,rotation:1.5,duration:.4,yoyo:true,repeat:7,ease:'sine.inOut'},0);}</script>",
+   "trans": "cut"
   },
   {
-   "voz": "Diez mil euros. A tres años, trescientos trece al mes.",
-   "texto": "10.000 euros. A 3 años, 313 al mes.",
-   "trans": "cut",
-   "sfx": [
-    {
-     "t": 0.05,
-     "s": "aire",
-     "v": 0.6
-    }
-   ],
-   "html": "<div class=\"col center\" style=\"gap:22px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">PRÉSTAMO: 10.000 €</div><div data-chart='{\"type\": \"bar\", \"data\": [313.36, 141.37], \"labels\": [\"3 años\", \"8 años\"], \"vals\": [\"313 €\", \"141 €\"], \"unit\": \"\", \"in\": 0.7, \"d\": 0.9, \"mark\": 1, \"w\": 700, \"h\": 300}' data-in=\"0.7\" data-a=\"fade\" style=\"width:700px;height:320px\"></div><h2 data-in=\"1.0\" data-a=\"up\" style=\"font-size:84px;margin:0\">a 3 años</h2><div class=\"big2\" data-in=\"1.8\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"313\" data-suf=\" €\" style=\"font-size:230px;white-space:nowrap\"></div><div class=\"tag\" data-in=\"2.6\" data-a=\"left\" style=\"font-size:40px\">AL MES</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo: 10.000 € al 8 % TIN, cuota fija (sistema francés), sin comisiones. Cálculo propio.</div>"
+   "voz": "Pides diez mil. A tres años, la cuota es de trescientos trece.",
+   "texto": "Pides 10.000. A 3 años, la cuota es de 313.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">A 3 AÑOS</div><div data-win=\"préstamo · 10.000 € al 8 %\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:landmark\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\"><span>Importe</span><b>10.000 €</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Plazo</span><b>3 años</b></div><div class=\"v3row\" data-in=\"3.0\" data-a=\"left\"><span>Cuota</span><b>313 €/mes</b></div><div data-in=\"2.2\" data-a=\"fade\" style=\"font:700 28px Inter;color:#C9C9C4;text-align:center;margin-top:8px\">tipo fijo del 8 % TIN</div></div></div>",
+   "trans": "cut"
   },
   {
-   "voz": "A ocho años, solo ciento cuarenta y uno.",
-   "texto": "A 8 años, solo 141.",
-   "trans": "whip",
-   "sfx": [
-    {
-     "t": 0.05,
-     "s": "swipe",
-     "v": 0.6
-    }
-   ],
-   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:24px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:46px\">A 8 AÑOS</div><i data-icon=\"lucide:thumbs-up\" data-size=\"140\" data-in=\"0.5\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><div class=\"big2\" data-in=\"1.0\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"141\" data-suf=\" €\" style=\"font-size:240px;white-space:nowrap;color:#0A0A0A\"></div><div class=\"tag\" data-in=\"1.8\" data-a=\"left\" style=\"background:#0A0A0A;color:#F4C542;font-size:42px\">PARECE MEJOR</div></div>"
+   "voz": "A ocho años, la cuota baja a ciento cuarenta y uno.",
+   "texto": "A 8 años, la cuota baja a 141.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">A 8 AÑOS</div><div data-win=\"préstamo · 10.000 € al 8 %\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:circle-dollar-sign\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\"><span>Plazo</span><b>8 años</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Cuota</span><b>141 €/mes</b></div><div class=\"v3big\" style=\"font-size:130px;text-align:center;overflow:hidden;line-height:1.15\" data-in=\"2.2\" data-a=\"punch\" data-sfx=\"boom\">141 €</div></div></div>",
+   "trans": "cut"
   },
   {
-   "voz": "Pero los intereses suben a tres mil quinientos setenta y uno. Casi el triple. Mira el total.",
-   "texto": "Pero los intereses suben a 3.571. Casi el triple. Mira el total.",
-   "trans": "cut",
-   "sfx": [
-    {
-     "t": 0.05,
-     "s": "scratch",
-     "v": 0.5
-    }
-   ],
-   "html": "<div data-video='{\"src\": \"3d/curva.mp4\", \"dim\": 0.4}'></div><div class=\"col center\" style=\"gap:18px;margin-top:-300px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">INTERESES</div><div class=\"tag\" data-in=\"1.0\" data-a=\"left\" style=\"font-size:42px\">A 8 AÑOS</div><div data-in=\"2.0\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:230px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.85)\">3.571 €</div></div><div class=\"tag\" data-in=\"2.8\" data-a=\"left\" style=\"font-size:42px\">A 3 AÑOS: 1.281 €</div><h1 class=\"condensed\" data-in=\"3.4\" data-a=\"up\" style=\"font-size:120px;text-shadow:0 10px 60px rgba(0,0,0,.85)\">casi el triple</h1><div class=\"tag g\" data-in=\"4.3\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">MIRA EL TOTAL</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Intereses totales: 3.571 € a 8 años y 1.281 € a 3 años (10.000 € al 8 % TIN; cálculo propio).</div>"
+   "voz": "Pero los intereses suben a tres mil quinientos setenta y uno. A tres años eran mil doscientos ochenta y uno.",
+   "texto": "Pero los intereses suben a 3.571. A 3 años eran 1.281.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">INTERESES</div><div data-win=\"intereses totales\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:circle-dollar-sign\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\"><span>A 8 años</span><b>3.571 €</b></div><div class=\"v3row\" data-in=\"2.4\" data-a=\"left\"><span>A 3 años</span><b>1.281 €</b></div><div class=\"v3big\" style=\"font-size:130px;text-align:center;overflow:hidden;line-height:1.15\" data-in=\"3.6\" data-a=\"punch\" data-sfx=\"boom\">×2,8</div><div data-in=\"1.2\" data-a=\"fade\" style=\"font:700 28px Inter;color:#C9C9C4;text-align:center;margin-top:8px\">total de intereses pagados</div></div><div data-in=\"4.6\" data-a=\"up\" style=\"font:800 40px Inter;color:#0A0A0A;text-align:center\">Casi el <span style=\"color:#B8860B\">triple</span></div></div>",
+   "trans": "cut"
   },
   {
-   "voz": "Envíaselo a quien va a pedir uno.",
-   "texto": "Envíaselo a quien va a pedir uno.",
-   "trans": "fade",
-   "sfx": [
-    {
-     "t": 0.2,
-     "s": "success",
-     "v": 0.5
-    }
-   ],
-   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-40px\"><i data-icon=\"lucide:send\" data-size=\"150\" class=\"g\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h1 class=\"condensed\" data-in=\"0.3\" data-a=\"up\" style=\"font-size:110px;text-align:center\">envíaselo a quien<br><span class=\"g\">va a pedir uno</span></h1><div class=\"tag\" data-in=\"1.0\" data-a=\"left\" style=\"font-size:40px\">CUOTA × MESES = TOTAL</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+   "voz": "El arreglo: mira el coste total y la te a e, no la cuota.",
+   "texto": "El arreglo: mira el coste total y la TAE, no la cuota.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">EL ARREGLO</div><div data-win=\"antes de firmar\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:file-check\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\" data-in=\"0.4\" data-a=\"left\"><span>Coste total</span><b>cuota × meses</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>TAE</span><b>incluye comisiones</b></div><div class=\"v3row\" data-in=\"2.4\" data-a=\"left\"><span>Cuota</span><b>lo último</b></div></div><div class=\"src\" style=\"font:600 22px Inter;color:#6F6F6B;text-align:center\">Ejemplo: 10.000 € al 8 % TIN, sin comisiones. Cálculo propio.</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Tú qué miras primero? Comenta cuota o total.",
+   "texto": "¿Tú qué miras primero? Comenta CUOTA o TOTAL.",
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-160px\"><div class=\"dark\" style=\"font-size:62px\">¿Tú qué miras primero?</div><div class=\"v3chip\" data-in=\"0.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">COMENTA «CUOTA» O «TOTAL»</div><div class=\"dark\" data-in=\"0.8\" data-a=\"up\" style=\"font-size:44px\">Envíaselo a quien va a pedir uno</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div>",
+   "trans": "cut"
   }
  ]
 }
