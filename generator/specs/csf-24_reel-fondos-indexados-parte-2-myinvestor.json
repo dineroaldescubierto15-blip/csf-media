@@ -95,14 +95,14 @@
    "trans": "cut"
   },
   {
-   "voz": "Con diez mil, un fondo al uno coma ocho por ciento te cobra al año ciento ochenta.",
-   "texto": "Con 10.000, un fondo al 1,8 % te cobra al año 180.",
+   "voz": "Con diez mil, un fondo caro te cobra al año ciento ochenta.",
+   "texto": "Con 10.000, un fondo caro te cobra al año 180.",
    "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">EL CARO</div><div data-win=\"comisión anual · 10.000 €\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:circle-dollar-sign\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\"><span>Invertido</span><b>10.000 €</b></div><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\"><span>Fondo caro</span><b>1,8 %</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\"><span>Al año</span><b>180 €</b></div><div data-in=\"3.8\" data-a=\"fade\" style=\"font:700 28px Inter;color:#C9C9C4;text-align:center;margin-top:8px\">cada año, aunque pierda</div></div></div>",
    "trans": "cut"
   },
   {
-   "voz": "Un indexado del ese pe quinientos al cero coma cero cinco: cinco euros.",
-   "texto": "Un indexado del S&P 500 al 0,05 %: 5 euros.",
+   "voz": "Un indexado del ese pe quinientos, muy barato: cinco euros.",
+   "texto": "Un indexado del S&P 500, muy barato: 5 euros.",
    "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">EL BARATO</div><div data-win=\"comisión anual · 10.000 €\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:circle-dollar-sign\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\"><span>Indexado S&P 500</span><b>0,05 %</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Al año</span><b>5 €</b></div><div class=\"v3big\" style=\"font-size:130px;text-align:center;overflow:hidden;line-height:1.15\" data-in=\"2.4\" data-a=\"punch\" data-sfx=\"boom\">5 €</div><div data-in=\"3.6\" data-a=\"fade\" style=\"font:700 28px Inter;color:#C9C9C4;text-align:center;margin-top:8px\">36 veces menos</div></div></div>",
    "trans": "cut"
   },
@@ -121,7 +121,7 @@
   {
    "voz": "¿Sabes cuánto te cobra tu fondo? Comenta sí o no.",
    "texto": "¿Sabes cuánto te cobra tu fondo? Comenta SÍ o NO.",
-   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-160px\"><div class=\"dark\" style=\"font-size:62px\">¿Sabes cuánto te cobra tu fondo?</div><div class=\"v3chip\" data-in=\"0.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">COMENTA «SÍ» O «NO»</div><div class=\"dark\" data-in=\"0.8\" data-a=\"up\" style=\"font-size:44px\">Publicidad: enlace de invitación en el perfil</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div>",
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-160px\"><div class=\"dark\" style=\"font-size:62px\">¿Sabes cuánto te cobra tu fondo?</div><div class=\"v3chip\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">COMENTA «SÍ» O «NO»</div><div class=\"dark\" data-in=\"0.4\" data-a=\"up\" style=\"font-size:44px\">Publicidad: enlace de invitación en el perfil</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div>",
    "trans": "cut"
   }
  ]
