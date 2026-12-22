@@ -94,6 +94,12 @@ Lo esencial está resumido abajo; si dudas, léelo.
   portada y sin repetir serie dos días seguidos. El gancho es lo más importante: consecuencia primero, hueco de
   información, que señale a quien lo ve y que se pague lo prometido; test de 3 ganchos (intriga, concreción, me toca;
   ≥ 12/15) en `plan.ganchos`. Nunca "hoy te explico" ni contexto primero.
+- **GANCHO DIRECTO EN TODOS LOS REELS (22-12-2026, Pol: «tenen molt més impacte… i fan augmentar la retenció»; MANDA sobre
+  §0-§1 de `docs/ganchos.md` en la escena 1)**: la escena 1 abre con una pregunta o frase directa y provocadora que señala
+  una consecuencia para quien mira, como «¿Por qué no deberías comprar lotería?», «¿Por qué pierdes dinero con…?»,
+  «Tienes X probabilidades de perder…» (modelo: csf-130). En pantalla, la frase grande + la cifra que la demuestra
+  («98 de 100 pierden dinero»), y la escena 2 lo paga con el dato. Siempre verdadero y calculado (la regla de Pol: persuasivo
+  sí, mentir nunca); las prohibiciones de «Nunca…»/«No hagas…» y de preguntas que filtran ya no aplican a este gancho.
 - **GANCHOS (20-12-2026, recerca a fons de Pol; `docs/ganchos.md` §0-§1, manda)**: concreto y creíble antes que
   ingenioso. Retos: «CIFRA €. Solo + acción cotidiana». Resto: contraste interno de dos datos en ≤ 2 frases, resultado
   primero, marco de ganancia (una pérdida, solo como «error que cuesta X € + arreglo»); nunca una noticia de mercado,

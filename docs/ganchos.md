@@ -20,6 +20,12 @@ salto, 1.972 vídeos del nicho, datos de plataforma y estudios académicos. Lo e
   orientación, no como hechos. Lo de ≤ 18 sílabas no se relaciona con el salto en nuestros datos (n=59): se queda como
   regla de claridad.
 
+## 0a. Gancho directo (22-12-2026, Pol; manda en la escena 1)
+Pregunta o frase directa con consecuencia para quien mira, demostrada con una cifra en pantalla en el fotograma 0 y pagada en la
+escena 2. Ejemplos: «¿Por qué no deberías comprar lotería?» (+ «98 de 100 pierden dinero»), «¿Por qué pierdes dinero con la
+tarjeta?», «Tienes 1 entre 100.000 de que te toque el Gordo», «Si cobras en 14 pagas, esto te interesa». Siempre con datos
+verdaderos y calculados; ≤ 18 sílabas en la voz. Modelo: `generator/specs/csf-130_reel-por-que-no-comprar-loteria.json`.
+
 ## 0b. Fórmulas nuevas (21-12-2026, Pol; de un repositorio de skills de Instagram revisado, MIT)
 **Prueba E9 (decisión de Pol: «ho hauríem de provar com a mínim»)**, 1 de cada 4 Reels que no sean reto, alternando con control:
 - **Primera persona verdadera**: «He hecho los números de…», «Este error me habría costado 3.200 €». La marca puede hablar
