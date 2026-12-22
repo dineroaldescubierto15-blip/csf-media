@@ -5,93 +5,68 @@
  "ritmo": true,
  "grano": true,
  "fondo": "none",
- "escenas3d": {
-  "script": "generator/escenas3d/csf-91_reel-reto-escalera-1-por-ciento-936.py",
-  "tomas": {
-   "tarros": 150,
-   "caida": 120
-  },
-  "res": [
-   720,
-   1280
-  ],
-  "samples": 24,
-  "trozo": 30,
-  "polyhaven": {
-   "hdri": [
-    "studio_small_09",
-    "brown_photostudio_02",
-    "photo_studio_loft_hall"
-   ],
-   "tex_tela": [
-    "fabric_leather_02",
-    "denim_fabric",
-    "fabric_pattern_07"
-   ]
-  }
- },
  "plan": {
-  "formato": "Retos de ahorro 2027 (serie, para seguidores) con el ARCO MODERNO. Haz la cuenta + truco final + plantilla gratis (palabra ESCALERA).",
+  "formato": "Retos de ahorro 2027 (serie) en estilo v3-A con la fórmula del calendario y gancho directo (revisión de Pol, 22-12-2026).",
   "idea": "Reto de la escalera del 1 %: cada mes apartas un 1 % más del sueldo (enero 1 %, diciembre 12 %). Con 1.200 € netos: de 12 € a 144 € al mes, 936 € en el año (78 % de un sueldo).",
   "por_que_se_comparte": "Ganancia en positivo, de muy poco (1 %) a mucho (936 €), empieza el 1 de enero, se adapta a cualquier sueldo (plantilla web que calcula tu cantidad) y se propone a alguien; plantilla gratis por comentario.",
   "palabra_clave": "Reto de ahorro 2027",
   "palabra_reto": "ESCALERA",
   "ganchos": [
-   "Treinta y uno de diciembre. Novecientos treinta y seis euros en doce tarros. (5, 5, 5, 5)",
-   "Empiezas con un uno por ciento y acabas el año con novecientos treinta y seis euros. (4, 4, 5, 4)",
-   "El reto de ahorro que crece contigo. (3, 3, 3, 2)"
+   "¿Quieres ahorrar casi mil euros? Empieza con doce euros. (5, 5, 4)",
+   "¿Quieres ahorrar casi mil euros empezando con doce? (4, 4, 5)",
+   "Novecientos treinta y seis euros. Solo subiendo un uno por ciento. (4, 4, 3)"
   ],
-  "gancho": "Treinta y uno de diciembre. Novecientos treinta y seis euros en doce tarros.",
-  "bucle": "Escena 2 promete la plantilla al final; la cuenta llega en la 5, el truco en la 6 y la plantilla en el cierre (Comenta ESCALERA). Los tarros del final (tabla) enlazan con los doce tarros del principio.",
+  "gancho": "¿Quieres ahorrar casi mil euros? Empieza con doce euros.",
+  "bucle": "Escena 2 promete la plantilla; se paga en el cierre (Comenta ESCALERA).",
   "arco": [
    {
     "escena": 1,
     "nivel": 70,
-    "que": "Resultado primero: 31 de diciembre, 936 € en 12 tarros (toma 3D)."
+    "que": "escalera de 12 barras + 936 €"
    },
    {
     "escena": 2,
     "nivel": 90,
-    "que": "Contraste: empezaste con un 1 % (slam). Bucle abierto: plantilla al final."
+    "que": "tarjeta del reto + sello"
    },
    {
     "escena": 3,
     "nivel": "pico",
-    "que": "La regla: +1 % cada mes, barras en escalera."
+    "que": "barras que crecen"
    },
    {
     "escena": 4,
     "nivel": "pico",
-    "que": "Ejemplo: 1.200 € de sueldo → 12 € en enero (rodillo)."
+    "que": "nómina + rodillo"
    },
    {
     "escena": 5,
     "nivel": "pico",
-    "que": "Diciembre 144 € y la cuenta: 936 € (punch, monedas que caen en 3D)."
+    "que": "filas y total"
    },
    {
     "escena": 6,
     "nivel": "pico",
-    "que": "Truco: tan poco al principio que casi no se nota (escena clara)."
+    "que": "interruptor"
    },
    {
     "escena": 7,
     "nivel": "cierre",
-    "que": "Comenta ESCALERA: plantilla gratis por privado."
+    "que": "plantilla"
    }
   ],
-  "donde_se_aplana": "Escena 4 (ejemplo): lleva el sueldo que se escribe y el rodillo; la 3 y la 5 llevan barras y la toma 3D.",
+  "donde_se_aplana": "Escena 4 (ejemplo): ventana de nómina con filas que entran y rodillo.",
   "re_ganchos": [
-   "~4 s: 'Y empezaste apartando solo un 1 %'",
-   "~9 s: 'La regla'",
-   "~14 s: 'Con un sueldo de 1.200'",
-   "~18 s: 'Haz la cuenta'",
-   "~23 s: 'El truco'"
+   "~3 s: plantilla al final",
+   "~8 s: la regla",
+   "~14 s: con un sueldo de 1.200",
+   "~19 s: haz la cuenta",
+   "~25 s: a la mitad"
   ],
-  "recompensa": "La cuenta exacta (de 12 € a 144 € al mes, 936 € al año) y el truco para no abandonar.",
+  "recompensa": "La cuenta exacta (de 12 € a 144 €, 936 € al año) y la versión a la mitad (468 €).",
   "cta": "Comenta ESCALERA y te llega la plantilla gratis (caption: guardar para el 1 de enero y seguir la serie).",
-  "skills": "Blender (escena propia: 12 tarros de cristal con monedas estilizadas sobre tela oscura; cristal transparente con Fresnel, blender-lighting-lookdev key/fill/rim, blender-animation para la caída, blender-rendering AgX), polyhaven (HDRI de estudio + tela), gsap/hyperframes (type, wheel, slam, punch, stamp), dataviz (barras 1-12 %), earshot (escucha).",
-  "visual": "3D objeto a medida: 12 tarros de cristal con monedas en escalera sobre tela oscura (superficie nueva) + iconos + gráfico de barras + escena clara",
+  "skills": "chart-animation, animated-infographic, gsap",
+  "visual": "interfaz v3-A: escalera de 12 barras, ventanas de nómina y cuenta, interruptor, plantilla",
   "claridad": "Una sola idea (cada mes un 1 % más). El sueldo (1.200 €) se dice y se escribe como ejemplo; la suma está en pantalla. Monedas estilizadas, sin imitar monedas reales.",
   "fuentes": [
    "Cálculo propio con Python: 1.200 € × 1 % … 12 % = 12 € … 144 €; suma 1+…+12 = 78 → 1.200 × 0,78 = 936 €"
@@ -101,116 +76,75 @@
   "guion_analisis": [
    {
     "escena": 1,
-    "idea": "El resultado a final de año",
+    "idea": "escalera de 12 barras + 936 €",
     "clave": "936",
-    "visual": "toma 3D: 12 tarros de cristal con monedas que suben como una escalera",
-    "texto_pantalla": "RETOS DE AHORRO 2027 · N.º 8 / 31 DE DICIEMBRE / 936 € / en 12 tarros",
-    "cambios": [
-     "0,0 s todo visible (portada)",
-     "travelling 3D",
-     "zoom de ritmo"
-    ]
+    "visual": "escalera de 12 barras + 936 €",
+    "texto_pantalla": "936"
    },
    {
     "escena": 2,
-    "idea": "Contraste: empezaste con un 1 %",
-    "clave": "1 %",
-    "visual": "icono brote + 1 % con slam + chip plantilla",
-    "texto_pantalla": "empezaste con / 1 % / AL FINAL: PLANTILLA GRATIS",
-    "cambios": [
-     "0,0 s icono",
-     "0,2 s 'empezaste con'",
-     "1,3 s slam 1 %",
-     "2,5 s chip plantilla",
-     "3,4 s icono archivo",
-     "4,4 s chip papel/móvil"
-    ]
+    "idea": "tarjeta del reto + sello",
+    "clave": "plantilla",
+    "visual": "tarjeta del reto + sello",
+    "texto_pantalla": "plantilla"
    },
    {
     "escena": 3,
-    "idea": "La regla del reto",
+    "idea": "barras que crecen",
     "clave": "+1 %",
-    "visual": "barras de 1 % a 12 % (la escalera) + chips enero/diciembre",
-    "texto_pantalla": "LA REGLA / cada mes +1 % / ENERO 1 % / DICIEMBRE 12 %",
-    "cambios": [
-     "0,0 s chip",
-     "0,4 s título",
-     "1,6 s barras",
-     "2,4 s enero",
-     "3,3 s diciembre"
-    ]
+    "visual": "barras que crecen",
+    "texto_pantalla": "+1 %"
    },
    {
     "escena": 4,
-    "idea": "Ejemplo con 1.200 € de sueldo",
+    "idea": "nómina + rodillo",
     "clave": "12",
-    "visual": "icono cartera + sueldo escrito + 12 € en rodillo",
-    "texto_pantalla": "SUELDO: 1.200 € / en enero apartas / 12 €",
-    "cambios": [
-     "0,0 s icono",
-     "0,6 s chip sueldo",
-     "1,9 s texto",
-     "2,6 s rodillo 12 €"
-    ]
+    "visual": "nómina + rodillo",
+    "texto_pantalla": "12"
    },
    {
     "escena": 5,
-    "idea": "Diciembre y la cuenta del año",
+    "idea": "filas y total",
     "clave": "936",
-    "visual": "toma 3D: monedas que caen en el tarro de diciembre + 144 € rodillo + 936 € punch",
-    "texto_pantalla": "DICIEMBRE · 12 % / 144 € / 12 + 24 + … + 144 / 936 € / en un año",
-    "cambios": [
-     "0,0 s chip",
-     "0,6 s 144 €",
-     "1,8 s la suma",
-     "3,0 s 936 € punch",
-     "3,5 s 'en un año'"
-    ]
+    "visual": "filas y total",
+    "texto_pantalla": "936"
    },
    {
     "escena": 6,
-    "idea": "El truco: empezar con poco",
-    "clave": "casi no",
-    "visual": "escena clara: icono tendencia + texto + chips",
-    "texto_pantalla": "EL TRUCO / casi no se nota / EN DICIEMBRE / YA ES COSTUMBRE",
-    "cambios": [
-     "0,0 s chip",
-     "0,6 s icono",
-     "1,4 s texto",
-     "3,0 s chip",
-     "3,6 s chip dorado"
-    ]
+    "idea": "interruptor",
+    "clave": "468",
+    "visual": "interruptor",
+    "texto_pantalla": "468"
    },
    {
     "escena": 7,
-    "idea": "Plantilla gratis",
+    "idea": "plantilla",
     "clave": "ESCALERA",
-    "visual": "tabla del reto en miniatura + chip COMENTA «ESCALERA»",
-    "texto_pantalla": "COMENTA «ESCALERA» / plantilla gratis por mensaje privado",
-    "cambios": [
-     "0,0 s chip",
-     "0,2 s tabla",
-     "0,6 s texto"
-    ]
+    "visual": "plantilla",
+    "texto_pantalla": "ESCALERA"
    }
-  ]
+  ],
+  "ganxo_tipus": "pregunta_directa",
+  "marc": "ganancia"
  },
  "scenes": [
   {
-   "voz": "Treinta y uno de diciembre. Novecientos treinta y seis euros en doce tarros.",
-   "texto": "31 de diciembre. 936 euros en 12 tarros.",
+   "voz": "¿Quieres ahorrar casi mil euros? Empieza con doce euros.",
+   "texto": "¿Quieres ahorrar casi 1.000 €? Empieza con 12 €.",
+   "trans": "cut",
    "sfx": [
     {
-     "t": 0.02,
+     "t": 0.05,
      "s": "boom",
-     "v": 0.9
+     "v": 0.8
     }
    ],
-   "html": "<div data-video='{\"src\": \"3d/tarros.mp4\", \"dim\": 0.5, \"velocidad\": 0.9}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-260px\"><div class=\"tag g\" style=\"font-size:40px\">RETOS DE AHORRO 2027 · N.º 8</div><div class=\"tag\" style=\"font-size:40px\">31 DE DICIEMBRE</div><div class=\"big2 g\" style=\"font-size:250px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.85)\">936 €</div><h1 class=\"condensed\" style=\"font-size:104px;text-shadow:0 10px 60px rgba(0,0,0,.85)\">en 12 tarros</h1></div>"
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:150px\"><div style=\"font:900 70px Inter;color:#0A0A0A;text-align:center;line-height:1.06;margin:0 0 6px\">¿QUIERES AHORRAR<br><span style=\"color:#B8860B\">CASI 1.000 €?</span><div style=\"font:800 28px Inter;color:#6F6F6B;margin-top:8px\"><i data-icon=\"lucide:piggy-bank\" data-size=\"44\" style=\"color:#0A0A0A;vertical-align:-10px;margin-right:10px\"></i>RETOS DE AHORRO 2027 · N.º 8</div></div><div data-win=\"reto_escalera_2027\" id=\"w1\"><div id=\"n1\" class=\"v3big\" style=\"font-size:230px;text-align:center\">936 €</div><div id=\"c1\" style=\"font:800 46px Inter;color:#F5F5F2;text-align:center;margin:6px 0 26px\">empezando con <span style=\"color:#F4C542\">12 €</span></div><div id=\"b1\" style=\"display:flex;align-items:flex-end;gap:12px;height:250px\"><i style=\"display:block;flex:1;height:21px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:42px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:62px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:83px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:104px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:125px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:146px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:167px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:188px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:208px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:229px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:250px;border-radius:8px 8px 0 0;background:#F4C542\"></i></div><div style=\"display:flex;justify-content:space-between;font:800 34px Inter;color:#CFCFCA;margin-top:12px\"><span>ene · 12 €</span><span style=\"color:#F4C542\">dic · 144 €</span></div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#b1>i\",{scaleY:.15,transformOrigin:\"bottom\",duration:.3,stagger:.09,ease:\"back.out(1.6)\"},0.15);tl.to(\"#c1\",{scale:1.12,yoyo:true,repeat:1,duration:.2},1.6);tl.to(\"#n1\",{scale:1.07,yoyo:true,repeat:1,duration:.2},2.3);}</script>",
+   "dur": 3.3
   },
   {
-   "voz": "Y empezaste apartando solo un uno por ciento. Al final, la plantilla gratis para hacerlo.",
-   "texto": "Y empezaste apartando solo un 1 %. Al final, la plantilla gratis para hacerlo.",
+   "voz": "Es el reto de la escalera. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto de la escalera. Al final, la plantilla gratis para hacerlo.",
    "trans": "cut",
    "sfx": [
     {
@@ -219,36 +153,50 @@
      "v": 0.6
     }
    ],
-   "html": "<div class=\"bgword\">1 %</div><div class=\"col center\" style=\"gap:24px\"><i data-icon=\"lucide:sprout\" data-size=\"170\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><h2 data-in=\"0.2\" data-a=\"fade\" style=\"font-size:80px\">empezaste con</h2><div data-in=\"1.3\" data-d=\"0.45\" data-a=\"slam\" data-dir=\"left\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:300px;line-height:.95;text-align:center;white-space:nowrap\">1 %</div></div><div class=\"tag g\" data-in=\"2.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:40px\">AL FINAL: PLANTILLA GRATIS</div><i data-icon=\"lucide:file-check\" data-size=\"110\" class=\"g\" data-in=\"3.4\" data-a=\"pop\"></i><div class=\"tag\" data-in=\"4.4\" data-a=\"left\" style=\"font-size:36px\">EN PAPEL O EN EL MÓVIL</div></div>"
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:28px;margin-top:40px\"><div class=\"v3c\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\" style=\"padding:26px 60px\"><i data-icon=\"lucide:trending-up\" data-size=\"170\" class=\"g\" data-in=\"0.8\" data-a=\"pop\"></i></div><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:112px;text-align:center;line-height:1.02\">RETO DE LA<br>ESCALERA</div><div class=\"v3c\" data-in=\"1.35\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.9\" data-a=\"left\">EN PAPEL O EN EL MÓVIL</div></div>"
   },
   {
    "voz": "La regla: cada mes, un uno por ciento más. Enero, uno. Diciembre, doce.",
    "texto": "La regla: cada mes, un 1 % más. Enero, 1. Diciembre, 12.",
-   "trans": "whip",
+   "trans": "cut",
    "sfx": [
     {
      "t": 0.05,
      "s": "swipe",
-     "v": 0.6
+     "v": 0.5
     }
    ],
-   "html": "<div class=\"col center\" style=\"gap:18px;margin-top:-60px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">LA REGLA</div><h1 class=\"condensed\" data-in=\"0.4\" data-a=\"left\" style=\"font-size:100px;text-align:center\">cada mes<br><span class=\"g\">+1 %</span></h1><div data-chart='{\"type\": \"bar\", \"data\": [1,2,3,4,5,6,7,8,9,10,11,12], \"labels\": [\"E\",\"F\",\"M\",\"A\",\"M\",\"J\",\"J\",\"A\",\"S\",\"O\",\"N\",\"D\"], \"unit\": \" %\", \"in\": 1.6, \"d\": 1.6, \"mark\": 11, \"sfx\": \"riser\", \"w\": 880, \"h\": 420}' data-in=\"1.5\" data-a=\"fade\" style=\"width:880px;height:440px\"></div><div class=\"row\" style=\"gap:40px\"><div class=\"tag\" data-in=\"2.4\" data-a=\"left\" style=\"font-size:42px\">ENERO 1 %</div><div class=\"tag g\" data-in=\"3.3\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:42px\">DICIEMBRE 12 %</div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Porcentaje de tu sueldo neto que apartas cada mes.</div>"
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:110px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA</div><div data-win=\"cada mes, un peldaño\" data-in=\"0\" data-a=\"up\"><div class=\"v3big\" data-in=\"0.9\" data-a=\"pop\" style=\"font-size:150px;text-align:center;margin-bottom:24px\">+1 %</div><div id=\"b3\" style=\"display:flex;align-items:flex-end;gap:12px;height:240px\"><i style=\"display:block;flex:1;height:20px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:40px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:60px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:80px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:100px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:120px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:140px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:160px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:180px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:200px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:220px;border-radius:8px 8px 0 0;background:#C99A1E\"></i><i style=\"display:block;flex:1;height:240px;border-radius:8px 8px 0 0;background:#F4C542\"></i></div><div class=\"v3row\" data-in=\"2.4\" data-a=\"left\"><span>Enero</span><b>1 % del sueldo</b></div><div class=\"v3row\" data-in=\"3.4\" data-a=\"left\" data-sfx=\"pop\"><span>Diciembre</span><b style=\"color:#F4C542\">12 % del sueldo</b></div></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Porcentaje de tu sueldo neto que apartas cada mes: un punto más que el mes anterior.</div><script>{const tl=TL(2);tl.from(\"#b3>i\",{scaleY:0,transformOrigin:\"bottom\",duration:.3,stagger:.12,ease:\"power2.out\"},0.5);}</script>"
   },
   {
-   "voz": "Con un sueldo de mil doscientos euros, en enero apartas doce.",
-   "texto": "Con un sueldo de 1.200 euros, en enero apartas 12.",
-   "trans": "zoom",
-   "html": "<div class=\"bgword\">enero</div><div class=\"col center\" style=\"gap:26px\"><i data-icon=\"lucide:wallet\" data-size=\"150\" class=\"w\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\"></i><div class=\"tag\" data-in=\"0.6\" data-a=\"left\" style=\"font-size:48px\"><span data-in=\"0.7\" data-a=\"type\" data-sfx=\"type\">SUELDO: 1.200 €</span></div><h2 data-in=\"1.9\" data-a=\"up\" style=\"font-size:76px\">en enero apartas</h2><div class=\"big2 g\" data-in=\"2.6\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"12\" data-suf=\" €\" style=\"font-size:260px;white-space:nowrap\"></div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo: 1.200 € netos al mes × 1 % = 12 €.</div>"
+   "voz": "Imagina que cobras mil doscientos. En enero apartas doce euros.",
+   "texto": "Imagina que cobras 1.200. En enero apartas 12 euros.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px;margin-top:80px\"><div data-win=\"ejemplo · tu_nómina\" data-in=\"0\" data-a=\"up\"><div style=\"display:flex;justify-content:center;margin-bottom:14px\"><i data-icon=\"lucide:wallet\" data-size=\"120\" class=\"g\" data-in=\"0\" data-a=\"pop\"></i></div><div class=\"v3row\" data-in=\"0.7\" data-a=\"left\"><span>Sueldo neto</span><b>1.200 €</b></div><div class=\"v3row\" data-in=\"1.9\" data-a=\"left\"><span>En enero</span><b style=\"color:#F4C542\">× 1 %</b></div><div class=\"v3big\" data-in=\"2.7\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"12\" data-suf=\" €\" style=\"font-size:230px;text-align:center;margin-top:20px\"></div></div><div class=\"v3chip\" data-in=\"3.4\" data-a=\"stamp\" data-sfx=\"pop\">A LA HUCHA</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo: 1.200 € netos al mes × 1 % = 12 €.</div>"
   },
   {
-   "voz": "En diciembre, ciento cuarenta y cuatro. Haz la cuenta: novecientos treinta y seis.",
-   "texto": "En diciembre, 144. Haz la cuenta: 936.",
-   "trans": "slide",
-   "html": "<div data-video='{\"src\": \"3d/caida.mp4\", \"dim\": 0.45}'></div><div class=\"col center\" style=\"gap:16px;margin-top:-200px\"><div class=\"tag\" data-in=\"0\" data-a=\"left\" style=\"font-size:44px\">DICIEMBRE · 12 %</div><div class=\"big2\" data-in=\"0.6\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"144\" data-suf=\" €\" style=\"font-size:170px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.85)\"></div><div class=\"tag g\" data-in=\"1.8\" data-a=\"left\" style=\"font-size:44px\"><span data-in=\"1.9\" data-a=\"type\" data-sfx=\"type\">12 + 24 + … + 144</span></div><div data-in=\"3.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"big2 g\" style=\"font-size:240px;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.85)\">936 €</div></div><h2 data-in=\"3.5\" data-a=\"up\" style=\"font-size:68px;margin:0;text-shadow:0 10px 60px rgba(0,0,0,.85)\">en un año</h2></div><div class=\"src\" data-in=\"0.4\" data-a=\"fade\">1.200 € × (1 + 2 + … + 12) % = 1.200 € × 78 % = 936 € (cálculo propio). Ahorro, no inversión: sin rentabilidad.</div>"
+   "voz": "En diciembre, ciento cuarentaicuatro euros. Haz la cuenta: novecientos treintaiséis euros.",
+   "texto": "En diciembre, 144 euros. Haz la cuenta: 936 euros.",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:28px;margin-top:80px\"><div data-win=\"12 meses · 2027\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\" data-in=\"0\" data-a=\"left\"><span>Enero</span><b>12 €</b></div><div class=\"v3row\" data-in=\"0.5\" data-a=\"left\"><span>Junio</span><b>72 €</b></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>Diciembre</span><b>144 €</b></div><div class=\"v3mono\" data-in=\"2.3\" data-a=\"fade\" style=\"text-align:center;margin-top:20px\">12 + 24 + 36 + … + 144</div><div data-in=\"4.0\" data-d=\"0.45\" data-a=\"punch\" data-sfx=\"boom\"><div class=\"v3big\" style=\"font-size:230px;text-align:center\">936 €</div></div></div><div class=\"v3chip\" data-in=\"4.6\" data-a=\"up\">EN UN AÑO</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">1.200 € × (1 + 2 + … + 12) % = 936 € (cálculo propio). Ahorro, no inversión.</div>"
   },
   {
-   "voz": "El truco: empiezas con tan poco que casi no se nota. Y en diciembre ya es costumbre.",
-   "texto": "El truco: empiezas con tan poco que casi no se nota. Y en diciembre ya es costumbre.",
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son cuatrocientos sesentaiocho euros.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son 468 euros.",
    "trans": "cut",
    "sfx": [
     {
@@ -257,20 +205,26 @@
      "v": 0.4
     }
    ],
-   "html": "<div class=\"fondo claro\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"tag\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:44px\">EL TRUCO</div><i data-icon=\"lucide:trending-up\" data-size=\"170\" data-in=\"0.6\" data-a=\"pop\" style=\"color:#0A0A0A\"></i><h1 class=\"condensed\" data-in=\"1.4\" data-a=\"up\" style=\"font-size:110px;color:#0A0A0A;text-align:center\">casi no<br>se nota</h1><div class=\"tag\" data-in=\"3.0\" data-a=\"left\" style=\"background:#0A0A0A;color:#F5F5F2;font-size:46px\">EN DICIEMBRE</div><div class=\"tag\" data-in=\"3.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"background:#0A0A0A;color:#F4C542;font-size:46px\">YA ES COSTUMBRE</div><div class=\"src\" data-in=\"0.5\" data-a=\"fade\" style=\"color:#5A5A56\">Si un mes no llegas, repite el porcentaje anterior. Transferencia automática el día de cobro.</div></div>"
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:24px;margin-top:100px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:80px\">¿Mucho?</div><div data-win=\"modo del reto\"><div class=\"tg\"><span id=\"m1\" class=\"on\">Completo</span><span id=\"m2\">A la mitad</span></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>Enero</span><b>6 €</b></div><div class=\"v3row\" data-in=\"1.5\" data-a=\"left\"><span>Diciembre</span><b>72 €</b></div><div class=\"v3big\" data-in=\"2.2\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"468\" data-suf=\" €\" style=\"font-size:220px;text-align:center;margin-top:14px\"></div></div><div class=\"v3chip\" data-in=\"3.4\" data-a=\"stamp\" data-sfx=\"pop\">¿COMPLETO O A LA MITAD?</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Medio punto más cada mes: 936 € ÷ 2 = 468 € (cálculo propio). Ahorro, no inversión: no da rentabilidad.</div><script>{const tl=TL(5);tl.set(\"#m1\",{className:\"\"},0.8);tl.set(\"#m2\",{className:\"on\"},0.8);}</script>"
   },
   {
    "voz": "Comenta escalera y te llega la plantilla gratis.",
    "texto": "Comenta ESCALERA y te llega la plantilla gratis.",
-   "trans": "fade",
+   "trans": "cut",
    "sfx": [
     {
-     "t": 0.2,
+     "t": 0.05,
      "s": "success",
      "v": 0.5
     }
    ],
-   "html": "<div class=\"col center\" style=\"gap:22px;margin-top:-30px\"><div class=\"tag g\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:46px\">COMENTA «ESCALERA»</div><img src=\"assets/tabla.png\" data-in=\"0.2\" data-a=\"pop\" style=\"width:300px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.6)\"><h2 data-in=\"0.6\" data-a=\"up\" style=\"margin:0;font-size:60px\">plantilla gratis<br>por mensaje privado</h2></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div>"
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «ESCALERA»</div><img id=\"tb7\" src=\"assets/tabla.png\" data-in=\"0\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">plantilla gratis<br>por mensaje privado</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(6);tl.to(\"#tb7\",{scale:1.08,duration:3,ease:\"none\"},0.3);}</script>"
   }
+ ],
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "Tu sueldo",
+  "2027"
  ]
 }
