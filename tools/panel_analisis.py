@@ -24,8 +24,8 @@ add("avui", "Els reptes d'estalvi fan el compte",
     f"Mediana d'un repte: {n(med(ret,'views'))} visualitzacions i {n(med(ret,'pct_visto'))} % vist ({len(ret)} Reels). "
     f"Mediana de la resta: {n(med(alt,'views'))} visualitzacions i {n(med(alt,'pct_visto'))} % vist ({len(alt)} Reels). "
     f"Un repte típic fa unes {d1(med(ret,'views')/med(alt,'views'))} vegades més visualitzacions.")
-p24 = c94["views_24h"] / c94["views"] * 100
-add("avui", "Un Reel es decideix en les primeres 24 hores",
+p24 = (c94["views_24h"] / c94["views"] * 100) if c94.get("views_24h") else None
+if p24 is not None: add("avui", "Un Reel es decideix en les primeres 24 hores",
     f"El calendari (csf-94) ja tenia {n(c94['views_24h'])} de les seves {n(c94['views'])} visualitzacions a les 24 h ({n(p24)} %). "
     "Passa el mateix amb tots: després del primer dia gairebé no creixen. Per tant, el que mana és el ganxo dels 3 primers segons, la portada i els comentaris de la primera hora.")
 add("avui", "Els vídeos que no són reptes estan estancats",

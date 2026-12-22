@@ -82,3 +82,5 @@ Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del d
 | Top 5 que no ves | 2 | csf-124 | Lo que se lleva Hacienda de cada premio de Navidad (cuarto: 0 €; Gordo: 72.000 €) · PREMIO |
 | Adivina la cifra | 2 | csf-125 | Lotería: 4.100 M€ jugados, 2.870 M€ vuelven, 1.230 M€ no; impuesto hasta 187 M€ |
 | Paradojas | 1 | csf-126 | El billete de 100 € que paga 500 € de deudas y vuelve a su dueño: compensar saldos · CUENTAS (herramienta de gastos en grupo) |
+| Hacienda te devuelve | 1 | csf-131 | Donativos: donar 250 € te cuesta 50 € (80 % de los primeros 250 €; 40-45 % del resto), antes del 31-12 · DONAR (calculadora de donativos) (E9, idea I28) |
+| Te deben dinero | 1 | csf-133 | Fianza: pasado un mes desde la entrega de llaves, genera el interés legal (LAU 36.4, 3,25 %); cierre SÍ/NO (E4) |
