@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>¿Cuánto te cuesta donar? · Capital Sin Filtros</title>
+<meta name="description" content="Calculadora de donativos: cuánto te descuenta Hacienda en la renta y cuánto te cuesta de verdad donar a una ONG. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E7E7E3;color:#0A0A0A;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:#0A0A0A;color:#F4C542;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+h1 span{background:#0A0A0A;color:#F4C542;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47;font-size:15px;line-height:1.5}
+.card{background:#111110;border:1px solid #0A0A0A;color:#F5F5F2;border-radius:14px;padding:18px;margin-top:18px;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+label{display:block;font-size:13px;color:#B9B9B4;margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:#F5F5F2;width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:#B9B9B4;font-weight:600}
+.seg{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.seg button{flex:1 1 22%;border:1px solid #3a3a3a;background:#0f0f0f;color:#F5F5F2;font:800 16px Inter,sans-serif;padding:10px;border-radius:10px;cursor:pointer}
+.chk{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:14px;color:#B9B9B4;line-height:1.4}
+.chk input{width:20px;height:20px;accent-color:#F4C542;flex:none;margin-top:1px}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:#F4C542;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+small{display:block;color:#B9B9B4;font-size:14px;margin-top:2px}
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+.cmp td{padding:9px 4px;border-bottom:1px solid #262626;font-size:15px;text-align:right}
+.cmp td:first-child{text-align:left;color:#B9B9B4}
+.cmp tr.t td{color:#F4C542;font-weight:800;border-bottom:0}
+.bar2{height:14px;border-radius:7px;overflow:hidden;display:flex;margin-top:14px;background:#222}
+.bar2 i{display:block;height:100%;transition:width .3s}
+.ley{display:flex;gap:14px;font-size:13px;color:#B9B9B4;margin-top:6px}.ley b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.lst{margin-top:6px}.lst div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #262626;font-size:15px;line-height:1.4}.lst div:last-child{border:0}.lst b{color:#F4C542}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.ig{display:none;background:#0A0A0A;color:#F5F5F2;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">CAPITAL SIN FILTROS · HACIENDA TE DEVUELVE</span>
+<h1>¿Cuánto te cuesta <span>donar</span>?</h1>
+<p class="sub">Pon lo que donas en el año a ONG y fundaciones acogidas a la Ley 49/2002. Te dice cuánto te descuenta Hacienda en la renta y cuánto te cuesta de verdad.</p>
+<div class="ig" id="ig">Estás en el navegador de Instagram: tus datos pueden borrarse al cerrarlo. Para guardarlos, abre esta página en Safari o Chrome (menú ··· → Abrir en el navegador).</div>
+<div class="card">
+ <label for="don">Lo que donas en el año</label>
+ <div class="inp"><input id="don" inputmode="decimal" value="250"><span>€</span></div>
+ <div class="seg" id="seg"></div>
+ <label class="chk"><input type="checkbox" id="rec"> Llevo dos años donando a la misma entidad igual o más (lo que pasa de 250 € deduce un 45 % en vez de un 40 %)</label>
+</div>
+<div class="card">
+ <label>Hacienda te descuenta</label><div class="big" id="ded">0 €</div><small id="sub"></small>
+ <div class="bar2"><i id="b1" style="background:#F4C542"></i><i id="b2" style="background:#F5F5F2"></i></div>
+ <div class="ley"><span><b style="background:#F4C542"></b>Hacienda</span><span><b style="background:#F5F5F2"></b>Tú</span></div>
+ <table class="cmp" id="t"></table>
+</div>
+<div class="card">
+ <label>Para que cuente (marca lo que tengas)</label>
+ <div class="lst" id="req"></div>
+</div>
+<p class="truco"><b>Antes del 31 de diciembre</b>: lo que dones hasta esa fecha cuenta en la renta de este año (la que haces en primavera). Solo te lo descuentan si pagas IRPF: si tu cuota sale a 0 €, la deducción no te llega.</p>
+<p class="src">Deducción estatal por donativos (Ley 49/2002, art. 19, tras el RDL 6/2023): 80 % de los primeros 250 € donados en el año, 40 % del resto (45 % si donas a la misma entidad igual o más los dos años anteriores). Límite: 10 % de tu base liquidable. Tu comunidad autónoma puede añadir una deducción propia. No aplica en el País Vasco ni en Navarra. Fuentes: Agencia Tributaria (Manual de Renta), TaxDown (consultado el 22-12-2026). Cálculo orientativo.</p>
+<footer>Capital Sin Filtros · Contenido informativo, no es asesoramiento financiero. Tus datos se guardan solo en este navegador.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),K="csf-donativos-v1";
+const R=["La entidad está acogida a la Ley 49/2002 (ONG, fundación…)","Le has dado tu DNI para que lo comunique a Hacienda","Tienes el certificado de la donación","Lo donas antes del 31 de diciembre","Pagas IRPF (tu cuota no sale a 0 €)"];
+const eur=v=>v.toLocaleString("es-ES",{maximumFractionDigits:2,minimumFractionDigits:v%1?2:0})+" €";
+let st={don:"250",rec:false,req:[]};
+try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+try{if(/Instagram|FBAN|FBAV/i.test(navigator.userAgent))$("ig").style.display="block"}catch(e){}
+$("don").value=st.don;$("rec").checked=st.rec;
+[50,100,250,500].forEach(v=>{const b=document.createElement("button");b.type="button";b.textContent=v+" €";b.onclick=()=>{$("don").value=v;calc()};$("seg").appendChild(b)});
+R.forEach((r,i)=>{const d=document.createElement("div");d.innerHTML='<input type="checkbox" style="width:20px;height:20px;accent-color:#F4C542;flex:none">'+'<span>'+r+'</span>';const c=d.firstChild;c.checked=!!st.req[i];c.onchange=()=>{st.req[i]=c.checked;save()};$("req").appendChild(d)});
+const n=s=>{const v=parseFloat(String(s).replace(/\./g,"").replace(",","."));return isFinite(v)&&v>0?v:0};
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function calc(){const d=n($("don").value),p=$("rec").checked?.45:.40,a=Math.min(d,250)*.8,b=Math.max(0,d-250)*p,x=Math.round((a+b)*100)/100,c=Math.round((d-x)*100)/100;
+ $("ded").textContent=eur(x);$("sub").textContent=d?("Donas "+eur(d)+" y te cuesta "+eur(c)+": Hacienda pone el "+Math.round(x/d*100)+" %."):"Pon una cantidad.";
+ $("b1").style.width=(d?x/d*100:0)+"%";$("b2").style.width=(d?c/d*100:0)+"%";
+ $("t").innerHTML='<tr><td>Primeros 250 € al 80 %</td><td>'+eur(Math.round(a*100)/100)+'</td></tr><tr><td>Resto al '+Math.round(p*100)+' %</td><td>'+eur(Math.round(b*100)/100)+'</td></tr><tr class="t"><td>Te cuesta de verdad</td><td>'+eur(c)+'</td></tr>';
+ st.don=$("don").value;st.rec=$("rec").checked;save()}
+$("don").oninput=calc;$("rec").onchange=calc;calc();
+</script>
+</body>
+</html>
