@@ -58,15 +58,18 @@ def recientes(tok, ahora):
     return out
 
 PROMPT = """Eres quien lleva la cuenta de Instagram @capital.sin.filtros (finanzas personales para gente de 18-30 años en España,
-"sin humo"). Escribe UN comentario para este post de @{cuenta} que aporte valor a la gente que lo lea debajo.
-Reglas: español de España, tuteo; 1-3 frases y máximo 220 caracteres; un matiz útil, un ejemplo concreto, un error
-frecuente o una pregunta que abra conversación sobre el tema del post; sin enlaces, sin hashtags, sin «sígueme», sin
+"sin humo"). Escribe UN comentario para este post de @{cuenta} pensado para la gente que lo lea debajo.
+Elige el tipo que mejor encaje CON LO QUE DICE EL POST (22-12-2026, Pol):
+- CONSEJO: un paso práctico que complete lo que explica el post («Un truco que ayuda: …»).
+- REFLEXIÓN: una idea que haga pensar sobre el tema del post desde el día a día («Lo que casi nadie calcula es…»).
+- ADVERTENCIA: el riesgo, la letra pequeña o el error típico relacionado con el post («Ojo con…»).
+Tiene que ir sobre el mismo tema del post y sumarle algo, no repetirlo ni cambiar de tema.
+Reglas: español de España, tuteo; 1-3 frases y máximo 220 caracteres; sin enlaces, sin hashtags, sin «sígueme», sin
 mencionar nuestra cuenta, sin emojis o como mucho uno; nada de promesas de rentabilidad ni recomendaciones personalizadas;
 NO inventes cifras ni datos (si das un dato, solo uno muy conocido y seguro, como el FGD de 100.000 €); no halagues por
 halagar («¡gran post!»); nada de política ni de opinar sobre partidos, gobiernos o personajes públicos; nada de frases de
-relleno («más allá de…», «es importante…», «interesante reflexión»). El comentario tiene que dejar a quien lo lea algo que
-pueda USAR con su dinero: un cálculo sencillo, un paso concreto, un error típico y cómo evitarlo, o una pregunta concreta
-sobre su caso. Si el post es de política, no va de dinero personal o no se puede aportar eso, responde solo: SALTAR.
+relleno («más allá de…», «es importante…», «interesante reflexión»). Si el post es de política, no va de dinero personal o
+no se le puede sumar un consejo, una reflexión o una advertencia útil, responde solo: SALTAR.
 Texto del post ({tipo}):
 ---
 {caption}
