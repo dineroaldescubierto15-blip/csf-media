@@ -21,7 +21,7 @@
    "Tu pensión no va a desaparecer. Pero puede ser bastante más pequeña. (4,4,3,4)",
    "Quince años cotizados: la mitad de pensión. (4,3,4,4)"
   ],
-  "gancho": "Mito: no vas a cobrar pensión. Pero puede ser la mitad.",
+  "gancho": "¿Por qué tu pensión puede ser la mitad? Depende de dos números.",
   "bucle": "Abre con «puede ser la mitad» sin decir de qué depende; se paga con los dos casos y la tabla.",
   "arco": [
    {
@@ -174,12 +174,14 @@
      "0,6 s texto"
     ]
    }
-  ]
+  ],
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
+  "marc": "pérdida con dato"
  },
  "scenes": [
   {
-   "voz": "Mito: no vas a cobrar pensión. Pero puede ser la mitad.",
-   "texto": "Mito: «no vas a cobrar pensión». Pero puede ser la mitad.",
+   "voz": "¿Por qué tu pensión puede ser la mitad? Depende de dos números.",
+   "texto": "¿Por qué tu pensión puede ser la mitad? Depende de dos números.",
    "sfx": [
     {
      "t": 0.02,
@@ -187,7 +189,7 @@
      "v": 0.7
     }
    ],
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:60px\"><div class=\"bub\" id=\"q1\" style=\"font-size:54px\">«No vas a cobrar pensión»</div><div class=\"v3chip\" id=\"m1\" style=\"font-size:64px;transform:rotate(-4deg)\">MITO</div><div data-win=\"tu_pension\" id=\"w1\"><div style=\"font:800 40px Inter;color:#8A8A85;text-align:center\">pero puede ser</div><div class=\"v3big\" style=\"font-size:230px;text-align:center;line-height:1\">50 %</div><div class=\"v3bar\"><i id=\"b1\" style=\"width:50%\"></i></div></div></div><div class=\"src\">Seguridad Social; BBVA Mi Jubilación (consultado el 17-12-2026).</div><script>{const tl=TL(0);tl.from(\"#q1\",{scale:.85,duration:.4,ease:\"power2.out\"},0);tl.from(\"#m1\",{scale:1.3,duration:.3,ease:\"power3.in\"},0.5);tl.from(\"#w1\",{y:40,duration:.4},0.2);tl.from(\"#b1\",{width:\"0%\",duration:1.2,ease:\"power2.out\"},0.6);tl.to(\"#w1 .v3big\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:60px\"><div class=\"v3chip\" style=\"font-size:26px\">MITO</div><div class=\"hookq\" style=\"font:900 60px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:30px 0 6px\">¿POR QUÉ TU PENSIÓN<br><span style=\"color:#B8860B\">PUEDE SER LA MITAD?</span></div><div data-win=\"tu_pension\" id=\"w1\"><div style=\"font:800 40px Inter;color:#8A8A85;text-align:center\">pero puede ser</div><div class=\"v3big\" style=\"font-size:230px;text-align:center;line-height:1\">50 %</div><div class=\"v3bar\"><i id=\"b1\" style=\"width:50%\"></i></div></div></div><div class=\"src\">Seguridad Social; BBVA Mi Jubilación (consultado el 17-12-2026).</div><script>{const tl=TL(0);tl.from(\"#q1\",{scale:.85,duration:.4,ease:\"power2.out\"},0);tl.from(\"#m1\",{scale:1.3,duration:.3,ease:\"power3.in\"},0.5);tl.from(\"#w1\",{y:40,duration:.4},0.2);tl.from(\"#b1\",{width:\"0%\",duration:1.2,ease:\"power2.out\"},0.6);tl.to(\"#w1 .v3big\",{scale:1.1,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
    "trans": "cut"
   },
   {

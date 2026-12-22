@@ -21,7 +21,7 @@
    "El creador de bitcoin tiene un millón de bitcoins. Y nadie sabe quién es. (4,4,4,4)",
    "Cuarenta mil millones de euros quietos en un monedero. (4,3,4,3)"
   ],
-  "gancho": "Más de un millón de bitcoins. Sin tocar desde dos mil diez.",
+  "gancho": "¿Por qué nadie toca un millón de bitcoins desde dos mil diez?",
   "bucle": "El principio deja abierto de quién son y por qué no se mueven; el final pregunta quién es Satoshi (A/B) y vuelve al monedero quieto.",
   "arco": [
    {
@@ -172,12 +172,14 @@
      "1,4 s chip"
     ]
    }
-  ]
+  ],
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
+  "marc": "pérdida con dato"
  },
  "scenes": [
   {
-   "voz": "Más de un millón de bitcoins. Sin tocar desde dos mil diez.",
-   "texto": "Más de un millón de bitcoins. Sin tocar desde 2010.",
+   "voz": "¿Por qué nadie toca un millón de bitcoins desde dos mil diez?",
+   "texto": "¿Por qué nadie toca un millón de bitcoins desde 2010?",
    "sfx": [
     {
      "t": 0.02,
@@ -185,7 +187,7 @@
      "v": 0.7
     }
    ],
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:80px\"><div data-win=\"monedero_desconocido\" id=\"w1\"><div style=\"display:flex;align-items:center;gap:22px;justify-content:center\"><i data-icon=\"si:bitcoin\" data-size=\"120\" class=\"g\" id=\"lg\"></i><div class=\"v3big\" style=\"font-size:150px;white-space:nowrap\">+1.000.000</div></div><div style=\"font:800 46px Inter;color:#F5F5F2;text-align:center;margin:6px 0 20px\">bitcoins en un monedero</div><div class=\"v3row\" id=\"r1\"><span>Último movimiento</span><b>2010</b></div><div class=\"v3row\" id=\"r2\"><span>Dueño</span><b>¿?</b></div></div><div class=\"v3chip\" id=\"st1\" style=\"font-size:52px\">SIN TOCAR EN 16 AÑOS</div></div><div class=\"src\">Estimación de Sergio Lerner («patrón Patoshi»): 1,09-1,1 millones de BTC; Bitcoin.com News, 16-06-2026.</div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#lg\",{rotation:-90,scale:.6,duration:.5,ease:\"back.out(2)\"},0);tl.from(\"#r1\",{x:-20,duration:.3},0.4);tl.from(\"#r2\",{x:-20,duration:.3},0.8);tl.from(\"#st1\",{scale:1.15,duration:.3,ease:\"power3.in\"},1.4);}</script>",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:80px\"><div class=\"hookq\" style=\"font:900 60px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:30px 0 6px\">¿POR QUÉ NADIE TOCA<br><span style=\"color:#B8860B\">1 MILLÓN DE BITCOINS?</span></div><div data-win=\"monedero_desconocido\" id=\"w1\"><div style=\"display:flex;align-items:center;gap:22px;justify-content:center\"><i data-icon=\"si:bitcoin\" data-size=\"120\" class=\"g\" id=\"lg\"></i><div class=\"v3big\" style=\"font-size:150px;white-space:nowrap\">+1.000.000</div></div><div style=\"font:800 46px Inter;color:#F5F5F2;text-align:center;margin:6px 0 20px\">bitcoins en un monedero</div><div class=\"v3row\" id=\"r1\"><span>Último movimiento</span><b>2010</b></div><div class=\"v3row\" id=\"r2\"><span>Dueño</span><b>¿?</b></div></div><div class=\"v3chip\" style=\"font-size:26px\">SIN TOCAR EN 16 AÑOS</div></div><div class=\"src\">Estimación de Sergio Lerner («patrón Patoshi»): 1,09-1,1 millones de BTC; Bitcoin.com News, 16-06-2026.</div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#lg\",{rotation:-90,scale:.6,duration:.5,ease:\"back.out(2)\"},0);tl.from(\"#r1\",{x:-20,duration:.3},0.4);tl.from(\"#r2\",{x:-20,duration:.3},0.8);tl.from(\"#st1\",{scale:1.15,duration:.3,ease:\"power3.in\"},1.4);}</script>",
    "trans": "cut"
   },
   {
