@@ -1,0 +1,169 @@
+{
+ "slug": "csf-133_reel-fianza-un-mes-intereses",
+ "music_seed": 133,
+ "estilo": "v3a",
+ "pasos": [
+  "La fianza",
+  "La ley",
+  "¿Y la tuya?"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "voice": "csf",
+ "plan": {
+  "formato": "Serie «Te deben dinero» N.º 1 (docs/series.md), versión corta (E4: 12-18 s, ~45 palabras).",
+  "idea": "Si dejas un piso de alquiler, pasado un mes desde que entregas las llaves la fianza que no te han devuelto genera el interés legal del dinero (art. 36.4 LAU; 3,25 % en 2026). El casero solo puede descontar daños o rentas impagadas que pueda acreditar.",
+  "por_que_se_comparte": "Casi todo el público alquila o compartirá piso; se manda al compañero de piso o a quien se está mudando.",
+  "palabra_clave": "Fianza del alquiler",
+  "ganxo_tipus": "pregunta_directa (gancho directo, 22-12-2026)",
+  "marc": "ganancia (un derecho tuyo)",
+  "experimentos": [
+   "E4"
+  ],
+  "ganchos": [
+   "¿Tu casero no te devuelve la fianza? (5,4,5 = 14)",
+   "Tu casero tiene un mes para devolverte la fianza. (4,5,4 = 13)",
+   "Si no te devuelven la fianza en un mes, te deben intereses. (4,4,5 = 13)"
+  ],
+  "gancho": "¿Tu casero no te devuelve la fianza?",
+  "bucle": "La pregunta de la escena 1 se paga en la 2 (un mes) y se devuelve al espectador en el cierre (¿te la devolvieron entera?).",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "¿no te devuelve la fianza?"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "un mes → te debe intereses"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "artículo 36.4 · 3,25 %"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "solo daños o impagos que demuestre"
+   },
+   {
+    "escena": 5,
+    "nivel": "cierre",
+    "que": "Comenta SÍ o NO"
+   }
+  ],
+  "donde_se_aplana": "Escena 4: lista corta que se tacha al ritmo de la voz.",
+  "re_ganchos": [
+   "~3 s: «un mes»",
+   "~7 s: «intereses»",
+   "~10 s: «tres coma veinticinco»",
+   "~13 s: «que demuestre»"
+  ],
+  "recompensa": "Saber el plazo legal y qué puede descontar el casero.",
+  "regalo": "sin regalo (cierre de una palabra: SÍ o NO)",
+  "cta": "Comenta sí o no",
+  "visual": "interfaz v3-A: llaves y calendario de 30 días, artículo de la ley, lista de descuentos permitidos",
+  "skills": [
+   "animated-infographic"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "gancho",
+    "clave": "FIANZA",
+    "visual": "tarjeta con llaves + fianza 900 € + 30 días",
+    "pantalla": "¿TU CASERO NO TE DEVUELVE LA FIANZA?"
+   },
+   {
+    "escena": 2,
+    "idea": "respuesta",
+    "clave": "1 MES",
+    "visual": "calendario de 30 días que se llena → sello + INTERESES",
+    "pantalla": "1 MES"
+   },
+   {
+    "escena": 3,
+    "idea": "ley",
+    "clave": "3,25 %",
+    "visual": "ventana LAU art. 36.4 + cifra",
+    "pantalla": "3,25 %"
+   },
+   {
+    "escena": 4,
+    "idea": "límite",
+    "clave": "DEMUESTRA",
+    "visual": "lista: daños ✓, impagos ✓, «desgaste normal» ✗",
+    "pantalla": "SOLO SI LO DEMUESTRA"
+   },
+   {
+    "escena": 5,
+    "idea": "CTA",
+    "clave": "SÍ",
+    "visual": "interruptor SÍ / NO",
+    "pantalla": "¿TE LA DEVOLVIERON ENTERA?"
+   }
+  ],
+  "fuentes": [
+   "Ley de Arrendamientos Urbanos, art. 36.4 (interés legal pasado un mes desde la entrega de llaves)",
+   "Interés legal del dinero 2026: 3,25 % (El Español, 25-07-2026; Diario de León)",
+   "Consultado el 22-12-2026"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "¿Tu casero no te devuelve la fianza?",
+   "texto": "¿Tu casero no te devuelve la fianza?",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:26px\">TE DEBEN DINERO · N.º 1</div><div style=\"font:900 80px Inter;color:#0A0A0A;text-align:center;line-height:1.04\">¿TU CASERO NO<br>TE DEVUELVE<br><span style=\"color:#B8860B\">LA FIANZA?</span></div><div data-win=\"fin_del_alquiler\" id=\"w1\"><div style=\"display:flex;align-items:center;justify-content:center;gap:30px\"><i data-icon=\"lucide:key-round\" data-size=\"120\" class=\"g\" id=\"k1\"></i><div style=\"text-align:left\"><div style=\"font:700 30px Inter;color:#8A8A85\">fianza (ejemplo)</div><div class=\"v3big\" id=\"f1\" style=\"font-size:130px;line-height:1\">900 €</div></div></div><div id=\"c1\" style=\"font:800 36px Inter;color:#F5F5F2;text-align:center;margin-top:14px\">pasado 1 mes: <span style=\"color:#F4C542\">+ intereses</span></div></div></div><script>{const tl=TL(0);tl.from('#w1',{scale:.9,duration:.45,ease:'power2.out'},0);tl.from('#k1',{x:-160,rotation:-40,duration:.5,ease:'back.out(1.5)'},0.05);tl.from('#f1',{scale:.8,duration:.35,ease:'back.out(2)'},0.4);tl.from('#c1',{y:20,duration:.3},0.8);tl.to('#f1',{scale:1.08,yoyo:true,repeat:1,duration:.2},1.5);tl.to('#k1',{rotation:-15,yoyo:true,repeat:1,duration:.2},2.0);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Pasado un mes desde que le das las llaves, te debe intereses.",
+   "texto": "Pasado un mes desde que le das las llaves, te debe intereses.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<style>.c30{display:grid;grid-template-columns:repeat(10,58px);gap:8px;justify-content:center}.c30 i{height:50px;border-radius:10px;background:#1E1E1C}</style><div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"desde la entrega de llaves\" data-in=\"0\" data-a=\"up\"><div class=\"c30\" id=\"c30\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class=\"v3big\" data-in=\"0.8\" data-a=\"punch\" style=\"font-size:150px;text-align:center;margin-top:16px\">1 MES</div></div><div class=\"v3chip\" data-in=\"2.2\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:50px\">DESPUÉS: + INTERESES</div></div><script>{const tl=TL(1);tl.to('#c30 i',{background:'#F4C542',duration:.05,stagger:.05},0.1);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Lo dice la ley: el interés legal, un tres coma veinticinco por ciento.",
+   "texto": "Lo dice la ley: el interés legal, un 3,25 %.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"Ley de Arrendamientos Urbanos · art. 36.4\" data-in=\"0\" data-a=\"up\"><div class=\"v3mono\" data-in=\"0.3\" data-a=\"type\" style=\"font-size:30px;color:#CFCFCA;line-height:1.4\">«…devengará el interés legal, transcurrido un mes desde la entrega de las llaves…»</div><div class=\"v3chip\" data-in=\"1.4\" data-a=\"stamp\" style=\"margin:12px auto 0;display:table\">ARTÍCULO 36.4</div><div class=\"v3big\" data-in=\"2.4\" data-a=\"slam\" style=\"font-size:170px;text-align:center;margin-top:14px\">3,25 %</div></div><div class=\"v3chip w\" data-in=\"3.4\" data-a=\"left\">INTERÉS LEGAL DEL DINERO 2026</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">LAU, art. 36.4. Interés legal del dinero 2026: 3,25 %.</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Y solo puede descontar daños o impagos que demuestre.",
+   "texto": "Y solo puede descontar daños o impagos que demuestre.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"qué puede descontar\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\" data-in=\"0.4\" data-a=\"left\"><span><i data-icon=\"lucide:circle-check\" data-size=\"44\" class=\"g\"></i> Daños</span><b>con factura</b></div><div class=\"v3row\" data-in=\"1.1\" data-a=\"left\"><span><i data-icon=\"lucide:circle-check\" data-size=\"44\" class=\"g\"></i> Rentas impagadas</span><b>con prueba</b></div><div class=\"v3row\" data-in=\"1.8\" data-a=\"left\" style=\"opacity:.6\"><span><i data-icon=\"lucide:circle-x\" data-size=\"44\"></i> «Por si acaso»</span><b>no</b></div></div><div class=\"v3chip\" data-in=\"2.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">SOLO SI LO DEMUESTRA</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Te la devolvieron entera? Comenta sí o no.",
+   "texto": "¿Te la devolvieron entera? Comenta SÍ o NO.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:26px;margin-top:-80px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:84px\">¿Te la devolvieron entera?</div><div data-win=\"tu fianza\" data-in=\"0\" data-a=\"up\"><div class=\"tg\"><span id=\"s1\" class=\"on\">SÍ</span><span id=\"s2\">NO</span></div></div><div class=\"v3chip\" data-in=\"0.9\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «SÍ» O «NO»</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento legal ni financiero.</div></div><script>{const tl=TL(4);tl.set('#s1',{className:''},1.2);tl.set('#s2',{className:'on'},1.2);tl.set('#s2',{className:''},1.9);tl.set('#s1',{className:'on'},1.9);}</script>",
+   "trans": "cut"
+  }
+ ]
+}
