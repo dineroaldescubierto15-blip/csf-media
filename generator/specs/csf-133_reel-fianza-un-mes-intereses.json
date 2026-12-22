@@ -115,8 +115,8 @@
  },
  "scenes": [
   {
-   "voz": "¿Tu casero no te devuelve la fianza?",
-   "texto": "¿Tu casero no te devuelve la fianza?",
+   "voz": "¿Tu casero no te devuelve la fianza? Mira la ley.",
+   "texto": "¿Tu casero no te devuelve la fianza? Mira la ley.",
    "sfx": [
     {
      "t": 0.02,
@@ -125,7 +125,8 @@
     }
    ],
    "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:26px\">TE DEBEN DINERO · N.º 1</div><div style=\"font:900 80px Inter;color:#0A0A0A;text-align:center;line-height:1.04\">¿TU CASERO NO<br>TE DEVUELVE<br><span style=\"color:#B8860B\">LA FIANZA?</span></div><div data-win=\"fin_del_alquiler\" id=\"w1\"><div style=\"display:flex;align-items:center;justify-content:center;gap:30px\"><i data-icon=\"lucide:key-round\" data-size=\"120\" class=\"g\" id=\"k1\"></i><div style=\"text-align:left\"><div style=\"font:700 30px Inter;color:#8A8A85\">fianza (ejemplo)</div><div class=\"v3big\" id=\"f1\" style=\"font-size:130px;line-height:1\">900 €</div></div></div><div id=\"c1\" style=\"font:800 36px Inter;color:#F5F5F2;text-align:center;margin-top:14px\">pasado 1 mes: <span style=\"color:#F4C542\">+ intereses</span></div></div></div><script>{const tl=TL(0);tl.from('#w1',{scale:.9,duration:.45,ease:'power2.out'},0);tl.from('#k1',{x:-160,rotation:-40,duration:.5,ease:'back.out(1.5)'},0.05);tl.from('#f1',{scale:.8,duration:.35,ease:'back.out(2)'},0.4);tl.from('#c1',{y:20,duration:.3},0.8);tl.to('#f1',{scale:1.08,yoyo:true,repeat:1,duration:.2},1.5);tl.to('#k1',{rotation:-15,yoyo:true,repeat:1,duration:.2},2.0);}</script>",
-   "trans": "cut"
+   "trans": "cut",
+   "dur": 3.3
   },
   {
    "voz": "Pasado un mes desde que le das las llaves, te debe intereses.",
@@ -141,9 +142,9 @@
    "trans": "cut"
   },
   {
-   "voz": "Lo dice la ley: te debe el interés legal del dinero.",
-   "texto": "Lo dice la ley: te debe el interés legal del dinero.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"Ley de Arrendamientos Urbanos · art. 36.4\" data-in=\"0\" data-a=\"up\"><div class=\"v3mono\" data-in=\"0.3\" data-a=\"type\" style=\"font-size:30px;color:#CFCFCA;line-height:1.4\">«…devengará el interés legal, transcurrido un mes desde la entrega de las llaves…»</div><div class=\"v3chip\" data-in=\"1.4\" data-a=\"stamp\" style=\"margin:12px auto 0;display:table\">ARTÍCULO 36.4</div><div class=\"v3big\" data-in=\"2.4\" data-a=\"slam\" style=\"font-size:170px;text-align:center;margin-top:14px\">3,25 %</div></div><div class=\"v3chip w\" data-in=\"3.4\" data-a=\"left\">INTERÉS LEGAL DEL DINERO 2026</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">LAU, art. 36.4. Interés legal del dinero 2026: 3,25 %.</div>",
+   "voz": "Es el interés legal del dinero, y corre cada día.",
+   "texto": "Es el interés legal del dinero, y corre cada día.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"Ley de Arrendamientos Urbanos · art. 36.4\" data-in=\"0\" data-a=\"up\"><div class=\"v3mono\" data-in=\"0.1\" data-a=\"type\" style=\"font-size:30px;color:#CFCFCA;line-height:1.4\">«…devengará el interés legal, transcurrido un mes desde la entrega de las llaves…»</div><div class=\"v3chip\" data-in=\"0.8\" data-a=\"stamp\" style=\"margin:12px auto 0;display:table\">ARTÍCULO 36.4</div><div class=\"v3big\" data-in=\"1.4\" data-a=\"slam\" style=\"font-size:170px;text-align:center;margin-top:14px\">3,25 %</div></div><div class=\"v3chip w\" data-in=\"2.3\" data-a=\"left\">INTERÉS LEGAL DEL DINERO 2026</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">LAU, art. 36.4. Interés legal del dinero 2026: 3,25 %.</div>",
    "trans": "cut"
   },
   {
