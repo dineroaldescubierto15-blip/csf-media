@@ -1,0 +1,250 @@
+{
+ "slug": "csf-132_reel-reto-sueno-2555",
+ "music_seed": 132,
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "Tus horas",
+  "2027"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "voice": "csf",
+ "plan": {
+  "formato": "Retos de ahorro 2027 · N.º 19 (fórmula del calendario, docs/formula-calendario.md). Familia de csf-111 (pasos): un número que te da el móvil cada día.",
+  "idea": "Cada mañana guardas 1 € por cada hora que has dormido: con 7 horas, 2.555 € en 2027 (365 × 7); con 8, 2.920 €; a la mitad, 1.277,50 €.",
+  "por_que_se_comparte": "Regla graciosa y fácil que se propone a alguien («¿lo hacemos?»), cae en propósitos de enero y premia dormir bien.",
+  "palabra_clave": "Reto de ahorro",
+  "palabra_reto": "SUEÑO",
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-127/csf-130)",
+  "marc": "ganancia",
+  "experimentos": [],
+  "ganchos": [
+   "¿Por qué dormir vale 2.555 €? (5,5,4 = 14)",
+   "2.555 €. Solo durmiendo. (4,5,4 = 13)",
+   "Tus horas de sueño valen 2.555 € en un año. (4,4,4 = 12)"
+  ],
+  "gancho": "¿Por qué dormir vale 2.555 €?",
+  "bucle": "La escena 2 promete la plantilla y se paga en la 8; el cierre («…y te llega la plantilla») empalma con la pregunta del principio.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "2.555 € + luna y despertador"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "reto del sueño + plantilla"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "7 horas = 7 €"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "semana: 49 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "2.555 €"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "8 horas: 2.920 €"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "a la mitad"
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Comenta SUEÑO"
+   }
+  ],
+  "donde_se_aplana": "Escena 4 (semana): 7 lunas que se encienden una a una con el contador.",
+  "re_ganchos": [
+   "~4 s: «plantilla gratis»",
+   "~8 s: «siete euros»",
+   "~12 s: «cuarenta y nueve»",
+   "~16 s: «dos mil quinientos…»",
+   "~20 s: «ocho»",
+   "~25 s: «la mitad»"
+  ],
+  "recompensa": "Una regla diaria divertida con plantilla para apuntar las horas.",
+  "regalo": "plantilla doble: docs/plantillas/sueno.html + posts/recursos/reto-sueno-2027.png",
+  "visual": "interfaz v3-A: luna, despertador del móvil, 7 lunas de la semana, rejilla de 12 meses",
+  "skills": [
+   "animated-infographic",
+   "animation-principles"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "gancho",
+    "clave": "2.555",
+    "visual": "tarjeta con 2.555 € + despertador 7 h = 7 €",
+    "pantalla": "¿POR QUÉ DORMIR VALE 2.555 €?"
+   },
+   {
+    "escena": 2,
+    "idea": "promesa",
+    "clave": "PLANTILLA",
+    "visual": "luna + RETO DEL SUEÑO + sello plantilla",
+    "pantalla": "RETO DEL SUEÑO"
+   },
+   {
+    "escena": 3,
+    "idea": "regla",
+    "clave": "7 €",
+    "visual": "ventana de la alarma con filas 6 h / 7 h / 8 h",
+    "pantalla": "1 HORA = 1 €"
+   },
+   {
+    "escena": 4,
+    "idea": "escalón",
+    "clave": "49",
+    "visual": "7 lunas que se encienden",
+    "pantalla": "49 €"
+   },
+   {
+    "escena": 5,
+    "idea": "pago",
+    "clave": "2.555",
+    "visual": "12 meses + cifra con rodillo",
+    "pantalla": "2.555 €"
+   },
+   {
+    "escena": 6,
+    "idea": "tu caso",
+    "clave": "2.920",
+    "visual": "filas 6 h, 7 h, 8 h",
+    "pantalla": "2.920 €"
+   },
+   {
+    "escena": 7,
+    "idea": "versión fácil",
+    "clave": "MITAD",
+    "visual": "interruptor completo/mitad",
+    "pantalla": "1.277,50 €"
+   },
+   {
+    "escena": 8,
+    "idea": "CTA",
+    "clave": "SUEÑO",
+    "visual": "tabla en miniatura",
+    "pantalla": "COMENTA «SUEÑO»"
+   }
+  ],
+  "fuentes": [
+   "Cálculo propio: 365 noches de 2027 × 7 € = 2.555 €; × 8 € = 2.920 €; a la mitad, 1.277,50 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "¿Por qué dormir vale dos mil quinientos cincuenta y cinco?",
+   "texto": "¿Por qué dormir vale 2.555 €?",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div style=\"font:900 66px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:34px 0 6px\">¿POR QUÉ DORMIR<br><span style=\"color:#B8860B\">VALE 2.555 €?</span><div style=\"font:800 26px Inter;color:#6F6F6B;margin-top:6px\">RETOS DE AHORRO 2027 · N.º 19</div></div><div data-win=\"reto_sueño_2027\" id=\"w1\"><div class=\"v3big\" id=\"n1\" style=\"font-size:210px;text-align:center;white-space:nowrap\">2.555 €</div><div style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:4px 0 20px\">en 2027, solo con tus horas de sueño</div><div style=\"display:flex;gap:26px;justify-content:center;align-items:center\"><i id=\"mo\" data-icon=\"lucide:moon-star\" data-size=\"110\" class=\"g\"></i><div id=\"al\" style=\"padding:14px 26px;border-radius:24px;background:#1E1E1C;text-align:center\"><div style=\"font:900 64px Inter;color:#F5F5F2;line-height:1\">7 h</div><div style=\"font:700 22px Inter;color:#8A8A85\">dormidas</div></div><div style=\"font:900 60px Inter;color:#8A8A85\">=</div><div id=\"p1\" style=\"padding:0 24px;height:130px;border-radius:24px;display:grid;place-items:center;align-content:center;font:900 60px Inter;background:#F4C542;color:#0A0A0A;text-align:center;line-height:1\">7 €<span style=\"font:800 24px Inter\">cada mañana</span></div></div></div></div><script>{const tl=TL(0);tl.from('#w1',{scale:.9,duration:.45,ease:'power2.out'},0);tl.from('#mo',{x:-160,rotation:-30,duration:.5,ease:'back.out(1.5)'},0.05);tl.from('#al',{y:30,duration:.3},0.4);tl.from('#p1',{scale:.6,duration:.3,ease:'back.out(2)'},0.8);tl.to('#n1',{scale:1.06,yoyo:true,repeat:1,duration:.2},1.4);tl.to('#p1',{scale:1.12,yoyo:true,repeat:1,duration:.2},1.8);tl.to('#mo',{rotation:-12,yoyo:true,repeat:1,duration:.25},2.3);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Es el reto del sueño. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del sueño. Al final, la plantilla gratis para hacerlo.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:20px;margin-top:40px\"><div class=\"v3c\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\" style=\"padding:24px 36px\"><i data-icon=\"lucide:bed-double\" data-size=\"150\" class=\"g\"></i></div><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px;text-align:center;line-height:1\">RETO DEL<br>SUEÑO</div><div class=\"v3c\" data-in=\"1.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.7\" data-a=\"left\">CADA MAÑANA, TUS HORAS EN €</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "La regla: cada mañana guardas un euro por hora dormida. ¿Siete horas? Pues siete euros.",
+   "texto": "La regla: cada mañana guardas 1 € por hora dormida. ¿7 horas? Pues 7 €.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ],
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:40px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA</div><div data-win=\"alarma · 07:00\" data-in=\"0\" data-a=\"up\"><div style=\"display:flex;align-items:center;gap:20px;justify-content:center;margin-bottom:26px\"><i data-icon=\"lucide:alarm-clock\" data-size=\"84\" class=\"g\" data-in=\"0.7\" data-a=\"pop\"></i><div class=\"v3big\" data-in=\"1.2\" data-a=\"pop\" style=\"font-size:72px;white-space:nowrap\">1 HORA = 1 €</div></div><div class=\"v3row\" data-in=\"2.2\" data-a=\"left\"><span>Duermes 6 h</span><b>6 €</b></div><div class=\"v3row\" data-in=\"3.0\" data-a=\"left\"><span>Duermes 7 h</span><b data-in=\"4.3\" data-a=\"pop\" data-sfx=\"pop\">7 €</b></div><div class=\"v3row\" data-in=\"3.6\" data-a=\"left\"><span>Duermes 8 h</span><b>8 €</b></div></div><div class=\"v3chip w\" data-in=\"4.9\" data-a=\"up\">AL APAGAR LA ALARMA, A LA HUCHA</div></div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Una semana durmiendo siete horas son cuarenta y nueve.",
+   "texto": "Una semana durmiendo 7 horas son 49.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ],
+   "html": "<style>.wk{display:flex;gap:14px;justify-content:center}.wk div{width:96px;text-align:center}.wk i{display:block;margin:0 auto 8px}.wk span{display:block;font:800 26px Inter;color:#8A8A85}.wk svg{display:block;margin:0 auto 8px;color:#F4C542;stroke:#F4C542}</style><div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div data-win=\"semana 1 · 7 noches\" data-in=\"0\" data-a=\"up\"><div class=\"wk\" id=\"wk\"><div><i data-icon=\"lucide:moon\" data-size=\"80\" class=\"g\"></i><span>L</span></div><div><i data-icon=\"lucide:moon\" data-size=\"80\" class=\"g\"></i><span>M</span></div><div><i data-icon=\"lucide:moon\" data-size=\"80\" class=\"g\"></i><span>X</span></div><div><i data-icon=\"lucide:moon\" data-size=\"80\" class=\"g\"></i><span>J</span></div><div><i data-icon=\"lucide:moon\" data-size=\"80\" class=\"g\"></i><span>V</span></div><div><i data-icon=\"lucide:moon\" data-size=\"80\" class=\"g\"></i><span>S</span></div><div><i data-icon=\"lucide:moon\" data-size=\"80\" class=\"g\"></i><span>D</span></div></div><div style=\"font:700 32px Inter;color:#8A8A85;text-align:center;margin-top:22px\">7 € × 7 noches</div><div class=\"v3big\" data-in=\"1.6\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"49\" data-suf=\" €\" style=\"font-size:190px;text-align:center;margin-top:24px\"></div></div><div class=\"v3chip\" data-in=\"2.4\" data-a=\"stamp\" data-sfx=\"pop\">SOLO LA PRIMERA SEMANA</div></div><script>{const tl=TL(3);tl.from('#wk>div',{opacity:.15,scale:.7,duration:.18,stagger:.16},0.1);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Y todo el año, noche a noche: dos mil quinientos cincuenta y cinco.",
+   "texto": "Y todo el año, noche a noche: 2.555 €.",
+   "html": "<style>.m12{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.m12 b{display:block;padding:16px 0;border-radius:14px;background:#1E1E1C;color:#F5F5F2;font:800 28px Inter;text-align:center}.m12 b em{display:block;font:700 22px Inter;font-style:normal;color:#F4C542}</style><div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"2027 · 365 noches\" data-in=\"0\" data-a=\"up\"><div class=\"m12\" id=\"m12\"><b>ENE<em>217 €</em></b><b>FEB<em>196 €</em></b><b>MAR<em>217 €</em></b><b>ABR<em>210 €</em></b><b>MAY<em>217 €</em></b><b>JUN<em>210 €</em></b><b>JUL<em>217 €</em></b><b>AGO<em>217 €</em></b><b>SEP<em>210 €</em></b><b>OCT<em>217 €</em></b><b>NOV<em>210 €</em></b><b>DIC<em>217 €</em></b></div><div class=\"v3big\" data-in=\"1.9\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"2555\" data-suf=\" €\" style=\"font-size:180px;text-align:center;margin-top:18px;white-space:nowrap\"></div></div><div class=\"v3chip\" data-in=\"2.8\" data-a=\"slam\" data-sfx=\"pop\">365 NOCHES × 7 €</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">365 × 7 € = 2.555 € (cálculo propio).</div><script>{const tl=TL(4);tl.from('#m12 b',{opacity:.1,y:16,duration:.16,stagger:.1},0.1);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Duermes ocho? Dos mil novecientos veinte. ¿Y tú, cuántas horas?",
+   "texto": "¿Duermes 8? 2.920 €. ¿Y tú, cuántas horas?",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Y tú?</div><div data-win=\"tus_horas_en_2027\"><div class=\"v3row\" data-in=\"0\" data-a=\"left\"><span>6 h cada noche</span><b>2.190 €</b></div><div class=\"v3row\" style=\"opacity:.55\"><span>7 h cada noche</span><b>2.555 €</b></div><div class=\"v3row\" data-in=\"0.5\" data-a=\"left\"><span>8 h cada noche</span><b style=\"font-size:64px\" data-in=\"1.1\" data-a=\"pop\" data-sfx=\"pop\">2.920 €</b></div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"stamp\">TUS HORAS × 365</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">6 × 365 = 2.190 €; 8 × 365 = 2.920 € (cálculo propio).</div>",
+   "trans": "cut"
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad: cincuenta céntimos por hora.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad: 50 céntimos por hora.",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ],
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Mucho?</div><div data-win=\"modo del reto\"><div class=\"tg\"><span id=\"m1\" class=\"on\">Completo</span><span id=\"m2\">A la mitad</span></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>7 h cada noche</span><b>3,50 €</b></div><div class=\"v3big\" style=\"font-size:170px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"1.8\" data-a=\"punch\">1.277,50 €</div></div><div class=\"v3chip\" data-in=\"2.8\" data-a=\"stamp\" data-sfx=\"pop\">¿COMPLETO O A LA MITAD?</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">2.555 € ÷ 2 = 1.277,50 € (cálculo propio).</div><script>{const tl=TL(6);tl.set('#m1',{className:''},0.8);tl.set('#m2',{className:'on'},0.8);}</script>",
+   "trans": "cut"
+  },
+  {
+   "voz": "Comenta sueño y te llega la plantilla gratis.",
+   "texto": "Comenta SUEÑO y te llega la plantilla gratis.",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ],
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «SUEÑO»</div><img id=\"tb8\" src=\"assets/tabla.png\" data-in=\"0\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">plantilla gratis<br>con tus horas</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(7);tl.to('#tb8',{scale:1.08,duration:3,ease:'none'},0.3);}</script>",
+   "trans": "cut"
+  }
+ ]
+}
