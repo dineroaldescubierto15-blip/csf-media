@@ -52,3 +52,8 @@ si algún día se añade a la conexión de Make, se puede automatizar la parte d
 Mirar en Estadísticas: cuentas alcanzadas (seguidores vs. no seguidores), seguidores nuevos, guardados,
 compartidos y reproducciones de Reels. Enviar `stats:` por Telegram. Decidir con datos tras 2-3 semanas
 (p. ej. si probar días con 2 Reels).
+
+## Borradores automáticos para posts recién publicados del nicho (22-12-2026, Pol)
+`tools/comentar_nicho.py`, dentro de `responder-comentarios.yml` cada ~30 min (9-23 h): posts de ≤ 60 min de las cuentas en
+español de `nicho/cuentas.json`, borrador con Gemini (secreto `GEMINI_API_KEY`), máx. 5 por tanda y 20 al día, por Telegram.
+**Nunca comenta**: Pol copia y publica a mano (regla de CLAUDE.md). Estado en `nicho/comentados.json`.
