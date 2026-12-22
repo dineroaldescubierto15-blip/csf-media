@@ -78,11 +78,18 @@ Responde solo con el comentario."""
 
 def borrador(p, key):
     body = {"contents": [{"parts": [{"text": PROMPT.format(**p)}]}],
-            "generationConfig": {"temperature": 0.7, "maxOutputTokens": 200}}
+            "generationConfig": {"temperature": 0.7, "maxOutputTokens": 600, "thinkingConfig": {"thinkingBudget": 0}}}
     d = http("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
              data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    txt = d["candidates"][0]["content"]["parts"][0]["text"].strip().strip('"«»')
-    return None if txt.upper().startswith("SALTAR") or len(txt) < 15 else txt[:300]
+    cand = d["candidates"][0]
+    txt = "".join(x.get("text", "") for x in cand["content"]["parts"]).strip().strip('"«»')
+    # 22-12-2026: llegaban frases cortadas («Más allá de la política») porque el modelo gastaba el límite pensando.
+    # Solo vale un comentario entero: ≥ 60 caracteres, acabado en . ? ! o ) y sin cortar por longitud.
+    if txt.upper().startswith("SALTAR") or cand.get("finishReason") not in (None, "STOP"):
+        return None
+    if len(txt) < 60 or txt[-1] not in ".?!)»":
+        return None
+    return txt[:300]
 
 def telegram(texto):
     tok, chat = os.environ.get("CSF_TG_TOKEN", "").strip(), os.environ.get("CSF_TG_CHAT", "").strip()
