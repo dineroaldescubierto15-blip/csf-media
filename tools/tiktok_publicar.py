@@ -21,7 +21,7 @@ INICIO = datetime.datetime(2026, 12, 13, 12, 0, tzinfo=datetime.timezone.utc)  #
 LEGAL = "Contenido informativo, no es asesoramiento financiero."
 # 22-12-2026: TikTok eliminó csf-125 (lotería) por sus normas sobre juegos de azar y restringió publicar hasta el 24-12 20:45.
 # Pausa hasta pasada la restricción y, para siempre, nada de lotería/apuestas en TikTok (Pol): se marcan como omitidos.
-PAUSA_HASTA = datetime.datetime(2026, 12, 25, 8, 0, tzinfo=datetime.timezone.utc)
+PAUSA_HASTA = datetime.datetime(2026, 12, 22, 14, 0, tzinfo=datetime.timezone.utc)  # restricción levantada tras la formación de Pol (22-12, 14:56)
 AZAR = re.compile(r"loter|d[ée]cimo|el gordo|sorteo|apuesta|casino|bingo|quiniela|euromill|primitiva|tragaperr", re.I)
 
 
