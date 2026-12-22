@@ -60,27 +60,27 @@ TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  
  0:23.50  -      high onset                                       -1.6 dBFS  +0.0 dB  2000 ms  2.0 kHz  | cut +31 ms OK
  0:24.23  CUT     no onset or level peak within 250 ms  <- NO HIT
  0:24.44  -      high onset                                      -17.1 dBFS  +1.6 dB   156 ms   248 Hz  | cut +9 ms OK
- 0:24.76  UI     chat message pop / spoken word                   -1.6 dBFS +15.8 dB  1124 ms   635 Hz  | cut -69 ms near
- 0:25.86  -      high onset                                      -10.8 dBFS  +0.0 dB    17 ms   231 Hz  | cut +25 ms OK
- 0:25.96  -      high onset                                       -3.8 dBFS  +8.8 dB    54 ms  1.1 kHz  | cut -7 ms OK
- 0:26.07  NOTE   celesta note / whip pan whoosh transition        -1.5 dBFS +14.8 dB   253 ms   876 Hz
- 0:26.43  -      high onset                                       -2.4 dBFS  +3.2 dB    83 ms   498 Hz  | cut -38 ms near
+ 0:24.78  UI     chat message pop / spoken word                   -1.6 dBFS +15.6 dB  1107 ms   568 Hz  | cut -52 ms near
+ 0:25.86  -      high onset                                      -10.7 dBFS  +0.0 dB    17 ms   233 Hz  | cut +25 ms OK
+ 0:25.96  -      high onset                                       -3.8 dBFS  +8.8 dB    54 ms  1.0 kHz  | cut -7 ms OK
+ 0:26.07  NOTE   celesta note / whip pan whoosh transition        -1.5 dBFS +14.9 dB   253 ms   881 Hz
+ 0:26.43  -      high onset                                       -2.3 dBFS  +3.2 dB    83 ms   496 Hz  | cut -38 ms near
  0:26.81  -      high onset                                       -2.3 dBFS  +5.8 dB    94 ms  1.2 kHz  | cut -19 ms OK
 
 NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.
 
-27.41 s busy, 4.7 onsets/s, loudness range 2 LU. Music (AudioSet Music 0.61). Unvalidated hints - genre: funk music (z +2.6), hip hop beat with heavy bass (z +2.6); mood (wrong for ~1 in 5 tracks in a test): confident and cool music (z +2.1). No sound-effect description stands out (closest: a sub bass drop z +1.9, a chat message pop z +1.9; tentative). AudioSet: Speech 0.79, Music 0.61, Speech synthesizer 0.39. peak -1.4 dBFS, -14.6 LUFS, brightness 1.5 kHz, bandwidth 20.5 kHz, side/mid -28 dB. Windows that read differently: 0:00.00-0:10.00 a chat message pop (z +2.0; AudioSet Speech 0.70); 0:10.00-0:20.00 a punchy impact hit (z +1.9; AudioSet Speech 0.79).
+27.41 s busy, 4.7 onsets/s, loudness range 2 LU. Music (AudioSet Music 0.60). Unvalidated hints - genre: funk music (z +2.6), hip hop beat with heavy bass (z +2.6); mood (wrong for ~1 in 5 tracks in a test): confident and cool music (z +2.1). No sound-effect description stands out (closest: a sub bass drop z +1.9, a chat message pop z +1.9; tentative). AudioSet: Speech 0.79, Music 0.60, Speech synthesizer 0.40. peak -1.4 dBFS, -14.6 LUFS, brightness 1.5 kHz, bandwidth 20.5 kHz, side/mid -28 dB. Windows that read differently: 0:00.00-0:10.00 a chat message pop (z +2.0; AudioSet Speech 0.70); 0:10.00-0:20.00 a punchy impact hit (z +1.9; AudioSet Speech 0.79).
 
 top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
    +1.9  a sub bass drop  [impacts]  cos 0.051
-   +1.9  a chat message pop  [ui]  cos 0.132
-   +1.8  a punchy impact hit  [impacts]  cos -0.020
-   +1.5  a phone vibration buzz  [ui]  cos 0.000
-   +1.4  footsteps on wood  [foley]  cos -0.037
-   +1.4  a wooden block hit  [foley]  cos 0.030
-   +1.4  a busy cafe  [ambience]  cos -0.100
-   +1.4  high heels walking  [foley]  cos -0.051
+   +1.9  a chat message pop  [ui]  cos 0.133
+   +1.8  a punchy impact hit  [impacts]  cos -0.019
+   +1.5  a phone vibration buzz  [ui]  cos 0.001
+   +1.5  footsteps on wood  [foley]  cos -0.035
+   +1.4  a wooden block hit  [foley]  cos 0.031
+   +1.4  a busy cafe  [ambience]  cos -0.099
+   +1.4  high heels walking  [foley]  cos -0.050
 unvalidated hints (music genre / mood, instruments, voice): a voice-over narration (+3.5), a man speaking (+3.4), a vocal chop (+2.7), funk music (+2.6), hip hop beat with heavy bass (+2.6)
-best per category: transitions: cloth whipping through the air (+0.5); impacts: a sub bass drop (+1.9); ui: a chat message pop (+1.9); keyboard: an enter key press (+0.5); foley: footsteps on wood (+1.4); water: a liquid bloop (+1.2); nature: an apple falling on grass (+1.1); chimes: a glass ting (+0.4); ambience: a busy cafe (+1.4); everyday: a knock on a door (+1.3); music_genre: funk music (+2.6); music_mood: confident and cool music (+2.1); instruments: a vocal chop (+2.7); voice: a voice-over narration (+3.5); quality: a boomy sound (+1.5); production: a low bitrate mp3 with artifacts (+2.0)
-audioset: Speech 0.79, Music 0.61, Speech synthesizer 0.39, Synthesizer 0.14
-measurements: duration 27.413, peak_dbfs -1.4, true_peak_dbtp -1.4, rms_dbfs -17.4, lufs -14.6, lra_lu 1.6, attack_ms 25.0, decay_ms 5154.0, brightness_hz 1453, bandwidth_hz 20480, noise_floor_dbfs -25.3, flatness 0.0003, harmonic_ratio 0.412, onset_count 128, onsets_per_s 4.67, width side/mid -28 dB, digital_silence_frac 0.0
+best per category: transitions: cloth whipping through the air (+0.5); impacts: a sub bass drop (+1.9); ui: a chat message pop (+1.9); keyboard: an enter key press (+0.6); foley: footsteps on wood (+1.5); water: a liquid bloop (+1.2); nature: an apple falling on grass (+1.1); chimes: a glass ting (+0.4); ambience: a busy cafe (+1.4); everyday: a knock on a door (+1.3); music_genre: funk music (+2.6); music_mood: confident and cool music (+2.1); instruments: a vocal chop (+2.7); voice: a voice-over narration (+3.5); quality: a boomy sound (+1.5); production: a low bitrate mp3 with artifacts (+2.0)
+audioset: Speech 0.79, Music 0.60, Speech synthesizer 0.40, Synthesizer 0.14
+measurements: duration 27.413, peak_dbfs -1.4, true_peak_dbtp -1.4, rms_dbfs -17.4, lufs -14.6, lra_lu 1.6, attack_ms 25.0, decay_ms 5154.0, brightness_hz 1453, bandwidth_hz 20480, noise_floor_dbfs -25.3, flatness 0.0003, harmonic_ratio 0.413, onset_count 128, onsets_per_s 4.67, width side/mid -28 dB, digital_silence_frac 0.0
