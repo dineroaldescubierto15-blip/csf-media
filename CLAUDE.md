@@ -327,7 +327,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
 9. `send_review.py` con un título corto y en el mensaje: pilar, semáforo y fuentes principales. Al final del mensaje,
    `Shorts:` + un título de ≤ 90 caracteres con la palabra clave al principio + 3 hashtags + #shorts (Pol lo sube a mano).
    **TikTok es automático desde el 13-12-2026** (`docs/tiktok.md`): cuando el Reel sale en Instagram, el workflow
-   `tiktok-publicar.yml` lo publica en TikTok vía Zernio. Si quieres un texto propio para TikTok, escríbelo en
+   `tiktok-publicar.yml` lo publica en TikTok vía Zernio. **Nunca** sube a TikTok nada de lotería, décimos, sorteos, apuestas ni juegos de azar (22-12-2026, Pol, tras una infracción; filtro `AZAR` en `tools/tiktok_publicar.py`). Si quieres un texto propio para TikTok, escríbelo en
    `posts/<slug>/tiktok.txt` (palabra clave al principio, ≤ 6 hashtags, aviso legal).
 10. Termina con un resumen breve: qué se ha generado, estado de la cola y cualquier problema.
 

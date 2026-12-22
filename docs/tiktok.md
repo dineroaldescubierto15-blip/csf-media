@@ -37,7 +37,8 @@ global), las noches y el mediodía. TikTok aconseja publicar hasta 2 h antes del
 clase/trabajo y por la noche), distinto de Instagram (9:30/13:30/19:30). Con ≥ 100 seguidores y 2-3 semanas de datos,
 revisar con las horas de actividad de TikTok Studio. En horario de verano (UTC+2) el cron sale una hora más tarde: restar 1 a las horas UTC.
 
-## Restricción de TikTok (22-12-2026)
-TikTok eliminó csf-125 (lotería) por sus normas de juegos de azar y bloqueó publicar hasta el 24-12-2026 20:45.
-`tools/tiktok_publicar.py` está en pausa hasta el 25-12 09:00 y **nunca** sube a TikTok Reels de lotería, décimos, sorteos o
-apuestas (se marcan como omitidos). En Instagram se siguen publicando.
+## Restricción de TikTok (22-12-2026) y regla fija
+TikTok eliminó csf-125 (lotería) por sus normas de juegos de azar y restringió publicar. Pol hizo la formación de normas
+el mismo día, se levantó la restricción y envió la apelación (respuesta en 7 días).
+**Regla fija (22-12-2026, Pol): nunca se publica en TikTok nada de lotería, décimos, sorteos, apuestas ni juegos de azar.**
+`tools/tiktok_publicar.py` los detecta por slug y caption (regex `AZAR`) y los marca como omitidos. En Instagram sí se publican.
