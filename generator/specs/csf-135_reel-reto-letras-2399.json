@@ -1,0 +1,297 @@
+{
+ "slug": "csf-135_reel-reto-letras-2399",
+ "music_seed": 135,
+ "estilo": "v3a",
+ "pasos": [
+  "La regla",
+  "La semana",
+  "2027"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "voice": "csf",
+ "plan": {
+  "formato": "Retos de ahorro 2027 N.º 20, fórmula del calendario (docs/formula-calendario.md) + gancho directo",
+  "idea": "Cada día guardas tantos euros como letras tiene su nombre (lunes 5, martes 6, miércoles 9, jueves 6, viernes 7, sábado 6, domingo 7): 46 €/semana, 2.399 € en 2027; a la mitad, 1.199,50 €.",
+  "por_que_se_comparte": "Regla de una frase, curiosa (el miércoles es el día más caro), de la familia del calendario (csf-94, csf-118), con plantilla gratis.",
+  "palabra_clave": "Reto de ahorro",
+  "palabra_reto": "LETRAS",
+  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-132)",
+  "marc": "curiosidad / ganancia",
+  "experimentos": [],
+  "ganchos": [
+   "¿Por qué el miércoles vale 9 €? (5,4,4 = 13)",
+   "2.399 €. Solo contando letras. (4,5,4 = 13)",
+   "Tu semana tiene 46 letras. Y valen 2.399 €. (4,4,3 = 11)"
+  ],
+  "gancho": "¿Por qué el miércoles vale nueve euros?",
+  "bucle": "La escena 1 pregunta por qué el miércoles vale 9 €; se paga en la 3 (9 letras). El cierre («…te llega la plantilla») empalma con la pregunta del principio.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "miércoles = 9 € + 2.399 €"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "reto + plantilla"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "lunes 5, miércoles 9"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "semana: 46 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "2.399 €"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "el lunes, el más barato"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "a la mitad"
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Comenta LETRAS"
+   }
+  ],
+  "donde_se_aplana": "Escena 6 (ranking): filas que entran y golpe en el lunes.",
+  "re_ganchos": [
+   "~3 s «la plantilla gratis»",
+   "~8 s «Miércoles, nueve»",
+   "~12 s «cuarenta y seis»",
+   "~19 s «¿El más barato?»",
+   "~23 s «¿Te parece mucho?»"
+  ],
+  "recompensa": "La regla, la cifra anual y la plantilla doble (web + imagen).",
+  "regalo": "plantilla doble: docs/plantillas/letras.html + posts/recursos/reto-letras-2027.png",
+  "skills": "estilo v3-A (fichas de letras, días de la semana, 12 meses, interruptor), gsap (wheel, punch, slam, stamp, TL), iconos Lucide.",
+  "visual": "estilo v3-A: fichas de letras tipo teclado (familia nueva)",
+  "fuentes": [
+   "Cálculo propio con Python: 2027 empieza y acaba en viernes; 52 semanas × 46 € + 7 € = 2.399 €; meses: 204, 184, 204, 197, 202, 199, 203, 202, 199, 204, 195, 206 €"
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "gancho directo",
+    "clave": "9 €",
+    "visual": "tarjeta 2.399 € + 7 días con sus euros, miércoles en dorado",
+    "texto_pantalla": "¿POR QUÉ EL MIÉRCOLES VALE 9 €?",
+    "cambios": [
+     "0 s ventana",
+     "0,1-0,9 s días",
+     "0,5 s subtítulo",
+     "1,2 s late X",
+     "1,7 s late cifra",
+     "2,3 s X sube"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "promesa",
+    "clave": "PLANTILLA",
+    "visual": "icono letras + RETO DE LAS LETRAS + sello",
+    "texto_pantalla": "RETO DE LAS LETRAS / AL FINAL: PLANTILLA GRATIS",
+    "cambios": [
+     "0 s icono y título",
+     "1,5 s sello",
+     "2,7 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "regla",
+    "clave": "5 € / 9 €",
+    "visual": "fichas LUNES y MIÉRCOLES que se escriben",
+    "texto_pantalla": "1 LETRA = 1 € / 5 € / 9 €",
+    "cambios": [
+     "0 s chip",
+     "0,6 s regla",
+     "2,6 s LUNES",
+     "3,6 s 5 €",
+     "3,9 s MIÉRCOLES",
+     "4,8 s 9 €"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "escalón",
+    "clave": "46",
+    "visual": "7 días + suma + rodillo",
+    "texto_pantalla": "46 €",
+    "cambios": [
+     "0,1-1,0 s días",
+     "1,2 s rodillo",
+     "2,0 s sello"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "pago",
+    "clave": "2.399",
+    "visual": "12 meses + rodillo",
+    "texto_pantalla": "2.399 €",
+    "cambios": [
+     "0,1-1,3 s meses",
+     "1,8 s rodillo",
+     "2,7 s slam"
+    ]
+   },
+   {
+    "escena": 6,
+    "idea": "giro",
+    "clave": "lunes",
+    "visual": "ranking con golpe en el lunes",
+    "texto_pantalla": "¿El más barato? / 5 €",
+    "cambios": [
+     "0 s título",
+     "0,2 s fila",
+     "0,5 s fila",
+     "1,1 s fila",
+     "1,3 s punch",
+     "2,2 s chip"
+    ]
+   },
+   {
+    "escena": 7,
+    "idea": "versión fácil",
+    "clave": "MITAD",
+    "visual": "interruptor completo/mitad",
+    "texto_pantalla": "1.199,50 €",
+    "cambios": [
+     "0,6 s interruptor",
+     "1,0 s fila",
+     "1,8 s punch",
+     "2,8 s sello"
+    ]
+   },
+   {
+    "escena": 8,
+    "idea": "CTA",
+    "clave": "LETRAS",
+    "visual": "tabla en miniatura",
+    "texto_pantalla": "COMENTA «LETRAS»",
+    "cambios": [
+     "0 s chip y tabla",
+     "0,6 s texto"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "¿Por qué el miércoles vale nueve euros?",
+   "texto": "¿Por qué el miércoles vale 9 €?",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:100px\"><div style=\"font:900 70px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:30px 0 6px\">¿POR QUÉ EL MIÉRCOLES<br><span style=\"color:#B8860B\">VALE 9 €?</span><div style=\"font:800 26px Inter;color:#6F6F6B;margin-top:6px\">RETOS DE AHORRO 2027 · N.º 20</div></div><div data-win=\"reto_letras_2027\" id=\"w1\"><div class=\"v3big\" id=\"n1\" style=\"font-size:210px;text-align:center;white-space:nowrap\">2.399 €</div><div id=\"t1\" style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:4px 0 22px\"><i id=\"ic1\" data-icon=\"lucide:case-sensitive\" data-size=\"54\" class=\"g\" style=\"vertical-align:middle\"></i> en 2027, solo contando letras</div><div id=\"dc\" style=\"display:flex;gap:10px;justify-content:center\"><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">L</div><div style=\"font:900 40px Inter;color:#F5F5F2\">5 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">M</div><div style=\"font:900 40px Inter;color:#F5F5F2\">6 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#F4C542\"><div style=\"font:800 26px Inter;color:#0A0A0A\">X</div><div style=\"font:900 40px Inter;color:#0A0A0A\">9 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">J</div><div style=\"font:900 40px Inter;color:#F5F5F2\">6 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">V</div><div style=\"font:900 40px Inter;color:#F5F5F2\">7 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">S</div><div style=\"font:900 40px Inter;color:#F5F5F2\">6 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">D</div><div style=\"font:900 40px Inter;color:#F5F5F2\">7 €</div></div></div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#dc>div\",{y:40,opacity:.2,duration:.22,stagger:.12},0.1);tl.from(\"#t1\",{y:20,duration:.3},0.5);tl.from(\"#ic1\",{rotation:-40,scale:.5,duration:.35},0.6);tl.to(\"#dc>div:nth-child(3)\",{scale:1.18,yoyo:true,repeat:1,duration:.2},1.2);tl.to(\"#n1\",{scale:1.06,yoyo:true,repeat:1,duration:.2},1.7);tl.to(\"#dc>div:nth-child(3)\",{y:-10,yoyo:true,repeat:1,duration:.2},2.3);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "dur": 3.3
+  },
+  {
+   "voz": "Es el reto de las letras. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto de las letras. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:20px;margin-top:40px\"><div class=\"v3c\" data-in=\"0\" data-a=\"pop\" data-sfx=\"pop\" style=\"padding:24px 36px\"><i data-icon=\"lucide:case-sensitive\" data-size=\"150\" class=\"g\"></i></div><div class=\"v3big\" data-in=\"0\" data-a=\"up\" style=\"font-size:120px;text-align:center;line-height:1\">RETO DE<br>LAS LETRAS</div><div class=\"v3c\" data-in=\"1.5\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:file-check\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 52px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">PLANTILLA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"2.7\" data-a=\"left\">CADA DÍA, SUS LETRAS EN €</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "aire",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "voz": "La regla: cada día guardas tantos euros como letras tiene. Lunes, cinco. Miércoles, nueve.",
+   "texto": "La regla: cada día guardas tantos euros como letras tiene. Lunes, 5. Miércoles, 9.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px;margin-top:20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA</div><div data-win=\"1 letra = 1 €\" data-in=\"0\" data-a=\"up\"><div class=\"v3big\" data-in=\"0.6\" data-a=\"pop\" style=\"font-size:72px;text-align:center;margin-bottom:22px;white-space:nowrap\">1 LETRA = 1 €</div><div data-in=\"1.5\" data-a=\"fade\" style=\"font:700 28px Inter;color:#8A8A85;text-align:center;margin:-8px 0 18px\">cuenta las letras del día</div><div id=\"tl1\" style=\"display:flex;gap:8px;justify-content:center\"><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">L</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">U</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">N</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">E</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">S</span></div><div class=\"v3row\" data-in=\"3.4\" data-a=\"left\"><span>Lunes</span><b data-in=\"3.6\" data-a=\"pop\" data-sfx=\"pop\">5 €</b></div><div style=\"height:16px\"></div><div id=\"tl2\" style=\"display:flex;gap:8px;justify-content:center\"><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">M</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">I</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">É</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">R</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">C</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">O</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">L</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">E</span><span style=\"width:74px;height:86px;border-radius:12px;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center;font:900 46px Inter\">S</span></div><div class=\"v3row\" data-in=\"4.6\" data-a=\"left\"><span>Miércoles</span><b data-in=\"4.8\" data-a=\"pop\" data-sfx=\"pop\">9 €</b></div></div></div><script>{const tl=TL(2);tl.from(\"#tl1 span\",{opacity:0,scale:.5,duration:.15,stagger:.1},2.3);tl.from(\"#tl2 span\",{opacity:0,scale:.5,duration:.12,stagger:.07},3.9);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Una semana entera son cuarenta y seis.",
+   "texto": "Una semana entera son 46.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div data-win=\"semana 1 · 7 días\" data-in=\"0\" data-a=\"up\"><div id=\"wk\" style=\"display:flex;gap:10px;justify-content:center\"><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">L</div><div style=\"font:900 40px Inter;color:#F5F5F2\">5 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">M</div><div style=\"font:900 40px Inter;color:#F5F5F2\">6 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">X</div><div style=\"font:900 40px Inter;color:#F5F5F2\">9 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">J</div><div style=\"font:900 40px Inter;color:#F5F5F2\">6 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">V</div><div style=\"font:900 40px Inter;color:#F5F5F2\">7 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">S</div><div style=\"font:900 40px Inter;color:#F5F5F2\">6 €</div></div><div style=\"width:96px;padding:12px 0;border-radius:16px;text-align:center;background:#1E1E1C\"><div style=\"font:800 26px Inter;color:#8A8A85\">D</div><div style=\"font:900 40px Inter;color:#F5F5F2\">7 €</div></div></div><div style=\"font:700 32px Inter;color:#8A8A85;text-align:center;margin-top:22px\">5 + 6 + 9 + 6 + 7 + 6 + 7</div><div class=\"v3big\" data-in=\"1.2\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"46\" data-suf=\" €\" style=\"font-size:190px;text-align:center;margin-top:20px\"></div></div><div class=\"v3chip\" data-in=\"2.0\" data-a=\"stamp\" data-sfx=\"pop\">CADA SEMANA</div></div><script>{const tl=TL(3);tl.from(\"#wk>div\",{opacity:.15,scale:.7,duration:.16,stagger:.13},0.1);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Y todo el año, día a día: dos mil trescientos noventa y nueve.",
+   "texto": "Y todo el año, día a día: 2.399 €.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"2027 · 365 días\" data-in=\"0\" data-a=\"up\"><style>.m12{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.m12 b{display:block;padding:16px 0;border-radius:14px;background:#1E1E1C;color:#F5F5F2;font:800 28px Inter;text-align:center}.m12 b em{display:block;font:700 22px Inter;font-style:normal;color:#F4C542}</style><div class=\"m12\" id=\"m12\"><b>ENE<em>204 €</em></b><b>FEB<em>184 €</em></b><b>MAR<em>204 €</em></b><b>ABR<em>197 €</em></b><b>MAY<em>202 €</em></b><b>JUN<em>199 €</em></b><b>JUL<em>203 €</em></b><b>AGO<em>202 €</em></b><b>SEP<em>199 €</em></b><b>OCT<em>204 €</em></b><b>NOV<em>195 €</em></b><b>DIC<em>206 €</em></b></div><div class=\"v3big\" data-in=\"1.8\" data-d=\"0.7\" data-a=\"wheel\" data-to=\"2399\" data-suf=\" €\" style=\"font-size:180px;text-align:center;margin-top:18px;white-space:nowrap\"></div></div><div class=\"v3chip\" data-in=\"2.7\" data-a=\"slam\" data-sfx=\"pop\">52 SEMANAS × 46 € + 7 €</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">52 × 46 € + viernes 31-12 (7 €) = 2.399 € (cálculo propio).</div><script>{const tl=TL(4);tl.from(\"#m12 b\",{opacity:.1,y:16,duration:.16,stagger:.1},0.1);}</script>",
+   "trans": "cut",
+   "sfx": []
+  },
+  {
+   "voz": "¿El más barato? El lunes. Justo cuando menos ganas tienes.",
+   "texto": "¿El más barato? El lunes. Justo cuando menos ganas tienes.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:100px\">¿El más barato?</div><div data-win=\"ranking de la semana\"><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\" style=\"opacity:.6\"><span>Miércoles · 9 letras</span><b>9 €</b></div><div class=\"v3row\" data-in=\"0.5\" data-a=\"left\" style=\"opacity:.6\"><span>Viernes y domingo</span><b>7 €</b></div><div class=\"v3row\" data-in=\"1.1\" data-a=\"left\"><span><i data-icon=\"lucide:coffee\" data-size=\"44\" class=\"g\"></i> Lunes · 5 letras</span><b style=\"font-size:64px\" data-in=\"1.3\" data-a=\"punch\" data-sfx=\"pop\">5 €</b></div></div><div class=\"v3chip\" data-in=\"2.2\" data-a=\"stamp\">EL LUNES, EL MÁS FÁCIL</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son casi mil doscientos.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son casi 1.200.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:110px\">¿Mucho?</div><div data-win=\"modo del reto\"><div class=\"tg\"><span id=\"m1\" class=\"on\">Completo</span><span id=\"m2\">A la mitad</span></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>50 céntimos por letra</span><b>23 €/semana</b></div><div class=\"v3big\" style=\"font-size:170px;text-align:center;white-space:nowrap;margin-top:14px\" data-in=\"1.8\" data-a=\"punch\">1.199,50 €</div></div><div class=\"dark\" data-in=\"2.3\" data-a=\"up\" style=\"font-size:52px\">casi 1.200 €</div><div class=\"v3chip\" data-in=\"2.8\" data-a=\"stamp\" data-sfx=\"pop\">¿COMPLETO O A LA MITAD?</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">2.399 € ÷ 2 = 1.199,50 € (cálculo propio).</div><script>{const tl=TL(5);tl.set(\"#m1\",{className:\"\"},0.6);tl.set(\"#m2\",{className:\"on\"},0.6);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "voz": "Comenta letras y te llega la plantilla gratis.",
+   "texto": "Comenta LETRAS y te llega la plantilla gratis.",
+   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-20px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «LETRAS»</div><img id=\"tb8\" src=\"assets/tabla.png\" data-in=\"0\" data-a=\"pop\" style=\"width:330px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:58px\">plantilla gratis<br>día a día</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero.</div><script>{const tl=TL(6);tl.to(\"#tb8\",{scale:1.08,duration:3,ease:\"none\"},0.3);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}
