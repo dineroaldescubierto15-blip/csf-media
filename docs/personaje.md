@@ -78,6 +78,8 @@ Tarjetas: `cifra` (titulo, cifra, sub), `dias`, `regalo` (titulo, palabra), `cal
 | `piso_vacio` | alquiler, compra, mudanza (`letrero`: SE ALQUILA, SE VENDE) |
 
 Calle (`caminar`): `calle` = `ciudad` · `comercial` · `parque`; `destino` = `edificio` · `tienda` · `casa` (con `rotulo`); `lleva` = `maletin` · `bolsa` · `nada`.
+El bote solo está en `habitacion` y `cocina`: en los demás sitios, `abrir_brazos`, `senalar_tarjeta`, `dedo_arriba`, `cara` y `celebrar` salen sin él; las acciones
+del bote y la cartera (`abocar_pot`, `soltar_moneda`, `final_pot`…) se hacen en casa.
 `sacar_hoja` necesita que venga de `caminar` con maletín. Logos o nombres de empresas reales, nunca en los letreros.
 
 ## 4. Reglas de Pol (obligatorias)

@@ -207,9 +207,10 @@ function draw(t){
  const stage=f=>{c.save();c.translate(tx,ty);c.scale(z,z);f();c.restore()};
  if(walkS){P.x=400;P.y=GY;P.s=S0;drawNoi(c,P)}
  else stage(()=>{
-  if(kind==='sala'){c.save();c.beginPath();c.rect(-2000,0,6000,1812);c.clip();c.translate(560,1800);c.scale(.78,.78);c.translate(-350,-(JB+350));table(0);jar(16.4,0,24);c.restore()}
+  const casaE=['habitacion','cocina'].includes(entOf(pl)),sinPot=!casaE&&[2,6,7,12,13].includes(si);// fuera de casa, los gestos van sin la mesa del bote
+  if(kind==='sala'&&!sinPot){c.save();c.beginPath();c.rect(-2000,0,6000,1812);c.clip();c.translate(560,1800);c.scale(.78,.78);c.translate(-350,-(JB+350));table(0);jar(16.4,0,24);c.restore()}
   if(AD&&AD.detras)AD.detras(TA,pl);drawNoi(c,P);if(AD){if(AD.mesa)table(0);if(AD.delante)AD.delante(TA,pl)}
-  if(kind==='cuina'||kind==='detall'){table(0);if(si<2){heap(landed(t));stream(t,V(jc.x+Math.sin(jr)*132,jc.y-Math.cos(jr)*132))}else if(pl.pila){heap(42)}else jar(TT,0,pl.pot)}
+  if((kind==='cuina'&&!sinPot)||kind==='detall'){table(0);if(si<2){heap(landed(t));stream(t,V(jc.x+Math.sin(jr)*132,jc.y-Math.cos(jr)*132))}else if(pl.pila){heap(42)}else jar(TT,0,pl.pot)}
   if(kind==='pot'){table(0);if(LOOP&&tp>SP0){heap(landed(tp));stream(tp,V(jc.x+Math.sin(jr)*132,jc.y-Math.cos(jr)*132))}}});
  // etiquetes
  const tag=(a,b,s)=>{const q=pop(t,a)*(1-clamp((t-b)/.15));at(850,850-(t-a)*10,q,()=>{c.save();c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=22;fillP(c,rr(-130,-54,260,108,28),'#0A0A0A');c.restore();T(s,0,3,64,C.gold)})};if(pl.etiqueta)tag((pl.evento!=null?pl.evento:pl.a)+.08,pl.b-.06,pl.etiqueta);
