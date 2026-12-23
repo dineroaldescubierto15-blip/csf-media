@@ -84,3 +84,5 @@ Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del d
 | Paradojas | 1 | csf-126 | El billete de 100 € que paga 500 € de deudas y vuelve a su dueño: compensar saldos · CUENTAS (herramienta de gastos en grupo) |
 | Hacienda te devuelve | 1 | csf-131 | Donativos: donar 250 € te cuesta 50 € (80 % de los primeros 250 €; 40-45 % del resto), antes del 31-12 · DONAR (calculadora de donativos) (E9, idea I28) |
 | Te deben dinero | 1 | csf-133 | Fianza: pasado un mes desde la entrega de llaves, genera el interés legal (LAU 36.4, 3,25 %); cierre SÍ/NO (E4) |
+| Historias de dinero en 30 s | 2 | csf-134 | La paga de John D. Rockefeller 3.º (1920): 1,50 $/semana con reglas (apuntar, 20 % ahorro, 20 % donar, el padre iguala); cierre A/B (E5, E7, idea I03) |
+| Errores con el dinero | 4 | csf-136 | «Sin intereses» con comisión de apertura: 600 € en 3 cuotas + 3 % (18 €) = TAE 20,1 %; cierre SÍ/NO (E1, E4) |

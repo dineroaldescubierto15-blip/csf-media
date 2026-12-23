@@ -73,8 +73,9 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 17 | csf-118 | Lunes a viernes (de lunes a viernes, el número del día: 261 días, 4.077 € en 2027; con el finde, 5.738 €; a la mitad, 2.038,50 €) · LUNES | `posts/recursos/reto-laborables-2027.png` + web `plantillas/laborables.html` |
 | 18 | csf-127 | Zapato (cada domingo, tu número de pie: 52 domingos en 2027; con un 40, 2.080 €; con un 37, 1.924 €; con un 43, 2.236 €; a la mitad, 1.040 €) · ZAPATO | `posts/recursos/reto-zapato-2027.png` + web `plantillas/zapato.html` |
 | 19 | csf-132 | Sueño (cada mañana, 1 € por hora dormida: con 7 h, 2.555 € en 2027; con 8 h, 2.920 €; a la mitad, 1.277,50 €) · SUEÑO | `posts/recursos/reto-sueno-2027.png` + web `plantillas/sueno.html` |
+| 20 | csf-135 | Letras (cada día, tantos euros como letras tiene: lunes 5 € … miércoles 9 €; 46 €/semana, 2.399 € en 2027; a la mitad, 1.199,50 €) · LETRAS | `posts/recursos/reto-letras-2027.png` + web `plantillas/letras.html` |
 
-Siguiente número libre: **20**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **21**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
