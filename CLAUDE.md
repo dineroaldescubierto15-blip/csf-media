@@ -101,11 +101,12 @@ Lo esencial está resumido abajo; si dudas, léelo.
   («98 de 100 pierden dinero»), y la escena 2 lo paga con el dato. Siempre verdadero y calculado (la regla de Pol: persuasivo
   sí, mentir nunca); las prohibiciones de «Nunca…»/«No hagas…» y de preguntas que filtran ya no aplican a este gancho.
 - **PERSONAJE EN LOS REELS (23-12-2026, Pol; `docs/personaje.md`, léelo antes de hacer uno)**: el chico de la ilustración (gafas,
-  polo blanco) protagoniza los vídeos. **El reto de cada día se hace con el personaje**: en el spec, `"personaje"`, `"planos"` (acciones) y
-  `"tarjeta"`; se renderiza con el workflow de siempre y la misma voz. Todas las correcciones de Pol (v1-v8) están ya en
-  `generator/personaje/` y como reglas en `docs/personaje.md` §3: nada atraviesa nada, sin descosidos, manos y andar naturales, sin
-  dientes al hablar, cara idéntica a la ilustración y bucle sin corte. No hagas Reels con personaje por otro camino ni con versiones
-  antiguas. Varía acciones y planos de un Reel a otro. `personaje.txt` debe dar 0 errores y hay que mirar todos los planos ampliados.
+  polo blanco) protagoniza los vídeos. **Cada guion nuevo (de Claude o de Pol) se analiza frase a frase antes de animar**: qué acción cuenta lo
+  que dice la voz, en qué entorno pasa y qué objeto lo enseña. Si la acción, el objeto o el entorno que pide el guion no existe, **se crea** (§5-§6)
+  con las mismas reglas. En el spec: `"personaje"` con `"analisis"`, `"planos"` con `"por"`, `"entorno"` y `"tarjeta"`; `render.py <spec> --comprobar`
+  antes de lanzar el render (sin análisis, o con una secuencia repetida, no se renderiza). Mismo workflow y misma voz. Todas las correcciones de Pol (v1-v8)
+  están en `generator/personaje/` y en §4: nada atraviesa nada, sin descosidos, manos y andar naturales, sin dientes al hablar, cara idéntica a la
+  ilustración y bucle sin corte. No hagas Reels con personaje por otro camino. `personaje.txt` debe dar 0 errores y hay que mirar todos los planos ampliados.
 - **Sin más Reels de lotería (23-12-2026, Pol)**: los 4 publicados (csf-120, 121, 125, 130) dieron 11-21 % visto y ~125
   reproducciones (como el resto de no-retos; los retos, ×10). No se hacen más; csf-123 y csf-124 se rechazaron.
 - **GANCHOS (20-12-2026, recerca a fons de Pol; `docs/ganchos.md` §0-§1, manda)**: concreto y creíble antes que

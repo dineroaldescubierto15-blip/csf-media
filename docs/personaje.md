@@ -4,18 +4,28 @@ El chico de la ilustración (gafas, polo blanco, vaqueros, zapatillas blancas) p
 de la cartera, llena el bote y habla con la voz oficial. **Siempre el mismo chico, la misma ropa y la misma voz.** Pol aprobó este
 aspecto tras 8 versiones; las reglas de abajo salen de sus correcciones y no se pierden en vídeos nuevos.
 
-## 1. Cómo se hace un Reel con personaje
-1. Guion como siempre (`docs/ganchos.md`, `docs/formula-calendario.md`, dicción con `tools/diccion.py`). 60-100 palabras.
-2. Spec normal en `generator/specs/<slug>.json` con `voz` y `texto` por escena, más:
-   - arriba, `"personaje": {"bucle": true, "rotulo": "OFICINA"}` (opcional: `pot` monedas iniciales del bote, `guino`, `aviso`, `sfx`);
-   - en cada escena, `"html": "<div></div>"` (reel.py lo exige para sacar la voz), `"planos"` y, si cambia, `"tarjeta"`.
-   Ejemplo completo: `generator/specs/prova-personatge_laborables.json`.
-3. Prueba rápida sin voz: `python3 generator/personaje/render.py <spec> --sin-voz --frames 0,2.5,6,…` (deja los fotogramas en
-   `generator/.personaje/`). **Míralos ampliados**: manos, uniones de la ropa, objetos.
-4. Render final: el workflow de siempre, `render-reel.yml`. reel.py genera la voz (bloqueada, sin cambios) y después
-   `generator/personaje/render.py` dibuja el vídeo encima, alineado palabra a palabra. Deja `posts/<slug>/personaje.txt` con la
-   comprobación física: debe decir 0 brazos que atraviesan el bote y 0 saltos.
-5. Revisión: fotogramas ampliados de **todos** los planos + `tools/gemini_revisar.py <slug>` (ve y oye el vídeo: labios, sonido).
+## 1. De guion a vídeo: analizar, decidir, animar (petición de Pol, 23-12-2026)
+**Cada guion, lo escriba Claude o Pol, se analiza antes de animar nada.** Nunca se reutiliza la puesta en escena de otro Reel.
+1. **Guion** como siempre (`docs/ganchos.md`, `docs/formula-calendario.md`, dicción con `tools/diccion.py`). 60-100 palabras. Si el guion es de
+   Pol, no se cambia el texto: solo la grafía fonética de `voz`; si hay un dato dudoso, se le dice.
+2. **Análisis, frase a frase**: ¿qué dice la voz?, ¿qué haría una persona real al contarlo?, ¿dónde pasa?, ¿qué objeto lo enseña?
+   - *Acción*: la que **cuenta** la frase (pagar, enseñar la factura, pensar…), no un gesto genérico. `cara` y `abrir_brazos`, solo de enlace.
+   - *Entorno*: el sitio donde ocurre la frase (la compra → supermercado; la hipoteca → banco). 2-4 sitios por Reel; se cambia cuando cambia la idea.
+   - *Objeto y letreros* con el texto y la cifra del guion.
+   - **Si no existe la acción, el objeto o el sitio que pide el guion, se crea** (§5 y §6) con las reglas de §4. No se fuerza el guion a lo que hay.
+3. **Spec** en `generator/specs/<slug>.json` con `voz` y `texto` por escena, más:
+   - arriba, `"personaje": {"analisis": {"idea": …, "entornos": sitios y por qué, "nuevo": qué se ha creado o "nada, porque…"}, "bucle": true, "entorno": "cocina",
+     "rotulo": "OFICINA"}` (opcional: `calle`, `destino`, `lleva`, `pot`, `guino`, `aviso`, `sfx`);
+   - en cada escena, `"html": "<div></div>"` (reel.py lo exige para sacar la voz), `"planos"` (**cada plano con `"por"`**: qué dice la voz y por qué esa
+     acción) y, si cambia, `"tarjeta"`. `entorno`, `calle`, `destino`, `lleva` y `letrero` valen por Reel, por escena o por plano.
+   Ejemplos: `prova-personatge_laborables.json` (reto con bucle) y `prova-personatge_pis-compartit.json` (6 interiores, calle y objetos).
+4. `python3 generator/personaje/render.py <spec> --comprobar` → «Guion analizado y plan correcto». **Sin análisis no se renderiza** (el workflow lo comprueba antes de la
+   voz) ni si la secuencia de acciones se parece más de un 70 % a la de uno de los 3 últimos Reels con personaje.
+5. Prueba sin voz: `… --sin-voz --frames 0,2.5,6,…` (fotogramas en `generator/.personaje/`). **Míralos ampliados**: manos, uniones de la ropa, objetos, letreros,
+   subtítulos legibles sobre el fondo. Lo nuevo, además, fotograma a fotograma en el momento del gesto.
+6. Render final: el workflow de siempre, `render-reel.yml` (voz oficial sin cambios + `render.py`, alineado palabra a palabra). `posts/<slug>/personaje.txt` debe decir 0
+   brazos que atraviesan el bote y 0 saltos.
+7. Revisión: fotogramas ampliados de **todos** los planos + `tools/gemini_revisar.py <slug>`.
 
 ## 2. Planos (acciones)
 `{"accion": …, "en": palabra o segundos, "evento": palabra, "etiqueta": "+4 €", "expresion": …, "z": zoom, "rotulo": …}`
@@ -40,12 +50,37 @@ aspecto tras 8 versiones; las reglas de abajo salen de sus correcciones y no se 
 | `celebrar` | salto con lluvia de monedas a los lados | 1,7 | el salto |
 | `abrazar_pot` | abraza el bote lleno | 1,7+ | |
 | `final_pot` | sonrisa, guiño y vuelve a inclinar el bote: **enlaza con `abocar_pot`** | 2,4 | |
+| `mirar_objeto` | mira un `objeto` por su lado y le da la vuelta para enseñarlo | 2,0 | lo enseña |
+| `pensar` | mano en la barbilla, mira arriba y cae en la cuenta | 1,7 | la idea |
+| `encogerse` | hombros arriba, palmas abiertas: «¿y qué?», «ni te enteras» | 1,5 | hombros |
+| `negar` | dice que no con el índice y la cabeza | 1,4 | el no |
+| `pagar` | acerca la tarjeta al datáfono (`cifra`: importe) | 1,7 | pagado |
+| `balanza` | una opción en cada mano: `"a": ["Alquilar","714 €"], "b": […]` | 2,0 | la segunda |
+| `portatil` | teclea y levanta la vista con el resultado | 1,8 | levanta la vista |
+| `saludar` | saluda con la mano | 1,5 | |
+| `senalar_abajo` | señala hacia los comentarios | 1,5 | |
+
+`objeto`: `"llaves"` o `{"tipo": "movil", "titulo": "GASTADO|EN 2027", "cifra": "1.095 €"}`. Tipos: `movil`, `papel` (ticket, factura, contrato), `tarjeta`, `llaves`, `billete`.
 
 Expresiones: `sorpresa`, `duda`, `complice`, `alegria`, `serio`, `preocupado`, `neutra`.
 Tarjetas: `cifra` (titulo, cifra, sub), `dias`, `regalo` (titulo, palabra), `calendario` (anio, mes, marcar, resaltar), `lista` (lineas),
 `compara` (a, b). La de la escena 1 es la **portada**: completa a los 2,5 s y con la cifra desde el fotograma 0.
 
-## 3. Reglas de Pol (obligatorias)
+## 3. Entornos
+| Interior (`entorno`) | Para hablar de |
+|---|---|
+| `habitacion` | ahorro en casa, el bote (la de la primera serie) |
+| `cocina` | gastos de casa, luz, comida, familia |
+| `oficina` | sueldo, IRPF, trabajo, hacer números |
+| `banco` | hipoteca, cuentas, préstamos; con `letrero` también HACIENDA, SEGUROS, NOTARÍA |
+| `supermercado` | IPC, precios, la compra |
+| `cafeteria` | gasto hormiga, planes con amigos (`letrero`) |
+| `piso_vacio` | alquiler, compra, mudanza (`letrero`: SE ALQUILA, SE VENDE) |
+
+Calle (`caminar`): `calle` = `ciudad` · `comercial` · `parque`; `destino` = `edificio` · `tienda` · `casa` (con `rotulo`); `lleva` = `maletin` · `bolsa` · `nada`.
+`sacar_hoja` necesita que venga de `caminar` con maletín. Logos o nombres de empresas reales, nunca en los letreros.
+
+## 4. Reglas de Pol (obligatorias)
 - **Cara idéntica a la ilustración**: la cabeza usa los píxeles originales (`plates.js`). No redibujarla. Al girar mantiene las
   proporciones (nada de caras aplastadas ni gafas ensanchadas) y es una sola silueta, sin capas superpuestas.
 - **Hablando no se ven los dientes**; la sonrisa original solo sale cuando está callado. La boca sigue el volumen real de la voz.
@@ -59,12 +94,25 @@ Tarjetas: `cifra` (titulo, cifra, sub), `dias`, `regalo` (titulo, palabra), `cal
 - **Que pasen cosas**: un plano nuevo cada 1-2 s, alternando general, medio, primer plano y detalle.
 - **Bucle sin corte** siempre que se pueda: empieza con `abocar_pot` y acaba con `final_pot`.
 - Las acciones deben contar lo que dice la voz en ese momento. **Varía** el orden, los planos y las tarjetas: no repitas la misma
-  secuencia que el Reel anterior con personaje; si una idea pide un gesto u objeto que no existe, créalo (§4) y revísalo ampliado.
+  secuencia que el Reel anterior con personaje; si una idea pide un gesto u objeto que no existe, créalo (§5) y revísalo ampliado.
 
-## 4. Piezas (`generator/personaje/`)
-`motor.js` cabeza, cuerpo, manos (`HAND`), ropa, marcha (captura CMU 02_01, uso libre) y boca (`VIS`) · `escena.js` habitación, calle, objetos,
+## 5. Crear una acción u objeto (`generator/personaje/acciones.js`, `entornos.js`)
+Una acción es una ficha con pistas de tiempo propias: muñecas (`R`/`L`), postura y giro de las manos (`HR`, `aR`, `fR`), codo (`bR`), cabeza, mirada, cejas y sonrisa. El formato está
+explicado al principio de `acciones.js`; `render.py` la reconoce sola por `nombre:{dur:…,clave:…`. Copia la más parecida y cambia las pistas. Al hacerla:
+- la primera pista es la postura de espera: tiene que verse natural, porque puede durar hasta que la voz llegue al `evento`;
+- primero mirada, después cabeza, después mano; vuelta suave; nada de mano quieta en el aire más de 1 s;
+- los objetos que sostiene van en `OBJETOS` (origen = centro de la palma, dos caras); los de la mesa, en `detras` (él pasa por delante) o `delante` (él queda entero por detrás);
+- si la mano sube por encima del cuello del polo, `manoDelante:1`.
+Las 16 primeras acciones viven en `escena.js` (tablas `SH`, `RK`, `LK`…): no las toques para hacer una nueva.
+
+## 6. Crear un entorno (`generator/personaje/entornos.js`)
+Interiores en `ENTORNOS`, calles en `CALLES`, edificios de destino en `DESTINOS` (y su nombre en `render.py`). Las medidas y zonas visibles están al principio del archivo. Reglas:
+- pared **clara** y sin objetos oscuros entre y 640 y 735 (ahí van los subtítulos); lo que identifica el sitio, entre 750 y 1430, sobre todo a la derecha;
+- mismos trazos planos y paleta apagada que los demás; el dorado, solo en 1-2 detalles; que se reconozca en medio segundo y también desenfocado;
+- `mesa` con el color que toca al sitio.
+
+## 7. Piezas (`generator/personaje/`)
+`motor.js` cabeza, cuerpo, manos (`HAND`), ropa, marcha (captura CMU 02_01, uso libre) y boca (`VIS`) · `acciones.js` y `entornos.js` bibliotecas que crecen con cada guion · `escena.js` habitación, calle, bote,
 acciones y tarjetas · `mocdata.js` captura de movimiento · `plates.js` cabeza original · `render.py` plan, alineación, comprobación, sonido y vídeo.
-Para una acción nueva: añade un tramo al final de `SH` y `ACC` con sus claves en `RK`/`LK` (manos), `HR`/`HL` (postura de la mano), mirada, cejas y
-hombros; su duración en `DUR_ACC` y, si tiene instante clave, `ANCLA` (escena.js) y `CLAVE` (render.py). El tiempo de la coreografía es
-propio de cada acción; la voz, la boca y las tarjetas usan el tiempo real.
+El tiempo de la coreografía es propio de cada acción; la voz, la boca y las tarjetas usan el tiempo real.
 Límite conocido: gira unos 25°; para perfil o espaldas hacen falta ilustraciones nuevas de Pol.

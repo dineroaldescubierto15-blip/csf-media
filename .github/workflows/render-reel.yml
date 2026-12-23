@@ -86,6 +86,13 @@ jobs:
           /tmp/assets/bin/pip install -q "opencv-contrib-python-headless==4.14.0.*" "rembg[cpu]==2.0.*" pillow numpy
           /tmp/assets/bin/python tools/assets.py resolver "generator/specs/$SLUG.json"
 
+      # Sin análisis del guion (acciones y entornos justificados) no se gasta tiempo en la voz: docs/personaje.md §1
+      - name: Comprobar el análisis del guion (solo si el spec tiene "personaje")
+        run: |
+          if python -c "import json,sys;sys.exit(0 if json.load(open('generator/specs/$SLUG.json')).get('personaje') else 1)"; then
+            python generator/personaje/render.py "generator/specs/$SLUG.json" --comprobar
+          fi
+
       - name: Renderizar
         env:
           CSF_VOZ_LIMPIA: "1"

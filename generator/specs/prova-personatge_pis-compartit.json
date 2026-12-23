@@ -1,0 +1,19 @@
+{"slug":"prova-personatge_pis-compartit","voice":"csf","music_seed":11,
+"personaje":{"bucle":false,"rotulo":"SUPERMERCADO","entorno":"cocina",
+ "analisis":{"idea":"Prueba de estilo: qué pasa con un gasto pequeño que se repite. Se cuenta como un día normal: café, compra, factura, banco.",
+  "entornos":"Cafetería (donde se gasta), calle comercial y súper (la compra), piso vacío (el alquiler), banco y oficina (las cuentas), cocina (vuelta a casa).",
+  "nuevo":"Se estrenan los 6 interiores, la calle comercial y las 9 acciones nuevas."}},
+"scenes":[
+{"voz":"Tres euros al día son mil noventa y cinco al año. Y ni te enteras.","texto":"3 euros al día son 1.095 al año. Y ni te enteras.","html":"<div></div>","entorno":"cafeteria",
+ "tarjeta":{"tipo":"cifra","titulo":"3 € AL DÍA","cifra":"1.095 €","sub":"en un año"},
+ "planos":[{"accion":"pagar","evento":"día","cifra":"3 €","por":"tres euros al día: paga el café con la tarjeta"},{"accion":"mirar_objeto","en":"1.095","objeto":{"tipo":"movil","titulo":"GASTADO|EN 2027","cifra":"1.095 €"},"evento":"año","por":"la cifra del año sale en el móvil del banco"},{"accion":"encogerse","en":"Y","por":"ni te enteras: hombros arriba"}]},
+{"voz":"Luego vas al súper, y lo mismo. Coges lo de siempre y no miras el total.","texto":"Luego vas al súper, y lo mismo. Coges lo de siempre y no miras el total.","html":"<div></div>",
+ "tarjeta":{"tipo":"lista","titulo":"UN DÍA NORMAL","lineas":[["Café","3 €"],["Compra","24 €","lo"]]},
+ "planos":[{"accion":"caminar","calle":"comercial","destino":"tienda","lleva":"bolsa","por":"va al súper por la calle comercial"},{"accion":"negar","en":"Coges","entorno":"supermercado","por":"entre estanterías: esto no se mira"},{"accion":"mirar_objeto","en":"no","entorno":"supermercado","objeto":{"tipo":"papel","titulo":"TICKET","cifra":"24 €"},"por":"el total que no miraste, en el ticket"}]},
+{"voz":"¿Alquilar o comprar? Depende de tus números. Hazlos antes de firmar.","texto":"¿Alquilar o comprar? Depende de tus números. Hazlos antes de firmar.","html":"<div></div>",
+ "tarjeta":{"tipo":"compara","titulo":"EJEMPLO DE CUOTAS","a":["Alquiler","714 €"],"b":["Hipoteca","903 €"],"bEn":1},
+ "planos":[{"accion":"balanza","entorno":"piso_vacio","a":["Alquilar","714 €"],"b":["Comprar","903 €"],"evento":"comprar","por":"dos opciones, una en cada mano, en el piso vacío"},{"accion":"pensar","en":"Depende","entorno":"banco","evento":"números","por":"depende: se lo piensa delante del banco"},{"accion":"portatil","en":"Hazlos","entorno":"oficina","evento":"firmar","por":"hacer números: portátil"}]},
+{"voz":"Guarda las llaves y cuéntame. ¿En qué se te va a ti el dinero?","texto":"Guarda las llaves y cuéntame. ¿En qué se te va a ti el dinero?","html":"<div></div>",
+ "tarjeta":{"tipo":"regalo","titulo":"¿EN QUÉ SE TE VA?","palabra":"CAFÉ"},
+ "planos":[{"accion":"mirar_objeto","objeto":"llaves","evento":"llaves","por":"las llaves de casa"},{"accion":"senalar_abajo","en":"cuéntame","por":"cuéntame: señala los comentarios"},{"accion":"saludar","en":"ti","por":"despedida"}]}
+]}

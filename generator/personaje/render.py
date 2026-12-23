@@ -4,6 +4,7 @@
   python3 generator/personaje/render.py <spec.json> --sin-voz --frames 0,2.5,8   # fotogramas de prueba (voz estimada)
   python3 generator/personaje/render.py <spec.json> --sin-voz                    # vídeo mudo de prueba
   python3 generator/personaje/render.py <spec.json>                              # final: usa posts/<slug>/voz.wav (la deja reel.py)
+  python3 generator/personaje/render.py <spec.json> --comprobar                  # solo valida el análisis del guion y el plan (1 s)
   opciones: --audio <archivo> (otra pista de voz) · --modelo base|small · --salida <carpeta de prueba>
 
 NO sintetiza ni modifica la voz: la voz oficial la genera generator/reel.py (bloqueada) y aquí solo se lee.
@@ -19,6 +20,13 @@ ACC = ['abocar_pot', 'sorpresa_pot', 'abrir_brazos', 'caminar', 'sacar_hoja', 'd
 # duración de la coreografía e instante clave (s desde el inicio de la acción)
 DUR_ACC = dict(zip(ACC, [1.2, .88, 1.28, 99, 1.66, 1.0, 1.62, 1.3, 1.08, .87, 1.35, 1.45, 1.05, 1.68, 1.67, 2.4]))
 CLAVE = {'sorpresa_pot': .18, 'sacar_hoja': .73, 'sacar_moneda': .52, 'soltar_moneda': .27, 'soltar_monedas': .28, 'celebrar': .08}
+# acciones, entornos, calles… añadidos en acciones.js y entornos.js: se leen de allí, no hay que repetirlos aquí
+_A, _E = ((AQUI / f).read_text(encoding="utf-8") for f in ("acciones.js", "entornos.js"))
+for _n, _d, _k in re.findall(r"^ (\w+):\{dur:([\d.]+),clave:([\d.]+)", _A, re.M): ACC.append(_n); DUR_ACC[_n] = float(_d); CLAVE[_n] = float(_k)
+_claves = lambda n: set(re.findall(r"^ (\w+)(?::\{|\()", _E.split(f"const {n}={{")[1].split("\n};")[0], re.M))
+ENTORNOS, CALLES, OBJETOS = {"habitacion"} | _claves("ENTORNOS"), _claves("CALLES"), _claves("OBJETOS")
+DESTINOS, LLEVA = {"edificio", "tienda", "casa"}, {"maletin", "bolsa", "nada"}; CATALOGO = {"entorno": ENTORNOS, "calle": CALLES, "destino": DESTINOS, "lleva": LLEVA}
+EXTERIOR = {"caminar", "sacar_hoja", "detalle_hoja"}
 TARJ = {'cifra', 'dias', 'regalo', 'calendario', 'lista', 'compara'}; EXPR = {'sorpresa', 'duda', 'complice', 'alegria', 'serio', 'preocupado', 'neutra'}
 
 
@@ -92,7 +100,34 @@ def frases(txt):
     return out
 
 
+def analisis(spec):
+    """El guion se analiza antes de animar (petición de Pol, 23-12-2026): sin análisis no hay vídeo. Ver docs/personaje.md §1."""
+    P, sc, err = spec["personaje"], spec["scenes"], []; A = P.get("analisis") or {}
+    for k in ("idea", "entornos", "nuevo"):
+        if len(str(A.get(k, ""))) < 12: err.append(f"falta personaje.analisis.{k}")
+    for i, s in enumerate(sc):
+        if not s.get("planos"): err.append(f"escena {i + 1}: sin «planos»")
+        for p in s.get("planos") or []:
+            if len(p.get("por", "")) < 8: err.append(f"escena {i + 1}, «{p.get('accion')}»: falta «por» (qué dice la voz y por qué esta acción lo cuenta)")
+            for k, v in CATALOGO.items():
+                x = p.get(k, s.get(k, P.get(k)))
+                if x is not None and x not in v: err.append(f"escena {i + 1}: {k} «{x}» no existe ({', '.join(sorted(v))}); créalo en entornos.js")
+            o = p.get("objeto"); o = o.get("tipo") if isinstance(o, dict) else o
+            if o is not None and o not in OBJETOS: err.append(f"escena {i + 1}: objeto «{o}» no existe ({', '.join(sorted(OBJETOS))}); créalo en entornos.js")
+            if p.get("accion") == "mirar_objeto" and not o: err.append(f"escena {i + 1}: «mirar_objeto» necesita «objeto»")
+    sec = lambda e: [p.get("accion") for s in e["scenes"] for p in s.get("planos") or []]; num = lambda f: int((re.match(r"csf-(\d+)", f.name) or [0, 0])[1])
+    yo = num(pathlib.Path(spec["slug"])); ant = sorted((f for f in (ROOT / "generator/specs").glob("csf-*.json") if (not yo or num(f) < yo) and '"personaje"' in f.read_text(encoding="utf-8")), key=num)[-3:]
+    for f in ant:
+        e = json.loads(f.read_text(encoding="utf-8")); q = difflib.SequenceMatcher(None, sec(spec), sec(e), autojunk=False).ratio() if e.get("personaje") else 0
+        if q > .7: err.append(f"la secuencia de acciones se parece demasiado a {f.stem} ({q:.0%}): varíala")
+    usados = {p.get("entorno", s.get("entorno", P.get("entorno", "habitacion"))) if p.get("accion") not in EXTERIOR else "calle" for s in sc for p in s.get("planos") or []}
+    print(f"Análisis: {A.get('idea', '')}\nEntornos: {', '.join(sorted(usados))} · nuevo: {A.get('nuevo', '')}")
+    if len(usados) < 2: print("AVISO: todo pasa en el mismo sitio; ¿el guion no pide otro entorno?")
+    if err: sys.exit("Falta analizar el guion:\n - " + "\n - ".join(err))
+
+
 def plan(spec, audio, modelo):
+    analisis(spec)
     sc = spec["scenes"]; P = spec["personaje"]; pal, txt, fin = tiempos(sc, audio, modelo); planos, tarj, errores = [], [], []
     ini = [0 if i == 0 else round(max(txt[i - 1][-1][1] + .02, tk[0][0] - .1), 3) for i, tk in enumerate(txt)]
 
@@ -108,9 +143,13 @@ def plan(spec, audio, modelo):
             if p.get("expresion") and p["expresion"] not in EXPR: errores.append(f"escena {i + 1}: expresión desconocida «{p['expresion']}»")
             q = {"accion": p["accion"], "t": ini[i] if k == 0 and p.get("en") is None else cuando(i, p.get("en", 0))}
             if p.get("evento") is not None: q["evento"] = cuando(i, p["evento"])
-            for a, b in (("etiqueta", "etiqueta"), ("z", "z"), ("x", "x"), ("rotulo", "rotulo"), ("pila", "pila"), ("expresion", "expr")):
+            for a, b in (("etiqueta", "etiqueta"), ("z", "z"), ("x", "x"), ("rotulo", "rotulo"), ("pila", "pila"), ("expresion", "expr"), ("objeto", "objeto"), ("letrero", "letrero"), ("a", "va"), ("b", "vb"), ("cifra", "cifra")):
                 if p.get(a) is not None: q[b] = p[a]
             if p.get("expresion_en") is not None: q["exprEn"] = cuando(i, p["expresion_en"]) - q["t"]
+            for a in CATALOGO:
+                x = p.get(a, s.get(a, P.get(a)))
+                if x is not None: q[a] = x
+            if s.get("letrero") and "letrero" not in q: q["letrero"] = s["letrero"]
             planos.append(q)
         for c in ([s["tarjeta"]] if isinstance(s.get("tarjeta"), dict) else s.get("tarjeta") or []):
             if c.get("tipo") not in TARJ: errores.append(f"escena {i + 1}: tarjeta desconocida «{c.get('tipo')}»"); continue
@@ -145,7 +184,7 @@ def plan(spec, audio, modelo):
     while t < dur - 1.8:
         c = [p["t"] + .3 for p in planos if abs(p["t"] + .3 - t) < .5]; parp.append(round(c[0] if c else t, 2)); t = parp[-1] + r.uniform(2, 3.6)
     return {"dur": dur, "finvoz": round(fin, 3), "palabras": pal, "subs": frases(txt), "env": env, "planos": planos, "tarjetas": sorted(tarj, key=lambda c: c["t"]), "parpadeos": parp,
-            "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True)}
+            "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "entorno": P.get("entorno", "habitacion"), "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True)}
 
 
 # ------------------------------------------------------------------ dibujo
@@ -235,6 +274,10 @@ def sonido(pl, voz, spec, out):
             for i in range(0, 16, 2):
                 if ev + i * .07 + .24 < z + .2: pon("coin", ev + i * .07 + .24, .22, r.uniform(.9, 1.35), .4)
         elif n == "celebrar": pon("swoosh", ev - .03, .25); pon("cash", ev, .18); pon(golpe(.5, 62, 9, .18), ev + .56, 1)
+        elif n == "mirar_objeto": pon("paper", ev - .05, .22)
+        elif n == "pagar": pon("ding", ev + .06, .22)
+        elif n == "portatil":
+            for k in range(9): pon("tick", a + .08 + k * .1 + .03 * r.random(), .12, r.uniform(.9, 1.15), .12) if a + .1 + k * .1 < ev else None
         elif n == "abrazar_pot": pon("coin", a, .14, .8, .4)
     if pl["guino"]: pon("ding", pl["guino"] + .05, .14)
     for e in spec["personaje"].get("sfx", []): pon(e["s"], e["t"], e.get("v", .3))
@@ -251,6 +294,7 @@ def sonido(pl, voz, spec, out):
 def main():
     a = sys.argv[1:]; op = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     spec = json.loads(pathlib.Path(a[0]).read_text(encoding="utf-8")); slug = spec["slug"]; post = ROOT / "posts" / slug
+    if "--comprobar" in a: plan(spec, None, None); print("Guion analizado y plan correcto"); return
     sal = pathlib.Path(op("--salida")) if op("--salida") else (post if "--sin-voz" not in a else ROOT / "generator" / ".personaje"); sal.mkdir(parents=True, exist_ok=True)
     f = op("--audio") or (None if "--sin-voz" in a else post / "voz.wav")
     if f is not None and not pathlib.Path(f).exists(): sys.exit(f"No encuentro la voz {f}: ejecuta antes generator/reel.py con CSF_VOZ_LIMPIA=1 (o usa --sin-voz)")
