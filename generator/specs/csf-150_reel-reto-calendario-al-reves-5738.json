@@ -1,0 +1,237 @@
+{
+ "slug": "csf-150_reel-reto-calendario-al-reves-5738",
+ "voice": "csf",
+ "music_seed": 150,
+ "personaje": {
+  "bucle": true,
+  "bote": "2027",
+  "analisis": {
+   "idea": "El reto del calendario al revés: 31 € el día 1 y 1 € el 31.",
+   "entornos": "Habitación con el bote, banco (el día de cobro) y cafetería (final de mes sin agobio).",
+   "nuevo": "Tarjeta del calendario con la regla dibujada en los 31 días (reves)."
+  }
+ },
+ "plan": {
+  "formato": "Reto de ahorro (variación del N.º 9, csf-94)",
+  "idea": "El reto del calendario al revés: 31 € el día 1 y 1 € el 31.",
+  "variable_que_cambia": "mecánica: mismo total, pero el esfuerzo cae al cobrar y no a final de mes",
+  "gancho": "5.738 euros. Con el calendario al revés.",
+  "palabra_reto": "REVES",
+  "fuentes": [
+   "Cálculo propio: 31+30+…+25 = 196; 7+6+…+1 = 28"
+  ],
+  "visual": "personaje CSF + tarjeta de calendario",
+  "estructura": "7 escenas de csf-94: cifra, promesa, regla, un mes, el año, versión fácil, palabra",
+  "ritmo": "como csf-94: primera imagen quieta ~4 s, un plano cada 2-4 s, voz sin pausas",
+  "experimentos": [
+   "E12-variaciones-csf-94"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son cinco mil setecientos treinta y ocho. Con el calendario al revés.",
+   "texto": "Son 5.738. Con el calendario al revés.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abocar_pot",
+     "por": "el bote se vacía: al revés"
+    },
+    {
+     "accion": "sorpresa_pot",
+     "por": "¿al revés?",
+     "en": "Con"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 23",
+    "cifra": "5.738 €",
+    "modo": "reves",
+    "sub": "en 2027, con el calendario al revés"
+   }
+  },
+  {
+   "voz": "Es el reto del calendario al revés. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del calendario al revés. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "la plantilla en la mano",
+     "evento": "plantilla",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "PLANTILLA",
+      "cifra": "31 → 1"
+     }
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "para"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "REVES",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: el día uno guardas treinta y un euros. Cada día, uno menos. El último, solo un euro.",
+   "texto": "La regla: el día 1 guardas 31 euros. Cada día, 1 menos. El último, solo 1 euro.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cartera",
+     "por": "el día 1, la cifra grande"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "caen 31 euros",
+     "en": "31",
+     "evento": "euros",
+     "etiqueta": "+31 €"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "cada día, uno menos",
+     "en": "Cada"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "el último, un euro",
+     "en": "último",
+     "evento": "solo",
+     "etiqueta": "+1 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "CADA DÍA, 1 € MENOS",
+    "cifra": "31 € → 1 €",
+    "modo": "reves",
+    "resaltar": [
+     [
+      1,
+      "31"
+     ],
+     [
+      2,
+      "menos"
+     ],
+     [
+      31,
+      "último"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "La primera semana guardas ciento noventa y seis, recién cobrado. La última, veintiocho.",
+   "texto": "La primera semana guardas 196, recién cobrado. La última, 28.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "recién cobrado",
+     "entorno": "banco"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "196",
+     "entorno": "banco"
+    },
+    {
+     "accion": "encogerse",
+     "por": "casi nada",
+     "en": "última",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ENERO",
+    "a": [
+     "Primera semana",
+     "196 €"
+    ],
+    "b": [
+     "Última semana",
+     "28 €"
+    ],
+    "en": "196",
+    "b_en": "última"
+   }
+  },
+  {
+   "voz": "Doce meses de dos mil veintisiete: cinco mil setecientos treinta y ocho.",
+   "texto": "12 meses de 2027: 5.738.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "los doce meses"
+    },
+    {
+     "accion": "celebrar",
+     "por": "la cifra del año",
+     "en": "5.738",
+     "evento": "5.738"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "12 MESES DE 2027",
+    "cifra": "5.738 €",
+    "en": "2027",
+    "sub": "cuando no te queda, casi no guardas"
+   }
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son dos mil ochocientos sesenta y nueve.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son 2.869.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿mucho? (gesto)",
+     "evento": "mitad",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "2.869",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "2.869 €",
+    "en": "mitad",
+    "sub": "empiezas con 15,50 €"
+   }
+  },
+  {
+   "voz": "Comenta revés y te llega la plantilla gratis.",
+   "texto": "Comenta «REVÉS» y te llega la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "final_pot",
+     "por": "pide la palabra y el bote vuelve a volcarse: enlaza con el inicio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "REVÉS",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

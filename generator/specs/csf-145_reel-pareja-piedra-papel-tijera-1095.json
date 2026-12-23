@@ -1,0 +1,377 @@
+{
+ "slug": "csf-145_reel-pareja-piedra-papel-tijera-1095",
+ "voice": "csf",
+ "music_seed": 145,
+ "personaje": {
+  "bucle": false,
+  "entorno": "restaurante",
+  "bote": "1.095 €",
+  "lleva": "nada",
+  "analisis": {
+   "idea": "Cada noche, piedra, papel o tijera: quien pierde pone 2 € y quien gana, 1. Son 3 € al día y 1.095 € al año.",
+   "entornos": "Restaurante (el juego en la mesa), cocina (el bote), habitación (la rutina de cada noche) y oficina (la cuenta).",
+   "nuevo": "Acción piedra, papel o tijera con las tres jugadas."
+  }
+ },
+ "plan": {
+  "formato": "Reto en pareja (o con amigos) · ep. 3",
+  "idea": "Ahorrar jugando cada noche",
+  "ganchos": [
+   "1.095 euros. Jugando a piedra, papel o tijera. (5,5,5)",
+   "El que pierde paga 2 euros. (4,4,4)",
+   "El juego de 10 segundos que llena un bote. (4,3,4)"
+  ],
+  "gancho": "1.095 euros. Jugando a piedra, papel o tijera.",
+  "bucle": "El marcador se promete en la 2 y se paga al final; ¿hay truco para ganar? se paga en la 7",
+  "fuentes": [
+   "Cálculo propio: 3 € × 365 = 1.095 €; 2 € × 365 = 730 € si pierdes siempre"
+  ],
+  "palabra_reto": "TIJERA",
+  "visual": "personaje CSF",
+  "experimentos": [
+   "E11-duracion-40-60"
+  ],
+  "mejoras_auditoria": [
+   "motivo para volver: se anuncia el próximo episodio",
+   "pregunta que pide conversación, no solo la palabra",
+   "una persona reconocible",
+   "40-60 s porque el tema se explica",
+   "regalo elaborado"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil noventa y cinco. Jugando a piedra, papel o tijera.",
+   "texto": "Son 1.095. Jugando a piedra, papel o tijera.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "ppt",
+     "por": "juega con quien mira",
+     "jugada": "tijera"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "así de simple",
+     "en": "papel"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETO EN PAREJA · EP. 3",
+    "cifra": "1.095 €",
+    "sub": "jugando a piedra, papel o tijera"
+   }
+  },
+  {
+   "voz": "Una partida cada noche. Diez segundos. Y al final te llevas el marcador para el móvil, gratis.",
+   "texto": "Una partida cada noche. 10 segundos. Y al final te llevas el marcador para el móvil, gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "cada noche en casa",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "10",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "el marcador en el móvil",
+     "en": "final",
+     "evento": "marcador",
+     "entorno": "habitacion",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "NOCHE 1",
+      "cifra": "2 - 1"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "MARCADOR GRATIS",
+    "palabra": "TIJERA",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: quien pierde pone dos euros en el bote. Quien gana, uno. Aquí ahorran los dos.",
+   "texto": "La regla: quien pierde pone 2 euros en el bote. Quien gana, 1. Aquí ahorran los 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "ppt",
+     "por": "otra partida",
+     "jugada": "papel"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "el que pierde pone dos",
+     "en": "euros",
+     "evento": "bote",
+     "entorno": "cocina",
+     "etiqueta": "+2 €"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "el que gana, uno",
+     "en": "gana",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "cara",
+     "por": "ahorran los dos",
+     "en": "ahorran",
+     "entorno": "cocina",
+     "expresion": "alegria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "CADA NOCHE",
+    "nombres": [
+     "Pierde",
+     "Gana"
+    ],
+    "lineas": [
+     [
+      "2 €",
+      "1 €"
+     ]
+    ],
+    "suma": "3 €",
+    "sumaTxt": "al bote",
+    "b_en": "ahorran"
+   }
+  },
+  {
+   "voz": "Son tres euros al día. En un mes, noventa. En un año, mil noventa y cinco.",
+   "texto": "Son 3 euros al día. En un mes, 90. En un año, 1.095.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "la cuenta",
+     "evento": "90",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "celebrar",
+     "por": "la cifra del año",
+     "en": "año",
+     "evento": "1.095",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "hitos",
+    "titulo": "3 € AL DÍA",
+    "max": 1095,
+    "lineas": [
+     [
+      "Un día",
+      "3 €",
+      "3"
+     ],
+     [
+      "Un mes",
+      "90 €",
+      "90"
+     ],
+     [
+      "Un año",
+      "1.095 €",
+      "1.095"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Y si tienes mala suerte? Imagina que pierdes todas las noches del año. Habrás puesto setecientos treinta.",
+   "texto": "¿Y si tienes mala suerte? Imagina que pierdes todas las noches del año. Habrás puesto 730.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿y si pierdo siempre?",
+     "evento": "Imagina",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "cara",
+     "por": "preocupado",
+     "en": "pierdes",
+     "entorno": "habitacion",
+     "expresion": "preocupado"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "lo que habría puesto",
+     "en": "Habrás",
+     "evento": "730",
+     "entorno": "habitacion",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "PERDER 365",
+      "cifra": "730 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PERDIENDO TODAS",
+    "cifra": "730 €",
+    "en": "730",
+    "sub": "y siguen siendo ahorro vuestro"
+   }
+  },
+  {
+   "voz": "Pero ese dinero no lo has perdido: está en vuestro bote. Es el único juego donde perder también ahorra.",
+   "texto": "Pero ese dinero no lo has perdido: está en vuestro bote. Es un juego donde perder también ahorra.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "no lo has perdido",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "has",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote de los dos",
+     "en": "vuestro",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "la gracia del juego",
+     "en": "perder",
+     "entorno": "cocina"
+    }
+   ]
+  },
+  {
+   "voz": "Y el truco para no olvidarlo: siempre a la misma hora, justo antes de lavaros los dientes.",
+   "texto": "Y el truco para no olvidarlo: siempre a la misma hora, justo antes de lavaros los dientes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "el truco",
+     "entorno": "habitacion",
+     "expresion": "complice"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "siempre",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "la misma hora",
+     "en": "misma",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "lavaros",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL TRUCO",
+    "cifra": "MISMA HORA",
+    "sub": "una costumbre detrás de otra",
+    "sub_en": "antes"
+   }
+  },
+  {
+   "voz": "Venga, juega conmigo. Piedra, papel, o tijera. Yo he sacado papel. ¿Qué has sacado tú?",
+   "texto": "Venga, juega conmigo. Piedra, papel, o tijera. Yo he sacado papel. ¿Qué has sacado tú?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "reta al que mira"
+    },
+    {
+     "accion": "ppt",
+     "por": "juega contra quien mira",
+     "en": "Piedra",
+     "evento": "tijera",
+     "jugada": "papel"
+    },
+    {
+     "accion": "cara",
+     "por": "espera la respuesta",
+     "en": "Qué",
+     "expresion": "duda"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "JUEGA CONMIGO",
+    "nombres": [
+     "Yo",
+     "Tú"
+    ],
+    "lineas": [
+     [
+      "¿?",
+      "¿?"
+     ],
+     [
+      "PAPEL",
+      "¿?",
+      "papel#2"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Comenta tijera y te llega el marcador. Próximo episodio: un viaje para seis amigos, por cinco euros a la semana.",
+   "texto": "Comenta «TIJERA» y te llega el marcador. Próximo episodio: un viaje para 6 amigos, por 5 euros a la semana.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo"
+    },
+    {
+     "accion": "saludar",
+     "por": "hasta el próximo",
+     "en": "Próximo"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "para"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "a"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "MARCADOR GRATIS",
+    "palabra": "TIJERA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

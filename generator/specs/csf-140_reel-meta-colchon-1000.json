@@ -1,0 +1,383 @@
+{
+ "slug": "csf-140_reel-meta-colchon-1000",
+ "voice": "csf",
+ "music_seed": 140,
+ "personaje": {
+  "bucle": false,
+  "entorno": "cocina",
+  "bote": "COLCHÓN",
+  "calle": "ciudad",
+  "destino": "tienda",
+  "rotulo": "TALLER",
+  "lleva": "nada",
+  "analisis": {
+   "idea": "1.000 € de colchón son 2,74 € al día; el 36,4 % de los hogares no puede pagar un imprevisto (INE).",
+   "entornos": "Cocina (se rompe la lavadora), calle al taller, banco (dónde guardarlo) y habitación (la calma).",
+   "nuevo": "Tarjeta de hitos: qué imprevisto cubres en cada mes."
+  }
+ },
+ "plan": {
+  "formato": "Tu meta en 12 meses · ep. 3",
+  "idea": "Colchón de 1.000 € en un año",
+  "ganchos": [
+   "Se rompe la lavadora. Y no pasa nada. (5,4,5)",
+   "1.000 euros de calma. Por menos de 3 al día. (4,5,4)",
+   "Más de 1 de cada 3 casas no puede con un imprevisto. (4,4,3)"
+  ],
+  "gancho": "Se rompe la lavadora. Y no pasa nada.",
+  "bucle": "La hoja se promete en la escena 3 y se paga al final",
+  "fuentes": [
+   "INE, Encuesta de Condiciones de Vida 2025 (05-02-2026): el 36,4 % de los hogares no puede afrontar gastos imprevistos",
+   "Cálculo propio: 1.000/365 = 2,74 €; precios de los imprevistos: ejemplos"
+  ],
+  "palabra_reto": "COLCHON",
+  "visual": "personaje CSF",
+  "experimentos": [
+   "E11-duracion-40-60"
+  ],
+  "mejoras_auditoria": [
+   "motivo para volver: se anuncia el próximo episodio",
+   "pregunta que pide conversación, no solo la palabra",
+   "una persona reconocible",
+   "40-60 s porque el tema se explica",
+   "regalo elaborado"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Se rompe la lavadora. Y no pasa nada. Porque tienes esto.",
+   "texto": "Se rompe la lavadora. Y no pasa nada. Porque tienes esto.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "la factura de la avería",
+     "evento": "rompe",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "LAVADORA",
+      "cifra": "390 €"
+     }
+    },
+    {
+     "accion": "encogerse",
+     "por": "no pasa nada",
+     "en": "Y"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "esto: el colchón",
+     "en": "Porque"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TU META EN 12 MESES · EP. 3",
+    "cifra": "1.000 €",
+    "sub": "tu colchón: 2,74 € al día"
+   }
+  },
+  {
+   "voz": "Más de uno de cada tres hogares en España no puede pagar un imprevisto. Lo dice el ine.",
+   "texto": "Más de 1 de cada 3 hogares en España no puede pagar un imprevisto. Lo dice el INE.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "va andando al taller"
+    },
+    {
+     "accion": "cara",
+     "por": "preocupado",
+     "en": "no",
+     "entorno": "banco",
+     "expresion": "preocupado"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "Lo",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "puntos",
+    "valor": 36,
+    "titulo": "de cada 100 hogares",
+    "sub": "INE, 36,4 % en 2025",
+    "en": "1"
+   }
+  },
+  {
+   "voz": "Vamos a salir de ese grupo en un año. Al final, tu hoja gratis con el calendario.",
+   "texto": "Vamos a salir de ese grupo en un año. Al final, tu hoja gratis con el calendario.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "el plan (gesto)"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "grupo"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "la hoja (gesto)",
+     "en": "final",
+     "evento": "hoja",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "PLAN",
+      "cifra": "1.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "HOJA GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "Mil euros entre los días del año. Cada día, dos con setenta y cuatro.",
+   "texto": "1.000 euros entre los días del año. Cada día, 2,74.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sacar_moneda",
+     "por": "saca lo de hoy"
+    },
+    {
+     "accion": "cara",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "del",
+     "expresion": "duda"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "cae en el bote COLCHÓN",
+     "en": "2,74",
+     "evento": "2,74",
+     "etiqueta": "+2,74 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "meta",
+    "titulo": "LA CUENTA",
+    "total": "1.000 €",
+    "dias": "365 días",
+    "dia": "2,74 €",
+    "en": "días",
+    "b_en": "2,74"
+   }
+  },
+  {
+   "voz": "Y no hace falta esperar a diciembre. En febrero ya cubres un pinchazo. En mayo, la lavadora. En septiembre, el dentista.",
+   "texto": "Y no hace falta esperar a diciembre. En febrero ya cubres un pinchazo. En mayo, la lavadora. En septiembre, el dentista.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "no hace falta esperar"
+    },
+    {
+     "accion": "cartera",
+     "por": "ya tienes para un pinchazo",
+     "en": "febrero"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "sigue cayendo",
+     "en": "mayo",
+     "evento": "lavadora"
+    },
+    {
+     "accion": "celebrar",
+     "por": "cada vez más cubierto",
+     "en": "septiembre",
+     "evento": "dentista"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "hitos",
+    "titulo": "LO QUE YA CUBRES (EJEMPLOS)",
+    "max": 1000,
+    "lineas": [
+     [
+      "Pinchazo",
+      "150 €",
+      "febrero"
+     ],
+     [
+      "Lavadora",
+      "390 €",
+      "mayo"
+     ],
+     [
+      "Dentista",
+      "700 €",
+      "septiembre"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Dónde lo guardas? Aparte de tu cuenta de cada día, y donde puedas sacarlo hoy mismo. Esto no se invierte.",
+   "texto": "¿Dónde lo guardas? Aparte de tu cuenta de cada día, y donde puedas sacarlo hoy mismo. Esto no se invierte.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿dónde? (gesto)",
+     "evento": "Aparte",
+     "entorno": "banco"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "tu",
+     "entorno": "banco"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "que esté disponible",
+     "en": "donde#2",
+     "entorno": "banco"
+    },
+    {
+     "accion": "negar",
+     "por": "no se invierte",
+     "en": "Esto",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "DÓNDE GUARDARLO",
+    "lineas": [
+     [
+      "Aparte de la cuenta diaria",
+      "SÍ",
+      "Aparte"
+     ],
+     [
+      "Que lo saques hoy mismo",
+      "SÍ",
+      "puedas"
+     ],
+     [
+      "Invertido",
+      "NO",
+      "invierte"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y una regla para no tocarlo: solo salud, casa y trabajo. Unas zapatillas en oferta no son una emergencia.",
+   "texto": "Y una regla para no tocarlo: solo salud, casa y trabajo. Unas zapatillas en oferta no son una emergencia.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "la regla",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "solo",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "la oferta en el móvil",
+     "en": "Unas",
+     "evento": "oferta",
+     "entorno": "habitacion",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "OFERTA",
+      "cifra": "-50 %"
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "mirada cómplice",
+     "en": "no#2",
+     "entorno": "habitacion",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOLO PARA",
+    "cifra": "SALUD · CASA · TRABAJO"
+   }
+  },
+  {
+   "voz": "¿Lo usas? Perfecto, para eso está. Lo rellenas y sigues.",
+   "texto": "¿Lo usas? Perfecto, para eso está. Lo rellenas y sigues.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "abraza su colchón",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "Lo#2",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TU COLCHÓN",
+    "cifra": "1.000 €",
+    "sub": "y duermes tranquilo"
+   }
+  },
+  {
+   "voz": "Comenta colchón y te llega la hoja. ¿Cuál fue tu último imprevisto? Próximo episodio: el carnet de conducir.",
+   "texto": "Comenta «COLCHÓN» y te llega la hoja. ¿Cuál fue tu último imprevisto? Próximo episodio: el carnet de conducir.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "cara",
+     "por": "pregunta",
+     "en": "Cuál",
+     "entorno": "habitacion",
+     "expresion": "duda"
+    },
+    {
+     "accion": "saludar",
+     "por": "hasta el próximo",
+     "en": "Próximo",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "conducir",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TU HOJA, GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

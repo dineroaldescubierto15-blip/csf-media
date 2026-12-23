@@ -1,0 +1,374 @@
+{
+ "slug": "csf-139_reel-meta-vacaciones-1502",
+ "voice": "csf",
+ "music_seed": 139,
+ "personaje": {
+  "bucle": false,
+  "entorno": "habitacion",
+  "bote": "PLAYA",
+  "calle": "playa",
+  "destino": "casa",
+  "rotulo": "APARTAMENTO",
+  "lleva": "bolsa",
+  "analisis": {
+   "idea": "1.502 € de playa en familia (OCU) son 7,08 € al día del 1 de enero al 1 de agosto; a plazos salen 153 € más caras.",
+   "entornos": "Playa (la meta), aeropuerto (pagar antes de salir), banco (pagar a plazos sale caro) y casa (el bote).",
+   "nuevo": "Calle de playa, aeropuerto en Blender y el bote PLAYA."
+  }
+ },
+ "plan": {
+  "formato": "Tu meta en 12 meses · ep. 2",
+  "idea": "Pagar las vacaciones antes de irse",
+  "ganchos": [
+   "Las vacaciones, pagadas antes de hacer la maleta. (5,4,5)",
+   "Vuelves de la playa y no debes nada. (5,4,4)",
+   "7 euros al día: una semana de playa. (4,5,4)"
+  ],
+  "gancho": "Las vacaciones, pagadas antes de hacer la maleta",
+  "bucle": "La calculadora se promete en la escena 2 y se paga al final",
+  "fuentes": [
+   "OCU, encuesta de vacaciones, 23-07-2026: 1.502 € de coste medio para una familia en la playa",
+   "Cálculo propio: 1.502/212 = 7,08 €; financiado 12 meses al 18,26 % (tipo medio revolving, Banco de España, julio 2026)"
+  ],
+  "palabra_reto": "PLAYA",
+  "visual": "personaje CSF",
+  "experimentos": [
+   "E11-duracion-40-60"
+  ],
+  "mejoras_auditoria": [
+   "motivo para volver: se anuncia el próximo episodio",
+   "pregunta que pide conversación, no solo la palabra",
+   "una persona reconocible",
+   "40-60 s porque el tema se explica",
+   "regalo elaborado"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Las vacaciones, pagadas antes de hacer la maleta. Por siete euros al día.",
+   "texto": "Las vacaciones, pagadas antes de hacer la maleta. Por 7 euros al día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "camina por la playa: la meta"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "la clave: 7 euros al día",
+     "en": "Por",
+     "entorno": "aeropuerto"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TU META EN 12 MESES · EP. 2",
+    "cifra": "1.502 €",
+    "sub": "playa en familia, pagada: 7 € al día"
+   }
+  },
+  {
+   "voz": "La playa en familia cuesta, de media, mil quinientos dos. Dato de la ocu. Y al final, te llevas tu calculadora gratis.",
+   "texto": "La playa en familia cuesta, de media, 1.502 €. Dato de la OCU. Y al final, te llevas tu calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "la factura del apartamento",
+     "evento": "1.502",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "PLAYA",
+      "cifra": "1.502 €"
+     },
+     "entorno": "aeropuerto"
+    },
+    {
+     "accion": "cara",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "Dato",
+     "expresion": "alegria",
+     "entorno": "aeropuerto"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "el regalo está arriba",
+     "en": "final"
+    }
+   ],
+   "tarjeta": [
+    {
+     "tipo": "cifra",
+     "titulo": "PLAYA EN FAMILIA",
+     "cifra": "1.502 €",
+     "sub": "OCU, julio de 2026"
+    },
+    {
+     "tipo": "regalo",
+     "titulo": "CALCULADORA GRATIS",
+     "palabra": "PLAYA",
+     "desde": "final",
+     "palabra_en": "gratis"
+    }
+   ]
+  },
+  {
+   "voz": "Si empiezas en enero y te vas en agosto, tienes estos días: doscientos doce. Sale a siete euros con ocho.",
+   "texto": "Si empiezas en enero y te vas en agosto, tienes estos días: 212. Sale a 7,08.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "cuenta los días",
+     "evento": "212",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "portatil",
+     "por": "hace la división",
+     "en": "212",
+     "evento": "7,08",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "meta",
+    "titulo": "DEL 1 DE ENERO AL 1 DE AGOSTO",
+    "total": "1.502 €",
+    "dias": "212 días",
+    "dia": "7,08 €",
+    "en": "212",
+    "b_en": "7,08"
+   }
+  },
+  {
+   "voz": "¿Mucho? Si sois cuatro, no llega a un euro ochenta por cabeza.",
+   "texto": "¿Mucho? Si sois 4, no llega a 1,80 por cabeza.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "¿mucho? (gesto)"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "ni dos monedas por cabeza",
+     "en": "no",
+     "evento": "1,80"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "por"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "FAMILIA DE CUATRO",
+    "cifra": "1,77 €",
+    "en": "no",
+    "sub": "por persona y día"
+   }
+  },
+  {
+   "voz": "Ahora, lo contrario: irte primero y pagarlo a plazos. Con una tarjeta al dieciocho por ciento, los intereses de un año suman ciento cincuenta y tres.",
+   "texto": "Ahora, lo contrario: irte primero y pagarlo a plazos. Con una tarjeta al 18 %, los intereses de un año suman 153.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pagar",
+     "por": "lo pasa por la tarjeta",
+     "evento": "plazos",
+     "entorno": "aeropuerto",
+     "cifra": "1.502 €"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "la tarjeta al 18 %",
+     "en": "tarjeta",
+     "evento": "18",
+     "entorno": "banco",
+     "objeto": {
+      "tipo": "tarjeta",
+      "titulo": "A PLAZOS",
+      "cifra": "AL 18 %"
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "153 de más: preocupado",
+     "en": "intereses",
+     "entorno": "banco",
+     "expresion": "preocupado",
+     "expresion_en": "153"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "suman",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "iceberg",
+    "a": [
+     "El viaje",
+     "1.502 €"
+    ],
+    "b": [
+     "Con 12 cuotas",
+     "1.655 €"
+    ],
+    "b_en": "153"
+   }
+  },
+  {
+   "voz": "Es decir: pagas la playa, y además, los intereses de la playa. Cuando ya no te queda ni moreno.",
+   "texto": "Es decir: pagas la playa, y además, los intereses de la playa. Cuando ya no te queda ni moreno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "compara las dos formas",
+     "evento": "además",
+     "entorno": "banco",
+     "a": [
+      "Antes",
+      "1.502 €"
+     ],
+     "b": [
+      "Después",
+      "1.655 €"
+     ]
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "los",
+     "entorno": "banco"
+    },
+    {
+     "accion": "negar",
+     "por": "así no (gesto)",
+     "en": "Cuando"
+    }
+   ]
+  },
+  {
+   "voz": "El truco: el día que cobras, aparta doscientos quince. Antes de gastar nada. En siete meses, hecho.",
+   "texto": "El truco: el día que cobras, aparta 215. Antes de gastar nada. En 7 meses, hecho.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cartera",
+     "por": "el día de cobro saca lo suyo"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "cae en el bote PLAYA",
+     "en": "cobras",
+     "evento": "aparta",
+     "etiqueta": "+215 €"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "antes de gastar",
+     "en": "Antes"
+    },
+    {
+     "accion": "celebrar",
+     "por": "siete meses: hecho",
+     "en": "7",
+     "evento": "hecho"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "hitos",
+    "titulo": "215 € AL MES",
+    "max": 1505,
+    "lineas": [
+     [
+      "Enero",
+      "215 €",
+      "cobras"
+     ],
+     [
+      "Marzo",
+      "645 €",
+      "aparta"
+     ],
+     [
+      "Mayo",
+      "1.075 €",
+      "gastar"
+     ],
+     [
+      "Julio",
+      "1.505 €",
+      "7"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Tu viaje cuesta otra cosa? Pon tu cifra y tu fecha, y te dice cuánto toca hoy.",
+   "texto": "¿Tu viaje cuesta otra cosa? Pon tu cifra y tu fecha, y te dice cuánto toca hoy.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "la calculadora en el móvil",
+     "evento": "cifra",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "HOY|TOCA",
+      "cifra": "7,08 €"
+     }
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "tu#3"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "para cualquier viaje",
+     "en": "te"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PON TU VIAJE",
+    "palabra": "PLAYA",
+    "palabra_en": "dice"
+   }
+  },
+  {
+   "voz": "Comenta playa y te la envío gratis. Y dime: ¿a dónde te vas? Próximo episodio: mil euros para imprevistos.",
+   "texto": "Comenta «PLAYA» y te la envío gratis. Y dime: ¿a dónde te vas? Próximo episodio: 1.000 euros para imprevistos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo"
+    },
+    {
+     "accion": "cara",
+     "por": "pregunta con complicidad",
+     "en": "dime",
+     "expresion": "complice"
+    },
+    {
+     "accion": "saludar",
+     "por": "hasta el próximo",
+     "en": "Próximo"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "para"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "slug": "csf-144_reel-pareja-pares-impares-5738",
+ "voice": "csf",
+ "music_seed": 144,
+ "personaje": {
+  "bucle": false,
+  "entorno": "habitacion",
+  "bote": "5.738 €",
+  "lleva": "nada",
+  "calle": "parque",
+  "destino": "casa",
+  "rotulo": "CASA",
+  "analisis": {
+   "idea": "El reto del calendario repartido: tú los días pares, tu pareja los impares. 2.850 contra 2.888 €: gana impares por 38 €.",
+   "entornos": "Habitación (el bote), parque (los dos), oficina (el recuento) y restaurante (la cena del que pierde).",
+   "nuevo": "Tarjeta del calendario con pares o impares marcados."
+  }
+ },
+ "plan": {
+  "formato": "Reto en pareja (o con amigos) · ep. 2",
+  "idea": "El reto del calendario, a medias",
+  "ganchos": [
+   "5.738 euros. Tú los pares, tu pareja los impares. (5,5,5)",
+   "¿Quién pone más: pares o impares? (5,4,5)",
+   "El calendario, en pareja. (3,3,4)"
+  ],
+  "gancho": "5.738 euros. Tú los pares, tu pareja los impares.",
+  "bucle": "¿Quién pone más? se abre en la escena 2 y se cierra en la 7",
+  "fuentes": [
+   "Cálculo propio con el calendario de 2027: pares 2.850 €, impares 2.888 €, total 5.738 €"
+  ],
+  "palabra_reto": "PARES",
+  "visual": "personaje CSF",
+  "experimentos": [
+   "E11-duracion-40-60"
+  ],
+  "mejoras_auditoria": [
+   "motivo para volver: se anuncia el próximo episodio",
+   "pregunta que pide conversación, no solo la palabra",
+   "una persona reconocible",
+   "40-60 s porque el tema se explica",
+   "regalo elaborado"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son cinco mil setecientos treinta y ocho. Tú los días pares, tu pareja los impares.",
+   "texto": "Son 5.738. Tú los días pares, tu pareja los impares.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "señala el calendario repartido"
+    },
+    {
+     "accion": "balanza",
+     "por": "tú y tu pareja",
+     "en": "Tú",
+     "evento": "pareja",
+     "a": [
+      "Tú",
+      "PARES"
+     ],
+     "b": [
+      "Tu pareja",
+      "IMPARES"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "RETO EN PAREJA · EP. 2",
+    "cifra": "5.738 €",
+    "modo": "pares",
+    "sub": "tú los días pares, tu pareja los impares"
+   }
+  },
+  {
+   "voz": "Es el reto del calendario, pero a medias. Y hay un ganador. Quédate, porque no es quien crees.",
+   "texto": "Es el reto del calendario, pero a medias. Y hay un ganador. Quédate, porque no es quien crees.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "camina por el parque"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "hay un ganador",
+     "en": "ganador"
+    },
+    {
+     "accion": "cara",
+     "por": "intriga (gesto)",
+     "en": "porque",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "¿QUIÉN PONE MÁS?",
+    "nombres": [
+     "Pares",
+     "Impares"
+    ],
+    "lineas": [
+     [
+      "¿?",
+      "¿?"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "La regla: guardas el número del día. El cuatro te toca a ti: cuatro euros. El quince, a tu pareja: quince euros.",
+   "texto": "La regla: guardas el número del día. El 4 te toca a ti: 4 euros. El 15, a tu pareja: 15 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "la regla"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "el día 4 saca 4 euros",
+     "en": "4"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "cae en el bote",
+     "en": "euros",
+     "evento": "euros",
+     "etiqueta": "+4 €"
+    },
+    {
+     "accion": "cartera",
+     "por": "le toca al otro",
+     "en": "15"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "quince de golpe",
+     "en": "pareja",
+     "evento": "15#2",
+     "etiqueta": "+15 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "calendario",
+    "anio": 2027,
+    "mes": 1,
+    "marcar": "todos",
+    "en": "número",
+    "resaltar": [
+     [
+      4,
+      "4"
+     ],
+     [
+      15,
+      "15"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "En enero ganan los impares: doscientos cuarenta contra doscientos cincuenta y seis. Tiene un día más.",
+   "texto": "En enero ganan los impares: 240 contra 256. Tiene un día más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "el recuento de enero",
+     "evento": "impares",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "ENERO|IMPARES",
+      "cifra": "256 €"
+     }
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "240"
+    },
+    {
+     "accion": "encogerse",
+     "por": "cosas del calendario",
+     "en": "Tiene"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "ENERO DE 2027",
+    "nombres": [
+     "Pares",
+     "Impares"
+    ],
+    "lineas": [
+     [
+      "240 €",
+      "256 €"
+     ]
+    ],
+    "gana": 1,
+    "b_en": "256"
+   }
+  },
+  {
+   "voz": "Pero en febrero, la revancha: ganan los pares. Y en abril, en junio, en septiembre y en noviembre, también.",
+   "texto": "Pero en febrero, la revancha: ganan los pares. Y en abril, en junio, en septiembre y en noviembre, también.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "no cantes victoria"
+    },
+    {
+     "accion": "celebrar",
+     "por": "ganan los pares",
+     "en": "ganan",
+     "evento": "pares"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "cuenta los meses",
+     "en": "junio"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "noviembre"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "FEBRERO DE 2027",
+    "nombres": [
+     "Pares",
+     "Impares"
+    ],
+    "lineas": [
+     [
+      "210 €",
+      "196 €"
+     ]
+    ],
+    "gana": 0,
+    "b_en": "pares"
+   }
+  },
+  {
+   "voz": "¿Y al final del año? Pares, dos mil ochocientos cincuenta. Impares, dos mil ochocientos ochenta y ocho.",
+   "texto": "¿Y al final del año? Pares, 2.850. Impares, 2.888.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿quién gana?",
+     "evento": "Pares",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "portatil",
+     "por": "hace el recuento",
+     "en": "Pares",
+     "evento": "2.888",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "TODO 2027",
+    "nombres": [
+     "Pares",
+     "Impares"
+    ],
+    "lineas": [
+     [
+      "¿?",
+      "¿?"
+     ],
+     [
+      "2.850 €",
+      "¿?",
+      "2.850"
+     ],
+     [
+      "2.850 €",
+      "2.888 €",
+      "2.888"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "En un año entero, la diferencia es de treintaiocho euros. Así que quien lleve los pares paga la cena.",
+   "texto": "En un año entero, la diferencia es de 38 euros. Así que quien lleve los pares paga la cena.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "sorpresa por la diferencia",
+     "expresion": "sorpresa",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "la",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "38",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "pagar",
+     "por": "paga la cena quien va por detrás",
+     "en": "quien",
+     "evento": "cena",
+     "entorno": "restaurante",
+     "cifra": "38 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DIFERENCIA EN UN AÑO",
+    "cifra": "38 €",
+    "sub": "quien lleva los pares paga la cena",
+    "sub_en": "cena"
+   }
+  },
+  {
+   "voz": "¿Mucho los dos? A la mitad, entre ambos, son dos mil ochocientos sesenta y nueve. Y sigue habiendo cena.",
+   "texto": "¿Mucho los 2? A la mitad, entre ambos, son 2.869. Y sigue habiendo cena.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "¿mucho? (gesto)"
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote de los dos",
+     "en": "mitad"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "son"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "Y"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "VERSIÓN A LA MITAD",
+    "cifra": "2.869 €",
+    "en": "mitad",
+    "sub": "el día 15, 7,50 €"
+   }
+  },
+  {
+   "voz": "Comenta pares y te llega el marcador gratis. ¿Tú qué eliges, pares o impares? Próximo episodio: piedra, papel o tijera.",
+   "texto": "Comenta «PARES» y te llega el marcador gratis. ¿Tú qué eliges, pares o impares? Próximo episodio: piedra, papel o tijera.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "el"
+    },
+    {
+     "accion": "cara",
+     "por": "reta al que mira",
+     "en": "qué",
+     "expresion": "duda"
+    },
+    {
+     "accion": "saludar",
+     "por": "hasta el próximo",
+     "en": "Próximo"
+    },
+    {
+     "accion": "ppt",
+     "por": "adelanta el próximo juego",
+     "en": "piedra",
+     "evento": "tijera",
+     "jugada": "tijera"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "MARCADOR GRATIS",
+    "palabra": "PARES",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+{
+ "slug": "csf-146_reel-amigos-viaje-seis-1560",
+ "voice": "csf",
+ "music_seed": 146,
+ "personaje": {
+  "bucle": false,
+  "entorno": "aeropuerto",
+  "bote": "VIAJE",
+  "calle": "playa",
+  "destino": "casa",
+  "rotulo": "CASA RURAL",
+  "lleva": "bolsa",
+  "analisis": {
+   "idea": "6 amigos × 5 € cada viernes × 52 semanas = 1.560 €: el viaje que siempre se queda en el grupo.",
+   "entornos": "Aeropuerto (la meta), restaurante (la promesa de siempre), habitación (el bizum del viernes) y playa.",
+   "nuevo": "Aeropuerto y restaurante en Blender."
+  }
+ },
+ "plan": {
+  "formato": "Reto en pareja (o con amigos) · ep. 4",
+  "idea": "El viaje del grupo, pagado",
+  "ganchos": [
+   "El viaje que lleváis 3 años diciendo que vais a hacer. (5,4,5)",
+   "1.560 euros para 6 amigos. Por 5 a la semana. (5,5,4)",
+   "5 euros cada viernes. (3,4,4)"
+  ],
+  "gancho": "El viaje con tus amigos, pagado. Por 5 euros a la semana.",
+  "bucle": "El panel del grupo se promete en la 3 y se paga al final",
+  "fuentes": [
+   "Cálculo propio: 6 × 5 € × 52 = 1.560 €; 260 € por persona; 12 olvidos con multa = +60 €"
+  ],
+  "palabra_reto": "VIAJE",
+  "visual": "personaje CSF",
+  "experimentos": [
+   "E11-duracion-40-60"
+  ],
+  "mejoras_auditoria": [
+   "motivo para volver: se anuncia el próximo episodio",
+   "pregunta que pide conversación, no solo la palabra",
+   "una persona reconocible",
+   "40-60 s porque el tema se explica",
+   "regalo elaborado"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "El viaje con tus amigos, pagado. Por cinco euros a la semana.",
+   "texto": "El viaje con tus amigos, pagado. Por 5 euros a la semana.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "en el aeropuerto: nos vamos"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "la clave",
+     "en": "Por"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETO CON AMIGOS · EP. 4",
+    "cifra": "1.560 €",
+    "sub": "6 amigos, 5 € a la semana"
+   }
+  },
+  {
+   "voz": "Ya sabes de qué viaje hablo. Ese que sale en cada cena, que todos dicen «hay que hacerlo», y que nunca se hace.",
+   "texto": "Ya sabes de qué viaje hablo. Ese que sale en cada cena, que todos dicen «hay que hacerlo», y que nunca se hace.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "mirada cómplice",
+     "entorno": "restaurante",
+     "expresion": "complice"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "Ese",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "la cena de siempre",
+     "en": "cena",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "negar",
+     "por": "nunca se hace",
+     "en": "nunca",
+     "entorno": "restaurante"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL GRUPO DE SIEMPRE",
+    "cifra": "«HAY QUE HACERLO»",
+    "sub": "dicho en cada cena",
+    "sub_en": "nunca"
+   }
+  },
+  {
+   "voz": "Pues este año, sí. Y al final te llevas el panel para controlar quién ha puesto y quién no.",
+   "texto": "Pues este año, sí. Y al final te llevas el panel para controlar quién ha puesto y quién no.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "este año sí",
+     "evento": "sí",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "el panel en el móvil",
+     "en": "final",
+     "evento": "panel",
+     "entorno": "habitacion",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "EL GRUPO",
+      "cifra": "5 de 6"
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "te he pillado",
+     "en": "quién#2",
+     "entorno": "habitacion",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PANEL DEL GRUPO",
+    "palabra": "VIAJE",
+    "palabra_en": "panel"
+   }
+  },
+  {
+   "voz": "La regla: cada viernes, cada uno envía cinco euros. Seis amigos son treinta euros a la semana.",
+   "texto": "La regla: cada viernes, cada uno envía 5 euros. 6 amigos son 30 euros a la semana.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "la regla",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "sus cinco euros",
+     "en": "envía",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "caen los de todos",
+     "en": "amigos",
+     "evento": "30",
+     "entorno": "cocina",
+     "etiqueta": "+30 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "meta",
+    "titulo": "CADA VIERNES",
+    "total": "5 €",
+    "totalTxt": "cada uno",
+    "op": "×",
+    "dias": "6 amigos",
+    "dia": "30 €",
+    "sub": "a la semana",
+    "en": "6",
+    "b_en": "30"
+   }
+  },
+  {
+   "voz": "En junio ya hay más de setecientos. Y en un año, mil quinientos sesenta. Doscientos sesenta por persona.",
+   "texto": "En junio ya hay más de 700. Y en un año, 1.560. 260 por persona.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "la cuenta del grupo",
+     "evento": "700",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "cara",
+     "por": "sorpresa",
+     "en": "año",
+     "entorno": "oficina",
+     "expresion": "sorpresa",
+     "expresion_en": "1.560"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "260",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "repartido, es poco",
+     "en": "persona",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "hitos",
+    "titulo": "EL BOTE DEL GRUPO",
+    "max": 1560,
+    "lineas": [
+     [
+      "Junio",
+      "780 €",
+      "700"
+     ],
+     [
+      "Diciembre",
+      "1.560 €",
+      "1.560"
+     ],
+     [
+      "Cada uno",
+      "260 €",
+      "persona"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Con eso, seis personas pueden buscar una casa para un fin de semana largo, y repartir la compra.",
+   "texto": "Con eso, 6 personas pueden buscar una casa para un fin de semana largo, y repartir la compra.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "llegan a la casa"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "para",
+     "entorno": "aeropuerto"
+    },
+    {
+     "accion": "cara",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "y",
+     "expresion": "complice",
+     "entorno": "aeropuerto"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PARA LOS SEIS",
+    "cifra": "1.560 €",
+    "sub": "casa, gasolina y compra: miradlo juntos"
+   }
+  },
+  {
+   "voz": "¿Y el que siempre se olvida? Multa: ese viernes pone diez. Y si se olvida todos los meses, os paga la primera cena.",
+   "texto": "¿Y el que siempre se olvida? Multa: ese viernes pone 10. Y si se olvida todos los meses, os paga la primera cena.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "todos tenemos uno así",
+     "evento": "Multa",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "negar",
+     "por": "multa (gesto)",
+     "en": "ese",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "Y#2",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "pagar",
+     "por": "paga la primera cena",
+     "en": "meses",
+     "evento": "cena",
+     "entorno": "restaurante",
+     "cifra": "60 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA MULTA",
+    "cifra": "10 €",
+    "en": "10",
+    "sub": "12 olvidos al año = 60 € más",
+    "sub_en": "meses"
+   }
+  },
+  {
+   "voz": "Solo una norma más: el dinero, a la vista de todos. Un bote aparte, y nadie lo toca.",
+   "texto": "Solo una norma más: el dinero, a la vista de todos. Un bote aparte, y nadie lo toca.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "una norma más",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "cara",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "el",
+     "expresion": "neutra",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote del viaje",
+     "en": "bote",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "PARA QUE FUNCIONE",
+    "lineas": [
+     [
+      "Un bote aparte, a la vista",
+      "SÍ",
+      "vista"
+     ],
+     [
+      "Decidir el destino primero",
+      "SÍ",
+      "bote"
+     ],
+     [
+      "Tocarlo antes del viaje",
+      "NO",
+      "nadie"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Comenta viaje y te llega el panel. Envíaselo al grupo y que elijan: ¿playa o montaña?",
+   "texto": "Comenta «VIAJE» y te llega el panel. Envíaselo al grupo y que elijan: ¿playa o montaña?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "Envíaselo"
+    },
+    {
+     "accion": "balanza",
+     "por": "dos destinos",
+     "en": "elijan",
+     "evento": "montaña",
+     "a": [
+      "Playa",
+      "1"
+     ],
+     "b": [
+      "Montaña",
+      "2"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PANEL DEL GRUPO",
+    "palabra": "VIAJE",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
