@@ -157,6 +157,7 @@ def plan(spec, audio, modelo):
             d["t"] = ini[i] if c.get("desde") is None else cuando(i, c["desde"])
             for a, b in (("en", "en"), ("sub_en", "subEn"), ("palabra_en", "palabraEn"), ("b_en", "bEn")):
                 if c.get(a) is not None: d[b] = cuando(i, c[a])
+            if d["tipo"] == "cifra" and tarj and d.get("en", 0) > d["t"] + .1: d["t"] = round(d["en"] - .05, 3)   # la tarjeta entra con su cifra, nunca vacía
             if c.get("resaltar"): d["resaltar"] = [[x, cuando(i, y)] for x, y in c["resaltar"]]
             if c.get("lineas"): d["lineas"] = [[l[0], l[1] if len(l) > 1 else "", cuando(i, l[2])] if len(l) > 2 else [l[0], l[1] if len(l) > 1 else ""] for l in c["lineas"]]
             tarj.append(d)
