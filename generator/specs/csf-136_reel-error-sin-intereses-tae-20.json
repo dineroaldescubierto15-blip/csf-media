@@ -1,0 +1,214 @@
+{
+ "slug": "csf-136_reel-error-sin-intereses-tae-20",
+ "music_seed": 136,
+ "estilo": "v3a",
+ "pasos": [
+  "El error",
+  "La cuenta",
+  "El arreglo"
+ ],
+ "fondo": "none",
+ "subtitulos": "karaoke",
+ "ritmo": true,
+ "grano": true,
+ "voice": "csf",
+ "plan": {
+  "formato": "Serie «Errores con el dinero» N.º 4, versión corta (E4) con error + arreglo (E1)",
+  "idea": "«Sin intereses» con comisión de apertura no es gratis: 600 € en 3 cuotas con TIN 0 % y un 3 % de comisión (18 €) es una TAE del 20,1 %. El arreglo: mirar la TAE, que incluye las comisiones.",
+  "por_que_se_comparte": "Antes de Reyes y rebajas, mucha gente financia el móvil «sin intereses»; dato que sorprende y arreglo en una frase.",
+  "palabra_clave": "Financiación sin intereses",
+  "ganxo_tipus": "directo (22-12-2026) + error+arreglo (E1)",
+  "marc": "error que cuesta X € + arreglo",
+  "experimentos": [
+   "E1",
+   "E4"
+  ],
+  "ganchos": [
+   "«Sin intereses». Y una TAE del 20 %. (5,4,4 = 13)",
+   "Sin intereses. Y aun así, 18 € de más. (4,4,4 = 12)",
+   "TIN 0 %, TAE 20 %: la letra pequeña del móvil. (3,4,4 = 11)"
+  ],
+  "gancho": "Sin intereses. Y una tae del veinte por ciento.",
+  "bucle": "La escena 1 pregunta por qué; la 2 lo responde (comisión) antes del 40 % y la 3 paga la cifra; el arreglo cierra.",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "TIN 0 % / TAE 20 %"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "comisión 3 % = 18 €"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "20 % (rodillo)"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "mira la TAE"
+   },
+   {
+    "escena": 5,
+    "nivel": "cierre",
+    "que": "SÍ/NO"
+   }
+  ],
+  "donde_se_aplana": "Ninguna escena larga: versión corta de 4 escenas.",
+  "re_ganchos": [
+   "~4 s «Pero»",
+   "~8 s «dieciocho euros»",
+   "~12 s «El arreglo»"
+  ],
+  "recompensa": "Por qué no es gratis y qué mirar antes de firmar.",
+  "cta": "Comenta SÍ o NO (sin regalo: no hay uno que valga la pena).",
+  "skills": "estilo v3-A (móvil, contrato con filas, rodillo, interruptor), gsap (wheel, punch, stamp, TL), iconos Lucide.",
+  "visual": "estilo v3-A: contrato de financiación del móvil (familia nueva)",
+  "claridad": "Una idea: con comisión, «sin intereses» no es gratis; la TAE lo dice.",
+  "fuentes": [
+   "Ley 16/2011 de contratos de crédito al consumo, art. 32 y anexo I: la TAE incluye el coste total del crédito (intereses y comisiones)",
+   "Cálculo propio con Python (TIR mensual anualizada): 600 € con 3 % de comisión al inicio (18 €) y 3 cuotas de 200 € → TAE 20,11 %. Ejemplo ilustrativo, no un producto concreto."
+  ],
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "gancho directo",
+    "clave": "TAE 20 %",
+    "visual": "móvil + TIN 0 % / comisión 3 % + TAE 20 %",
+    "texto_pantalla": "¿POR QUÉ TU MÓVIL «SIN INTERESES» TIENE UNA TAE DEL 20 %?",
+    "cambios": [
+     "0 s ventana",
+     "0,05 s móvil",
+     "0,35 s fila",
+     "0,7 s fila",
+     "1,2 s late TAE",
+     "1,8 s late comisión"
+    ]
+   },
+   {
+    "escena": 2,
+    "idea": "el error",
+    "clave": "18 €",
+    "visual": "contrato con filas",
+    "texto_pantalla": "EL ERROR / 600 € / 200 € / 0 % / 3 % = 18 €",
+    "cambios": [
+     "0 s chip",
+     "0,2/0,9/1,5/2,4 s filas",
+     "2,8 s punch",
+     "3,4 s chip"
+    ]
+   },
+   {
+    "escena": 3,
+    "idea": "la cuenta",
+    "clave": "20 %",
+    "visual": "rodillo 20 %",
+    "texto_pantalla": "20 % / «SIN INTERESES» ≠ GRATIS",
+    "cambios": [
+     "0,2 s fila",
+     "1,2 s rodillo",
+     "1,6 s pie",
+     "2,3 s sello"
+    ]
+   },
+   {
+    "escena": 4,
+    "idea": "arreglo",
+    "clave": "TAE",
+    "visual": "checklist + slam",
+    "texto_pantalla": "EL ARREGLO / Mira la TAE",
+    "cambios": [
+     "0 s chip",
+     "0,2 s fila",
+     "0,9 s fila",
+     "1,3 s pop",
+     "1,6 s slam"
+    ]
+   },
+   {
+    "escena": 5,
+    "idea": "CTA",
+    "clave": "SÍ",
+    "visual": "interruptor SÍ/NO",
+    "texto_pantalla": "¿Lo mirabas? / COMENTA «SÍ» O «NO»",
+    "cambios": [
+     "0 s título",
+     "0,6 s sello",
+     "1,0 s cambia",
+     "1,7 s cambia"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Sin intereses. Y una tae del veinte por ciento.",
+   "texto": "«Sin intereses». Y una TAE del 20 %.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div style=\"font:900 62px Inter;color:#0A0A0A;text-align:center;line-height:1.05;margin:30px 0 6px\">TU MÓVIL «SIN INTERESES»<br>Y UNA <span style=\"color:#B8860B\">TAE DEL 20 %</span><div style=\"font:800 26px Inter;color:#6F6F6B;margin-top:8px\">ERRORES CON EL DINERO · N.º 4</div></div><div data-win=\"financiación · 3 plazos\" id=\"w1\"><div style=\"display:flex;gap:26px;align-items:center;justify-content:center\"><i id=\"ic1\" data-icon=\"lucide:smartphone\" data-size=\"130\" class=\"g\"></i><div><div class=\"v3row\" id=\"r1\"><span>Interés</span><b>0 %</b></div><div class=\"v3row\" id=\"r2\"><span>Comisión</span><b>3 %</b></div></div></div><div class=\"v3big\" id=\"n1\" style=\"font-size:170px;text-align:center;white-space:nowrap;margin-top:10px\">TAE 20 %</div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#ic1\",{x:-150,rotation:-25,duration:.5,ease:\"back.out(1.5)\"},0.05);tl.from(\"#r1\",{x:40,duration:.3},0.35);tl.from(\"#r2\",{x:40,duration:.3},0.7);tl.to(\"#n1\",{scale:1.08,yoyo:true,repeat:1,duration:.2},1.2);tl.to(\"#r2\",{scale:1.05,yoyo:true,repeat:1,duration:.2},1.8);tl.to(\"#ic1\",{rotation:-10,yoyo:true,repeat:1,duration:.25},2.4);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.02,
+     "s": "boom",
+     "v": 0.7
+    }
+   ],
+   "dur": 3.3
+  },
+  {
+   "voz": "Seiscientos euros en tres plazos. Interés, cero. Pero cobran un tres por ciento de comisión.",
+   "texto": "600 € en 3 plazos. Interés, 0. Pero cobran un 3 % de comisión.",
+   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">EL ERROR</div><div data-win=\"tu_financiacion.pdf\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\"><span>Precio</span><b>600 €</b></div><div class=\"v3row\" data-in=\"0.9\" data-a=\"left\"><span>3 cuotas</span><b>200 €</b></div><div class=\"v3row\" data-in=\"1.5\" data-a=\"left\"><span>Interés</span><b>0 %</b></div><div class=\"v3row\" data-in=\"2.4\" data-a=\"left\"><span>Comisión de apertura</span><b data-in=\"2.8\" data-a=\"punch\" data-sfx=\"pop\">3 % = 18 €</b></div></div><div class=\"v3chip w\" data-in=\"3.4\" data-a=\"up\">LA LETRA PEQUEÑA</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "swipe",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "Son dieciocho euros por tres meses. En tae, un veinte por ciento.",
+   "texto": "Son 18 € por 3 meses. En TAE, un 20 %.",
+   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"lo que pagas de verdad\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\"><span>18 € por 3 meses</span><b>al año…</b></div><div class=\"v3big\" data-in=\"1.2\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"20\" data-suf=\" %\" style=\"font-size:200px;text-align:center\"></div><div style=\"font:700 30px Inter;color:#8A8A85;text-align:center\" data-in=\"1.6\" data-a=\"fade\">TAE (coste anual con comisiones)</div></div><div class=\"v3chip\" data-in=\"2.3\" data-a=\"stamp\" data-sfx=\"pop\">«SIN INTERESES» ≠ GRATIS</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ejemplo: 600 €, 3 cuotas de 200 €, comisión del 3 % al inicio → TAE 20,1 % (cálculo propio).</div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "caja",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "El arreglo: mira la tae, no el interés.",
+   "texto": "El arreglo: mira la TAE, no el interés.",
+   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">EL ARREGLO</div><div data-win=\"antes de firmar\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\" style=\"opacity:.55\"><span><i data-icon=\"lucide:circle-x\" data-size=\"44\"></i> Interés 0 %</span><b>no basta</b></div><div class=\"v3row\" data-in=\"0.9\" data-a=\"left\"><span><i data-icon=\"lucide:circle-check\" data-size=\"44\" class=\"g\"></i> Mira la TAE</span><b data-in=\"1.3\" data-a=\"pop\" data-sfx=\"pop\">20 %</b></div></div><div class=\"v3big\" data-in=\"1.6\" data-a=\"slam\" style=\"font-size:130px\">TAE</div></div>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "scratch",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "voz": "¿Lo mirabas? Comenta sí o no.",
+   "texto": "¿Lo mirabas? Comenta SÍ o NO.",
+   "html": "<div class=\"col center\" style=\"gap:26px;margin-top:-80px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:90px\">¿Lo mirabas?</div><div data-win=\"tu respuesta\" data-in=\"0\" data-a=\"up\"><div class=\"tg\"><span id=\"s1\" class=\"on\">SÍ</span><span id=\"s2\">NO</span></div></div><div class=\"v3chip\" data-in=\"0.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «SÍ» O «NO»</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div><script>{const tl=TL(4);tl.set(\"#s1\",{className:\"\"},1.0);tl.set(\"#s2\",{className:\"on\"},1.0);tl.set(\"#s2\",{className:\"\"},1.7);tl.set(\"#s1\",{className:\"on\"},1.7);}</script>",
+   "trans": "cut",
+   "sfx": [
+    {
+     "t": 0.2,
+     "s": "success",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}
