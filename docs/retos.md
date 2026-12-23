@@ -74,8 +74,14 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 18 | csf-127 | Zapato (cada domingo, tu número de pie: 52 domingos en 2027; con un 40, 2.080 €; con un 37, 1.924 €; con un 43, 2.236 €; a la mitad, 1.040 €) · ZAPATO | `posts/recursos/reto-zapato-2027.png` + web `plantillas/zapato.html` |
 | 19 | csf-132 | Sueño (cada mañana, 1 € por hora dormida: con 7 h, 2.555 € en 2027; con 8 h, 2.920 €; a la mitad, 1.277,50 €) · SUEÑO | `posts/recursos/reto-sueno-2027.png` + web `plantillas/sueno.html` |
 | 20 | csf-135 | Letras (cada día, tantos euros como letras tiene: lunes 5 € … miércoles 9 €; 46 €/semana, 2.399 € en 2027; a la mitad, 1.199,50 €) · LETRAS | `posts/recursos/reto-letras-2027.png` + web `plantillas/letras.html` |
+| 22 | csf-149 | Medio calendario (la mitad del número del día: 2.869 € en 2027; entero, 5.738 €) · MITAD | `docs/plantillas/calendario-versiones.html?v=mitad` |
+| 23 | csf-150 | Calendario al revés (31 € el día 1, 1 € el último: 5.738 €; enero: 196 € la primera semana, 28 € la última) · REVES | `…?v=reves` |
+| 24 | csf-151 | Suma de la fecha (cifras del día + cifras del mes: 3.584 € en 2027; máximo 20 € el 29-9) · SUMA | `…?v=suma` |
+| 25 | csf-152 | Domingos libres (calendario sin los 52 domingos: 4.897 €) · DOMINGO | `…?v=domingo` |
 
-Siguiente número libre: **21**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+csf-148 repite el N.º 9 (mismo guion que csf-94, con el personaje) para comparar solo la imagen.
+
+Siguiente número libre: **21** (y después, 26). Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)

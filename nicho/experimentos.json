@@ -155,28 +155,32 @@
   {
    "id": "E11",
    "nom": "Vídeos explicats de 40-60 s amb el personatge",
-   "hipotesi": "Vídeos explicats de 40-60 s amb el personatge",
+   "hipotesi": "Al nínxol, els vídeos que destaquen duren més (mediana 62 s) en els temes que s'expliquen.",
    "canvi": "Sèries «Tu meta en 12 meses» i «Reto en pareja»: 40-60 s, 130-170 paraules, un pla cada 1,5-2 s, pròxim episodi anunciat al tancament",
-   "campo": "",
-   "valores": [],
-   "metrica": "% vist",
-   "metrica_nom": "",
-   "inicio": "",
+   "campo": "experimentos",
+   "valores": [
+    "E11"
+   ],
+   "metrica": "pct_visto",
+   "metrica_nom": "% vist",
+   "inicio": "2026-12-24",
    "estado": "en prova",
-   "evidencia": ""
+   "evidencia": "Auditoria del 23-12-2026 i decisió de Pol."
   },
   {
    "id": "E12",
    "nom": "Variacions del csf-94",
-   "hipotesi": "Variacions del csf-94",
+   "hipotesi": "L'èxit de csf-94 ve de la regla i l'objecte quotidià, no de la interfície.",
    "canvi": "Mateixa estructura de 7 escenes i ritme de csf-94 canviant una sola cosa per vídeo: imatge (148), xifra (149), mecànica (150), regla (151), descans (152)",
-   "campo": "",
-   "valores": [],
-   "metrica": "% vist",
-   "metrica_nom": "",
-   "inicio": "",
+   "campo": "experimentos",
+   "valores": [
+    "E12"
+   ],
+   "metrica": "pct_visto",
+   "metrica_nom": "% vist",
+   "inicio": "2026-12-24",
    "estado": "en prova",
-   "evidencia": ""
+   "evidencia": "docs/analisis-csf-94.md"
   }
  ]
 }

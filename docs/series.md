@@ -57,6 +57,8 @@ Lleva un registro de episodios al final de este archivo.
 | # | Serie | Gancho tipo (≤ 18 sílabas) | Estructura | Regalo |
 |---|---|---|---|---|
 | 0 | **Retos de ahorro 2027** (ya en marcha) | "5.738 euros. Solo mirando el calendario." | fórmula del calendario | plantilla doble |
+| ★ | **Tu meta en 12 meses** (elegida por Pol, 23-12-2026) | "Tu próxima Navidad, ya pagada. Por 2 euros y pico al día." | resultado → precio con fuente → total ÷ días → truco → próximo episodio; 40-60 s con personaje | `meta.html?m=…` (calculadora con fecha, reparto y progreso) |
+| ★ | **Reto en pareja o con amigos** (elegida por Pol, 23-12-2026) | "Cada semana ponéis una cifra distinta. Y siempre suma 53." | regla → ejemplo → giro → cifra anual → pregunta para etiquetar; 40-60 s con personaje | `pareja.html?r=…` (marcador para dos o para el grupo) |
 | 1 | **Errores con el dinero** (pedida por Pol) | "Este error le cuesta 1.200 € al año a Lucía." / "Si haces esto con tu nómina, pierdes 300 € al año." / "No firmes la hipoteca sin mirar esta línea." | coste del error a la vista → quién lo comete (caso en 3.ª persona) → por qué cuesta (la cuenta) → "pero lo peor es…" (re-gancho) → el arreglo en una frase → "¿Lo habías hecho?" | checklist "10 errores que te cuestan dinero" (web con casillas) o la calculadora del error concreto |
 | 2 | **Te deben dinero** | "Si tu vuelo llegó 3 horas tarde, te deben 400 €." | dinero que te pertenece → caso → cuándo sí y cuándo no → cómo se reclama | plantilla de reclamación rellenable |
 | 3 | **25 años del euro** (desde finales de diciembre) | "En 2002 esto costaba [X] €. Hoy, [Y]." (datos del INE) | precio de 2002 → ahora → frente a los sueldos → "¿y en 2052?" | calculadora "¿cuánto valen hoy tus euros de 2002?" |
@@ -74,6 +76,16 @@ Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del d
 ## Registro de episodios
 | Serie | N.º | Reel | Tema |
 |---|---|---|---|
+| Tu meta en 12 meses | 1 | csf-138 | Navidad 2027 pagada: 818 € (OCU) = 2,24 €/día · NAVIDAD |
+| Tu meta en 12 meses | 2 | csf-139 | Vacaciones de playa: 1.502 € (OCU) = 7,08 €/día hasta agosto; a plazos, 153 € más · PLAYA |
+| Tu meta en 12 meses | 3 | csf-140 | Colchón de 1.000 € = 2,74 €/día; 36,4 % de hogares sin margen (INE) · COLCHON |
+| Tu meta en 12 meses | 4 | csf-141 | Carnet de conducir: 1.200 € = 3,29 €/día · CARNET |
+| Tu meta en 12 meses | 5 | csf-142 | Llaves del primer piso: 1.824 € = 5 €/día · LLAVES |
+| Reto en pareja | 1 | csf-143 | 52 semanas cruzadas: siempre 53 €, 2.756 € · JUNTOS |
+| Reto en pareja | 2 | csf-144 | Pares 2.850 € contra impares 2.888 € · PARES |
+| Reto en pareja | 3 | csf-145 | Piedra, papel o tijera: 1.095 € · TIJERA |
+| Reto en pareja | 4 | csf-146 | 6 amigos, 5 €/semana: 1.560 € · VIAJE |
+| Reto en pareja | 5 | csf-147 | Duelo de caprichos de enero: 100 € cada uno · DUELO |
 | Errores con el dinero | 1 | csf-113 | La comisión del 1 % de un fondo: ≈ 32.000 € en 30 años (versión corta, E1+E4) |
 | Errores con el dinero | 2 | csf-114 | Pagar solo la cuota mínima de la tarjeta (2.000 € → 3.724 €) · TARJETA |
 | Top 5 que no ves | 1 | csf-116 | Gastos de Navidad (OCU 2026): 818 € por persona; el n.º 1, regalos 367 € · LIMITE (calculadora de presupuesto) |
