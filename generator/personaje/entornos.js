@@ -37,7 +37,7 @@ const ENTORNOS={
 };
 /* entornos renderizados en Blender (generator/escenas3d/entornos/): misma geometría que los dibujados. foto = fondo 1800×2500 con origen en (-400,-400) */
 Object.assign(ENTORNOS,{
- cafeteria_3d:{foto:'fondos/cafeteria.jpg',mesa:{foto:'fondos/cafeteria_mesa.webp',dy:42}}
+ cafeteria_3d:{foto:'fondos/cafeteria.jpg',mesa:{foto:'fondos/cafeteria_mesa.webp',dy:14}}
 });
 const FOTOS={},cargaFotos=()=>{const u=new Set([PLAN.entorno,...PLAN.planos.map(p=>p.entorno)]),l=[];for(const n of u){const E=ENTORNOS[n];if(E&&E.foto)l.push(E.foto,E.mesa.foto)}return Promise.all(l.map(async f=>{const i=new Image();i.src=f;await i.decode();FOTOS[f]=i}))};
 /* ---- calles: capas con paralaje. lejos/medio/cerca dibujan en unidades de calle; suelo y=GY ---- */
