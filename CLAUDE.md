@@ -100,6 +100,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   «Tienes X probabilidades de perder…» (modelo: csf-130). En pantalla, la frase grande + la cifra que la demuestra
   («98 de 100 pierden dinero»), y la escena 2 lo paga con el dato. Siempre verdadero y calculado (la regla de Pol: persuasivo
   sí, mentir nunca); las prohibiciones de «Nunca…»/«No hagas…» y de preguntas que filtran ya no aplican a este gancho.
+- **Sin más Reels de lotería (23-12-2026, Pol)**: los 4 publicados (csf-120, 121, 125, 130) dieron 11-21 % visto y ~125
+  reproducciones (como el resto de no-retos; los retos, ×10). No se hacen más; csf-123 y csf-124 se rechazaron.
 - **GANCHOS (20-12-2026, recerca a fons de Pol; `docs/ganchos.md` §0-§1, manda)**: concreto y creíble antes que
   ingenioso. Retos: «CIFRA €. Solo + acción cotidiana». Resto: contraste interno de dos datos en ≤ 2 frases, resultado
   primero, marco de ganancia (una pérdida, solo como «error que cuesta X € + arreglo»); nunca una noticia de mercado,
