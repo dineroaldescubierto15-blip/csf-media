@@ -11,7 +11,7 @@ const ENTORNOS={
  banco:{foto:1,letrero:'BANCO',textos:[[815,812,56,330,0,null],[157,828,36,110,0,'A 47']]},
  supermercado:{foto:1},
  cafeteria:{foto:1,letrero:'CAFÉ',textos:[[762,819,44,240,0,null]]},
- piso_vacio:{foto:1,letrero:'SE ALQUILA',textos:[[780,862,52,310,.04,null]]}
+ piso_vacio:{foto:1,letrero:'SE ALQUILA',textos:[[806,864,46,300,.04,null]]}
 };
 for(const[n,E]of Object.entries(ENTORNOS)){E.foto=`fondos/${n}.jpg`;E.mesa={foto:`fondos/${n}_mesa.webp`}}
 const FOTOS={},cargaFotos=()=>{const u=new Set([PLAN.entorno,...PLAN.planos.map(p=>p.entorno)]),l=[];for(const n of u){const E=ENTORNOS[n];if(E&&E.foto)l.push(E.foto,E.mesa.foto)}return Promise.all(l.map(async f=>{const i=new Image();i.src=f;await i.decode();FOTOS[f]=i}))};
