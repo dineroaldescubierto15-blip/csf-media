@@ -64,7 +64,10 @@ aspecto tras 8 versiones; las reglas de abajo salen de sus correcciones y no se 
 
 Expresiones: `sorpresa`, `duda`, `complice`, `alegria`, `serio`, `preocupado`, `neutra`.
 Tarjetas: `cifra` (titulo, cifra, sub), `dias`, `regalo` (titulo, palabra), `calendario` (anio, mes, marcar, resaltar), `lista` (lineas),
-`compara` (a, b). La de la escena 1 es la **portada**: completa a los 2,5 s y con la cifra desde el fotograma 0.
+`compara` (a, b). Desde el 23-12-2026 (`tarjetas.js`, ideas del catálogo Motion Director): `tachar` (gastos que se tachan en su palabra y contador anual: `lineas` [texto, precio, palabra], `mult`, `total`, `sufijo`),
+`recibo` (ticket que se imprime y total sellado: `lineas`, `total`, `total_en`), `cascada` (del sueldo a lo que queda: `lineas` con `-714 €` y la última `"="`), `aguja` (medidor: `valor` 0-1, `zona` roja, `cifra`, `sub`),
+`puntos` (N de cada 100: `valor`, `sub`) e `iceberg` (lo que ves / lo que pagas: `a`, `b`, `b_en`). Usa la que explique el dato, no siempre `cifra`. Más ideas para redibujar: `generator/motion_director/CATALOG.md`.
+La de la escena 1 es la **portada**: completa a los 2,5 s y con la cifra desde el fotograma 0.
 
 ## 3. Entornos
 | Interior (`entorno`) | Para hablar de |
@@ -112,6 +115,9 @@ Interiores en `ENTORNOS`, calles en `CALLES`, edificios de destino en `DESTINOS`
 - pared **clara** y sin objetos oscuros entre y 640 y 735 (ahí van los subtítulos); lo que identifica el sitio, entre 750 y 1430, sobre todo a la derecha;
 - mismos trazos planos y paleta apagada que los demás; el dorado, solo en 1-2 detalles; que se reconozca en medio segundo y también desenfocado;
 - `mesa` con el color que toca al sitio.
+
+**Entornos en Blender (prueba del 23-12-2026, pendiente de que Pol la apruebe; hasta entonces, usa los dibujados)**: `cafeteria_3d`. El chico sigue siendo el dibujado; solo el fondo y la mesa son 3D.
+Escena en `generator/escenas3d/entornos/cafeteria.py` (misma geometría en píxeles que el dibujado; `sala` y `mesa` se renderizan una sola vez, ~3 min), imágenes en `fondos/` y ficha `foto` en `entornos.js`.
 
 ## 7. Piezas (`generator/personaje/`)
 `motor.js` cabeza, cuerpo, manos (`HAND`), ropa, marcha (captura CMU 02_01, uso libre) y boca (`VIS`) · `acciones.js` y `entornos.js` bibliotecas que crecen con cada guion · `escena.js` habitación, calle, bote,

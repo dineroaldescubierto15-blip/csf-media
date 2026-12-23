@@ -42,7 +42,7 @@ function jar(t,dy,n0=6){c.save();c.translate(JX,JB+dy);const last=DROPS.filter(d
  const lab=rr(-72,-134,144,66,12);fillP(c,lab,'#0A0A0A');T('AHORRO',0,-100,28,C.gold);c.restore();
  // monedes en caiguda per sobre del pot
  DROPS.forEach(([a,k],i)=>{const q=(t-a)/.27;if(q>-0.01&&q<.32)coin(JX+k*13,JB+dy+mix(-JH-36,-60,q*q),25,Math.abs(Math.cos(q*7+i)))})}
-function table(dy){const[M1,M2]=MESA||ENT0;const y=JB+dy;c.save();c.shadowColor='rgba(0,0,0,.15)';c.shadowBlur=30;c.shadowOffsetY=10;fillP(c,rr(110,y-6,860,40,14),M1);c.restore();fillP(c,rr(110,y+18,860,18,[0,0,14,14]),M2);fillP(c,rr(168,y+34,44,700,[0,0,8,8]),M2);fillP(c,rr(868,y+34,44,700,[0,0,8,8]),M2)}
+function table(dy){if(MESA&&MESA.foto){c.drawImage(FOTOS[MESA.foto],-400,dy-400+(MESA.dy||0),1800,2500);return}const[M1,M2]=MESA||ENT0;const y=JB+dy;c.save();c.shadowColor='rgba(0,0,0,.15)';c.shadowBlur=30;c.shadowOffsetY=10;fillP(c,rr(110,y-6,860,40,14),M1);c.restore();fillP(c,rr(110,y+18,860,18,[0,0,14,14]),M2);fillP(c,rr(168,y+34,44,700,[0,0,8,8]),M2);fillP(c,rr(868,y+34,44,700,[0,0,8,8]),M2)}
 /* subtítulos palabra a palabra */
 const SUB=PLAN.subs;
 function subs(t){let L=null;for(let i=0;i<SUB.length;i++){const a=SUB[i][0][0],b=i+1<SUB.length?SUB[i+1][0][0]:1e9;if(t>=a-.02&&t<b)L=SUB[i]}if(!L&&t<0)L=SUB[0];if(!L)return;let fs=62;const g=20,ms=()=>{c.font=`700 ${fs}px I`;return L.map(w=>c.measureText(w[1]).width)};let ws=ms(),tot=ws.reduce((a,b)=>a+b,0)+g*(L.length-1);while(tot>940&&fs>34){fs-=2;ws=ms();tot=ws.reduce((a,b)=>a+b,0)+g*(L.length-1)}
@@ -74,7 +74,7 @@ const HL=[[0,'hold'],[2.08,'soft',cut],[2.14,'open',.3],[3.36,'grip',cut],[8.28,
 /* habitació fixa de la sèrie, en coordenades d'escenari */
 const ROOMS={},BG={};let MESA=null;const entOf=p=>p.entorno||PLAN.entorno||'habitacion',ENT0=['#c69a66','#a87c4b'];
 function room(n,letrero){const id=n+'|'+(letrero||'');if(ROOMS[id])return ROOMS[id];const k=mk(3600,5000),x=k.getContext('2d');x.scale(2,2);x.translate(400,400);const f=(p,q)=>fillP(x,p,q),R=(a,b,w,h,r=0)=>rr(a,b,w,h,r);ROOMS[id]=k;
- if(ENTORNOS[n]){const E=ENTORNOS[n];E.dibuja(f,R,x,(d,q,w)=>line(x,d,q,w),(s,a,b,z,q)=>txt(x,s,a,b,z,q,900),{letrero:letrero||E.letrero||''});return k}
+ if(ENTORNOS[n]){const E=ENTORNOS[n];if(E.foto){x.drawImage(FOTOS[E.foto],-400,-400,1800,2500);return k}E.dibuja(f,R,x,(d,q,w)=>line(x,d,q,w),(s,a,b,z,q)=>txt(x,s,a,b,z,q,900),{letrero:letrero||E.letrero||''});return k}
  f(R(-400,-1300,1800,3400),'#e6e4dc');f(R(-400,1640,1800,30),'#f1efe8');f(R(-400,1668,1800,500),'#cdb492');for(let i=0;i<9;i++)f(R(-400,1700+i*46,1800,3),'#bfa580');
  // finestra
  f(R(612,770,392,440,10),'#fbfaf6');f(R(630,788,356,404,4),'#d6e6ee');x.save();x.beginPath();x.rect(630,788,356,404);x.clip();x.fillStyle='#f7ecc9';x.beginPath();x.arc(900,860,44,0,TAU);x.fill();[[630,70,230],[706,60,300],[770,84,190],[860,60,270],[926,70,210]].forEach(([a,w,h],i)=>{f(R(a,1192-h,w,h),i%2?'#b9c8cf':'#c6d3d9');for(let m=0;m<h/36-1;m++)for(let n=0;n<3;n++)f(R(a+10+n*(w-14)/3,1206-h+m*36,10,16),'#dfe8ec')});x.restore();f(R(802,788,12,404),'#fbfaf6');f(R(630,980,356,10),'#fbfaf6');f(R(596,1206,424,20,6),'#fbfaf6');
@@ -107,6 +107,7 @@ const TARJ={
  // {tipo:'compara', titulo, a:['Alquiler','714 €'], b:['Hipoteca','903 €'], bEn}
  compara(k,t,u){T(k.titulo||'',540,72,fit(k.titulo||'',34,800),'#F5F5F2');[[k.a,318,k.en??k.t+.1],[k.b,762,k.bEn??(k.en??k.t)+.8]].forEach(([v,x,e],i)=>at(x,220,pop(t,e),()=>{fillP(c,rr(-196,-100,392,220,26),i?'#2b2b29':'#1d1d1b');T(v[0],0,-46,fit(v[0],34,370),'#d9d9d4');T(v[1],0,42,fit(v[1],84,370),C.gold)}))}
 };
+Object.assign(TARJ,TARJETAS);// las de tarjetas.js
 const CARDS=PLAN.tarjetas;
 function cards(t){let i=0;while(i+1<CARDS.length&&t>=CARDS[i+1].t)i++;const k=CARDS[i],u=t-k.t,b=1-.03*(i&&u>=0?Math.exp(-u*9):0),one=(K,tt)=>TARJ[K.tipo](K,tt,tt-K.t);
  card(212,()=>{if(LOOP&&t>DUR-1.1){const q=mj((t-DUR+1.05)/.6);c.save();if(q<.5){c.globalAlpha=1-q*2;one(k,t)}else{c.globalAlpha=q*2-1;one({...CARDS[0],en:-9,subEn:CARDS[0].sub&&CARDS[0].subEn>0?CARDS[0].subEn:undefined},t-DUR)}c.restore()}else one(k,t)},b)}

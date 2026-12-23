@@ -27,7 +27,8 @@ _claves = lambda n: set(re.findall(r"^ (\w+)(?::\{|\()", _E.split(f"const {n}={{
 ENTORNOS, CALLES, OBJETOS = {"habitacion"} | _claves("ENTORNOS"), _claves("CALLES"), _claves("OBJETOS")
 DESTINOS, LLEVA = {"edificio", "tienda", "casa"}, {"maletin", "bolsa", "nada"}; CATALOGO = {"entorno": ENTORNOS, "calle": CALLES, "destino": DESTINOS, "lleva": LLEVA}
 EXTERIOR = {"caminar", "sacar_hoja", "detalle_hoja"}
-TARJ = {'cifra', 'dias', 'regalo', 'calendario', 'lista', 'compara'}; EXPR = {'sorpresa', 'duda', 'complice', 'alegria', 'serio', 'preocupado', 'neutra'}
+ENTORNOS |= set(re.findall(r"^ (\w+):\{foto:", _E, re.M))
+TARJ = {'cifra', 'dias', 'regalo', 'calendario', 'lista', 'compara'} | set(re.findall(r"^ (\w+)\(k,t,u\)", (AQUI / "tarjetas.js").read_text(encoding="utf-8"), re.M)); EXPR = {'sorpresa', 'duda', 'complice', 'alegria', 'serio', 'preocupado', 'neutra'}
 
 
 def norm(w):
@@ -153,9 +154,9 @@ def plan(spec, audio, modelo):
             planos.append(q)
         for c in ([s["tarjeta"]] if isinstance(s.get("tarjeta"), dict) else s.get("tarjeta") or []):
             if c.get("tipo") not in TARJ: errores.append(f"escena {i + 1}: tarjeta desconocida «{c.get('tipo')}»"); continue
-            d = {k: v for k, v in c.items() if k not in ("desde", "en", "sub_en", "palabra_en", "b_en", "resaltar", "lineas")}
+            d = {k: v for k, v in c.items() if k not in ("desde", "en", "sub_en", "palabra_en", "b_en", "total_en", "resaltar", "lineas")}
             d["t"] = ini[i] if c.get("desde") is None else cuando(i, c["desde"])
-            for a, b in (("en", "en"), ("sub_en", "subEn"), ("palabra_en", "palabraEn"), ("b_en", "bEn")):
+            for a, b in (("en", "en"), ("sub_en", "subEn"), ("palabra_en", "palabraEn"), ("b_en", "bEn"), ("total_en", "totalEn")):
                 if c.get(a) is not None: d[b] = cuando(i, c[a])
             if d["tipo"] == "cifra" and tarj and d.get("en", 0) > d["t"] + .1: d["t"] = round(d["en"] - .05, 3)   # la tarjeta entra con su cifra, nunca vacía
             if c.get("resaltar"): d["resaltar"] = [[x, cuando(i, y)] for x, y in c["resaltar"]]
