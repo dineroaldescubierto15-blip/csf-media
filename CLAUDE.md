@@ -107,6 +107,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   antes de lanzar el render (sin análisis, o con una secuencia repetida, no se renderiza). Mismo workflow y misma voz. Todas las correcciones de Pol (v1-v8)
   están en `generator/personaje/` y en §4: nada atraviesa nada, sin descosidos, manos y andar naturales, sin dientes al hablar, cara idéntica a la
   ilustración y bucle sin corte. No hagas Reels con personaje por otro camino. `personaje.txt` debe dar 0 errores y hay que mirar todos los planos ampliados.
+- **SERIES ELEGIDAS POR POL (23-12-2026)**: «Tu meta en 12 meses» y «Reto en pareja (o con amigos)» (`docs/series.md`): **40-60 s** con personaje, próximo episodio anunciado al cierre, pregunta que
+  invite a conversar y herramienta web (`meta.html`, `pareja.html`). Los retos del calendario siguen en ~30 s: la auditoría dice que alargar solo compensa en temas que se explican. Análisis y variaciones de csf-94: `docs/analisis-csf-94.md`.
 - **Sin más Reels de lotería (23-12-2026, Pol)**: los 4 publicados (csf-120, 121, 125, 130) dieron 11-21 % visto y ~125
   reproducciones (como el resto de no-retos; los retos, ×10). No se hacen más; csf-123 y csf-124 se rechazaron.
 - **GANCHOS (20-12-2026, recerca a fons de Pol; `docs/ganchos.md` §0-§1, manda)**: concreto y creíble antes que

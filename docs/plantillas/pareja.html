@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Reto en pareja (o con amigos) · Capital Sin Filtros</title>
+<meta name="description" content="Marcador compartido para ahorrar en pareja o con amigos: 53 semanas, pares e impares, piedra papel o tijera, viaje y duelo.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+
+.fila{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #262626}
+.fila input[type=text]{all:unset;flex:1;min-width:0;font-size:15px}.fila .imp{all:unset;width:84px;text-align:right;font-weight:800;font-size:17px;border-bottom:1px dashed #555;font-variant-numeric:tabular-nums}
+.fila button{all:unset;cursor:pointer;color:#8d8d88;padding:4px 8px;font-size:18px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos>*,.inp input{min-width:0}.dos .inp input{font-size:17px}.dos input[type=date]{font-size:15px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.trio div{background:#1c1c1a;border-radius:10px;padding:10px 6px;text-align:center}.trio b{display:block;font-size:19px;color:#F4C542;font-variant-numeric:tabular-nums}.trio small{color:#B9B9B4;font-size:12px}
+.t2{font-size:17px;font-weight:800;margin-bottom:8px}.muted{color:#B9B9B4;font-size:14px;line-height:1.5}
+.btn2{display:block;width:100%;text-align:center;background:transparent;color:#F5F5F2;font:700 15px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid #3a3a3a;cursor:pointer;margin-top:10px;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid #3a3a3a;background:#0f0f0f;color:#F5F5F2;border-radius:999px;padding:9px 13px;font:700 14px Inter,sans-serif;cursor:pointer}.chips button.on{background:#F4C542;color:#0A0A0A;border-color:#F4C542}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vs>div{background:#1c1c1a;border-radius:14px;padding:14px 10px;text-align:center}.vs input{all:unset;width:100%;text-align:center;font-weight:800;font-size:16px;border-bottom:1px dashed #555}.vs b{display:block;font-size:32px;font-weight:900;color:#F4C542;margin-top:8px;font-variant-numeric:tabular-nums}.vs .gana{outline:2px solid #F4C542}
+select{width:100%;background:#0f0f0f;color:#F5F5F2;border:1px solid #3a3a3a;border-radius:10px;padding:12px;font:700 16px Inter,sans-serif}
+ul{padding-left:18px;line-height:1.6;font-size:15px}.scroll{max-height:420px;overflow:auto}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #F4C542;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<span class="tag" id="tag"></span>
+<h1 id="tit"></h1>
+<p class="sub" id="sub"></p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder tu progreso</b>
+ <p class="muted" style="margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden class="muted" style="margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+
+<div class="card"><div class="vs" id="vs"></div><div class="res"><small class="muted">En el bote</small><div class="big" id="bote"></div><small id="meta" class="muted"></small></div><div class="bar"><i id="barra"></i></div><div class="prog" id="prog"></div></div>
+<div class="card" id="juego"></div>
+<div class="card"><div class="t2">Llevadlo a medias</div><p class="muted" style="margin-bottom:12px">El progreso se guarda en este móvil y también dentro del enlace. Cuando apuntes algo, envía el enlace: quien lo abra verá el marcador al día. No se actualiza solo entre móviles.</p><button class="btn" id="env">Enviar el marcador</button><p id="copiado" hidden style="color:#F4C542;font-size:13px;margin-top:8px">Enlace copiado. Pégalo en vuestro chat.</p></div>
+<div class="card"><div class="t2">Las reglas</div><ul id="reglas" class="muted"></ul><button class="btn2" id="rec"></button></div>
+<div class="card"><div class="t2">Otros retos para jugar juntos</div><div class="chips" id="otras"></div></div>
+
+<p class="src" id="src"></p>
+</main>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search);
+const f=(n,d)=>{const c=d??(Math.abs(n%1)>.004?2:0);return n.toLocaleString("es-ES",{minimumFractionDigits:c,maximumFractionDigits:c,useGrouping:"always"})+" €"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>Math.max(0,parseFloat(String(v).replace(/\./g,(m,i,s)=>/\.\d{3}(\D|$)/.test(s.slice(i))?"":".").replace(",","."))||0);
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+let K,st;
+function carga(k,ini){K=k;st=ini;try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}const m=location.hash.match(/p=([\w-]+)/);if(m)try{st=Object.assign(st,dec(m[1]))}catch(e){}}
+function guarda(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}try{history.replaceState(null,"",location.pathname+location.search+"#p="+enc(st))}catch(e){}}
+async function copia(id){guarda();const u=location.href;let ok=false;if(id==="env"&&navigator.share){try{await navigator.share({url:u,title:document.title});return}catch(e){}}try{await navigator.clipboard.writeText(u);ok=true}catch(e){const x=document.createElement("textarea");x.value=u;document.body.appendChild(x);x.select();try{ok=document.execCommand("copy")}catch(_){}x.remove()}$("copiado").hidden=!ok}
+function ics(tit,rrule,desc){const h=new Date(Date.now()+864e5),z=n=>String(n).padStart(2,"0"),d=h.getFullYear()+z(h.getMonth()+1)+z(h.getDate());const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CSF//ES","BEGIN:VEVENT","UID:csf-"+Date.now()+"@capitalsinfiltros","DTSTAMP:"+d+"T080000Z","DTSTART:"+d+"T200000","DTEND:"+d+"T201000","RRULE:"+rrule,"SUMMARY:"+tit,"DESCRIPTION:"+desc,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+tit,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="recordatorio.ics";a.click()}
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;const a=$("abrir");$("iab").hidden=false;if(/Android/i.test(ua))a.href="intent://"+location.href.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end";else{a.href="x-safari-"+location.href;$("iabios").hidden=false}})();
+
+const R={juntos:{ep:1,c:"Los 53",t:"El reto de los <span>53</span>",s:"Uno sube de 1 a 52 €. El otro baja de 52 a 1 €. Cada semana, entre los dos, 53 €. En un año, 2.756 €.",meta:2756,rec:["Reto de los 53: ¿ya habéis puesto lo de esta semana?","FREQ=WEEKLY"],reg:["La persona que sube pone tantos euros como el número de la semana.","La que baja pone 53 menos ese número.","Al acabar, los dos habéis puesto lo mismo: 1.378 €.","¿Mucho? Activad «a la mitad»: 1.378 € entre los dos."]},
+pares:{ep:2,c:"Pares e impares",t:"Pares contra <span>impares</span>",s:"Una persona guarda los días pares y la otra los impares: tantos euros como el número del día. En 2027, 5.738 € entre los dos.",meta:5738,rec:["Reto pares e impares: hoy toca guardar el número del día","FREQ=DAILY"],reg:["Días pares en 2027: 2.850 €. Días impares: 2.888 €.","Al acabar el año, quien lleva los pares paga la cena: ha puesto 38 € menos.","¿Mucho? Activad «a la mitad»: 2.869 €."]},
+tijera:{ep:3,c:"Piedra, papel o tijera",t:"Piedra, papel o <span>tijera</span>",s:"Una partida cada noche. Quien pierde pone 2 €; quien gana, 1 €. En un año, 1.095 €.",meta:1095,rec:["Piedra, papel o tijera: la partida de hoy","FREQ=DAILY"],reg:["Una partida al día, siempre a la misma hora.","Quien pierde pone 2 € en el bote; quien gana, 1 €.","Si empatáis, se repite.","El bote es de los dos: perder también es ahorrar."]},
+viaje:{ep:4,c:"Viaje de amigos",t:"El <span>viaje</span> del grupo",s:"Cada viernes, cada uno pone su parte. Aquí se ve quién ha puesto y quién no.",meta:0,rec:["Viernes: 5 € para el viaje","FREQ=WEEKLY;BYDAY=FR"],reg:["Cada viernes, cada persona pone la cuota.","Quien se olvida, esa semana pone el doble: toca dos veces su casilla.","El dinero, en un bote aparte y a la vista de todos.","Decidid primero el destino y la fecha."]},
+duelo:{ep:5,c:"Duelo de caprichos",t:"El <span>duelo</span> de los caprichos",s:"Los dos empezáis el mes con la misma cantidad para caprichos. Quien gasta menos elige la cena, y lo que sobra va al bote.",meta:0,rec:["Duelo de caprichos: ¿lo has apuntado todo?","FREQ=WEEKLY"],reg:["Solo cuentan los caprichos: café fuera, rebajas, comida a domicilio, taxis…","No cuentan la luz, el alquiler ni la compra.","Se apunta al momento. Si te pillan sin apuntar, cuenta doble.","El último día, lo que sobra de los dos va al bote."]}};
+const V=R[Q.get("r")]?Q.get("r"):"juntos",C=R[V];
+carga("csf-pareja-"+V,{n:V==="viaje"?["Ana","Leo","Marta","Iván","Sara","Hugo"]:["Tú","Tu pareja"],h:{},mitad:false,cuota:5,tope:100,g:[],mes:0,cerr:[]});
+$("tag").textContent=(V==="viaje"?"RETO CON AMIGOS":"RETO EN PAREJA")+" · EP. "+C.ep;$("tit").innerHTML=C.t;$("sub").textContent=C.s;document.title=C.c+" · Capital Sin Filtros";$("reglas").innerHTML=C.reg.map(x=>"<li>"+esc(x)+"</li>").join("");$("rec").textContent="Ponerme un recordatorio en el calendario";$("rec").onclick=()=>ics(C.rec[0],C.rec[1],"Capital Sin Filtros");$("env").onclick=()=>copia("env");
+$("src").innerHTML="Cálculo propio con el calendario de 2027. Es ahorro, no inversión: no da rentabilidad. Los nombres se quedan en vuestro móvil y en vuestro enlace.<br>Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.";
+$("otras").innerHTML=Object.keys(R).filter(k=>k!==V).map(k=>'<button data-m="'+k+'">'+R[k].c+"</button>").join("");$("otras").onclick=e=>{const m=e.target.dataset.m;if(m)location.href=location.pathname+"?r="+m};
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],k2=()=>st.mitad?.5:1;
+const seg=()=>'<div class="seg" style="margin:0 0 14px"><button data-h="0" aria-pressed="'+!st.mitad+'">Completo</button><button data-h="1" aria-pressed="'+st.mitad+'">A la mitad</button></div>';
+function dosCaras(a,b,gana,sub){$("vs").style.display="";$("vs").innerHTML=[a,b].map((v,i)=>'<div class="'+(gana===i?"gana":"")+'"><input data-nom="'+i+'" value="'+esc(st.n[i])+'" aria-label="Nombre"><b>'+f(v)+'</b><small class="muted">'+(sub?sub[i]:"ha puesto")+"</small></div>").join("")}
+function resumen(bote,meta,txt,pr){$("bote").textContent=f(bote);$("meta").textContent=meta?"de "+f(meta):"";$("barra").style.width=(meta?Math.min(100,bote/meta*100):0)+"%";$("prog").innerHTML=(txt||"")+(pr?" · "+pr:"")}
+const P={
+juntos(){let a=0,b=0,n=0,F="";for(let s=1;s<=52;s++){const x=s*k2(),y=(53-s)*k2(),o=st.h[s];if(o){a+=x;b+=y;n++}F+='<tr class="'+(o?"done":"")+'"><td><input type="checkbox" data-k="'+s+'" '+(o?"checked":"")+' aria-label="Semana '+s+'"></td><td>Semana '+s+'</td><td class="n">'+f(x)+'</td><td class="n">'+f(y)+'</td><td class="a">'+f(53*k2())+"</td></tr>"}dosCaras(a,b,-1,["sube: 1 → 52","baja: 52 → 1"]);resumen(a+b,2756*k2(),"<b>"+n+"</b> de 52 semanas");return seg()+'<div class="scroll"><table><tr><td></td><td></td><td class="n">'+esc(st.n[0])+'</td><td class="n">'+esc(st.n[1])+'</td><td class="a">juntos</td></tr>'+F+"</table></div>"},
+pares(){let t=[0,0],n=0,F="";for(let m=0;m<12;m++){const N=new Date(2027,m+1,0).getDate();let q=[0,0],G="";for(let d=1;d<=N;d++){const w=d%2,o=st.h[m+"-"+d];if(o){q[w]+=d*k2();t[w]+=d*k2();n++}G+='<button data-k="'+m+"-"+d+'" class="'+(o?"on":"")+'" style="min-width:52px;opacity:'+(w?.8:1)+'">'+d+"</button>"}const hm=new Date();F+="<details "+((hm.getFullYear()===2027?hm.getMonth():0)===m?"open":"")+'><summary><span class="m">'+MES[m]+'</span><span class="t"><b>'+f(q[0])+"</b> pares · <b>"+f(q[1])+'</b> impares</span></summary><div class="chips" style="padding:4px 12px 14px">'+G+"</div></details>"}dosCaras(t[0],t[1],t[0]===t[1]?-1:t[0]>t[1]?0:1,["días pares","días impares"]);resumen(t[0]+t[1],5738*k2(),"<b>"+n+"</b> de 365 días");return seg()+'<p class="muted">Tocad cada día cuando lo guardéis.</p>'+F},
+tijera(){const N=Object.keys(st.h).length,g=[0,0];Object.values(st.h).forEach(w=>g[w]++);const p=[g[0]*1+g[1]*2,g[1]*1+g[0]*2];dosCaras(p[0],p[1],-1,[g[0]+" ganadas",g[1]+" ganadas"]);resumen(N*3,1095,"<b>"+N+"</b> noches jugadas");const u=Object.entries(st.h).slice(-10).reverse();return'<div class="t2">¿Quién ha ganado esta noche?</div><div class="dos"><button class="btn" data-g="0">'+esc(st.n[0])+'</button><button class="btn" data-g="1">'+esc(st.n[1])+'</button></div><p class="muted" style="margin:12px 0 0">¿No estáis juntos? Que elija el móvil:</p><button class="btn2" id="azar">Jugar por nosotros</button><p id="res" style="font-weight:800;margin-top:10px;min-height:22px" aria-live="polite"></p>'+(u.length?"<table>"+u.map(x=>"<tr><td>"+esc(x[0].split("_")[0])+'</td><td class="n">gana '+esc(st.n[x[1]])+"</td></tr>").join("")+'</table><button class="btn2" id="des">Deshacer la última</button>':"")},
+viaje(){const n=st.n.length,T=st.n.map((_,i)=>{let s=0;for(let w=1;w<=52;w++)s+=(st.h[w+"-"+i]||0)*st.cuota;return s}),b=T.reduce((a,x)=>a+x,0),meta=n*st.cuota*52;$("vs").style.display="none";resumen(b,meta,"<b>"+f(meta/n)+"</b> por persona en un año");let F='<tr><td></td>'+st.n.map(x=>'<td class="n" style="font-size:12px">'+esc(x.slice(0,7))+"</td>").join("")+"</tr>";for(let w=1;w<=52;w++)F+="<tr><td>"+w+"</td>"+st.n.map((_,i)=>{const v=st.h[w+"-"+i]||0;return'<td class="n"><button data-v="'+w+"-"+i+'" aria-label="Semana '+w+", "+esc(st.n[i])+'" style="all:unset;cursor:pointer;min-width:30px;text-align:center;padding:5px 2px;border-radius:7px;font-weight:800;font-size:13px;background:'+(v===2?"#E2604F":v?"#F4C542":"#262626")+";color:"+(v?"#0A0A0A":"#77776f")+'">'+(v===2?"×2":v?"✓":"·")+"</button></td>"}).join("")+"</tr>";return'<div class="dos"><div><label for="cuo">Cuota semanal</label><div class="inp"><input id="cuo" inputmode="decimal" value="'+String(st.cuota).replace(".",",")+'"><span>€</span></div></div><div><label for="gente">Personas</label><div class="inp"><input id="gente" inputmode="numeric" value="'+n+'"></div></div></div><label for="noms" style="margin-top:12px">Nombres, separados por comas</label><div class="inp"><input id="noms" style="font-size:15px" value="'+esc(st.n.join(", "))+'"></div><p class="muted" style="margin:12px 0 6px">Un toque: ha puesto. Dos toques: multa (×2). Tres: borrar.</p><div class="scroll"><table>'+F+"</table></div>"},
+duelo(){const s=[0,0];st.g.forEach(g=>s[g[0]]+=g[2]*(g[3]?2:1));const q=s.map(x=>st.tope-x),bo=st.cerr.reduce((a,x)=>a+x[1],0);dosCaras(s[0],s[1],s[0]===s[1]?-1:s[0]<s[1]?0:1,["le quedan "+f(q[0]),"le quedan "+f(q[1])]);resumen(bo,0,"Si cerráis el mes ahora, irían <b>"+f(Math.max(0,q[0])+Math.max(0,q[1]))+"</b> más al bote");return'<div class="t2">'+MES[st.mes%12].replace(/^./,c=>c.toUpperCase())+': apuntad un capricho</div><div class="inp" style="margin-bottom:10px"><input id="que" placeholder="Café, zapatillas…" aria-label="Capricho" style="font-size:16px"></div><div class="inp" style="margin-bottom:10px"><input id="cua" inputmode="decimal" placeholder="4,50" aria-label="Importe"><span>€</span></div><label class="chk" style="margin:0 0 12px"><input type="checkbox" id="pil"> Te han pillado sin apuntar (cuenta doble)</label><div class="dos"><button class="btn" data-c="0">Lo gastó '+esc(st.n[0])+'</button><button class="btn" data-c="1">Lo gastó '+esc(st.n[1])+"</button></div>"+(st.g.length?'<div class="scroll" style="margin-top:12px"><table>'+st.g.map((g,i)=>"<tr><td>"+esc(st.n[g[0]])+"</td><td>"+esc(g[1])+'</td><td class="n">'+f(g[2]*(g[3]?2:1))+'</td><td style="width:30px"><button data-q="'+i+'" style="all:unset;cursor:pointer;color:#8d8d88" aria-label="Borrar">×</button></td></tr>').reverse().join("")+"</table></div>":"")+'<label for="top" style="margin-top:14px">Presupuesto de caprichos por persona</label><div class="inp"><input id="top" inputmode="decimal" value="'+st.tope+'"><span>€</span></div><button class="btn2" id="cierra">Cerrar el mes y elegir quién decide la cena</button>'+(st.cerr.length?'<table style="margin-top:10px">'+st.cerr.map(x=>"<tr><td>"+esc(x[0])+'</td><td class="n">elige '+esc(x[2])+'</td><td class="a">+'+f(x[1])+"</td></tr>").join("")+"</table>":"")}};
+function pinta(){const sc=document.querySelector("#juego .scroll"),y=sc?sc.scrollTop:0,ab=[...document.querySelectorAll("#juego details")].map(d=>d.open);$("juego").innerHTML=P[V]();const s2=document.querySelector("#juego .scroll");if(s2)s2.scrollTop=y;document.querySelectorAll("#juego details").forEach((d,i)=>{if(ab.length)d.open=ab[i]});guarda()}
+$("vs").onchange=e=>{const i=e.target.dataset.nom;if(i!=null){st.n[i]=e.target.value.trim()||["Tú","Tu pareja"][i];pinta()}};
+const J=["piedra","papel","tijera"];
+$("juego").onclick=e=>{const b=e.target.closest("button,input[type=checkbox]");if(!b)return;const d=b.dataset;
+ if(d.h!=null){st.mitad=d.h==="1";pinta()}else if(d.k){if(st.h[d.k])delete st.h[d.k];else st.h[d.k]=1;pinta()}else if(d.v){const v=((st.h[d.v]||0)+1)%3;if(v)st.h[d.v]=v;else delete st.h[d.v];pinta()}
+ else if(d.g!=null){st.h[new Date().toLocaleDateString("es-ES",{day:"numeric",month:"short"})+"_"+Date.now()]=+d.g;pinta()}
+ else if(b.id==="azar"){let x,y;do{x=Math.random()*3|0;y=Math.random()*3|0}while(x===y);const g=(x-y+3)%3===1?0:1;$("res").textContent=st.n[0]+": "+J[x]+" · "+st.n[1]+": "+J[y]+". Gana "+st.n[g]+". Tocad su nombre para apuntarlo."}
+ else if(b.id==="des"){const k=Object.keys(st.h).pop();delete st.h[k];pinta()}
+ else if(d.c!=null){const v=num($("cua").value);if(!v)return;st.g.push([+d.c,$("que").value.trim()||"Capricho",v,$("pil").checked?1:0]);pinta()}else if(d.q!=null){st.g.splice(d.q,1);pinta()}
+ else if(b.id==="cierra"){const s=[0,0];st.g.forEach(g=>s[g[0]]+=g[2]*(g[3]?2:1));const so=Math.max(0,st.tope-s[0])+Math.max(0,st.tope-s[1]);if(!confirm("¿Cerrar "+MES[st.mes%12]+"? Van "+f(so)+" al bote y el marcador vuelve a cero."))return;st.cerr.push([MES[st.mes%12],so,s[0]===s[1]?"empate":st.n[s[0]<s[1]?0:1]]);st.g=[];st.mes++;pinta()}};
+$("juego").onchange=e=>{const i=e.target.id;if(i==="cuo"){st.cuota=num(e.target.value)||5;pinta()}else if(i==="top"){st.tope=num(e.target.value)||100;pinta()}else if(i==="gente"){const n=Math.min(12,Math.max(2,Math.round(num(e.target.value))||2));while(st.n.length<n)st.n.push("Amigo "+(st.n.length+1));st.n.length=n;pinta()}else if(i==="noms"){const l=e.target.value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,12);if(l.length>1)st.n=l;pinta()}};
+pinta();
+
+</script></body></html>
