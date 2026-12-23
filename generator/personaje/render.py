@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Reel con el personaje CSF. Documentación y catálogo de acciones: docs/personaje.md
+
+  python3 generator/personaje/render.py <spec.json> --sin-voz --frames 0,2.5,8   # fotogramas de prueba (voz estimada)
+  python3 generator/personaje/render.py <spec.json> --sin-voz                    # vídeo mudo de prueba
+  python3 generator/personaje/render.py <spec.json>                              # final: usa posts/<slug>/voz.wav (la deja reel.py)
+  opciones: --audio <archivo> (otra pista de voz) · --modelo base|small · --salida <carpeta de prueba>
+
+NO sintetiza ni modifica la voz: la voz oficial la genera generator/reel.py (bloqueada) y aquí solo se lee.
+"""
+import difflib, functools, http.server, json, math, os, pathlib, re, subprocess, sys, tempfile, threading, unicodedata
+import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+
+AQUI = pathlib.Path(__file__).resolve().parent; ROOT = AQUI.parent.parent
+FPS, SR = 30, 48000
+ACC = ['abocar_pot', 'sorpresa_pot', 'abrir_brazos', 'caminar', 'sacar_hoja', 'detalle_hoja', 'senalar_tarjeta', 'dedo_arriba',
+       'sacar_moneda', 'soltar_moneda', 'cartera', 'soltar_monedas', 'cara', 'celebrar', 'abrazar_pot', 'final_pot']
+# duración de la coreografía e instante clave (s desde el inicio de la acción)
+DUR_ACC = dict(zip(ACC, [1.2, .88, 1.28, 99, 1.66, 1.0, 1.62, 1.3, 1.08, .87, 1.35, 1.45, 1.05, 1.68, 1.67, 2.4]))
+CLAVE = {'sorpresa_pot': .18, 'sacar_hoja': .73, 'sacar_moneda': .52, 'soltar_moneda': .27, 'soltar_monedas': .28, 'celebrar': .08}
+TARJ = {'cifra', 'dias', 'regalo', 'calendario', 'lista', 'compara'}; EXPR = {'sorpresa', 'duda', 'complice', 'alegria', 'serio', 'preocupado', 'neutra'}
+
+
+def norm(w):
+    return re.sub(r"[^a-z0-9ñ]", "", "".join(c for c in unicodedata.normalize("NFD", w.lower()) if not unicodedata.combining(c) or c == "\u0303"))
+
+
+def silabas(w):
+    return max(1, len(re.findall(r"[aeiou]+", norm(w)))) if not re.search(r"\d", w) else max(2, 2 * len(re.sub(r"\D", "", w)))
+
+
+def reparte(ws, a, b):
+    s = [silabas(w) for w in ws]; t, o = a, []
+    for x in s:
+        d = (b - a) * x / sum(s); o.append((t, t + d)); t += d
+    return o
+
+
+def alinea(ws, ref):
+    """Da a cada palabra de ws un (inicio, fin) usando ref = [(inicio, fin, palabra)]: ancla las iguales y reparte por sílabas el resto."""
+    A, B = [norm(w) for w in ws], [norm(r[2]) for r in ref]; out = [None] * len(ws)
+    i = j = 0
+    for m in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
+        if m.a > i:
+            if m.b > j: a, b = ref[j][0], ref[m.b - 1][1]
+            else: a = ref[j - 1][1] if j else ref[0][0]; b = ref[m.b][0] if m.b < len(ref) else ref[-1][1]
+            if b - a < .05 * (m.a - i): b = a + .05 * (m.a - i)
+            out[i:m.a] = reparte(ws[i:m.a], a, b)
+        for k in range(m.size): out[m.a + k] = ref[m.b + k][:2]
+        i, j = m.a + m.size, m.b + m.size
+    return out
+
+
+def lee_audio(p):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32).copy()
+
+
+def transcribe(x, modelo):
+    from faster_whisper import WhisperModel
+    y = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32)
+    seg, _ = WhisperModel(modelo, device="cpu", compute_type="int8").transcribe(y, language="es", word_timestamps=True)
+    ws = [(w.start, w.end, w.word.strip()) for s in seg for w in s.words]
+    if not ws: sys.exit("No se ha oído ninguna palabra en la voz.")
+    return ws
+
+
+def tiempos(scenes, audio, modelo):
+    """(palabras de la voz, palabras del texto por escena, fin de la voz)"""
+    voz = [sc["voz"].split() for sc in scenes]
+    if audio is None:                      # estimación: 5,8 sílabas/s y 0,45 s entre escenas (como reel.py con "ritmo")
+        T, t = [], .2
+        for ws in voz:
+            d = sum(silabas(w) for w in ws) / 5.8; T += reparte(ws, t, t + d); t += d + .45
+    else: T = alinea([w for ws in voz for w in ws], transcribe(audio, modelo))
+    pal, txt, i = [], [], 0
+    for sc, ws in zip(scenes, voz):
+        p = [[round(a, 3), round(b, 3), w] for (a, b), w in zip(T[i:i + len(ws)], ws)]; i += len(ws); pal += p
+        tk = re.sub(r"\s+([€%$]\S*)", "\u00a0\\1", sc.get("texto", sc["voz"])).split(" "); txt.append([[round(a, 3), round(b, 3), w] for (a, b), w in zip(alinea(tk, p), tk)])
+    return pal, txt, pal[-1][1]
+
+
+def frases(txt):
+    out = []
+    for tk in txt:
+        cur = []
+        for k, (a, b, w) in enumerate(tk):
+            cur.append([a, w]); resto = len(tk) - k - 1
+            if re.search(r"[.!?…:]$", w) or (len(cur) >= 3 and re.search(r"[,;]$", w)) or (sum(len(x[1]) + 1 for x in cur) > 27 and resto > 1): out.append(cur); cur = []
+        if cur: out.append(cur)
+    return out
+
+
+def plan(spec, audio, modelo):
+    sc = spec["scenes"]; P = spec["personaje"]; pal, txt, fin = tiempos(sc, audio, modelo); planos, tarj, errores = [], [], []
+    ini = [0 if i == 0 else round(max(txt[i - 1][-1][1] + .02, tk[0][0] - .1), 3) for i, tk in enumerate(txt)]
+
+    def cuando(i, v):                      # número = segundos desde el inicio de la escena; texto = palabra ("euros" o "euros#2")
+        if v is None: return None
+        if isinstance(v, (int, float)): return round(ini[i] + v, 3)
+        w, _, n = v.partition("#"); c = [t for t in txt[i] if norm(t[2].split("\u00a0")[0]) == norm(w)]
+        if len(c) < int(n or 1): errores.append(f"escena {i + 1}: la palabra «{v}» no está en el texto"); return ini[i]
+        return c[int(n or 1) - 1][0]
+    for i, s in enumerate(sc):
+        for k, p in enumerate(s.get("planos") or []):
+            if p.get("accion") not in ACC: errores.append(f"escena {i + 1}: acción desconocida «{p.get('accion')}»"); continue
+            if p.get("expresion") and p["expresion"] not in EXPR: errores.append(f"escena {i + 1}: expresión desconocida «{p['expresion']}»")
+            q = {"accion": p["accion"], "t": ini[i] if k == 0 and p.get("en") is None else cuando(i, p.get("en", 0))}
+            if p.get("evento") is not None: q["evento"] = cuando(i, p["evento"])
+            for a, b in (("etiqueta", "etiqueta"), ("z", "z"), ("x", "x"), ("rotulo", "rotulo"), ("pila", "pila"), ("expresion", "expr")):
+                if p.get(a) is not None: q[b] = p[a]
+            if p.get("expresion_en") is not None: q["exprEn"] = cuando(i, p["expresion_en"]) - q["t"]
+            planos.append(q)
+        for c in ([s["tarjeta"]] if isinstance(s.get("tarjeta"), dict) else s.get("tarjeta") or []):
+            if c.get("tipo") not in TARJ: errores.append(f"escena {i + 1}: tarjeta desconocida «{c.get('tipo')}»"); continue
+            d = {k: v for k, v in c.items() if k not in ("desde", "en", "sub_en", "palabra_en", "b_en", "resaltar", "lineas")}
+            d["t"] = ini[i] if c.get("desde") is None else cuando(i, c["desde"])
+            for a, b in (("en", "en"), ("sub_en", "subEn"), ("palabra_en", "palabraEn"), ("b_en", "bEn")):
+                if c.get(a) is not None: d[b] = cuando(i, c[a])
+            if c.get("resaltar"): d["resaltar"] = [[x, cuando(i, y)] for x, y in c["resaltar"]]
+            if c.get("lineas"): d["lineas"] = [[l[0], l[1] if len(l) > 1 else "", cuando(i, l[2])] if len(l) > 2 else [l[0], l[1] if len(l) > 1 else ""] for l in c["lineas"]]
+            tarj.append(d)
+    if not planos: errores.append("el spec no tiene «planos»")
+    if not tarj or tarj[0]["t"] > 0: errores.append("la escena 1 necesita una «tarjeta» desde el segundo 0 (portada)")
+    if errores: sys.exit("Spec del personaje incorrecto:\n - " + "\n - ".join(errores))
+    planos.sort(key=lambda p: p["t"]); planos[0]["t"] = 0
+    if P.get("bucle", True) and not (planos[0]["accion"] == "abocar_pot" and planos[-1]["accion"] == "final_pot"):
+        print("AVISO: para un bucle sin corte el Reel debe empezar con «abocar_pot» y acabar con «final_pot»")
+    bucle = P.get("bucle", True) and planos[0]["accion"] == "abocar_pot" and planos[-1]["accion"] == "final_pot"
+    dur = math.ceil((fin + (2.4 if bucle else 1.1)) * FPS) / FPS
+    for a, b in zip(planos, planos[1:] + [{"t": dur}]):
+        d = b["t"] - a["t"]
+        if d < .5: print(f"AVISO: plano «{a['accion']}» muy corto ({d:.2f} s)")
+        elif a["accion"] != "caminar" and d > DUR_ACC[a["accion"]] + 1.6 and a["accion"] != "final_pot": print(f"AVISO: plano «{a['accion']}» de {d:.1f} s: la acción dura {DUR_ACC[a['accion']]} s y después solo habla; mejor partirlo")
+        if a["accion"] == "caminar" and d > 3.6: print(f"AVISO: {d:.1f} s caminando es mucho")
+    n = int(fin * 60) + 12
+    if audio is None: env = [.7 if any(a <= i / 60 < b for a, b, _ in pal) else 0 for i in range(n)]
+    else:
+        f = np.fft.rfft(audio); fr = np.fft.rfftfreq(len(audio), 1 / SR); f[(fr < 180) | (fr > 3200)] = 0; x = np.fft.irfft(f, len(audio)); h = SR // 60
+        e = np.array([np.sqrt((x[max(0, i * h - h):i * h + h] ** 2).mean() + 1e-12) if i * h < len(x) else 0 for i in range(n)])
+        e = np.convolve(e, np.hanning(5) / np.hanning(5).sum(), "same"); env = [round(float(v), 2) for v in np.clip(e / np.percentile(e, 88), 0, 1.15) ** .75]
+    # parpadeo: cada 2-3,6 s, mejor en un cambio de plano
+    r = np.random.default_rng(len(pal)); parp, t = [], .75
+    while t < dur - 1.8:
+        c = [p["t"] + .3 for p in planos if abs(p["t"] + .3 - t) < .5]; parp.append(round(c[0] if c else t, 2)); t = parp[-1] + r.uniform(2, 3.6)
+    return {"dur": dur, "finvoz": round(fin, 3), "palabras": pal, "subs": frases(txt), "env": env, "planos": planos, "tarjetas": sorted(tarj, key=lambda c: c["t"]), "parpadeos": parp,
+            "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True)}
+
+
+# ------------------------------------------------------------------ dibujo
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+
+def abre(pl, p):
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory=str(AQUI))); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    exe = "/opt/pw-browsers/chromium"; b = p.chromium.launch(**({"executable_path": exe} if os.path.isfile(exe) else {})); pg = b.new_page(viewport={"width": 1080, "height": 1920}); err = []
+    pg.on("pageerror", lambda e: err.append(str(e))); pg.add_init_script("window.PLAN=" + json.dumps(pl)); pg.goto(f"http://127.0.0.1:{srv.server_port}/escena.html")
+    try: pg.wait_for_function("window.ok", timeout=30000)
+    except Exception: sys.exit("La escena no carga: " + "; ".join(err))
+    if err: sys.exit("Error en la escena: " + "; ".join(err))
+    return b, pg
+
+
+def cuadro(pg, t):
+    import base64
+    return base64.b64decode(pg.evaluate("t=>{draw(t);return document.getElementById('c').toDataURL('image/jpeg',.95).split(',')[1]}", t))
+
+
+def tramo(a):
+    pl, i, z, out = a
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b, pg = abre(pl, p); ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                                                    "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
+        for f in range(i, z): ff.stdin.write(cuadro(pg, f / FPS))
+        ff.stdin.close(); b.close()
+        if ff.wait(): raise RuntimeError("ffmpeg")
+    return out
+
+
+FISICA = """()=>{drawHead=()=>{};const O=drawArm;let rec;const N=Math.round(DUR*30),bad=[],salt=[];let prev,pp;drawArm=(c,S,j,e,q)=>{rec[q.shade]=[j,e];return O(c,S,j,e,q)};
+for(let f=0;f<=N;f++){const t=f/30;rec={};ARMLOG=[];draw(t);const cut=PLS.some(p=>t-p.a>=-.001&&t-p.a<.07);
+ if(LAY){const{jc,jr}=LAY,ins=(x,y,m)=>{const X=SX+x*SS-jc.x,Y=SY+y*SS-jc.y,u=X*Math.cos(jr)+Y*Math.sin(jr),v=-X*Math.sin(jr)+Y*Math.cos(jr);return Math.abs(u)<JW/2+8+m&&v<JH/2+m&&v>-JH/2-10-m},L=ARMLOG.find(a=>a.k<0);if(L&&L.pts.some(q=>q[2]<=.345&&ins(q[0],q[1],q[3]*SS-4)))bad.push(t.toFixed(2))}
+ if(prev&&pp&&!cut&&!(PLS[PI].si===13))for(const k of[-1,1])for(const n of[0,1])if(rec[k]&&prev[k]&&pp[k]){const a=rec[k][n],b=prev[k][n],d=pp[k][n],q=Math.hypot(a.x-2*b.x+d.x,a.y-2*b.y+d.y);if(q>150)salt.push(t.toFixed(2)+(n?' mano ':' codo ')+(k<0?'izq':'der'))}
+ pp=cut?null:prev;prev=rec}return{bad,salt,n:N}}"""
+
+
+def revisa(pl):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b, pg = abre(pl, p); r = pg.evaluate(FISICA); b.close()
+    print(f"Física: {r['n']} fotogramas · brazo que atraviesa el bote: {len(r['bad'])} {r['bad'][:6]} · saltos de brazo: {len(r['salt'])} {r['salt'][:6]}")
+    return not r["bad"] and not r["salt"]
+
+
+# ------------------------------------------------------------------ sonido
+def sonido(pl, voz, spec, out):
+    N = int(pl["dur"] * SR); D = pl["dur"]; mix = np.zeros((N, 2)); S = {}
+    def carga(n):
+        if n not in S:
+            r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / f"generator/sfx/{n}.wav"), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True); x = np.frombuffer(r.stdout, np.float32).reshape(-1, 2).copy(); S[n] = x / max(1e-9, np.abs(x).max())
+        return S[n]
+    cues = []
+    def pon(n, t, g, rate=1., mx=None):
+        x = carga(n) if isinstance(n, str) else n
+        if rate != 1: i = np.arange(0, len(x) - 1, rate); x = np.stack([np.interp(i, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
+        if mx: x = x[:int(mx * SR)].copy(); q = min(len(x), int(.05 * SR)); x[-q:] *= np.linspace(1, 0, q)[:, None]
+        if pl["bucle"]: t %= D
+        a = int(t * SR); i = a + np.arange(len(x))
+        if pl["bucle"]: i %= N
+        else: x = x[i < N]; i = i[i < N]
+        np.add.at(mix, i, x * g); cues.append({"t": round(t, 3), "s": n if isinstance(n, str) else "golpe", "v": g})
+    def golpe(g, lo, seed, d=.11):
+        r = np.random.default_rng(seed); n = int(d * SR); t = np.arange(n) / SR; y = np.sin(2 * np.pi * (lo * t + 18 * np.exp(-t * 60) / 60)) * np.exp(-t * 38) + np.convolve(r.normal(size=n), np.ones(9) / 9, "same") * np.exp(-t * 55) * .55
+        y *= np.minimum(1, t / .002); return np.stack([y, y], 1) * g
+    r = np.random.default_rng(4); fines = [p["t"] for p in pl["planos"][1:]] + [D]
+    for p, z in zip(pl["planos"], fines):
+        a, n = p["t"], p["accion"]; ev = p.get("evento", a + CLAVE.get(n, 0))
+        if n == "abocar_pot" and a == 0:
+            for i in range(0, 48, 2):
+                t = -.78 + i * .056 + .42
+                if t >= 0 or pl["bucle"]: pon("coin", t, .10 + .05 * r.random(), r.uniform(.9, 1.5), .35)
+        elif n == "caminar":
+            for k in range(0, 14):
+                t = a - .45 + 1.1 * (.5 * k - .02)
+                if a + .03 < t < z - .03: pon(golpe(.3, 78 if k % 2 else 86, k), t, 1)
+        elif n == "sacar_hoja": pon("paper", a + .2, .35)
+        elif n == "detalle_hoja": pon("swipe", a, .12)
+        elif n == "sacar_moneda": pon("coin", ev - .08, .16, 1.25, .4)
+        elif n == "soltar_moneda": pon("coin", ev + .24, .42)
+        elif n == "cartera": pon("coin", min(z - .1, a + .9), .16, 1.2, .4)
+        elif n == "soltar_monedas":
+            for i in range(0, 16, 2):
+                if ev + i * .07 + .24 < z + .2: pon("coin", ev + i * .07 + .24, .22, r.uniform(.9, 1.35), .4)
+        elif n == "celebrar": pon("swoosh", ev - .03, .25); pon("cash", ev, .18); pon(golpe(.5, 62, 9, .18), ev + .56, 1)
+        elif n == "abrazar_pot": pon("coin", a, .14, .8, .4)
+    if pl["guino"]: pon("ding", pl["guino"] + .05, .14)
+    for e in spec["personaje"].get("sfx", []): pon(e["s"], e["t"], e.get("v", .3))
+    with tempfile.TemporaryDirectory() as td:
+        td = pathlib.Path(td); (td / "s.raw").write_bytes(mix.astype(np.float32).tobytes()); subprocess.run([sys.executable, str(ROOT / "generator/music.py"), str(D), str(td / "m.wav"), "--seed", str(spec.get("music_seed", 1))], check=True, stdout=subprocess.DEVNULL)
+        inp = ["-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", str(td / "s.raw"), "-i", str(td / "m.wav")]; ch = "[0:a]volume=1[s];[1:a]volume=0.2[m];"; mx = "[s][m]"
+        if voz is not None:
+            v = voz / max(1e-9, np.abs(voz).max()) * .9; (td / "v.raw").write_bytes(v.astype(np.float32).tobytes()); inp += ["-f", "f32le", "-ac", "1", "-ar", str(SR), "-i", str(td / "v.raw")]; ch += "[2:a]aformat=channel_layouts=stereo[v];"; mx += "[v]"
+        ch += f"{mx}amix=inputs={mx.count('[')}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", ch, "-map", "[a]", "-t", str(D), "-ar", str(SR), str(out)], check=True)
+    return cues
+
+
+def main():
+    a = sys.argv[1:]; op = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+    spec = json.loads(pathlib.Path(a[0]).read_text(encoding="utf-8")); slug = spec["slug"]; post = ROOT / "posts" / slug
+    sal = pathlib.Path(op("--salida")) if op("--salida") else (post if "--sin-voz" not in a else ROOT / "generator" / ".personaje"); sal.mkdir(parents=True, exist_ok=True)
+    f = op("--audio") or (None if "--sin-voz" in a else post / "voz.wav")
+    if f is not None and not pathlib.Path(f).exists(): sys.exit(f"No encuentro la voz {f}: ejecuta antes generator/reel.py con CSF_VOZ_LIMPIA=1 (o usa --sin-voz)")
+    voz = lee_audio(f) if f is not None else None; pl = plan(spec, voz, op("--modelo", "small"))
+    print(f"Plan: {pl['dur']:.1f} s, {len(pl['planos'])} planos, bucle {'sí' if pl['bucle'] else 'no'}"); [print(f"  {p['t']:6.2f}  {p['accion']}" + (f" (clave {p['evento']:.2f})" if 'evento' in p else "")) for p in pl["planos"]]
+    (sal / "plan.json").write_text(json.dumps(pl, ensure_ascii=False)) if sal != post else None
+    from playwright.sync_api import sync_playwright
+    if "--frames" in a:
+        with sync_playwright() as p:
+            b, pg = abre(pl, p)
+            for t in op("--frames").split(","): (sal / f"f_{t}.jpg").write_bytes(cuadro(pg, float(t)))
+            b.close()
+        print(f"Fotogramas en {sal}"); return
+    ok = revisa(pl); n = round(pl["dur"] * FPS); W = min(4, os.cpu_count() or 2); td = pathlib.Path(tempfile.mkdtemp())
+    with ProcessPoolExecutor(W) as ex: partes = list(ex.map(tramo, [(pl, i * n // W, (i + 1) * n // W, td / f"p{i}.mp4") for i in range(W)]))
+    (td / "l.txt").write_text("".join(f"file '{p}'\n" for p in partes)); cues = sonido(pl, voz, spec, td / "a.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(td / "l.txt"), "-i", str(td / "a.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", str(pl["dur"]), "-movflags", "+faststart", str(sal / "reel.mp4")], check=True)
+    (sal / "sfx_cues.json").write_text(json.dumps(cues, ensure_ascii=False, indent=1))
+    with sync_playwright() as p: b, pg = abre(pl, p); (sal / "cover.jpg").write_bytes(cuadro(pg, min(2.5, pl["dur"] / 2))); b.close()
+    print(f"OK {sal / 'reel.mp4'} ({pl['dur']:.1f} s)" + ("" if ok else " · REVISA los avisos de física")); sys.exit(0 if ok else 3)
+
+
+if __name__ == "__main__": main()

@@ -91,6 +91,22 @@ jobs:
           CSF_VOZ_LIMPIA: "1"
         run: python generator/reel.py "generator/specs/$SLUG.json"
 
+      # Reels con el personaje (docs/personaje.md): reel.py genera la voz oficial tal cual y aquí se dibuja el vídeo encima
+      - name: Dibujar el personaje (solo si el spec tiene "personaje")
+        env:
+          HF_HOME: /home/runner/.cache/pron
+        run: |
+          if python -c "import json,sys;sys.exit(0 if json.load(open('generator/specs/$SLUG.json')).get('personaje') else 1)"; then
+            # entorno aparte para no tocar las versiones de la voz (requirements-reel.txt)
+            python -m venv /tmp/pers
+            /tmp/pers/bin/pip install -q "faster-whisper==1.*" numpy "playwright==1.63.0"
+            set +e
+            /tmp/pers/bin/python generator/personaje/render.py "generator/specs/$SLUG.json" 2>&1 | tee "posts/$SLUG/personaje.txt"
+            r=${PIPESTATUS[0]}; set -e
+            # 0 = bien; 3 = hecho, pero con avisos de física que hay que mirar
+            [ "$r" = 0 ] || [ "$r" = 3 ]
+          fi
+
       - name: Caché de los modelos de pronunciación
         uses: actions/cache@v4
         with:
@@ -147,7 +163,7 @@ jobs:
           git config user.name "csf-render-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "posts/$SLUG/reel.mp4" "posts/$SLUG/cover.jpg"
-          for f in "posts/$SLUG/assets" "posts/$SLUG/sfx_cues.json" "posts/$SLUG/escucha.txt" "posts/$SLUG/pronuncia.txt" "posts/$SLUG/huecos.txt"; do [ -e "$f" ] && git add "$f"; done
+          for f in "posts/$SLUG/assets" "posts/$SLUG/sfx_cues.json" "posts/$SLUG/escucha.txt" "posts/$SLUG/pronuncia.txt" "posts/$SLUG/huecos.txt" "posts/$SLUG/personaje.txt"; do [ -e "$f" ] && git add "$f"; done
           git commit -m "Reel $SLUG renderizado en GitHub Actions"
           # Render llançat des d'una branca (sessions de revisió del Studio): el resultat torna a la mateixa branca,
           # no a main. Pol aprova el vídeo abans que es publiqui i la branca es fusiona a part.

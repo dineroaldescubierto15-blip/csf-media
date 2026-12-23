@@ -1,0 +1,15 @@
+{"slug":"prova-personatge_laborables","voice":"csf","music_seed":7,"personaje":{"bucle":true,"rotulo":"OFICINA"},
+"scenes":[
+{"voz":"Son cuatro mil setenta y siete. Solo de lunes a viernes.","texto":"Son 4.077. Solo de lunes a viernes.","html":"<div></div>",
+ "tarjeta":{"tipo":"cifra","titulo":"RETO DE AHORRO 2027","cifra":"4.077 €","sub":"Solo de lunes a viernes","sub_en":"solo"},
+ "planos":[{"accion":"abocar_pot"},{"accion":"sorpresa_pot","en":1.2},{"accion":"abrir_brazos","en":"solo"}]},
+{"voz":"Es el reto de lunes a viernes. Al final, la plantilla gratis para hacerlo.","texto":"Es el reto de lunes a viernes. Al final, la plantilla gratis para hacerlo.","html":"<div></div>",
+ "tarjeta":[{"tipo":"dias","titulo":"RETO DE LUNES A VIERNES","en":"lunes"},{"tipo":"regalo","palabra":"LUNES","desde":"Al","en":"plantilla","palabra_en":"gratis"}],
+ "planos":[{"accion":"caminar"},{"accion":"sacar_hoja","en":"Al"},{"accion":"detalle_hoja","en":"para"}]},
+{"voz":"La regla de lunes a viernes, el número del día. El lunes cuatro, cuatro euros. El viernes veintinueve, guardas veintinueve euros.","texto":"La regla: de lunes a viernes, el número del día. El lunes 4, 4 euros. El viernes 29, guardas 29 euros.","html":"<div></div>",
+ "tarjeta":{"tipo":"calendario","anio":2027,"mes":1,"marcar":"laborables","en":"de","resaltar":[[4,"lunes#2"],[29,"viernes#2"]]},
+ "planos":[{"accion":"senalar_tarjeta"},{"accion":"dedo_arriba","en":"el"},{"accion":"sacar_moneda","en":"El#2"},{"accion":"soltar_moneda","en":"4#2","evento":"euros","etiqueta":"+4 €"},{"accion":"cartera","en":"El#3"},{"accion":"soltar_monedas","en":"guardas","evento":"29#2","etiqueta":"+29 €"}]},
+{"voz":"Enero suma trescientos treinta y uno. Todo el año, cuatro mil setenta y siete.","texto":"Enero suma 331. Todo el año: 4.077.","html":"<div></div>",
+ "tarjeta":[{"tipo":"cifra","titulo":"ENERO","cifra":"331 €","en":"331"},{"tipo":"cifra","titulo":"TODO EL AÑO 2027","cifra":"4.077 €","desde":"4.077"}],
+ "planos":[{"accion":"cara","expresion":"sorpresa","expresion_en":"suma"},{"accion":"celebrar","en":"331","evento":"331"},{"accion":"abrazar_pot","en":"Todo"},{"accion":"final_pot","en":"4.077"}]}
+]}
