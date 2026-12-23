@@ -47,6 +47,9 @@ Cada serie lleva:
 - número de episodio en la portada ("ERRORES CON EL DINERO · N.º 3");
 - la misma estructura en todos los episodios;
 - regalo solo si vale la pena (`docs/regalos.md`);
+- **series nuevas de la pestaña «Recerca» del Studio (23-12-2026, Pol): SIEMPRE con regalo**, porque sube la retención: se diseñan
+  con él (calculadora o plantilla que guarda el progreso, `panel/recerca.json` → campo `r`), se promete en la escena 2 y se paga
+  en el cierre con su palabra (`k`) en `respuestas/claves.json`. Sin regalo listo y probado, el episodio no se envía;
 - palabra propia por episodio en `respuestas/claves.json`.
 
 Lleva un registro de episodios al final de este archivo.
