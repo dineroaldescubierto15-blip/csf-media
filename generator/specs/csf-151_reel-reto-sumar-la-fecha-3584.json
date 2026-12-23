@@ -1,0 +1,217 @@
+{
+ "slug": "csf-151_reel-reto-sumar-la-fecha-3584",
+ "voice": "csf",
+ "music_seed": 151,
+ "personaje": {
+  "bucle": false,
+  "bote": "2027",
+  "analisis": {
+   "idea": "Sumar las cifras de la fecha: 3.584 € en 2027, 9,82 € de media al día.",
+   "entornos": "Oficina (la fecha en el portátil), cocina (el bote) y calle.",
+   "nuevo": "Tarjeta del calendario con la regla dibujada en los 31 días (suma)."
+  },
+  "entorno": "cocina"
+ },
+ "plan": {
+  "formato": "Reto de ahorro (variación del N.º 9, csf-94)",
+  "idea": "Sumar las cifras de la fecha: 3.584 € en 2027, 9,82 € de media al día.",
+  "variable_que_cambia": "regla: objeto igual de cotidiano (la fecha), cantidades de 2 a 20 € al día",
+  "gancho": "3.584 euros. Solo sumando la fecha.",
+  "palabra_reto": "SUMA",
+  "fuentes": [
+   "Cálculo propio con Python: suma de las cifras de día y mes de los 365 días"
+  ],
+  "visual": "personaje CSF + tarjeta de calendario",
+  "estructura": "7 escenas de csf-94: cifra, promesa, regla, un mes, el año, versión fácil, palabra",
+  "ritmo": "como csf-94: primera imagen quieta ~4 s, un plano cada 2-4 s, voz sin pausas",
+  "experimentos": [
+   "E12-variaciones-csf-94"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son tres mil quinientos ochenta y cuatro. Solo sumando la fecha.",
+   "texto": "Son 3.584. Solo sumando la fecha.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "la fecha en el móvil",
+     "evento": "fecha",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "15 / 1",
+      "cifra": "7 €"
+     },
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 24",
+    "cifra": "3.584 €",
+    "modo": "suma",
+    "sub": "en 2027, solo sumando la fecha"
+   }
+  },
+  {
+   "voz": "Es el reto de sumar la fecha. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto de sumar la fecha. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "un día cualquiera",
+     "calle": "parque",
+     "destino": "edificio",
+     "rotulo": "OFICINA"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "la promesa",
+     "en": "Al"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SUMA",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: sumas las cifras del día y del mes. El quince de enero: uno, más cinco, más uno. Siete euros.",
+   "texto": "La regla: sumas las cifras del día y del mes. El 15 de enero: 1, más 5, más 1. 7 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la regla"
+    },
+    {
+     "accion": "pensar",
+     "por": "hace la suma",
+     "en": "15",
+     "evento": "7"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "siete euros al bote",
+     "en": "7",
+     "evento": "euros",
+     "etiqueta": "+7 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "meta",
+    "titulo": "15 DE ENERO · 15/1",
+    "total": "1 + 5",
+    "totalTxt": "día 15",
+    "op": "+",
+    "dias": "1 (enero)",
+    "dia": "7 €",
+    "sub": "es lo que guardas",
+    "en": "más#2",
+    "b_en": "7"
+   }
+  },
+  {
+   "voz": "Enero suma doscientos tres. Y el día más caro del año, veinte euros.",
+   "texto": "Enero suma 203. Y el día más caro del año, 20 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "poco a poco",
+     "expresion": "alegria"
+    },
+    {
+     "accion": "negar",
+     "por": "ni el más caro asusta",
+     "en": "caro"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN 2027",
+    "a": [
+     "Todo enero",
+     "203 €"
+    ],
+    "b": [
+     "29 de septiembre",
+     "20 €"
+    ],
+    "en": "203",
+    "b_en": "caro"
+   }
+  },
+  {
+   "voz": "Doce meses de dos mil veintisiete: tres mil quinientos ochenta y cuatro.",
+   "texto": "12 meses de 2027: 3.584.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote del año"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "3.584"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "12 MESES DE 2027",
+    "cifra": "3.584 €",
+    "en": "2027",
+    "sub": "menos de 10 € al día de media"
+   }
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son mil setecientos noventa y dos.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son 1.792.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "¿mucho? (gesto)"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "la mitad",
+     "en": "mitad"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "1.792 €",
+    "en": "mitad",
+    "sub": "el 15 de enero, 3,50 €"
+   }
+  },
+  {
+   "voz": "Comenta suma y te llega la plantilla gratis.",
+   "texto": "Comenta «SUMA» y te llega la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo"
+    },
+    {
+     "accion": "saludar",
+     "por": "hasta mañana",
+     "en": "te"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SUMA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

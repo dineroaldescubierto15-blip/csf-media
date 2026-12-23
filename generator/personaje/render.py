@@ -143,7 +143,7 @@ def plan(spec, audio, modelo):
             if p.get("expresion") and p["expresion"] not in EXPR: errores.append(f"escena {i + 1}: expresión desconocida «{p['expresion']}»")
             q = {"accion": p["accion"], "t": ini[i] if k == 0 and p.get("en") is None else cuando(i, p.get("en", 0))}
             if p.get("evento") is not None: q["evento"] = cuando(i, p["evento"])
-            for a, b in (("etiqueta", "etiqueta"), ("z", "z"), ("x", "x"), ("rotulo", "rotulo"), ("pila", "pila"), ("expresion", "expr"), ("objeto", "objeto"), ("letrero", "letrero"), ("a", "va"), ("b", "vb"), ("cifra", "cifra")):
+            for a, b in (("etiqueta", "etiqueta"), ("z", "z"), ("x", "x"), ("rotulo", "rotulo"), ("pila", "pila"), ("expresion", "expr"), ("objeto", "objeto"), ("letrero", "letrero"), ("a", "va"), ("b", "vb"), ("cifra", "cifra"), ("jugada", "jugada")):
                 if p.get(a) is not None: q[b] = p[a]
             if p.get("expresion_en") is not None: q["exprEn"] = cuando(i, p["expresion_en"]) - q["t"]
             for a in CATALOGO:
@@ -185,7 +185,7 @@ def plan(spec, audio, modelo):
     while t < dur - 1.8:
         c = [p["t"] + .3 for p in planos if abs(p["t"] + .3 - t) < .5]; parp.append(round(c[0] if c else t, 2)); t = parp[-1] + r.uniform(2, 3.6)
     return {"dur": dur, "finvoz": round(fin, 3), "palabras": pal, "subs": frases(txt), "env": env, "planos": planos, "tarjetas": sorted(tarj, key=lambda c: c["t"]), "parpadeos": parp,
-            "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "entorno": P.get("entorno", "habitacion"), "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True)}
+            "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "entorno": P.get("entorno", "habitacion"), "bote": P.get("bote"), "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True)}
 
 
 # ------------------------------------------------------------------ dibujo

@@ -1,0 +1,366 @@
+{
+ "slug": "csf-147_reel-pareja-duelo-caprichos-enero",
+ "voice": "csf",
+ "music_seed": 147,
+ "personaje": {
+  "bucle": false,
+  "entorno": "habitacion",
+  "bote": "DUELO",
+  "calle": "comercial",
+  "destino": "tienda",
+  "rotulo": "REBAJAS",
+  "lleva": "nada",
+  "analisis": {
+   "idea": "Duelo de enero: 100 € de caprichos por persona. Quien gaste menos elige la cena y todo lo que sobra va al bote: 103 € en el ejemplo.",
+   "entornos": "Habitación (el reto), rebajas en la calle, cafetería (los caprichos) y restaurante (el premio).",
+   "nuevo": "Marcador con los gastos de los dos."
+  }
+ },
+ "plan": {
+  "formato": "Reto en pareja (o con amigos) · ep. 5",
+  "idea": "Quién gasta menos en caprichos en enero",
+  "ganchos": [
+   "100 euros cada uno. Quien gaste menos, elige la cena. (5,5,5)",
+   "Tu pareja gasta más que tú en caprichos. Demuéstralo. (5,3,5)",
+   "El duelo de enero. (4,3,4)"
+  ],
+  "gancho": "100 euros cada uno. Quien gaste menos en enero, elige la cena.",
+  "bucle": "¿Quién gana? se abre en la 1 y se resuelve en la 6",
+  "fuentes": [
+   "Cálculo propio sobre un ejemplo: 100−35 + 100−62 = 103 €; ×12 = 1.236 €"
+  ],
+  "palabra_reto": "DUELO",
+  "visual": "personaje CSF",
+  "experimentos": [
+   "E11-duracion-40-60"
+  ],
+  "mejoras_auditoria": [
+   "motivo para volver: se anuncia el próximo episodio",
+   "pregunta que pide conversación, no solo la palabra",
+   "una persona reconocible",
+   "40-60 s porque el tema se explica",
+   "regalo elaborado"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Cien euros cada uno. Y quien gaste menos en enero, elige la cena.",
+   "texto": "100 euros cada uno. Y quien gaste menos en enero, elige la cena.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "empate a 100",
+     "evento": "uno",
+     "a": [
+      "Tú",
+      "100 €"
+     ],
+     "b": [
+      "Tu pareja",
+      "100 €"
+     ]
+    },
+    {
+     "accion": "cara",
+     "por": "reta con la mirada",
+     "en": "menos",
+     "expresion": "complice"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "elige"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "EL DUELO DE ENERO · EP. 5",
+    "nombres": [
+     "Tú",
+     "Tu pareja"
+    ],
+    "lineas": [
+     [
+      "100 €",
+      "100 €"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Es el duelo de los caprichos. Dura un mes, y al final te llevas el marcador gratis para jugarlo.",
+   "texto": "Es el duelo de los caprichos. Dura un mes, y al final te llevas el marcador gratis para jugarlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "presenta el duelo"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "Dura"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "el marcador",
+     "en": "final",
+     "evento": "marcador",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "DUELO",
+      "cifra": "100 - 100"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "MARCADOR GRATIS",
+    "palabra": "DUELO",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "Las reglas. Uno: solo cuentan los caprichos. El café fuera, las rebajas, la comida a domicilio. La luz y la compra, no.",
+   "texto": "Las reglas. 1: solo cuentan los caprichos. El café fuera, las rebajas, la comida a domicilio. La luz y la compra, no.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "regla uno"
+    },
+    {
+     "accion": "cara",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "solo",
+     "expresion": "duda"
+    },
+    {
+     "accion": "pagar",
+     "por": "el café fuera",
+     "en": "café",
+     "evento": "fuera",
+     "entorno": "cafeteria",
+     "cifra": "2,20 €"
+    },
+    {
+     "accion": "caminar",
+     "por": "las rebajas",
+     "en": "rebajas",
+     "lleva": "bolsa"
+    },
+    {
+     "accion": "negar",
+     "por": "esto no cuenta",
+     "en": "luz"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "QUÉ CUENTA",
+    "lineas": [
+     [
+      "Café, rebajas, domicilio",
+      "SÍ",
+      "café"
+     ],
+     [
+      "Luz, compra, alquiler",
+      "NO",
+      "luz"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Dos: cada capricho se apunta al momento. Si no lo apuntas y te pillan, cuenta doble.",
+   "texto": "2: cada capricho se apunta al momento. Si no lo apuntas y te pillan, cuenta doble.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "lo apunta en el móvil",
+     "evento": "apunta",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "CAPRICHO",
+      "cifra": "-4,50 €"
+     }
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "Si"
+    },
+    {
+     "accion": "cara",
+     "por": "te han pillado",
+     "en": "pillan",
+     "expresion": "sorpresa",
+     "expresion_en": "doble"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI TE PILLAN",
+    "cifra": "CUENTA DOBLE",
+    "desde": "Si"
+   }
+  },
+  {
+   "voz": "Y tres, la mejor: lo que no gastéis no vuelve al bolsillo. Va al bote de los dos.",
+   "texto": "Y 3, la mejor: lo que no gastéis no vuelve al bolsillo. Va al bote de los 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cartera",
+     "por": "saca lo que sobra",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "cae en el bote",
+     "en": "vuelve",
+     "evento": "bote",
+     "entorno": "cocina",
+     "etiqueta": "+103 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LO QUE SOBRA",
+    "cifra": "AL BOTE",
+    "en": "Va",
+    "sub": "de los dos"
+   }
+  },
+  {
+   "voz": "Un ejemplo. Tú gastas treinta y cinco. Tu pareja, sesenta y dos. Eliges la cena tú, y en el bote hay ciento tres.",
+   "texto": "Un ejemplo. Tú gastas 35. Tu pareja, 62. Eliges la cena tú, y en el bote hay 103.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "el recuento",
+     "evento": "35",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "cara",
+     "por": "sorpresa",
+     "en": "62",
+     "entorno": "oficina",
+     "expresion": "sorpresa"
+    },
+    {
+     "accion": "celebrar",
+     "por": "has ganado",
+     "en": "Eliges",
+     "evento": "cena",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "y además, 103 euros",
+     "en": "bote",
+     "entorno": "restaurante"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "31 DE ENERO (EJEMPLO)",
+    "nombres": [
+     "Tú",
+     "Tu pareja"
+    ],
+    "lineas": [
+     [
+      "¿?",
+      "¿?"
+     ],
+     [
+      "35 €",
+      "¿?",
+      "35"
+     ],
+     [
+      "35 €",
+      "62 €",
+      "62"
+     ]
+    ],
+    "gana": 0,
+    "suma": "103 €",
+    "sumaTxt": "al bote",
+    "b_en": "bote"
+   }
+  },
+  {
+   "voz": "Repítelo doce meses a ese ritmo, y son mil doscientos treinta y seis. Solo de caprichos que no echaste de menos.",
+   "texto": "Repítelo 12 meses a ese ritmo, y son 1.236. Solo de caprichos que no echaste de menos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "y ahora multiplica"
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote lleno",
+     "en": "ritmo"
+    },
+    {
+     "accion": "encogerse",
+     "por": "ni los echaste de menos",
+     "en": "Solo"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "echaste"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "12 DUELOS A ESE RITMO",
+    "cifra": "1.236 €",
+    "en": "ritmo",
+    "sub": "103 € × 12"
+   }
+  },
+  {
+   "voz": "Comenta duelo y te llega el marcador. Y ahora, sé sincero: ¿quién de los dos va a perder? Etiquétalo.",
+   "texto": "Comenta «DUELO» y te llega el marcador. Y ahora, sé sincero: ¿quién de los 2 va a perder? Etiquétalo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "marcador"
+    },
+    {
+     "accion": "cara",
+     "por": "mirada cómplice",
+     "en": "sincero",
+     "expresion": "complice"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "te señala",
+     "en": "perder"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "MARCADOR GRATIS",
+    "palabra": "DUELO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

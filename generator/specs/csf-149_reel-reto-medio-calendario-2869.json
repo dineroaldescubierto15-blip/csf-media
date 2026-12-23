@@ -1,0 +1,207 @@
+{
+ "slug": "csf-149_reel-reto-medio-calendario-2869",
+ "voice": "csf",
+ "music_seed": 149,
+ "personaje": {
+  "bucle": false,
+  "bote": "2027",
+  "analisis": {
+   "idea": "Guardar la mitad del número del día: 2.869 € en 2027.",
+   "entornos": "Cocina de casa (una moneda cada día) y supermercado (la vida normal).",
+   "nuevo": "Tarjeta del calendario con la regla dibujada en los 31 días (mitad)."
+  },
+  "entorno": "cocina"
+ },
+ "plan": {
+  "formato": "Reto de ahorro (variación del N.º 9, csf-94)",
+  "idea": "Guardar la mitad del número del día: 2.869 € en 2027.",
+  "variable_que_cambia": "cifra: la versión asequible va en la portada y la grande queda como sorpresa",
+  "gancho": "2.869 euros. Con medio calendario.",
+  "palabra_reto": "MITAD",
+  "fuentes": [
+   "Cálculo propio (5.738/2)"
+  ],
+  "visual": "personaje CSF + tarjeta de calendario",
+  "estructura": "7 escenas de csf-94: cifra, promesa, regla, un mes, el año, versión fácil, palabra",
+  "ritmo": "como csf-94: primera imagen quieta ~4 s, un plano cada 2-4 s, voz sin pausas",
+  "experimentos": [
+   "E12-variaciones-csf-94"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son dos mil ochocientos sesenta y nueve. Con medio calendario.",
+   "texto": "Son 2.869. Con medio calendario.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "enseña el calendario partido",
+     "evento": "medio",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "CALENDARIO",
+      "cifra": "÷ 2"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 22",
+    "cifra": "2.869 €",
+    "modo": "mitad",
+    "sub": "en 2027, con medio calendario"
+   }
+  },
+  {
+   "voz": "Es el reto del medio calendario. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del medio calendario. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "presenta el reto"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "la promesa",
+     "en": "Al"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "MITAD",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: guardas la mitad del número del día. Día diez, cinco euros. Día veinte, diez euros.",
+   "texto": "La regla: guardas la mitad del número del día. Día 10, 5 euros. Día 20, 10 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la regla"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "día 10, cinco euros",
+     "en": "10"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "día 20, diez euros",
+     "en": "20",
+     "evento": "10#2",
+     "etiqueta": "+10 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "calendario",
+    "anio": 2027,
+    "mes": 1,
+    "marcar": "todos",
+    "en": "mitad",
+    "resaltar": [
+     [
+      10,
+      "10"
+     ],
+     [
+      20,
+      "20"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Un mes de treinta y un días suma doscientos cuarenta y ocho.",
+   "texto": "Un mes de 31 días suma 248.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "suma el mes",
+     "evento": "248",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UN MES DE 31 DÍAS",
+    "cifra": "248 €",
+    "en": "suma",
+    "sub": "0,50 + 1 + 1,50 + … + 15,50"
+   }
+  },
+  {
+   "voz": "Doce meses de dos mil veintisiete: dos mil ochocientos sesenta y nueve.",
+   "texto": "12 meses de 2027: 2.869.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote del año"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "2.869"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "12 MESES DE 2027",
+    "cifra": "2.869 €",
+    "en": "2027"
+   }
+  },
+  {
+   "voz": "¿Te ves con fuerzas? Hazlo entero: cinco mil setecientos treinta y ocho.",
+   "texto": "¿Te ves con fuerzas? Hazlo entero: 5.738.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "reta a quien mira",
+     "expresion": "complice"
+    },
+    {
+     "accion": "celebrar",
+     "por": "el doble",
+     "en": "entero",
+     "evento": "5.738"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL CALENDARIO ENTERO",
+    "cifra": "5.738 €",
+    "en": "entero",
+    "sub": "el número del día, sin partir"
+   }
+  },
+  {
+   "voz": "Comenta mitad y te llega la plantilla gratis.",
+   "texto": "Comenta «MITAD» y te llega la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo"
+    },
+    {
+     "accion": "saludar",
+     "por": "hasta mañana",
+     "en": "te"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "MITAD",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

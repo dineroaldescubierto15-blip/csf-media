@@ -1,0 +1,409 @@
+{
+ "slug": "csf-143_reel-pareja-53-euros-2756",
+ "voice": "csf",
+ "music_seed": 143,
+ "personaje": {
+  "bucle": false,
+  "entorno": "cocina",
+  "bote": "LOS DOS",
+  "lleva": "nada",
+  "analisis": {
+   "idea": "52 semanas entre dos: uno sube de 1 a 52 €, el otro baja de 52 a 1. Siempre suman 53 € y el año acaba en 2.756 €.",
+   "entornos": "Cocina (la casa de los dos), restaurante (el reparto) y habitación (el bote lleno).",
+   "nuevo": "Tarjeta marcador con dos jugadores y la suma, y el bote LOS DOS."
+  }
+ },
+ "plan": {
+  "formato": "Reto en pareja (o con amigos) · ep. 1",
+  "idea": "Reto de las 52 semanas cruzado",
+  "ganchos": [
+   "Cada semana ponéis una cifra distinta. Y siempre suma 53. (5,5,5)",
+   "2.756 euros entre dos, sin notarlo. (4,4,4)",
+   "Uno sube, el otro baja. (4,3,4)"
+  ],
+  "gancho": "Cada semana ponéis una cifra distinta. Y siempre suma 53.",
+  "bucle": "El marcador se promete en la escena 3 y se paga al final; ¿subes o bajas? queda abierto hasta el cierre",
+  "fuentes": [
+   "Cálculo propio: 52 × 53 = 2.756 €; 1+2+…+52 = 1.378 € cada uno"
+  ],
+  "palabra_reto": "JUNTOS",
+  "visual": "personaje CSF",
+  "experimentos": [
+   "E11-duracion-40-60"
+  ],
+  "mejoras_auditoria": [
+   "motivo para volver: se anuncia el próximo episodio",
+   "pregunta que pide conversación, no solo la palabra",
+   "una persona reconocible",
+   "40-60 s porque el tema se explica",
+   "regalo elaborado"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Cada semana ponéis una cifra distinta. Y siempre suma cincuenta y tres.",
+   "texto": "Cada semana ponéis una cifra distinta. Y siempre suma 53.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "dos personas, una en cada mano",
+     "evento": "distinta",
+     "a": [
+      "Tú",
+      "1 €"
+     ],
+     "b": [
+      "Tu pareja",
+      "52 €"
+     ]
+    },
+    {
+     "accion": "cara",
+     "por": "sorpresa: siempre 53",
+     "en": "siempre",
+     "expresion": "sorpresa"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "RETO EN PAREJA · EP. 1 · 2.756 €",
+    "nombres": [
+     "Tú",
+     "Tu pareja"
+    ],
+    "lineas": [
+     [
+      "1 €",
+      "52 €"
+     ]
+    ],
+    "suma": "53 €",
+    "sumaTxt": "siempre",
+    "b_en": 0
+   }
+  },
+  {
+   "voz": "Es el reto de los cincuenta y tres. A final de año son dos mil setecientos cincuenta y seis. Entre dos.",
+   "texto": "Es el reto de los 53. A final de año son 2.756 €. Entre 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "presenta el reto"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "A"
+    },
+    {
+     "accion": "celebrar",
+     "por": "la cifra final",
+     "en": "año",
+     "evento": "2.756"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "Entre"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETO DE LOS 53",
+    "cifra": "2.756 €",
+    "en": "año",
+    "sub": "entre los dos, en un año"
+   }
+  },
+  {
+   "voz": "Y al final, el marcador para llevarlo juntos, gratis.",
+   "texto": "Y al final, el marcador para llevarlo juntos, gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "el marcador en el móvil",
+     "evento": "marcador",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "TÚ Y YO",
+      "cifra": "53 €"
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "llevarlo",
+     "expresion": "duda"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "MARCADOR GRATIS",
+    "palabra": "JUNTOS",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: uno sube y el otro baja. Semana uno: tú pones un euro, y tu pareja, cincuenta y dos.",
+   "texto": "La regla: uno sube y el otro baja. Semana 1: tú pones 1 euro, y tu pareja, 52.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "la regla"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "saca su euro",
+     "en": "Semana",
+     "evento": "1"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "cae en el bote de los dos",
+     "en": "euro",
+     "evento": "euro",
+     "etiqueta": "+53 €"
+    },
+    {
+     "accion": "encogerse",
+     "por": "esta semana le toca al otro",
+     "en": "pareja",
+     "entorno": "restaurante"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "SEMANA 1",
+    "nombres": [
+     "Tú",
+     "Tu pareja"
+    ],
+    "lineas": [
+     [
+      "1 €",
+      "52 €"
+     ]
+    ],
+    "suma": "53 €",
+    "b_en": "52"
+   }
+  },
+  {
+   "voz": "Semana dos: dos euros y cincuenta y uno. Semana veintiséis: veintiséis y veintisiete. Siempre, cincuenta y tres.",
+   "texto": "Semana 2: 2 euros y 51. Semana 26: 26 y 27. Siempre, 53.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "mira cómo cambian las cifras"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "51"
+    },
+    {
+     "accion": "cartera",
+     "por": "a mitad de año, casi igual",
+     "en": "26"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "caen las dos partes",
+     "en": "27",
+     "evento": "Siempre",
+     "etiqueta": "+53 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "UNO SUBE, EL OTRO BAJA",
+    "nombres": [
+     "Tú",
+     "Tu pareja"
+    ],
+    "lineas": [
+     [
+      "2 €",
+      "51 €"
+     ],
+     [
+      "26 €",
+      "27 €",
+      "26"
+     ]
+    ],
+    "suma": "53 €",
+    "b_en": "Siempre"
+   }
+  },
+  {
+   "voz": "Y aquí está lo bueno. En diciembre os habéis cambiado los papeles: tú pones cincuenta y dos, y tu pareja, uno.",
+   "texto": "Y aquí está lo bueno. En diciembre os habéis cambiado los papeles: tú pones 52, y tu pareja, 1.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "lo bueno viene ahora",
+     "expresion": "complice"
+    },
+    {
+     "accion": "balanza",
+     "por": "los papeles cambian",
+     "en": "diciembre",
+     "evento": "pareja",
+     "entorno": "salon_navidad",
+     "a": [
+      "Tú",
+      "52 €"
+     ],
+     "b": [
+      "Tu pareja",
+      "1 €"
+     ]
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "1",
+     "entorno": "salon_navidad"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "SEMANA 52",
+    "nombres": [
+     "Tú",
+     "Tu pareja"
+    ],
+    "lineas": [
+     [
+      "26 €",
+      "27 €"
+     ],
+     [
+      "52 €",
+      "1 €",
+      "52"
+     ]
+    ],
+    "suma": "53 €",
+    "b_en": "1"
+   }
+  },
+  {
+   "voz": "Los dos acabáis poniendo lo mismo: cada uno, mil trescientos setenta y ocho. Justo al céntimo.",
+   "texto": "Los 2 acabáis poniendo lo mismo: cada uno, 1.378. Justo al céntimo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "comprueba la suma",
+     "evento": "1.378",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "justo (gesto)",
+     "en": "Justo",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "AL ACABAR EL AÑO",
+    "a": [
+     "Tú",
+     "1.378 €"
+    ],
+    "b": [
+     "Tu pareja",
+     "1.378 €"
+    ],
+    "en": "mismo",
+    "b_en": "1.378"
+   }
+  },
+  {
+   "voz": "¿Mucho? Hacedlo a la mitad y son otros mil trescientos setenta y ocho. Pero esta vez, entre los dos.",
+   "texto": "¿Mucho? Hacedlo a la mitad y son otros 1.378. Pero esta vez, entre los 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "¿mucho? (gesto)"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "la mitad de monedas",
+     "en": "mitad"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "1.378"
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote de los dos",
+     "en": "Pero",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "VERSIÓN A LA MITAD",
+    "cifra": "1.378 €",
+    "en": "mitad",
+    "sub": "26,50 € por semana, entre los dos"
+   }
+  },
+  {
+   "voz": "Comenta juntos y te llega el marcador. Y etiqueta a tu pareja: ¿quién sube y quién baja? Próximo episodio: pares contra impares.",
+   "texto": "Comenta «JUNTOS» y te llega el marcador. Y etiqueta a tu pareja: ¿quién sube y quién baja? Próximo episodio: pares contra impares.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "marcador",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "cara",
+     "por": "reta con complicidad",
+     "en": "quién",
+     "entorno": "habitacion",
+     "expresion": "complice"
+    },
+    {
+     "accion": "saludar",
+     "por": "hasta el próximo",
+     "en": "Próximo",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "impares",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TU MARCADOR",
+    "palabra": "JUNTOS",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,398 @@
+{
+ "slug": "csf-142_reel-meta-llaves-1824",
+ "voice": "csf",
+ "music_seed": 142,
+ "personaje": {
+  "bucle": false,
+  "entorno": "piso_vacio",
+  "bote": "LLAVES",
+  "calle": "ciudad",
+  "destino": "casa",
+  "rotulo": "TU PRIMER PISO",
+  "lleva": "nada",
+  "analisis": {
+   "idea": "Entrar en un piso de alquiler de 60 m² pide 1.824 € el primer día (fianza + primer mes): 5 € al día durante un año.",
+   "entornos": "Piso vacío (la meta), calle hasta la casa, oficina (la cuenta) y banco/notaría para lo que pueden pedirte.",
+   "nuevo": "Se usa el piso vacío con el letrero SE ALQUILA y las llaves."
+  }
+ },
+ "plan": {
+  "formato": "Tu meta en 12 meses · ep. 5",
+  "idea": "Lo que hay que tener el día que te dan las llaves",
+  "ganchos": [
+   "Las llaves de tu primer piso. Por 5 euros al día. (5,5,5)",
+   "El primer día de alquiler pagas dos meses. (4,5,4)",
+   "912 de alquiler… y te piden 1.824. (5,5,3)"
+  ],
+  "gancho": "Las llaves de tu primer piso. Por 5 euros al día.",
+  "bucle": "La calculadora se promete en la escena 3",
+  "fuentes": [
+   "idealista, noviembre de 2026: 15,2 €/m² de media en España; 60 m² = 912 €",
+   "LAU: fianza de 1 mensualidad y garantía adicional de hasta 2; Ley 12/2023: los honorarios de la inmobiliaria los paga el casero en vivienda habitual",
+   "Cálculo propio: 1.824/365 = 5,00 €"
+  ],
+  "palabra_reto": "LLAVES",
+  "visual": "personaje CSF",
+  "experimentos": [
+   "E11-duracion-40-60"
+  ],
+  "mejoras_auditoria": [
+   "motivo para volver: se anuncia el próximo episodio",
+   "pregunta que pide conversación, no solo la palabra",
+   "una persona reconocible",
+   "40-60 s porque el tema se explica",
+   "regalo elaborado"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Las llaves de tu primer piso. Por cinco euros al día.",
+   "texto": "Las llaves de tu primer piso. Por 5 euros al día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "las llaves en la mano",
+     "evento": "piso",
+     "objeto": "llaves"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "en medio del piso vacío",
+     "en": "Por"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TU META EN 12 MESES · EP. 5",
+    "cifra": "1.824 €",
+    "sub": "para entrar a vivir: 5 € al día"
+   }
+  },
+  {
+   "voz": "Un piso de sesenta metros cuesta cada mes, de media, novecientos doce. Pero el primer día no te piden eso. Te piden el doble.",
+   "texto": "Un piso de 60 metros cuesta cada mes, de media, 912. Pero el primer día no te piden eso. Te piden el doble.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "va a ver el piso"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "el anuncio en el móvil",
+     "en": "912",
+     "evento": "912",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "60 m²|ALQUILER",
+      "cifra": "912 €"
+     }
+    },
+    {
+     "accion": "negar",
+     "por": "no te piden eso",
+     "en": "Pero"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "piden"
+    },
+    {
+     "accion": "cara",
+     "por": "sorpresa",
+     "en": "doble",
+     "expresion": "sorpresa"
+    }
+   ],
+   "tarjeta": [
+    {
+     "tipo": "cifra",
+     "titulo": "ALQUILER MEDIO, 60 m²",
+     "cifra": "912 €",
+     "sub": "idealista, noviembre de 2026"
+    },
+    {
+     "tipo": "cifra",
+     "titulo": "EL PRIMER DÍA",
+     "cifra": "1.824 €",
+     "desde": "doble"
+    }
+   ]
+  },
+  {
+   "voz": "El primer mes, y la fianza. De golpe, mil ochocientos veinticuatro. Quédate, que al final te llevas la calculadora gratis.",
+   "texto": "El primer mes, y la fianza. De golpe, 1.824. Quédate, que al final te llevas la calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "primer mes en una mano, fianza en la otra",
+     "evento": "fianza",
+     "a": [
+      "Primer mes",
+      "912 €"
+     ],
+     "b": [
+      "Fianza",
+      "912 €"
+     ]
+    },
+    {
+     "accion": "pagar",
+     "por": "de golpe",
+     "en": "golpe",
+     "evento": "1.824",
+     "entorno": "banco",
+     "cifra": "1.824 €"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la promesa",
+     "en": "Quédate",
+     "entorno": "banco"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "calculadora",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": [
+    {
+     "tipo": "recibo",
+     "titulo": "EL PRIMER DÍA",
+     "pie": "DE GOLPE",
+     "lineas": [
+      [
+       "Primer mes",
+       "912 €",
+       "primer"
+      ],
+      [
+       "Fianza",
+       "912 €",
+       "fianza"
+      ]
+     ],
+     "total": "1.824 €",
+     "total_en": "1.824"
+    },
+    {
+     "tipo": "regalo",
+     "titulo": "CALCULADORA GRATIS",
+     "palabra": "LLAVES",
+     "desde": "Quédate",
+     "palabra_en": "gratis"
+    }
+   ]
+  },
+  {
+   "voz": "Entre los días del año, son cinco euros al día. Y si os vais dos a compartir, dos y medio cada uno.",
+   "texto": "Entre los días del año, son 5 euros al día. Y si os vais 2 a compartir, 2,50 cada uno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "hace la cuenta",
+     "evento": "5",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "encogerse",
+     "por": "entre dos, aún menos",
+     "en": "Y",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "2,50",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "meta",
+    "titulo": "LA CUENTA",
+    "total": "1.824 €",
+    "dias": "365 días",
+    "dia": "5 €",
+    "en": "días",
+    "b_en": "5"
+   }
+  },
+  {
+   "voz": "Cuidado con la letra pequeña: el casero puede pedirte hasta dos meses más de garantía. Pregúntalo antes de la visita.",
+   "texto": "Cuidado con la letra pequeña: el casero puede pedirte hasta 2 meses más de garantía. Pregúntalo antes de la visita.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "cuidado (gesto)"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "el"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "el contrato",
+     "en": "pedirte",
+     "evento": "garantía",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "CONTRATO",
+      "cifra": "+2 MESES"
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "serio (gesto)",
+     "en": "Pregúntalo",
+     "expresion": "serio"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "la#2"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cascada",
+    "titulo": "LO QUE PUEDEN PEDIRTE",
+    "lineas": [
+     [
+      "Mes 1",
+      "912 €",
+      "letra"
+     ],
+     [
+      "Fianza",
+      "912 €",
+      "casero"
+     ],
+     [
+      "Garantía",
+      "1.824 €",
+      "garantía"
+     ],
+     [
+      "Máximo",
+      "=",
+      "Pregúntalo"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Lo que no te toca pagar es la inmobiliaria. En tu vivienda habitual, la ley dice que la paga el casero.",
+   "texto": "Lo que no te toca pagar es la inmobiliaria. En tu vivienda habitual, la ley dice que la paga el casero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "esto no te toca",
+     "entorno": "banco",
+     "letrero": "INMOBILIARIA"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "inmobiliaria",
+     "entorno": "banco",
+     "letrero": "INMOBILIARIA"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "la ley lo dice",
+     "en": "ley",
+     "entorno": "banco",
+     "letrero": "INMOBILIARIA"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "tachar",
+    "titulo": "ESTO NO LO PAGAS TÚ",
+    "lineas": [
+     [
+      "Inmobiliaria",
+      "912 €",
+      "no"
+     ]
+    ],
+    "total": "Te ahorras",
+    "sufijo": "ejemplo: un mes"
+   }
+  },
+  {
+   "voz": "Si te lo piden, enseña este vídeo. Ley de vivienda, desde dos mil veintitrés.",
+   "texto": "Si te lo piden, enseña este vídeo. Ley de vivienda, desde 2023.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "enseña el vídeo en el móvil",
+     "evento": "vídeo",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "LEY DE|VIVIENDA",
+      "cifra": "2023"
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "cómplice",
+     "en": "desde",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LEY 12/2023",
+    "cifra": "PAGA EL CASERO",
+    "sub": "alquiler de vivienda habitual"
+   }
+  },
+  {
+   "voz": "Comenta llaves y te envío la calculadora: pones tu ciudad y te dice cuánto toca hoy. ¿En qué ciudad buscas tú?",
+   "texto": "Comenta «LLAVES» y te envío la calculadora: pones tu ciudad y te dice cuánto toca hoy. ¿En qué ciudad buscas tú?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "envío"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "cómo funciona",
+     "en": "pones"
+    },
+    {
+     "accion": "cara",
+     "por": "pregunta final",
+     "en": "En",
+     "expresion": "duda"
+    },
+    {
+     "accion": "pensar",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "tú#2"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TU CALCULADORA",
+    "palabra": "LLAVES",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "slug": "csf-152_reel-reto-domingos-libres-4897",
+ "voice": "csf",
+ "music_seed": 152,
+ "personaje": {
+  "bucle": true,
+  "bote": "2027",
+  "analisis": {
+   "idea": "El reto del calendario sin domingos: 4.897 € y 52 días libres.",
+   "entornos": "Habitación (el bote), parque (el domingo libre) y calle.",
+   "nuevo": "Tarjeta del calendario con la regla dibujada en los 31 días (domingos)."
+  }
+ },
+ "plan": {
+  "formato": "Reto de ahorro (variación del N.º 9, csf-94)",
+  "idea": "El reto del calendario sin domingos: 4.897 € y 52 días libres.",
+  "variable_que_cambia": "esfuerzo: mismo reto con un día de descanso a la semana",
+  "gancho": "4.897 euros. Y los domingos, libras.",
+  "palabra_reto": "DOMINGO",
+  "fuentes": [
+   "Cálculo propio: 5.738 − 841 (domingos) = 4.897 €"
+  ],
+  "visual": "personaje CSF + tarjeta de calendario",
+  "estructura": "7 escenas de csf-94: cifra, promesa, regla, un mes, el año, versión fácil, palabra",
+  "ritmo": "como csf-94: primera imagen quieta ~4 s, un plano cada 2-4 s, voz sin pausas",
+  "experimentos": [
+   "E12-variaciones-csf-94"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son cuatro mil ochocientos noventa y siete. Y los domingos, libras.",
+   "texto": "Son 4.897. Y los domingos, libras.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abocar_pot",
+     "por": "el bote del año se vacía"
+    },
+    {
+     "accion": "sorpresa_pot",
+     "por": "y encima, libras",
+     "en": "Y"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 25",
+    "cifra": "4.897 €",
+    "modo": "domingos",
+    "sub": "en 2027, con los domingos libres"
+   }
+  },
+  {
+   "voz": "Es el reto de los domingos libres. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto de los domingos libres. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "domingo de paseo",
+     "calle": "parque",
+     "destino": "casa",
+     "rotulo": "DOMINGO",
+     "lleva": "nada"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "la promesa",
+     "en": "Al"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "DOMINGO",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: guardas el número del día, menos los domingos. Sábado dieciséis, dieciséis euros. Domingo diecisiete, cero.",
+   "texto": "La regla: guardas el número del día, menos los domingos. Sábado 16, 16 euros. Domingo 17, 0.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la regla en el calendario"
+    },
+    {
+     "accion": "cara",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "menos",
+     "expresion": "alegria"
+    },
+    {
+     "accion": "cartera",
+     "por": "el sábado, dieciséis",
+     "en": "16"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "caen dieciséis",
+     "en": "16#2",
+     "evento": "euros",
+     "etiqueta": "+16 €"
+    },
+    {
+     "accion": "negar",
+     "por": "el domingo no se guarda",
+     "en": "Domingo"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "ENERO DE 2027",
+    "cifra": "DOMINGO = 0 €",
+    "modo": "domingos",
+    "resaltar": [
+     [
+      16,
+      "16"
+     ],
+     [
+      17,
+      "17"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Los días que te saltas en un año son cincuenta y dos. Y aun así, pierdes menos de lo que crees.",
+   "texto": "Los días que te saltas en un año son 52. Y aun así, pierdes menos de lo que crees.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "te saltas 52"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "son"
+    },
+    {
+     "accion": "cara",
+     "por": "menos de lo que crees",
+     "en": "pierdes",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DOMINGOS EN 2027",
+    "a": [
+     "Días libres",
+     "52"
+    ],
+    "b": [
+     "Dejas de guardar",
+     "841 €"
+    ],
+    "en": "52",
+    "b_en": "pierdes"
+   }
+  },
+  {
+   "voz": "Doce meses de dos mil veintisiete: cuatro mil ochocientos noventa y siete.",
+   "texto": "12 meses de 2027: 4.897.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "los doce meses"
+    },
+    {
+     "accion": "celebrar",
+     "por": "la cifra del año",
+     "en": "4.897",
+     "evento": "4.897"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "12 MESES DE 2027",
+    "cifra": "4.897 €",
+    "en": "2027",
+    "sub": "con 52 días de descanso"
+   }
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son casi dos mil cuatrocientos cincuenta.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son casi 2.450.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "la versión fácil",
+     "evento": "mitad",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "A LA|MITAD",
+      "cifra": "2.448 €"
+     }
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "casi"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "2.448,50 €",
+    "en": "mitad",
+    "sub": "y los domingos, igual: libres"
+   }
+  },
+  {
+   "voz": "Comenta domingo y te llega la plantilla gratis.",
+   "texto": "Comenta «DOMINGO» y te llega la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "final_pot",
+     "por": "pide la palabra y el bote vuelve a volcarse: enlaza con el inicio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "DOMINGO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

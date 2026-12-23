@@ -1,0 +1,203 @@
+{
+ "slug": "csf-148_reel-reto-calendario-personaje-5738",
+ "voice": "csf",
+ "music_seed": 94,
+ "personaje": {
+  "bucle": true,
+  "bote": "2027",
+  "analisis": {
+   "idea": "Guardar cada día el número del día: 5.738 € en 2027.",
+   "entornos": "Habitación con el bote (guardar) y calle a la oficina (el día a día).",
+   "nuevo": "Tarjeta del calendario con la regla dibujada en los 31 días (todos)."
+  }
+ },
+ "plan": {
+  "formato": "Reto de ahorro (variación del N.º 9, csf-94)",
+  "idea": "Guardar cada día el número del día: 5.738 € en 2027.",
+  "variable_que_cambia": "imagen: mismo guion palabra por palabra que csf-94, con el personaje en lugar de la interfaz",
+  "gancho": "5.738 euros. Solo mirando el calendario.",
+  "palabra_reto": "CALENDARIO",
+  "fuentes": [
+   "Cálculo propio (calendario 2027)"
+  ],
+  "visual": "personaje CSF + tarjeta de calendario",
+  "estructura": "7 escenas de csf-94: cifra, promesa, regla, un mes, el año, versión fácil, palabra",
+  "ritmo": "como csf-94: primera imagen quieta ~4 s, un plano cada 2-4 s, voz sin pausas",
+  "experimentos": [
+   "E12-variaciones-csf-94"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Cinco mil setecientos treinta y ocho euros. Solo mirando el calendario.",
+   "texto": "5.738 euros. Solo mirando el calendario.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abocar_pot",
+     "por": "el bote del año se vacía: 5.738 €"
+    },
+    {
+     "accion": "sorpresa_pot",
+     "por": "¿solo mirando el calendario?",
+     "en": "Solo"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 9",
+    "cifra": "5.738 €",
+    "modo": "todos",
+    "sub": "en 2027, solo mirando el calendario"
+   }
+  },
+  {
+   "voz": "Es el reto del calendario. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del calendario. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "un día cualquiera"
+    },
+    {
+     "accion": "sacar_hoja",
+     "por": "la plantilla sale del maletín",
+     "en": "Al"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "CALENDARIO",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: guardas el número del día. Día uno, un euro. Día trece, trece euros.",
+   "texto": "La regla: guardas el número del día. Día 1, 1 euro. Día 13, 13 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la regla está en el calendario"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "día 1, un euro",
+     "en": "1"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "día 13, trece euros",
+     "en": "13",
+     "evento": "euros",
+     "etiqueta": "+13 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "calendario",
+    "anio": 2027,
+    "mes": 1,
+    "marcar": "todos",
+    "en": "número",
+    "resaltar": [
+     [
+      1,
+      "1"
+     ],
+     [
+      13,
+      "13"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Un mes de treinta y un días suma cuatrocientos noventa y seis.",
+   "texto": "Un mes de 31 días suma 496.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "crece: sorpresa",
+     "expresion": "sorpresa"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "suma"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UN MES DE 31 DÍAS",
+    "cifra": "496 €",
+    "en": "suma",
+    "sub": "1 + 2 + 3 + … + 31"
+   }
+  },
+  {
+   "voz": "Doce meses de dos mil veintisiete: cinco mil setecientos treinta y ocho euros.",
+   "texto": "12 meses de 2027: 5.738 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "los doce meses"
+    },
+    {
+     "accion": "celebrar",
+     "por": "la cifra del año",
+     "en": "5.738",
+     "evento": "5.738"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "12 MESES DE 2027",
+    "cifra": "5.738 €",
+    "en": "2027"
+   }
+  },
+  {
+   "voz": "¿Mucho? Hazlo a la mitad: dos mil ochocientos sesenta y nueve.",
+   "texto": "¿Mucho? Hazlo a la mitad: 2.869.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "¿mucho? (gesto)"
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "también llena el bote",
+     "en": "mitad"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "2.869 €",
+    "en": "mitad",
+    "sub": "el día 13, 6,50 €"
+   }
+  },
+  {
+   "voz": "Comenta calendario y te llega la plantilla gratis.",
+   "texto": "Comenta «CALENDARIO» y te llega la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "final_pot",
+     "por": "pide la palabra y el bote vuelve a volcarse: enlaza con el inicio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "CALENDARIO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

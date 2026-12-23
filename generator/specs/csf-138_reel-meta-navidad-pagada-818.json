@@ -1,0 +1,373 @@
+{
+ "slug": "csf-138_reel-meta-navidad-pagada-818",
+ "voice": "csf",
+ "music_seed": 138,
+ "personaje": {
+  "bucle": false,
+  "entorno": "salon_navidad",
+  "bote": "NAVIDAD",
+  "calle": "comercial",
+  "destino": "tienda",
+  "rotulo": "REGALOS",
+  "lleva": "bolsa",
+  "analisis": {
+   "idea": "818 € de Navidad (OCU 2026) son 2,24 € al día si empiezas hoy: la próxima llega pagada.",
+   "entornos": "Salón de Navidad (donde duele el gasto), calle comercial (las compras), oficina (la cuenta), cocina (el bote) y vuelta al salón.",
+   "nuevo": "Salón de Navidad en Blender, el regalo como objeto, el bote con nombre y la tarjeta total ÷ días."
+  }
+ },
+ "plan": {
+  "formato": "Tu meta en 12 meses · ep. 1",
+  "idea": "Repartir el gasto medio de Navidad en 365 días",
+  "ganchos": [
+   "Tu próxima Navidad, ya pagada. Por 2 euros y pico al día. (5,5,5)",
+   "818 euros en dos semanas. (4,4,4)",
+   "¿Y si en diciembre no tuvieras que pagar nada? (4,3,4)"
+  ],
+  "gancho": "Tu próxima Navidad, ya pagada",
+  "bucle": "La hoja se promete en la escena 3 y se paga en la última; el salón del final empalma con el del principio",
+  "fuentes": [
+   "OCU, encuesta de gasto navideño, 10-12-2026: 818 € por persona; regalos 367, cenas 134, viajes 133",
+   "Cálculo propio: 818/365 = 2,24 €"
+  ],
+  "palabra_reto": "NAVIDAD",
+  "visual": "personaje CSF",
+  "experimentos": [
+   "E11-duracion-40-60"
+  ],
+  "mejoras_auditoria": [
+   "motivo para volver: se anuncia el próximo episodio",
+   "pregunta que pide conversación, no solo la palabra",
+   "una persona reconocible",
+   "40-60 s porque el tema se explica",
+   "regalo elaborado"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Tu próxima Navidad, ya pagada. Por dos euros y pico al día.",
+   "texto": "Tu próxima Navidad, ya pagada. Por 2 euros y pico al día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "enseña el regalo: Navidad pagada",
+     "evento": "pagada",
+     "objeto": {
+      "tipo": "regalo",
+      "titulo": "2027"
+     }
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "la clave: dos euros",
+     "en": "Por"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TU META EN 12 MESES · EP. 1",
+    "cifra": "818 €",
+    "sub": "Navidad 2027, pagada: 2,24 € al día"
+   }
+  },
+  {
+   "voz": "Este año, cada persona se gasta de media ochocientos dieciocho. Lo dice la ocu. Y muchas veces, todo de golpe en diciembre.",
+   "texto": "Este año, cada persona se gasta de media 818 €. Lo dice la OCU. Y muchas veces, todo de golpe en diciembre.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "las compras de Navidad por la calle comercial"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "el total en el móvil: 818 euros",
+     "en": "818",
+     "evento": "818",
+     "entorno": "salon_navidad",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "GASTO|NAVIDAD",
+      "cifra": "818 €"
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "de golpe: preocupado",
+     "en": "Y",
+     "expresion": "preocupado"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "golpe"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "GASTO MEDIO POR PERSONA",
+    "cifra": "818 €",
+    "sub": "OCU, diciembre de 2026"
+   }
+  },
+  {
+   "voz": "Vamos a repartirlo en doce meses. Y al final te llevas la hoja que lo calcula por ti, gratis.",
+   "texto": "Vamos a repartirlo en 12 meses. Y al final te llevas la hoja que lo calcula por ti, gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "señala la promesa de arriba",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "y además, un regalo",
+     "en": "final",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "lo",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "HOJA GRATIS",
+    "palabra": "NAVIDAD",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "¿En qué se va? Regalos, trescientos sesenta y siete. Cenas, ciento treinta y cuatro. Y viajes, ciento treinta y tres.",
+   "texto": "¿En qué se va? Regalos, 367. Cenas, 134. Y viajes, 133.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿en qué se va?"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "los regalos son lo que más pesa",
+     "en": "Regalos",
+     "evento": "367",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "REGALOS",
+      "cifra": "367 €"
+     }
+    },
+    {
+     "accion": "pagar",
+     "por": "paga la cena",
+     "en": "Cenas",
+     "evento": "134",
+     "entorno": "restaurante",
+     "cifra": "134 €"
+    },
+    {
+     "accion": "encogerse",
+     "por": "y encima, viajes",
+     "en": "viajes",
+     "entorno": "aeropuerto"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "recibo",
+    "titulo": "NAVIDAD 2026",
+    "pie": "POR PERSONA",
+    "lineas": [
+     [
+      "Regalos",
+      "367 €",
+      "Regalos"
+     ],
+     [
+      "Cenas",
+      "134 €",
+      "Cenas"
+     ],
+     [
+      "Viajes",
+      "133 €",
+      "viajes"
+     ],
+     [
+      "Lo demás",
+      "184 €",
+      "133"
+     ]
+    ],
+    "total": "818 €",
+    "total_en": "133"
+   }
+  },
+  {
+   "voz": "Divídelo entre los días del año. Sale a dos euros con veinticuatro al día.",
+   "texto": "Divídelo entre los días del año. Sale a 2,24 al día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "hace la cuenta en el portátil",
+     "evento": "2,24",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "al",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "meta",
+    "titulo": "LA CUENTA",
+    "total": "818 €",
+    "dias": "365 días",
+    "dia": "2,24 €",
+    "en": "días",
+    "b_en": "2,24"
+   }
+  },
+  {
+   "voz": "¿Qué te duele más? ¿Dos euros hoy, o más de ochocientos en diciembre?",
+   "texto": "¿Qué te duele más? ¿2 euros hoy, o más de 800 en diciembre?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "pesa las dos opciones, una en cada mano",
+     "evento": "800",
+     "entorno": "oficina",
+     "a": [
+      "Hoy",
+      "2 €"
+     ],
+     "b": [
+      "Diciembre",
+      "818 €"
+     ]
+    },
+    {
+     "accion": "pensar",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "en",
+     "entorno": "oficina"
+    }
+   ]
+  },
+  {
+   "voz": "El truco está en el nombre. Abre un bote aparte y llámalo Navidad. Lo que tiene nombre cuesta más gastarlo en otra cosa.",
+   "texto": "El truco está en el nombre. Abre un bote aparte y llámalo Navidad. Lo que tiene nombre cuesta más gastarlo en otra cosa.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "el truco",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "saca lo de hoy",
+     "en": "Abre",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "la moneda cae en el bote que pone NAVIDAD",
+     "en": "llámalo",
+     "evento": "Navidad",
+     "entorno": "cocina",
+     "etiqueta": "+2,24 €"
+    },
+    {
+     "accion": "negar",
+     "por": "no se toca para otra cosa",
+     "en": "Lo",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "gastarlo",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL TRUCO",
+    "cifra": "PONLE NOMBRE",
+    "sub": "un bote aparte: «Navidad»",
+    "sub_en": "bote"
+   }
+  },
+  {
+   "voz": "¿Sois dos? Cuatro euros y medio al día, y entre los dos juntáis más de mil seiscientos.",
+   "texto": "¿Sois 2? 4 euros y medio al día, y entre los 2 juntáis más de 1.600.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "para dos"
+    },
+    {
+     "accion": "cara",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "y#2",
+     "expresion": "neutra"
+    },
+    {
+     "accion": "celebrar",
+     "por": "más de 1.600: lo celebra",
+     "en": "juntáis",
+     "evento": "1.600"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI SOIS DOS",
+    "cifra": "1.636 €",
+    "en": "juntáis",
+    "sub": "4,48 € al día"
+   }
+  },
+  {
+   "voz": "Comenta Navidad y te la envío gratis. Próximo episodio: las vacaciones, pagadas antes de hacer la maleta.",
+   "texto": "Comenta «NAVIDAD» y te la envío gratis. Próximo episodio: las vacaciones, pagadas antes de hacer la maleta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo"
+    },
+    {
+     "accion": "saludar",
+     "por": "hasta el próximo episodio",
+     "en": "Próximo"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "pagadas"
+    },
+    {
+     "accion": "cara",
+     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
+     "en": "maleta",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TU HOJA, GRATIS",
+    "palabra": "NAVIDAD",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

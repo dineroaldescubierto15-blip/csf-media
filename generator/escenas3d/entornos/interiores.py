@@ -187,7 +187,58 @@ def cafeteria():
     X,Z=P(1010,1640);torn([(0,0),(.55,0),(.72,1.1),(.78,1.1),(.78,1.3),(.68,1.3),(.64,1.1),(0,1.05)],1010,1640,1.6,m('#c07a4c',.7))
     for i in range(11):
         a=i*2.4;bpy.ops.mesh.primitive_uv_sphere_add(radius=1,location=(X+math.cos(a)*.45,-1.6+math.sin(a)*.4,2.4+(i%3)*.35),rotation=(math.sin(a)*-.45,math.cos(a)*.45,a));o=bpy.context.object;o.scale=(.26,.07,1.15);fin(o,m(['#6f8f68','#85a37c'][i%2],.5))
-TAULA=dict(habitacion=('#b98650','#96683a','#7e5630'),cocina=('#cfae7c','#b08a58','#8f6d42'),oficina=('#dcd7ca','#a8a292','#8b8678'),banco=('#e9e3d5','#8c7a5e','#6f604a'),supermercado=('#474c51','#33373b','#26292c'),cafeteria=('#b98650','#96683a','#7e5630'),piso_vacio=('#c39a63','#a07a48','#7f5f37'))
+def salon_navidad():
+    paret('#f1e9dd');socol();fusta(FUSTA)
+    finestra(590,790,250,340,[[590,80,190],[680,60,250],[750,80,170]],(715,),960)
+    # arbre
+    X,Z=P(925,1640);torn([(0,0),(.4,0),(.5,.55),(.44,.55),(0,.5)],925,1640,1.9,m('#a5733f',.6));torn([(0,.5),(.13,.5),(.13,1.2),(0,1.2)],925,1640,1.9,m('#7b4f28',.7))
+    for r,z,h in((1.75,1.0,2.2),(1.45,2.2,2.1),(1.1,3.4,1.9),(.75,4.5,1.6)): torn([(0,z+.12),(r*.7,z+.03),(r,z),(r*.96,z+.08),(r*.5,z+h*.5),(.02,z+h)],925,1640,1.9,m('#5f8262',.75))
+    for i in range(26):
+        a=i*2.4;k=i/26;r=1.62*(1-k)+.12;z=1.25+k*4.3;bpy.ops.mesh.primitive_uv_sphere_add(radius=.12,location=(X+math.cos(a)*r,-1.9-abs(math.sin(a))*r,Z+z));fin(bpy.context.object,m(['#F4C542','#c9604a','#f7f4ec'][i%3],.2,.2 if i%3==0 else 0))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.2,location=(X,-1.9,Z+6.2));fin(bpy.context.object,m('#F4C542',.3,0,1.2))
+    def regal(x,y,w,h,y0,c1,c2): box(x,y-h,w,h,y0,w/100,m(c1,.5),.03);box(x+w*.42,y-h-1,w*.16,h+1,y0-.01,w/100+.03,m(c2,.35),.005);torn([(0,0),(.12,.03),(.17,.12),(.1,.2),(0,.2)],x+w*.5,y-h,y0+w/200,m(c2,.35))
+    regal(610,1640,130,100,1.6,'#c9604a','#F4C542');regal(746,1640,96,140,1.9,'#5f87a5','#f7f4ec');regal(680,1540,84,66,1.8,'#F4C542','#c9604a')
+    box(-80,1000,300,20,0,.9,m('#a5733f',.45),.03)
+    for x,c in((-50,'#c9604a'),(20,'#f7f4ec'),(90,'#5f8262')): box(x,1016,40,84,.86,.08,m(c,.8),.03);box(x,1084,66,28,.86,.08,m(c,.8),.03);box(x-4,1010,48,18,.84,.12,m('#fbf8f0',.9),.03)
+    planta(170,1000,.45,.3);quadre(-60,820,150,120);polilinia([(-34,910),(4,880),(34,892),(68,846)],.15,.035,m(*OR))
+def aeropuerto():
+    paret('#eceae5');rajoles('#d6d7d6','#cccdcc','#b4b5b4',.12,2.2)
+    finestra(560,790,1000,560,[[560,1000,60]],(760,960))
+    # avio al vidre
+    X,Z=P(800,1180);mm=m('#f7f7f4',.3)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1,location=(X,-.3,Z));o=bpy.context.object;o.scale=(1.75,.14,.3);fin(o,mm)
+    for pts,c in(([(-1.55,.1),(-1.9,.95),(-1.55,.95),(-1.05,.18)],'#F4C542'),([(-.3,-.05),(-1.0,-.55),(-.6,-.55),(.5,-.1)],'#d9dcdc')):
+        me=bpy.data.meshes.new('p');v=[(X+a,-.46,Z+b) for a,b in pts]+[(X+a,-.40,Z+b) for a,b in pts];me.from_pydata(v,[],[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]);o=bpy.data.objects.new('p',me);bpy.context.collection.objects.link(o);o.data.materials.append(m(c,.35))
+    for i in range(8): bpy.ops.mesh.primitive_uv_sphere_add(radius=.055,location=(X-.9+i*.27,-.45,Z+.06));fin(bpy.context.object,m('#4d6b7d',.3))
+    # panell de sortides
+    box(-90,770,300,230,.2,.16,m('#0c0c0c',.35),.04);A=P(60,770)
+    for x in(-40,160): B_=P(x,770);tub((B_[0],-.28,B_[1]),(B_[0],-.28,B_[1]+12),.03,m('#dcdad3',.6))
+    for r in range(4): box(-64,834+r*38,110,10,.36,.02,m('#d9d6cc',.6,0,.3),0);box(74,834+r*38,50,10,.36,.02,m('#F4C542',.6,0,.4),0);box(146,834+r*38,38,10,.36,.02,m('#7DB47A',.6,0,.3),0)
+    # bancs
+    for x0 in(600,): 
+        for i in range(4): box(x0+i*118,1462,108,20,.9,1.0,m('#5b7083',.5),.08);box(x0+i*118,1350,108,110,.8,.16,m('#5b7083',.5),.07)
+        box(x0-6,1486,480,12,1.3,.12,m('#8f979b',.3,.7),.02)
+        for x in(x0+30,x0+420): box(x,1492,14,148,1.3,.12,m('#8f979b',.3,.7),.02)
+    # maletes
+    for x,w,h,c in((-70,120,200,'#c9604a'),(66,96,150,'#F4C542')):
+        box(x,1630-h,w,h,1.5,.7,m(c,.35),.12)
+        for k in range(3): box(x+w*(.2+.27*k),1630-h+14,7,h-28,2.18,.04,m(c,.5),.015)
+        for q in(.3,.7): box(x+w*q-4,1630-h-60,8,64,1.8,.06,m('#8f979b',.3,.7),.01)
+        box(x+w*.26,1630-h-66,w*.48,12,1.78,.1,m('#33383c',.4),.03)
+def restaurante():
+    paret('#efe4d6');fusta(FUSTA);box(-1400,1210,3800,430,0,.08,m('#7d3f35',.6),0);box(-1400,1190,3800,26,0,.22,m('#5f2f28',.45),.04)
+    for i in range(-10,18): box(i*140+8,1236,124,372,.07,.05,m('#8a483d',.55),.03)
+    box(-1400,1600,3800,40,.04,.14,m('#5f2f28',.45),.03)
+    # banc encoixinat i taula del fons
+    box(600,1330,900,150,.1,.35,m('#b5674c',.7),.12);box(600,1470,900,60,.1,1.3,m('#b5674c',.7),.12);box(610,1530,880,110,.1,1.1,m('#5f2f28',.5),.02)
+    box(690,1392,240,16,1.5,1.3,m('#f7f2e8',.6),.04);X,Z=P(810,1640);torn([(0,0),(.45,0),(.45,.05),(.07,.12),(.07,2.3),(0,2.3)],810,1640,2.1,m('#33302c',.4,.4))
+    for x in(750,868): torn([(0,0),(.17,0),(.17,.02),(.02,.04),(.02,.32),(.15,.45),(.18,.72),(.165,.72),(.13,.46),(0,.38)],x,1392,2.0,m('#dfeaee',.08));torn([(0,0),(.26,.0),(.3,.04),(0,.05)],x+(-52 if x<800 else 52),1392,2.3,m('#ffffff',.25))
+    torn([(0,0),(.09,0),(.09,.22),(0,.22)],810,1392,2.2,m('#fbf3df',.5));X,Z=P(810,1362);bpy.ops.mesh.primitive_uv_sphere_add(radius=.05,location=(X,-2.2,Z+.06));o=bpy.context.object;o.scale=(1,1,1.9);fin(o,m('#ffcf70',.4,0,6))
+    for x in(60,810):
+        X,Z=P(x,870);torn([(.05,.75),(.1,.74),(.16,.6),(.5,.12),(.52,0),(.49,0),(.45,.12),(.1,.56),(0,.6)],x,876,1.4,m('#2f3a36',.4));bpy.ops.mesh.primitive_uv_sphere_add(radius=.17,location=(X,-1.4,Z+.02));fin(bpy.context.object,m('#ffe1a0',.4,0,4));tub((X,-1.4,Z+.7),(X,-1.4,Z+12),.02,m('#d3c6b3',.6));l=bpy.data.lights.new('p','POINT');l.energy=70;l.color=B.kelvin(2900);l.shadow_soft_size=.3;o=bpy.data.objects.new('p',l);bpy.context.collection.objects.link(o);o.location=(X,-1.4,Z-.35)
+    quadre(-70,960,170,190,'#a5733f');X,Z=P(15,1055);bpy.ops.mesh.primitive_uv_sphere_add(radius=1,location=(X,-.16,Z));o=bpy.context.object;o.scale=(.5,.05,.5);fin(o,m('#c9604a',.6))
+    planta(1040,1640,1.7,1.2)
+TAULA=dict(salon_navidad=('#b98650','#96683a','#7e5630'),aeropuerto=('#d9dbda','#8f979b','#767d81'),restaurante=('#f3ece0','#7d5b3a','#634629'),habitacion=('#b98650','#96683a','#7e5630'),cocina=('#cfae7c','#b08a58','#8f6d42'),oficina=('#dcd7ca','#a8a292','#8b8678'),banco=('#e9e3d5','#8c7a5e','#6f604a'),supermercado=('#474c51','#33373b','#26292c'),cafeteria=('#b98650','#96683a','#7e5630'),piso_vacio=('#c39a63','#a07a48','#7f5f37'))
 if capa=='sala': globals()[nom]()
 else:
     sc.render.film_transparent=True;sc.render.image_settings.color_mode='RGBA'
@@ -197,8 +248,8 @@ else:
     bx(110,1430,860,34,D,1.5,m(TAULA[nom][0],.4),.06)
     for x in(170,868):bx(x,1462,44,700,D+.5,.32,m(TAULA[nom][1],.5),.04);bx(x+(30 if x<500 else -30),1462,38,560,D-.5,.3,m(TAULA[nom][2],.5),.04)
 # llum: finestra gran a l'esquerra + farciment
-B.world_hdri(sc,None,.62 if nom=='cafeteria' else .82,(1,.97,.92) if nom in('cafeteria','habitacion','piso_vacio') else (.98,.99,1))
-B.area_light('key',(-9,-13,13),(1,0,4),1750 if nom=='cafeteria' else 1350,5,5900 if nom in('cafeteria','habitacion','piso_vacio') else 6800);B.area_light('fill',(9,-15,8),(0,0,4),380 if nom=='cafeteria' else 900,7,6200)
+B.world_hdri(sc,None,.62 if nom=='cafeteria' else .82,(1,.97,.92) if nom in('cafeteria','habitacion','piso_vacio','salon_navidad','restaurante') else (.98,.99,1))
+B.area_light('key',(-9,-13,13),(1,0,4),1750 if nom=='cafeteria' else 1350,5,5900 if nom in('cafeteria','habitacion','piso_vacio','salon_navidad','restaurante') else 6800);B.area_light('fill',(9,-15,8),(0,0,4),380 if nom=='cafeteria' else 900,7,6200)
 d=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',d);bpy.context.collection.objects.link(cam);cam.location=(0,-20,6.4);cam.rotation_euler=(math.pi/2,0,0);sc.camera=cam
 d.sensor_fit='VERTICAL';d.sensor_height=24;d.lens=24*20/25;d.shift_x=-.4/25;d.shift_y=1.5/25;d.clip_end=100
 sc.render.filepath=out;bpy.ops.render.render(write_still=True)
