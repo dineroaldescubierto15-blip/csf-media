@@ -298,7 +298,10 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    `miniaturas.txt` ha de quedar buit abans de publicar.
    **Llegeix-ne la base de dades** amb `ArtifactData` (`list`): `idees` (idees que Pol apunta: fes-les i posa `estado`="fet"
    quan surti el Reel), `fer` (ids del banc `nicho/ideas.json` que Pol vol primer), `notes` (nota per Reel pendent: aplica-la
-   i rehaz el vídeo) i `marca` (fets que el "cervell" ha de saber: passa'ls a CLAUDE.md o als docs). Dades desxifrades mai al repo.
+   i rehaz el vídeo) i `marca` (fets que el "cervell" ha de saber: passa'ls a CLAUDE.md o als docs).
+   **Recerca (23-12-2026, Pol)**: pestanya «Recerca» (dades a `panel/recerca.json`, publicat com a `recerca.json`): sèries noves, problemes reals amb font
+   i millores. La selecció de Pol és a `recerca/seleccio` (`s`, `p`, `d`: índexs; `fets`: problemes ja enviats a `idees`). Fes servir les sèries
+   i problemes marcats per triar temes; «Fes-ne un Reel» arriba com a idea `tipus`="Problema real". Dades desxifrades mai al repo.
    **Aprovar i rebutjar des del Studio (20-12-2026)**: la pàgina canvia `estado` al data store amb el connector de Make
    de Pol (aprobado / rechazado / pendiente) i ho anota a la col·lecció `decisions` (`via`="make"). Si no va poder
    connectar, `via`="pendent": aplica-ho tu al data store (mai si té `publicado_en`) i posa `via`="aplicat". Un rebutjat
