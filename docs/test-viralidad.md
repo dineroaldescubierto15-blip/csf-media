@@ -33,12 +33,12 @@ Un juez a ciegas (Gemini, solo ve portada y guion; ni fecha, ni número, ni resu
 | Índice | Reels | Alcance mediano | Pasaron de 1.000 personas |
 |---|---|---|---|
 | Muy alto (85-100) | 6 | 1.203 | 4 |
-| Alto (72-84) | 9 | 212 | 3 |
-| Medio (50-71) | 1 | 62 | 0 |
-| Bajo (35-49) | 16 | 112 | 0 |
-| Muy bajo (0-34) | 50 | 82 | 0 |
+| Alto (72-84) | 8 | 310 | 3 |
+| Medio (50-71) | 0 | – | – |
+| Bajo (35-49) | 17 | 114 | 0 |
+| Muy bajo (0-34) | 51 | 80 | 0 |
 
-Spearman con el alcance 0,44 (intervalo del 95 %: 0,22-0,62); acierta 12 de los 15 mejores. **Dentro de los retos casi no distingue**: csf-107 (94 puntos) llegó a 338 personas y csf-75 (83) a 1.326.
+Spearman con el alcance 0,45 (intervalo del 95 %: 0,23-0,63); acierta 12 de los 15 mejores. **Dentro de los retos casi no distingue**: csf-107 (94 puntos) llegó a 338 personas y csf-75 (83) a 1.326.
 
 ## 4. Cómo se usa
 1. Al acabar el guion: `python3 tools/viralidad_test.py puntuar <slug>`. Menos de 72 en un Reel que quiera alcance → cambia la mecánica (regla de una frase + objeto cotidiano + cifra), no los adornos.

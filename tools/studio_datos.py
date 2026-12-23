@@ -48,7 +48,8 @@ def miniatura(slug, out):
     portada són més nous que la miniatura (abans es quedava la versió antiga o sortia en negre)."""
     d = ROOT / "posts" / slug
     mp4, cov = d / "reel.mp4", d / "cover.jpg"
-    src = mp4 if mp4.exists() else cov if cov.exists() else None
+    por = d / "portada.jpg"  # portada pròpia (docs/portadas.md): és la que es veu al feed
+    src = por if (d / "portada.json").exists() and por.exists() else mp4 if mp4.exists() else cov if cov.exists() else None
     if not src:
         FALTEN.append(slug); return ""
     dst = out / "thumbs" / f"{num(slug)}.jpg"

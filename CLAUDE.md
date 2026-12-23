@@ -118,6 +118,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   al «¿cómo?» antes del 40 % y un pago mayor al final. En el spec, `plan.ganxo_tipus` y `plan.marc`.
   Experimentos: con 5 Reels por grupo es lectura preliminar; para adoptar, ≥ 10 por grupo.
 - **E2 ADOPTADO (19-12-2026)**: todos los Reels cierran con una palabra para comentar (146 vs 80 reproducciones de mediana fuera de los retos); con regalo útil si lo hay, si no, pregunta de una palabra o A/B (`docs/viralidad.md` §12).
+- **TEST DE VIRALIDAD (24-12-2026, Pol; `docs/test-viralidad.md`)**: antes de enviar cada Reel, `python3 tools/viralidad_test.py puntuar <slug>` y anota el índice en el mensaje a Pol. Menos de 72 en un Reel que
+  busca alcance → cambia la mecánica (regla de una frase + objeto cotidiano + cifra). Los lunes, `validar` con las estadísticas; se adopta o se descarta con los criterios del documento. Es una ordenación, no una promesa.
 - **REGALOS SOLO SI VALEN LA PENA (17-12-2026, Pol)**: elaborados y muy útiles (herramienta que calcula su caso,
   plantilla que guarda el progreso); si un Reel del día no tiene un regalo así, va sin regalo. `docs/regalos.md`.
 - **UN REGALO (útil) EN LOS REELS (14-12-2026, petición de Pol; `docs/regalos.md`)**: el calendario (csf-94) prometió una plantilla
@@ -134,6 +136,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   miércoles durante 4 semanas, con `media`="carousel" y `prioridad`=2 (Make ya publica carruseles de prioridad 2, sin cambios). Portada del Reel: Make usa el fotograma de 2,5 s
   (`thumb_offset` 2500), así que la escena 1 debe mostrar el gancho **completo** a los 2,5 s (todos los `data-in` ≤ 1,8 s)
   y durar ≥ 3,2 s. Es lo que se ve en la cuadrícula del perfil y en búsquedas: el título del Reel, nunca negro.
+  **PORTADA PROPIA EN TODOS LOS REELS (24-12-2026, Pol; `docs/portadas.md`)**: cada spec lleva `"portada"` (`kicker`, `titulo` de 2-5 palabras, `cifra`, `icono`, `pose`); el render la crea y la
+  añade al final del vídeo, y el registro del data store lleva `portada_ms` (de `post.json`). Sin él, Make usa el fotograma de 2,5 s. Amarillo = retos, claro = pareja/amigos, negro = resto.
   **Portada limpia (21-12-2026, Pol)**: el generador no pone subtítulos karaoke en la escena 1 (la portada salía con trozos de
   frase); el texto de la escena 1 debe bastar sin ellos. `"subs": true` en la escena 1 los recupera.
 - Carrusel (en pausa): 1080×1350, 6-9 slides. 1 Hook → 2 Contexto → 3-6 Desarrollo → 7-8 Ejemplo/contraste → Conclusión + CTA.
