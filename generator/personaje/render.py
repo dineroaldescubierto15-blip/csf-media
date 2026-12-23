@@ -24,10 +24,9 @@ CLAVE = {'sorpresa_pot': .18, 'sacar_hoja': .73, 'sacar_moneda': .52, 'soltar_mo
 _A, _E = ((AQUI / f).read_text(encoding="utf-8") for f in ("acciones.js", "entornos.js"))
 for _n, _d, _k in re.findall(r"^ (\w+):\{dur:([\d.]+),clave:([\d.]+)", _A, re.M): ACC.append(_n); DUR_ACC[_n] = float(_d); CLAVE[_n] = float(_k)
 _claves = lambda n: set(re.findall(r"^ (\w+)(?::\{|\()", _E.split(f"const {n}={{")[1].split("\n};")[0], re.M))
-ENTORNOS, CALLES, OBJETOS = {"habitacion"} | _claves("ENTORNOS"), _claves("CALLES"), _claves("OBJETOS")
+ENTORNOS, CALLES, OBJETOS = _claves("ENTORNOS"), _claves("CALLES"), _claves("OBJETOS")
 DESTINOS, LLEVA = {"edificio", "tienda", "casa"}, {"maletin", "bolsa", "nada"}; CATALOGO = {"entorno": ENTORNOS, "calle": CALLES, "destino": DESTINOS, "lleva": LLEVA}
 EXTERIOR = {"caminar", "sacar_hoja", "detalle_hoja"}
-ENTORNOS |= set(re.findall(r"^ (\w+):\{foto:", _E, re.M))
 TARJ = {'cifra', 'dias', 'regalo', 'calendario', 'lista', 'compara'} | set(re.findall(r"^ (\w+)\(k,t,u\)", (AQUI / "tarjetas.js").read_text(encoding="utf-8"), re.M)); EXPR = {'sorpresa', 'duda', 'complice', 'alegria', 'serio', 'preocupado', 'neutra'}
 
 

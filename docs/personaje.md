@@ -110,14 +110,15 @@ explicado al principio de `acciones.js`; `render.py` la reconoce sola por `nombr
 - si la mano sube por encima del cuello del polo, `manoDelante:1`.
 Las 16 primeras acciones viven en `escena.js` (tablas `SH`, `RK`, `LK`…): no las toques para hacer una nueva.
 
-## 6. Crear un entorno (`generator/personaje/entornos.js`)
-Interiores en `ENTORNOS`, calles en `CALLES`, edificios de destino en `DESTINOS` (y su nombre en `render.py`). Las medidas y zonas visibles están al principio del archivo. Reglas:
-- pared **clara** y sin objetos oscuros entre y 640 y 735 (ahí van los subtítulos); lo que identifica el sitio, entre 750 y 1430, sobre todo a la derecha;
-- mismos trazos planos y paleta apagada que los demás; el dorado, solo en 1-2 detalles; que se reconozca en medio segundo y también desenfocado;
-- `mesa` con el color que toca al sitio.
-
-**Entornos en Blender (prueba del 23-12-2026, pendiente de que Pol la apruebe; hasta entonces, usa los dibujados)**: `cafeteria_3d`. El chico sigue siendo el dibujado; solo el fondo y la mesa son 3D.
-Escena en `generator/escenas3d/entornos/cafeteria.py` (misma geometría en píxeles que el dibujado; `sala` y `mesa` se renderizan una sola vez, ~3 min), imágenes en `fondos/` y ficha `foto` en `entornos.js`.
+## 6. Crear un entorno (Blender, 23-12-2026, aprobado por Pol)
+Los interiores son **fondo + mesa renderizados una sola vez en Blender**; el chico, los objetos de la mano y el bote siguen siendo los dibujados (el personaje entero en 3D se probó y se descartó).
+1. En `generator/escenas3d/entornos/interiores.py`, una función con el nombre del sitio (copia la más parecida) y su color de mesa en `TAULA`. Se mide en píxeles de escenario; piezas: `box`, `torn`
+   (torneado), `taza`, `finestra`, `planta`, `quadre`, `rajoles`, `fusta`. Placas de letrero, vacías: el texto lo pone `entornos.js` (`textos`).
+2. Vista previa: `python interiores.py <nombre> sala 360 12 x.png` (~20 s; necesita un venv con `bpy==5.3.0`). Final: `sala` y `mesa` a 1800 y 36 muestras (~4 min) → `publicar.py`.
+3. Una línea en `ENTORNOS` de `entornos.js`. `render.py` lo reconoce solo.
+Reglas: pared **clara** y sin objetos oscuros entre y 640 y 735 (ahí van los subtítulos); lo que identifica el sitio, entre 750 y 1430, sobre todo a la derecha; luz de ventana por la izquierda, cantos
+redondeados, paleta apagada, dorado solo en 1-2 detalles; que se reconozca en medio segundo y también desenfocado. No subas renders a medias.
+Calles (`CALLES`) y destinos (`DESTINOS`, y su nombre en `render.py`) siguen dibujados: se mueven con paralaje al caminar.
 
 ## 7. Piezas (`generator/personaje/`)
 `motor.js` cabeza, cuerpo, manos (`HAND`), ropa, marcha (captura CMU 02_01, uso libre) y boca (`VIS`) · `acciones.js` y `entornos.js` bibliotecas que crecen con cada guion · `escena.js` habitación, calle, bote,

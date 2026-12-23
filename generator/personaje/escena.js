@@ -42,7 +42,7 @@ function jar(t,dy,n0=6){c.save();c.translate(JX,JB+dy);const last=DROPS.filter(d
  const lab=rr(-72,-134,144,66,12);fillP(c,lab,'#0A0A0A');T('AHORRO',0,-100,28,C.gold);c.restore();
  // monedes en caiguda per sobre del pot
  DROPS.forEach(([a,k],i)=>{const q=(t-a)/.27;if(q>-0.01&&q<.32)coin(JX+k*13,JB+dy+mix(-JH-36,-60,q*q),25,Math.abs(Math.cos(q*7+i)))})}
-function table(dy){if(MESA&&MESA.foto){c.drawImage(FOTOS[MESA.foto],-400,dy-400+(MESA.dy||0),1800,2500);return}const[M1,M2]=MESA||ENT0;const y=JB+dy;c.save();c.shadowColor='rgba(0,0,0,.15)';c.shadowBlur=30;c.shadowOffsetY=10;fillP(c,rr(110,y-6,860,40,14),M1);c.restore();fillP(c,rr(110,y+18,860,18,[0,0,14,14]),M2);fillP(c,rr(168,y+34,44,700,[0,0,8,8]),M2);fillP(c,rr(868,y+34,44,700,[0,0,8,8]),M2)}
+function table(dy){c.drawImage(FOTOS[MESA.foto],-400,dy-400+MESADY,1800,2500)}
 /* subtítulos palabra a palabra */
 const SUB=PLAN.subs;
 function subs(t){let L=null;for(let i=0;i<SUB.length;i++){const a=SUB[i][0][0],b=i+1<SUB.length?SUB[i+1][0][0]:1e9;if(t>=a-.02&&t<b)L=SUB[i]}if(!L&&t<0)L=SUB[0];if(!L)return;let fs=62;const g=20,ms=()=>{c.font=`700 ${fs}px I`;return L.map(w=>c.measureText(w[1]).width)};let ws=ms(),tot=ws.reduce((a,b)=>a+b,0)+g*(L.length-1);while(tot>940&&fs>34){fs-=2;ws=ms();tot=ws.reduce((a,b)=>a+b,0)+g*(L.length-1)}
@@ -72,18 +72,9 @@ const LK=[[0,V(-186,-1268)],[1.2,V(-186,-1262),cut],[2.08,V(-300,-1180),cut],[2.
 const HR=[[0,'hold'],[2.08,'soft',cut],[2.14,'open',.3],[3.36,'relax',cut],[5.62,'hold',cut],[8.28,'relax',cut],[9.9,'soft',cut],[9.98,'point',.22],[11.2,'relax',cut],[11.24,'soft',.2],[11.56,'pinch',.2],[12.55,'soft',.16],[12.9,'relax',.3],[13.7,'soft',.25],[14.0,'pinch',.2],[15.95,'relax',cut],[17.0,'fist',cut],[17.9,'soft',.3],[18.15,'open',.3],[18.68,'hold',cut]];
 const HL=[[0,'hold'],[2.08,'soft',cut],[2.14,'open',.3],[3.36,'grip',cut],[8.28,'soft',cut],[8.34,'point',.25],[9.9,'relax',cut],[11.2,'hold',cut],[15.95,'relax',cut],[17.0,'fist',cut],[17.95,'soft',.3],[18.2,'open',.3],[18.68,'hold',cut]];
 /* habitació fixa de la sèrie, en coordenades d'escenari */
-const ROOMS={},BG={};let MESA=null;const entOf=p=>p.entorno||PLAN.entorno||'habitacion',ENT0=['#c69a66','#a87c4b'];
-function room(n,letrero){const id=n+'|'+(letrero||'');if(ROOMS[id])return ROOMS[id];const k=mk(3600,5000),x=k.getContext('2d');x.scale(2,2);x.translate(400,400);const f=(p,q)=>fillP(x,p,q),R=(a,b,w,h,r=0)=>rr(a,b,w,h,r);ROOMS[id]=k;
- if(ENTORNOS[n]){const E=ENTORNOS[n];if(E.foto){x.drawImage(FOTOS[E.foto],-400,-400,1800,2500);return k}E.dibuja(f,R,x,(d,q,w)=>line(x,d,q,w),(s,a,b,z,q)=>txt(x,s,a,b,z,q,900),{letrero:letrero||E.letrero||''});return k}
- f(R(-400,-1300,1800,3400),'#e6e4dc');f(R(-400,1640,1800,30),'#f1efe8');f(R(-400,1668,1800,500),'#cdb492');for(let i=0;i<9;i++)f(R(-400,1700+i*46,1800,3),'#bfa580');
- // finestra
- f(R(612,770,392,440,10),'#fbfaf6');f(R(630,788,356,404,4),'#d6e6ee');x.save();x.beginPath();x.rect(630,788,356,404);x.clip();x.fillStyle='#f7ecc9';x.beginPath();x.arc(900,860,44,0,TAU);x.fill();[[630,70,230],[706,60,300],[770,84,190],[860,60,270],[926,70,210]].forEach(([a,w,h],i)=>{f(R(a,1192-h,w,h),i%2?'#b9c8cf':'#c6d3d9');for(let m=0;m<h/36-1;m++)for(let n=0;n<3;n++)f(R(a+10+n*(w-14)/3,1206-h+m*36,10,16),'#dfe8ec')});x.restore();f(R(802,788,12,404),'#fbfaf6');f(R(630,980,356,10),'#fbfaf6');f(R(596,1206,424,20,6),'#fbfaf6');
- f(new Path2D('M596,752 L668,752 C662,900 650,1060 628,1240 L586,1240 Z'),'#d9cfbb');f(new Path2D('M1020,752 L950,752 C956,900 968,1060 990,1240 L1032,1240 Z'),'#d9cfbb');f(R(570,742,480,14,7),'#8c7a5e');
- // prestatge
- f(R(-60,1010,300,18,4),'#b58d5c');f(R(-60,1024,300,6),'#94713f');[[-40,96,30,'#35506f'],[-8,112,26,'#C9a03a'],[20,88,34,'#7d5a4a'],[56,104,24,'#8aa08a']].forEach(([a,h,w,q])=>f(R(a,1010-h,w,h,3),q));f(R(120,966,74,44,6),'#f7f5ee');[[-26,-60,.4],[0,-78,0],[26,-60,-.4],[-14,-40,.9],[16,-40,-.9]].forEach(([a,b,q])=>{x.save();x.translate(157+a,966+b*.6);x.rotate(-q);x.fillStyle='#7f9c78';x.beginPath();x.ellipse(0,0,13,36,0,0,TAU);x.fill();x.restore()});
- // quadre amb gràfic
- f(R(20,790,170,130,6),'#2b2a27');f(R(30,800,150,110,3),'#fbfaf6');x.strokeStyle=C.gold;x.lineWidth=7;x.lineJoin='round';x.stroke(new Path2D('M46,886 L80,860 L108,870 L160,820'));
- return k}
+const ROOMS={},BG={};let MESA=null,MESADY=0;const entOf=p=>p.entorno||PLAN.entorno||'habitacion';
+function room(n,letrero){const id=n+'|'+(letrero||'');if(ROOMS[id])return ROOMS[id];const E=ENTORNOS[n]||ENTORNOS.habitacion,k=mk(1800,2500),x=k.getContext('2d');x.drawImage(FOTOS[E.foto],0,0,1800,2500);
+ for(const[a,b,z,w,r,s]of E.textos||[]){x.save();x.translate(400+a,400+b);x.rotate(r);txt(x,s||letrero||E.letrero,0,0,z,C.gold,w);x.restore()}return ROOMS[id]=k}
 const LYING=[];for(let a=0;a<8;a++)for(let b=0;b<6;b++)LYING.push([88-b*34-(a%2)*8,-196+a*25]);LYING.sort((p,q)=>(q[0]*.86-q[1]*.5)-(p[0]*.86-p[1]*.5));const HEAP=[];for(let r=0;r<6;r++)for(let i=0;i<12-r*2;i++)HEAP.push([(i-(11-r*2)/2)*31+((r*7+i*3)%5-2)*2,-22-r*21,((i*31+r*17)%7-3)*.13]);
 HEAP.sort((a,b)=>(-a[1]*1.5+Math.abs(a[0]))-(-b[1]*1.5+Math.abs(b[0])));
 function heap(n){HEAP.slice(0,Math.min(n,HEAP.length)).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).forEach(h=>coin(720+h[0],JB+h[1],25,.96,h[2]))}
@@ -195,7 +186,7 @@ function draw(t){
  else{const ROOM=room(entOf(pl),pl.letrero);const p=.93,bz=mix(1,z,p),bx=tx+SX*(z-bz),by=ty+900*(z-bz);let im=ROOM;if(z0>1.3){if(!BG[PI]){const b=mk(1800,2500),q=b.getContext('2d');q.filter=`blur(${Math.min(9,3+z0*2.6)/z0}px)`;q.drawImage(ROOM,0,0,1800,2500);BG[PI]=b}im=BG[PI]}c.drawImage(im,bx-400*bz,by-400*bz,1800*bz,2500*bz);if(wc>0){c.globalAlpha=wc;c.drawImage(room(entOf(PLS[0]),PLS[0].letrero),bx-400*bz,by-400*bz,1800*bz,2500*bz);c.globalAlpha=1}}
  // ---- cos
  let Q=pose(TT,si);if(wb>0){const pi=PI;PI=0;RT=tp;const B=pose(tp,0);PI=pi;RT=t;Q=lerpO(Q,B,wb)}const{P,jr,jc}=Q,heldA=si<2,heldB=kind==='pot',hang=si>=8&&si<=11?1:0,ph=WP;
- LAY=null;MESA=(ENTORNOS[entOf(LOOP&&wb>.5?PLS[0]:pl)]||{}).mesa;const AD=SH[si][4],TA=TT-SH[si][0];
+ LAY=null;MESA=ENTORNOS[entOf(LOOP&&wb>.5?PLS[0]:pl)].mesa;const AD=SH[si][4];MESADY=AD&&AD.detras?14:-10;const TA=TT-SH[si][0];
  // objectes
  if(heldA||heldB){const n=heldA?34-(t-SP0)*17:34-(LOOP?Math.max(0,tp-SP0)*17:0);P.over=(cx,rl,rr_)=>{cx.save();cx.scale(1/SS,1/SS);cx.translate(-SX,-SY);jarAt(jc.x,jc.y,jr,Math.max(0,Math.round(n)));cx.restore();rl()};P.order=['R','L'];LAY={jc,jr}}
  const lleva=pl.lleva||PLAN.lleva||'maletin';if(walkS&&lleva==='bolsa')P.armL.behind=(cx,p)=>bolsa(cx,p,Math.sin(ph*TAU+.8)*.08);else if(walkS&&lleva==='nada')P.armL.hand=HAND.relax;else if(walkS)P.armL.behind=(cx,p)=>brief(cx,p,Math.sin(ph*TAU+.8)*.1);
