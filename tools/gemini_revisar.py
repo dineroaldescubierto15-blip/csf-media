@@ -104,9 +104,9 @@ def main():
     if out:
         out.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     print(f"Gemini ({MODEL}): {res.get('veredicto')} · {res.get('resumen', '')}")
-    for p in sorted(res.get("problemas", []), key=lambda p: p.get("t", 0)):
+    for p in sorted(res.get("problemas", []), key=lambda p: float(p.get("t") or 0) if str(p.get("t") or 0).replace(".", "", 1).isdigit() else 0):
         fix = f" → {p['arreglo']}" if p.get("arreglo") else ""
-        print(f"  {p.get('t', 0):>5.1f}s [{p.get('gravedad')}/{p.get('tipo')}] {p.get('detalle')}{fix}")
+        print(f"  {str(p.get('t', 0)):>5}s [{p.get('gravedad')}/{p.get('tipo')}] {p.get('detalle')}{fix}")
     sys.exit(0 if res.get("veredicto") == "OK" else 2)
 
 
