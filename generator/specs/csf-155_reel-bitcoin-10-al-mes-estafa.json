@@ -1,0 +1,266 @@
+{
+ "slug": "csf-155_reel-bitcoin-10-al-mes-estafa",
+ "voice": "csf",
+ "music_seed": 155,
+ "portada": {
+  "kicker": "BITCOIN",
+  "titulo": "¿10 % al mes?",
+  "cifra": "30.913 €",
+  "icono": "triangle-alert",
+  "pose": "duda",
+  "tema": "negro"
+ },
+ "personaje": {
+  "bucle": false,
+  "entorno": "cafeteria",
+  "lleva": "nada",
+  "analisis": {
+   "idea": "Te prometen un 10 % al mes con bitcoin. La cuenta: 1.000 € serían 3.138 € en un año y 30.913 € en tres; la bolsa mundial da un 9 % al año. La CNMV lo marca como señal de estafa y el arreglo es buscar el nombre en sus advertencias.",
+   "entornos": "Cafetería (le llega el mensaje al móvil), oficina (hace la cuenta en el portátil y busca en la CNMV) y vuelta a la cafetería para la pregunta.",
+   "nuevo": "nada, porque mirar_objeto con el móvil, portatil, negar y las tarjetas cifra y lista cuentan cada frase"
+  }
+ },
+ "scenes": [
+  {
+   "voz": "¿Un diez por ciento al mes con bitcoin, garantizado? Así pierde la gente sus ahorros. Y se evita en un minuto.",
+   "texto": "¿Un 10 % al mes con bitcoin, garantizado? Así pierde la gente sus ahorros. Y se evita en un minuto.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "le llega la oferta al móvil y la enseña",
+     "evento": "garantizado",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "BITCOIN|GARANTIZADO",
+      "cifra": "+10 %/mes"
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "así se pierden ahorros",
+     "en": "Así",
+     "expresion": "preocupado"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "y se evita en un minuto",
+     "en": "evita"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TE LO PROMETEN POR MENSAJE",
+    "cifra": "10 % al mes",
+    "sub": "«garantizado»",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Haz la cuenta. Un diez por ciento al mes es más de un doscientos por ciento al año. Mil euros serían tres mil ciento treinta y ocho.",
+   "texto": "Haz la cuenta. Un 10 % al mes es más de un 200 % al año. 1.000 euros serían 3.138.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "hace la cuenta en el portátil",
+     "entorno": "oficina",
+     "evento": "mes"
+    },
+    {
+     "accion": "cara",
+     "por": "más de un doscientos por ciento: sorpresa",
+     "en": "200",
+     "entorno": "oficina",
+     "expresion": "sorpresa"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la cifra del año",
+     "en": "1.000",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "1.000 € AL 10 % CADA MES",
+    "cifra": "3.138 €",
+    "en": "3.138",
+    "sub": "en un año: +214 %"
+   }
+  },
+  {
+   "voz": "Y en tres años, más de treinta mil.",
+   "texto": "Y en 3 años, más de 30.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "demasiado bonito para ser verdad",
+     "entorno": "oficina",
+     "evento": "30.000"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "Y EN 3 AÑOS",
+    "cifra": "30.913 €",
+    "en": "30.000",
+    "sub": "×31 lo que pusiste"
+   }
+  },
+  {
+   "voz": "La bolsa mundial ha dado un nueve por ciento al año, de media. Y la ce-ene-eme-uve lo marca como señal de estafa: rentabilidad garantizada y prisa por pagar.",
+   "texto": "La bolsa mundial ha dado un 9 % al año, de media. Y la CNMV lo marca como señal de estafa: rentabilidad garantizada y prisa por pagar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "el dato real de la bolsa en la tarjeta",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "cara",
+     "por": "la CNMV lo dice en serio",
+     "en": "CNMV",
+     "entorno": "oficina",
+     "expresion": "serio"
+    },
+    {
+     "accion": "negar",
+     "por": "señal de estafa",
+     "en": "estafa",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "las dos señales",
+     "en": "garantizada",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "SEÑALES DE ESTAFA · CNMV",
+    "lineas": [
+     [
+      "Bolsa mundial: 9 % al año",
+      "",
+      "9"
+     ],
+     [
+      "Rentabilidad garantizada",
+      "",
+      "garantizada"
+     ],
+     [
+      "Prisa por pagar",
+      "",
+      "prisa"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "El arreglo: antes de pagar, busca el nombre en la web de la ce-ene-eme-uve, en advertencias. Un minuto.",
+   "texto": "El arreglo: antes de pagar, busca el nombre en la web de la CNMV, en «advertencias». Un minuto.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "busca el nombre en la web",
+     "entorno": "oficina",
+     "evento": "busca"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la web y la sección",
+     "en": "web",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "un minuto",
+     "en": "Un",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL ARREGLO",
+    "cifra": "cnmv.es",
+    "en": "busca",
+    "sub": "busca el nombre en «advertencias»"
+   }
+  },
+  {
+   "voz": "¿Te ha llegado un mensaje así? Comenta sí o no.",
+   "texto": "¿Te ha llegado un mensaje así? Comenta SÍ o NO.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "vuelve el móvil del principio",
+     "evento": "así",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "BITCOIN|GARANTIZADO",
+      "cifra": "+10 %/mes"
+     }
+    },
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo",
+     "en": "Comenta"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿TE HA LLEGADO UNO?",
+    "a": [
+     "Comenta",
+     "SÍ"
+    ],
+    "b": [
+     "Comenta",
+     "NO"
+    ],
+    "en": 0,
+    "b_en": "NO"
+   }
+  }
+ ],
+ "plan": {
+  "formato": "Bitcoin · Haz la cuenta + error con arreglo (tema 14 de docs/bitcoin.md)",
+  "idea": "Un 10 % al mes «garantizado» con bitcoin no cuadra: la cuenta, la señal de la CNMV y el arreglo de un minuto.",
+  "ganchos": [
+   "¿Un 10 % al mes con bitcoin, garantizado? Así pierde la gente sus ahorros. Y se evita en un minuto. (5,4,4)",
+   "1.000 € al 10 % al mes: 30.913 € en tres años. Ahí está el problema. (4,5,3)",
+   "Te llega este mensaje: bitcoin, 10 % al mes. Haz esta cuenta. (4,4,5)"
+  ],
+  "gancho": "¿Un 10 % al mes con bitcoin, garantizado? Así pierde la gente sus ahorros. Y se evita en un minuto.",
+  "ganxo_tipus": "error+arreglo",
+  "marc": "error que cuesta + arreglo",
+  "arco": [
+   "70: la oferta en el móvil",
+   "90: la cuenta, más de un 200 % al año",
+   "pico: 30.913 € en tres años",
+   "pico: 9 % de la bolsa y la señal de la CNMV",
+   "pico: el arreglo de un minuto",
+   "cierre: SÍ o NO"
+  ],
+  "bucle": "«se evita en un minuto» se promete en la escena 1 y se paga en la 5; el móvil del principio vuelve al cierre",
+  "donde_se_aplana": "escena 4 (señales): la salva el negar en «estafa» y la lista que entra palabra a palabra",
+  "por_que_se_comparte": "Todo el mundo tiene a alguien a quien le han llegado estos mensajes: se manda para avisar.",
+  "fuentes": [
+   "Cálculo propio: 1,1^12 = 3,138 (1.000 € → 3.138 €); 1,1^36 = 30,91 (30.913 €)",
+   "CNMV, guía de estafas con criptoactivos (02-12-2026, Europa Press/elderecho.com): señales de alerta, rentabilidad garantizada en poco tiempo y presión para actuar con urgencia",
+   "Curvo, MSCI World en euros (datos a nov. 2026): 9,1 % anualizado a 20 años"
+  ],
+  "visual": "personaje CSF (cafetería + oficina)",
+  "experimentos": [
+   "E1"
+  ]
+ }
+}
