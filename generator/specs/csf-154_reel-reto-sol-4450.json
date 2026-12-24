@@ -1,0 +1,278 @@
+{
+ "slug": "csf-154_reel-reto-sol-4450",
+ "voice": "csf",
+ "music_seed": 154,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 21",
+  "titulo": "El reto del sol",
+  "cifra": "4.450 €",
+  "icono": "sun",
+  "pose": "moneda",
+  "tema": "oro"
+ },
+ "personaje": {
+  "bucle": true,
+  "bote": "2027",
+  "entorno": "habitacion",
+  "analisis": {
+   "idea": "Cada día guardas 1 € por cada hora de sol (la que marca el móvil, redondeada): 4.450 € en 2027 en Madrid, casi igual en cualquier ciudad de España.",
+   "entornos": "Habitación (el bote: abre y cierra el bucle y recibe las monedas), parque (el sol, la luz del día) y habitación otra vez para las cifras.",
+   "nuevo": "nada, porque el parque da la luz del día y el bote cuenta las monedas; las horas de sol van en las tarjetas compara y lista"
+  }
+ },
+ "scenes": [
+  {
+   "voz": "Son cuatro mil cuatrocientos cincuenta. Solo mirando el sol.",
+   "texto": "Son 4.450. Solo mirando el sol.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abocar_pot",
+     "por": "el bote del año se vacía: el resultado primero"
+    },
+    {
+     "accion": "sorpresa_pot",
+     "por": "y solo mirando el sol",
+     "en": "Solo"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 21",
+    "cifra": "4.450 €",
+    "sub": "1 € por cada hora de sol",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto del sol. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del sol. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "sale a la calle con sol: el nombre del reto",
+     "calle": "parque",
+     "destino": "casa",
+     "rotulo": "SOL",
+     "lleva": "nada"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "la promesa de la plantilla",
+     "en": "plantilla"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SOL",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada día, un euro por cada hora de sol. El uno de enero, nueve. El veintiuno de junio, quince.",
+   "texto": "La regla: cada día, 1 euro por cada hora de sol. El 1 de enero, 9. El 21 de junio, 15.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "la regla: piensa en las horas de sol del día"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "un euro por hora: la tarjeta",
+     "en": "euro"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "el uno de enero, nueve",
+     "en": "enero",
+     "evento": "9"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "caen los nueve",
+     "en": "9",
+     "evento": "9",
+     "etiqueta": "+9 €"
+    },
+    {
+     "accion": "cartera",
+     "por": "en junio, más horas: saca más monedas",
+     "en": "21"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "caen quince",
+     "en": "15",
+     "evento": "15",
+     "etiqueta": "+15 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "HORAS DE SOL · MADRID 2027",
+    "a": [
+     "1 de enero",
+     "9 €"
+    ],
+    "b": [
+     "21 de junio",
+     "15 €"
+    ],
+    "en": "enero",
+    "b_en": "junio"
+   }
+  },
+  {
+   "voz": "Enero, con días cortos, suma trescientos. Julio, cuatrocientos cincuenta y nueve.",
+   "texto": "Enero, con días cortos, suma 300. Julio, 459.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "enseña en el móvil las horas de sol de enero",
+     "evento": "cortos",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "ENERO|HORAS DE SOL",
+      "cifra": "300 €"
+     }
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "julio, el mes con más sol",
+     "en": "Julio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE GUARDAS EN UN MES",
+    "lineas": [
+     [
+      "Enero",
+      "300 €",
+      "300"
+     ],
+     [
+      "Julio",
+      "459 €",
+      "459"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Doce meses de dos mil veintisiete: cuatro mil cuatrocientos cincuenta. Y en Sevilla o Bilbao, casi igual.",
+   "texto": "12 meses de 2027: 4.450. Y en Sevilla o Bilbao, casi igual.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote del año entero"
+    },
+    {
+     "accion": "celebrar",
+     "por": "la cifra del año",
+     "en": "4.450",
+     "evento": "4.450"
+    },
+    {
+     "accion": "encogerse",
+     "por": "da igual la ciudad",
+     "en": "casi"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "12 MESES DE 2027",
+    "cifra": "4.450 €",
+    "en": "4.450",
+    "sub": "Sevilla 4.469 € · Bilbao 4.442 €",
+    "sub_en": "Sevilla"
+   }
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son dos mil doscientos veinticinco.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son 2.225.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "entero o a la mitad, una opción en cada mano",
+     "evento": "mitad",
+     "a": [
+      "Entero",
+      "4.450 €"
+     ],
+     "b": [
+      "A la mitad",
+      "2.225 €"
+     ]
+    },
+    {
+     "accion": "cara",
+     "por": "la versión fácil, con complicidad",
+     "en": "son",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "2.225 €",
+    "en": "mitad",
+    "sub": "50 céntimos por hora de sol"
+   }
+  },
+  {
+   "voz": "Comenta sol y te llega la plantilla gratis.",
+   "texto": "Comenta «SOL» y te llega la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "final_pot",
+     "por": "pide la palabra y el bote vuelve a volcarse: enlaza con el inicio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SOL",
+    "palabra_en": "Comenta"
+   }
+  }
+ ],
+ "plan": {
+  "formato": "Reto de ahorro N.º 21 (fórmula del calendario, 7 escenas)",
+  "idea": "El reto del sol: 1 € por cada hora de sol del día. 4.450 € en 2027 (Madrid); a la mitad, 2.225 €.",
+  "variable_que_cambia": "regla nueva con un objeto cotidiano (las horas de sol que marca el móvil)",
+  "ganchos": [
+   "Son 4.450. Solo mirando el sol. (5,5,4)",
+   "Cuando hay más sol, ahorras más. (4,3,4)",
+   "Nueve euros en enero, quince en junio. (3,5,3)"
+  ],
+  "gancho": "Son 4.450. Solo mirando el sol.",
+  "ganxo_tipus": "cifra + solo + acción cotidiana",
+  "marc": "ganancia",
+  "arco": [
+   "70: el bote volcado y la cifra del año",
+   "90: la promesa de la plantilla",
+   "pico: 9 € en enero, 15 € en junio",
+   "pico: 300 € en enero, 459 € en julio",
+   "pico: 4.450 € y da igual la ciudad",
+   "pico: a la mitad",
+   "cierre: palabra SOL"
+  ],
+  "bucle": "la plantilla se promete en la escena 2 y se paga al final; final_pot enlaza con abocar_pot",
+  "donde_se_aplana": "escena 4 (meses): la salva el cambio de plano y las dos cifras que entran en su palabra",
+  "por_que_se_comparte": "Regla sorprendente y fácil de explicar en una frase; cae en fecha de propósitos de enero.",
+  "palabra_reto": "SOL",
+  "fuentes": [
+   "Cálculo propio con la biblioteca astral (orto y ocaso, 2027): Madrid 4.450 h redondeando cada día a la hora más cercana (9 h el 1-1, 15 h el 21-6; enero 300, julio 459); Sevilla 4.469; Bilbao 4.442; Barcelona 4.445"
+  ],
+  "visual": "personaje CSF (habitación con el bote + parque)",
+  "experimentos": []
+ }
+}
