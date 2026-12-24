@@ -1,0 +1,35 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Análisis: Entrar en un piso de alquiler de 60 m² pide 1.824 € el primer día (fianza + primer mes): 5 € al día durante un año.
+Entornos: banco, calle, oficina, piso_vacio · nuevo: Se usa el piso vacío con el letrero SE ALQUILA y las llaves.
+Plan: 50.9 s, 29 planos, bucle no
+    0.00  mirar_objeto (clave 1.18)
+    1.66  abrir_brazos
+    3.48  caminar
+    6.86  mirar_objeto (clave 6.86)
+    8.14  negar
+    9.26  senalar_tarjeta
+   10.62  cara
+   11.60  balanza (clave 12.86)
+   13.64  pagar (clave 14.20)
+   15.88  senalar_tarjeta
+   17.40  abrir_brazos
+   18.82  portatil (clave 20.44)
+   21.74  encogerse
+   23.56  senalar_tarjeta
+   25.14  dedo_arriba
+   26.84  abrir_brazos
+   27.56  mirar_objeto (clave 29.26)
+   29.74  cara
+   30.76  senalar_tarjeta
+   31.74  negar
+   33.60  dedo_arriba
+   36.00  abrir_brazos
+   38.32  mirar_objeto (clave 40.16)
+   41.74  cara
+   43.60  senalar_abajo
+   44.92  senalar_tarjeta
+   46.16  dedo_arriba
+   48.58  cara
+   49.54  pensar
+Física: 1526 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 0 []
+OK /home/runner/work/csf-media/csf-media/posts/csf-142_reel-meta-llaves-1824/reel.mp4 (50.9 s)
