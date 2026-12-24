@@ -1,0 +1,286 @@
+{
+ "slug": "csf-153_reel-ab-piso-o-fondo-indexado",
+ "voice": "csf",
+ "music_seed": 153,
+ "portada": {
+  "kicker": "¿A O B? · N.º 1",
+  "titulo": "¿Piso o fondo?",
+  "cifra": "6,5 % o 9,1 %",
+  "icono": "scale",
+  "pose": "duda",
+  "tema": "negro"
+ },
+ "personaje": {
+  "bucle": false,
+  "entorno": "piso_vacio",
+  "letrero": "SE ALQUILA",
+  "lleva": "nada",
+  "analisis": {
+   "idea": "El dilema de siempre con datos de hoy: piso para alquilar (6,5 % bruto, idealista) o fondo indexado mundial (9,1 % al año en 20 años, con caídas de más de la mitad). No se dice cuál es mejor: se pregunta.",
+   "entornos": "Piso vacío con SE ALQUILA (la opción A y sus gastos), oficina con el portátil (la opción B y su caída) y vuelta al piso para la pregunta.",
+   "nuevo": "nada, porque balanza, mirar_objeto con papel, portatil y los dos interiores ya cuentan cada frase"
+  }
+ },
+ "scenes": [
+  {
+   "voz": "¿Piso para alquilar o fondo indexado? Uno te da trabajo. El otro, sustos.",
+   "texto": "¿Piso para alquilar o fondo indexado? Uno te da trabajo. El otro, sustos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "las dos opciones, una en cada mano, desde el primer fotograma",
+     "evento": "indexado",
+     "a": [
+      "Piso",
+      "6,5 %"
+     ],
+     "b": [
+      "Fondo",
+      "9,1 %"
+     ]
+    },
+    {
+     "accion": "cara",
+     "por": "el contraste: trabajo frente a sustos",
+     "en": "Uno",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿A O B? · N.º 1",
+    "a": [
+     "A · Piso",
+     "6,5 %"
+    ],
+    "b": [
+     "B · Fondo",
+     "9,1 %"
+    ],
+    "en": -0.6,
+    "b_en": -0.5
+   }
+  },
+  {
+   "voz": "El piso renta un seis y medio por ciento bruto al año, según idealista. Y si la vivienda sube, ganas más.",
+   "texto": "El piso renta un 6,5 % bruto al año, según idealista. Y si la vivienda sube, ganas más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "enseña el anuncio del piso con su rentabilidad",
+     "evento": "bruto",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "ALQUILER|BRUTO",
+      "cifra": "6,5 %"
+     }
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la cifra de idealista en la tarjeta",
+     "en": "según"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "y además, si sube la vivienda",
+     "en": "si"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A · PISO PARA ALQUILAR",
+    "cifra": "6,5 %",
+    "en": "6,5",
+    "sub": "bruto al año · idealista, 2.º trim. 2026"
+   }
+  },
+  {
+   "voz": "Pero de ahí salen el i-be-i, la comunidad, los arreglos y los meses sin inquilino.",
+   "texto": "Pero de ahí salen el IBI, la comunidad, los arreglos y los meses sin inquilino.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "cae en la cuenta de lo que se come el alquiler",
+     "evento": "salen"
+    },
+    {
+     "accion": "cara",
+     "por": "los arreglos: gesto de fastidio",
+     "en": "arreglos",
+     "expresion": "duda"
+    },
+    {
+     "accion": "encogerse",
+     "por": "los meses vacíos: no hay nada que hacer",
+     "en": "meses"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE SALE DEL 6,5 %",
+    "lineas": [
+     [
+      "IBI",
+      "",
+      "IBI"
+     ],
+     [
+      "Comunidad",
+      "",
+      "comunidad"
+     ],
+     [
+      "Arreglos",
+      "",
+      "arreglos"
+     ],
+     [
+      "Meses sin inquilino",
+      "",
+      "meses"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "El fondo indexado mundial ha dado un nueve por ciento al año, de media, en veinte años.",
+   "texto": "El fondo indexado mundial ha dado un 9 % al año, de media, en 20 años.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "mira el histórico del índice en el portátil",
+     "entorno": "oficina",
+     "evento": "9"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "el nueve por ciento en la tarjeta",
+     "en": "al"
+    },
+    {
+     "accion": "cara",
+     "por": "de media: la palabra importante",
+     "en": "media",
+     "entorno": "oficina",
+     "expresion": "serio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "B · FONDO INDEXADO MUNDIAL",
+    "cifra": "9,1 %",
+    "en": "9",
+    "sub": "al año de media, 2006-2026 · MSCI World en euros (Curvo)"
+   }
+  },
+  {
+   "voz": "Sin inquilinos ni arreglos. Pero llegó a caer más de la mitad, y tardó trece años en volver.",
+   "texto": "Sin inquilinos ni arreglos. Pero llegó a caer más de la mitad, y tardó 13 años en volver.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "sin inquilinos ni arreglos: libre",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "negar",
+     "por": "pero la caída",
+     "en": "caer",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "cara",
+     "por": "trece años esperando",
+     "en": "13",
+     "entorno": "oficina",
+     "expresion": "preocupado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "aguja",
+    "titulo": "PEOR CAÍDA (2000-2014)",
+    "cifra": "-55,7 %",
+    "valor": 0.557,
+    "zona": 0.3,
+    "sub": "13 años hasta recuperarse",
+    "en": "caer"
+   }
+  },
+  {
+   "voz": "Tú, ¿cuál eliges? Comenta A o B.",
+   "texto": "Tú, ¿cuál eliges? Comenta A o B.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "vuelve el dilema para que elija quien mira",
+     "a": [
+      "A",
+      "Piso"
+     ],
+     "b": [
+      "B",
+      "Fondo"
+     ],
+     "evento": "eliges"
+    },
+    {
+     "accion": "senalar_abajo",
+     "por": "comenta aquí abajo",
+     "en": "Comenta"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "COMENTA A O B",
+    "a": [
+     "A",
+     "Piso"
+    ],
+    "b": [
+     "B",
+     "Fondo"
+    ],
+    "en": 0,
+    "b_en": "B"
+   }
+  }
+ ],
+ "plan": {
+  "formato": "¿A o B? · N.º 1 (dilema con cifras, idea I01 del banco)",
+  "idea": "Piso para alquilar o fondo indexado: las dos cifras, lo que se come cada una y la pregunta.",
+  "ganchos": [
+   "¿Piso para alquilar o fondo indexado? Uno te da trabajo. El otro, sustos. (5,4,5)",
+   "6,5 % o 9,1 %: el mismo dinero, dos caminos. (4,5,4)",
+   "Todo el mundo te dice que compres piso. Mira esta otra cifra. (4,3,4)"
+  ],
+  "gancho": "¿Piso para alquilar o fondo indexado? Uno te da trabajo. El otro, sustos.",
+  "ganxo_tipus": "dilema directo con dos cifras",
+  "marc": "neutro (ganancia en los dos lados, coste de cada uno)",
+  "bucle": "«trabajo» y «sustos» se prometen en la escena 1 y se pagan en la 3 (gastos del piso) y la 5 (caída del fondo); la pregunta del cierre vuelve a la balanza del principio",
+  "por_que_se_comparte": "Es la discusión de cualquier cena familiar: se manda a quien dice que el ladrillo nunca falla (o al revés).",
+  "fuentes": [
+   "idealista vía Infobae/Europa Press (06-07-2026): rentabilidad bruta de la vivienda en alquiler, 6,5 % (2.º trim. 2026)",
+   "Curvo, backtest MSCI World en euros (datos a nov. 2026, consultado el 24-12-2026): 9,1 % anualizado a 20 años; peor caída −55,7 % (ago. 2000 - feb. 2014, 13 años y 6 meses)"
+  ],
+  "visual": "personaje CSF (piso vacío + oficina)",
+  "experimentos": [
+   "E7"
+  ],
+  "idea_banco": "I01",
+  "arco": [
+   "70: dilema con dos cifras y «trabajo / sustos»",
+   "90: 6,5 % y además la vivienda sube",
+   "pico: lo que se come el alquiler",
+   "pico: 9,1 % de media",
+   "pico: −55,7 % y 13 años",
+   "cierre: A o B"
+  ],
+  "donde_se_aplana": "escena 4 (dato del fondo): la salva el cambio de sitio a la oficina y el giro inmediato de la caída"
+ }
+}
