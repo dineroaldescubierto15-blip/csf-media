@@ -72,7 +72,7 @@ def aplicar(slugs):
         d = round(d, 3); t = o / ".p.mp4"; T = round(d + COLA, 3)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-loop", "1", "-framerate", "30", "-t", str(COLA), "-i", str(im), "-filter_complex",
                         f"[0:v]trim=0:{d},setpts=PTS-STARTPTS,fps=30,format=yuv420p,setsar=1[a];[1:v]scale=1080:1920,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v];[0:a]atrim=0:{d},apad=whole_dur={T}[s]", "-map", "[v]", "-map", "[s]",
-                        "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-maxrate", "8M", "-bufsize", "16M", "-force_key_frames", f"{d}", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                        "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-maxrate", f"{min(8000, int(17e6 * 8 / T / 1000) - 160)}k", "-bufsize", "4M", "-force_key_frames", f"{d}", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                         "-c:a", "aac", "-b:a", "160k", "-t", str(T), "-movflags", "+faststart", str(t)], check=True)
         t.replace(v); ms = int(d * 1000 + COLA * 450); (o / "cover.jpg").write_bytes(im.read_bytes())
         j.write_text(json.dumps({"video": d, "con_portada": round(dur(v), 3), "portada_ms": ms})); print(f"{s}: portada en {ms} ms ({d:.1f} s de vídeo)")
