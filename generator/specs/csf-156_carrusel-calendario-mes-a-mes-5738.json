@@ -1,0 +1,142 @@
+{
+ "slug": "csf-156_carrusel-calendario-mes-a-mes-5738",
+ "carrusel": true,
+ "slides": [
+  {
+   "t": "portada",
+   "tema": "oro",
+   "kicker": "Reto de ahorro n.º 9",
+   "titulo": "El calendario, mes a mes",
+   "cifra": "5.738 €",
+   "icono": "calendar-days",
+   "pose": "moneda"
+  },
+  {
+   "t": "dato",
+   "tema": "negro",
+   "kicker": "La regla",
+   "cifra": "Día 13 = 13 €",
+   "texto": "Cada día guardas **el número del día**. El 1, un euro. El 31, treinta y uno."
+  },
+  {
+   "t": "mes",
+   "tema": "claro",
+   "titulo": "Enero, día a día",
+   "dias": 31,
+   "primer": 4,
+   "total": [
+    "Enero de 2027 suma",
+    "496 €"
+   ]
+  },
+  {
+   "t": "tabla",
+   "tema": "negro",
+   "titulo": "De enero a junio",
+   "cab": [
+    "Mes",
+    "Guardas",
+    "Llevas"
+   ],
+   "filas": [
+    [
+     "Enero",
+     "496 €",
+     "496 €"
+    ],
+    [
+     "Febrero",
+     "406 €",
+     "902 €"
+    ],
+    [
+     "Marzo",
+     "496 €",
+     "1.398 €"
+    ],
+    [
+     "Abril",
+     "465 €",
+     "1.863 €"
+    ],
+    [
+     "Mayo",
+     "496 €",
+     "2.359 €"
+    ],
+    [
+     "Junio",
+     "465 €",
+     "2.824 €"
+    ]
+   ]
+  },
+  {
+   "t": "tabla",
+   "tema": "negro",
+   "titulo": "De julio a diciembre",
+   "cab": [
+    "Mes",
+    "Guardas",
+    "Llevas"
+   ],
+   "filas": [
+    [
+     "Julio",
+     "496 €",
+     "3.320 €"
+    ],
+    [
+     "Agosto",
+     "496 €",
+     "3.816 €"
+    ],
+    [
+     "Septiembre",
+     "465 €",
+     "4.281 €"
+    ],
+    [
+     "Octubre",
+     "496 €",
+     "4.777 €"
+    ],
+    [
+     "Noviembre",
+     "465 €",
+     "5.242 €"
+    ],
+    [
+     "Diciembre",
+     "496 €",
+     "5.738 €"
+    ]
+   ],
+   "nota": "Cálculo propio con el calendario de 2027. Es ahorro, no inversión: no da rentabilidad."
+  },
+  {
+   "t": "contra",
+   "tema": "claro",
+   "titulo": "¿Demasiado? Hazlo a la mitad",
+   "a": [
+    "Entero",
+    "5.738 €",
+    "El día 13 guardas 13 €. Unos 478 € al mes de media."
+   ],
+   "b": [
+    "A la mitad",
+    "2.869 €",
+    "El día 13 guardas 6,50 €. Unos 239 € al mes de media."
+   ],
+   "nota": "5.738 ÷ 12 = 478,17 €. 2.869 ÷ 12 = 239,08 €."
+  },
+  {
+   "t": "cierre",
+   "tema": "oro",
+   "titulo": "Guárdalo para enero",
+   "texto": "Y si quieres la plantilla para tachar cada día, te la envío gratis por privado.",
+   "accion": "Comenta CALENDARIO",
+   "pose": "senala"
+  }
+ ]
+}

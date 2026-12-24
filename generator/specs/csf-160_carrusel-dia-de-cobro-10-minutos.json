@@ -1,0 +1,109 @@
+{
+ "slug": "csf-160_carrusel-dia-de-cobro-10-minutos",
+ "carrusel": true,
+ "slides": [
+  {
+   "t": "portada",
+   "tema": "oro",
+   "kicker": "Guárdalo para fin de mes",
+   "titulo": "Has cobrado. Haz esto primero",
+   "cifra": "10 minutos",
+   "icono": "banknote",
+   "pose": "senala"
+  },
+  {
+   "t": "dato",
+   "tema": "negro",
+   "kicker": "Minuto 1",
+   "titulo": "Aparta antes de gastar",
+   "cifra": "10 %",
+   "texto": "Con 1.400 € son **140 €**. Si no llegas, empieza con el 3 %: 42 €. Lo que importa es que salga primero."
+  },
+  {
+   "t": "lista",
+   "tema": "claro",
+   "kicker": "Minutos 2 a 5",
+   "titulo": "Separa lo que ya tiene dueño",
+   "filas": [
+    [
+     "house",
+     "Alquiler o hipoteca"
+    ],
+    [
+     "zap",
+     "Luz, agua, gas e internet"
+    ],
+    [
+     "credit-card",
+     "Cuotas y préstamos|Si es una tarjeta, paga el total, no el mínimo"
+    ],
+    [
+     "calendar-clock",
+     "Los pagos anuales|Seguro del coche, IBI: divide entre 12"
+    ]
+   ]
+  },
+  {
+   "t": "contra",
+   "tema": "negro",
+   "kicker": "Minuto 6",
+   "titulo": "El truco de los pagos anuales",
+   "a": [
+    "De golpe",
+    "480 €",
+    "El seguro del coche te rompe el mes que llega."
+   ],
+   "b": [
+    "Entre 12",
+    "40 € al mes",
+    "Lo apartas cada mes y, cuando llega, ya está."
+   ],
+   "nota": "Ejemplo: 480 € ÷ 12 = 40 €."
+  },
+  {
+   "t": "dato",
+   "tema": "claro",
+   "kicker": "Minuto 8",
+   "titulo": "Lo que queda, entre semanas",
+   "cifra": "÷ 4,3",
+   "texto": "Si te quedan 430 € para el mes, son **100 € a la semana**. Un número fácil de recordar en el súper.",
+   "nota": "Un mes tiene 4,3 semanas de media (52 ÷ 12 = 4,33)."
+  },
+  {
+   "t": "lista",
+   "tema": "oro",
+   "kicker": "Minuto 10",
+   "titulo": "La lista completa",
+   "filas": [
+    [
+     "check",
+     "Apartar el ahorro"
+    ],
+    [
+     "check",
+     "Pagos fijos en su cuenta"
+    ],
+    [
+     "check",
+     "Pagos anuales entre 12"
+    ],
+    [
+     "check",
+     "Tarjeta pagada entera"
+    ],
+    [
+     "check",
+     "Límite por semana apuntado"
+    ]
+   ]
+  },
+  {
+   "t": "cierre",
+   "tema": "negro",
+   "titulo": "Guárdalo y hazlo el día 1",
+   "texto": "La próxima vez que cobres, abre esto antes que nada.",
+   "accion": "Guárdalo",
+   "pose": "sonrie"
+  }
+ ]
+}

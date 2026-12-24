@@ -1,0 +1,161 @@
+{
+ "slug": "csf-159_carrusel-lo-que-cuesta-al-ano",
+ "carrusel": true,
+ "slides": [
+  {
+   "t": "portada",
+   "tema": "negro",
+   "kicker": "Haz la cuenta",
+   "titulo": "Lo que cuesta de verdad al año",
+   "cifra": "3 € → 1.095 €",
+   "icono": "receipt-euro",
+   "pose": "sorpresa"
+  },
+  {
+   "t": "tabla",
+   "tema": "oro",
+   "titulo": "Si lo haces cada día",
+   "cab": [
+    "Al día",
+    "Al mes",
+    "Al año"
+   ],
+   "filas": [
+    [
+     "1,00 €",
+     "30 €",
+     "365 €"
+    ],
+    [
+     "1,50 €",
+     "45 €",
+     "548 €"
+    ],
+    [
+     "2,00 €",
+     "60 €",
+     "730 €"
+    ],
+    [
+     "3,00 €",
+     "90 €",
+     "1.095 €"
+    ],
+    [
+     "5,00 €",
+     "150 €",
+     "1.825 €"
+    ],
+    [
+     "8,00 €",
+     "240 €",
+     "2.920 €"
+    ],
+    [
+     "10,00 €",
+     "300 €",
+     "3.650 €"
+    ]
+   ],
+   "nota": "Al mes, 30 días. Al año, 365 días. Redondeado al euro."
+  },
+  {
+   "t": "tabla",
+   "tema": "claro",
+   "titulo": "Si lo haces cada semana",
+   "cab": [
+    "A la semana",
+    "Al año",
+    "En 5 años"
+   ],
+   "filas": [
+    [
+     "5 €",
+     "260 €",
+     "1.300 €"
+    ],
+    [
+     "10 €",
+     "520 €",
+     "2.600 €"
+    ],
+    [
+     "15 €",
+     "780 €",
+     "3.900 €"
+    ],
+    [
+     "20 €",
+     "1.040 €",
+     "5.200 €"
+    ],
+    [
+     "30 €",
+     "1.560 €",
+     "7.800 €"
+    ],
+    [
+     "50 €",
+     "2.600 €",
+     "13.000 €"
+    ]
+   ],
+   "nota": "52 semanas al año. Sin intereses ni inflación."
+  },
+  {
+   "t": "dato",
+   "tema": "negro",
+   "kicker": "Ejemplo",
+   "titulo": "Dos cenas a domicilio al mes",
+   "cifra": "600 € al año",
+   "texto": "25 € cada una, contando el envío. **Pasar a una** te deja 300 €.",
+   "nota": "25 € × 2 × 12 = 600 €. El precio es un ejemplo: pon el tuyo."
+  },
+  {
+   "t": "contra",
+   "tema": "claro",
+   "titulo": "No se trata de quitarlo todo",
+   "a": [
+    "Lo que disfrutas",
+    "Se queda",
+    "El café con tu gente no es el problema."
+   ],
+   "b": [
+    "Lo que ni notas",
+    "Fuera",
+    "Suscripciones que no abres, envíos por no esperar, el segundo refresco."
+   ]
+  },
+  {
+   "t": "lista",
+   "tema": "oro",
+   "titulo": "La prueba de 7 días",
+   "filas": [
+    [
+     "1",
+     "Apunta todo lo que pagas|Una nota en el móvil basta"
+    ],
+    [
+     "2",
+     "Marca lo que no recuerdas|Si no lo recuerdas, no lo disfrutaste"
+    ],
+    [
+     "3",
+     "Elige uno|Solo uno: el que menos te cueste dejar"
+    ],
+    [
+     "4",
+     "Multiplica por 52|Esa cifra ya tiene destino"
+    ]
+   ]
+  },
+  {
+   "t": "cierre",
+   "tema": "negro",
+   "titulo": "¿Cuál es el tuyo?",
+   "texto": "Guárdalo y haz la cuenta con tu gasto de cada semana.",
+   "accion": "¿Cuál quitarías?",
+   "pose": "duda"
+  }
+ ]
+}
