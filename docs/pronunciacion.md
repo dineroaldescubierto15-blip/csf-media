@@ -55,6 +55,7 @@ marca o nombre extranjero (Apple, Microsoft, Tesla…).
 - Todo esto se comprueba en **cada** Reel antes de enviarlo (escuchar + tónicas); si algo falla, no se envía.
 
 ## Siglas (prueba del 08-12-2026, `generator/specs/prueba-diccion.json`, comprobada con transcripción)
+- **IBI se dice como palabra: «ibi» (i-bi), nunca «i-be-i»** (24-12-2026, Pol, csf-153).
 | Sigla | En "voz" | Resultado |
 |---|---|---|
 | ITV | i te uve | Bien. "itv" tal cual sonaba "i te ibe". |
