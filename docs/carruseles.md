@@ -1,0 +1,6 @@
+# Carruseles (24-12-2026)
+Generador: `python3 generator/carrusel.py generator/specs/<slug>.json` (tipos de slide en su docstring; misma imagen que las portadas de los Reels). 6-8 slides: portada con cifra → valor desde la 2 (tabla o lista para guardar) → una idea por slide → cierre con **una** petición.
+- **Para qué**: guardar y enviar, no alcance. Con menos de 50.000 seguidores, los Reels llegan a mucha más gente; los carruseles consiguen más interacción por persona alcanzada (Buffer, 45 millones de posts). Temas: tablas, listas y retos que se vuelven a mirar.
+- **Cuándo**: 1 a la semana, los miércoles (experimento E10). En el data store se registran con `prioridad` **0** (en reserva: Make solo publica carruseles con prioridad 2). Cada miércoles, la tarea diaria pone `prioridad` 2 al aprobado más antiguo de csf-156 en adelante. Nunca dos a la vez: ocuparían franjas seguidas.
+- Aviso automático «no cabe» al renderizar: se corrige siempre. Datos con fuente y fecha, cuentas con código.
+- Primeros 8: csf-156 (calendario mes a mes), 157 (cuánto al día), 158 (7 retos en pareja), 159 (lo que cuesta al año), 160 (día de cobro), 161 (alquiler y la ley), 162 (5 frases que salen caras), 163 (12 retos, uno por mes).

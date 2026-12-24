@@ -132,7 +132,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   y usa "Envíaselo a quien…" cuando el tema se preste; usa series reconocibles ("Mito o realidad", "Tu primer sueldo",
   "Explicado en 40 segundos"). Nunca automatices comentarios, likes ni follows en cuentas ajenas.
 - **Solo Reels (desde el 23-11-2026, decisión de Pol)**: los Reels traen alcance y seguidores; los carruseles tenían 0 visualizaciones.
-  Mientras dure, no se generan ni se publican carruseles, **salvo el experimento E10 (21-12-2026, Pol)**: 1 carrusel los
+  Mientras dure, los carruseles son la excepción: **el experimento E10 (21-12-2026, Pol)**: 1 carrusel los
   miércoles durante 4 semanas, con `media`="carousel" y `prioridad`=2 (Make ya publica carruseles de prioridad 2, sin cambios). Portada del Reel: Make usa el fotograma de 2,5 s
   (`thumb_offset` 2500), así que la escena 1 debe mostrar el gancho **completo** a los 2,5 s (todos los `data-in` ≤ 1,8 s)
   y durar ≥ 3,2 s. Es lo que se ve en la cuadrícula del perfil y en búsquedas: el título del Reel, nunca negro.
@@ -140,7 +140,9 @@ Lo esencial está resumido abajo; si dudas, léelo.
   añade al final del vídeo, y el registro del data store lleva `portada_ms` (de `post.json`). Sin él, Make usa el fotograma de 2,5 s. Amarillo = retos, claro = pareja/amigos, negro = resto.
   **Portada limpia (21-12-2026, Pol)**: el generador no pone subtítulos karaoke en la escena 1 (la portada salía con trozos de
   frase); el texto de la escena 1 debe bastar sin ellos. `"subs": true` en la escena 1 los recupera.
-- Carrusel (en pausa): 1080×1350, 6-9 slides. 1 Hook → 2 Contexto → 3-6 Desarrollo → 7-8 Ejemplo/contraste → Conclusión + CTA.
+- **CARRUSELES (24-12-2026, Pol; `docs/carruseles.md`)**: 8 en reserva (csf-156 a 163), 1 a la semana los miércoles: ese día, `prioridad` 2 al aprobado más antiguo (los demás se quedan en 0; nunca dos a la vez). Generador `generator/carrusel.py`.
+- **DESTACADAS (24-12-2026, Pol; `docs/destacadas.md`)**: 7 destacadas con 38 historias y portadas en `destacadas/`. Las sube Pol a mano.
+- Carrusel, estructura: 1080×1350, 6-9 slides. 1 Hook → 2 Contexto → 3-6 Desarrollo → 7-8 Ejemplo/contraste → Conclusión + CTA.
 - Caption: hook 1-2 líneas → desarrollo breve (no repetir slides) → matiz → CTA único (guardar/compartir/comentar)
   → 3-5 hashtags específicos → última línea fija: `Contenido informativo, no es asesoramiento financiero.`
   Máximo 1-2 emojis. Máx. 2200 caracteres.

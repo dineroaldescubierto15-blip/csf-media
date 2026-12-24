@@ -11,6 +11,7 @@ Spec: {"slug","carrusel":true,"slides":[…]}. Tipos ("t"):
   contra   kicker?, titulo, a:[etiqueta, cifra, texto], b:[…], nota?
   mes      titulo, dias (1-31), primer (0=lunes), valores?:"n"|"mitad"|"suma:<mes>"|"pares", total, nota?
   cierre   titulo, texto, accion, pose
+Historias destacadas: "formato":"historia" en la raíz → destacadas/<slug>/NN.jpg (1080×1920; arriba 250 px y abajo 340 px los tapa Instagram).
 Comunes: "tema": oro | negro | claro. "nota" = fuente o cálculo, en pequeño."""
 import html, json, os, pathlib, re, sys
 G = pathlib.Path(__file__).resolve().parent; ROOT = G.parent; sys.path.insert(0, str(ROOT / "tools"))
@@ -28,6 +29,8 @@ table{width:100%;border-collapse:separate;border-spacing:0;background:var(--c);c
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.cal span{aspect-ratio:1/.92;border-radius:18px;background:var(--c);color:var(--ct);display:grid;place-items:center;font-weight:800;font-size:40px;letter-spacing:-.03em}.cal .h{aspect-ratio:auto;background:none;color:var(--s);font-size:26px;padding:4px}.cal .v{background:none}.cal .y{background:var(--ac);color:#0A0A0A}.tot{display:flex;justify-content:space-between;align-items:center;background:var(--c);color:var(--ct);border-radius:30px;padding:24px 36px;font-weight:700;font-size:38px}.tot b{color:var(--ac);font-weight:900;font-size:64px;letter-spacing:-.04em}
 .pt{text-align:center;align-items:center;padding-top:76px}.pt h2{letter-spacing:-.045em}.noi{position:absolute;left:50%;transform:translateX(-50%);width:1400px;top:330px}.pt .pie{left:0;right:0;bottom:0;height:100px;padding:0 72px;background:var(--k);color:var(--kt)}.tres .fi{max-height:210px;font-size:46px}.tres .fi small{font-size:32px}.tres .fi .i{width:88px;height:88px;font-size:46px}.tres .fi .i svg{width:50px;height:50px}.pc{position:absolute;left:0;right:0;bottom:120px;text-align:center}.pc b{display:inline-block;background:var(--c);color:var(--ac);font-weight:900;letter-spacing:-.05em;line-height:1;padding:30px 50px 38px;border-radius:42px;transform:rotate(-2deg);white-space:nowrap;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .pi{position:absolute;left:84px;top:600px;width:200px;height:200px;border-radius:50%;background:var(--c);color:var(--ac);display:grid;place-items:center}.pi svg{width:112px;height:112px}.negro .pc b,.negro .pi{background:#F4C542;color:#0A0A0A}.av{font-size:23px;font-weight:600;opacity:.75}"""
+HIS = """.s{height:1920px;padding:270px 72px 380px}.cu{gap:22px}.fi{max-height:200px}.tres .fi{max-height:240px}.pie{bottom:auto;top:200px}.pie span:first-child{opacity:.8}.pt{padding-top:270px}.po .pie{display:none}.ci .pie{left:50%;right:auto;top:1630px;height:56px;transform:translateX(-50%);border-radius:99px;padding:0 30px;white-space:nowrap}
+.po .noi,.ci .noi{top:575px!important;width:1500px!important}.po .pc,.ci .pc{bottom:auto!important;top:1385px}.po .pc b{font-size:min(var(--fz),150px)}.pi{top:850px}.vs>div{min-height:560px}.tx{font-size:52px}.n{font-size:28px}"""
 e = lambda x: re.sub(r" (?=[%€])", "\u00a0", html.escape(str(x))).replace("**", "")
 def fz(t, a, w, mx): return min(mx, int(w / (max(len(t), 1) * a)))
 def ico(x): return html.escape(x) if re.fullmatch(r"[\d€%.]{1,3}", str(x)) else icono(x)
@@ -37,10 +40,10 @@ def slide(s, i, n):
     t = T[s.get("tema") or ("negro" if i % 2 else "claro")]; tn = s.get("tema") or ("negro" if i % 2 else "claro"); v = "".join(f"--{k}:{x};" for k, x in t.items()); k = f'<div class=k>{e(s["kicker"])}</div>' if s.get("kicker") else ""; nota = f'<div class=n>{e(s["nota"])}</div>' if s.get("nota") else ""
     L = len(s.get("titulo", "")); h = f'<h2 style="font-size:{92 if L < 26 else 78 if L < 46 else 66}px">{e(s["titulo"])}</h2>' if s.get("titulo") else ""; ty = s["t"]; ex = ""
     if ty == "portada":
-        c = s.get("cifra", ""); ex = " pt"; sz = min(122 if L <= 22 else 104 if L <= 34 else 90, int(900 / (max(map(len, s["titulo"].split())) * .6)))
-        b = f'{k.replace("class=k", "class=k style=align-self:center;margin-bottom:22px")}<h2 style="font-size:{sz}px">{e(s["titulo"])}</h2><img class=noi src="file://{G}/portada/noi/{s.get("pose", "sonrie")}.webp"><div class=pi>{icono(s.get("icono", "piggy-bank"))}</div>' + (f'<div class=pc><b style="font-size:{fz(c, .6, 830, 180)}px">{e(c)}</b></div>' if c else "")
+        c = s.get("cifra", ""); ex = " pt po"; sz = min(122 if L <= 22 else 104 if L <= 34 else 90, int(900 / (max(map(len, s["titulo"].split())) * .6)))
+        b = f'{k.replace("class=k", "class=k style=align-self:center;margin-bottom:22px")}<h2 style="font-size:{sz}px">{e(s["titulo"])}</h2><img class=noi src="file://{G}/portada/noi/{s.get("pose", "sonrie")}.webp"><div class=pi>{icono(s.get("icono", "piggy-bank"))}</div>' + (f'<div class=pc><b style="--fz:{fz(c, .6, 830, 180)}px;font-size:var(--fz)">{e(c)}</b></div>' if c else "")
     elif ty == "cierre":
-        ex = " pt"; b = f'<h2 style="font-size:86px">{e(s["titulo"])}</h2><div class=tx style="font-size:42px;max-width:880px;margin-top:20px">{e(s["texto"])}</div><img class=noi style="top:262px;width:1560px" src="file://{G}/portada/noi/{s.get("pose", "senala")}.webp"><div class=pc style="bottom:170px"><b style="font-size:{fz(s["accion"], .58, 860, 92)}px">{e(s["accion"])}</b></div>'
+        ex = " pt ci"; b = f'<h2 style="font-size:86px">{e(s["titulo"])}</h2><div class=tx style="font-size:42px;max-width:880px;margin-top:20px">{e(s["texto"])}</div><img class=noi style="top:262px;width:1560px" src="file://{G}/portada/noi/{s.get("pose", "senala")}.webp"><div class=pc style="bottom:170px"><b style="font-size:{fz(s["accion"], .58, 860, 92)}px">{e(s["accion"])}</b></div>'
     elif ty == "lista":
         b = k + h + f"<div class='cu{' tres' if len(s['filas']) < 4 else ''}'>" + "".join(f'<div class=fi><div class=i>{ico(f[0])}</div><div class=x>{e(f[1].split("|")[0])}{"<small>" + e(f[1].split("|")[1]) + "</small>" if "|" in f[1] else ""}</div>{f"<div class=e>{e(f[2])}</div>" if len(f) > 2 else ""}</div>' for f in s["filas"]) + "</div>" + nota
     elif ty == "tabla":
@@ -59,21 +62,22 @@ def slide(s, i, n):
 
 
 def main():
-    f = pathlib.Path(sys.argv[1]); sp = json.loads(f.read_text(encoding="utf-8")); S = sp["slides"]; o = ROOT / "posts" / sp["slug"]; o.mkdir(parents=True, exist_ok=True)
+    f = pathlib.Path(sys.argv[1]); sp = json.loads(f.read_text(encoding="utf-8")); S = sp["slides"]; hi = sp.get("formato") == "historia"; Hh = 1920 if hi else 1350
+    o = ROOT / "destacadas" / sp["slug"] if hi else ROOT / "posts" / sp["slug"]; o.mkdir(parents=True, exist_ok=True)
     if not 2 <= len(S) <= 10: sys.exit("Un carrusel necesita entre 2 y 10 slides.")
     for x in o.glob("[0-9][0-9].jpg"): x.unlink()
-    h = G / f".car_{sp['slug']}.html"; h.write_text(f"<!doctype html><meta charset=utf-8><style>{CSS}</style>" + "".join(slide(s, i, len(S)) for i, s in enumerate(S)), encoding="utf-8")
+    h = G / f".car_{sp['slug']}.html"; h.write_text(f"<!doctype html><meta charset=utf-8><style>{CSS}{HIS if hi else ''}</style>" + "".join(slide(s, i, len(S)) for i, s in enumerate(S)), encoding="utf-8")
     from playwright.sync_api import sync_playwright
     from PIL import Image
     exe = "/opt/pw-browsers/chromium"
     with sync_playwright() as p:
-        b = p.chromium.launch(**({"executable_path": exe} if os.path.isfile(exe) else {})); pg = b.new_page(viewport={"width": 1080, "height": 1350}); pg.goto(h.as_uri()); pg.evaluate("document.fonts.ready")
-        for a in pg.evaluate("[...document.querySelectorAll('.s')].flatMap(s=>{const p=s.querySelector('.pie').getBoundingClientRect(),R=s.getBoundingClientRect();return [...s.querySelectorAll('.n,.cu,.fi,.fi .x,table,h2,.tot,.cal,.vs>div')].filter(x=>{const r=x.getBoundingClientRect();return r.bottom>p.top+2&&!s.classList.contains('pt')||r.right>R.right-40||x.scrollWidth>x.clientWidth+2||(x.matches('.fi')&&x.scrollHeight>x.clientHeight+2)}).map(x=>s.id+' '+x.className+' '+x.tagName+': '+x.textContent.slice(0,50))})"): print("  AVISO, no cabe:", a)
+        b = p.chromium.launch(**({"executable_path": exe} if os.path.isfile(exe) else {})); pg = b.new_page(viewport={"width": 1080, "height": Hh}); pg.goto(h.as_uri()); pg.evaluate("document.fonts.ready")
+        for a in pg.evaluate("[...document.querySelectorAll('.s')].flatMap(s=>{const p=s.querySelector('.pie').getBoundingClientRect(),R=s.getBoundingClientRect();return [...s.querySelectorAll('.n,.cu,.fi,.fi .x,table,h2,.tot,.cal,.vs>div')].filter(x=>{const r=x.getBoundingClientRect();return r.bottom>(R.height>1500?R.top+1560:p.top+2)&&!s.classList.contains('pt')||r.right>R.right-40||x.scrollWidth>x.clientWidth+2||(x.matches('.fi')&&x.scrollHeight>x.clientHeight+2)}).map(x=>s.id+' '+x.className+' '+x.tagName+': '+x.textContent.slice(0,50))})"): print("  AVISO, no cabe:", a)
         for i in range(len(S)): pg.locator(f"#s{i}").screenshot(path=str(o / f"{i + 1:02d}.jpg"), type="jpeg", quality=92)
         b.close()
-    h.unlink(); W = Image.new("RGB", (min(5, len(S)) * 368, -(-len(S) // 5) * 458), "#888")
-    for i in range(len(S)): W.paste(Image.open(o / f"{i + 1:02d}.jpg").resize((360, 450)), (i % 5 * 368, i // 5 * 458))
-    W.save(sys.argv[2] if len(sys.argv) > 2 else G / ".preview.png"); print(f"OK posts/{sp['slug']}: {len(S)} slides")
+    h.unlink(); W = Image.new("RGB", (min(5, len(S)) * 368, -(-len(S) // 5) * (648 if hi else 458)), "#888")
+    for i in range(len(S)): W.paste(Image.open(o / f"{i + 1:02d}.jpg").resize((360, 640 if hi else 450)), (i % 5 * 368, i // 5 * (648 if hi else 458)))
+    W.save(sys.argv[2] if len(sys.argv) > 2 else G / ".preview.png"); print(f"OK {o.relative_to(ROOT)}: {len(S)} slides")
 
 
 if __name__ == "__main__": main()

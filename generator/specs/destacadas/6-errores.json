@@ -1,0 +1,85 @@
+{
+ "slug": "6-errores",
+ "formato": "historia",
+ "slides": [
+  {
+   "t": "portada",
+   "kicker": "Errores con el dinero",
+   "titulo": "Lo que sale caro sin avisar",
+   "cifra": "Y su arreglo",
+   "icono": "triangle-alert",
+   "pose": "sorpresa",
+   "tema": "negro"
+  },
+  {
+   "t": "contra",
+   "tema": "claro",
+   "kicker": "Error 1",
+   "titulo": "Pagar el mínimo de la tarjeta",
+   "a": [
+    "40 € al mes",
+    "1.724 €",
+    "de intereses, y casi 8 años pagando."
+   ],
+   "b": [
+    "100 € al mes",
+    "396 €",
+    "de intereses, en 2 años."
+   ],
+   "nota": "Ejemplo: 2.000 € al 18 % anual, sin compras nuevas ni comisiones."
+  },
+  {
+   "t": "contra",
+   "tema": "negro",
+   "kicker": "Error 2",
+   "titulo": "Elegir la cuota más baja",
+   "a": [
+    "A 8 años",
+    "3.571 €",
+    "de intereses. Cuota: 141 €."
+   ],
+   "b": [
+    "A 3 años",
+    "1.281 €",
+    "de intereses. Cuota: 313 €."
+   ],
+   "nota": "Ejemplo: 10.000 € al 8 % TIN, sin comisiones."
+  },
+  {
+   "t": "contra",
+   "tema": "claro",
+   "kicker": "Error 3",
+   "titulo": "Creerse el «sin intereses»",
+   "a": [
+    "Interés",
+    "0 %",
+    "600 € en 3 plazos."
+   ],
+   "b": [
+    "TAE real",
+    "20 %",
+    "con un 3 % de comisión al empezar."
+   ],
+   "nota": "Ejemplo con cálculo propio. Si la TAE es 0 %, sí es gratis."
+  },
+  {
+   "t": "lista",
+   "titulo": "El arreglo, en 3 preguntas",
+   "filas": [
+    [
+     "1",
+     "¿Cuál es la TAE?|No el interés: la TAE"
+    ],
+    [
+     "2",
+     "¿Cuánto pago en total?|Cuota × meses + comisiones"
+    ],
+    [
+     "3",
+     "¿Y si lo pago antes?|Pregunta si cobran por ello"
+    ]
+   ],
+   "tema": "oro"
+  }
+ ]
+}
