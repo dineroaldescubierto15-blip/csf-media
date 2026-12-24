@@ -5,9 +5,9 @@ AVISO: plano «soltar_moneda» de 2.6 s: la acción dura 0.87 s y después solo 
 Plan: 52.0 s, 30 planos, bucle no
     0.00  mirar_objeto (clave 0.38)
     1.22  encogerse
-    2.16  senalar_tarjeta
+    2.32  senalar_tarjeta
     4.16  caminar
-    6.26  cara
+    6.24  cara
     8.16  abrir_brazos
     9.62  dedo_arriba
    10.70  senalar_tarjeta
@@ -17,21 +17,21 @@ Plan: 52.0 s, 30 planos, bucle no
    17.16  soltar_moneda (clave 17.16)
    19.78  negar
    21.84  cartera
-   23.70  soltar_monedas (clave 24.36)
+   23.70  soltar_monedas (clave 24.38)
    25.18  celebrar (clave 26.18)
-   27.04  pensar (clave 28.40)
+   26.62  pensar (clave 28.40)
    28.86  senalar_tarjeta
    30.14  dedo_arriba
    32.16  negar
-   33.54  abrir_brazos
-   35.42  senalar_tarjeta
+   33.48  abrir_brazos
+   35.40  senalar_tarjeta
    37.64  mirar_objeto (clave 38.50)
    38.86  cara
    40.86  abrazar_pot
-   42.92  dedo_arriba
-   44.90  senalar_abajo
-   47.20  cara
+   42.92  cara
+   44.88  senalar_abajo
+   47.22  cara
    48.68  saludar
    50.44  senalar_tarjeta
-Física: 1561 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 1 ['44.03 mano izq']
-OK /home/runner/work/csf-media/csf-media/posts/csf-140_reel-meta-colchon-1000/reel.mp4 (52.0 s) · REVISA los avisos de física
+Física: 1561 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 0 []
+OK /home/runner/work/csf-media/csf-media/posts/csf-140_reel-meta-colchon-1000/reel.mp4 (52.0 s)
