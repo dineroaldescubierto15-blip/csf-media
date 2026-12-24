@@ -557,15 +557,15 @@
    "fecha": "2026-12-23"
   },
   "csf-132_reel-reto-sueno-2555": {
-   "indice": 84.9,
+   "indice": 84.1,
    "nivel": "Alto",
    "partes": {
     "mecanica": 45.0,
-    "objeto": 7.2,
+    "objeto": 6.6,
     "cifra": 8.0,
-    "hazlo_tu": 13.1,
-    "gancho": 8.0,
-    "social": 3.6
+    "hazlo_tu": 12.9,
+    "gancho": 7.8,
+    "social": 3.8
    },
    "rasgos": {
     "reto": true,
@@ -574,24 +574,24 @@
     "cifra": 2555.0
    },
    "juez": {
-    "gancho_claro": 9.0,
-    "curiosidad": 7.0,
+    "gancho_claro": 8.0,
+    "curiosidad": 7.67,
     "me_toca": 8.0,
-    "regla_accionable": 9.0,
-    "objeto_cotidiano": 8.0,
-    "cifra_impacto": 9.0,
-    "simplicidad": 9.0,
-    "amplitud": 8.0,
-    "compartible": 5.0,
+    "regla_accionable": 8.67,
+    "objeto_cotidiano": 7.33,
+    "cifra_impacto": 7.33,
+    "simplicidad": 8.67,
+    "amplitud": 8.33,
+    "compartible": 6.67,
     "emocion": 7.0,
-    "guardable": 9.0,
-    "sorpresa": 7.0,
+    "guardable": 8.67,
+    "sorpresa": 6.67,
     "comentable": 8.0,
-    "juego": 8.0,
+    "juego": 8.33,
     "regalo": 9.0,
-    "lecturas": 1
+    "lecturas": 3
    },
-   "fecha": "2026-12-23"
+   "fecha": "2026-12-24"
   },
   "csf-133_reel-fianza-un-mes-intereses": {
    "indice": 42.5,
@@ -742,15 +742,15 @@
    "fecha": "2026-12-23"
   },
   "csf-138_reel-meta-navidad-pagada-818": {
-   "indice": 48.3,
+   "indice": 47.6,
    "nivel": "Bajo",
    "partes": {
     "mecanica": 15.7,
-    "objeto": 5.4,
+    "objeto": 5.0,
     "cifra": 3.1,
-    "hazlo_tu": 12.0,
-    "gancho": 8.0,
-    "social": 4.1
+    "hazlo_tu": 11.6,
+    "gancho": 8.2,
+    "social": 4.0
    },
    "rasgos": {
     "reto": false,
@@ -759,24 +759,24 @@
     "cifra": 818.0
    },
    "juez": {
-    "gancho_claro": 8.0,
-    "curiosidad": 8.0,
-    "me_toca": 8.0,
-    "regla_accionable": 9.0,
-    "objeto_cotidiano": 9.0,
-    "cifra_impacto": 7.0,
-    "simplicidad": 8.0,
-    "amplitud": 8.0,
+    "gancho_claro": 8.67,
+    "curiosidad": 7.67,
+    "me_toca": 9.0,
+    "regla_accionable": 8.67,
+    "objeto_cotidiano": 8.33,
+    "cifra_impacto": 8.0,
+    "simplicidad": 8.33,
+    "amplitud": 9.0,
     "compartible": 8.0,
     "emocion": 7.0,
-    "guardable": 10.0,
-    "sorpresa": 6.0,
+    "guardable": 8.67,
+    "sorpresa": 6.33,
     "comentable": 8.0,
-    "juego": 5.0,
-    "regalo": 10.0,
-    "lecturas": 1
+    "juego": 5.33,
+    "regalo": 9.33,
+    "lecturas": 3
    },
-   "fecha": "2026-12-23"
+   "fecha": "2026-12-24"
   },
   "csf-139_reel-meta-vacaciones-1502": {
    "indice": 47.5,
@@ -1295,6 +1295,117 @@
     "lecturas": 3
    },
    "fecha": "2026-12-23"
+  },
+  "csf-153_reel-ab-piso-o-fondo-indexado": {
+   "indice": 35.7,
+   "nivel": "Bajo",
+   "partes": {
+    "mecanica": 13.1,
+    "objeto": 3.8,
+    "cifra": 0.0,
+    "hazlo_tu": 8.8,
+    "gancho": 7.2,
+    "social": 2.8
+   },
+   "rasgos": {
+    "reto": false,
+    "regla": false,
+    "calendario": false,
+    "cifra": 0
+   },
+   "juez": {
+    "gancho_claro": 7.67,
+    "curiosidad": 6.67,
+    "me_toca": 5.33,
+    "regla_accionable": 3.67,
+    "objeto_cotidiano": 6.33,
+    "cifra_impacto": 6.33,
+    "simplicidad": 6.0,
+    "amplitud": 5.33,
+    "compartible": 6.33,
+    "emocion": 5.33,
+    "guardable": 5.67,
+    "sorpresa": 5.0,
+    "comentable": 9.33,
+    "juego": 8.0,
+    "regalo": 1.67,
+    "lecturas": 3
+   },
+   "fecha": "2026-12-24"
+  },
+  "csf-154_reel-reto-sol-4450": {
+   "indice": 83.2,
+   "nivel": "Alto",
+   "partes": {
+    "mecanica": 45.0,
+    "objeto": 5.7,
+    "cifra": 9.4,
+    "hazlo_tu": 11.9,
+    "gancho": 7.5,
+    "social": 3.7
+   },
+   "rasgos": {
+    "reto": true,
+    "regla": true,
+    "calendario": false,
+    "cifra": 4450.0
+   },
+   "juez": {
+    "gancho_claro": 7.67,
+    "curiosidad": 7.33,
+    "me_toca": 5.67,
+    "regla_accionable": 8.0,
+    "objeto_cotidiano": 6.33,
+    "cifra_impacto": 8.0,
+    "simplicidad": 6.67,
+    "amplitud": 7.0,
+    "compartible": 6.0,
+    "emocion": 6.67,
+    "guardable": 8.67,
+    "sorpresa": 6.33,
+    "comentable": 8.0,
+    "juego": 8.33,
+    "regalo": 9.0,
+    "lecturas": 3
+   },
+   "fecha": "2026-12-24"
+  },
+  "csf-155_reel-bitcoin-10-al-mes-estafa": {
+   "indice": 36.1,
+   "nivel": "Bajo",
+   "partes": {
+    "mecanica": 12.0,
+    "objeto": 3.4,
+    "cifra": 0.0,
+    "hazlo_tu": 9.8,
+    "gancho": 7.7,
+    "social": 3.2
+   },
+   "rasgos": {
+    "reto": false,
+    "regla": false,
+    "calendario": false,
+    "cifra": 0
+   },
+   "juez": {
+    "gancho_claro": 8.33,
+    "curiosidad": 7.0,
+    "me_toca": 6.0,
+    "regla_accionable": 8.0,
+    "objeto_cotidiano": 5.67,
+    "cifra_impacto": 8.0,
+    "simplicidad": 7.33,
+    "amplitud": 7.33,
+    "compartible": 8.0,
+    "emocion": 6.33,
+    "guardable": 8.0,
+    "sorpresa": 5.67,
+    "comentable": 9.0,
+    "juego": 2.67,
+    "regalo": 2.0,
+    "lecturas": 3
+   },
+   "fecha": "2026-12-24"
   }
  }
 }

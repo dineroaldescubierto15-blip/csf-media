@@ -169,6 +169,22 @@ def main(raw, nicho_dir, out):
     regalos = [{"id": num(s), "slug": s, "palabra": k.get("palabra"), "regalo": k.get("regalo") or k.get("reto"), "web": k.get("web"),
                 "recurso": k.get("recurso")} for s, k in claves.items() if k.get("palabra")]
     regalos.sort(key=lambda x: int(re.sub(r"\D", "", x["id"]) or 0), reverse=True)
+    # Test de viralitat (docs/test-viralidad.md), carrusels i destacades: miniatures incloses
+    vir = {k: {x: v.get(x) for x in ("indice", "nivel", "partes", "fecha")} for k, v in (J(ROOT / "viralidad" / "puntuaciones.json", {}) or {}).get("reels", {}).items()}
+    def mini(src, rel, w):
+        d = out / rel; d.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-vf", f"scale={w}:-2", "-q:v", "5", str(d)], check=True); return rel
+    def tira(fs, rel, h):  # totes les imatges en una de sola (menys fitxers per publicar)
+        from PIL import Image
+        ims = [Image.open(f).convert("RGBA") for f in fs]; ims = [i.resize((round(i.width * h / i.height), h), 1) for i in ims]
+        t = Image.new("RGBA", (sum(i.width + 14 for i in ims) - 14, h)); x = 0
+        for i in ims: t.paste(i, (x, 0)); x += i.width + 14
+        d = out / rel; d.parent.mkdir(parents=True, exist_ok=True); t.save(d, quality=82, method=4); return {"tira": rel, "n": len(ims)}
+    est = {c["slug"]: c for c in J(raw / "carruseles.json", [])}
+    carr = [{"id": num(x), "slug": x, "estado": c.get("estado"), "prioridad": c.get("prioridad") or 0, "caption": posts.get(x, {}).get("caption", ""),
+             **tira(sorted((ROOT / "posts" / x).glob("[0-9][0-9].jpg")), f"car/{num(x)}.webp", 520)} for x, c in sorted(est.items(), key=lambda t: -int(re.sub(r"\D", "", num(t[0])) or 0))]
+    dest = [{"id": d.name, "nom": d.name[2:].replace("-", " ").capitalize().replace("aqui", "aquí"), "portada": mini(ROOT / "destacadas/portadas" / f"{d.name}.jpg", f"des/{d.name}.jpg", 200),
+             **tira(sorted(d.glob("[0-9][0-9].jpg")), f"des/{d.name}.webp", 640)} for d in sorted((ROOT / "destacadas").glob("[0-9]-*"))]
     cuenta = J(raw / "cuenta.json", [])
     seguidores = J(raw / "seguidores.json", [])
     data = {
@@ -180,6 +196,7 @@ def main(raw, nicho_dir, out):
         "experimentos": (J(ROOT / "nicho" / "experimentos.json", {}) or {}).get("rows", []),
         "conclusiones": (J(ROOT / "nicho" / "conclusiones.json", {}) or {}).get("rows", []),
         "series": series, "episodios": eps, "retos": retos, "regalos": regalos, "ganchos": ganchos,
+        "viralidad": vir, "carruseles": carr, "destacadas": dest, "millores": J(ROOT / "panel" / "millores.json", {}),
         "nicho_fecha": (ni.get("meta") or {}).get("generado", "")[:10],
     }
     (out / "studio.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

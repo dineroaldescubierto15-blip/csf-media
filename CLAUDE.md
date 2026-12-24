@@ -228,7 +228,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   - Data store **"CSF cola"** id `265346`. Registros:
     - posts: key = slug; `tipo`="post", `media` = carousel | reel, `estado` = pendiente | aprobado | rechazado | publicado,
       `caption`, `prioridad` (2 = serie en partes, 1 = actualidad, 0 = normal), `fecha`; carrusel: `files` (lista de `{media_type:"IMAGE", image_url}`);
-      reel: `video_url` (el de post.json).
+      reel: `video_url` (el de post.json, con el commit) y `portada_ms`.
     - feedback de Pol: key `fb-...`, `tipo`="feedback", `estado`="nuevo" | "leido", `texto`.
     - `publicado_en` (fecha): marca permanente que pone Make al publicar. Si existe, el post **nunca** se vuelve a
       publicar (aunque alguien lo apruebe otra vez). No la borres ni la cambies; no reutilices un slug publicado.
@@ -311,6 +311,8 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    d'Instagram), la refà si el vídeo és nou i acaba amb error si en falta alguna: no publiquis el Studio fins que surti sense
    error, i puja SEMPRE tots els `thumbs/*.jpg` (també quan un Reel es refà o arriba nou a la cua). Al Panell CSF, el mateix:
    `miniaturas.txt` ha de quedar buit abans de publicar.
+   **Pestanyes noves (24-12-2026, Pol)**: «Test de viralitat» (`viralidad/puntuaciones.json`), «Millores del perfil» (`panel/millores.json`: actualitza `estat` quan una acció avança; el que Pol marca és a `perfil/fets`), «Carrusels» (desa
+   també els carrusels pendents i aprovats a `carruseles.json`, al costat de `cola.json`: id, slug, estado, prioridad, fecha) i «Destacades». Publica també `car/*.webp` i `des/*`. Si l'eina no afegeix sola la capçalera HTML, l'`index.html` ha de començar per `<!doctype html>` i `<meta charset=utf-8>`.
    **Llegeix-ne la base de dades** amb `ArtifactData` (`list`): `idees` (idees que Pol apunta: fes-les i posa `estado`="fet"
    quan surti el Reel), `fer` (ids del banc `nicho/ideas.json` que Pol vol primer), `notes` (nota per Reel pendent: aplica-la
    i rehaz el vídeo) i `marca` (fets que el "cervell" ha de saber: passa'ls a CLAUDE.md o als docs).
