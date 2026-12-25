@@ -321,7 +321,7 @@ function wireRev(){document.querySelectorAll('[data-rtip]').forEach(b=>b.onclick
   ta.value='';const fired=await fireRev();ok.textContent=fired?'Enviada: la sessió comença ara. Segueix-la a «Revisions en directe».':'Desada. No he pogut avisar la sessió ara mateix: ho farà la tasca del matí.';toast(fired?'Revisió enviada':'Revisió desada');b.disabled=false})}
 let APPLYING=false;
 async function applyRevs(){if(APPLYING||!DB)return;const r=STATE.revs.find(x=>x.estado==='llest'&&x.resultat&&x.resultat.video_url&&!x.resultat.aplicat);if(!r)return;APPLYING=true;
- try{const ch={estado:'pendiente',video_url:String(r.resultat.video_url)};if(r.resultat.caption)ch.caption=String(r.resultat.caption);if(r.resultat.portada_ms)ch.portada_ms=+r.resultat.portada_ms;await patchRecords({[r.slug]:ch});
+ try{const ch={estado:'pendiente',video_url:String(r.resultat.video_url)};if(r.resultat.caption)ch.caption=String(r.resultat.caption);ch.portada_ms=null;await patchRecords({[r.slug]:ch});
   const {_id,...doc}=r;await DB.doc('revisions/'+_id).set({...doc,resultat:{...r.resultat,aplicat:true},passos:(r.passos||[]).concat([{t:new Date().toISOString(),text:'Posat a la cua de Make (Pendents).'}])});toast('Vídeo revisat posat a Pendents')}
  catch(e){if(e&&e.code==='publicat'){try{const {_id,...doc}=r;await DB.doc('revisions/'+_id).set({...doc,resultat:{...r.resultat,aplicat:true},passos:(r.passos||[]).concat([{t:new Date().toISOString(),text:'Aquest vídeo ja s’havia publicat: no l’he tornat a posar a la cua.'}])})}catch(e2){}}}
  APPLYING=false}

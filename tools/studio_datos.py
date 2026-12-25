@@ -49,7 +49,7 @@ def miniatura(slug, out):
     d = ROOT / "posts" / slug
     mp4, cov = d / "reel.mp4", d / "cover.jpg"
     por = d / "portada.jpg"  # portada pròpia (docs/portadas.md): és la que es veu al feed
-    src = por if (d / "portada.json").exists() and por.exists() else mp4 if mp4.exists() else cov if cov.exists() else None
+    src = por if por.exists() else mp4 if mp4.exists() else cov if cov.exists() else None
     if not src:
         FALTEN.append(slug); return ""
     dst = out / "thumbs" / f"{num(slug)}.jpg"

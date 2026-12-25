@@ -136,8 +136,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   miércoles durante 4 semanas, con `media`="carousel" y `prioridad`=2 (Make ya publica carruseles de prioridad 2, sin cambios). Portada del Reel: Make usa el fotograma de 2,5 s
   (`thumb_offset` 2500), así que la escena 1 debe mostrar el gancho **completo** a los 2,5 s (todos los `data-in` ≤ 1,8 s)
   y durar ≥ 3,2 s. Es lo que se ve en la cuadrícula del perfil y en búsquedas: el título del Reel, nunca negro.
-  **PORTADA PROPIA EN TODOS LOS REELS (24-12-2026, Pol; `docs/portadas.md`)**: cada spec lleva `"portada"` (`kicker`, `titulo` de 2-5 palabras, `cifra`, `icono`, `pose`); el render la crea y la
-  añade al final del vídeo, y el registro del data store lleva `portada_ms` (de `post.json`). Sin él, Make usa el fotograma de 2,5 s. Amarillo = retos, claro = pareja/amigos, negro = resto.
+  **PORTADA PROPIA EN TODOS LOS REELS (24/25-12-2026, Pol; `docs/portadas.md`)**: cada spec lleva `"portada"` (`kicker`, `titulo` de 2-5 palabras, `cifra`, `icono`, `pose`); el render crea `posts/<slug>/portada.jpg`
+  con el sello «CSF». Es una imagen aparte: **nunca dentro del vídeo** (el Reel es un bucle). Sin `portada_ms` en registros nuevos. Amarillo = retos, claro = pareja/amigos, negro = resto.
   **Portada limpia (21-12-2026, Pol)**: el generador no pone subtítulos karaoke en la escena 1 (la portada salía con trozos de
   frase); el texto de la escena 1 debe bastar sin ellos. `"subs": true` en la escena 1 los recupera.
 - **CARRUSELES (24-12-2026, Pol; `docs/carruseles.md`)**: 8 en reserva (csf-156 a 163), 1 a la semana los miércoles: ese día, `prioridad` 2 al aprobado más antiguo (los demás se quedan en 0; nunca dos a la vez). Generador `generator/carrusel.py`.
@@ -228,7 +228,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   - Data store **"CSF cola"** id `265346`. Registros:
     - posts: key = slug; `tipo`="post", `media` = carousel | reel, `estado` = pendiente | aprobado | rechazado | publicado,
       `caption`, `prioridad` (2 = serie en partes, 1 = actualidad, 0 = normal), `fecha`; carrusel: `files` (lista de `{media_type:"IMAGE", image_url}`);
-      reel: `video_url` (el de post.json, con el commit) y `portada_ms`.
+      reel: `video_url` (el de post.json, con el commit; Make coge `portada.jpg` del mismo commit).
     - feedback de Pol: key `fb-...`, `tipo`="feedback", `estado`="nuevo" | "leido", `texto`.
     - `publicado_en` (fecha): marca permanente que pone Make al publicar. Si existe, el post **nunca** se vuelve a
       publicar (aunque alguien lo apruebe otra vez). No la borres ni la cambies; no reutilices un slug publicado.

@@ -29,11 +29,10 @@ def main():
             sys.exit("El caption supera los 2200 caracteres de Instagram.")
         post = {"type": "reel", "slug": slug, "caption": caption,
                 "video_url": f"{CDN}/{slug}/reel.mp4", "cover_url": f"{REPO_RAW}/{slug}/cover.jpg"}
-        pj = root / slug / "portada.json"
-        if pj.exists():  # portada propia al final del vídeo (docs/portadas.md): va al campo portada_ms del data store
-            post["portada_ms"] = json.loads(pj.read_text())["portada_ms"]
+        if (root / slug / "portada.jpg").exists():  # portada propia (docs/portadas.md): imagen aparte, nunca dentro del vídeo
+            post["cover_url"] = f"{CDN}/{slug}/portada.jpg"
         else:
-            print("AVISO: sin portada propia. Ejecuta: python3 tools/portada.py crear", slug, "y aplicar", slug)
+            print("AVISO: sin portada propia. Ejecuta: python3 tools/portada.py crear", slug)
         (root / slug / "post.json").write_text(json.dumps(post, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"OK posts/{slug}/post.json (reel)")
         return

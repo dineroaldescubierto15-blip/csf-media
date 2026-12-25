@@ -2,8 +2,8 @@
 """Publica YA un Reel en @capital.sin.filtros, solo cuando Pol lo pide (p. ej. "penja el següent ara").
 
 Uso (workflow .github/workflows/publicar-ahora.yml, a mano): IG_TOKEN=... python3 tools/publicar_reel.py <slug>
-Lee posts/<slug>/post.json (caption y video_url) y hace lo mismo que el escenario de Make: Reel con portada en el
-fotograma de 2,5 s y también en el feed. Después hay que marcar el registro del data store como publicado
+Lee posts/<slug>/post.json (caption y video_url) y hace lo mismo que el escenario de Make: Reel con su portada
+propia (portada.jpg; si no hay, el fotograma de 2,5 s) y también en el feed. Después hay que marcar el registro del data store como publicado
 (estado "publicado", publicado_en = ahora), como hace Make, para que no se vuelva a publicar.
 """
 import json, os, sys, time, pathlib, urllib.request, urllib.parse, urllib.error
@@ -28,7 +28,7 @@ def main():
     post = json.loads((ROOT / "posts" / slug / "post.json").read_text(encoding="utf-8"))
     base = f"https://graph.facebook.com/{VER}" if not tok.startswith("IG") else f"https://graph.instagram.com/{VER}"
     c = call("POST", f"{base}/{uid}/media", {"media_type": "REELS", "video_url": post["video_url"], "caption": post["caption"],
-                                             "thumb_offset": 2500, "share_to_feed": "true", "access_token": tok})
+                                             **({"cover_url": post["cover_url"]} if str(post.get("cover_url", "")).endswith("portada.jpg") else {"thumb_offset": 2500}), "share_to_feed": "true", "access_token": tok})
     cid = c["id"]
     for _ in range(60):
         st = call("GET", f"{base}/{cid}", {"fields": "status_code,status", "access_token": tok})

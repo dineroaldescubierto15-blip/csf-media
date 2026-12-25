@@ -157,11 +157,10 @@ jobs:
           } > "posts/$SLUG/escucha.txt"
           cat "posts/$SLUG/escucha.txt"
 
-      # La portada propia (docs/portadas.md) se crea y se añade como último instante del vídeo; Make la elige con portada_ms
+      # Portada propia (docs/portadas.md): imagen aparte. NUNCA dentro del vídeo: los Reels son un bucle (Pol, 25-12-2026)
       - name: Portada para el feed
         run: |
           python tools/portada.py crear "$SLUG"
-          python tools/portada.py aplicar "$SLUG"
 
       - name: Subir el vídeo como artefacto (copia de seguridad)
         uses: actions/upload-artifact@v4
@@ -176,7 +175,7 @@ jobs:
           git config user.name "csf-render-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "posts/$SLUG/reel.mp4" "posts/$SLUG/cover.jpg"
-          for f in "posts/$SLUG/assets" "posts/$SLUG/sfx_cues.json" "posts/$SLUG/escucha.txt" "posts/$SLUG/pronuncia.txt" "posts/$SLUG/huecos.txt" "posts/$SLUG/personaje.txt" "posts/$SLUG/portada.jpg" "posts/$SLUG/portada.json"; do [ -e "$f" ] && git add "$f"; done
+          for f in "posts/$SLUG/assets" "posts/$SLUG/sfx_cues.json" "posts/$SLUG/escucha.txt" "posts/$SLUG/pronuncia.txt" "posts/$SLUG/huecos.txt" "posts/$SLUG/personaje.txt" "posts/$SLUG/portada.jpg"; do [ -e "$f" ] && git add "$f"; done
           git commit -m "Reel $SLUG renderizado en GitHub Actions"
           # Render llançat des d'una branca (sessions de revisió del Studio): el resultat torna a la mateixa branca,
           # no a main. Pol aprova el vídeo abans que es publiqui i la branca es fusiona a part.

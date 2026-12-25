@@ -2,12 +2,12 @@
 """Portada propia de cada Reel (24-12-2026, petición de Pol): el feed enseña esta imagen, no un trozo del vídeo. Reglas: docs/portadas.md
 
   python3 tools/portada.py crear <slug> [<slug>…]     → posts/<slug>/portada.jpg (1080×1920; todo lo importante en el centro 1080×1440, lo que se ve en la cuadrícula)
-  python3 tools/portada.py aplicar <slug> [<slug>…]   → la añade como último instante del vídeo (4 fotogramas) y escribe posts/<slug>/portada.json con «portada_ms»
+  python3 tools/portada.py quitar <slug> [<slug>…]    → quita del vídeo la portada que se añadía al final (24-12-2026, descartado por Pol)
 
-El módulo de Make para Reels no admite una imagen de portada (solo el milisegundo de un fotograma): por eso va al final del vídeo y el registro
-del data store lleva `portada_ms`. Textos: clave "portada" del spec o generator/portada/portadas.json; si no hay, se deduce de la escena 1."""
+La portada NUNCA va dentro del vídeo (25-12-2026, Pol: los Reels son un bucle). Se envía a Instagram como imagen aparte (cover_url).
+Textos: clave "portada" del spec o generator/portada/portadas.json; si no hay, se deduce de la escena 1."""
 import html, json, os, pathlib, re, subprocess, sys
-ROOT = pathlib.Path(__file__).resolve().parent.parent; G = ROOT / "generator"; COLA = .134
+ROOT = pathlib.Path(__file__).resolve().parent.parent; G = ROOT / "generator"
 TEMAS = {"oro": ("#F4C542", "#0A0A0A", "#0A0A0A", "#F4C542", "#0A0A0A", "#F4C542"), "negro": ("#0A0A0A", "#F5F5F2", "#F4C542", "#0A0A0A", "#F4C542", "#0A0A0A"),
          "claro": ("#E7E7E3", "#0A0A0A", "#0A0A0A", "#F4C542", "#0A0A0A", "#F4C542")}  # fondo, texto, caja de cifra, cifra, etiqueta, texto de etiqueta
 
@@ -40,9 +40,10 @@ def pagina(d):
 h1{{position:absolute;top:396px;left:70px;right:70px;text-align:center;font-size:{ft}px;line-height:1.02;font-weight:900;letter-spacing:-.045em;text-wrap:balance}}
 .n{{position:absolute;left:50%;top:575px;width:1500px;transform:translateX(-50%) }}
 .c{{position:absolute;left:0;right:0;top:1382px;text-align:center}}.c b{{display:inline-block;background:{ca};color:{ci};font-weight:900;font-size:{fc}px;line-height:1;letter-spacing:-.05em;padding:34px 52px 40px;border-radius:44px;white-space:nowrap;box-shadow:0 18px 50px rgba(0,0,0,.35);transform:rotate(-2deg)}}
+.m{{position:absolute;right:96px;top:850px;width:190px;height:190px;border-radius:50%;background:{ca};color:{ci};display:grid;place-items:center;font-weight:900;font-size:74px;letter-spacing:-.05em;box-shadow:0 14px 40px rgba(0,0,0,.28)}}.m:after{{content:"";position:absolute;inset:11px;border:5px solid {ci};border-radius:50%}}
 .i{{position:absolute;left:96px;top:850px;width:220px;height:220px;border-radius:50%;background:{ca};display:grid;place-items:center;box-shadow:0 14px 40px rgba(0,0,0,.28)}}.i svg{{width:124px;height:124px;color:{ci}}}</style>
 <div class=k><span>{html.escape(d.get("kicker", ""))}</span></div><h1>{html.escape(re.sub(r" (?=[%€$])", chr(160), d["titulo"]))}</h1>
-<img class=n src="file://{G}/portada/noi/{d["pose"]}.webp"><div class=i>{icono(d["icono"])}</div>{f'<div class=c><b>{html.escape(cif)}</b></div>' if cif else ''}"""
+<img class=n src="file://{G}/portada/noi/{d["pose"]}.webp"><div class=i>{icono(d["icono"])}</div><div class=m>CSF</div>{f'<div class=c><b>{html.escape(cif)}</b></div>' if cif else ''}"""
 
 
 def crear(slugs):
@@ -63,22 +64,18 @@ def dur(f, st="v:0"):
     return float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", st, "-show_entries", "stream=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True, check=True).stdout.strip().rstrip(","))
 
 
-def aplicar(slugs):
+def quitar(slugs):
+    """Deshace la prueba del 24-12 (portada al final del vídeo): corta esos fotogramas sin volver a comprimir. El vídeo es un bucle limpio."""
     for s in slugs:
-        o = ROOT / "posts" / s; v, j, im = o / "reel.mp4", o / "portada.json", o / "portada.jpg"
-        if not v.exists() or not im.exists(): sys.exit(f"{s}: falta reel.mp4 o portada.jpg")
-        d = dur(v); a = json.loads(j.read_text()) if j.exists() else {}
-        if a.get("con_portada") and abs(a["con_portada"] - d) < .08: d = a["video"]  # ya la llevaba: se cambia por la nueva
-        d = round(d, 3); t = o / ".p.mp4"; T = round(d + COLA, 3)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-loop", "1", "-framerate", "30", "-t", str(COLA), "-i", str(im), "-filter_complex",
-                        f"[0:v]trim=0:{d},setpts=PTS-STARTPTS,fps=30,format=yuv420p,setsar=1[a];[1:v]scale=1080:1920,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v];[0:a]atrim=0:{d},apad=whole_dur={T}[s]", "-map", "[v]", "-map", "[s]",
-                        "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-maxrate", f"{min(8000, int(17e6 * 8 / T / 1000) - 160)}k", "-bufsize", "4M", "-force_key_frames", f"{d}", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-                        "-c:a", "aac", "-b:a", "160k", "-t", str(T), "-movflags", "+faststart", str(t)], check=True)
-        t.replace(v); ms = int(d * 1000 + COLA * 450); (o / "cover.jpg").write_bytes(im.read_bytes())
-        j.write_text(json.dumps({"video": d, "con_portada": round(dur(v), 3), "portada_ms": ms})); print(f"{s}: portada en {ms} ms ({d:.1f} s de vídeo)")
+        o = ROOT / "posts" / s; v, j = o / "reel.mp4", o / "portada.json"
+        if not j.exists(): continue
+        d = json.loads(j.read_text())["video"]; t = o / ".p.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-frames:v", str(round(d * 30)), "-t", f"{d:.3f}", "-c", "copy", "-movflags", "+faststart", str(t)], check=True)
+        if abs(dur(t) - d) > .04: x = dur(t); t.unlink(); sys.exit(f"{s}: el corte no cuadra ({x} y no {d} s)")
+        t.replace(v); j.unlink(); print(f"{s}: vídeo sin portada, {dur(v):.2f} s")
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if len(a) < 2 or a[0] not in ("crear", "aplicar"): sys.exit(__doc__)
-    {"crear": crear, "aplicar": aplicar}[a[0]](a[1:])
+    if len(a) < 2 or a[0] not in ("crear", "quitar"): sys.exit(__doc__)
+    {"crear": crear, "quitar": quitar}[a[0]](a[1:])
