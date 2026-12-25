@@ -1,11 +1,10 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 Análisis: Antes de dormir, 1 € por cada 10 % de batería que te queda: con un 50 % de media, 5 € al día, 1.060 € el 1 de agosto y 1.825 € en 2027.
-Entornos: aeropuerto, cafeteria, restaurante · nuevo: Cinco planos sin personaje (bateria, mesilla, columnas, bote_playa, apagado) y la acción mirar_movil: el objeto del reto es la batería, y ningún gesto anterior la enseña.
+Entornos: aeropuerto, cafeteria, restaurante · nuevo: Seis planos sin personaje (panel, bateria, mesilla, columnas, bote_playa, apagado) y la acción mirar_movil: el objeto del reto es la batería, y ningún gesto anterior la enseña.
 AVISO: plano «bateria» de 4.5 s: la acción dura 1.8 s y después solo habla; mejor partirlo
 AVISO: plano «mesilla» de 4.8 s: la acción dura 2.2 s y después solo habla; mejor partirlo
-AVISO: plano «celebrar» de 4.5 s: la acción dura 1.68 s y después solo habla; mejor partirlo
 AVISO: plano «bateria» de 4.3 s: la acción dura 1.8 s y después solo habla; mejor partirlo
-Plan: 36.2 s, 12 planos, bucle no
+Plan: 36.2 s, 13 planos, bucle no
     0.00  bateria (clave 3.06)
     4.48  mirar_movil (clave 5.46)
     6.06  saludar
@@ -16,7 +15,8 @@ Plan: 36.2 s, 12 planos, bucle no
    19.04  encogerse
    20.90  columnas (clave 22.50)
    24.08  bote_playa (clave 26.46)
-   27.36  celebrar (clave 29.82)
+   27.36  panel (clave 28.98)
+   29.82  celebrar (clave 29.82)
    31.90  bateria (clave 34.14)
 Física: 1085 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 0 []
 OK /home/runner/work/csf-media/csf-media/posts/csf-168_reel-reto-bateria-1825/reel.mp4 (36.2 s)
