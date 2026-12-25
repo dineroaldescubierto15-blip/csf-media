@@ -1,0 +1,322 @@
+{
+ "slug": "csf-166_reel-error-robo-yo-futuro-6000",
+ "voice": "csf",
+ "music_seed": 166,
+ "portada": {
+  "kicker": "ERRORES CON EL DINERO · N.º 5",
+  "titulo": "El robo a tu yo del futuro",
+  "cifra": "6.000 €",
+  "icono": "hand-coins",
+  "pose": "serio",
+  "tema": "negro"
+ },
+ "personaje": {
+  "bucle": false,
+  "entorno": "oficina",
+  "bote": "FUTURO",
+  "analisis": {
+   "idea": "El error de ahorrar lo que sobra a final de mes: si no apartas 50 € al mes, a tu yo de dentro de 10 años le faltan 6.000 €. El arreglo: una transferencia automática el día que cobras.",
+   "entornos": "Oficina (el día de cobro y las cuentas en el portátil), la calle hasta el BANCO (la transferencia automática) y la habitación con el bote FUTURO (lo que llega a tu yo del futuro).",
+   "nuevo": "nada, porque el móvil enseña la transferencia, la tarjeta hitos cuenta los años y el bote FUTURO recibe las monedas"
+  }
+ },
+ "scenes": [
+  {
+   "voz": "A tu yo del futuro le estás robando seis mil. Y el ladrón eres tú.",
+   "texto": "A tu yo del futuro le estás robando 6.000. Y el ladrón eres tú.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "enseña en el móvil lo que le falta a su yo del futuro: el resultado primero",
+     "evento": "robando",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "TU YO DEL FUTURO|LE FALTAN",
+      "cifra": "6.000 €"
+     }
+    },
+    {
+     "accion": "negar",
+     "por": "y el ladrón eres tú",
+     "en": "ladrón",
+     "evento": "tú"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ERRORES CON EL DINERO · N.º 5",
+    "cifra": "−6.000 €",
+    "sub": "en 10 años, si no apartas 50 € al mes",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "El error: ahorrar lo que sobra a final de mes. Y muchos meses no sobra nada.",
+   "texto": "El error: ahorrar lo que sobra a final de mes. Y muchos meses no sobra nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "mira la cuenta a final de mes",
+     "evento": "sobra"
+    },
+    {
+     "accion": "encogerse",
+     "por": "no sobra nada",
+     "en": "muchos",
+     "evento": "nada"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EJEMPLO A FINAL DE MES",
+    "a": [
+     "Querías ahorrar",
+     "50 €"
+    ],
+    "b": [
+     "Te sobra",
+     "0 €"
+    ],
+    "en": "sobra",
+    "b_en": "nada"
+   }
+  },
+  {
+   "voz": "Cincuenta euros al mes son seiscientos al año. En diez años, seis mil.",
+   "texto": "50 euros al mes son 600 al año. En 10 años, 6.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "hace la cuenta de cincuenta al mes",
+     "evento": "600"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "en diez años, seis mil",
+     "en": "10",
+     "evento": "6.000"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "hitos",
+    "titulo": "50 € AL MES, SIN CONTAR INTERESES",
+    "max": 6000,
+    "lineas": [
+     [
+      "1 año",
+      600,
+      "600"
+     ],
+     [
+      "10 años",
+      6000,
+      "6.000"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "El arreglo: una transferencia automática el día que cobras. Antes de gastar nada.",
+   "texto": "El arreglo: una transferencia automática el día que cobras. Antes de gastar nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "va al banco a dejar programada la transferencia",
+     "calle": "ciudad",
+     "destino": "edificio",
+     "rotulo": "BANCO",
+     "lleva": "maletin"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "antes de gastar nada",
+     "en": "Antes"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL ARREGLO: EL DÍA DE COBRO",
+    "cifra": "50 €",
+    "sub": "transferencia automática a otra cuenta",
+    "en": "transferencia",
+    "sub_en": "automática"
+   }
+  },
+  {
+   "voz": "Lo que no ves, no lo gastas. Y si cincuenta es mucho, empieza con veinte. En diez años, dos mil cuatrocientos.",
+   "texto": "Lo que no ves, no lo gastas. Y si 50 es mucho, empieza con 20. En 10 años, 2.400.",
+   "html": "<div></div>",
+   "entorno": "habitacion",
+   "planos": [
+    {
+     "accion": "sacar_moneda",
+     "por": "aparta el dinero antes de verlo",
+     "evento": "gastas"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "cae en el bote del futuro",
+     "en": "Y",
+     "etiqueta": "+50 €"
+    },
+    {
+     "accion": "balanza",
+     "por": "cincuenta o veinte, una opción en cada mano",
+     "en": "empieza",
+     "evento": "2.400",
+     "a": [
+      "50 € al mes",
+      "6.000 €"
+     ],
+     "b": [
+      "20 € al mes",
+      "2.400 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN 10 AÑOS, SIN INTERESES",
+    "a": [
+     "50 € al mes",
+     "6.000 €"
+    ],
+    "b": [
+     "20 € al mes",
+     "2.400 €"
+    ],
+    "en": "50",
+    "b_en": "2.400"
+   }
+  },
+  {
+   "voz": "¿Cuánto vas a apartar tú? Comenta tu cifra.",
+   "texto": "¿Cuánto vas a apartar tú? Comenta tu cifra.",
+   "html": "<div></div>",
+   "entorno": "habitacion",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "¿cuánto vas a apartar tú?",
+     "expresion": "complice"
+    },
+    {
+     "accion": "senalar_abajo",
+     "por": "pide la cifra en los comentarios",
+     "en": "Comenta"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿CUÁNTO VAS A APARTAR TÚ?",
+    "cifra": "Comenta tu cifra",
+    "sub": "Contenido informativo, no es asesoramiento financiero",
+    "en": "Comenta"
+   }
+  }
+ ],
+ "plan": {
+  "formato": "Errores con el dinero N.º 5 (coste del error → por qué → la cuenta → arreglo), personaje",
+  "idea": "Ahorrar lo que sobra es el error; sin apartar 50 € al mes, a tu yo de dentro de 10 años le faltan 6.000 €. Arreglo: transferencia automática el día de cobro (o 20 € → 2.400 €).",
+  "ganchos": [
+   "A tu yo del futuro le estás robando 6.000. Y el ladrón eres tú. (5,4,5)",
+   "Ahorrar lo que sobra te cuesta 6.000 € en 10 años. (3,4,4)",
+   "Hay un robo que te haces cada mes. (4,2,4)"
+  ],
+  "gancho": "A tu yo del futuro le estás robando 6.000. Y el ladrón eres tú.",
+  "ganxo_tipus": "error+arreglo (gancho directo que señala a quien mira)",
+  "marc": "pérdida como error que cuesta X € + arreglo",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "le faltan 6.000 € y el ladrón eres tú"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "el error: ahorrar lo que sobra"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "50 € al mes → 6.000 € en 10 años"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "el arreglo: el día de cobro"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "y con 20 €, 2.400 €"
+   },
+   {
+    "escena": 6,
+    "nivel": "cierre",
+    "que": "comenta tu cifra"
+   }
+  ],
+  "bucle": "el robo de la escena 1 se explica en la 3 y se resuelve en la 4",
+  "donde_se_aplana": "escena 4 (el arreglo): la salva el paseo hasta el banco y la cifra que entra en «transferencia»",
+  "por_que_se_comparte": "Marco de «robo» que te señala sin culpar a nadie más, con un arreglo de un minuto que cualquiera puede hacer.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "coste del error",
+    "clave": "6.000 €",
+    "visual": "móvil con lo que falta + negar",
+    "texto": "−6.000 €"
+   },
+   {
+    "escena": 2,
+    "idea": "el error",
+    "clave": "lo que sobra",
+    "visual": "portátil + encogerse",
+    "texto": "50 € vs 0 €"
+   },
+   {
+    "escena": 3,
+    "idea": "la cuenta",
+    "clave": "600 y 6.000",
+    "visual": "hitos",
+    "texto": "1 año 600 €, 10 años 6.000 €"
+   },
+   {
+    "escena": 4,
+    "idea": "arreglo",
+    "clave": "día de cobro",
+    "visual": "calle al banco",
+    "texto": "50 € automática"
+   },
+   {
+    "escena": 5,
+    "idea": "versión fácil",
+    "clave": "2.400",
+    "visual": "moneda al bote FUTURO + balanza",
+    "texto": "20 € → 2.400 €"
+   },
+   {
+    "escena": 6,
+    "idea": "pregunta",
+    "clave": "tu cifra",
+    "visual": "señala abajo",
+    "texto": "Comenta tu cifra"
+   }
+  ],
+  "fuentes": [
+   "Cálculo propio sin intereses: 50 × 12 = 600 €/año; × 10 = 6.000 €; 20 × 12 × 10 = 2.400 €"
+  ],
+  "visual": "personaje CSF (oficina + calle al banco + habitación con el bote FUTURO)",
+  "experimentos": [
+   "E1"
+  ],
+  "idea_banco": "I06"
+ }
+}
