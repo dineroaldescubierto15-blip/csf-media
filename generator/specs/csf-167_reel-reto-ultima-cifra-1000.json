@@ -69,8 +69,8 @@
    }
   },
   {
-   "voz": "Nunca pasas de nueve euros. Y al final tienes la plantilla gratis.",
-   "texto": "Nunca pasas de 9 euros. Y al final tienes la plantilla gratis.",
+   "voz": "Nunca pasas de nueve euros. Al final, la plantilla gratis.",
+   "texto": "Nunca pasas de 9 euros. Al final, la plantilla gratis.",
    "html": "<div></div>",
    "planos": [
     {
@@ -78,21 +78,30 @@
      "por": "un día cualquiera: no se nota",
      "calle": "parque",
      "destino": "casa",
-     "lleva": "bolsa"
+     "lleva": "bolsa",
+     "rotulo": "CASA"
     },
     {
      "accion": "dedo_arriba",
      "por": "la promesa de la plantilla",
-     "en": "final",
+     "en": "Al",
      "entorno": "habitacion"
     }
    ],
-   "tarjeta": {
-    "tipo": "regalo",
-    "palabra": "CIFRA",
-    "en": "plantilla",
-    "palabra_en": "gratis"
-   }
+   "tarjeta": [
+    {
+     "tipo": "cifra",
+     "titulo": "LO MÁXIMO EN UN DÍA",
+     "cifra": "9 €"
+    },
+    {
+     "tipo": "regalo",
+     "palabra": "CIFRA",
+     "desde": "Al",
+     "en": "plantilla",
+     "palabra_en": "gratis"
+    }
+   ]
   },
   {
    "voz": "La regla: miras qué día es y guardas el último número. Día trece, tres euros. Día veintisiete, siete euros.",
@@ -104,8 +113,9 @@
      "por": "la regla está en la hoja del calendario"
     },
     {
-     "accion": "dedo_arriba",
+     "accion": "cara",
      "por": "la clave: el último número",
+     "expresion": "complice",
      "en": "guardas"
     },
     {
@@ -174,18 +184,13 @@
    }
   },
   {
-   "voz": "Es el reto de la última cifra. Un mes de treinta y un días suma ciento treinta y seis.",
-   "texto": "Es el reto de la última cifra. Un mes de 31 días suma 136.",
+   "voz": "Un mes de treinta y un días suma ciento treinta y seis.",
+   "texto": "Un mes de 31 días suma 136.",
    "html": "<div></div>",
    "planos": [
     {
-     "accion": "cartera",
-     "por": "poco a poco: se paga con lo que llevas"
-    },
-    {
      "accion": "soltar_moneda",
      "por": "cae otra moneda pequeña",
-     "en": "mes",
      "evento": "31",
      "etiqueta": "+1 €"
     },
@@ -195,13 +200,26 @@
      "en": "suma"
     }
    ],
-   "tarjeta": {
-    "tipo": "cifra",
-    "titulo": "UN MES DE 31 DÍAS",
-    "cifra": "136 €",
-    "en": "suma",
-    "sub": "menos de 4,50 € al día de media"
-   }
+   "tarjeta": [
+    {
+     "tipo": "ultima",
+     "titulo": "UN MES DE 31 DÍAS",
+     "lineas": [
+      [
+       "31",
+       "1 €"
+      ]
+     ]
+    },
+    {
+     "tipo": "cifra",
+     "titulo": "UN MES DE 31 DÍAS",
+     "cifra": "136 €",
+     "en": "suma",
+     "sub": "menos de 4,50 € al día de media",
+     "desde": "suma"
+    }
+   ]
   },
   {
    "voz": "Empiezas el uno de enero y el quince de agosto ya tienes mil euros. Se rompe la lavadora, y no pasa nada.",
@@ -209,8 +227,9 @@
    "html": "<div></div>",
    "planos": [
     {
-     "accion": "senalar_tarjeta",
-     "por": "las dos fechas en la tarjeta"
+     "accion": "sacar_moneda",
+     "por": "el primer día, un euro",
+     "evento": "1"
     },
     {
      "accion": "celebrar",
@@ -235,13 +254,26 @@
      "en": "no"
     }
    ],
-   "tarjeta": {
-    "tipo": "cifra",
-    "titulo": "15 DE AGOSTO DE 2027",
-    "cifra": "1.000 €",
-    "sub": "si empiezas el 1 de enero",
-    "en": "15"
-   }
+   "tarjeta": [
+    {
+     "tipo": "ultima",
+     "titulo": "EMPIEZAS EL 1 DE ENERO",
+     "lineas": [
+      [
+       "01",
+       "1 €"
+      ]
+     ]
+    },
+    {
+     "tipo": "cifra",
+     "titulo": "15 DE AGOSTO DE 2027",
+     "cifra": "1.000 €",
+     "sub": "si empiezas el 1 de enero",
+     "en": "15",
+     "desde": "15"
+    }
+   ]
   },
   {
    "voz": "¿Y si sigues hasta diciembre? Son mil seiscientos dieciocho.",
