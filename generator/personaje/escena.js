@@ -61,6 +61,7 @@ const SX=392,SS=.555,SY=748-HEADTOP*SS,loc=(x,y)=>V((x-SX)/SS,(y-SY)/SS);
 // [inici, zoom, x de la persona a pantalla o focus, tipus]
 const SH=[[0,1.0,392,'cuina'],[1.2,1.95,520,'cuina'],[2.08,1.12,470,'cuina'],[3.36,1,0,'carrer'],[5.62,1.1,430,'oficina'],[7.28,3.1,0,'full'],[8.28,1.0,392,'cuina'],[9.9,1.55,480,'cuina'],[11.2,1.18,440,'cuina'],[12.28,2.45,0,'detall'],[13.15,1.4,450,'cuina'],[14.5,2.42,0,'detall'],[15.95,1.9,540,'sala'],[17.0,.8,540,'sala'],[18.68,1.12,440,'pot'],[20.35,1.6,470,'pot'],[99]];
 const ACC=['abocar_pot','sorpresa_pot','abrir_brazos','caminar','sacar_hoja','detalle_hoja','senalar_tarjeta','dedo_arriba','sacar_moneda','soltar_moneda','cartera','soltar_monedas','cara','celebrar','abrazar_pot','final_pot'];
+Object.assign(ACCIONES,PLANOS);// planos.js: planos sin personaje
 // las acciones de acciones.js ocupan tramos propios a partir de t=100
 SH.pop();Object.entries(ACCIONES).forEach(([n,d],i)=>{ACC.push(n);SH.push([100+i*20,d.z||1.3,d.x||470,'libre',d])});SH.push([100+Object.keys(ACCIONES).length*20]);
 const shotAt=t=>{let i=0;while(t>=SH[i+1][0])i++;return i};
@@ -175,6 +176,7 @@ function draw(t){
  c.setTransform(1,0,0,1,0,0);c.fillStyle=kind==='carrer'||kind==='oficina'||kind==='full'?'#E7E7E3':'#e6e4dc';c.fillRect(0,0,W,H);c.imageSmoothingQuality='high';
  const walkS=kind==='carrer',ws=walkS?1:0;
  let{z,tx,ty}=camOf(t,pl);if(wc>0){const B=camOf(tp,PLS[0]);z=mix(z,B.z,wc);tx=mix(tx,B.tx,wc);ty=mix(ty,B.ty,wc)}
+ if(SH[si][4]&&SH[si][4].solo){LAY=null;const ev=pl.evento!=null?pl.evento:pl.a+SH[si][4].clave;SH[si][4].pinta(u,pl,t-ev,clamp(u/(pl.b-pl.a)));rotulos(t,1);return}
  // ---- decorat
  const CA=CALLES[(kind==='carrer'?pl:PLS.slice(0,PI).reverse().find(p=>p.si===3)||pl).calle||PLAN.calle||'ciudad']||{};const wk=walkS?pl:PLS.slice(0,PI).reverse().find(p=>p.si===3),sx=walkS?scrollU(u):wk?scrollU(wk.b-wk.a):2000,total=(wk?scrollU(wk.b-wk.a):2000)+120;
  if(walkS||kind==='oficina'||kind==='full'){const zz=walkS?1:z*SS/S0,px=walkS?400:tx+SX*z,py=walkS?GY:ty+SY*z;const old=c,cached=kind==='full';if(cached&&!BG[PI]){BG[PI]=mk(W,H)}const doIt=!cached||!BG[PI].ok;if(cached&&doIt)c=BG[PI].getContext('2d');if(doIt){
@@ -209,5 +211,7 @@ function draw(t){
  const tag=(a,b,s)=>{const q=pop(t,a)*(1-clamp((t-b)/.15));at(850,850-(t-a)*10,q,()=>{c.save();c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=22;fillP(c,rr(-130,-54,260,108,28),'#0A0A0A');c.restore();T(s,0,3,64,C.gold)})};if(pl.etiqueta)tag((pl.evento!=null?pl.evento:pl.a)+.08,pl.b-.06,pl.etiqueta);
  // pluja de monedes, només als costats
  const burst=(a,n,sd)=>{for(let i=0;i<n;i++){const v=t-a-((i*37+sd)%n)/n*.9;if(v<0||v>1.5)continue;const f=((i*61+sd)%100)/100,x=i%2?30+f*190:860+f*190;coin(x+Math.sin(v*3+i)*8,600+260*v+820*v*v,26+(i%3)*5,Math.abs(Math.cos(v*7+i)),v*2+i)}};if(si===13)burst(pl.a+Math.max(0,.12-pl.off),22,5);
- cards(t);if(!LOOP||t<PLAN.finvoz+.7)subs(t);else if(t>DUR-.4){c.save();c.globalAlpha=mj((t-DUR+.38)/.34);subs(-.01);c.restore()}
- if(PLAN.aviso&&t>PLAN.finvoz-2.6&&(!LOOP||t<DUR-.9)){c.save();c.globalAlpha=mj((t-PLAN.finvoz+2.6)/.3)*(LOOP?1-mj((t-DUR+1.3)/.35):1);const q=rr(170,1588,740,46,14);fillP(c,q,'rgba(10,10,10,.82)');T('Contenido informativo, no es asesoramiento financiero.',540,1612,25,'#F5F5F2');c.restore()}}
+ rotulos(t)}
+function rotulos(t){cards(t);if(!LOOP||t<PLAN.finvoz+.7)subs(t);else if(t>DUR-.4){c.save();c.globalAlpha=mj((t-DUR+.38)/.34);subs(-.01);c.restore()}
+ if(PLAN.aviso&&t>PLAN.finvoz-2.6&&(!LOOP||t<DUR-.9)){c.save();c.globalAlpha=mj((t-PLAN.finvoz+2.6)/.3)*(LOOP?1-mj((t-DUR+1.3)/.35):1);const q=rr(170,1588,740,46,14);fillP(c,q,'rgba(10,10,10,.82)');T('Contenido informativo, no es asesoramiento financiero.',540,1612,25,'#F5F5F2');c.restore()}
+}

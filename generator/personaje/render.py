@@ -21,8 +21,9 @@ ACC = ['abocar_pot', 'sorpresa_pot', 'abrir_brazos', 'caminar', 'sacar_hoja', 'd
 DUR_ACC = dict(zip(ACC, [1.2, .88, 1.28, 99, 1.66, 1.0, 1.62, 1.3, 1.08, .87, 1.35, 1.45, 1.05, 1.68, 1.67, 2.4]))
 CLAVE = {'sorpresa_pot': .18, 'sacar_hoja': .73, 'sacar_moneda': .52, 'soltar_moneda': .27, 'soltar_monedas': .28, 'celebrar': .08}
 # acciones, entornos, calles… añadidos en acciones.js y entornos.js: se leen de allí, no hay que repetirlos aquí
-_A, _E = ((AQUI / f).read_text(encoding="utf-8") for f in ("acciones.js", "entornos.js"))
-for _n, _d, _k in re.findall(r"^ (\w+):\{dur:([\d.]+),clave:([\d.]+)", _A, re.M): ACC.append(_n); DUR_ACC[_n] = float(_d); CLAVE[_n] = float(_k)
+_A, _E, _P = ((AQUI / f).read_text(encoding="utf-8") for f in ("acciones.js", "entornos.js", "planos.js"))
+SOLO = set(re.findall(r"^ (\w+):\{dur:[\d.]+,clave:[\d.]+,solo", _P, re.M))   # planos sin personaje
+for _n, _d, _k in re.findall(r"^ (\w+):\{dur:([\d.]+),clave:([\d.]+)", _A + "\n" + _P, re.M): ACC.append(_n); DUR_ACC[_n] = float(_d); CLAVE[_n] = float(_k)
 _claves = lambda n: set(re.findall(r"^ (\w+)(?::\{|\()", _E.split(f"const {n}={{")[1].split("\n};")[0], re.M))
 ENTORNOS, CALLES, OBJETOS = _claves("ENTORNOS"), _claves("CALLES"), _claves("OBJETOS")
 DESTINOS, LLEVA = {"edificio", "tienda", "casa"}, {"maletin", "bolsa", "nada"}; CATALOGO = {"entorno": ENTORNOS, "calle": CALLES, "destino": DESTINOS, "lleva": LLEVA}
@@ -122,7 +123,16 @@ def analisis(spec):
         if q > .7: err.append(f"la secuencia de acciones se parece demasiado a {f.stem} ({q:.0%}): varíala")
     usados = {p.get("entorno", s.get("entorno", P.get("entorno", "habitacion"))) if p.get("accion") not in EXTERIOR else "calle" for s in sc for p in s.get("planos") or []}
     print(f"Análisis: {A.get('idea', '')}\nEntornos: {', '.join(sorted(usados))} · nuevo: {A.get('nuevo', '')}")
-    if len(usados) < 2: print("AVISO: todo pasa en el mismo sitio; ¿el guion no pide otro entorno?")
+    if yo >= 168:                          # variedad (Pol, 25-12-2026): nada de repetir siempre los mismos gestos y sitios
+        S = sec(spec); vistos = {}; suyos = [p for x in sc for p in x.get("planos") or [] if p.get("accion") not in SOLO]
+        for x in ("caminar", "senalar_tarjeta", "dedo_arriba", "mirar_objeto", "cara", "abrir_brazos", "senalar_abajo"): vistos[x] = S.count(x)
+        if sum(vistos.values()) > max(3, len(S) // 4): err.append(f"demasiados gestos gastados ({', '.join(k for k, v in vistos.items() if v)}): máximo {max(3, len(S) // 4)}; usa planos sin personaje o crea una acción")
+        if any(v > 1 for v in vistos.values()): err.append("un gesto gastado sale más de una vez: " + ", ".join(k for k, v in vistos.items() if v > 1))
+        if sum(a in SOLO for a in S) < len(S) * .3: err.append(f"menos del 30 % de planos sin personaje ({', '.join(sorted(SOLO))}): crea el del objeto de este guion en planos.js")
+        sitios = lambda e: {p.get("entorno", x.get("entorno", e["personaje"].get("entorno", "habitacion"))) if p.get("accion") not in EXTERIOR else "calle" for x in e["scenes"] for p in x.get("planos") or [] if p.get("accion") not in SOLO}
+        ult = [json.loads(f.read_text(encoding="utf-8")) for f in ant[-2:]]; rep = set.union(set(), *(sitios(e) for e in ult if e.get("personaje"))); usados = sitios(spec)
+        if usados and len(usados & rep) > len(usados) / 2: err.append(f"sitios repetidos de los 2 últimos Reels: {', '.join(sorted(usados & rep))}; cambia al menos la mitad")
+    if len(usados) < 2 and yo < 168: print("AVISO: todo pasa en el mismo sitio; ¿el guion no pide otro entorno?")
     if err: sys.exit("Falta analizar el guion:\n - " + "\n - ".join(err))
 
 
@@ -143,7 +153,7 @@ def plan(spec, audio, modelo):
             if p.get("expresion") and p["expresion"] not in EXPR: errores.append(f"escena {i + 1}: expresión desconocida «{p['expresion']}»")
             q = {"accion": p["accion"], "t": ini[i] if k == 0 and p.get("en") is None else cuando(i, p.get("en", 0))}
             if p.get("evento") is not None: q["evento"] = cuando(i, p["evento"])
-            for a, b in (("etiqueta", "etiqueta"), ("z", "z"), ("x", "x"), ("rotulo", "rotulo"), ("pila", "pila"), ("expresion", "expr"), ("objeto", "objeto"), ("letrero", "letrero"), ("a", "va"), ("b", "vb"), ("cifra", "cifra"), ("jugada", "jugada")):
+            for a, b in (("etiqueta", "etiqueta"), ("z", "z"), ("x", "x"), ("rotulo", "rotulo"), ("pila", "pila"), ("expresion", "expr"), ("objeto", "objeto"), ("letrero", "letrero"), ("a", "va"), ("b", "vb"), ("cifra", "cifra"), ("jugada", "jugada"), ("datos", "datos")):
                 if p.get(a) is not None: q[b] = p[a]
             if p.get("expresion_en") is not None: q["exprEn"] = cuando(i, p["expresion_en"]) - q["t"]
             for a in CATALOGO:
@@ -279,6 +289,12 @@ def sonido(pl, voz, spec, out):
         elif n == "pagar": pon("ding", ev + .06, .22)
         elif n == "portatil":
             for k in range(9): pon("tick", a + .08 + k * .1 + .03 * r.random(), .12, r.uniform(.9, 1.15), .12) if a + .1 + k * .1 < ev else None
+        elif n == "bateria": pon("tick", ev, .3); pon("coin", ev + .06, .3) if (p.get("datos") or {}).get("euros") else None
+        elif n == "mesilla": pon("ding", ev, .12)
+        elif n == "apagado": pon("click" if (ROOT / "generator/sfx/click.wav").exists() else "tick", ev, .3, .7)
+        elif n == "columnas":
+            for i in range(12): pon("coin", ev - 1.4 + i * .125, .16, r.uniform(.9, 1.35), .35)
+        elif n == "bote_playa": pon("cash", ev, .16)
         elif n == "abrazar_pot": pon("coin", a, .14, .8, .4)
     if pl["guino"]: pon("ding", pl["guino"] + .05, .14)
     for e in spec["personaje"].get("sfx", []): pon(e["s"], e["t"], e.get("v", .3))

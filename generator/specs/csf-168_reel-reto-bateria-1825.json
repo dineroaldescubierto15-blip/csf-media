@@ -1,0 +1,313 @@
+{
+ "slug": "csf-168_reel-reto-bateria-1825",
+ "voice": "csf",
+ "music_seed": 168,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 28",
+  "titulo": "Mira tu batería",
+  "cifra": "1.825 €",
+  "icono": "battery-medium",
+  "pose": "sorpresa",
+  "tema": "oro"
+ },
+ "personaje": {
+  "bucle": false,
+  "bote": "PLAYA",
+  "entorno": "cafeteria",
+  "lleva": "nada",
+  "analisis": {
+   "idea": "Antes de dormir, 1 € por cada 10 % de batería que te queda: con un 50 % de media, 5 € al día, 1.060 € el 1 de agosto y 1.825 € en 2027.",
+   "entornos": "El móvil a pantalla completa manda; mesilla de noche (la regla se cumple ahí), cafetería (gastar batería), playa y aeropuerto (para qué es el dinero).",
+   "nuevo": "Cinco planos sin personaje (bateria, mesilla, columnas, bote_playa, apagado) y la acción mirar_movil: el objeto del reto es la batería, y ningún gesto anterior la enseña."
+  }
+ },
+ "plan": {
+  "formato": "Reto de ahorro: versión mejorada de csf-139",
+  "version_de": "csf-139_reel-meta-vacaciones-1502",
+  "idea": "Las vacaciones, pagadas con un juego diario con la batería del móvil",
+  "guion_analisis": "Mismo tema (vacaciones de agosto); cambian la mecánica (7,08 € fijos al día → un juego distinto cada noche), el objeto (la batería), la duración y toda la puesta en escena.",
+  "ganchos": [
+   "Son mil ochocientos veinticinco. Solo mirando la batería del móvil. (5,4,5)",
+   "¿Cuánta batería te queda? Eso guardas hoy. (5,3,5)",
+   "Cuanto menos usas el móvil, más ahorras. (4,4,4)"
+  ],
+  "gancho": "Son mil ochocientos veinticinco. Solo mirando la batería del móvil.",
+  "ganxo_tipus": "cifra + solo",
+  "marc": "ganancia",
+  "bucle": "Empieza y acaba con la batería al 50 % a pantalla completa",
+  "palabra_reto": "BATERIA",
+  "fuentes": [
+   "Cálculo propio con Python (2027): 5 € × 212 días (1-1 a 31-7) = 1.060 €; 5 € × 365 = 1.825 €"
+  ],
+  "visual": "objeto a pantalla completa + personaje en planos sueltos",
+  "experimentos": [
+   "E13"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil ochocientos veinticinco. Solo mirando la batería del móvil.",
+   "texto": "Son 1.825. Solo mirando la batería del móvil.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "bateria",
+     "por": "la batería del móvil baja hasta la mitad: el objeto del reto llena la pantalla",
+     "evento": "batería",
+     "datos": {
+      "de": 100,
+      "a": 50,
+      "euros": "5 €",
+      "lento": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 28",
+    "cifra": "1.825 €",
+    "sub": "solo mirando la batería",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de la batería. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto de la batería. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "lo que hacemos todos: gastar batería",
+     "evento": "batería",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "BATERÍA"
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "guiño: quédate, hay regalo",
+     "en": "Al"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "BATERÍA",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: antes de dormir, miras la batería. Un euro por cada diez por ciento.",
+   "texto": "La regla: antes de dormir, miras la batería. 1 euro por cada 10 %.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mesilla",
+     "por": "antes de dormir: el móvil en la mesilla se ilumina",
+     "evento": "miras",
+     "datos": {
+      "a": 50
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ANTES DE DORMIR",
+    "a": [
+     "Te queda un",
+     "10 %"
+    ],
+    "b": [
+     "Guardas",
+     "1 €"
+    ],
+    "en": "miras",
+    "b_en": "1"
+   }
+  },
+  {
+   "voz": "¿Te queda un ochenta? Ocho euros. ¿Un treinta? Tres euros.",
+   "texto": "¿Te queda un 80? 8 euros. ¿Un 30? 3 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "bateria",
+     "por": "sube al 80 %: ocho euros",
+     "evento": "8",
+     "datos": {
+      "de": 50,
+      "a": 80,
+      "euros": "8 €",
+      "fondo": 1
+     }
+    },
+    {
+     "accion": "bateria",
+     "por": "baja al 30 %: tres euros",
+     "en": "Un#2",
+     "evento": "3",
+     "datos": {
+      "de": 80,
+      "a": 30,
+      "euros": "3 €",
+      "fondo": 2
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "1 € POR CADA 10 %",
+    "lineas": [
+     [
+      "Batería al 80 %",
+      "8 €",
+      "8"
+     ],
+     [
+      "Batería al 30 %",
+      "3 €",
+      "3"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Se te ha apagado? Esa noche, cero.",
+   "texto": "¿Se te ha apagado? Esa noche, 0.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "apagado",
+     "por": "el móvil se apaga",
+     "evento": "apagado"
+    },
+    {
+     "accion": "encogerse",
+     "por": "esa noche no toca nada",
+     "en": "Esa",
+     "entorno": "restaurante"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SIN BATERÍA",
+    "cifra": "0 €"
+   }
+  },
+  {
+   "voz": "Con la mitad de media, son cinco euros al día.",
+   "texto": "Con la mitad de media, son 5 euros al día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "columnas",
+     "por": "una semana de ejemplo: cada noche, su montón",
+     "evento": "5",
+     "datos": {
+      "col": [
+       [
+        "L",
+        50
+       ],
+       [
+        "M",
+        80
+       ],
+       [
+        "X",
+        30
+       ],
+       [
+        "J",
+        60
+       ],
+       [
+        "V",
+        20
+       ],
+       [
+        "S",
+        40
+       ],
+       [
+        "D",
+        70
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "BATERÍA AL 50 % DE MEDIA",
+    "cifra": "5 € al día"
+   }
+  },
+  {
+   "voz": "El uno de agosto, para las vacaciones, tienes mil sesenta.",
+   "texto": "El 1 de agosto, para las vacaciones, tienes 1.060.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "bote_playa",
+     "por": "el dinero ya es el viaje: el bote en la playa",
+     "evento": "1.060",
+     "datos": {
+      "bote": "PLAYA"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "1 DE AGOSTO DE 2027",
+    "cifra": "1.060 €",
+    "sub": "si empiezas el 1 de enero"
+   }
+  },
+  {
+   "voz": "Y si sigues hasta diciembre, mil ochocientos veinticinco.",
+   "texto": "Y si sigues hasta diciembre, 1.825.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "se va de viaje con el año entero",
+     "evento": "1.825",
+     "entorno": "aeropuerto"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "31 DE DICIEMBRE DE 2027",
+    "cifra": "1.825 €",
+    "en": "1.825",
+    "sub": "¿mucho? a la mitad, 912,50 €"
+   }
+  },
+  {
+   "voz": "Comenta batería y te llega gratis. ¿Cuánta te queda ahora?",
+   "texto": "Comenta «BATERÍA» y te llega gratis. ¿Cuánta te queda ahora?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "bateria",
+     "por": "la pregunta: la batería vuelve a llenarse y enlaza con el inicio",
+     "evento": "Cuánta",
+     "datos": {
+      "de": 50,
+      "a": 100,
+      "lento": 1,
+      "x": 400
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "BATERÍA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

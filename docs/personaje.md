@@ -58,6 +58,7 @@ aspecto tras 8 versiones; las reglas de abajo salen de sus correcciones y no se 
 | `balanza` | una opción en cada mano: `"a": ["Alquilar","714 €"], "b": […]` | 2,0 | la segunda |
 | `portatil` | teclea y levanta la vista con el resultado | 1,8 | levanta la vista |
 | `saludar` | saluda con la mano | 1,5 | |
+| `mirar_movil` | usa su móvil (se ve el dorso) y levanta la vista | 2,2 | levanta la vista |
 | `senalar_abajo` | señala hacia los comentarios | 1,5 | |
 
 `objeto`: `"llaves"` o `{"tipo": "movil", "titulo": "GASTADO|EN 2027", "cifra": "1.095 €"}`. Tipos: `movil`, `papel` (ticket, factura, contrato), `tarjeta`, `llaves`, `billete`.
@@ -68,6 +69,14 @@ Tarjetas: `cifra` (titulo, cifra, sub), `dias`, `regalo` (titulo, palabra), `cal
 `recibo` (ticket que se imprime y total sellado: `lineas`, `total`, `total_en`), `cascada` (del sueldo a lo que queda: `lineas` con `-714 €` y la última `"="`), `aguja` (medidor: `valor` 0-1, `zona` roja, `cifra`, `sub`),
 `puntos` (N de cada 100: `valor`, `sub`) e `iceberg` (lo que ves / lo que pagas: `a`, `b`, `b_en`). Usa la que explique el dato, no siempre `cifra`. Más ideas para redibujar: `generator/motion_director/CATALOG.md`.
 La de la escena 1 es la **portada**: completa a los 2,5 s y con la cifra desde el fotograma 0.
+
+## 2b. Variedad y planos SIN personaje (Pol, 25-12-2026: «al 3 o 4 es fará avorrit… si hi ha moments que no surt, cap problema»)
+En los 22 primeros Reels, señalar la tarjeta salía en los 22 y el dedo arriba, en 21. Desde csf-168, `render.py` **no renderiza** si:
+- hay menos de un 30 % de planos sin personaje; · un gesto gastado (`caminar`, `senalar_tarjeta`, `dedo_arriba`, `mirar_objeto`, `cara`, `abrir_brazos`, `senalar_abajo`) sale más de una vez, o entre todos pasan de 3 (o de 1/4 de los planos);
+- más de la mitad de los sitios coinciden con los de los 2 últimos Reels.
+**Cada guion manda en su puesta en escena**: elige el objeto del que habla (batería, ticket, llaves…) y dale planos a pantalla completa. El personaje entra cuando hay una reacción o una acción que contar.
+Los planos sin personaje están en `planos.js`: `bateria`, `mesilla`, `columnas` (barras de monedas con datos), `bote_playa`, `apagado`; se piden como cualquier acción, con `"datos": {…}`. No reutilices siempre estos: **crea los del
+objeto de cada Reel** (formato al principio del archivo; todo se mueve algo desde el primer fotograma) y míralos ampliados. Ejemplo: `csf-168_reel-reto-bateria-1825.json`.
 
 ## 3. Entornos
 | Interior (`entorno`) | Para hablar de |

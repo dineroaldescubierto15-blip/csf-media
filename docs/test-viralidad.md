@@ -50,3 +50,4 @@ Límites: un Reel puede salir en mala hora o tener mala primera tanda; la cuenta
 ## 5. Prueba en pareja (E13, 25-12-2026, petición de Pol)
 Un Reel de índice bajo se rehace cambiando la mecánica, no los adornos, y salen los dos: el original es el control. Primera pareja: csf-140 (44, dividir 1.000 € entre 365 días, 60 s) y csf-167 (91, guardar la última cifra del día, ~35 s).
 Misma franja, en días distintos, con ≥ 3 días entre los dos; comparar a los 7 días alcance, % visto, guardados y seguidores. **Una pareja es una pista**: hacen falta 5 para una lectura. «Última cifra del día» cuenta como regla de calendario en `rasgos()` desde este día.
+Segunda pareja: csf-139 (48, 7,08 € al día para las vacaciones) y csf-168 (85, 1 € por cada 10 % de batería). Aquí también cambia la puesta en escena (objeto a pantalla completa), así que mide el conjunto, no solo la mecánica.
