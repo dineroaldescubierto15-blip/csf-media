@@ -1,0 +1,32 @@
+# Lista a Pol, por Telegram, los comentarios sin contestar (también dentro de los hilos). Solo lee: no contesta a nadie. Ver tools/comentarios_pendientes.py
+name: Comentarios pendientes
+
+on:
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Días hacia atrás"
+        required: false
+        default: "30"
+      buscar:
+        description: "Palabra que se busca (solo cuenta)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  mirar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          CSF_TG_TOKEN: ${{ secrets.CSF_TG_TOKEN }}
+          CSF_TG_CHAT: ${{ secrets.CSF_TG_CHAT }}
+          DIAS: ${{ inputs.dias }}
+          BUSCAR: ${{ inputs.buscar }}
+        run: python3 tools/comentarios_pendientes.py --dias "$DIAS" --buscar "$BUSCAR" --telegram
