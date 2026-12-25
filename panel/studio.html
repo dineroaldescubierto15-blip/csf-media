@@ -377,12 +377,14 @@ async function mk(tool,input){const m=await mcpGet();if(!m)throw{code:'no_mcp'};
 async function allRecords(){const first=await mk('data_store_record_list',{dataStoreId:DS,offset:0});let recs=first.records||[];const tot=first.total||recs.length;
  for(let o=50;o<tot;o+=50){const p=await mk('data_store_record_list',{dataStoreId:DS,offset:o});recs=recs.concat(p.records||[])}return recs}
 const errTxt=e=>({no_mcp:'Aquí no es pot connectar amb Make.',needs_reauth:'Torna a connectar Make a claude.ai (Configuració → Connectors).',server_not_connected:'Make no està connectat: mira claude.ai (Configuració → Connectors).',not_in_manifest:'No has donat permís a Make per a aquesta pàgina.',approval_required:'Cal que ho permetis quan claude.ai t’ho pregunti.',tool_error:'Make ha retornat un error: '+((e&&e.message)||'').slice(0,140),server_unavailable:'Make no respon. Mira Telegram o torna-ho a provar d’aquí a una estona.'}[e&&e.code]||'No s’ha pogut fer ('+((e&&e.code)||'error')+').');
+// Vídeos del 24 i 25-12 amb portada_ms: la versió neta (sense portada dins del vídeo) és en aquest commit; Make fa el mateix
+const net=d=>d.portada_ms>0?String(d.video_url||'').replace(/@[^/]+/,'@a8fc7b6e7e281f08115d9cfbc6f88da171c55e61'):d.video_url||'';
 function liveBar(){return `<div class="row" style="margin:-6px 0 14px"><button class="chip" type="button" id="livebtn">Actualitza des de Make</button><span class="meta" id="livest">${esc(LIVE.st||'Dades de la última càrrega del tauler.')}</span></div>`}
 function wireLive(){const b=$('#livebtn');if(b)b.onclick=()=>loadLive(true);if(!LIVE.at&&!LIVE.tried){LIVE.tried=1;loadLive(false)}}
 async function loadLive(manual){const st=$('#livest');if(st)st.textContent='Llegint la cua de Make…';
  try{const recs=await allRecords();const old={};D.cola.forEach(c=>old[c.slug||c.id]=c);
   const cola=recs.filter(r=>r.data&&r.data.tipo==='post'&&r.data.media==='reel'&&!r.data.publicado_en&&['pendiente','aprobado'].includes(r.data.estado)).map(r=>{const d=r.data,o=old[r.key]||{};
-   return {...o,id:o.id||(r.key.match(/^csf-\d+/)||[r.key])[0],slug:r.key,estado:d.estado,prioridad:d.prioridad||0,fecha:d.fecha,caption:d.caption||'',video_url:d.video_url||'',thumb:o.thumb||('thumbs/'+((r.key.match(/^csf-\d+/)||[r.key])[0])+'.jpg')}});
+   return {...o,id:o.id||(r.key.match(/^csf-\d+/)||[r.key])[0],slug:r.key,estado:d.estado,prioridad:d.prioridad||0,fecha:d.fecha,caption:d.caption||'',video_url:net(d),thumb:o.thumb||('thumbs/'+((r.key.match(/^csf-\d+/)||[r.key])[0])+'.jpg')}});
   D.cola=cola;LIVE={tried:1,st:'Cua llegida de Make ara mateix ('+new Date().toLocaleTimeString('ca-ES',{hour:'2-digit',minute:'2-digit',timeZone:TZ})+').',at:Date.now()};
   if(['pendents','aprovats','inici'].includes(cur))go(cur,false);else $('#nav').innerHTML=navHTML(cur)}
  catch(e){LIVE.st=manual?errTxt(e):'Dades de la última càrrega del tauler.';const s2=$('#livest');if(s2)s2.textContent=LIVE.st}}
