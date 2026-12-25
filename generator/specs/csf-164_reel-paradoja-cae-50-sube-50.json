@@ -1,0 +1,379 @@
+{
+ "slug": "csf-164_reel-paradoja-cae-50-sube-50",
+ "voice": "csf",
+ "music_seed": 164,
+ "portada": {
+  "kicker": "PARADOJAS DEL DINERO · N.º 2",
+  "titulo": "Cae 50 %, sube 50 %",
+  "cifra": "−250 €",
+  "icono": "trending-down",
+  "pose": "pensar",
+  "tema": "negro"
+ },
+ "personaje": {
+  "bucle": false,
+  "entorno": "oficina",
+  "analisis": {
+   "idea": "Si tu dinero cae un 50 % y luego sube un 50 %, no vuelves a donde estabas: de 1.000 € pasas a 750 €. Para recuperar una caída del 50 % hace falta subir un 100 %.",
+   "entornos": "Oficina (hacer números con el portátil y la tarjeta de la cuenta) y la calle hasta el edificio de la BOLSA para el giro (el mercado que sube y baja); vuelta a la oficina para la lección.",
+   "nuevo": "nada, porque las cuentas caben en las tarjetas cascada, compara y aguja, y el portátil y el móvil enseñan el saldo"
+  }
+ },
+ "scenes": [
+  {
+   "voz": "Cae un cincuenta por ciento. Sube un cincuenta. Y pierdes dinero.",
+   "texto": "Cae un 50 %. Sube un 50 %. Y pierdes dinero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "mira el saldo en el portátil: el resultado primero",
+     "evento": "Sube"
+    },
+    {
+     "accion": "cara",
+     "por": "y pierde dinero: la paradoja",
+     "en": "pierdes",
+     "expresion": "sorpresa"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PARADOJAS DEL DINERO · N.º 2",
+    "cifra": "−250 €",
+    "sub": "cae un 50 % y sube un 50 %",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Mira. Tienes mil euros. Caen a la mitad. Te quedan quinientos.",
+   "texto": "Mira. Tienes 1.000 euros. Caen a la mitad. Te quedan 500.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "enseña el saldo de mil euros en el móvil",
+     "evento": "Tienes",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "TU CUENTA|SALDO",
+      "cifra": "1.000 €"
+     }
+    },
+    {
+     "accion": "encogerse",
+     "por": "caen a la mitad: se quedan en quinientos",
+     "en": "mitad"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cascada",
+    "titulo": "PASO 1: CAE UN 50 %",
+    "lineas": [
+     [
+      "Tienes",
+      "1.000 €",
+      "Tienes"
+     ],
+     [
+      "Cae un 50 %",
+      "-500 €",
+      "mitad"
+     ],
+     [
+      "Te quedan",
+      "=",
+      "500"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Ahora sube un cincuenta por ciento. Pero de quinientos. Te quedan setecientos cincuenta.",
+   "texto": "Ahora sube un 50 %. Pero de 500. Te quedan 750.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "el mercado sube: va hacia la bolsa",
+     "calle": "ciudad",
+     "destino": "edificio",
+     "rotulo": "BOLSA",
+     "lleva": "maletin"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "pero el cincuenta es de quinientos, no de mil",
+     "en": "Pero"
+    },
+    {
+     "accion": "negar",
+     "por": "te quedan setecientos cincuenta, no mil",
+     "en": "750",
+     "evento": "750"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cascada",
+    "titulo": "PASO 2: SUBE UN 50 %",
+    "lineas": [
+     [
+      "Tienes",
+      "500 €",
+      "Ahora"
+     ],
+     [
+      "Sube un 50 %",
+      "+250 €",
+      "Pero"
+     ],
+     [
+      "Te quedan",
+      "=",
+      "750"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Para volver a mil, no basta con un cincuenta. Necesitas un cien por cien.",
+   "texto": "Para volver a 1.000, no basta con un 50. Necesitas un 100 %.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿cuánto hace falta para volver a mil?",
+     "evento": "basta"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la aguja llega al cien por cien",
+     "en": "Necesitas"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "aguja",
+    "titulo": "PARA RECUPERAR UNA CAÍDA DEL 50 %",
+    "cifra": "+100 %",
+    "valor": 1.0,
+    "zona": 0.5,
+    "sub": "de 500 € a 1.000 €",
+    "en": "Necesitas"
+   }
+  },
+  {
+   "voz": "Pasa hasta con poco. Sube un diez, baja un diez. Y de mil te quedan novecientos noventa.",
+   "texto": "Pasa hasta con poco. Sube un 10, baja un 10. Y de 1.000 te quedan 990.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "lo prueba con poco: un diez",
+     "evento": "Sube"
+    },
+    {
+     "accion": "encogerse",
+     "por": "sube un diez, baja un diez: parece que da igual",
+     "en": "baja"
+    },
+    {
+     "accion": "cara",
+     "por": "de mil a novecientos noventa",
+     "en": "990",
+     "expresion": "duda"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "+10 % Y LUEGO −10 %",
+    "a": [
+     "Empiezas",
+     "1.000 €"
+    ],
+    "b": [
+     "Acabas",
+     "990 €"
+    ],
+    "en": "Sube",
+    "b_en": "990"
+   }
+  },
+  {
+   "voz": "Por eso una caída grande cuesta tanto de recuperar. Perder un veinticinco pide ganar un treinta y tres.",
+   "texto": "Por eso una caída grande cuesta tanto de recuperar. Perder un 25 % pide ganar un 33.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "la lección: una caída grande pesa más"
+    },
+    {
+     "accion": "pensar",
+     "por": "cuesta tanto de recuperar",
+     "en": "recuperar"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "perder un veinticinco pide ganar un treinta y tres",
+     "en": "Perder"
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "el treinta y tres de la tabla",
+     "en": "33"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "CAÍDA → LO QUE HACE FALTA PARA VOLVER",
+    "lineas": [
+     [
+      "−10 %",
+      "+11 %",
+      "Por"
+     ],
+     [
+      "−50 %",
+      "+100 %",
+      "recuperar"
+     ],
+     [
+      "−25 %",
+      "+33 %",
+      "33"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Lo sabías? Comenta sí o no.",
+   "texto": "¿Lo sabías? Comenta SÍ o NO.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "pide la respuesta en los comentarios"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿LO SABÍAS?",
+    "cifra": "SÍ o NO",
+    "sub": "Contenido informativo, no es asesoramiento financiero",
+    "en": "Comenta"
+   }
+  }
+ ],
+ "plan": {
+  "formato": "Paradojas del dinero N.º 2 (adivinanza → la cuenta → solución → lección), personaje",
+  "idea": "Caer un 50 % y subir un 50 % deja 750 € de 1.000 €: para recuperar un −50 % hace falta un +100 %.",
+  "ganchos": [
+   "Cae un 50 %. Sube un 50 %. Y pierdes dinero. (5,4,5)",
+   "De 1.000 € a 750 €, con las mismas subidas que bajadas. (4,4,4)",
+   "Un −50 % no se arregla con un +50 %. (3,4,4)"
+  ],
+  "gancho": "Cae un 50 %. Sube un 50 %. Y pierdes dinero.",
+  "ganxo_tipus": "paradoja directa con cifra (gancho directo, contraste interno de dos datos)",
+  "marc": "curiosidad",
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "pierde dinero tras bajar y subir lo mismo"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "de 1.000 a 500"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "sube un 50 % pero de 500: 750"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "hace falta un 100 %"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "incluso con un 10 %: 990"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "la tabla de caídas"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "SÍ o NO"
+   }
+  ],
+  "bucle": "la paradoja de la escena 1 se paga en la 3 (750 €) y se amplía en la 4 y la 5",
+  "donde_se_aplana": "escena 6 (lección): la salva la tabla de caídas que entra frase a frase",
+  "por_que_se_comparte": "Es una adivinanza matemática que casi nadie acierta y se discute con amigos.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "la paradoja",
+    "clave": "−250 €",
+    "visual": "portátil con el saldo y cara de sorpresa",
+    "texto": "Cae 50 %, sube 50 % → −250 €"
+   },
+   {
+    "escena": 2,
+    "idea": "1.000 → 500",
+    "clave": "500",
+    "visual": "móvil con 1.000 € y cascada",
+    "texto": "−500 €"
+   },
+   {
+    "escena": 3,
+    "idea": "+50 % de 500",
+    "clave": "750",
+    "visual": "calle a la bolsa y cascada",
+    "texto": "+250 € = 750 €"
+   },
+   {
+    "escena": 4,
+    "idea": "hace falta +100 %",
+    "clave": "100 %",
+    "visual": "aguja",
+    "texto": "+100 %"
+   },
+   {
+    "escena": 5,
+    "idea": "con 10 % también",
+    "clave": "990",
+    "visual": "compara",
+    "texto": "1.000 € → 990 €"
+   },
+   {
+    "escena": 6,
+    "idea": "lección",
+    "clave": "+33 %, +100 %",
+    "visual": "tabla de caídas",
+    "texto": "−25 % → +33 %"
+   },
+   {
+    "escena": 7,
+    "idea": "pregunta",
+    "clave": "SÍ o NO",
+    "visual": "señala abajo",
+    "texto": "Comenta SÍ o NO"
+   }
+  ],
+  "fuentes": [
+   "Cálculo propio: 1.000 × 0,5 × 1,5 = 750; 1.000 × 1,1 × 0,9 = 990; recuperación = 1/(1−caída) − 1 (−10 % → +11,1 %; −25 % → +33,3 %; −50 % → +100 %)"
+  ],
+  "visual": "personaje CSF (oficina + calle a la bolsa)",
+  "experimentos": [
+   "E7"
+  ],
+  "idea_banco": ""
+ }
+}
