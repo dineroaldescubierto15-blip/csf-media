@@ -1,0 +1,287 @@
+{
+ "slug": "csf-167_reel-reto-ultima-cifra-1000",
+ "voice": "csf",
+ "music_seed": 94,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 27",
+  "titulo": "Solo la última cifra",
+  "cifra": "1.000 €",
+  "icono": "calendar-days",
+  "pose": "sorpresa",
+  "tema": "oro"
+ },
+ "personaje": {
+  "bucle": true,
+  "bote": "COLCHÓN",
+  "entorno": "cocina",
+  "analisis": {
+   "idea": "Cada día guardas la última cifra del día (el 13, 3 €; el 27, 7 €; el 20, nada): 1.000 € el 15 de agosto y 1.618 € en todo 2027.",
+   "entornos": "Cocina (el bote del colchón y la lavadora que se rompe), calle del parque (un día cualquiera, para la promesa) y habitación (el día libre).",
+   "nuevo": "Tarjeta «ultima» (hoja de calendario con la última cifra en dorado) y modo «ultima» en la tarjeta del mes: la regla se entiende sin sonido."
+  }
+ },
+ "plan": {
+  "formato": "Reto de ahorro: versión mejorada de csf-140",
+  "version_de": "csf-140_reel-meta-colchon-1000",
+  "idea": "Colchón de 1.000 € con una regla de una frase",
+  "guion_analisis": "El tema (colchón de 1.000 €) no cambia; cambian la mecánica (dividir entre 365 → la última cifra del día), el objeto (calendario), la duración (60 → ~32 s) y la portada.",
+  "ganchos": [
+   "Son mil euros. Guardando solo la última cifra del día. (5,4,5)",
+   "Mil euros sin guardar nunca más de nueve al día. (4,5,4)",
+   "¿Cuánto guardas el día veinte? Cero. (4,3,3)"
+  ],
+  "gancho": "Son mil euros. Guardando solo la última cifra del día.",
+  "ganxo_tipus": "cifra + solo",
+  "marc": "ganancia",
+  "bucle": "1.000 € en portada; al final, el pago mayor: 1.618 €",
+  "palabra_reto": "CIFRA",
+  "fuentes": [
+   "Cálculo propio con Python (calendario 2027): 1.000 € exactos el 15-08, 1.618 € el 31-12; mes de 31 días, 136 €"
+  ],
+  "visual": "personaje CSF + hoja de calendario",
+  "experimentos": [
+   "E13"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil euros. Guardando solo la última cifra del día.",
+   "texto": "Son 1.000 euros. Guardando solo la última cifra del día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abocar_pot",
+     "por": "el bote se vacía: los 1.000 € primero"
+    },
+    {
+     "accion": "sorpresa_pot",
+     "por": "¿solo la última cifra?",
+     "en": "solo"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 27",
+    "cifra": "1.000 €",
+    "modo": "ultima",
+    "sub": "solo la última cifra del día · máximo 9 €",
+    "subz": 36
+   }
+  },
+  {
+   "voz": "Nunca pasas de nueve euros. Y al final tienes la plantilla gratis.",
+   "texto": "Nunca pasas de 9 euros. Y al final tienes la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "un día cualquiera: no se nota",
+     "calle": "parque",
+     "destino": "casa",
+     "lleva": "bolsa"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "la promesa de la plantilla",
+     "en": "final",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "CIFRA",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: miras qué día es y guardas el último número. Día trece, tres euros. Día veintisiete, siete euros.",
+   "texto": "La regla: miras qué día es y guardas el último número. Día 13, 3 euros. Día 27, 7 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la regla está en la hoja del calendario"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "la clave: el último número",
+     "en": "guardas"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "saca lo del día 13",
+     "en": "13",
+     "evento": "3"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "caen los siete del día 27",
+     "en": "27",
+     "evento": "7",
+     "etiqueta": "+7 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "ultima",
+    "titulo": "GUARDAS LA ÚLTIMA CIFRA",
+    "lineas": [
+     [
+      "13",
+      "3 €"
+     ],
+     [
+      "27",
+      "7 €",
+      "27"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Y el día veinte? Cero. Ese día descansas.",
+   "texto": "¿Y el día 20? Cero. Ese día descansas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿cuánto toca el 20?",
+     "evento": "Cero",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "encogerse",
+     "por": "hoy no toca nada",
+     "en": "Ese",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "ultima",
+    "titulo": "¿Y EL DÍA 20?",
+    "lineas": [
+     [
+      "20",
+      "¿?"
+     ],
+     [
+      "20",
+      "0 €",
+      "Cero"
+     ]
+    ],
+    "sub": "los días 10, 20 y 30, libres"
+   }
+  },
+  {
+   "voz": "Es el reto de la última cifra. Un mes de treinta y un días suma ciento treinta y seis.",
+   "texto": "Es el reto de la última cifra. Un mes de 31 días suma 136.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cartera",
+     "por": "poco a poco: se paga con lo que llevas"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "cae otra moneda pequeña",
+     "en": "mes",
+     "evento": "31",
+     "etiqueta": "+1 €"
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "lo que suma un mes",
+     "en": "suma"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UN MES DE 31 DÍAS",
+    "cifra": "136 €",
+    "en": "suma",
+    "sub": "menos de 4,50 € al día de media"
+   }
+  },
+  {
+   "voz": "Empiezas el uno de enero y el quince de agosto ya tienes mil euros. Se rompe la lavadora, y no pasa nada.",
+   "texto": "Empiezas el 1 de enero y el 15 de agosto ya tienes 1.000 euros. Se rompe la lavadora, y no pasa nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "las dos fechas en la tarjeta"
+    },
+    {
+     "accion": "celebrar",
+     "por": "llega a los 1.000 €",
+     "en": "agosto",
+     "evento": "1.000"
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "la factura de la avería",
+     "en": "Se",
+     "evento": "lavadora",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "LAVADORA",
+      "cifra": "390 €"
+     }
+    },
+    {
+     "accion": "negar",
+     "por": "no pasa nada: está el colchón",
+     "en": "no"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "15 DE AGOSTO DE 2027",
+    "cifra": "1.000 €",
+    "sub": "si empiezas el 1 de enero",
+    "en": "15"
+   }
+  },
+  {
+   "voz": "¿Y si sigues hasta diciembre? Son mil seiscientos dieciocho.",
+   "texto": "¿Y si sigues hasta diciembre? Son 1.618.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "la pregunta",
+     "expresion": "complice"
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote lleno: el pago mayor",
+     "en": "Son"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "31 DE DICIEMBRE DE 2027",
+    "cifra": "1.618 €",
+    "en": "1.618",
+    "sub": "¿mucho? a la mitad, 809 €"
+   }
+  },
+  {
+   "voz": "Comenta cifra y te llega la plantilla gratis.",
+   "texto": "Comenta «CIFRA» y te llega la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "final_pot",
+     "por": "pide la palabra y vuelca el bote: enlaza con el inicio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "CIFRA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -81,9 +81,10 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 25 | csf-152 | Domingos libres (calendario sin los 52 domingos: 4.897 €) · DOMINGO | `…?v=domingo` |
 
 | 26 | csf-165 | Cinco (solo los días 5, 10, 15, 20, 25 y 30, el número del día: 71 días, 1.230 € en 2027; un mes 105 €, febrero 75 €; a la mitad, 615 €) · CINCO | `posts/recursos/reto-cinco-2027.png` + `…?v=cinco` |
+| 27 | csf-167 | Última cifra (cada día, la última cifra del día: el 13, 3 €; el 27, 7 €; los días 10, 20 y 30, nada; 1.000 € el 15-8 y 1.618 € en todo 2027; a la mitad, 809 €) · CIFRA | `posts/recursos/reto-ultima-cifra-2027.png` + `…?v=ultima` |
 csf-148 repite el N.º 9 (mismo guion que csf-94, con el personaje) para comparar solo la imagen.
 
-Siguiente número libre: **27**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **28**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)

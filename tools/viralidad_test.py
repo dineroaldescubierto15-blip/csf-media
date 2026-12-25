@@ -60,7 +60,7 @@ def rasgos(t):
     """Rasgos objetivos del guion, sin opinión."""
     port, g = t.lower().split("guion: "); port = port.replace("portada: ", "")
     reto = bool(re.search(r"es el reto|reto de|del reto|el reto|es el duelo|las reglas\. ", g)); regla = "la regla: " in g
-    cal = bool(re.search(r"mirando el (calendario|mes)|número del (día|mes)|lunes a viernes|los (findes|domingos)|sumando la fecha|mirando la fecha|días pares|medio calendario|calendario al revés", g))
+    cal = bool(re.search(r"mirando el (calendario|mes)|número del (día|mes)|lunes a viernes|los (findes|domingos)|sumando la fecha|mirando la fecha|días pares|medio calendario|calendario al revés|última cifra del día", g))
     n = [float(x.replace(".", "").replace(",", ".")) for x in re.findall(r"(\d{1,3}(?:\.\d{3})+|\d+(?:,\d+)?) ?€", port)]
     return {"reto": reto, "regla": regla, "calendario": cal and (reto or regla), "cifra": max(n) if n else 0}
 

@@ -46,3 +46,7 @@ Spearman con el alcance 0,45 (intervalo del 95 %: 0,23-0,63); acierta 12 de los 
 3. Cada lunes, con las estadísticas descifradas fuera del repo: `python3 tools/viralidad_test.py validar <reels.json>`. Mira solo «puntuados antes de publicar», con 7 días de datos por Reel.
 4. **Se adopta** si con ≥ 20 Reels nuevos el Spearman es ≥ 0,35 y los de 72 o más tienen al menos el doble de alcance mediano. **Se descarta** si baja de 0,15. Entre medias, se reajustan los pesos y se vuelve a probar.
 Límites: un Reel puede salir en mala hora o tener mala primera tanda; la cuenta crece; el juez cambia si Google cambia el modelo. El índice no ve el vídeo terminado (imagen, voz, ritmo).
+
+## 5. Prueba en pareja (E13, 25-12-2026, petición de Pol)
+Un Reel de índice bajo se rehace cambiando la mecánica, no los adornos, y salen los dos: el original es el control. Primera pareja: csf-140 (44, dividir 1.000 € entre 365 días, 60 s) y csf-167 (91, guardar la última cifra del día, ~35 s).
+Misma franja, en días distintos, con ≥ 3 días entre los dos; comparar a los 7 días alcance, % visto, guardados y seguidores. **Una pareja es una pista**: hacen falta 5 para una lectura. «Última cifra del día» cuenta como regla de calendario en `rasgos()` desde este día.

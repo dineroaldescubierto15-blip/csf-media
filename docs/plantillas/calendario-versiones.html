@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E7E7E3">
-<title>Reto del calendario · 4 versiones · Reto de ahorro 2027</title>
-<meta name="description" content="El reto del calendario en cuatro versiones: a la mitad, al revés, sumando la fecha o con los domingos libres. Guarda tu progreso. Capital Sin Filtros.">
+<title>Reto del calendario · versiones · Reto de ahorro 2027</title>
+<meta name="description" content="El reto del calendario en varias versiones: a la mitad, al revés, sumando la fecha, con los domingos libres o solo con la última cifra. Guarda tu progreso. Capital Sin Filtros.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
@@ -104,9 +104,10 @@ reves:{n:23,t:"calendario al revés",x:"El día 1 guardas 31 €, recién cobrad
 suma:{n:24,t:"suma de la fecha",x:"Sumas las cifras del día y del mes: el 15 de enero (15/1) son 1 + 5 + 1 = 7 €. El día más caro es el 29 de septiembre: 20 €.",f:(d,m,N)=>[...(""+d+(m+1))].reduce((a,z)=>a+ +z,0),o:"A la mitad",nota:"Cálculo propio: suma de las cifras del día y del mes en los 365 días de 2027."},
 sol:{n:21,t:"sol",x:"Cada día guardas 1 € por cada hora de sol, redondeada a la hora más cercana (la que marca el móvil entre la salida y la puesta del sol): el 1 de enero, 9 €; el 21 de junio, 15 €. Datos de Madrid: en otras ciudades de España cambia muy poco.",f:(d,m,N)=>SOL[Math.round((Date.UTC(2027,m,d)-Date.UTC(2027,0,1))/864e5)],o:"A la mitad",nota:"Cálculo propio: salida y puesta del sol de cada día de 2027 en Madrid (biblioteca astral), redondeado a la hora. Total: 4.450 €; a la mitad, 2.225 €. Sevilla 4.469 €, Bilbao 4.442 €."},
 cinco:{n:26,t:"cinco",x:"Solo los días que acaban en 5 o en 0 guardas el número del día: el 5, 5 €; el 10, 10 €… el 30, 30 €. Los demás días, nada. 71 días en 2027.",f:(d,m,N)=>d%5===0?d:0,o:"A la mitad",nota:"Cálculo propio: días 5, 10, 15, 20, 25 y 30 de cada mes de 2027 (febrero sin el 30). Total: 1.230 €; a la mitad, 615 €."},
+ultima:{n:27,t:"última cifra",x:"Cada día guardas solo la última cifra del día: el 13, 3 €; el 27, 7 €. Los días 10, 20 y 30, nada. Nunca más de 9 €. Si empiezas el 1 de enero, el 15 de agosto llevas 1.000 €.",f:(d,m,N)=>d%10,o:"A la mitad",nota:"Cálculo propio: última cifra de cada día de 2027. Total: 1.618 €; a la mitad, 809 €."},
 domingo:{n:25,t:"calendario con domingos libres",x:"Cada día guardas el número del día, menos los domingos: esos descansas.",f:(d,m,N)=>new Date(2027,m,d).getDay()===0?0:d,o:"A la mitad",nota:"Cálculo propio: calendario de 2027 sin sus 52 domingos."}};
 const V=VS[new URLSearchParams(location.search).get("v")]?new URLSearchParams(location.search).get("v"):"mitad",CF=VS[V];
-document.getElementById("tag").textContent="RETOS DE AHORRO 2027 · N.º "+CF.n;document.getElementById("tit").innerHTML='Reto del <span>'+CF.t+'</span>';if(V==="suma")document.getElementById("tit").innerHTML='Reto de la <span>'+CF.t+'</span>';
+document.getElementById("tag").textContent="RETOS DE AHORRO 2027 · N.º "+CF.n;document.getElementById("tit").innerHTML='Reto del <span>'+CF.t+'</span>';if(V==="suma"||V==="ultima")document.getElementById("tit").innerHTML='Reto de la <span>'+CF.t+'</span>';
 document.getElementById("sub").textContent=CF.x+" Marca cada día al apartarlo: se guarda en tu móvil.";document.getElementById("nota").textContent=CF.nota;
 document.getElementById("vers").innerHTML=Object.keys(VS).filter(k=>k!==V).map(k=>'<a href="?v='+k+'" style="color:#0A0A0A;font-weight:700">'+VS[k].t+'</a>').join(" · ");
 const K="csf-calendario-"+V+"-2027";

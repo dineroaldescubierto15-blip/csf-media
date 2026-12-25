@@ -181,6 +181,21 @@
    "inicio": "2026-12-24",
    "estado": "en prova",
    "evidencia": "docs/analisis-csf-94.md"
+  },
+  {
+   "id": "E13",
+   "nom": "Mateix tema, mecànica nova (csf-140 contra csf-167)",
+   "hipotesi": "Un tema amb índex baix (44) puja d'abast si es converteix en un repte amb regla d'una frase i calendari (91).",
+   "canvi": "csf-167 = matalàs de 1.000 € amb la regla de l'última xifra del dia; csf-140 és el control i surt a la mateixa franja un altre dia. Una sola parella és una pista: calen 5 parelles per a una lectura.",
+   "campo": "experimentos",
+   "valores": [
+    "E13"
+   ],
+   "metrica": "reach",
+   "metrica_nom": "Abast",
+   "inicio": "2026-12-25",
+   "estado": "en prova",
+   "evidencia": "Petició de Pol (25-12-2026) i docs/test-viralidad.md"
   }
  ]
 }
