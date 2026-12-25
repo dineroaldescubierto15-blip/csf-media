@@ -18,7 +18,7 @@
   "analisis": {
    "idea": "Antes de dormir, 1 € por cada 10 % de batería que te queda: con un 50 % de media, 5 € al día, 1.060 € el 1 de agosto y 1.825 € en 2027.",
    "entornos": "El móvil a pantalla completa manda; mesilla de noche (la regla se cumple ahí), cafetería (gastar batería), playa y aeropuerto (para qué es el dinero).",
-   "nuevo": "Cinco planos sin personaje (bateria, mesilla, columnas, bote_playa, apagado) y la acción mirar_movil: el objeto del reto es la batería, y ningún gesto anterior la enseña."
+   "nuevo": "Seis planos sin personaje (panel, bateria, mesilla, columnas, bote_playa, apagado) y la acción mirar_movil: el objeto del reto es la batería, y ningún gesto anterior la enseña."
   }
  },
  "plan": {
@@ -272,19 +272,59 @@
    "html": "<div></div>",
    "planos": [
     {
+     "accion": "panel",
+     "por": "hasta diciembre: el panel de salidas va pasando los meses",
+     "evento": "diciembre",
+     "datos": {
+      "titulo": "SALIDAS 2027",
+      "filas": [
+       [
+        "AGO",
+        "1.215 €"
+       ],
+       [
+        "SEP",
+        "1.365 €"
+       ],
+       [
+        "OCT",
+        "1.520 €"
+       ],
+       [
+        "NOV",
+        "1.670 €"
+       ],
+       [
+        "DIC",
+        "1.825 €"
+       ]
+      ]
+     }
+    },
+    {
      "accion": "celebrar",
-     "por": "se va de viaje con el año entero",
+     "por": "el año entero: se va de viaje",
+     "en": "1.825",
      "evento": "1.825",
      "entorno": "aeropuerto"
     }
    ],
-   "tarjeta": {
-    "tipo": "cifra",
-    "titulo": "31 DE DICIEMBRE DE 2027",
-    "cifra": "1.825 €",
-    "en": "1.825",
-    "sub": "¿mucho? a la mitad, 912,50 €"
-   }
+   "tarjeta": [
+    {
+     "tipo": "cifra",
+     "titulo": "DE AGOSTO A DICIEMBRE",
+     "cifra": "+765 €",
+     "sub": "total a final de cada mes"
+    },
+    {
+     "tipo": "cifra",
+     "titulo": "31 DE DICIEMBRE DE 2027",
+     "cifra": "1.825 €",
+     "en": "1.825",
+     "sub": "¿mucho? a la mitad, 912,50 €",
+     "desde": "1.825"
+    }
+   ]
   },
   {
    "voz": "Comenta batería y te llega gratis. ¿Cuánta te queda ahora?",

@@ -294,6 +294,8 @@ def sonido(pl, voz, spec, out):
         elif n == "apagado": pon("click" if (ROOT / "generator/sfx/click.wav").exists() else "tick", ev, .3, .7)
         elif n == "columnas":
             for i in range(12): pon("coin", ev - 1.4 + i * .125, .16, r.uniform(.9, 1.35), .35)
+        elif n == "panel":
+            for i in range(5): pon("tick", a + (ev - a) * (.12 + .22 * i) - .1, .3, .8); pon("tick", a + (ev - a) * (.12 + .22 * i), .22, 1.1)
         elif n == "bote_playa": pon("cash", ev, .16)
         elif n == "abrazar_pot": pon("coin", a, .14, .8, .4)
     if pl["guino"]: pon("ding", pl["guino"] + .05, .14)
