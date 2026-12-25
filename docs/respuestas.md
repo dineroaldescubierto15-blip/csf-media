@@ -54,7 +54,7 @@ Actions → "Responder comentarios" da un error de permisos en `responder`, hay 
 Review) para `instagram_manage_messages` o usar ManyChat. Al renovar el token (cada 60 días), mantén esos permisos.
 
 ## Contestar todos los comentarios de un Reel (13-12-2026, decisión de Pol)
-Con `"todos": true` en el Reel de `respuestas/claves.json`, se envía la plantilla a **cualquier** comentario de ese Reel,
+**Desde el 25-12-2026, `"todos": true` en TODOS los Reels con regalo** (un «Completo» en csf-143 se quedó sin contestar): ponlo siempre en los nuevos. Con `"todos": true` en el Reel de `respuestas/claves.json`, se envía la plantilla a **cualquier** comentario de ese Reel,
 lleve la palabra o no (mejor contestar a quien no la quería que dejar a alguien sin respuesta). Activo en csf-94
 (calendario). Además, las palabras de 8 letras o más se aceptan con hasta 2 faltas ("calendatio", "calendari").
 
