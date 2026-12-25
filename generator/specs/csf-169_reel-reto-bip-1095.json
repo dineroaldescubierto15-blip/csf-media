@@ -1,0 +1,264 @@
+{
+ "slug": "csf-169_reel-reto-bip-1095",
+ "voice": "csf",
+ "music_seed": 169,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 29",
+  "tema": "oro",
+  "titulo": "Solo con el bip",
+  "cifra": "1.095 €",
+  "icono": "credit-card",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "NAVIDAD",
+  "entorno": "supermercado",
+  "analisis": {
+   "idea": "Cada vez que pagas con tarjeta o móvil, 1 €: con 3 pagos al día, 818 € el 30 de septiembre y 1.095 € en 2027.",
+   "entornos": "Supermercado (pagar), oficina (caer en la cuenta) y salón de Navidad (para qué es el dinero); lo demás, objetos.",
+   "nuevo": "Planos sin personaje datafono, compra (café, cesta, compra de madrugada) y arbol: el objeto del reto es el datáfono."
+  }
+ },
+ "plan": {
+  "formato": "Reto de ahorro: versión mejorada",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "objeto a pantalla completa + personaje en planos sueltos",
+  "experimentos": [
+   "E13"
+  ],
+  "version_de": "csf-138_reel-meta-navidad-pagada-818",
+  "idea": "La Navidad de 2027, pagada con los bips del datáfono",
+  "guion_analisis": "Mismo tema (818 € de Navidad); cambia dividir entre 365 por un gesto que ya haces: pagar con tarjeta.",
+  "gancho": "Son mil noventa y cinco. Solo con el bip de la tarjeta.",
+  "ganchos": [
+   "Son mil noventa y cinco. Solo con el bip de la tarjeta. (5,4,5)",
+   "Cada bip, un euro. (5,3,4)",
+   "Tu próxima Navidad la paga el datáfono. (4,4,4)"
+  ],
+  "bucle": "Empieza y acaba en el datáfono; pago mayor al final: 1.095 €",
+  "palabra_reto": "BIP",
+  "fuentes": [
+   "OCU (10-12-2026): gasto medio por persona en Navidad, 818 €",
+   "Cálculo propio: 3 € × 273 días (30-09-2027) = 819 €; 3 € × 365 = 1.095 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil noventa y cinco. Solo con el bip de la tarjeta.",
+   "texto": "Son 1.095. Solo con el bip de la tarjeta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "datafono",
+     "por": "la tarjeta baja y suena el bip: un euro",
+     "evento": 0.9,
+     "datos": {
+      "cifra": "3,50 €",
+      "euros": "+1 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 29",
+    "cifra": "1.095 €",
+    "en": -0.5,
+    "sub_en": -0.4,
+    "sub": "solo con el bip de la tarjeta"
+   }
+  },
+  {
+   "voz": "Es el reto del bip. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del bip. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pagar",
+     "por": "está pagando: suena el bip",
+     "evento": "bip",
+     "cifra": "12,40 €"
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "BIP",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada vez que pagas con tarjeta o con el móvil, guardas un euro.",
+   "texto": "La regla: cada vez que pagas con tarjeta o con el móvil, guardas 1 euro.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "datafono",
+     "por": "pagas con tarjeta: un euro",
+     "evento": "tarjeta",
+     "datos": {
+      "cifra": "24,90 €",
+      "euros": "+1 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Cada pago",
+     "¡BIP!"
+    ],
+    "b": [
+     "Guardas",
+     "1 €"
+    ],
+    "en": "pagas",
+    "b_en": "1"
+   }
+  },
+  {
+   "voz": "¿El café? Un euro. ¿El súper? Un euro. ¿Una compra de madrugada? También.",
+   "texto": "¿El café? 1 euro. ¿El súper? 1 euro. ¿Una compra de madrugada? También.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "compra",
+     "por": "el café de cada mañana",
+     "evento": "1",
+     "datos": {
+      "cosa": "cafe",
+      "precio": "1,60 €"
+     }
+    },
+    {
+     "accion": "compra",
+     "por": "la cesta del súper",
+     "en": "súper",
+     "evento": "1#2",
+     "datos": {
+      "cosa": "cesta",
+      "precio": "38 €"
+     }
+    },
+    {
+     "accion": "compra",
+     "por": "la compra de madrugada con el móvil",
+     "en": "Una",
+     "evento": "También",
+     "datos": {
+      "cosa": "noche"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "HOY LLEVAS 3 BIPS",
+    "lineas": [
+     [
+      "Café",
+      "1 €",
+      "1"
+     ],
+     [
+      "Súper",
+      "1 €",
+      "1#2"
+     ],
+     [
+      "Compra de madrugada",
+      "1 €",
+      "También"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Con tres pagos al día, son tres euros.",
+   "texto": "Con 3 pagos al día, son 3 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "echa la cuenta de sus pagos",
+     "evento": "son",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "3 PAGOS AL DÍA",
+    "cifra": "3 €",
+    "sub": "cuenta los tuyos: aparecen en la app del banco"
+   }
+  },
+  {
+   "voz": "El treinta de septiembre ya tienes la Navidad pagada: ochocientos dieciocho.",
+   "texto": "El 30 de septiembre ya tienes la Navidad pagada: 818.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "arbol",
+     "por": "la Navidad pagada en septiembre",
+     "evento": "818",
+     "datos": {
+      "cartel": "818 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "30 DE SEPTIEMBRE DE 2027",
+    "cifra": "818 €",
+    "sub": "gasto medio por persona (OCU, 2026)"
+   }
+  },
+  {
+   "voz": "Y si sigues hasta diciembre, mil noventa y cinco.",
+   "texto": "Y si sigues hasta diciembre, 1.095.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "el año entero: Navidad pagada y sobra",
+     "evento": 0.3,
+     "entorno": "salon_navidad"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "AL ACABAR EL AÑO",
+    "cifra": "1.095 €",
+    "sub": "¿mucho? a la mitad, 547,50 €"
+   }
+  },
+  {
+   "voz": "Comenta bip y te llega gratis. ¿Cuántos llevas hoy?",
+   "texto": "Comenta «BIP» y te llega gratis. ¿Cuántos llevas hoy?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "datafono",
+     "por": "el bip otra vez: enlaza con el inicio",
+     "evento": "Cuántos",
+     "datos": {
+      "cifra": "3,50 €",
+      "euros": "+1 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "BIP",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

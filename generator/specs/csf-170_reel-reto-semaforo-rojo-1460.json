@@ -1,0 +1,259 @@
+{
+ "slug": "csf-170_reel-reto-semaforo-rojo-1460",
+ "voice": "csf",
+ "music_seed": 170,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 30",
+  "tema": "oro",
+  "titulo": "Semáforo en rojo",
+  "cifra": "1.460 €",
+  "icono": "car",
+  "pose": "duda"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "CARNET",
+  "entorno": "banco",
+  "analisis": {
+   "idea": "Cada semáforo en rojo que te para, 1 €: con 4 al día, 1.200 € el 27 de octubre (lo que puede costar el carnet) y 1.460 € en 2027.",
+   "entornos": "La calle con semáforos es la protagonista (objeto); él sale en la calle comercial, esperando, y en casa con el bote.",
+   "nuevo": "Planos sin personaje semaforo, dia_rojos y autoescuela: el objeto del reto es el semáforo."
+  }
+ },
+ "plan": {
+  "formato": "Reto de ahorro: versión mejorada",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "objeto a pantalla completa + personaje en planos sueltos",
+  "experimentos": [
+   "E13"
+  ],
+  "version_de": "csf-141_reel-meta-carnet-1200",
+  "idea": "El carnet, pagado por los semáforos en rojo",
+  "guion_analisis": "Mismo tema (1.200 € del carnet); cambia 3,29 € al día por algo que te pasa cada día y ni controlas: el rojo.",
+  "gancho": "Son mil cuatrocientos sesenta. Solo con los semáforos en rojo.",
+  "ganchos": [
+   "Son mil cuatrocientos sesenta. Solo con los semáforos en rojo. (5,5,5)",
+   "Cada rojo que te para, un euro. (5,4,4)",
+   "El carnet te lo pagan los semáforos. (4,5,3)"
+  ],
+  "bucle": "Empieza en rojo y acaba en verde que vuelve a rojo; pago mayor al final",
+  "palabra_reto": "SEMAFORO",
+  "fuentes": [
+   "Carwow (2026): el permiso B suele costar entre 1.000 y 1.600 €",
+   "Cálculo propio: 4 € × 300 días (27-10-2027) = 1.200 €; 4 € × 365 = 1.460 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil cuatrocientos sesenta. Solo con los semáforos en rojo.",
+   "texto": "Son 1.460. Solo con los semáforos en rojo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "semaforo",
+     "por": "el semáforo se pone rojo: un euro",
+     "evento": 0.6,
+     "datos": {
+      "luz": "rojo",
+      "euros": "+1 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 30",
+    "cifra": "1.460 €",
+    "en": -0.5,
+    "sub_en": -0.4,
+    "sub": "solo con los semáforos en rojo"
+   }
+  },
+  {
+   "voz": "Es el reto del semáforo. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del semáforo. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "va por la calle, camino de un semáforo",
+     "calle": "comercial",
+     "destino": "tienda",
+     "rotulo": "LIBRERÍA"
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SEMÁFORO",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada rojo que te para, un euro. A pie, en bus o en coche.",
+   "texto": "La regla: cada rojo que te para, 1 euro. A pie, en bus o en coche.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "semaforo",
+     "por": "rojo: un euro",
+     "evento": "rojo",
+     "datos": {
+      "luz": "rojo",
+      "euros": "+1 €"
+     }
+    },
+    {
+     "accion": "autoescuela",
+     "por": "en coche también",
+     "en": "A",
+     "evento": "coche"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Rojo que te para",
+     "1 €"
+    ],
+    "b": [
+     "Verde",
+     "0 €"
+    ],
+    "en": "1",
+    "b_en": "pie"
+   }
+  },
+  {
+   "voz": "¿Todos en verde? Hoy, cero. ¿Pillas cuatro? Cuatro euros.",
+   "texto": "¿Todos en verde? Hoy, 0. ¿Pillas 4? 4 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "semaforo",
+     "por": "verde: hoy no toca",
+     "evento": "verde",
+     "datos": {
+      "luz": "verde",
+      "antes": "rojo",
+      "euros": "0 €"
+     }
+    },
+    {
+     "accion": "dia_rojos",
+     "por": "el camino al trabajo: cuatro rojos",
+     "en": "Pillas",
+     "evento": "euros",
+     "datos": {
+      "luces": "RVRRVR",
+      "total": "4 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO DECIDE LA CALLE",
+    "lineas": [
+     [
+      "Todos en verde",
+      "0 €",
+      "0"
+     ],
+     [
+      "Cuatro rojos",
+      "4 €",
+      "euros"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Con cuatro al día, el veintisiete de octubre tienes mil doscientos.",
+   "texto": "Con 4 al día, el 27 de octubre tienes 1.200.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote del carnet, lleno",
+     "entorno": "habitacion",
+     "evento": "1.200"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "27 DE OCTUBRE DE 2027",
+    "cifra": "1.200 €",
+    "sub": "si empiezas el 1 de enero"
+   }
+  },
+  {
+   "voz": "Justo lo que puede costarte el carnet de conducir.",
+   "texto": "Justo lo que puede costarte el carnet de conducir.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "autoescuela",
+     "por": "el dinero ya es el carnet",
+     "evento": "carnet",
+     "datos": {
+      "cartel": "1.200 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PERMISO B, EN 2026",
+    "cifra": "1.000-1.600 €",
+    "sub": "fuente: Carwow"
+   }
+  },
+  {
+   "voz": "Y en todo el año, mil cuatrocientos sesenta.",
+   "texto": "Y en todo el año, 1.460.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "el año entero",
+     "evento": 0.3,
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TODO 2027, CON 4 AL DÍA",
+    "cifra": "1.460 €",
+    "sub": "¿mucho? a la mitad, 730 €"
+   }
+  },
+  {
+   "voz": "Comenta semáforo y te llega gratis. ¿Cuántos has pillado hoy?",
+   "texto": "Comenta «SEMÁFORO» y te llega gratis. ¿Cuántos has pillado hoy?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "semaforo",
+     "por": "vuelve al verde del inicio",
+     "evento": "Cuántos",
+     "datos": {
+      "luz": "verde",
+      "antes": "rojo"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SEMÁFORO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

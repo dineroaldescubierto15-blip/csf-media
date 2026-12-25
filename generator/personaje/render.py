@@ -294,6 +294,16 @@ def sonido(pl, voz, spec, out):
         elif n == "apagado": pon("click" if (ROOT / "generator/sfx/click.wav").exists() else "tick", ev, .3, .7)
         elif n == "columnas":
             for i in range(12): pon("coin", ev - 1.4 + i * .125, .16, r.uniform(.9, 1.35), .35)
+        elif n in ("datafono", "compra"): pon("ding", ev, .3, 1.5, .3); pon("coin", ev + .24, .24, 1.1, .4)
+        elif n == "semaforo": pon("click", ev, .34); pon("coin", ev + .1, .26) if (p.get("datos") or {}).get("euros") and (p.get("datos") or {}).get("luz") != "verde" else None
+        elif n == "dia_rojos":
+            K = (p.get("datos") or {}).get("luces", "RVRR"); [pon("coin" if l == "R" else "tick", a + max(.7, ev - a) * (i + .6) / len(K), .24, r.uniform(.95, 1.25), .4) for i, l in enumerate(K)]
+        elif n == "autoescuela": pon("swoosh", a, .14); pon("ding", ev, .12, .8)
+        elif n == "cartera_cero": pon("swipe", ev - .5, .3); pon("coin", ev + .12, .28)
+        elif n == "kit_cero": [pon("pop", a + max(.6, ev - a) * k, .24, 1 + .1 * i) for i, k in enumerate((.02, .4, .78))]
+        elif n == "mes_cero": [pon("tick", a + max(.7, ev - a) * d / 32, .16, .9 + d / 60, .1) for d in range(1, 32, 2)]
+        elif n == "puerta": pon("click", ev - .05, .4, .8); pon("swoosh", ev, .16, .8)
+        elif n == "arbol": pon("ding", ev, .2, 1.2)
         elif n == "panel":
             for i in range(5): pon("tick", a + (ev - a) * (.12 + .22 * i) - .1, .3, .8); pon("tick", a + (ev - a) * (.12 + .22 * i), .22, 1.1)
         elif n == "bote_playa": pon("cash", ev, .16)

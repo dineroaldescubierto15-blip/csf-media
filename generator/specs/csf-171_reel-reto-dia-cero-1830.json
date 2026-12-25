@@ -1,0 +1,268 @@
+{
+ "slug": "csf-171_reel-reto-dia-cero-1830",
+ "voice": "csf",
+ "music_seed": 171,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 31",
+  "tema": "oro",
+  "titulo": "Días de gasto cero",
+  "cifra": "1.830 €",
+  "icono": "wallet",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "LLAVES",
+  "entorno": "piso_vacio",
+  "analisis": {
+   "idea": "Cada día que no gastas nada, 10 €: un día sí y otro no son 183 días y 1.830 € en 2027, lo que cuesta entrar en un piso de 912 € (mes + fianza).",
+   "entornos": "Supermercado (la tentación), piso vacío (para qué es el dinero) y objetos: cartera, mesa con táper, calendario y puerta.",
+   "nuevo": "Planos sin personaje cartera_cero, kit_cero, mes_cero y puerta: el objeto del reto es la cartera cerrada."
+  }
+ },
+ "plan": {
+  "formato": "Reto de ahorro: versión mejorada",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "objeto a pantalla completa + personaje en planos sueltos",
+  "experimentos": [
+   "E13"
+  ],
+  "version_de": "csf-142_reel-meta-llaves-1824",
+  "idea": "Entrar en tu primer piso con días de gasto cero",
+  "guion_analisis": "Mismo tema (1.824 € para entrar de alquiler); cambia 5 € al día por un juego de sí o no: ¿hoy has gastado?",
+  "gancho": "Son mil ochocientos treinta. Solo con días de gasto cero.",
+  "ganchos": [
+   "Son mil ochocientos treinta. Solo con días de gasto cero. (5,4,5)",
+   "Hoy no has gastado nada: diez euros. (5,3,4)",
+   "Un día sí y un día no, y entras en tu piso. (4,5,3)"
+  ],
+  "bucle": "Empieza y acaba con la cartera; el pago (la puerta) antes del final",
+  "palabra_reto": "CERO",
+  "fuentes": [
+   "idealista (noviembre de 2026): 15,2 €/m²; un piso de 60 m², 912 € al mes; mes + fianza = 1.824 €",
+   "Cálculo propio: 10 € × 183 días alternos de 2027 = 1.830 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil ochocientos treinta. Solo con días de gasto cero.",
+   "texto": "Son 1.830. Solo con días de gasto cero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cartera_cero",
+     "por": "la cartera se cierra: hoy, cero",
+     "evento": 1.0,
+     "datos": {
+      "euros": "+10 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 31",
+    "cifra": "1.830 €",
+    "en": -0.5,
+    "sub_en": -0.4,
+    "sub": "solo con días de gasto cero"
+   }
+  },
+  {
+   "voz": "Es el reto del día cero. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del día cero. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "en la tienda: hoy no compra",
+     "evento": "cero",
+     "entorno": "supermercado"
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "supermercado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "CERO",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada día que no compras nada, guardas diez euros. Los recibos no cuentan.",
+   "texto": "La regla: cada día que no compras nada, guardas 10 euros. Los recibos no cuentan.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cartera_cero",
+     "por": "cartera cerrada: diez euros",
+     "evento": "nada",
+     "datos": {
+      "euros": "+10 €"
+     }
+    },
+    {
+     "accion": "mirar_objeto",
+     "por": "aclaración: enseña un recibo, que no cuenta",
+     "en": "Los",
+     "evento": "recibos",
+     "entorno": "piso_vacio",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "RECIBO LUZ",
+      "cifra": "NO CUENTA"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Hoy has gastado",
+     "0 €"
+    ],
+    "b": [
+     "Guardas",
+     "10 €"
+    ],
+    "en": "nada",
+    "b_en": "10"
+   }
+  },
+  {
+   "voz": "Táper, café de casa y un paseo: día cero.",
+   "texto": "Táper, café de casa y un paseo: día cero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "kit_cero",
+     "por": "los tres objetos de un día sin gastar",
+     "evento": "paseo"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "UN DÍA CERO",
+    "lineas": [
+     [
+      "Táper",
+      "0 €",
+      "Táper"
+     ],
+     [
+      "Café de casa",
+      "0 €",
+      "café"
+     ],
+     [
+      "Paseo",
+      "0 €",
+      "paseo"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Un día sí y un día no, son ciento ochenta y tres.",
+   "texto": "Un día sí y un día no, son 183.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mes_cero",
+     "por": "los días se van tachando: uno sí, uno no",
+     "evento": "183",
+     "datos": {
+      "total": "183 días"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DÍAS CERO EN 2027",
+    "cifra": "183",
+    "sub": "uno sí y uno no"
+   }
+  },
+  {
+   "voz": "Y al acabar el año, mil ochocientos treinta. Lo que cuesta entrar en tu primer piso.",
+   "texto": "Y al acabar el año, 1.830. Lo que cuesta entrar en tu primer piso.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "lo ahorrado frente a lo que piden al entrar",
+     "evento": "1.830",
+     "a": [
+      "Mes + fianza",
+      "1.824 €"
+     ],
+     "b": [
+      "Tus días cero",
+      "1.830 €"
+     ]
+    },
+    {
+     "accion": "puerta",
+     "por": "la puerta se abre: tu primer piso",
+     "en": "Lo",
+     "evento": "primer"
+    }
+   ],
+   "tarjeta": [
+    {
+     "tipo": "cifra",
+     "titulo": "183 DÍAS × 10 €",
+     "cifra": "1.830 €",
+     "sub": "si empiezas el 1 de enero"
+    },
+    {
+     "tipo": "cifra",
+     "titulo": "ALQUILER DE 912 € (60 m²)",
+     "cifra": "1.824 €",
+     "desde": "Lo",
+     "sub": "mes + fianza · idealista, nov. 2026"
+    }
+   ]
+  },
+  {
+   "voz": "¿Diez es mucho? Con cinco, novecientos quince.",
+   "texto": "¿10 es mucho? Con 5, 915.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "¿mucho? hay versión fácil",
+     "evento": "mucho"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CON 5 € POR DÍA CERO",
+    "cifra": "915 €"
+   }
+  },
+  {
+   "voz": "Comenta cero y te llega gratis. ¿Hoy has gastado algo?",
+   "texto": "Comenta «CERO» y te llega gratis. ¿Hoy has gastado algo?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cartera_cero",
+     "por": "la cartera otra vez: enlaza con el inicio",
+     "evento": "Hoy"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "CERO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
