@@ -56,7 +56,7 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 |---|---|---|---|
 | 1 | csf-65 | 52 semanas (1.378 €) | `posts/recursos/reto-52-semanas-2027.png` |
 | 2 | csf-75 | 100 sobres (5.050 €) | `posts/recursos/reto-100-sobres-2027.png` |
-| 3 | csf-76 | Céntimo (667,95 €) | pendiente |
+| 3 | csf-76 | Céntimo (667,95 €; a la mitad, 334,89 €) · COMPLETO / MITAD | `posts/recursos/reto-centimo-2027.png` + `calendario-versiones.html?v=centimo` |
 | 4 | csf-84 (csf-78 borrado: sin plantilla en el audio) | Redondeo (361 €) · REDONDEO | `posts/recursos/reto-redondeo-2027.png` |
 | 5 | csf-83 (csf-82 borrado: no decía la plantilla en el audio) | Págate a ti primero (1.440 €) | `posts/recursos/reto-pagate-primero-2027.png` |
 | 6 | csf-85 | 7 días: lunes 1 € … domingo 7 € (1.461 € en 2027) · SIETE | `posts/recursos/reto-siete-dias-2027.png` |

@@ -2,6 +2,8 @@
 name: Comentarios pendientes
 
 on:
+  schedule:
+    - cron: "17 8 * * *"  # cada mañana: lo que haya quedado sin contestar en 3 días
   workflow_dispatch:
     inputs:
       dias:
@@ -27,6 +29,6 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           CSF_TG_TOKEN: ${{ secrets.CSF_TG_TOKEN }}
           CSF_TG_CHAT: ${{ secrets.CSF_TG_CHAT }}
-          DIAS: ${{ inputs.dias }}
+          DIAS: ${{ inputs.dias || '3' }}
           BUSCAR: ${{ inputs.buscar }}
         run: python3 tools/comentarios_pendientes.py --dias "$DIAS" --buscar "$BUSCAR" --telegram

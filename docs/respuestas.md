@@ -63,3 +63,6 @@ Los retos cierran el privado con `cierre_reto()` en `tools/responder_comentarios
 (número final del slug o `"total"` en claves.json), reto que lo completa (`COMPLETA`), urgencia real (serie diaria hasta
 el 4-1-2027 y fecha de inicio de `INICIO`; desaparece sola cuando deja de ser cierta), motivo para seguir la cuenta y
 pregunta. Regla de Pol: persuasivo sí, mentir nunca. Un `"cierre"` propio en claves.json lo sustituye.
+
+## Comentarios sin contestar (25-12-2026)
+`comentarios-pendientes.yml` (cada mañana, y a mano) manda a Pol por Telegram los que han quedado sin respuesta, también dentro de los hilos, que el sistema automático no contesta. Solo lee. **Todo Reel que pida comentar una palabra necesita entrada en `respuestas/claves.json`** o que Pol conteste a mano: csf-76 pedía COMPLETO o MITAD y no la tenía. La API no deja leer los comentarios de csf-97: míralos en la app.
