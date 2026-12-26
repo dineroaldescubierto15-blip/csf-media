@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Tu meta en 12 meses · Tablero</title>
+<meta name="description" content="Tablero de ahorro: las 45 casillas y el plano de tu piso. Toca, pinta y guarda tu progreso. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+
+.tab{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.tab button{aspect-ratio:1.35;border:0;border-radius:10px;background:#2b2b29;color:#F5F5F2;font:800 19px Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.tab button[aria-pressed=true]{background:#F4C542;color:#6d5210;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#d2553f}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg .c{cursor:pointer}.hoyt{text-align:center;color:#B9B9B4;font-size:14px;margin-top:12px;line-height:1.5}.hoyt b{color:#F4C542}
+.hab{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.hab button{border:1px solid #3a3a3a;background:#0f0f0f;color:#F5F5F2;font:700 14px Inter,sans-serif;padding:9px 12px;border-radius:999px;cursor:pointer}.hab button[aria-pressed=true]{background:#F4C542;color:#0A0A0A;border-color:#F4C542}
+.fila{display:flex;gap:10px;margin-top:12px}.fila .btn{flex:1}.sec{background:#2b2b29;color:#F5F5F2}
+@media print{#iab,.fila,.hab,.seg,.copia,.hoyt{display:none!important}body{padding:0}.card{box-shadow:none;break-inside:avoid}.tab button{background:#fff;color:#000;border:2px solid #000}}
+</style>
+</head>
+<body><main>
+<span class="tag" id="tag"></span>
+<h1 id="tit"></h1>
+<p class="sub" id="sub"></p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder tu progreso</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+<div class="card" id="tablero"></div>
+<div class="card">
+ <div class="seg" style="margin-top:0"><button id="bC" aria-pressed="true">Completo</button><button id="bM" aria-pressed="false">A la mitad</button></div>
+ <div class="res"><div class="big" id="ahorrado">0 €</div><small id="det"></small></div>
+ <div class="bar"><i id="barra"></i></div>
+ <div class="prog" id="prog"></div>
+</div>
+<div class="card copia">
+ <b style="font-size:16px">Copia de seguridad</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Tu progreso se guarda solo en este móvil y también va dentro del enlace. Guarda el enlace (en notas o envíatelo) para recuperarlo en cualquier móvil.</p>
+ <button class="btn" id="copiar">Copiar mi enlace con el progreso</button>
+ <p id="copiado" hidden style="color:#F4C542;font-size:13px;margin-top:8px">Copiado. Pégalo en tus notas o envíatelo por mensaje.</p>
+</div>
+<div class="truco" id="truco"></div>
+<p class="src"><span id="nota"></span> Es ahorro, no inversión: no da rentabilidad.
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+// Plano de 365 cuadritos: cada estancia tiene los días de sus meses (baño: enero · cocina: febrero-marzo · dormitorio: abril-junio · salón: julio-octubre · entrada: noviembre-diciembre). Mismo reparto en docs/plantillas/plano.html
+const PLANO=[['BAÑO',14,12,6,6,'#6fb7c6',[[15,16,5,1]]],['COCINA',14,0,6,11,'#e59a2f',[[19,2,1,7]]],['DORMITORIO',0,0,13,7,'#8fab86',[]],['SALÓN',0,8,13,10,'#c9705a',[[3,16,7,1]]],['ENTRADA',0,19,16,4,'#d8b04a',[[6,22,3,1]]]].map(([n,x,y,w,h,k,m])=>{const o=[];for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(!m.some(([a,b,q,r])=>i>=a&&i<a+q&&j>=b&&j<b+r))o.push([i,j]);return{n,x,y,w,h,k,m,c:o}});
+
+const $=i=>document.getElementById(i),PISO=new URLSearchParams(location.search).get("v")==="piso",N=PISO?365:45;
+const CF=PISO?{n:5,t:'Pinta <span style="color:var(--gold)">tu piso</span>',x:"Cada 5 € que guardas, pintas un cuadrito. Uno al día en 2027: el baño en enero, la cocina en marzo, el dormitorio en junio, el salón en octubre y la entrada en diciembre. Son 365 cuadritos y 1.825 €. Se guarda en tu móvil.",
+ tr:"<b>Truco:</b> si cobras a mes vencido, pinta la habitación del mes entera el día de cobro (30 cuadritos, 150 €). ¿Os vais a vivir dos? <b>A la mitad</b>, 912,50 € cada uno.",no:"Un piso de 60 m² sale de media por 912 € al mes (15,2 €/m², idealista, noviembre de 2026): primer mes + fianza = 1.824 €. El casero puede pedir hasta dos mensualidades más de garantía. Tu ciudad puede ser más cara o más barata."}
+:{n:3,t:'Reto de las <span style="color:var(--gold)">45 casillas</span>',x:"Eliges un número del 1 al 45, guardas esos euros y lo tachas. Las 45 suman 1.035 €. A una por semana desde el 1 de enero, las acabas en noviembre. Se guarda en tu móvil.",
+ tr:"<b>Truco:</b> tacha pronto alguna de las altas, cuando cobres: si dejas todas las de 40 para el final, cuesta más. Guárdalo aparte y donde puedas sacarlo el mismo día. ¿Lo usas? Para eso está: destachas y sigues.",no:"Cálculo propio: 1 + 2 + … + 45 = 1.035 €. En 2025, el 36,4 % de los hogares en España no podía afrontar un gasto imprevisto (INE, Encuesta de Condiciones de Vida)."};
+$("tag").textContent="TU META EN 12 MESES · N.º "+CF.n;$("tit").innerHTML=CF.t;$("sub").textContent=CF.x;$("truco").innerHTML=CF.tr;$("nota").textContent=CF.no;
+const K="csf-"+(PISO?"piso":"casillas")+"-2027";let st={mitad:false,v:Array(N).fill(0),ult:[]};
+try{const g=JSON.parse(localStorage.getItem(K)||"null");if(g&&Array.isArray(g.v)&&g.v.length===N)st=Object.assign(st,g)}catch(e){}
+// Copia en el enlace (#p=…): primer byte = modo; después, un bit por casilla
+function codificar(){const by=new Uint8Array(1+Math.ceil(N/8));by[0]=st.mitad?1:0;st.v.forEach((x,i)=>{if(x)by[1+(i>>3)]|=1<<(i&7)});return btoa(String.fromCharCode(...by)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+const mh=location.hash.match(/p=([\w-]+)/);if(mh&&!st.v.some(Boolean))try{const b=atob(mh[1].replace(/-/g,"+").replace(/_/g,"/"));st.mitad=!!(b.charCodeAt(0)&1);st.v=st.v.map((_,i)=>((b.charCodeAt(1+(i>>3))||0)>>(i&7))&1)}catch(e){}
+const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}try{history.replaceState(null,"",location.pathname+location.search+"#p="+codificar())}catch(e){}};guardar();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=document.getElementById("iab"),a=document.getElementById("abrir");box.hidden=false;
+ const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else{a.href="x-safari-"+url();document.getElementById("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+document.getElementById("copiar").onclick=async()=>{guardar();const u=location.href;
+ try{await navigator.clipboard.writeText(u)}catch(e){const x=document.createElement("textarea");x.value=u;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}
+ document.getElementById("copiado").hidden=false};
+const f=n=>{const [e,c]=(Math.round(n*100)/100).toFixed(n%1?2:0).split(".");return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(c?","+c:"")+" €"};
+const val=i=>(PISO?5:i+1)*(st.mitad?.5:1);
+const toca=i=>{st.v[i]=st.v[i]?0:1;if(st.v[i])st.ult.push(i);else st.ult=st.ult.filter(x=>x!==i);st.ult=st.ult.slice(-60);guardar();pintar()};
+let hab=0,ini=[];{let k=0;PLANO.forEach(r=>{ini.push(k);k+=r.c.length})}
+if(PISO){let s='<div class="hab" id="hab"></div><svg viewBox="-10 -10 740 850" role="img" aria-label="Plano de tu piso con 365 cuadritos"><rect x="-10" y="-10" width="740" height="850" rx="16" fill="#fbfaf6"/>',k=0;
+ PLANO.forEach((r,h)=>{r.c.forEach(([x,y])=>{s+=`<rect class="c" data-i="${k++}" x="${x*36+2}" y="${y*36+2}" width="32" height="32" rx="5"/>`});r.m.forEach(([x,y,w,j])=>s+=`<rect x="${x*36+3}" y="${y*36+3}" width="${w*36-6}" height="${j*36-6}" rx="8" fill="#b7b2a4"/>`);s+=`<rect x="${r.x*36-4}" y="${r.y*36-4}" width="${r.w*36+8}" height="${r.h*36+8}" rx="4" fill="none" stroke="#2a2f36" stroke-width="8"/><text x="${r.x*36+10}" y="${r.y*36+30}" font-family="Inter,sans-serif" font-weight="800" font-size="24" fill="#0A0A0A" stroke="#fbfaf6" stroke-width="6" paint-order="stroke" pointer-events="none">${r.n}</text>`});
+ $("tablero").innerHTML=s+'</svg><div class="fila"><button class="btn" id="mas"></button><button class="btn sec" id="des" style="flex:.5">Deshacer</button></div><p class="hoyt" id="hoyt"></p>';
+ $("tablero").querySelector("svg").onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!=null)toca(+i)};
+ const libre=PLANO.findIndex((r,h)=>r.c.some((_,j)=>!st.v[ini[h]+j]));hab=Math.max(0,libre);
+ $("mas").onclick=()=>{const j=PLANO[hab].c.findIndex((_,j)=>!st.v[ini[hab]+j]);if(j>=0)toca(ini[hab]+j)}
+}else{$("tablero").innerHTML='<div class="tab">'+st.v.map((_,i)=>`<button data-i="${i}" aria-pressed="false">${i+1}</button>`).join("")+'</div><div class="fila"><button class="btn" id="mas">Que elija el azar</button><button class="btn sec" id="des" style="flex:.6">Deshacer</button></div><p class="hoyt" id="hoyt"></p>';
+ $("tablero").querySelector(".tab").onclick=e=>{const i=e.target.dataset.i;if(i!=null)toca(+i)};
+ $("mas").onclick=()=>{const L=st.v.map((x,i)=>x?-1:i).filter(i=>i>=0);if(L.length)toca(L[Math.floor(Math.random()*L.length)])}}
+$("des").onclick=()=>{const i=st.ult[st.ult.length-1];if(i!=null)toca(i)};
+function pintar(){const h=st.v.filter(Boolean).length,s=st.v.reduce((a,x,i)=>a+(x?val(i):0),0),tot=st.v.reduce((a,_,i)=>a+val(i),0),u=st.ult[st.ult.length-1];
+ $("ahorrado").textContent=f(s);$("barra").style.width=100*s/tot+"%";$("det").textContent="guardado de "+f(tot);$("prog").innerHTML="<b>"+h+"</b> de "+N+(PISO?" cuadritos pintados":" casillas tachadas")+(h===N?" · ¡Conseguido!":"");
+ if(PISO){$("tablero").querySelectorAll(".c").forEach(c=>{const i=+c.dataset.i;let r=0;while(r<4&&i>=ini[r+1])r++;c.setAttribute("fill",st.v[i]?PLANO[r].k:"#e4e1d6")});
+  $("hab").innerHTML=PLANO.map((r,j)=>{const q=r.c.filter((_,z)=>st.v[ini[j]+z]).length;return`<button data-h="${j}" aria-pressed="${j===hab}">${r.n[0]+r.n.slice(1).toLowerCase()} ${q===r.c.length?"✓":q+"/"+r.c.length}</button>`}).join("");$("hab").querySelectorAll("button").forEach(b=>b.onclick=()=>{hab=+b.dataset.h;pintar()});
+  const lleno=PLANO[hab].c.every((_,j)=>st.v[ini[hab]+j]);$("mas").textContent=lleno?"Elige otra habitación":"He guardado "+f(val(0))+": pintar uno";$("mas").disabled=lleno;$("hoyt").innerHTML="Elige por qué habitación empiezas. También puedes tocar cualquier cuadrito."}
+ else{$("tablero").querySelectorAll("[data-i]").forEach(b=>b.setAttribute("aria-pressed",!!st.v[+b.dataset.i]));$("hoyt").innerHTML=u!=null&&st.v[u]?"Última: la <b>"+(u+1)+"</b>. Guardas <b>"+f(val(u))+"</b>.":"Toca un número: eso es lo que guardas."}
+ $("bC").setAttribute("aria-pressed",!st.mitad);$("bM").setAttribute("aria-pressed",st.mitad)}
+$("bC").onclick=()=>{st.mitad=false;guardar();pintar()};$("bM").onclick=()=>{st.mitad=true;guardar();pintar()};pintar();
+</script>
+</body></html>

@@ -57,7 +57,7 @@ Lleva un registro de episodios al final de este archivo.
 | # | Serie | Gancho tipo (≤ 18 sílabas) | Estructura | Regalo |
 |---|---|---|---|---|
 | 0 | **Retos de ahorro 2027** (ya en marcha) | "5.738 euros. Solo mirando el calendario." | fórmula del calendario | plantilla doble |
-| ★ | **Tu meta en 12 meses** (elegida por Pol, 23-12-2026) | "Tu próxima Navidad, ya pagada. Por 2 euros y pico al día." | resultado → precio con fuente → total ÷ días → truco → próximo episodio; 40-60 s con personaje | `meta.html?m=…` (calculadora con fecha, reparto y progreso) |
+| ★ | **Tu meta en 12 meses** (elegida por Pol, 23-12-2026) | "Tu próxima Navidad, ya pagada. Por 2 euros y pico al día." | **Desde el 26-12-2026 (Pol: «tots estan en potencial baix»): cada meta es un juego**: «CIFRA. Solo + acción cotidiana» → regla de una frase → 2 ejemplos → la cifra crece hasta la meta (dato con fuente) → mitad → pregunta que se contesta con un dato propio; ~32 s, objeto a pantalla completa. Nunca «total ÷ días» (índice 43-48 frente a ~80) | plantilla propia de cada juego: `contador.html?v=…` o `casillas.html?v=…` |
 | ★ | **Reto en pareja o con amigos** (elegida por Pol, 23-12-2026) | "Cada semana ponéis una cifra distinta. Y siempre suma 53." | regla → ejemplo → giro → cifra anual → pregunta para etiquetar; 40-60 s con personaje | `pareja.html?r=…` (marcador para dos o para el grupo) |
 | 1 | **Errores con el dinero** (pedida por Pol) | "Este error le cuesta 1.200 € al año a Lucía." / "Si haces esto con tu nómina, pierdes 300 € al año." / "No firmes la hipoteca sin mirar esta línea." | coste del error a la vista → quién lo comete (caso en 3.ª persona) → por qué cuesta (la cuenta) → "pero lo peor es…" (re-gancho) → el arreglo en una frase → "¿Lo habías hecho?" | checklist "10 errores que te cuestan dinero" (web con casillas) o la calculadora del error concreto |
 | 2 | **Te deben dinero** | "Si tu vuelo llegó 3 horas tarde, te deben 400 €." | dinero que te pertenece → caso → cuándo sí y cuándo no → cómo se reclama | plantilla de reclamación rellenable |
@@ -77,10 +77,10 @@ Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del d
 | Serie | N.º | Reel | Tema |
 |---|---|---|---|
 | Tu meta en 12 meses | 1 | csf-138 | Navidad 2027 pagada: 818 € (OCU) = 2,24 €/día · NAVIDAD |
-| Tu meta en 12 meses | 2 | csf-139 | Vacaciones de playa: 1.502 € (OCU) = 7,08 €/día hasta agosto; a plazos, 153 € más · PLAYA |
-| Tu meta en 12 meses | 3 | csf-140 | Colchón de 1.000 € = 2,74 €/día; 36,4 % de hogares sin margen (INE) · COLCHON |
-| Tu meta en 12 meses | 4 | csf-141 | Carnet de conducir: 1.200 € = 3,29 €/día · CARNET |
-| Tu meta en 12 meses | 5 | csf-142 | Llaves del primer piso: 1.824 € = 5 €/día · LLAVES |
+| Tu meta en 12 meses | 2 | csf-139 | Reto del termómetro: lunes, miércoles y viernes, los grados de máxima (Madrid: 1.500 € a primeros de julio, +3.000 € en 2027) · PLAYA |
+| Tu meta en 12 meses | 3 | csf-140 | 45 casillas: eliges un número del 1 al 45, lo guardas y lo tachas (1.035 €) · COLCHON |
+| Tu meta en 12 meses | 4 | csf-141 | Matrícula: el último número de la primera que ves (1.200 € el 24-9 de media; 1.642 € en 2027) · CARNET |
+| Tu meta en 12 meses | 5 | csf-142 | Pinta tu piso: 5 € = 1 cuadrito de 365; baño en enero … entrada en diciembre (1.825 €) · LLAVES |
 | Reto en pareja | 1 | csf-143 | 52 semanas cruzadas: siempre 53 €, 2.756 € · JUNTOS |
 | Reto en pareja | 2 | csf-144 | Pares 2.850 € contra impares 2.888 € · PARES |
 | Reto en pareja | 3 | csf-145 | Piedra, papel o tijera: 1.095 € · TIJERA |
