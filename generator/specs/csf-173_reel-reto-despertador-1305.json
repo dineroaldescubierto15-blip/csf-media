@@ -1,0 +1,341 @@
+{
+ "slug": "csf-173_reel-reto-despertador-1305",
+ "voice": "csf",
+ "music_seed": 173,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 32",
+  "tema": "oro",
+  "titulo": "El reto del despertador",
+  "cifra": "1.305 €",
+  "icono": "alarm-clock",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "ALARMA",
+  "entorno": "habitacion",
+  "analisis": {
+   "idea": "De lunes a viernes, cada día que te levantas a la primera (sin posponer la alarma), 5 € al bote; el finde, libre. 261 días de lunes a viernes en 2027 = 1.305 €; a la mitad, 652,50 €.",
+   "entornos": "Habitación (la alarma suena al lado de la cama y ahí está el bote) y cocina (la mañana ya despierto, la versión fácil). El resto, objetos: el despertador, la semana y el mes de enero.",
+   "nuevo": "Planos sin personaje creados para este guion: despertador (suena y se apaga a la primera: +5 €), semana_alarma (de lunes a viernes cae la moneda; sábado y domingo, LIBRE) y mes_laborables (enero de 2027 con 5 € en cada día laborable)."
+  }
+ },
+ "plan": {
+  "formato": "Reto de ahorro (fórmula del calendario)",
+  "serie": "Retos de ahorro 2027 · N.º 32",
+  "marc": "ganancia",
+  "ganxo_tipus": "reto: cifra + solo",
+  "visual": "despertador y calendario a pantalla completa + personaje en la habitación y la cocina",
+  "experimentos": [
+   "E3"
+  ],
+  "idea": "Ahorrar levantándote a la primera: 5 € cada día laborable que no pospones la alarma",
+  "gancho": "Son mil trescientos cinco. Solo levantándote a la primera.",
+  "ganchos": [
+   "Son mil trescientos cinco. Solo levantándote a la primera. (5,4,5)",
+   "Cada vez que no pospones la alarma, cinco euros. (4,4,4)",
+   "El botón de posponer te cuesta mil trescientos euros. (4,4,4)"
+  ],
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "1.305 € solo levantándote a la primera"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "el reto tiene nombre y regalo al final"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "la regla: sin posponer, 5 €"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "el finde, libre"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "261 días"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "la cuenta: 1.305 €"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "versión fácil: 652,50 €"
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "Comenta ALARMA + pregunta"
+   }
+  ],
+  "bucle": "Empieza y acaba con el despertador sonando; la plantilla prometida en la escena 2 se paga en el cierre",
+  "donde_se_aplana": "Escena 5 (el número de días): se mueve con el mes de enero que se llena de monedas",
+  "por_que_se_comparte": "Todo el mundo conoce a alguien que pospone la alarma cinco veces: se etiqueta",
+  "palabra_reto": "ALARMA",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "resultado primero",
+    "clave": "1.305 €",
+    "visual": "despertador que suena y se apaga: +5 €",
+    "texto": "1.305 € · solo levantándote a la primera"
+   },
+   {
+    "escena": 2,
+    "idea": "nombre + promesa de la plantilla",
+    "clave": "plantilla gratis",
+    "visual": "mira el móvil (la alarma) y saluda",
+    "texto": "plantilla gratis · ALARMA"
+   },
+   {
+    "escena": 3,
+    "idea": "la regla",
+    "clave": "5 €",
+    "visual": "despertador apagado a la primera y moneda al bote",
+    "texto": "Posponer 0 € / A la primera 5 €"
+   },
+   {
+    "escena": 4,
+    "idea": "el finde, libre",
+    "clave": "LIBRE",
+    "visual": "semana: monedas de lunes a viernes, sábado y domingo LIBRE",
+    "texto": "25 € a la semana"
+   },
+   {
+    "escena": 5,
+    "idea": "días del año",
+    "clave": "261",
+    "visual": "enero de 2027 llenándose de 5 €",
+    "texto": "261"
+   },
+   {
+    "escena": 6,
+    "idea": "la cuenta",
+    "clave": "1.305 €",
+    "visual": "celebra con monedas",
+    "texto": "261 × 5 € = 1.305 €"
+   },
+   {
+    "escena": 7,
+    "idea": "versión fácil",
+    "clave": "652,50 €",
+    "visual": "se encoge de hombros en la cocina",
+    "texto": "652,50 €"
+   },
+   {
+    "escena": 8,
+    "idea": "cierre + pregunta",
+    "clave": "ALARMA",
+    "visual": "el despertador otra vez (enlaza con el inicio)",
+    "texto": "Comenta ALARMA"
+   }
+  ],
+  "fuentes": [
+   "Cálculo propio: 2027 tiene 261 días de lunes a viernes (empieza y acaba en viernes) × 5 € = 1.305 €; a la mitad, 652,50 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil trescientos cinco. Solo levantándote a la primera.",
+   "texto": "Son 1.305. Solo levantándote a la primera.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "despertador",
+     "por": "la alarma suena y se apaga a la primera: así se gana",
+     "evento": "primera",
+     "datos": {
+      "euros": "+5 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 32",
+    "cifra": "1.305 €",
+    "en": -0.5,
+    "sub_en": -0.4,
+    "sub": "solo levantándote a la primera"
+   }
+  },
+  {
+   "voz": "Es el reto del despertador. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del despertador. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "mira la alarma en el móvil: el reto del despertador",
+     "evento": "despertador"
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo al final",
+     "en": "Al"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "ALARMA",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: de lunes a viernes, si no pospones la alarma, cinco euros al bote.",
+   "texto": "La regla: de lunes a viernes, si no pospones la alarma, 5 euros al bote.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "despertador",
+     "por": "la alarma suena y no se pospone",
+     "evento": "alarma",
+     "datos": {
+      "euros": "+5 €",
+      "txt": "SIN POSPONER"
+     }
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "los cinco euros caen en el bote",
+     "en": "5",
+     "evento": "bote"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Pospones",
+     "0 €"
+    ],
+    "b": [
+     "A la primera",
+     "5 €"
+    ],
+    "en": "pospones",
+    "b_en": "5"
+   }
+  },
+  {
+   "voz": "¿Y el finde? Libre: duermes lo que quieras.",
+   "texto": "¿Y el finde? Libre: duermes lo que quieras.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "semana_alarma",
+     "por": "de lunes a viernes, moneda; sábado y domingo, libres",
+     "evento": "Libre:",
+     "datos": {
+      "total": "25 € a la semana"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "TU SEMANA",
+    "lineas": [
+     [
+      "Lunes a viernes",
+      "5 €",
+      "finde?"
+     ],
+     [
+      "Sábado y domingo",
+      "libre",
+      "Libre:"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "El año que viene, de lunes a viernes, son doscientos sesenta y uno.",
+   "texto": "El año que viene, de lunes a viernes, son 261.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mes_laborables",
+     "por": "enero se llena de cinco euros en cada día laborable",
+     "evento": "261",
+     "datos": {
+      "total": "21 días en enero"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DÍAS DE LUNES A VIERNES EN 2027",
+    "cifra": "261",
+    "sub": "empieza y acaba en viernes"
+   }
+  },
+  {
+   "voz": "Por cinco euros cada uno, al acabar el año, mil trescientos cinco.",
+   "texto": "Por 5 euros cada uno, al acabar el año, 1.305.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "la cuenta sale: lo celebra con monedas",
+     "evento": "1.305"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "261 DÍAS × 5 €",
+    "cifra": "1.305 €",
+    "sub": "si empiezas el 1 de enero"
+   }
+  },
+  {
+   "voz": "¿Cinco es mucho? A la mitad, más de seiscientos cincuenta.",
+   "texto": "¿5 es mucho? A la mitad, más de 650.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "¿mucho? hay versión fácil",
+     "entorno": "cocina",
+     "evento": "mucho?"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CON 2,50 € AL DÍA",
+    "cifra": "652,50 €",
+    "sub": "Es ahorro, no inversión: no da rentabilidad"
+   }
+  },
+  {
+   "voz": "Comenta alarma y te llega gratis.",
+   "texto": "Comenta «ALARMA» y te llega gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "despertador",
+     "por": "el despertador otra vez: enlaza con el inicio",
+     "evento": "gratis.",
+     "datos": {
+      "euros": "+5 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "ALARMA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
