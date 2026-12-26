@@ -61,6 +61,7 @@ h2{font:800 20px/1.2 "Inter Tight",Inter,sans-serif;margin:28px 0 12px;letter-sp
 .idea textarea{width:100%;border:0;background:transparent;resize:vertical;min-height:52px;font:16px/1.4 Inter,sans-serif;color:var(--ink)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12.5px;min-height:32px}
+[data-tcard][hidden]{display:none}
 .chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .go{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);font-size:20px;display:grid;place-items:center}
 .btn{border:0;border-radius:999px;background:var(--acc);color:var(--acc-ink);padding:8px 14px;font-weight:600;font-size:13px;min-height:36px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -289,9 +290,17 @@ after.recerca=()=>{document.querySelectorAll('[data-rxt]').forEach(b=>b.onclick=
   try{await DB.collection('idees').add({text:(x.p+' → '+x.v+' Font: '+x.u).slice(0,600),tipus:'Problema real',estado:'nova',at:new Date().toISOString()});RXS.fets.push(i);await rxSave();toast('Afegida a Idees');const y=window.scrollY;go('recerca',false);window.scrollTo(0,y)}catch(e){b.disabled=false;toast('No s’ha pogut desar')}})};
 
 /* ---------- PENDENTS ---------- */
-VIEWS.pendents=()=>{const p=D.cola.filter(c=>c.estado==='pendiente');
- return `<h1>Pendents d’aprovació</h1><p class="lead">${p.length} vídeos esperant. Aprova’ls o rebutja’ls aquí mateix (o des de Telegram). Si cal canviar alguna cosa, deixa-hi una nota: la tasca del matí la llegeix i el refà.</p>${liveBar()}
- ${p.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">${p.map(c=>`<div class="card vc">${thumb(c.thumb)}<div>
+// Tipus de Reel per filtrar: surt del slug, així també serveix per als que arriben nous de Make
+const TIPR=[['reto','Reptes',/_reel-reto-/],['pareja','Repte en parella o amics',/_reel-(pareja|amigos)-/],['meta','La teva meta en 12 mesos',/_reel-meta-/],['bitcoin','Bitcoin',/bitcoin|satoshi|cripto/],['historia','Històries de diners',/_reel-historia/],['joc','A o B i paradoxes',/_reel-(ab|paradoja|adivina)-/],['error','Errors i mites',/_reel-(error|mito)-/]];
+const tipusReel=c=>(TIPR.find(x=>x[2].test(c.slug||''))||['altres'])[0];
+let PTIP='tots';
+function tipTabs(p){const n={};p.forEach(c=>{const k=tipusReel(c);n[k]=(n[k]||0)+1});if(PTIP!=='tots'&&!n[PTIP])PTIP='tots';
+ return `<div class="row" style="margin:0 0 14px" role="group" aria-label="Filtra per tipus de Reel">${[['tots','Tots'],...TIPR,['altres','Altres temes']].filter(([k])=>k==='tots'||n[k]).map(([k,l])=>`<button class="chip" type="button" data-ptip="${k}" aria-pressed="${k===PTIP}">${l} · ${k==='tots'?p.length:n[k]}</button>`).join('')}</div>`}
+// Amaga i mostra targetes sense tornar-les a pintar: no es perd cap nota a mig escriure
+function wireTip(){document.querySelectorAll('[data-ptip]').forEach(b=>b.onclick=()=>{PTIP=b.dataset.ptip;document.querySelectorAll('[data-ptip]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-tcard]').forEach(x=>x.hidden=PTIP!=='tots'&&x.dataset.tcard!==PTIP)})}
+VIEWS.pendents=()=>{const p=D.cola.filter(c=>c.estado==='pendiente'),tabs=p.length?tipTabs(p):'';
+ return `<h1>Pendents d’aprovació</h1><p class="lead">${p.length} vídeos esperant. Aprova’ls o rebutja’ls aquí mateix (o des de Telegram). Si cal canviar alguna cosa, deixa-hi una nota: la tasca del matí la llegeix i el refà.</p>${liveBar()}${tabs}
+ ${p.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">${p.map(c=>`<div class="card vc" data-tcard="${tipusReel(c)}"${PTIP!=='tots'&&tipusReel(c)!==PTIP?' hidden':''}>${thumb(c.thumb)}<div>
  <div class="meta">${esc(c.id)} · creat ${dshort(c.fecha)} ${c.prioridad?`<span class="tag acc">prioritat ${c.prioridad}</span>`:''}${virTag(c.slug||c.id)}</div>
  <h3>${esc(title(c.caption))}</h3><div>${serieTag(c.serie)}${c.regalo?`<span class="tag">regal: ${esc(c.regalo)}</span>`:''}</div>
  <div class="row" style="margin:8px 0"><button class="btn" type="button" data-dec="aprobado" data-id="${esc(c.slug||c.id)}">Aprova</button><button class="btn ghost" type="button" data-dec="rechazado" data-id="${esc(c.slug||c.id)}">Rebutja</button>${url(c.video_url)?`<a class="btn ghost" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}${url(c.web)?`<a class="btn ghost" href="${url(c.web)}" target="_blank" rel="noopener">Regal</a>`:''}</div>
@@ -301,7 +310,7 @@ VIEWS.pendents=()=>{const p=D.cola.filter(c=>c.estado==='pendiente');
  <label class="meta" for="rv-${esc(c.id)}">Què s’ha de canviar?</label><textarea class="note" id="rv-${esc(c.id)}" data-rtxt="${esc(c.slug||c.id)}" placeholder="p. ex. el 72 es diu malament; la xifra de l’escena 3 es talla; el ganxo, més curt…"></textarea>
  <div class="row"><button class="btn" type="button" data-rsend="${esc(c.slug||c.id)}" data-rnum="${esc(c.id)}">Envia a revisió</button><span class="saved" data-rok="${esc(c.slug||c.id)}" role="status"></span></div></details>
  <p class="saved" data-decmsg="${esc(c.slug||c.id)}" role="status"></p></div></div>`).join('')}</div>`:'<div class="card empty">No hi ha res per aprovar.</div>'}`;};
-after.pendents=()=>{wireDec();wireLive();wireRev()};
+after.pendents=()=>{wireTip();wireDec();wireLive();wireRev()};
 
 /* ---------- REVISIONS (Studio → sessió de Claude, en directe) ---------- */
 const TIPUS=[['fonetica','Fonètica'],['tematica','Temàtica / guió'],['disseny','Disseny'],['altres','Altres']];
