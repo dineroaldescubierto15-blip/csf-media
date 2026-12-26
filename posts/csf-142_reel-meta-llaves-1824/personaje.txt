@@ -1,35 +1,21 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Análisis: Entrar en un piso de alquiler de 60 m² pide 1.824 € el primer día (fianza + primer mes): 5 € al día durante un año.
-Entornos: banco, calle, oficina, piso_vacio · nuevo: Se usa el piso vacío con el letrero SE ALQUILA y las llaves.
-Plan: 50.9 s, 29 planos, bucle no
-    0.00  mirar_objeto (clave 1.18)
-    1.66  abrir_brazos
-    3.48  caminar
-    6.86  mirar_objeto (clave 6.86)
-    8.14  negar
-    9.26  senalar_tarjeta
-   10.62  cara
-   11.60  balanza (clave 12.86)
-   13.64  pagar (clave 14.20)
-   15.88  senalar_tarjeta
-   17.40  abrir_brazos
-   18.82  portatil (clave 20.44)
-   21.74  encogerse
-   23.56  senalar_tarjeta
-   25.14  dedo_arriba
-   26.84  abrir_brazos
-   27.56  mirar_objeto (clave 29.26)
-   29.74  cara
-   30.76  senalar_tarjeta
-   31.74  negar
-   33.60  dedo_arriba
-   36.00  abrir_brazos
-   38.32  mirar_objeto (clave 40.16)
-   41.74  cara
-   43.60  senalar_abajo
-   44.92  senalar_tarjeta
-   46.16  dedo_arriba
-   48.58  cara
-   49.54  pensar
-Física: 1526 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 0 []
-OK /home/runner/work/csf-media/csf-media/posts/csf-142_reel-meta-llaves-1824/reel.mp4 (50.9 s)
+Análisis: Un plano con 365 cuadritos: cada 5 € pintas uno. En enero tienes el baño; en marzo, la cocina; en junio, el dormitorio; en octubre, el salón; el 31 de diciembre, la entrada y 1.825 €: primer mes y fianza de un piso medio.
+Entornos: cafeteria, habitacion, piso_vacio · nuevo: Plano plano_piso (365 cuadritos, los días de cada mes)
+AVISO: plano «encogerse» de 3.9 s: la acción dura 1.5 s y después solo habla; mejor partirlo
+AVISO: plano «plano_piso» de 5.0 s: la acción dura 2.6 s y después solo habla; mejor partirlo
+Plan: 33.0 s, 13 planos, bucle no
+    0.00  plano_piso (clave 2.00)
+    3.78  mirar_objeto (clave 4.80)
+    5.28  saludar
+    7.74  sacar_moneda (clave 8.68)
+   10.16  plano_piso (clave 11.78)
+   12.92  plano_piso (clave 15.28)
+   14.14  plano_piso (clave 16.62)
+   17.66  plano_piso (clave 18.68)
+   19.40  plano_piso (clave 20.24)
+   21.14  plano_piso (clave 22.44)
+   22.74  puerta (clave 23.28)
+   24.12  encogerse (clave 27.16)
+   28.00  plano_piso (clave 31.06)
+Física: 991 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 0 []
+OK /home/runner/work/csf-media/csf-media/posts/csf-142_reel-meta-llaves-1824/reel.mp4 (33.0 s)
