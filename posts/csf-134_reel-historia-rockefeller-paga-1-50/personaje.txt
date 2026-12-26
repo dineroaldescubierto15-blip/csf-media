@@ -1,0 +1,22 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Análisis: La paga de John D. Rockefeller 3.º en 1920: 1,50 $ con tres reglas; la tercera (el padre iguala el ahorro extra) es la que se puede copiar.
+Entornos: cafeteria, habitacion · nuevo: Planos contrato_paga (reglas que se marcan una a una) y moneda_doble (por cada moneda cae otra).
+AVISO: plano «contrato_paga» de 5.0 s: la acción dura 2.2 s y después solo habla; mejor partirlo
+AVISO: plano «contrato_paga» de 5.8 s: la acción dura 2.2 s y después solo habla; mejor partirlo
+AVISO: plano «contrato_paga» de 5.1 s: la acción dura 2.2 s y después solo habla; mejor partirlo
+AVISO: plano «moneda_doble» de 4.5 s: la acción dura 2.0 s y después solo habla; mejor partirlo
+AVISO: plano «balanza» de 3.9 s: la acción dura 2.0 s y después solo habla; mejor partirlo
+AVISO: plano «contrato_paga» de 6.3 s: la acción dura 2.2 s y después solo habla; mejor partirlo
+Plan: 41.0 s, 10 planos, bucle no
+    0.00  contrato_paga (clave 2.68)
+    5.02  mirar_objeto (clave 6.46)
+    8.10  cara
+    9.80  contrato_paga (clave 11.06)
+   15.60  contrato_paga (clave 18.20)
+   20.66  moneda_doble (clave 23.44)
+   25.20  balanza (clave 27.84)
+   29.10  contrato_paga (clave 34.28)
+   35.40  moneda_doble (clave 37.18)
+   38.70  senalar_abajo
+Física: 1229 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 0 []
+OK /home/runner/work/csf-media/csf-media/posts/csf-134_reel-historia-rockefeller-paga-1-50/reel.mp4 (41.0 s)
