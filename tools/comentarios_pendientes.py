@@ -28,12 +28,13 @@ def main():
         except RuntimeError: pass
     if not yo: sys.exit("El token no funciona")
     mio = lambda c: (c.get("from") or {}).get("id") == yo["id"] or c.get("username") == yo.get("username")
-    hoy = datetime.datetime.now(datetime.timezone.utc); caps = R.slug_por_caption(); pend, det = [], []
+    hoy = datetime.datetime.now(datetime.timezone.utc); caps = R.slug_por_caption(); pend, det, tot, todos = [], [], [], op("--todos", "").split(",")  # --todos csf-94_,csf-118: además, todos los comentarios de esos Reels (análisis)
     for m in todo(f"{yo['id']}/media", {"fields": "id,caption,timestamp,permalink,comments_count", "limit": 50}, tok, 6):
         if not m.get("comments_count"): continue
         slug = caps.get(R.caption_key(m.get("caption")), "?")[:7]; n = {"primer": 0, "hilo": 0, "pend1": 0, "pend2": 0, "busca": 0}
         try: C = todo(f"{m['id']}/comments", {"fields": "id,text,timestamp,username,from{id},replies.limit(50){id,text,timestamp,username,from{id}}", "limit": 50}, tok)
         except RuntimeError as e: print(slug, "error:", str(e)[:120]); continue
+        if slug in todos: tot.append({"reel": slug, "c": [{"u": c.get("username"), "t": c.get("text"), "f": c["timestamp"], "r": [{"yo": mio(r), "t": r.get("text"), "f": r["timestamp"]} for r in (c.get("replies") or {}).get("data", [])]} for c in C if not mio(c)]})
         for c in C:
             n["primer"] += 1; H = sorted((c.get("replies") or {}).get("data", []), key=lambda r: r["timestamp"]); n["hilo"] += len(H); ult = max([TS(r["timestamp"]) for r in H if mio(r)], default=None)
             for nivel, x in [(1, c)] + [(2, r) for r in H]:
@@ -43,7 +44,7 @@ def main():
                 if (ult is None or t > ult) and (hoy - t).days < dias: n[f"pend{nivel}"] += 1; pend.append((t, slug, nivel, x.get("username") or "?", x.get("text") or "", m.get("permalink", ""))); det.append({"id": x["id"], "raiz": c["id"], "reel": slug, "nivel": nivel, "fecha": x["timestamp"], "user": x.get("username"), "hilo": [{"yo": mio(r), "user": r.get("username"), "t": r.get("text"), "f": r["timestamp"]} for r in [c] + H]})
         print(f"{slug}: Instagram cuenta {m['comments_count']} · leídos {n['primer']} + {n['hilo']} en hilos · sin contestar {n['pend1']} + {n['pend2']} en hilos" + (f" · con la palabra buscada {n['busca']}" if busca else ""))
     print(f"TOTAL sin contestar ({dias} días): {len(pend)}")
-    if "--json" in A: json.dump(det, open(op("--json", ""), "w"), ensure_ascii=False)  # con textos: solo sale cifrado (stats_crypto.py)
+    if "--json" in A: json.dump({"pend": det, "todos": tot} if tot else det, open(op("--json", ""), "w"), ensure_ascii=False)  # con textos: solo sale cifrado (stats_crypto.py)
     if "--telegram" in A and pend:
         pend.sort(reverse=True); L = [f"💬 Comentaris sense contestar ({len(pend)})\n"] + [f"• {s} · @{u}{' (dins d’un fil)' if v == 2 else ''}, {t:%d-%m}: «{x[:140]}»\n{p}" for t, s, v, u, x, p in pend[:25]]
         d = urllib.parse.urlencode({"chat_id": os.environ["CSF_TG_CHAT"].strip(), "text": "\n".join(L)[:4000], "disable_web_page_preview": "true"}).encode(); urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['CSF_TG_TOKEN'].strip()}/sendMessage", d, timeout=30).read(); print("Enviado a Pol por Telegram")

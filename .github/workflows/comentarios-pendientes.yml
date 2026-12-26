@@ -14,6 +14,10 @@ on:
         description: "Palabra que se busca (solo cuenta)"
         required: false
         default: ""
+      todos:
+        description: "Reels de los que se guardan todos los comentarios (cifrados), p. ej. csf-94_,csf-118"
+        required: false
+        default: ""
       avisar:
         description: "--telegram para enviar la lista a Pol; vacío para no enviarla"
         required: false
@@ -35,14 +39,15 @@ jobs:
           CSF_TG_CHAT: ${{ secrets.CSF_TG_CHAT }}
           DIAS: ${{ inputs.dias || '3' }}
           BUSCAR: ${{ inputs.buscar }}
+          TODOS: ${{ inputs.todos }}
           AVISAR: ${{ github.event_name == 'schedule' && '--telegram' || inputs.avisar }}
           CSF_CRYPTO_NOMBRE: pendientes
         run: |
           mkdir -p "$RUNNER_TEMP/p"
-          python3 tools/comentarios_pendientes.py --dias "$DIAS" --buscar "$BUSCAR" --json "$RUNNER_TEMP/p/reels.json" $AVISAR
+          python3 tools/comentarios_pendientes.py --dias "$DIAS" --buscar "$BUSCAR" --todos "$TODOS" --json "$RUNNER_TEMP/p/reels.json" $AVISAR
           python3 tools/stats_crypto.py cifrar "$RUNNER_TEMP/p" > /dev/null
       # Los textos solo salen cifrados (AES + RSA); la clave privada está en el data store (config-stats)
       - name: Detalle cifrado
         run: |
-          echo "TAR:$(base64 -w0 stats/pendientes.tar.enc)"
+          base64 -w 4000 stats/pendientes.tar.enc | sed "s/^/TAR:/"
           echo "CLAU:$(base64 -w0 stats/pendientes.clau.enc)"
