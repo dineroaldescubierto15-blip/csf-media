@@ -5,7 +5,7 @@
 
 Solo lee: no contesta a nadie. Los textos van únicamente a Pol por Telegram; en el registro (público) solo salen cuentas por Reel.
 Un comentario está pendiente si la cuenta no ha respondido en su hilo después de él."""
-import datetime, os, sys, urllib.parse, urllib.request
+import datetime, json, os, sys, urllib.parse, urllib.request
 import responder_comentarios as R
 A = sys.argv; op = lambda k, d: A[A.index(k) + 1] if k in A else d
 TS = lambda s: datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
@@ -28,7 +28,7 @@ def main():
         except RuntimeError: pass
     if not yo: sys.exit("El token no funciona")
     mio = lambda c: (c.get("from") or {}).get("id") == yo["id"] or c.get("username") == yo.get("username")
-    hoy = datetime.datetime.now(datetime.timezone.utc); caps = R.slug_por_caption(); pend = []
+    hoy = datetime.datetime.now(datetime.timezone.utc); caps = R.slug_por_caption(); pend, det = [], []
     for m in todo(f"{yo['id']}/media", {"fields": "id,caption,timestamp,permalink,comments_count", "limit": 50}, tok, 6):
         if not m.get("comments_count"): continue
         slug = caps.get(R.caption_key(m.get("caption")), "?")[:7]; n = {"primer": 0, "hilo": 0, "pend1": 0, "pend2": 0, "busca": 0}
@@ -40,9 +40,10 @@ def main():
                 if mio(x): continue
                 if busca and busca in R.norm(x.get("text")): n["busca"] += 1
                 t = TS(x["timestamp"])
-                if (ult is None or t > ult) and (hoy - t).days < dias: n[f"pend{nivel}"] += 1; pend.append((t, slug, nivel, x.get("username") or "?", x.get("text") or "", m.get("permalink", "")))
+                if (ult is None or t > ult) and (hoy - t).days < dias: n[f"pend{nivel}"] += 1; pend.append((t, slug, nivel, x.get("username") or "?", x.get("text") or "", m.get("permalink", ""))); det.append({"id": x["id"], "raiz": c["id"], "reel": slug, "nivel": nivel, "fecha": x["timestamp"], "user": x.get("username"), "hilo": [{"yo": mio(r), "user": r.get("username"), "t": r.get("text"), "f": r["timestamp"]} for r in [c] + H]})
         print(f"{slug}: Instagram cuenta {m['comments_count']} · leídos {n['primer']} + {n['hilo']} en hilos · sin contestar {n['pend1']} + {n['pend2']} en hilos" + (f" · con la palabra buscada {n['busca']}" if busca else ""))
     print(f"TOTAL sin contestar ({dias} días): {len(pend)}")
+    if "--json" in A: json.dump(det, open(op("--json", ""), "w"), ensure_ascii=False)  # con textos: solo sale cifrado (stats_crypto.py)
     if "--telegram" in A and pend:
         pend.sort(reverse=True); L = [f"💬 Comentaris sense contestar ({len(pend)})\n"] + [f"• {s} · @{u}{' (dins d’un fil)' if v == 2 else ''}, {t:%d-%m}: «{x[:140]}»\n{p}" for t, s, v, u, x, p in pend[:25]]
         d = urllib.parse.urlencode({"chat_id": os.environ["CSF_TG_CHAT"].strip(), "text": "\n".join(L)[:4000], "disable_web_page_preview": "true"}).encode(); urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['CSF_TG_TOKEN'].strip()}/sendMessage", d, timeout=30).read(); print("Enviado a Pol por Telegram")
