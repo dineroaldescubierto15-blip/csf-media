@@ -1,0 +1,424 @@
+{
+ "slug": "csf-172_reel-historia-conserje-8-millones",
+ "voice": "csf",
+ "music_seed": 172,
+ "portada": {
+  "kicker": "HISTORIAS DE DINERO · N.º 3",
+  "tema": "negro",
+  "titulo": "El conserje millonario",
+  "cifra": "8.000.000 $",
+  "icono": "landmark",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "entorno": "banco",
+  "analisis": {
+   "idea": "Ronald Read fue gasolinero 25 años y conserje 17; vivía con poco, compraba acciones de empresas que entendía (llegó a 95) y no vendía. Al morir dejó casi 8 millones de dólares, 6 de ellos a un hospital y a la biblioteca de su pueblo.",
+   "entornos": "Banco (guardaba los certificados en una caja de seguridad: es el sitio de su secreto) y oficina (el narrador hace la cuenta de sus reglas en el portátil). Lo demás, objetos: la gasolinera, la pila de acciones y los dos edificios del legado.",
+   "nuevo": "Planos sin personaje creados para este guion: certificados (pila de acciones que crece con el contador de empresas), gasolinera (surtidor con el contador de años) y legado (hospital y biblioteca con su cifra)."
+  }
+ },
+ "plan": {
+  "formato": "Historias de dinero en 30 s",
+  "serie": "Historias de dinero en 30 s · N.º 3",
+  "idea": "Un conserje que vivía con poco dejó casi 8 millones: lo que hacía y sus tres reglas",
+  "idea_banco": "I22 no; caso real en tercera persona (E5)",
+  "marc": "curiosidad",
+  "ganxo_tipus": "pregunta + cifra (resultado primero)",
+  "gancho": "¿Cómo juntó un conserje casi ocho millones?",
+  "ganchos": [
+   "¿Cómo juntó un conserje casi ocho millones? (5,4,4)",
+   "Gasolinero y conserje. Dejó ocho millones. (4,4,3)",
+   "Nadie en su pueblo sabía que tenía ocho millones. (4,3,3)"
+  ],
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "70 pregunta con la cifra"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "90 historia real y promesa de las 3 reglas"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "pico: gasolinero y conserje"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "pico: coche usado e imperdible"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "pico: el cómo, 95 empresas"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "pico: una quebró y casi ni lo notó"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "pago: las 3 reglas"
+   },
+   {
+    "escena": 8,
+    "nivel": "pico",
+    "que": "pago mayor: 6 millones al hospital y la biblioteca"
+   },
+   {
+    "escena": 9,
+    "nivel": "cierre",
+    "que": "cierre"
+   }
+  ],
+  "bucle": "Escena 2 promete «sus tres reglas»; se pagan en la escena 7 y el final (lo que dejó) es mayor que lo prometido",
+  "donde_se_aplana": "Escena 3-4 (biografía): se sostiene con dos objetos nuevos (surtidor, llaves) y la tarjeta lista que se marca en cada palabra",
+  "por_que_se_comparte": "Historia real sorprendente y comentable («¿conoces a alguien así?»); se manda a quien dice que para invertir hace falta mucho dinero",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "pregunta-gancho",
+    "clave": "8.000.000 $",
+    "visual": "pila de acciones que crece",
+    "texto": "8.000.000 $"
+   },
+   {
+    "escena": 2,
+    "idea": "historia real + promesa",
+    "clave": "3 reglas",
+    "visual": "narrador en el banco, dedo arriba",
+    "texto": "1921-2014 · Ronald Read"
+   },
+   {
+    "escena": 3,
+    "idea": "sus trabajos",
+    "clave": "25 años",
+    "visual": "surtidor con contador de años",
+    "texto": "Gasolinero 25 / Conserje 17"
+   },
+   {
+    "escena": 4,
+    "idea": "vivía con poco",
+    "clave": "imperdible",
+    "visual": "llaves del coche usado + encogerse",
+    "texto": "Coche usado / imperdible"
+   },
+   {
+    "escena": 5,
+    "idea": "el cómo",
+    "clave": "95",
+    "visual": "pila de acciones hasta 95",
+    "texto": "95 empresas"
+   },
+   {
+    "escena": 6,
+    "idea": "una quebró",
+    "clave": "94 siguen",
+    "visual": "niega con el dedo en la oficina",
+    "texto": "Quebró 1 / quedan 94"
+   },
+   {
+    "escena": 7,
+    "idea": "las 3 reglas",
+    "clave": "no vender",
+    "visual": "portátil en la oficina",
+    "texto": "Lista de 3 reglas"
+   },
+   {
+    "escena": 8,
+    "idea": "el legado",
+    "clave": "6.000.000 $",
+    "visual": "hospital y biblioteca con su cifra",
+    "texto": "6.000.000 $"
+   },
+   {
+    "escena": 9,
+    "idea": "cierre",
+    "clave": "SÍ o NO",
+    "visual": "señala los comentarios",
+    "texto": "SÍ o NO + aviso legal"
+   }
+  ],
+  "experimentos": [
+   "E5",
+   "E3"
+  ],
+  "fuentes": [
+   "Wikipedia, «Ronald Read (philanthropist)»: gasolinero casi 25 años (hasta 1979), conserje 17 años (hasta 1997), herencia de casi 8 millones de dólares, 95 empresas, Lehman Brothers, 4,8 M$ al hospital y 1,2 M$ a la biblioteca, Toyota Yaris usado, chaqueta con imperdible",
+   "NBC News y CNBC (2015-2016)"
+  ],
+  "visual": "objetos a pantalla completa (acciones, surtidor, edificios) + personaje en el banco y la oficina"
+ },
+ "scenes": [
+  {
+   "voz": "¿Cómo juntó un conserje casi ocho millones?",
+   "texto": "¿Cómo juntó un conserje casi 8 millones?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "certificados",
+     "por": "la fortuna eran acciones: la pila crece mientras se dice la cifra",
+     "evento": "millones",
+     "datos": {
+      "cifra": "8.000.000 $"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "HISTORIAS DE DINERO · N.º 3",
+    "cifra": "8.000.000 $",
+    "en": -0.5,
+    "sub_en": -0.4,
+    "sub": "lo que dejó un conserje"
+   }
+  },
+  {
+   "voz": "Es una historia real. Se llamaba Ronald Rid. Al final, sus tres reglas.",
+   "texto": "Es una historia real. Se llamaba Ronald Read. Al final, sus tres reglas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "en el banco, donde guardaba su secreto: promete las tres reglas",
+     "evento": "tres",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "HISTORIA REAL · VERMONT (EE. UU.)",
+    "cifra": "1921-2014",
+    "sub": "Ronald Read"
+   }
+  },
+  {
+   "voz": "Gasolinero veinticinco años. Después, conserje diecisiete.",
+   "texto": "Gasolinero 25 años. Después, conserje 17.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "gasolinera",
+     "por": "el surtidor cuenta sus años de gasolinero",
+     "evento": "años",
+     "datos": {
+      "anios": 25,
+      "cifra": "25 años"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "SUS TRABAJOS",
+    "lineas": [
+     [
+      "Gasolinero",
+      "25 años",
+      "Gasolinero"
+     ],
+     [
+      "Conserje",
+      "17 años",
+      "conserje"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Conducía un coche usado. Y se cerraba la chaqueta con un imperdible.",
+   "texto": "Conducía un coche usado. Y se cerraba la chaqueta con un imperdible.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "enseña las llaves del coche usado",
+     "evento": "usado",
+     "objeto": "llaves"
+    },
+    {
+     "accion": "encogerse",
+     "por": "la chaqueta con imperdible: ni se lo planteaba",
+     "en": "Y",
+     "evento": "imperdible"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "CÓMO VIVÍA",
+    "lineas": [
+     [
+      "Coche",
+      "usado",
+      "coche"
+     ],
+     [
+      "Chaqueta",
+      "con imperdible",
+      "imperdible"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Pero compraba acciones. De empresas que entendía. Llegó a tener noventa y cinco.",
+   "texto": "Pero compraba acciones. De empresas que entendía. Llegó a tener 95.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "certificados",
+     "por": "el cómo: cada empresa, una acción más en la pila, hasta 95",
+     "evento": "95",
+     "datos": {
+      "n": 95,
+      "contador": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EMPRESAS DISTINTAS",
+    "cifra": "95",
+    "sub": "salud, trenes, bancos, consumo…"
+   }
+  },
+  {
+   "voz": "Una quebró, Liman Bróders. Pero tenía tantas que casi ni lo notó.",
+   "texto": "Una quebró, Lehman Brothers. Pero tenía tantas que casi ni lo notó.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "la quiebra no le hundió: niega con el dedo",
+     "entorno": "oficina",
+     "evento": "ni",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "2008",
+    "a": [
+     "Quebró",
+     "1"
+    ],
+    "b": [
+     "Le quedaban",
+     "94"
+    ],
+    "en": "quebró",
+    "b_en": "tantas"
+   }
+  },
+  {
+   "voz": "Sus tres reglas: gastar poco, muchas empresas y no vender.",
+   "texto": "Sus tres reglas: gastar poco, muchas empresas y no vender.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "hace la cuenta de sus reglas en el portátil",
+     "entorno": "oficina",
+     "evento": "vender"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "SUS 3 REGLAS",
+    "lineas": [
+     [
+      "Gastar poco",
+      "1",
+      "gastar"
+     ],
+     [
+      "Muchas empresas",
+      "2",
+      "empresas"
+     ],
+     [
+      "No vender",
+      "3",
+      "vender"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Al morir, a un hospital y a la biblioteca de su pueblo les dejó seis millones.",
+   "texto": "Al morir, a un hospital y a la biblioteca de su pueblo les dejó 6 millones.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "en cada mano, lo que dejó a cada sitio",
+     "entorno": "banco",
+     "evento": "biblioteca",
+     "a": [
+      "Hospital",
+      "4,8 M $"
+     ],
+     "b": [
+      "Biblioteca",
+      "1,2 M $"
+     ]
+    },
+    {
+     "accion": "legado",
+     "por": "los dos edificios reciben su parte cuando se dice la cifra",
+     "en": "les",
+     "evento": "millones",
+     "datos": {
+      "a": [
+       "HOSPITAL",
+       "4,8 M $"
+      ],
+      "b": [
+       "BIBLIOTECA",
+       "1,2 M $"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LO QUE DEJÓ A SU PUEBLO",
+    "cifra": "6.000.000 $",
+    "sub": "Wikipedia · NBC News (2015)"
+   }
+  },
+  {
+   "voz": "¿Conoces a alguien así? Comenta sí o no.",
+   "texto": "¿Conoces a alguien así? Comenta SÍ o NO.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "la pregunta: ¿conoces a alguien así?",
+     "entorno": "banco",
+     "evento": "así"
+    },
+    {
+     "accion": "senalar_abajo",
+     "por": "pide la respuesta en los comentarios",
+     "entorno": "banco",
+     "en": "Comenta"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿CONOCES A ALGUIEN ASÍ?",
+    "cifra": "SÍ o NO",
+    "sub": "Contenido informativo, no es asesoramiento financiero",
+    "en": "Comenta"
+   }
+  }
+ ]
+}
