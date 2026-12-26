@@ -100,6 +100,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   «Tienes X probabilidades de perder…» (modelo: csf-130). En pantalla, la frase grande + la cifra que la demuestra
   («98 de 100 pierden dinero»), y la escena 2 lo paga con el dato. Siempre verdadero y calculado (la regla de Pol: persuasivo
   sí, mentir nunca); las prohibiciones de «Nunca…»/«No hagas…» y de preguntas que filtran ya no aplican a este gancho.
+- **ESTRUCTURA DE LOS REELS QUE NO SON RETO (26-12-2026, Pol; `docs/estructura.md`, en prueba E14)**: abre con una historia concreta o una equivalencia con un hueco, nunca con un aviso de pérdida (retiene 3-4 s frente a 6-8 s); la respuesta, a partir de
+  la mitad; cada escena, una pieza nueva. Pasa `tools/estructura.py` por el guion antes de animar.
 - **PERSONAJE EN LOS REELS (23-12-2026, Pol; `docs/personaje.md`, léelo antes de hacer uno)**: el chico de la ilustración (gafas,
   polo blanco) protagoniza los vídeos. **Cada guion nuevo (de Claude o de Pol) se analiza frase a frase antes de animar**: qué acción cuenta lo
   que dice la voz, en qué entorno pasa y qué objeto lo enseña. Si la acción, el objeto o el entorno que pide el guion no existe, **se crea** (§5-§6)

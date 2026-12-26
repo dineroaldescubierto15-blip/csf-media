@@ -196,6 +196,21 @@
    "inicio": "2026-12-25",
    "estado": "en prova",
    "evidencia": "Petició de Pol (25-12-2026) i docs/test-viralidad.md"
+  },
+  {
+   "id": "E14",
+   "nom": "Estructura d'història amb la resposta tard",
+   "hipotesi": "Els Reels que no són repte retenen més si obren amb una història o una equivalència i responen a partir de la meitat.",
+   "canvi": "csf-24, 93, 108, 128, 131, 133, 134 i 164 refets (docs/estructura.md). Mediana actual: 5,9 s vistos; funciona a partir de 7,5 s.",
+   "campo": "experimentos",
+   "valores": [
+    "E14"
+   ],
+   "metrica": "pct_visto",
+   "metrica_nom": "% vist",
+   "inicio": "2026-12-26",
+   "estado": "en prova",
+   "evidencia": "63 Reels propis: història o equivalència 6-8 s, avís 3-4 s."
   }
  ]
 }

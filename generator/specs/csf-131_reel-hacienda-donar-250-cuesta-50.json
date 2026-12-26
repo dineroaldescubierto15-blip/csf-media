@@ -1,220 +1,252 @@
 {
  "slug": "csf-131_reel-hacienda-donar-250-cuesta-50",
- "music_seed": 131,
- "estilo": "v3a",
- "pasos": [
-  "La pregunta",
-  "La regla",
-  "Antes del 31"
- ],
- "fondo": "none",
- "subtitulos": "karaoke",
- "ritmo": true,
- "grano": true,
  "voice": "csf",
+ "music_seed": 331,
+ "portada": {
+  "kicker": "HACIENDA TE DEVUELVE · N.º 1",
+  "titulo": "Donas 250, pagas 50",
+  "cifra": "200 €",
+  "icono": "heart-handshake",
+  "pose": "sonrie",
+  "tema": "negro"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "entorno": "supermercado",
+  "analisis": {
+   "idea": "Un donativo de 250 € descuenta 200 € en la renta: te cuesta 50 €. Vale lo que dones hasta el 31 de diciembre.",
+   "entornos": "El donativo (caja del banco de alimentos) y oficina para la renta de primavera.",
+   "nuevo": "Plano donativo: los billetes entran en la caja y cuatro de los cinco vuelven."
+  }
+ },
  "plan": {
-  "formato": "Serie «Hacienda te devuelve» N.º 1 (docs/series.md). Idea del banco I28.",
-  "idea": "Donar 250 € a una ONG acogida a la Ley 49/2002 te cuesta 50 €: Hacienda te descuenta el 80 % de los primeros 250 € en la renta (y el 40 % del resto). Cuenta si lo haces antes del 31 de diciembre.",
-  "por_que_se_comparte": "Dato útil y positivo en fechas de donar; se manda a quien dona o quiere donar.",
-  "palabra_clave": "Donativos",
-  "ganxo_tipus": "pregunta_directa (gancho directo, 22-12-2026) con contraste interno 250 → 50",
-  "marc": "ganancia",
+  "formato": "Rehecho por estructura (26-12-2026, docs/estructura.md)",
   "experimentos": [
-   "E9"
+   "E14"
   ],
-  "idea_banco": "I28",
-  "ganchos": [
-   "¿Por qué donar 250 € te cuesta solo 50? (5,5,4 = 14)",
-   "Donas 250 € y Hacienda te devuelve 200. (4,5,4 = 13)",
-   "Nadie te cuenta que donar 250 € te cuesta 50. (4,4,4 = 12)"
-  ],
-  "gancho": "¿Donas 250 €? Te cuesta solo 50.",
-  "bucle": "La escena 1 pregunta el porqué y promete (escena 2) la calculadora; se paga en la 7.",
-  "arco": [
-   {
-    "escena": 1,
-    "nivel": 70,
-    "que": "250 → 50"
-   },
-   {
-    "escena": 2,
-    "nivel": 90,
-    "que": "Hacienda pone 200"
-   },
-   {
-    "escena": 3,
-    "nivel": "pico",
-    "que": "80 % de los primeros 250"
-   },
-   {
-    "escena": 4,
-    "nivel": "pico",
-    "que": "500 → 200"
-   },
-   {
-    "escena": 5,
-    "nivel": "pico",
-    "que": "3 requisitos"
-   },
-   {
-    "escena": 6,
-    "nivel": "pico",
-    "que": "antes del 31"
-   },
-   {
-    "escena": 7,
-    "nivel": "cierre",
-    "que": "Comenta DONAR"
-   }
-  ],
-  "donde_se_aplana": "Escena 5 (requisitos): lista que se marca al ritmo de la voz.",
-  "re_ganchos": [
-   "~3 s: «doscientos»",
-   "~8 s: «ochenta por ciento»",
-   "~13 s: «quinientos»",
-   "~18 s: «Ojo»",
-   "~23 s: «treinta y uno»"
-  ],
-  "recompensa": "Saber cuánto te cuesta de verdad donar y qué hace falta para que cuente.",
-  "regalo": "calculadora de donativos (docs/plantillas/donativos.html)",
-  "visual": "interfaz v3-A: ticket de donación, barra Hacienda/tú, checklist, calendario de diciembre",
-  "skills": [
-   "animated-infographic",
-   "chart-animation"
-  ],
-  "guion_analisis": [
-   {
-    "escena": 1,
-    "idea": "gancho",
-    "clave": "50",
-    "visual": "tarjeta con 250 € tachado y 50 € dorado",
-    "pantalla": "¿POR QUÉ DONAR 250 € TE CUESTA SOLO 50?"
-   },
-   {
-    "escena": 2,
-    "idea": "respuesta",
-    "clave": "200",
-    "visual": "barra 200 Hacienda / 50 tú + sello calculadora",
-    "pantalla": "HACIENDA: 200 €"
-   },
-   {
-    "escena": 3,
-    "idea": "regla",
-    "clave": "80 %",
-    "visual": "ventana renta con fila 80 %",
-    "pantalla": "80 %"
-   },
-   {
-    "escena": 4,
-    "idea": "ejemplo 500",
-    "clave": "200",
-    "visual": "filas 200 + 100 → te cuesta 200",
-    "pantalla": "TE CUESTA 200 €"
-   },
-   {
-    "escena": 5,
-    "idea": "requisitos",
-    "clave": "OJO",
-    "visual": "checklist de 3",
-    "pantalla": "OJO"
-   },
-   {
-    "escena": 6,
-    "idea": "fecha límite",
-    "clave": "31",
-    "visual": "calendario con el 31 en dorado",
-    "pantalla": "31 DIC"
-   },
-   {
-    "escena": 7,
-    "idea": "CTA",
-    "clave": "DONAR",
-    "visual": "captura de la calculadora",
-    "pantalla": "COMENTA «DONAR»"
-   }
-  ],
+  "visual": "objetos a pantalla completa + personaje en planos sueltos",
+  "idea": "¿Quién pone los otros 200?",
+  "gancho": "Nora dona doscientos cincuenta. Y a ella le cuesta cincuenta.",
+  "palabra": "DONAR",
   "fuentes": [
-   "Ley 49/2002, art. 19 (redacción del RDL 6/2023): 80 % hasta 250 €, 40 % el resto, 45 % si hay recurrencia; límite 10 % de la base liquidable",
-   "AEAT, Manual práctico de Renta; TaxDown, deducciones por donaciones (consultado el 22-12-2026)"
+   "Ley 49/2002, art. 19: 80 % de los primeros 250 €, 40 % del resto (45 % si repites con la misma entidad); límite, 10 % de la base liquidable",
+   "AEAT, Manual práctico de Renta (consultado el 22-12-2026)"
   ]
  },
  "scenes": [
   {
-   "voz": "¿Donas doscientos cincuenta? Te cuesta solo cincuenta.",
-   "texto": "¿Donas 250 €? Te cuesta solo 50.",
-   "sfx": [
+   "voz": "Nora dona doscientos cincuenta. Y a ella le cuesta cincuenta.",
+   "texto": "Nora dona 250. Y a ella le cuesta 50.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.02,
-     "s": "boom",
-     "v": 0.7
+     "accion": "donativo",
+     "por": "dona cinco billetes de 50 y a ella solo le cuesta uno",
+     "evento": "cuesta",
+     "datos": {
+      "txt": "¿QUIÉN PONE ESTOS 200 €?"
+     }
     }
    ],
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px;margin-top:90px\"><div class=\"v3chip\" style=\"font-size:26px\">HACIENDA TE DEVUELVE · N.º 1</div><div style=\"font:900 84px Inter;color:#0A0A0A;text-align:center;line-height:1.04\">¿DONAS 250 €?<br><span style=\"color:#B8860B\">TE CUESTA SOLO 50</span></div><div data-win=\"donativo.pdf\" id=\"w1\"><div style=\"display:flex;align-items:center;justify-content:center;gap:30px\"><i data-icon=\"lucide:heart-handshake\" data-size=\"120\" class=\"g\" id=\"ic1\"></i><div id=\"ant\" style=\"font:800 80px Inter;color:#8A8A85;text-decoration:line-through\">250 €</div></div><div class=\"v3big\" id=\"tot\" style=\"font-size:200px;text-align:center;line-height:1\">50 €</div><div id=\"s1\" style=\"font:700 34px Inter;color:#CFCFCA;text-align:center\">lo que te cuesta de verdad</div></div></div><script>{const tl=TL(0);tl.from('#w1',{scale:.9,duration:.45,ease:'power2.out'},0);tl.from('#ic1',{x:-160,rotation:-12,duration:.5,ease:'power3.out'},0.05);tl.from('#ant',{y:24,duration:.3},0.35);tl.from('#tot',{scale:.8,duration:.4,ease:'back.out(2)'},0.6);tl.to('#s1',{color:'#F4C542',duration:.3},1.2);tl.to('#tot',{scale:1.08,yoyo:true,repeat:1,duration:.2},1.7);}</script>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DE EJEMPLO, NORA",
+    "a": [
+     "Dona",
+     "250 €"
+    ],
+    "b": [
+     "Le cuesta",
+     "50 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
   },
   {
-   "voz": "Porque Hacienda te devuelve doscientos en la renta. Al final, la calculadora para tu caso.",
-   "texto": "Porque Hacienda te devuelve 200 en la renta. Al final, la calculadora para tu caso.",
-   "sfx": [
+   "voz": "¿Quién pone los otros doscientos?",
+   "texto": "¿Quién pone los otros 200?",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "aire",
-     "v": 0.6
+     "accion": "pensar",
+     "por": "¿de dónde salen?",
+     "evento": "otros",
+     "entorno": "cafeteria"
     }
    ],
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:16px;margin-top:60px\"><div data-win=\"tu donativo de 250 €\" data-in=\"0\" data-a=\"up\"><div style=\"display:flex;height:110px;border-radius:18px;overflow:hidden\"><div id=\"bh\" style=\"flex:200;background:#F4C542;display:grid;place-items:center;font:900 48px Inter;color:#0A0A0A\">Hacienda 200 €</div><div style=\"flex:50;background:#F5F5F2;display:grid;place-items:center;font:900 34px Inter;color:#0A0A0A\">tú 50</div></div></div><div class=\"v3big\" data-in=\"0.6\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"200\" data-suf=\" €\" style=\"font-size:150px;text-align:center\"></div><div class=\"v3chip w\" data-in=\"1.6\" data-a=\"left\">EN LA RENTA DE PRIMAVERA</div><div class=\"v3c\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:26px;padding:30px 40px\"><i data-icon=\"lucide:calculator\" data-size=\"90\" class=\"g\"></i><div style=\"font:800 50px Inter;color:#F4C542\">AL FINAL:<br><span style=\"color:#F5F5F2\">CALCULADORA GRATIS</span></div></div><div class=\"v3chip w\" data-in=\"4.0\" data-a=\"left\">CON TU CANTIDAD</div></div><script>{const tl=TL(1);tl.from('#bh',{flex:0.01,duration:.6,ease:'power2.out'},0.1);}</script>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "FALTAN",
+    "cifra": "200 €",
+    "sub": "¿quién los pone?"
+   }
   },
   {
-   "voz": "La regla: te descuenta el ochenta por ciento de los primeros doscientos cincuenta.",
-   "texto": "La regla: te descuenta el 80 % de los primeros 250.",
-   "sfx": [
+   "voz": "Hoy los paga ella, enteros. Se los da a un banco de alimentos.",
+   "texto": "Hoy los paga ella, enteros. Se los da a un banco de alimentos.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "swipe",
-     "v": 0.5
+     "accion": "pagar",
+     "por": "hoy paga los 250 enteros",
+     "evento": "enteros",
+     "cifra": "250 €"
     }
    ],
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:28px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:90px\">La regla</div><div data-win=\"renta · deducción por donativos\" data-in=\"0.3\" data-a=\"up\"><div class=\"v3row\" data-in=\"0.8\" data-a=\"left\"><span>Primeros 250 €</span><b>× 80 %</b></div><div class=\"v3big\" data-in=\"2.4\" data-a=\"punch\" style=\"font-size:220px;text-align:center;line-height:1\">80 %</div></div><div class=\"v3chip w\" data-in=\"3.4\" data-a=\"left\">250 € × 80 % = 200 €</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Ley 49/2002, art. 19 (RDL 6/2023). Deducción estatal en el IRPF.</div>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "HOY PAGA",
+    "cifra": "250 €",
+    "sub": "todo, de su bolsillo"
+   }
   },
   {
-   "voz": "Y de lo que pase, un cuarenta. Donas quinientos y te cuesta doscientos.",
-   "texto": "Y de lo que pase, un 40. Donas 500 y te cuesta 200.",
-   "sfx": [
+   "voz": "Pero en primavera hace la renta. Y ahí Hacienda le descuenta doscientos.",
+   "texto": "Pero en primavera hace la renta. Y ahí Hacienda le descuenta 200.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "caja",
-     "v": 0.5
+     "accion": "portatil",
+     "por": "hace la renta en primavera",
+     "evento": "renta",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "donativo",
+     "por": "Hacienda le descuenta cuatro de los cinco billetes",
+     "en": "Y",
+     "evento": "descuenta"
     }
    ],
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:16px;margin-top:150px\"><div data-win=\"si donas 500 €\" data-in=\"0\" data-a=\"up\"><div class=\"v3big\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:72px;text-align:center;color:#F5F5F2\">Donas 500 €</div><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\"><span>250 € × 80 %</span><b>200 €</b></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>250 € × 40 %</span><b>100 €</b></div><div class=\"v3row\" data-in=\"1.9\" data-a=\"left\" style=\"color:#F4C542\"><span>Hacienda te descuenta</span><b>300 €</b></div><div style=\"font:700 32px Inter;color:#8A8A85;text-align:center;margin-top:14px\" data-in=\"2.4\" data-a=\"fade\">te cuesta</div><div class=\"v3big\" data-in=\"2.7\" data-d=\"0.5\" data-a=\"wheel\" data-to=\"200\" data-suf=\" €\" style=\"font-size:120px;text-align:center\"></div></div><div class=\"v3chip\" data-in=\"3.2\" data-a=\"stamp\" data-sfx=\"pop\">45 % SI REPITES 3 AÑOS</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Resto: 40 % (45 % con 3 años seguidos). Límite: 10 % de la base liquidable.</div>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN LA RENTA",
+    "cifra": "−200 €",
+    "en": "200",
+    "sub": "de lo que le toca pagar"
+   }
   },
   {
-   "voz": "Ojo: solo si pagas i-erre-pe-efe, a una entidad acogida a la ley, y con certificado.",
-   "texto": "Ojo: solo si pagas IRPF, a una entidad acogida a la ley, y con certificado.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:56px\">OJO</div><div data-win=\"para que cuente\"><div class=\"v3row\" data-in=\"0.6\" data-a=\"left\"><span><i data-icon=\"lucide:circle-check\" data-size=\"44\" class=\"g\"></i> Pagas IRPF</span><b>cuota &gt; 0</b></div><div class=\"v3row\" data-in=\"1.5\" data-a=\"left\"><span><i data-icon=\"lucide:circle-check\" data-size=\"44\" class=\"g\"></i> ONG o fundación</span><b>Ley 49/2002</b></div><div class=\"v3row\" data-in=\"2.5\" data-a=\"left\"><span><i data-icon=\"lucide:circle-check\" data-size=\"44\" class=\"g\"></i> Certificado</span><b>con tu DNI</b></div></div><div class=\"v3chip w\" data-in=\"3.3\" data-a=\"left\">ONG O FUNDACIÓN</div><div class=\"dark\" data-in=\"4.1\" data-a=\"up\" style=\"font-size:54px\">si tu cuota sale a 0 €, no te llega</div><div class=\"v3chip\" data-in=\"5.0\" data-a=\"stamp\">0 € DE CUOTA = 0 € DE DEDUCCIÓN</div></div>",
-   "trans": "cut"
-  },
-  {
-   "voz": "Y cuenta lo que dones hasta el día treinta y uno.",
-   "texto": "Y cuenta lo que dones hasta el día 31.",
-   "html": "<style>.cal7{display:grid;grid-template-columns:repeat(7,86px);gap:10px;justify-content:center}.cal7 i{height:70px;border-radius:12px;background:#1E1E1C;color:#8A8A85;font:800 30px Inter;font-style:normal;display:grid;place-items:center}.cal7 i.h{background:#F4C542;color:#0A0A0A}</style><div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:28px\"><div data-win=\"diciembre 2026\" data-in=\"0\" data-a=\"up\"><div class=\"cal7\"><i>21</i><i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i><i class=\"h\" id=\"d31\">31</i></div></div><div class=\"v3big\" data-in=\"1.2\" data-a=\"slam\" style=\"font-size:170px;text-align:center;line-height:1\">31 DIC</div><div class=\"v3chip w\" data-in=\"2.0\" data-a=\"left\">CUENTA EN LA RENTA DE 2026</div></div><script>{const tl=TL(5);tl.from('.cal7 i',{opacity:0,scale:.6,duration:.18,stagger:.05},0.1);tl.to('#d31',{scale:1.2,yoyo:true,repeat:3,duration:.2},1.0);}</script>",
-   "trans": "cut"
-  },
-  {
-   "voz": "Comenta donar y te la envío gratis.",
-   "texto": "Comenta DONAR y te la envío gratis.",
-   "sfx": [
+   "voz": "Es el ochenta por ciento de los primeros doscientos cincuenta. A partir de ahí, un cuarenta.",
+   "texto": "Es el 80 % de los primeros 250. A partir de ahí, un 40.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.2,
-     "s": "success",
-     "v": 0.5
+     "accion": "balanza",
+     "por": "los primeros 250 € y lo demás",
+     "evento": "partir",
+     "a": [
+      "Hasta 250 €",
+      "80 %"
+     ],
+     "b": [
+      "El resto",
+      "40 %"
+     ],
+     "entorno": "oficina"
     }
    ],
-   "html": "<div class=\"col center\" style=\"gap:20px;margin-top:-160px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «DONAR»</div><img id=\"im7\" src=\"assets/calc.png\" data-in=\"0\" data-a=\"pop\" style=\"width:300px;border-radius:18px;border:3px solid #F4C542;box-shadow:0 20px 60px rgba(0,0,0,.35)\"><div class=\"dark\" data-in=\"0.6\" data-a=\"up\" style=\"font-size:56px\">calculadora gratis<br>para tu caso</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div><script>{const tl=TL(6);tl.to('#im7',{scale:1.08,duration:3,ease:'none'},0.3);}</script>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TE DESCUENTAN",
+    "a": [
+     "Hasta 250 €",
+     "80 %"
+    ],
+    "b": [
+     "El resto",
+     "40 %"
+    ],
+    "en": "80",
+    "b_en": "40"
+   }
+  },
+  {
+   "voz": "Con tres condiciones: que pagues i-erre-pe-efe, que la entidad esté acogida a la ley y que te den el certificado.",
+   "texto": "Con tres condiciones: que pagues IRPF, que la entidad esté acogida a la ley y que te den el certificado.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "el certificado de la entidad",
+     "evento": "certificado",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "CERTIFICADO",
+      "cifra": "250 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "SOLO SI…",
+    "lineas": [
+     [
+      "Pagas IRPF",
+      "✓",
+      "IRPF"
+     ],
+     [
+      "Entidad de la Ley 49/2002",
+      "✓",
+      "entidad"
+     ],
+     [
+      "Tienes el certificado",
+      "✓",
+      "certificado"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y una fecha: para la próxima renta, cuenta lo que dones hasta el día treinta y uno.",
+   "texto": "Y una fecha: para la próxima renta, cuenta lo que dones hasta el día 31.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "reloj_deuda",
+     "por": "el calendario llega al día 31",
+     "evento": "31",
+     "datos": {
+      "de": 26,
+      "dias": 31,
+      "modo": "dic"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PARA LA PRÓXIMA RENTA",
+    "cifra": "31 DE DICIEMBRE",
+    "en": "31",
+    "sub": "último día"
+   }
+  },
+  {
+   "voz": "Comenta donar y te llega la calculadora con tu caso, gratis.",
+   "texto": "Comenta «DONAR» y te llega la calculadora con tu caso, gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "donativo",
+     "por": "vuelve la caja: ¿cuánto te costaría a ti?",
+     "evento": "caso",
+     "datos": {
+      "txt": "¿Y EN TU CASO?"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "DONAR",
+    "titulo": "TU CALCULADORA",
+    "en": -0.3,
+    "palabra_en": "Comenta",
+    "sinPista": 1
+   }
   }
  ]
 }

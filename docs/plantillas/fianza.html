@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#E7E7E3">
+<title>Carta para reclamar tu fianza</title><meta name="description" content="Rellena tus datos y sale la carta para reclamar la fianza del alquiler, con el plazo y los intereses calculados. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+
+@keyframes gira{0%{transform:rotate(0) scale(.8)}60%{transform:rotate(320deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.dado.gira{animation:none}}
+.tirar{margin-top:16px}
+.hoyt{text-align:center;color:#B9B9B4;font-size:14px;margin-top:10px}
+.hoyt b{color:#F4C542}
+td.v{text-align:center;font-weight:800;width:44px}
+.bat{width:200px;height:92px;border:7px solid #F5F5F2;border-radius:18px;padding:8px;margin:4px auto 12px;position:relative}.bat:after{content:"";position:absolute;right:-20px;top:24px;width:11px;height:30px;background:#F5F5F2;border-radius:3px}.bat i{display:block;height:100%;border-radius:7px;background:#5fa463;transition:width .15s}
+
+.f{margin-top:14px}.f:first-child{margin-top:0}.f input{width:100%;border:1px solid #3a3a3a;border-radius:10px;padding:12px;background:#0f0f0f;color:#F5F5F2;font:600 17px Inter,sans-serif;color-scheme:dark}
+#carta{background:#fff;color:#0A0A0A;border-radius:12px;padding:20px;white-space:pre-wrap;font:15px/1.55 Inter,sans-serif;margin-top:14px;user-select:text}.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn+.btn{margin-top:10px}.btn.b2{background:#2b2b29;color:#F5F5F2}
+ol{margin:10px 0 0 20px;line-height:1.6;font-size:15px}
+@media print{body *{visibility:hidden}#carta,#carta *{visibility:visible}#carta{position:absolute;left:0;top:0;width:100%;border:0}}
+</style></head><body><main>
+<span class="tag">TE DEBEN DINERO · N.º 1</span><h1>Tu <span style="color:var(--gold)">fianza</span>, por escrito</h1>
+<p class="sub">Rellena los datos y la carta sale hecha, con el plazo y los intereses calculados. Nada se envía ni sale de tu móvil.</p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder tu progreso</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+<div class="card">
+<div class="f"><label for="yo">Tu nombre completo</label><input id="yo" autocomplete="name"></div>
+<div class="f"><label for="el">Nombre del casero o la casera</label><input id="el"></div>
+<div class="f"><label for="di">Dirección del piso</label><input id="di"></div>
+<div class="f dos"><div><label for="fe">Día que entregaste las llaves</label><input id="fe" type="date"></div><div><label for="im">Fianza (€)</label><input id="im" type="number" inputmode="decimal" min="0" value="900"></div></div>
+<div class="f dos"><div><label for="ya">Ya te devolvió (€)</label><input id="ya" type="number" inputmode="decimal" min="0" value="0"></div><div><label for="ti">Interés legal (%)</label><input id="ti" type="number" step="0.01" min="0" value="3.25"></div></div></div>
+<div class="card"><div class="res" style="margin-top:0"><div class="big" id="tot">0 €</div><small id="exp"></small></div></div>
+<div class="card"><b style="font-size:16px">Tu carta</b><div id="carta"></div><button class="btn" id="cop" style="margin-top:14px">Copiar la carta</button><button class="btn b2" id="imp">Imprimir o guardar en PDF</button><p id="ok" hidden style="color:#F4C542;font-size:13px;margin-top:8px">Copiada. Pégala en un correo o en un documento.</p></div>
+<div class="truco"><b>Cómo enviarla:</b><ol><li>Mejor con prueba: burofax con certificado de texto o un correo al que responda.</li><li>Guarda el contrato, el justificante de la fianza, el papel de entrega de llaves y fotos del piso.</li><li>Si no contesta, pide ayuda gratis en la oficina de consumo de tu ayuntamiento o consulta con un profesional.</li></ol></div>
+<p class="src">Ley de Arrendamientos Urbanos, artículo 36.4: el saldo de la fianza que toque devolver genera el interés legal si pasa un mes desde la entrega de las llaves sin devolverlo. Interés legal de 2026: 3,25 %; si tu caso es de otro año, cámbialo arriba. Cálculo orientativo con interés simple. Modelo general para viviendas en España: puede no servir para tu caso (daños, recibos pendientes, contratos de temporada).
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero ni legal.</p></main>
+<script>
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=document.getElementById("iab"),a=document.getElementById("abrir");box.hidden=false;
+ const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else{a.href="x-safari-"+url();document.getElementById("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+const $=i=>document.getElementById(i),IDS=["yo","el","di","fe","im","ya","ti"],K="csf-fianza",eur=n=>n.toLocaleString("es-ES",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:"always"})+" €",dl=d=>d.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+try{const s=JSON.parse(localStorage.getItem(K)||"{}");IDS.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
+function sumaMes(d){const r=new Date(d.getFullYear(),d.getMonth()+1,1),u=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(d.getDate(),u));return r}
+function pinta(){try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(IDS.map(i=>[i,$(i).value]))))}catch(e){}
+ const v=i=>$(i).value.trim(),n=i=>Math.max(0,parseFloat(v(i))||0),hoy=new Date();hoy.setHours(0,0,0,0);const p=v("fe").split("-").map(Number),f=p.length===3&&p[0]>1900?new Date(p[0],p[1]-1,p[2]):null,saldo=Math.max(0,n("im")-n("ya")),lim=f?sumaMes(f):null,dias=lim?Math.max(0,Math.round((Date.UTC(hoy.getFullYear(),hoy.getMonth(),hoy.getDate())-Date.UTC(lim.getFullYear(),lim.getMonth(),lim.getDate()))/864e5)):0,int=Math.round(saldo*n("ti")/100*dias/365*100)/100;
+ $("tot").textContent=eur(saldo+int);$("exp").textContent=!f?"Pon la fecha en que entregaste las llaves":dias?`${eur(saldo)} de fianza + ${eur(int)} de intereses (${dias} días)`:`Aún está en plazo: tiene hasta el ${dl(lim)}`;
+ const imp=dias?`El plazo terminó el ${dl(lim)}. Desde entonces han pasado ${dias} días, que al ${String(n("ti")).replace(".",",")} % de interés legal suman ${eur(int)}.`:f?`Ese plazo termina el ${dl(lim)}.`:"";
+ $("carta").textContent=`${v("yo")||"[Tu nombre]"}\n${dl(hoy)}\n\nA la atención de ${v("el")||"[nombre del casero o la casera]"}\n\nAsunto: devolución de la fianza de ${v("di")||"[dirección del piso]"}\n\nHola:\n\nEl ${f?dl(f):"[fecha]"} entregué las llaves de la vivienda situada en ${v("di")||"[dirección]"}. Al firmar el contrato aboné una fianza de ${eur(n("im"))}${n("ya")?`, de la que he recibido ${eur(n("ya"))}`:""}. Queda pendiente la devolución de ${eur(saldo)}.\n\nEl artículo 36.4 de la Ley de Arrendamientos Urbanos establece que el saldo de la fianza que deba devolverse genera el interés legal cuando pasa un mes desde la entrega de las llaves sin que se haya devuelto.${imp?" "+imp:""}\n\nPor eso, solicito:\n\n1. La devolución de ${eur(saldo)}${dias?`, más los intereses hasta el día del pago (${eur(int)} a fecha de hoy)`:""}, en los próximos 10 días.\n2. Si considera que debe descontar alguna cantidad, el detalle por escrito, con los justificantes.\n\nPuede hacer el ingreso en la cuenta: ______________________________\n\nSi no recibo respuesta, valoraré las vías de reclamación disponibles.\n\nUn saludo,\n\n\n${v("yo")||"[Tu nombre]"}`}
+IDS.forEach(i=>$(i).oninput=pinta);$("imp").onclick=()=>print();$("cop").onclick=async()=>{const t=$("carta").textContent;try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}$("ok").hidden=false};pinta();
+</script></body></html>

@@ -1,128 +1,338 @@
 {
  "slug": "csf-93_reel-nunca-cuota-mas-baja-prestamo-3571",
- "music_seed": 93,
- "estilo": "v3a",
- "pasos": [
-  "La cuota",
-  "El total",
-  "El arreglo"
- ],
- "fondo": "none",
- "subtitulos": "karaoke",
- "ritmo": true,
- "grano": true,
  "voice": "csf",
+ "music_seed": 293,
+ "portada": {
+  "kicker": "HISTORIAS DE DINERO",
+  "titulo": "El mismo préstamo",
+  "cifra": "+2.290 €",
+  "icono": "git-compare",
+  "pose": "duda",
+  "tema": "negro"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "entorno": "banco",
+  "analisis": {
+   "idea": "Mismo préstamo de 10.000 € al 8 %: a 3 años se pagan 1.281 € de intereses; a 8 años, 3.571 €.",
+   "entornos": "Banco (firman), y objetos: la carrera de años y las torres de intereses.",
+   "nuevo": "Planos carrera (Sara termina y Leo sigue) y torres (los intereses de cada uno)."
+  }
+ },
  "plan": {
-  "formato": "Serie «Errores con el dinero»",
-  "idea": "Préstamo de 10.000 € al 8 %: a 3 años 313 €/mes y 1.281 € de intereses; a 8 años 141 €/mes y 3.571 €.",
-  "gancho": "¿Por qué la cuota baja te sale más cara? Casi el triple.",
-  "ganchos": [
-   "¿Por qué la cuota más baja te sale más cara? (5,4,5 = 14)"
+  "formato": "Rehecho por estructura (26-12-2026, docs/estructura.md)",
+  "experimentos": [
+   "E14"
   ],
-  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
-  "marc": "pérdida con dato + arreglo",
-  "bucle": "La escena 1 pregunta el porqué y se paga con el dato en las escenas 2-4.",
-  "arco": [
-   {
-    "escena": 1,
-    "nivel": 70,
-    "que": "×2,8"
-   },
-   {
-    "escena": 2,
-    "nivel": 90,
-    "que": "313 €"
-   },
-   {
-    "escena": 3,
-    "nivel": "pico",
-    "que": "141 €"
-   },
-   {
-    "escena": 4,
-    "nivel": "pico",
-    "que": "3.571 €"
-   },
-   {
-    "escena": 5,
-    "nivel": "pico",
-    "que": "TAE"
-   },
-   {
-    "escena": 6,
-    "nivel": "pico",
-    "que": "Comenta"
-   }
-  ],
-  "donde_se_aplana": "La escena del truco: filas al ritmo de la voz.",
-  "guion_analisis": [
-   {
-    "escena": 1,
-    "clave": "×2,8"
-   },
-   {
-    "escena": 2,
-    "clave": "313 €"
-   },
-   {
-    "escena": 3,
-    "clave": "141 €"
-   },
-   {
-    "escena": 4,
-    "clave": "3.571 €"
-   },
-   {
-    "escena": 5,
-    "clave": "TAE"
-   },
-   {
-    "escena": 6,
-    "clave": "Comenta"
-   }
-  ],
-  "experimentos": [],
-  "visual": "interfaz v3-A",
-  "skills": [
-   "animated-infographic"
+  "visual": "objetos a pantalla completa + personaje en planos sueltos",
+  "idea": "La cuota cómoda no es más barata, es más larga",
+  "gancho": "Dos hermanos piden diez mil. Uno acaba pagando de más: dos mil trescientos.",
+  "fuentes": [
+   "Cálculo propio: 10.000 € al 8 % TIN sin comisiones; 36 meses: 313,36 €/mes y 1.281 € de intereses; 96 meses: 141,37 €/mes y 3.571 €"
   ]
  },
  "scenes": [
   {
-   "voz": "¿Por qué la cuota baja te sale más cara? Casi el triple.",
-   "texto": "¿Por qué la cuota baja te sale más cara? Casi el triple.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:70px\"><div class=\"v3chip\" style=\"font-size:30px\">ERRORES CON EL DINERO · PRÉSTAMO</div><div style=\"font:900 72px Inter;color:#0A0A0A;text-align:center;line-height:1.03\">¿POR QUÉ LA CUOTA MÁS BAJA<br><span style=\"color:#B8860B\">TE SALE MÁS CARA?</span></div><div class=\"v3c\" id=\"hk\" style=\"text-align:center;padding:28px 50px\"><div class=\"v3big\" style=\"font-size:130px\">×2,8</div><div style=\"font:800 36px Inter;color:#F5F5F2\">de intereses</div></div></div><script>{const tl=TL(0);tl.fromTo('#hk',{scale:.96,rotation:-1.5},{scale:1.03,rotation:1.5,duration:.4,yoyo:true,repeat:7,ease:'sine.inOut'},0);}</script>",
-   "trans": "cut"
+   "voz": "Dos hermanos piden diez mil. Uno acaba pagando de más: dos mil trescientos.",
+   "texto": "Dos hermanos piden 10.000. Uno acaba pagando de más: 2.300.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "los dos pagan intereses, pero no los mismos",
+     "evento": "pagando",
+     "datos": {
+      "a": [
+       "SARA",
+       "¿?",
+       1281
+      ],
+      "b": [
+       "LEO",
+       "¿?",
+       3571
+      ],
+      "dif": "+2.300 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "MISMO PRÉSTAMO: 10.000 €",
+    "cifra": "+2.300 €",
+    "en": -0.5,
+    "sub_en": -0.4,
+    "sub": "los paga solo uno"
+   }
   },
   {
-   "voz": "Pides diez mil. A tres años, la cuota es de trescientos trece.",
-   "texto": "Pides 10.000. A 3 años, la cuota es de 313.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">A 3 AÑOS</div><div data-win=\"préstamo · 10.000 € al 8 %\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:landmark\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\"><span>Importe</span><b>10.000 €</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Plazo</span><b>3 años</b></div><div class=\"v3row\" data-in=\"3.0\" data-a=\"left\"><span>Cuota</span><b>313 €/mes</b></div><div data-in=\"2.2\" data-a=\"fade\" style=\"font:700 28px Inter;color:#C9C9C4;text-align:center;margin-top:8px\">tipo fijo del 8 % TIN</div></div></div>",
-   "trans": "cut"
+   "voz": "El mismo banco. El mismo interés. ¿Qué hizo distinto?",
+   "texto": "El mismo banco. El mismo interés. ¿Qué hizo distinto?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿qué cambió?",
+     "evento": "Qué"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "TODO IGUAL, ¿NO?",
+    "lineas": [
+     [
+      "Mismo banco",
+      "=",
+      "banco"
+     ],
+     [
+      "Mismo interés (8 %)",
+      "=",
+      "interés"
+     ],
+     [
+      "Lo que cambió",
+      "¿?",
+      "distinto"
+     ]
+    ]
+   }
   },
   {
-   "voz": "A ocho años, la cuota baja a ciento cuarenta y uno.",
-   "texto": "A 8 años, la cuota baja a 141.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">A 8 AÑOS</div><div data-win=\"préstamo · 10.000 € al 8 %\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:circle-dollar-sign\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\"><span>Plazo</span><b>8 años</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Cuota</span><b>141 €/mes</b></div><div class=\"v3big\" style=\"font-size:130px;text-align:center;overflow:hidden;line-height:1.15\" data-in=\"2.2\" data-a=\"punch\" data-sfx=\"boom\">141 €</div></div></div>",
-   "trans": "cut"
+   "voz": "Leo eligió la cuota más cómoda: son ciento cuarenta y uno.",
+   "texto": "Leo eligió la cuota más cómoda: son 141.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "la oferta de Leo",
+     "evento": "cómoda",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "LEO",
+      "cifra": "141 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LEO PAGA AL MES",
+    "cifra": "141 €",
+    "en": "141"
+   }
   },
   {
-   "voz": "Pero los intereses suben a tres mil quinientos setenta y uno. A tres años eran mil doscientos ochenta y uno.",
-   "texto": "Pero los intereses suben a 3.571. A 3 años eran 1.281.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">INTERESES</div><div data-win=\"intereses totales\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:circle-dollar-sign\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\"><span>A 8 años</span><b>3.571 €</b></div><div class=\"v3row\" data-in=\"2.4\" data-a=\"left\"><span>A 3 años</span><b>1.281 €</b></div><div class=\"v3big\" style=\"font-size:130px;text-align:center;overflow:hidden;line-height:1.15\" data-in=\"3.6\" data-a=\"punch\" data-sfx=\"boom\">×2,8</div><div data-in=\"1.2\" data-a=\"fade\" style=\"font:700 28px Inter;color:#C9C9C4;text-align:center;margin-top:8px\">total de intereses pagados</div></div><div data-in=\"4.6\" data-a=\"up\" style=\"font:800 40px Inter;color:#0A0A0A;text-align:center\">Casi el <span style=\"color:#B8860B\">triple</span></div></div>",
-   "trans": "cut"
+   "voz": "Sara, una que aprieta: son trescientos trece.",
+   "texto": "Sara, una que aprieta: son 313.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "Sara paga más cada mes",
+     "evento": "aprieta",
+     "objeto": {
+      "tipo": "movil"
+     },
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CUOTA AL MES",
+    "a": [
+     "Leo",
+     "141 €"
+    ],
+    "b": [
+     "Sara",
+     "313 €"
+    ],
+    "en": 0,
+    "b_en": "313"
+   }
   },
   {
-   "voz": "El arreglo: mira el coste total y la te a e, no la cuota.",
-   "texto": "El arreglo: mira el coste total y la TAE, no la cuota.",
-   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">EL ARREGLO</div><div data-win=\"antes de firmar\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:file-check\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\" data-in=\"0.4\" data-a=\"left\"><span>Coste total</span><b>cuota × meses</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>TAE</span><b>incluye comisiones</b></div><div class=\"v3row\" data-in=\"2.4\" data-a=\"left\"><span>Cuota</span><b>lo último</b></div></div><div class=\"src\" style=\"font:600 22px Inter;color:#6F6F6B;text-align:center\">Ejemplo: 10.000 € al 8 % TIN, sin comisiones. Cálculo propio.</div></div>",
-   "trans": "cut"
+   "voz": "A los tres años, Sara ha terminado. Y a Leo le quedan cinco más.",
+   "texto": "A los 3 años, Sara ha terminado. Y a Leo le quedan 5 más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carrera",
+     "por": "Sara termina en el año 3",
+     "evento": "terminado",
+     "datos": {
+      "a": [
+       "SARA",
+       3
+      ],
+      "b": [
+       "LEO",
+       8
+      ],
+      "anio": 3
+     }
+    },
+    {
+     "accion": "carrera",
+     "por": "Leo sigue cinco años más",
+     "en": "Y",
+     "evento": "más",
+     "datos": {
+      "a": [
+       "SARA",
+       3
+      ],
+      "b": [
+       "LEO",
+       8
+      ],
+      "desde": 3,
+      "anio": 8
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿CUÁNTO DURA?",
+    "a": [
+     "Sara",
+     "3 años"
+    ],
+    "b": [
+     "Leo",
+     "8 años"
+    ],
+    "en": "3",
+    "b_en": "5"
+   }
   },
   {
-   "voz": "¿Tú qué miras primero? Comenta cuota o total.",
-   "texto": "¿Tú qué miras primero? Comenta CUOTA o TOTAL.",
-   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-160px\"><div class=\"dark\" style=\"font-size:62px\">¿Tú qué miras primero?</div><div class=\"v3chip\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">COMENTA «CUOTA» O «TOTAL»</div><div class=\"dark\" data-in=\"0.4\" data-a=\"up\" style=\"font-size:44px\">Envíaselo a quien va a pedir uno</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div>",
-   "trans": "cut"
+   "voz": "Cuando Leo acaba, la cuenta es esta. Intereses de Sara: mil doscientos ochenta y uno. Los de Leo: tres mil quinientos setenta y uno.",
+   "texto": "Cuando Leo acaba, la cuenta es esta. Intereses de Sara: 1.281. Los de Leo: 3.571.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "las dos torres de intereses, con sus cifras",
+     "evento": "1.281",
+     "datos": {
+      "a": [
+       "SARA",
+       "1.281 €",
+       1281
+      ],
+      "b": [
+       "LEO",
+       "3.571 €",
+       3571
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "INTERESES PAGADOS",
+    "a": [
+     "Sara",
+     "1.281 €"
+    ],
+    "b": [
+     "Leo",
+     "3.571 €"
+    ],
+    "en": "1.281",
+    "b_en": "3.571"
+   }
+  },
+  {
+   "voz": "Su cuota no era más barata. Era más larga.",
+   "texto": "Su cuota no era más barata. Era más larga.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "no era más barata",
+     "evento": "no"
+    },
+    {
+     "accion": "carrera",
+     "por": "era más larga",
+     "en": "Era",
+     "evento": "larga",
+     "datos": {
+      "a": [
+       "SARA",
+       3
+      ],
+      "b": [
+       "LEO",
+       8
+      ],
+      "desde": 5,
+      "anio": 8
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NO ERA MÁS BARATA",
+    "cifra": "ERA MÁS LARGA",
+    "en": "Era"
+   }
+  },
+  {
+   "voz": "Antes de firmar, multiplica la cuota por los meses. ¿Tú eres más de Leo o de Sara?",
+   "texto": "Antes de firmar, multiplica la cuota por los meses. ¿Tú eres más de Leo o de Sara?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "haz la multiplicación antes de firmar",
+     "evento": "multiplica"
+    },
+    {
+     "accion": "torres",
+     "por": "Leo o Sara",
+     "en": "Tú",
+     "evento": "Sara",
+     "datos": {
+      "a": [
+       "SARA",
+       "1.281 €",
+       1281
+      ],
+      "b": [
+       "LEO",
+       "3.571 €",
+       3571
+      ]
+     }
+    }
+   ],
+   "tarjeta": [
+    {
+     "tipo": "cifra",
+     "titulo": "ANTES DE FIRMAR",
+     "cifra": "CUOTA × MESES",
+     "sub": "y compara la TAE"
+    },
+    {
+     "tipo": "compara",
+     "titulo": "COMENTA",
+     "a": [
+      "",
+      "SARA"
+     ],
+     "b": [
+      "",
+      "LEO"
+     ],
+     "desde": "Tú",
+     "en": "Tú",
+     "b_en": "Sara"
+    }
+   ]
   }
  ]
 }

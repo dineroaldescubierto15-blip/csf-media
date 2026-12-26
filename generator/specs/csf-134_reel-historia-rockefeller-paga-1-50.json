@@ -1,308 +1,313 @@
 {
  "slug": "csf-134_reel-historia-rockefeller-paga-1-50",
- "music_seed": 134,
- "estilo": "v3a",
- "pasos": [
-  "La historia",
-  "La regla",
-  "Hoy"
- ],
- "fondo": "none",
- "subtitulos": "karaoke",
- "ritmo": true,
- "grano": true,
  "voice": "csf",
+ "music_seed": 334,
+ "portada": {
+  "kicker": "HISTORIAS DE DINERO · N.º 2",
+  "titulo": "La paga de un Rockefeller",
+  "cifra": "1,50 $",
+  "icono": "scroll-text",
+  "pose": "sorpresa",
+  "tema": "negro"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "entorno": "habitacion",
+  "bote": "PAGA",
+  "analisis": {
+   "idea": "La paga de John D. Rockefeller 3.º en 1920: 1,50 $ con tres reglas; la tercera (el padre iguala el ahorro extra) es la que se puede copiar.",
+   "entornos": "El memorándum manda; habitación para aplicarlo en casa y cafetería para la equivalencia de hoy.",
+   "nuevo": "Planos contrato_paga (reglas que se marcan una a una) y moneda_doble (por cada moneda cae otra)."
+  }
+ },
  "plan": {
-  "formato": "Serie «Historias de dinero en 30 s» N.º 2 (docs/series.md): desenlace en portada → momento tenso → qué pasó → lección",
-  "idea": "En 1920, John D. Rockefeller Jr. le puso por escrito a su hijo John (14 años) una paga de 1,50 $ a la semana: apuntar cada gasto (+/−10 centavos), al menos 20 % a ahorrar y 20 % a donar, y el padre igualaba lo ahorrado de más.",
-  "por_que_se_comparte": "Historia de una familia famosa con una regla que se puede aplicar hoy (padres, parejas, primer sueldo).",
-  "palabra_clave": "Paga semanal",
-  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130) + caso con nombre (E5)",
-  "marc": "curiosidad / ganancia",
+  "formato": "Rehecho por estructura (26-12-2026, docs/estructura.md)",
   "experimentos": [
-   "E5",
-   "E7"
+   "E14"
   ],
-  "idea_banco": "I03",
-  "ganchos": [
-   "¿Por qué los Rockefeller daban 1,50 $ de paga? (5,4,3 = 12)",
-   "Su abuelo era el más rico del mundo. Él cobraba 1,50 $. (5,4,3 = 12)",
-   "La regla de los Rockefeller para la paga cabe en una frase. (4,3,4 = 11)"
-  ],
-  "gancho": "¿Por qué un Rockefeller cobraba un dólar y medio?",
-  "bucle": "Escena 1 abre «¿por qué tan poco?»; la respuesta (la regla) llega en la 3 (~30 %) y el pago mayor (lo que valía era la regla + cómo aplicarlo hoy) en la 6-7.",
-  "arco": [
-   {
-    "escena": 1,
-    "nivel": 70,
-    "que": "1,50 $ y el abuelo más rico"
-   },
-   {
-    "escena": 2,
-    "nivel": 90,
-    "que": "la paga, por escrito"
-   },
-   {
-    "escena": 3,
-    "nivel": "pico",
-    "que": "+/−10 centavos"
-   },
-   {
-    "escena": 4,
-    "nivel": "pico",
-    "que": "20 + 20"
-   },
-   {
-    "escena": 5,
-    "nivel": "pico",
-    "que": "×2 lo ahorrado"
-   },
-   {
-    "escena": 6,
-    "nivel": "pico",
-    "que": "≈ 24 $ de hoy"
-   },
-   {
-    "escena": 7,
-    "nivel": "pico",
-    "que": "con tu sueldo"
-   },
-   {
-    "escena": 8,
-    "nivel": "cierre",
-    "que": "A o B"
-   }
-  ],
-  "donde_se_aplana": "Escena 7 (checklist): filas al ritmo de la voz y golpe en el 20 %.",
-  "re_ganchos": [
-   "~3 s «por escrito»",
-   "~9 s «diez céntimos más»",
-   "~15 s «se lo igualaba»",
-   "~19 s «veinticuatro dólares»"
-  ],
-  "recompensa": "La regla concreta (apuntar, 20 % ahorro, 20 % donar, premio por ahorrar) y cómo aplicarla hoy.",
-  "cta": "Comenta A o B (E7, decisión A/B; sin regalo: no hay uno que valga la pena para esta historia).",
-  "skills": "estilo v3-A (memorándum, libro de cuentas, barra 20/20/60, checklist), gsap (wheel, punch, slam, stamp, type, TL), iconos Lucide. Sin fotos de personas.",
-  "visual": "estilo v3-A: memorándum y libro de cuentas de 1920 (familia nueva)",
-  "claridad": "Una idea: la paga pequeña con reglas enseñaba a manejar el dinero.",
+  "visual": "objetos a pantalla completa + personaje en planos sueltos",
+  "idea": "La regla de la casa más rica del mundo cabe en tu hucha",
+  "gancho": "El nieto del hombre más rico del mundo cobraba un dólar y medio. A la semana.",
   "fuentes": [
-   "Smithsonian Magazine, «Who Wants to Be a Billionaire?»: memorándum del 1-5-1920 de John D. Rockefeller Jr. a su hijo John (14): 1,50 $/semana, +/−10 centavos según las cuentas (máx. 2 $), ≥20 % a donativos, ≥20 % ahorrado, el padre iguala el ahorro de más (consultado el 23-12-2026)",
-   "BLS, IPC-U de EE. UU.: media 1920 = 20,0; 2025 ≈ 322 → 1,50 $ ≈ 24 $ de hoy (cálculo propio)"
-  ],
-  "guion_analisis": [
-   {
-    "escena": 1,
-    "idea": "gancho directo",
-    "clave": "1,50 $",
-    "visual": "memorándum con 1,50 $ + abuelo más rico",
-    "texto_pantalla": "¿POR QUÉ LOS ROCKEFELLER DABAN 1,50 $ DE PAGA?",
-    "cambios": [
-     "0 s ventana",
-     "0,05 s icono",
-     "0,4 s subtítulo",
-     "0,8 s abuelo",
-     "1,4 s late cifra",
-     "1,9 s late abuelo"
-    ]
-   },
-   {
-    "escena": 2,
-    "idea": "contexto tenso",
-    "clave": "por escrito",
-    "visual": "filas familia + sello",
-    "texto_pantalla": "1920 / el más rico / 1,50 $ / LA PAGA POR ESCRITO",
-    "cambios": [
-     "0 s chip",
-     "0,3 s fila",
-     "2,6 s fila",
-     "3,2 s cifra",
-     "3,8 s sello"
-    ]
-   },
-   {
-    "escena": 3,
-    "idea": "la regla",
-    "clave": "+10 céntimos",
-    "visual": "libro de cuentas + filas",
-    "texto_pantalla": "LA REGLA / +0,10 $ / −0,10 $",
-    "cambios": [
-     "0 s chip",
-     "0,3 s texto",
-     "2,0 s fila",
-     "2,6 s pop",
-     "3,4 s fila",
-     "4,2 s chip"
-    ]
-   },
-   {
-    "escena": 4,
-    "idea": "reparto",
-    "clave": "20 + 20",
-    "visual": "barra 20/20/60 + filas",
-    "texto_pantalla": "20 + 20",
-    "cambios": [
-     "0,9 s barra",
-     "1,0 s punch",
-     "1,2 s fila",
-     "1,9 s barra",
-     "2,2 s fila",
-     "2,8 s fila"
-    ]
-   },
-   {
-    "escena": 5,
-    "idea": "premio",
-    "clave": "×2",
-    "visual": "cuenta de ahorro",
-    "texto_pantalla": "El premio / ×2",
-    "cambios": [
-     "0 s título",
-     "0,6 s fila",
-     "1,4 s fila",
-     "1,8 s pop",
-     "2,2 s slam",
-     "2,6 s chip"
-    ]
-   },
-   {
-    "escena": 6,
-    "idea": "hoy",
-    "clave": "24 $",
-    "visual": "rodillo 24 $ + sello",
-    "texto_pantalla": "≈ 24 $ / LO QUE VALÍA: LA REGLA",
-    "cambios": [
-     "0,2 s fila",
-     "0,8 s rodillo",
-     "1,4 s pie",
-     "2,4 s sello"
-    ]
-   },
-   {
-    "escena": 7,
-    "idea": "aplicarlo",
-    "clave": "20 %",
-    "visual": "checklist",
-    "texto_pantalla": "HOY, CON TU SUELDO / 20 %",
-    "cambios": [
-     "0 s chip",
-     "1,4 s fila",
-     "2,6 s fila",
-     "2,8 s punch",
-     "3,6 s fila"
-    ]
-   },
-   {
-    "escena": 8,
-    "idea": "CTA A/B",
-    "clave": "A o B",
-    "visual": "ventana A/B",
-    "texto_pantalla": "COMENTA «A» O «B»",
-    "cambios": [
-     "0 s ventana",
-     "0,7 s sello"
-    ]
-   }
+   "Smithsonian Magazine, «Who Wants to Be a Billionaire?»: memorándum del 1-5-1920 a John D. Rockefeller 3.º (14 años): 1,50 $/semana, ±10 centavos según las cuentas, ≥ 20 % a donar, ≥ 20 % a ahorrar, el padre iguala el ahorro de más",
+   "BLS, IPC-U 1920 = 20,0; 2025 ≈ 322 → 1,50 $ ≈ 24 $ (cálculo propio)"
   ]
  },
  "scenes": [
   {
-   "voz": "¿Por qué un Rockefeller cobraba un dólar y medio?",
-   "texto": "¿Por qué un Rockefeller cobraba un dólar y medio?",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:90px\"><div style=\"font:900 64px Inter;color:#0A0A0A;text-align:center;line-height:1.05;margin:30px 0 6px\">¿POR QUÉ LOS ROCKEFELLER<br>DABAN <span style=\"color:#B8860B\">1,50 $</span> DE PAGA?<div style=\"font:800 26px Inter;color:#6F6F6B;margin-top:8px\">HISTORIAS DE DINERO EN 30 S · N.º 2</div></div><div data-win=\"memorandum · 1 de mayo de 1920\" id=\"w1\"><div class=\"v3big\" id=\"n1\" style=\"font-size:200px;text-align:center;white-space:nowrap\">1,50 $</div><div id=\"t1\" style=\"font:700 34px Inter;color:#8A8A85;text-align:center;margin:4px 0 20px\">a la semana, con 14 años</div><div style=\"display:flex;gap:22px;justify-content:center;align-items:center\"><i id=\"ic1\" data-icon=\"lucide:scroll-text\" data-size=\"100\" class=\"g\"></i><div id=\"ab\" style=\"padding:14px 24px;border-radius:22px;background:#1E1E1C;text-align:center\"><div style=\"font:900 40px Inter;color:#F5F5F2;line-height:1.1\">su abuelo</div><div style=\"font:700 24px Inter;color:#8A8A85\">el hombre más rico del mundo</div></div></div></div></div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#ic1\",{x:-150,rotation:-25,duration:.5,ease:\"back.out(1.5)\"},0.05);tl.from(\"#t1\",{y:20,duration:.3},0.4);tl.from(\"#ab\",{scale:.7,duration:.3,ease:\"back.out(2)\"},0.8);tl.to(\"#n1\",{scale:1.07,yoyo:true,repeat:1,duration:.2},1.4);tl.to(\"#ab\",{scale:1.06,yoyo:true,repeat:1,duration:.2},1.9);tl.to(\"#ic1\",{rotation:-10,yoyo:true,repeat:1,duration:.25},2.4);}</script>",
-   "trans": "cut",
-   "sfx": [
+   "voz": "El nieto del hombre más rico del mundo cobraba un dólar y medio. A la semana.",
+   "texto": "El nieto del hombre más rico del mundo cobraba 1,50 dólares. A la semana.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.02,
-     "s": "boom",
-     "v": 0.7
+     "accion": "contrato_paga",
+     "por": "la paga, por escrito, en 1920",
+     "evento": "1,50",
+     "datos": {
+      "reglas": [
+       [
+        "Regla 1",
+        ""
+       ],
+       [
+        "Regla 2",
+        ""
+       ],
+       [
+        "Regla 3",
+        ""
+       ]
+      ],
+      "hechas": 0
+     }
     }
    ],
-   "dur": 3.3
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ROCKEFELLER, 1920",
+    "cifra": "1,50 $",
+    "en": -0.5,
+    "sub_en": -0.4,
+    "sub": "a la semana"
+   }
   },
   {
-   "voz": "Su abuelo era el más rico del mundo. Y su padre le puso la paga por escrito.",
-   "texto": "Su abuelo era el más rico del mundo. Y su padre le puso la paga por escrito.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:24px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">1920 · NUEVA YORK</div><div data-win=\"la familia\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\" data-in=\"0.3\" data-a=\"left\"><span><i data-icon=\"lucide:crown\" data-size=\"44\" class=\"g\"></i> El abuelo</span><b>el más rico del mundo</b></div><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\"><span><i data-icon=\"lucide:user\" data-size=\"44\" class=\"g\"></i> El hijo, 14 años</span><b data-in=\"1.8\" data-a=\"pop\">1,50 $ / semana</b></div></div><div class=\"v3c\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\" style=\"display:flex;align-items:center;gap:22px;padding:24px 34px\"><i data-icon=\"lucide:file-pen-line\" data-size=\"80\" class=\"g\"></i><div style=\"font:800 46px Inter;color:#F5F5F2\">LA PAGA,<br><span style=\"color:#F4C542\">POR ESCRITO</span></div></div><div class=\"v3chip w\" data-in=\"3.6\" data-a=\"up\">CON 14 AÑOS · 1,50 $ A LA SEMANA</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Memorándum de John D. Rockefeller Jr. a su hijo John (14 años), 1-5-1920. Smithsonian Magazine.</div>",
-   "trans": "cut",
-   "sfx": [
+   "voz": "Y su padre se lo puso por escrito, con tres reglas. La tercera es la buena.",
+   "texto": "Y su padre se lo puso por escrito, con tres reglas. La tercera es la buena.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "aire",
-     "v": 0.6
-    }
-   ]
-  },
-  {
-   "voz": "La regla: apuntar cada gasto. Si las cuentas cuadraban, diez céntimos más. Si no, diez menos.",
-   "texto": "La regla: apuntar cada gasto. Si las cuentas cuadraban, 10 céntimos más. Si no, 10 menos.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">LA REGLA</div><div data-win=\"libro_de_cuentas.txt\" data-in=\"0\" data-a=\"up\"><div class=\"v3mono\" data-in=\"0.3\" data-a=\"type\" style=\"font-size:34px;color:#CFCFCA\">«cada gasto, apuntado claramente»</div><div class=\"v3row\" data-in=\"2.0\" data-a=\"left\"><span><i data-icon=\"lucide:circle-check\" data-size=\"44\" class=\"g\"></i> Cuentas que cuadran</span><b data-in=\"2.6\" data-a=\"pop\" data-sfx=\"pop\">+0,10 $</b></div><div class=\"v3row\" data-in=\"3.4\" data-a=\"left\"><span><i data-icon=\"lucide:circle-x\" data-size=\"44\"></i> Cuentas que no</span><b>−0,10 $</b></div></div><div class=\"v3chip w\" data-in=\"4.2\" data-a=\"up\">HASTA UN MÁXIMO DE 2 $</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">El memorándum: sube 10 centavos por semana bien apuntada (máx. 2 $) y baja 10 si no.</div>",
-   "trans": "cut",
-   "sfx": [
+     "accion": "mirar_objeto",
+     "por": "enseña el papel con las reglas",
+     "evento": "escrito",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "MEMORÁNDUM",
+      "cifra": "3 reglas"
+     },
+     "entorno": "cafeteria"
+    },
     {
-     "t": 0.05,
-     "s": "swipe",
-     "v": 0.5
+     "accion": "cara",
+     "por": "ojo con la tercera",
+     "en": "La",
+     "expresion": "complice",
+     "entorno": "cafeteria"
     }
-   ]
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "MEMORÁNDUM",
+    "cifra": "3 REGLAS",
+    "sub_en": "La",
+    "sub": "la buena es la tercera"
+   }
   },
   {
-   "voz": "Y de cada dólar, al menos veinte céntimos a ahorrar y veinte a donar.",
-   "texto": "Y de cada dólar, al menos 20 céntimos a ahorrar y 20 a donar.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:26px\"><div data-win=\"de cada dólar\" data-in=\"0\" data-a=\"up\"><div style=\"display:flex;height:120px;border-radius:18px;overflow:hidden;white-space:nowrap;font:900 40px Inter\"><div id=\"b1\" style=\"flex:20;background:#F4C542;color:#0A0A0A;display:grid;place-items:center\">20 %</div><div id=\"b2\" style=\"flex:20;background:#F5F5F2;color:#0A0A0A;display:grid;place-items:center\">20 %</div><div id=\"b3\" style=\"flex:60;background:#2A2A27;color:#F5F5F2;display:grid;place-items:center\">60 %</div></div><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\"><span><i data-icon=\"lucide:piggy-bank\" data-size=\"44\" class=\"g\"></i> Ahorrar</span><b>20 %</b></div><div class=\"v3row\" data-in=\"2.2\" data-a=\"left\"><span><i data-icon=\"lucide:hand-heart\" data-size=\"44\" class=\"g\"></i> Donar</span><b>20 %</b></div><div class=\"v3row\" data-in=\"2.8\" data-a=\"left\" style=\"opacity:.6\"><span><i data-icon=\"lucide:shopping-bag\" data-size=\"44\"></i> Gastar</span><b>el resto</b></div></div><div class=\"v3big\" data-in=\"1.0\" data-a=\"punch\" style=\"font-size:150px\">20 + 20</div></div><script>{const tl=TL(3);tl.from(\"#b1\",{flex:0,duration:.35},0.9);tl.from(\"#b2\",{flex:0,duration:.35},1.9);}</script>",
-   "trans": "cut",
-   "sfx": [
+   "voz": "Uno: apuntar cada gasto. Si cuadraba, diez céntimos más. Si no, diez menos.",
+   "texto": "Uno: apuntar cada gasto. Si cuadraba, 10 céntimos más. Si no, 10 menos.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "caja",
-     "v": 0.5
+     "accion": "contrato_paga",
+     "por": "primera regla marcada",
+     "evento": "gasto",
+     "datos": {
+      "reglas": [
+       [
+        "Apuntar cada gasto",
+        "±10 ¢"
+       ],
+       [
+        "",
+        ""
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "hechas": 1
+     }
     }
-   ]
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SI LAS CUENTAS CUADRAN",
+    "a": [
+     "Sí",
+     "+10 ¢"
+    ],
+    "b": [
+     "No",
+     "−10 ¢"
+    ],
+    "en": "10",
+    "b_en": "menos"
+   }
   },
   {
-   "voz": "Y lo que ahorraba de más, su padre se lo igualaba.",
-   "texto": "Y lo que ahorraba de más, su padre se lo igualaba.",
-   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:28px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:100px\">El premio</div><div data-win=\"cuenta de ahorro\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\" data-in=\"0.6\" data-a=\"left\"><span>Ahorras de más</span><b>1 $</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Tu padre pone</span><b data-in=\"1.8\" data-a=\"pop\" data-sfx=\"pop\">+1 $</b></div><div class=\"v3big\" data-in=\"2.2\" data-a=\"slam\" style=\"font-size:150px;text-align:center;margin-top:10px\">×2</div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"stamp\">AHORRAR SALÍA A CUENTA</div></div>",
-   "trans": "cut",
-   "sfx": [
+   "voz": "Dos: de cada paga, el veinte por ciento a ahorrar. Y otro veinte a donar.",
+   "texto": "Dos: de cada paga, el 20 % a ahorrar. Y otro 20 a donar.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "swipe",
-     "v": 0.4
+     "accion": "contrato_paga",
+     "por": "segunda regla marcada",
+     "evento": "ahorrar",
+     "datos": {
+      "reglas": [
+       [
+        "Apuntar cada gasto",
+        "±10 ¢"
+       ],
+       [
+        "Ahorrar y donar",
+        "20 + 20 %"
+       ],
+       [
+        "",
+        ""
+       ]
+      ],
+      "hechas": 2
+     }
     }
-   ]
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DE CADA PAGA, AL MENOS",
+    "a": [
+     "Ahorrar",
+     "20 %"
+    ],
+    "b": [
+     "Donar",
+     "20 %"
+    ],
+    "en": "20",
+    "b_en": "donar"
+   }
   },
   {
-   "voz": "Hoy serían unos veinticuatro dólares. Lo que valía era la regla.",
-   "texto": "Hoy serían unos 24 dólares. Lo que valía era la regla.",
-   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:28px\"><div data-win=\"1,50 $ de 1920, hoy\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\"><span>1920</span><b>1,50 $</b></div><div class=\"v3big\" data-in=\"0.8\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"24\" data-pre=\"≈ \" data-suf=\" $\" style=\"font-size:190px;text-align:center\"></div><div style=\"font:700 30px Inter;color:#8A8A85;text-align:center\" data-in=\"1.4\" data-a=\"fade\">a la semana, en dólares de hoy</div></div><i data-icon=\"lucide:scale\" data-size=\"90\" class=\"g\" data-in=\"1.9\" data-a=\"pop\"></i><div class=\"v3c\" data-in=\"2.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"padding:22px 34px;font:900 58px Inter;color:#F4C542\">LO QUE VALÍA: LA REGLA</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">IPC de EE. UU. (BLS): 1920 = 20,0; 2025 ≈ 322. 1,50 × 322 / 20 ≈ 24 $ (cálculo propio).</div>",
-   "trans": "cut",
-   "sfx": []
-  },
-  {
-   "voz": "Pruébalo: apunta cada gasto y aparta el veinte por ciento antes de gastar.",
-   "texto": "Pruébalo: apunta cada gasto y aparta el 20 % antes de gastar.",
-   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" data-sfx=\"pop\">HOY, CON TU SUELDO</div><div data-win=\"checklist\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\" data-in=\"0.6\" data-a=\"left\"><span><i data-icon=\"lucide:notebook-pen\" data-size=\"44\" class=\"g\"></i> Apunta cada gasto</span><b>✓</b></div><div class=\"v3row\" data-in=\"1.8\" data-a=\"left\"><span><i data-icon=\"lucide:piggy-bank\" data-size=\"44\" class=\"g\"></i> Aparta el 20 %</span><b>✓</b></div><div class=\"v3row\" data-in=\"3.0\" data-a=\"left\"><span><i data-icon=\"lucide:calendar-check\" data-size=\"44\" class=\"g\"></i> Antes de gastar</span><b>✓</b></div></div><div class=\"v3big\" data-in=\"2.2\" data-a=\"punch\" style=\"font-size:140px\">20 %</div></div>",
-   "trans": "cut",
-   "sfx": [
+   "voz": "Y tres: si ahorraba más de la cuenta, su padre ponía lo mismo.",
+   "texto": "Y tres: si ahorraba más de la cuenta, su padre ponía lo mismo.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "scratch",
-     "v": 0.4
+     "accion": "moneda_doble",
+     "por": "él pone una y su padre pone otra",
+     "evento": "padre",
+     "datos": {
+      "a": "ÉL",
+      "b": "SU PADRE"
+     }
     }
-   ]
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "REGLA 3",
+    "cifra": "×2",
+    "en": "su",
+    "sub": "lo que ahorraba de más"
+   }
   },
   {
-   "voz": "¿Paga libre o con reglas? Comenta A o B.",
-   "texto": "¿Paga libre o con reglas? Comenta A o B.",
-   "html": "<div class=\"col center\" style=\"gap:26px;margin-top:-80px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:80px\">¿Y tú? A o B</div><div data-win=\"la paga\" data-in=\"0\" data-a=\"up\"><div class=\"v3row\"><span>A · Paga libre</span><b>A</b></div><div class=\"v3row\"><span>B · Paga con reglas</span><b>B</b></div></div><div class=\"v3chip\" data-in=\"0.7\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">COMENTA «A» O «B»</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div>",
-   "trans": "cut",
-   "sfx": [
+   "voz": "O sea, que guardar un céntimo valía dos. Gastarlo, solo uno.",
+   "texto": "O sea, que guardar un céntimo valía dos. Gastarlo, solo uno.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.2,
-     "s": "success",
-     "v": 0.5
+     "accion": "balanza",
+     "por": "guardar o gastar",
+     "evento": "Gastarlo",
+     "a": [
+      "Guardar",
+      "2 ¢"
+     ],
+     "b": [
+      "Gastar",
+      "1 ¢"
+     ]
     }
-   ]
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL TRUCO",
+    "cifra": "GUARDAR PAGA MÁS"
+   }
+  },
+  {
+   "voz": "En dinero de hoy, la paga era de veinticuatro dólares. Lo que valía era la regla.",
+   "texto": "En dinero de hoy, la paga era de 24 dólares. Lo que valía era la regla.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contrato_paga",
+     "por": "lo valioso eran las tres reglas",
+     "evento": "regla",
+     "datos": {
+      "reglas": [
+       [
+        "Apuntar cada gasto",
+        "±10 ¢"
+       ],
+       [
+        "Ahorrar y donar",
+        "20 + 20 %"
+       ],
+       [
+        "Su padre iguala",
+        "×2"
+       ]
+      ],
+      "hechas": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "1,50 $ DE 1920, HOY",
+    "cifra": "24 $",
+    "en": "24",
+    "sub": "con la inflación de EE. UU."
+   }
+  },
+  {
+   "voz": "¿Tú la pondrías en casa? A, sí. B, paga libre. Comenta A o B.",
+   "texto": "¿Tú la pondrías en casa? A, sí. B, paga libre. Comenta A o B.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "moneda_doble",
+     "por": "la hucha con doble moneda, en tu casa",
+     "evento": "sí",
+     "datos": {
+      "a": "TU HIJO",
+      "b": "TÚ"
+     }
+    },
+    {
+     "accion": "senalar_abajo",
+     "por": "contesta abajo",
+     "en": "Comenta"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿EN TU CASA?",
+    "a": [
+     "A",
+     "Sí, con reglas"
+    ],
+    "b": [
+     "B",
+     "Paga libre"
+    ],
+    "en": "A",
+    "b_en": "B"
+   }
   }
  ]
 }

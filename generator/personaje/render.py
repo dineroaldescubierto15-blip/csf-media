@@ -294,6 +294,23 @@ def sonido(pl, voz, spec, out):
         elif n == "apagado": pon("click" if (ROOT / "generator/sfx/click.wav").exists() else "tick", ev, .3, .7)
         elif n == "columnas":
             for i in range(12): pon("coin", ev - 1.4 + i * .125, .16, r.uniform(.9, 1.35), .35)
+        elif n == "usb":
+            k = (p.get("datos") or {}).get("usados", 8); [pon("tick", a + max(.5, ev - a) * (i + .5) / k, .26, .8) for i in range(k)]
+        elif n == "papel_vuela": pon("paper", ev, .4); pon("swoosh", ev + .1, .16)
+        elif n == "btc_quietos": pon("aire", a, .14) if (ROOT / "generator/sfx/aire.wav").exists() else None
+        elif n == "correo": [pon("type" if False else "tick", a + i * .09, .1, r.uniform(.9, 1.2), .1) for i in range(int(max(.6, ev - a) / .09))]
+        elif n == "registro": pon("coin", ev, .3); pon("swoosh", ev + .05, .16)
+        elif n == "contrato_paga": pon("click", ev, .3)
+        elif n == "moneda_doble": pon("coin", a + .42, .36); pon("coin", ev + .38, .4, 1.2)
+        elif n == "carrera": pon("ding", ev, .16)
+        elif n == "torres": [pon("coin", a + max(.6, ev - a) * i / 8, .14, r.uniform(.9, 1.3), .3) for i in range(8)]
+        elif n == "reloj_deuda": [pon("tick", a + max(.6, ev - a) * i / 10, .22, 1, .1) for i in range(10)]
+        elif n == "carta": pon("paper", a, .2); pon("click", ev + .4, .4, .7)
+        elif n == "saldo": pon("swipe", ev - .4, .24)
+        elif n == "cuenta_atras": [pon("tick", a + max(.6, ev - a) * i / 2, .5, .7) for i in range(3)]
+        elif n == "donativo": pon("swoosh", ev, .18); pon("coin", ev + .4, .3)
+        elif n == "coche_menos": pon("swoosh", ev, .26, .8)
+        elif n == "folleto": pon("paper", a, .2); pon("ding", ev, .14)
         elif n in ("datafono", "compra"): pon("ding", ev, .3, 1.5, .3); pon("coin", ev + .24, .24, 1.1, .4)
         elif n == "semaforo": pon("click", ev, .34); pon("coin", ev + .1, .26) if (p.get("datos") or {}).get("euros") and (p.get("datos") or {}).get("luz") != "verde" else None
         elif n == "dia_rojos":

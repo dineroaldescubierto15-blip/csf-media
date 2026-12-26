@@ -1,265 +1,259 @@
 {
  "slug": "csf-108_reel-bitcoin-satoshi-un-millon",
- "music_seed": 108,
- "estilo": "v3a",
- "pasos": [
-  "El monedero",
-  "El dueño",
-  "El misterio"
- ],
- "fondo": "none",
- "subtitulos": "karaoke",
- "ritmo": true,
- "grano": true,
+ "voice": "csf",
+ "music_seed": 308,
+ "portada": {
+  "kicker": "HISTORIAS DE DINERO",
+  "titulo": "El dueño que desapareció",
+  "cifra": "49.000 M€",
+  "icono": "user-x",
+  "pose": "sorpresa",
+  "tema": "negro"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "entorno": "cafeteria",
+  "analisis": {
+   "idea": "Los ~1,09 millones de bitcoins atribuidos a Satoshi Nakamoto siguen sin moverse; por qué nadie los toca y por qué se sabría al momento.",
+   "entornos": "Objetos: la montaña quieta, el correo de 2011 y el registro público con todos los ojos; él, en la cafetería, como quien cuenta un misterio.",
+   "nuevo": "Planos btc_quietos (montaña con polvo y años que corren), correo y registro (ojos que miran la moneda)."
+  }
+ },
  "plan": {
-  "formato": "Historia/curiosidad de bitcoin (docs/bitcoin.md, tema 6)",
-  "idea": "Satoshi Nakamoto tiene más de un millón de bitcoins quietos desde 2010 (más de 40.000 M€ hoy) y nadie sabe quién es.",
-  "por_que_se_comparte": "Misterio real con cifra enorme y pregunta abierta para opinar (A/B): se comenta y se envía a quien sigue bitcoin.",
-  "palabra_clave": "Bitcoin",
-  "ganchos": [
-   "Más de un millón de bitcoins. Sin tocar desde dos mil diez. (5,4,5,4)",
-   "El creador de bitcoin tiene un millón de bitcoins. Y nadie sabe quién es. (4,4,4,4)",
-   "Cuarenta mil millones de euros quietos en un monedero. (4,3,4,3)"
-  ],
-  "gancho": "¿Por qué nadie toca un millón de bitcoins desde dos mil diez?",
-  "bucle": "El principio deja abierto de quién son y por qué no se mueven; el final pregunta quién es Satoshi (A/B) y vuelve al monedero quieto.",
-  "arco": [
-   {
-    "escena": 1,
-    "nivel": 70,
-    "que": "Monedero de 1 M de BTC quieto"
-   },
-   {
-    "escena": 2,
-    "nivel": 90,
-    "que": "Es de Satoshi y nadie sabe quién es"
-   },
-   {
-    "escena": 3,
-    "nivel": "pico",
-    "que": "40.000 millones"
-   },
-   {
-    "escena": 4,
-    "nivel": "pico",
-    "que": "Último correo"
-   },
-   {
-    "escena": 5,
-    "nivel": "pico",
-    "que": "Patrón Patoshi"
-   },
-   {
-    "escena": 6,
-    "nivel": "pico",
-    "que": "Todo el mundo lo vería"
-   },
-   {
-    "escena": 7,
-    "nivel": "cierre",
-    "que": "A o B"
-   }
-  ],
-  "donde_se_aplana": "Escena 4 (fechas): se compensa con filas al ritmo de la voz y la burbuja con la frase.",
-  "re_ganchos": [
-   "~5 s: 'nadie sabe quién es'",
-   "~10 s: 'cuarenta mil millones'",
-   "~17 s: 'me he pasado a otras cosas'",
-   "~22 s: '¿Cómo se sabe?'"
-  ],
-  "recompensa": "Una historia completa en 30 s: cuánto, de quién, cómo se sabe y qué pasaría.",
-  "cta": "Decisión A/B en comentarios (E7). Sin regalo: en bitcoin no hay uno que valga la pena hoy (docs/regalos.md, regla 0).",
-  "skills": "estilo v3-A (monedero, calculadora, línea de tiempo, chat, rejilla de bloques), gsap (wheel, slam, stamp, type, TL), Simple Icons (si:bitcoin), Lucide.",
-  "visual": "estilo v3-A: monedero + rejilla de bloques (familia nueva)",
-  "claridad": "Una idea: el monedero quieto de un creador anónimo. Sin recomendar comprar ni predecir.",
-  "fuentes": [
-   "Bitcoin.com News (16-06-2026): 1,09-1,1 M BTC, patrón Patoshi de Sergio Lerner, último correo de abril de 2011",
-   "KuCoin Daily Market Report 17-12-2026: BTC 44.038,40 $ a las 00:00 UTC; cryptoticker 16-12-2026: 41.159 € = 44.204 $ (cambio ~0,931) → ~41.000 €",
-   "Cálculo propio: 1,09 M × 41.000 € = 44.690 M€ (> 40.000 M€)"
-  ],
+  "formato": "Rehecho por estructura (26-12-2026, docs/estructura.md)",
   "experimentos": [
-   "E6",
-   "E7"
+   "E14"
   ],
-  "nota_experimentos": "E7 (cierre con decisión A/B). Grupo de control de E1, E4 y E5. Sin regalo.",
-  "guion_analisis": [
-   {
-    "escena": 1,
-    "idea": "El resultado primero: un monedero con más de un millón de BTC quieto desde 2010",
-    "clave": "+1.000.000 BTC",
-    "visual": "monedero con logo bitcoin, filas último movimiento 2010 / dueño ¿? y sello SIN TOCAR",
-    "texto_pantalla": "+1.000.000 bitcoins / Último movimiento 2010 / Dueño ¿? / SIN TOCAR EN 16 AÑOS",
-    "cambios": [
-     "0 s ventana y logo giran",
-     "0,4 s fila 1",
-     "0,8 s fila 2",
-     "1,4 s sello"
-    ]
-   },
-   {
-    "escena": 2,
-    "idea": "De quién son: Satoshi, y nadie sabe quién es (respuesta a ~5 s)",
-    "clave": "Satoshi Nakamoto",
-    "visual": "tarjeta con silueta + ¿? gigante con golpe",
-    "texto_pantalla": "Satoshi Nakamoto / creador de bitcoin / ¿? / nadie sabe quién es",
-    "cambios": [
-     "0 s tarjeta",
-     "2,6 s ¿? slam",
-     "3,1 s texto"
-    ]
-   },
-   {
-    "escena": 3,
-    "idea": "Cuánto valen hoy",
-    "clave": "más de 40.000 millones",
-    "visual": "calculadora que escribe la multiplicación + rodillo",
-    "texto_pantalla": "LO QUE VALEN HOY / 1.090.000 × 41.000 € ≈ 44.690 M€",
-    "cambios": [
-     "0 s chip",
-     "0,2 s escribe",
-     "1,3 s rodillo",
-     "2,2 s texto"
-    ]
-   },
-   {
-    "escena": 4,
-    "idea": "La historia en 3 fechas y la frase del adiós",
-    "clave": "«Me he pasado a otras cosas»",
-    "visual": "línea de tiempo con 3 filas + burbuja de chat",
-    "texto_pantalla": "31-10-2008 / 03-01-2009 / Abril de 2011 / «Me he pasado a otras cosas»",
-    "cambios": [
-     "0,2 s fila",
-     "1,0 s fila",
-     "2,6 s fila",
-     "3,4 s burbuja",
-     "4,6 s y desaparece"
-    ]
-   },
-   {
-    "escena": 5,
-    "idea": "Cómo se sabe: el patrón Patoshi",
-    "clave": "patrón Patoshi",
-    "visual": "rejilla de bloques con los de Satoshi en dorado",
-    "texto_pantalla": "¿Cómo se sabe? / EL PATRÓN «PATOSHI»",
-    "cambios": [
-     "0 s pregunta",
-     "0,9 s bloques en cascada",
-     "3,4 s sello"
-    ]
-   },
-   {
-    "escena": 6,
-    "idea": "Giro: si se mueven, todo el mundo lo vería",
-    "clave": "registro público",
-    "visual": "ojo + ventana con alerta y barra",
-    "texto_pantalla": "Monedero de Satoshi: movimiento detectado / TODO EL MUNDO LO VERÍA",
-    "cambios": [
-     "0 s ojo",
-     "0,5 s ventana",
-     "0,8 s barra",
-     "2,6 s sello"
-    ]
-   },
-   {
-    "escena": 7,
-    "idea": "Decisión A/B (E7)",
-    "clave": "A o B",
-    "visual": "dos tarjetas A y B + chip",
-    "texto_pantalla": "¿Quién es Satoshi? / A · Una persona / B · Un grupo / COMENTA A O B",
-    "cambios": [
-     "0 s A",
-     "0,5 s B",
-     "1,4 s chip"
-    ]
-   }
-  ],
-  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
-  "marc": "pérdida con dato"
+  "visual": "objetos a pantalla completa + personaje en planos sueltos",
+  "idea": "Un tesoro a la vista de todos que nadie toca",
+  "gancho": "Hay más de un millón de bitcoins que nadie ha tocado. En dieciséis años.",
+  "fuentes": [
+   "Bitcoin.com News (16-06-2026): 1,09-1,1 M BTC atribuidos por el patrón Patoshi (Sergio Lerner); correo de abril de 2011",
+   "CoinMarketCap (26-12-2026): 45.599,64 €/BTC → 1,09 M × 45.600 = 49.700 M€"
+  ]
  },
  "scenes": [
   {
-   "voz": "¿Por qué nadie toca un millón de bitcoins desde dos mil diez?",
-   "texto": "¿Por qué nadie toca un millón de bitcoins desde 2010?",
-   "sfx": [
+   "voz": "Hay más de un millón de bitcoins que nadie ha tocado. En dieciséis años.",
+   "texto": "Hay más de 1 millón de bitcoins que nadie ha tocado. En 16 años.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.02,
-     "s": "boom",
-     "v": 0.7
+     "accion": "btc_quietos",
+     "por": "la montaña quieta mientras pasan los años",
+     "evento": "años",
+     "datos": {
+      "de": 2010,
+      "a": 2026
+     }
     }
    ],
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:26px;margin-top:80px\"><div class=\"hookq\" style=\"font:900 60px Inter;color:#0A0A0A;text-align:center;line-height:1.04;margin:30px 0 6px\">¿POR QUÉ NADIE TOCA<br><span style=\"color:#B8860B\">1 MILLÓN DE BITCOINS?</span></div><div data-win=\"monedero_desconocido\" id=\"w1\"><div style=\"display:flex;align-items:center;gap:22px;justify-content:center\"><i data-icon=\"si:bitcoin\" data-size=\"120\" class=\"g\" id=\"lg\"></i><div class=\"v3big\" style=\"font-size:150px;white-space:nowrap\">+1.000.000</div></div><div style=\"font:800 46px Inter;color:#F5F5F2;text-align:center;margin:6px 0 20px\">bitcoins en un monedero</div><div class=\"v3row\" id=\"r1\"><span>Último movimiento</span><b>2010</b></div><div class=\"v3row\" id=\"r2\"><span>Dueño</span><b>¿?</b></div></div><div class=\"v3chip\" style=\"font-size:26px\">SIN TOCAR EN 16 AÑOS</div></div><div class=\"src\">Estimación de Sergio Lerner («patrón Patoshi»): 1,09-1,1 millones de BTC; Bitcoin.com News, 16-06-2026.</div><script>{const tl=TL(0);tl.from(\"#w1\",{scale:.9,duration:.45,ease:\"power2.out\"},0);tl.from(\"#lg\",{rotation:-90,scale:.6,duration:.5,ease:\"back.out(2)\"},0);tl.from(\"#r1\",{x:-20,duration:.3},0.4);tl.from(\"#r2\",{x:-20,duration:.3},0.8);tl.from(\"#st1\",{scale:1.15,duration:.3,ease:\"power3.in\"},1.4);}</script>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "MISTERIO REAL",
+    "cifra": "1.090.000 BTC",
+    "en": -0.5,
+    "sub_en": -0.4,
+    "sub": "sin tocar desde 2010"
+   }
   },
   {
-   "voz": "Son de Satoshi Nakamoto, el creador de bitcoin. Y nadie sabe quién es.",
-   "texto": "Son de Satoshi Nakamoto, el creador de bitcoin. Y nadie sabe quién es.",
-   "sfx": [
+   "voz": "Hoy valen más de cuarenta mil millones. Y se sabe de quién son.",
+   "texto": "Hoy valen más de 40.000 millones. Y se sabe de quién son.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "swipe",
-     "v": 0.5
+     "accion": "btc_quietos",
+     "por": "lo que valen hoy",
+     "evento": "millones",
+     "datos": {
+      "de": 2026,
+      "a": 2026,
+      "cifra": "49.000 M€"
+     }
     }
    ],
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:30px\"><div class=\"v3c\" data-in=\"0\" data-a=\"pop\" style=\"display:flex;align-items:center;gap:30px;padding:36px 44px\"><i data-icon=\"lucide:user-round\" data-size=\"130\" style=\"color:#5A5A55\"></i><div><div style=\"font:900 58px Inter;color:#F5F5F2;max-width:520px\">Satoshi Nakamoto</div></div></div><div class=\"v3chip\" data-in=\"1.4\" data-a=\"stamp\" data-sfx=\"pop\">CREADOR DE BITCOIN</div><div class=\"v3big\" data-in=\"2.6\" data-a=\"slam\" data-sfx=\"boom\" style=\"font-size:240px;line-height:1\">¿?</div><div class=\"dark\" data-in=\"3.1\" data-a=\"up\">nadie sabe quién es</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Seudónimo del autor del documento de bitcoin (2008).</div>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "VALOR HOY (26-12-2026)",
+    "cifra": "+40.000 M€",
+    "sub": "a 45.600 € cada uno"
+   }
   },
   {
-   "voz": "Hoy valen más de cuarenta mil millones de euros.",
-   "texto": "Hoy valen más de 40.000 millones de euros.",
-   "sfx": [
+   "voz": "De Satoshi Nakamoto, el creador de bitcoin. Pero nadie sabe quién es.",
+   "texto": "De Satoshi Nakamoto, el creador de bitcoin. Pero nadie sabe quién es.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "caja",
-     "v": 0.5
+     "accion": "pensar",
+     "por": "¿quién es?",
+     "evento": "nadie"
     }
    ],
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:28px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"left\">LO QUE VALEN HOY</div><div data-win=\"calculadora\"><div class=\"v3mono\" style=\"font-size:46px;color:#CFCFCA\" data-in=\"0.2\" data-a=\"type\" data-sfx=\"type\">1.090.000 × 41.000 € ≈</div><div class=\"v3big\" style=\"font-size:140px;text-align:center;white-space:nowrap\" data-in=\"1.3\" data-d=\"0.6\" data-a=\"wheel\" data-to=\"44690\" data-suf=\" M€\"></div></div><div class=\"dark\" data-in=\"2.2\" data-a=\"up\">más de 40.000 millones</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">BTC a ~41.000 € (44.038 $ en KuCoin, 17-12-2026, 00:00 UTC). Cambia cada minuto. Cálculo propio.</div>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ATRIBUIDOS A",
+    "cifra": "SATOSHI NAKAMOTO",
+    "sub": "nadie sabe quién es"
+   }
   },
   {
-   "voz": "En dos mil ocho publicó cómo funciona bitcoin. En dos mil once, su último correo: me he pasado a otras cosas.",
-   "texto": "En 2008 publicó cómo funciona bitcoin. En 2011, su último correo: «Me he pasado a otras cosas».",
-   "sfx": [
+   "voz": "Uno de sus últimos correos es de dos mil once. Decía: me he pasado a otras cosas.",
+   "texto": "Uno de sus últimos correos es de 2011. Decía: me he pasado a otras cosas.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "swipe",
-     "v": 0.4
+     "accion": "correo",
+     "por": "el correo se escribe solo",
+     "evento": "cosas",
+     "datos": {
+      "fecha": "abril de 2011",
+      "de": "Satoshi Nakamoto",
+      "lineas": [
+       "«I've moved on to",
+       "other things.»"
+      ]
+     }
     }
    ],
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:16px;margin-top:30px\"><div data-win=\"historia\"><div class=\"v3row\" data-in=\"0.2\" data-a=\"left\"><span>31-10-2008</span><b>Publica cómo funciona</b></div><div class=\"v3row\" data-in=\"1.0\" data-a=\"left\"><span>2009-2010</span><b>Mina los primeros bloques</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\"><span>Abril de 2011</span><b>Último correo</b></div></div><div class=\"bub\" data-in=\"3.4\" data-a=\"pop\" data-sfx=\"pop\" style=\"font-size:44px;max-width:860px\">«Me he pasado a otras cosas»</div><div style=\"display:flex;align-items:center;gap:18px\" data-in=\"4.4\" data-a=\"up\"><i data-icon=\"lucide:mail-x\" data-size=\"80\" style=\"color:#0A0A0A\"></i><div class=\"dark\">y desaparece</div></div><div class=\"v3chip\" data-in=\"5.3\" data-a=\"stamp\">NO HA VUELTO A ESCRIBIR</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Documento de bitcoin (31-10-2008); correo de abril de 2011 («I've moved on to other things»).</div>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ABRIL DE 2011",
+    "cifra": "«A otras cosas»",
+    "en": "pasado",
+    "sub": "uno de sus últimos correos"
+   }
   },
   {
-   "voz": "¿Cómo se sabe que son suyos? Por una huella en los primeros bloques: el patrón Patoshi.",
-   "texto": "¿Cómo se sabe que son suyos? Por una huella en los primeros bloques: el patrón Patoshi.",
-   "sfx": [
+   "voz": "Y desapareció. Sin gastar ni uno.",
+   "texto": "Y desapareció. Sin gastar ni uno.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.05,
-     "s": "scratch",
-     "v": 0.4
+     "accion": "btc_quietos",
+     "por": "siguen ahí, con más polvo",
+     "evento": "uno",
+     "datos": {
+      "de": 2011,
+      "a": 2026
+     }
     }
    ],
-   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:84px\">¿Cómo se sabe?</div><div data-win=\"bloques_2009\" data-in=\"0.8\" data-a=\"up\"><div id=\"gr\" style=\"display:grid;grid-template-columns:repeat(10,1fr);gap:8px\"><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#1E1E1C\"></i><i style=\"display:block;height:52px;border-radius:10px;background:#F4C542\"></i></div></div><div class=\"v3chip w\" data-in=\"2.0\" data-a=\"left\">BLOQUES MINADOS EN 2009-2010</div><div class=\"v3chip\" data-in=\"3.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:48px\">PATRÓN PATOSHI</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Sergio Lerner (2013, revisado en 2020): un patrón en los bloques minados en 2009-2010.</div><script>{const tl=TL(4);tl.from(\"#gr i\",{scale:0,duration:.25,stagger:.03,ease:\"back.out(2)\"},0.9);}</script>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "GASTADO, QUE SE SEPA",
+    "cifra": "0 BTC"
+   }
   },
   {
-   "voz": "Si algún día se movieran, lo vería todo el mundo: el registro es público.",
-   "texto": "Si algún día se movieran, lo vería todo el mundo: el registro es público.",
-   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:26px\"><i data-icon=\"lucide:eye\" data-size=\"150\" style=\"color:#0A0A0A\" data-in=\"0\" data-a=\"pop\"></i><div class=\"dark\" data-in=\"1.3\" data-a=\"up\">registro público</div><div data-win=\"registro_publico\"><div class=\"v3row\"><span>Monedero de Satoshi</span><b style=\"color:#F4C542\">movimiento detectado</b></div><div class=\"v3bar\"><i id=\"b6\" style=\"width:100%\"></i></div></div><div class=\"v3chip\" data-in=\"2.6\" data-a=\"stamp\" data-sfx=\"pop\">TODO EL MUNDO LO VERÍA</div><div class=\"v3chip w\" data-in=\"3.6\" data-a=\"left\">CUALQUIERA PUEDE MIRARLO</div></div><div class=\"src\" data-in=\"0.3\" data-a=\"fade\">Cualquier transacción de bitcoin queda en la cadena de bloques, visible para todos.</div><script>{const tl=TL(5);tl.from(\"#b6\",{width:\"0%\",duration:1.2,ease:\"power2.out\"},0.8);}</script>",
-   "trans": "cut"
-  },
-  {
-   "voz": "¿Una persona o un grupo? Comenta A o B.",
-   "texto": "¿Una persona o un grupo? Comenta A o B.",
-   "sfx": [
+   "voz": "¿Por qué? Hay tres teorías. Uno: murió. Dos: perdió la clave. Tres: no quiere que lo encuentren.",
+   "texto": "¿Por qué? Hay tres teorías. Uno: murió. Dos: perdió la clave. Tres: no quiere que lo encuentren.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "t": 0.1,
-     "s": "success",
-     "v": 0.5
+     "accion": "encogerse",
+     "por": "nadie lo sabe: son teorías",
+     "evento": "Por"
+    },
+    {
+     "accion": "papel_vuela",
+     "por": "dos: perdió la clave",
+     "en": "Dos",
+     "evento": "clave",
+     "datos": {
+      "txt": "LA CLAVE"
+     }
+    },
+    {
+     "accion": "mirar_movil",
+     "por": "tres: alguien que no quiere que lo encuentren",
+     "en": "Tres#2",
+     "evento": "encuentren",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "¿?"
+     }
     }
    ],
-   "html": "<div class=\"col center\" style=\"gap:26px\"><div class=\"dark\" data-in=\"0\" data-a=\"up\" style=\"font-size:80px\">¿Quién es Satoshi?</div><div class=\"v3c\" data-in=\"0\" data-a=\"left\" style=\"font:800 56px Inter;color:#F5F5F2;padding:30px 44px\"><span style=\"color:#F4C542\">A</span> · Una persona</div><div class=\"v3c\" data-in=\"0.5\" data-a=\"left\" style=\"font:800 56px Inter;color:#F5F5F2;padding:30px 44px\"><span style=\"color:#F4C542\">B</span> · Un grupo</div><div class=\"v3chip\" data-in=\"1.4\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">COMENTA A O B</div></div><div class=\"src\" data-in=\"0.2\" data-a=\"fade\">Contenido informativo, no es asesoramiento financiero. Bitcoin es muy volátil.</div>",
-   "trans": "cut"
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "TEORÍAS, SIN PRUEBAS",
+    "lineas": [
+     [
+      "1 · Murió",
+      "",
+      "murió"
+     ],
+     [
+      "2 · Perdió la clave",
+      "",
+      "clave"
+     ],
+     [
+      "3 · No quiere que lo encuentren",
+      "",
+      "encuentren"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Porque el registro de bitcoin es público. Si mueve uno solo, se entera el mundo entero.",
+   "texto": "Porque el registro de bitcoin es público. Si mueve uno solo, se entera el mundo entero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "registro",
+     "por": "mueve una moneda y todos los ojos la miran",
+     "evento": "solo"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI MUEVE 1",
+    "cifra": "LO VEN TODOS",
+    "en": "solo",
+    "sub": "el registro es público"
+   }
+  },
+  {
+   "voz": "¿Tú cuál crees? Comenta uno, dos o tres.",
+   "texto": "¿Tú cuál crees? Comenta 1, 2 o 3.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "btc_quietos",
+     "por": "vuelve la montaña del principio",
+     "evento": "3",
+     "datos": {
+      "de": 2010,
+      "a": 2026
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "¿CUÁL CREES?",
+    "lineas": [
+     [
+      "1 · Murió",
+      "",
+      0
+     ],
+     [
+      "2 · Perdió la clave",
+      "",
+      0.2
+     ],
+     [
+      "3 · Se esconde",
+      "",
+      0.4
+     ]
+    ]
+   }
   }
  ]
 }

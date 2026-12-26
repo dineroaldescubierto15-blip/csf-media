@@ -1,128 +1,304 @@
 {
  "slug": "csf-24_reel-fondos-indexados-parte-2-myinvestor",
- "music_seed": 24,
- "estilo": "v3a",
- "pasos": [
-  "El caro",
-  "El barato",
-  "El riesgo"
- ],
- "fondo": "none",
- "subtitulos": "karaoke",
- "ritmo": true,
- "grano": true,
  "voice": "csf",
+ "music_seed": 224,
+ "portada": {
+  "kicker": "HISTORIAS DE DINERO",
+  "titulo": "Un coche de menos",
+  "cifra": "22.000 €",
+  "icono": "car",
+  "pose": "sorpresa",
+  "tema": "negro"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "entorno": "piso_vacio",
+  "analisis": {
+   "idea": "Mismos 10.000 €, misma bolsa y 30 años: con 0,05 % de comisión, 56.600 €; con 1,80 %, 34.400 € (ejemplo al 6 % anual, no garantizado).",
+   "entornos": "Objetos: dos coches, el folleto con la lupa y las torres; él, en restaurante y banco.",
+   "nuevo": "Planos coche_menos (uno desaparece) y folleto (la lupa llega a la comisión)."
+  }
+ },
  "plan": {
-  "formato": "Fondos indexados 2/2 (Publicidad)",
-  "idea": "Comisión de 10.000 €: 1,8 % = 180 €/año vs 0,05 % = 5 €/año (36 veces).",
-  "gancho": "¿Por qué tu fondo te cobra tanto? Cinco euros contra ciento ochenta.",
-  "ganchos": [
-   "¿Por qué tu fondo te cobra 36 veces más? (5,4,5 = 14)"
+  "formato": "Rehecho por estructura (26-12-2026, docs/estructura.md)",
+  "experimentos": [
+   "E14"
   ],
-  "ganxo_tipus": "directo (22-12-2026, Pol; modelo csf-130)",
-  "marc": "pérdida con dato + arreglo",
-  "bucle": "La escena 1 pregunta el porqué y se paga con el dato en las escenas 2-4.",
-  "arco": [
-   {
-    "escena": 1,
-    "nivel": 70,
-    "que": "36"
-   },
-   {
-    "escena": 2,
-    "nivel": 90,
-    "que": "180"
-   },
-   {
-    "escena": 3,
-    "nivel": "pico",
-    "que": "5 €"
-   },
-   {
-    "escena": 4,
-    "nivel": "pico",
-    "que": "MyInvestor"
-   },
-   {
-    "escena": 5,
-    "nivel": "pico",
-    "que": "dólares"
-   },
-   {
-    "escena": 6,
-    "nivel": "pico",
-    "que": "Comenta"
-   }
-  ],
-  "donde_se_aplana": "La escena del truco: filas al ritmo de la voz.",
-  "guion_analisis": [
-   {
-    "escena": 1,
-    "clave": "36"
-   },
-   {
-    "escena": 2,
-    "clave": "180"
-   },
-   {
-    "escena": 3,
-    "clave": "5 €"
-   },
-   {
-    "escena": 4,
-    "clave": "MyInvestor"
-   },
-   {
-    "escena": 5,
-    "clave": "dólares"
-   },
-   {
-    "escena": 6,
-    "clave": "Comenta"
-   }
-  ],
-  "experimentos": [],
-  "visual": "interfaz v3-A",
-  "skills": [
-   "animated-infographic"
+  "visual": "objetos a pantalla completa + personaje en planos sueltos",
+  "idea": "Una línea que no leyó le cuesta un coche",
+  "gancho": "Elena y Raúl invierten lo mismo, en lo mismo. Y él acaba con un coche de menos.",
+  "fuentes": [
+   "Cálculo propio: 10.000 × (1 + 6 % − comisión)^30: con 0,05 %, 56.628 €; con 1,80 %, 34.358 €. Sin impuestos. Ejemplo, no previsión",
+   "Comisiones de 0,05 % en indexados del S&P 500 disponibles en España: Rankia y MyInvestor (consultado el 26-12-2026)"
   ]
  },
  "scenes": [
   {
-   "voz": "¿Por qué tu fondo te cobra tanto? Cinco euros contra ciento ochenta.",
-   "texto": "¿Por qué tu fondo te cobra tanto? 5 euros contra 180.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:22px;margin-top:70px\"><div class=\"v3chip\" style=\"font-size:30px\">PUBLICIDAD · FONDOS INDEXADOS 2/2</div><div style=\"font:900 72px Inter;color:#0A0A0A;text-align:center;line-height:1.03\">¿POR QUÉ TU FONDO<br><span style=\"color:#B8860B\">TE COBRA 36 VECES MÁS?</span></div><div class=\"v3c\" id=\"hk\" style=\"text-align:center;padding:28px 50px\"><div class=\"v3big\" style=\"font-size:130px\">5 € vs 180 €</div><div style=\"font:800 36px Inter;color:#F5F5F2\">al año por 10.000 €</div></div></div><script>{const tl=TL(0);tl.fromTo('#hk',{scale:.96,rotation:-1.5},{scale:1.03,rotation:1.5,duration:.4,yoyo:true,repeat:7,ease:'sine.inOut'},0);}</script>",
-   "trans": "cut"
+   "voz": "Elena y Raúl invierten lo mismo, en lo mismo. Y él acaba con un coche de menos.",
+   "texto": "Elena y Raúl invierten lo mismo, en lo mismo. Y él acaba con un coche de menos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "coche_menos",
+     "por": "los dos empiezan igual y a él le falta un coche",
+     "evento": "menos"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DE EJEMPLO",
+    "cifra": "UN COCHE DE MENOS",
+    "en": -0.5,
+    "sub_en": -0.4,
+    "sub": "mismo dinero, misma bolsa"
+   }
   },
   {
-   "voz": "Con diez mil, un fondo caro te cobra al año ciento ochenta.",
-   "texto": "Con 10.000, un fondo caro te cobra al año 180.",
-   "html": "<div data-dock=\"0\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">EL CARO</div><div data-win=\"comisión anual · 10.000 €\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:circle-dollar-sign\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\"><span>Invertido</span><b>10.000 €</b></div><div class=\"v3row\" data-in=\"1.2\" data-a=\"left\"><span>Fondo caro</span><b>1,8 %</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\"><span>Al año</span><b>180 €</b></div><div data-in=\"3.8\" data-a=\"fade\" style=\"font:700 28px Inter;color:#C9C9C4;text-align:center;margin-top:8px\">cada año, aunque pierda</div></div></div>",
-   "trans": "cut"
+   "voz": "Los dos ponen diez mil. Treinta años. La misma bolsa.",
+   "texto": "Los dos ponen 10.000. 30 años. La misma bolsa.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "empiezan iguales",
+     "evento": "bolsa",
+     "datos": {
+      "a": [
+       "ELENA",
+       "10.000 €",
+       1
+      ],
+      "b": [
+       "RAÚL",
+       "10.000 €",
+       1
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "TODO IGUAL",
+    "lineas": [
+     [
+      "Dinero",
+      "10.000 €",
+      "10.000"
+     ],
+     [
+      "Tiempo",
+      "30 años",
+      "30"
+     ],
+     [
+      "Bolsa",
+      "la misma",
+      "bolsa"
+     ]
+    ]
+   }
   },
   {
-   "voz": "Un indexado del ese pe quinientos, muy barato: cinco euros.",
-   "texto": "Un indexado del S&P 500, muy barato: 5 euros.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">EL BARATO</div><div data-win=\"comisión anual · 10.000 €\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:circle-dollar-sign\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\"><span>Indexado S&P 500</span><b>0,05 %</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Al año</span><b>5 €</b></div><div class=\"v3big\" style=\"font-size:130px;text-align:center;overflow:hidden;line-height:1.15\" data-in=\"2.4\" data-a=\"punch\" data-sfx=\"boom\">5 €</div><div data-in=\"3.6\" data-a=\"fade\" style=\"font:700 28px Inter;color:#C9C9C4;text-align:center;margin-top:8px\">36 veces menos</div></div></div>",
-   "trans": "cut"
+   "voz": "No fue suerte. Y ella no sabía más que él.",
+   "texto": "No fue suerte. Y ella no sabía más que él.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "suerte no fue",
+     "evento": "suerte",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "encogerse",
+     "por": "tampoco era más lista",
+     "en": "Y",
+     "evento": "más",
+     "entorno": "restaurante"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "¿QUÉ FUE?",
+    "lineas": [
+     [
+      "¿Suerte?",
+      "no",
+      "suerte"
+     ],
+     [
+      "¿Sabía más?",
+      "no",
+      "él"
+     ]
+    ]
+   }
   },
   {
-   "voz": "Por ejemplo, uno de áixers, que se compra en mai invéstor.",
-   "texto": "Por ejemplo, uno de iShares, que se compra en MyInvestor.",
-   "html": "<div data-dock=\"1\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">EJEMPLO</div><div data-win=\"dónde\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:search\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\" data-in=\"0.4\" data-a=\"left\"><span>Fondo</span><b>iShares US Equity Index (S)</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Gastos</span><b>0,05 %</b></div><div class=\"v3row\" data-in=\"2.4\" data-a=\"left\"><span>Plataforma</span><b>MyInvestor</b></div></div><div class=\"src\" style=\"font:600 22px Inter;color:#6F6F6B;text-align:center\">Gastos corrientes según la ficha del fondo (ISIN IE000N4ZYX28). Datos a 22-12-2026: compruébalos antes de invertir.</div></div>",
-   "trans": "cut"
+   "voz": "Fue una línea del folleto que Raúl no leyó.",
+   "texto": "Fue una línea del folleto que Raúl no leyó.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "folleto",
+     "por": "la lupa busca la línea",
+     "evento": "leyó",
+     "datos": {
+      "linea": "Comisión anual: ¿? %"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "FUE",
+    "cifra": "UNA LÍNEA",
+    "sub": "que Raúl no leyó"
+   }
   },
   {
-   "voz": "Ojo: es solo Estados Unidos y en dólares. Si la bolsa cae, tu fondo cae.",
-   "texto": "Ojo: es solo Estados Unidos y en dólares. Si la bolsa cae, tu fondo cae.",
-   "html": "<div data-dock=\"2\"></div><div class=\"col center\" style=\"gap:18px;margin-top:50px\"><div class=\"v3chip\" data-in=\"0\" data-a=\"stamp\" style=\"font-size:34px\">OJO</div><div data-win=\"el riesgo\"><div style=\"display:flex;justify-content:center;margin-bottom:8px\"><i data-icon=\"lucide:triangle-alert\" data-size=\"64\" class=\"g\"></i></div><div class=\"v3row\" data-in=\"0.4\" data-a=\"left\"><span>Países</span><b>solo EE. UU.</b></div><div class=\"v3row\" data-in=\"1.4\" data-a=\"left\"><span>Divisa</span><b>dólares</b></div><div class=\"v3row\" data-in=\"2.6\" data-a=\"left\"><span>Si cae la bolsa</span><b>cae el fondo</b></div><div data-in=\"3.6\" data-a=\"fade\" style=\"font:700 28px Inter;color:#C9C9C4;text-align:center;margin-top:8px\">indexado no es sin riesgo</div></div></div>",
-   "trans": "cut"
+   "voz": "La comisión. A ella le cobran cinco euros al año por cada diez mil. A él, ciento ochenta.",
+   "texto": "La comisión. A ella le cobran 5 euros al año por cada 10.000. A él, 180.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "folleto",
+     "por": "la comisión, ampliada",
+     "evento": "comisión",
+     "datos": {
+      "linea": "Comisión anual: 1,80 %"
+     }
+    },
+    {
+     "accion": "balanza",
+     "por": "cinco euros contra ciento ochenta",
+     "en": "A",
+     "evento": "180",
+     "a": [
+      "Elena",
+      "5 €"
+     ],
+     "b": [
+      "Raúl",
+      "180 €"
+     ],
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "AL AÑO, POR CADA 10.000 €",
+    "a": [
+     "Elena (0,05 %)",
+     "5 €"
+    ],
+    "b": [
+     "Raúl (1,80 %)",
+     "180 €"
+    ],
+    "en": "5",
+    "b_en": "180"
+   }
   },
   {
-   "voz": "¿Sabes cuánto te cobra tu fondo? Comenta sí o no.",
-   "texto": "¿Sabes cuánto te cobra tu fondo? Comenta SÍ o NO.",
-   "html": "<div class=\"col center\" style=\"gap:24px;margin-top:-160px\"><div class=\"dark\" style=\"font-size:62px\">¿Sabes cuánto te cobra tu fondo?</div><div class=\"v3chip\" data-a=\"stamp\" data-sfx=\"pop\" style=\"font-size:44px\">COMENTA «SÍ» O «NO»</div><div class=\"dark\" data-in=\"0.4\" data-a=\"up\" style=\"font-size:44px\">Publicidad: enlace de invitación en el perfil</div><div data-in=\"0.2\" data-a=\"fade\" style=\"font:600 24px Inter;color:#6F6F6B\">Contenido informativo, no es asesoramiento financiero.</div></div>",
-   "trans": "cut"
+   "voz": "Parece poco. Pero se lleva también lo que ese dinero habría ganado.",
+   "texto": "Parece poco. Pero se lleva también lo que ese dinero habría ganado.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "parece poco, pero se acumula",
+     "evento": "también",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA COMISIÓN SE LLEVA",
+    "cifra": "DOS COSAS",
+    "sub_en": "también",
+    "sub": "tu dinero y lo que habría ganado"
+   }
+  },
+  {
+   "voz": "Treinta años después: Elena, cincuenta y seis mil. Raúl, treinta y cuatro mil.",
+   "texto": "30 años después: Elena, 56.000. Raúl, 34.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "las dos torres, 30 años después",
+     "evento": "56.000",
+     "datos": {
+      "a": [
+       "ELENA",
+       "56.600 €",
+       56628
+      ],
+      "b": [
+       "RAÚL",
+       "34.400 €",
+       34358
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "30 AÑOS DESPUÉS",
+    "a": [
+     "Elena",
+     "56.600 €"
+    ],
+    "b": [
+     "Raúl",
+     "34.400 €"
+    ],
+    "en": "56.000",
+    "b_en": "34.000"
+   }
+  },
+  {
+   "voz": "Es un ejemplo al seis por ciento anual, y eso nadie lo garantiza. ¿Sabes lo que te cobra tu fondo? Comenta sí o no.",
+   "texto": "Es un ejemplo al 6 % anual, y eso nadie lo garantiza. ¿Sabes lo que te cobra tu fondo? Comenta sí o no.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "un ejemplo, no una promesa",
+     "expresion": "serio",
+     "entorno": "banco"
+    },
+    {
+     "accion": "coche_menos",
+     "por": "vuelve el coche que falta",
+     "en": "Sabes",
+     "evento": "fondo"
+    }
+   ],
+   "tarjeta": [
+    {
+     "tipo": "cifra",
+     "titulo": "EJEMPLO, SIN IMPUESTOS",
+     "cifra": "6 % AL AÑO",
+     "sub": "no está garantizado; puedes perder dinero"
+    },
+    {
+     "tipo": "compara",
+     "titulo": "¿SABES TU COMISIÓN?",
+     "a": [
+      "Comenta",
+      "SÍ"
+     ],
+     "b": [
+      "o",
+      "NO"
+     ],
+     "desde": "Sabes",
+     "en": "sí",
+     "b_en": "no"
+    }
+   ]
   }
  ]
 }
