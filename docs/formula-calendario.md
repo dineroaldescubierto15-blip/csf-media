@@ -1,5 +1,7 @@
 # La fórmula csf-94 (el reto del calendario) — MANDA en todos los retos y se adapta al resto (17-12-2026, Pol)
 
+> **27-12-2026**: lo que separa los éxitos del resto está en `docs/formula-exitos.md` (tablero numerado). Corrección medida con la transcripción: en csf-94 «solo» suena a los 2,7 s y «calendario» a los 3,5 s; antes lo explica la imagen.
+
 **Por qué**: csf-94 es, con diferencia, el mejor Reel de la cuenta: 11.884 reproducciones, 8.634 de alcance, **59 % visto
 de media**, 371 comentarios, 270 guardados y 86 envíos (a 16-12-2026). Retención (gráfico de Instagram, dato de Pol):
 el 50 % se va entre los **6 y 7 s** y el 60 % hacia el **segundo 20**. Con la misma estructura, csf-104 (el reto del

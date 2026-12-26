@@ -53,3 +53,6 @@ Misma franja, en días distintos, con ≥ 3 días entre los dos; comparar a los 
 Segunda pareja: csf-139 (48, 7,08 € al día para las vacaciones) y csf-168 (85, 1 € por cada 10 % de batería). Aquí también cambia la puesta en escena (objeto a pantalla completa), así que mide el conjunto, no solo la mecánica.
 Parejas 3-5: csf-138 (48) y csf-169, el bip (83) · csf-141 (44) y csf-170, el semáforo (83) · csf-142 (43) y csf-171, el día cero (83). Con las cinco parejas publicadas hay una primera lectura.
 **26-12-2026**: Pol pidió rehacer csf-139, 140, 141 y 142 como juegos (termómetro, 45 casillas, matrícula y plano del piso; índice ~80). Ya no sirven de control: de las cinco parejas solo queda csf-138 frente a csf-169.
+
+## 6. Cambio del 27-12-2026
+El objeto puntúa 15 también cuando hay un tablero numerado (`tablero` en `rasgos()`), no solo con el calendario. Los índices guardados antes de esta fecha no se han recalculado salvo los pendientes. Aciertos con predicción fechada antes: csf-165 (muy alto) y 4 de 5 bajos; fallos dentro de los altos: csf-145 y csf-76.

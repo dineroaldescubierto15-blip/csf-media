@@ -124,6 +124,10 @@ Lo esencial está resumido abajo; si dudas, léelo.
 - **E2 ADOPTADO (19-12-2026)**: todos los Reels cierran con una palabra para comentar (146 vs 80 reproducciones de mediana fuera de los retos); con regalo útil si lo hay, si no, pregunta de una palabra o A/B (`docs/viralidad.md` §12).
 - **TEST DE VIRALIDAD (24-12-2026, Pol; `docs/test-viralidad.md`)**: antes de enviar cada Reel, `python3 tools/viralidad_test.py puntuar <slug>` y anota el índice en el mensaje a Pol. Menos de 72 en un Reel que
   busca alcance → cambia la mecánica (regla de una frase + objeto cotidiano + cifra). Los lunes, `validar` con las estadísticas; se adopta o se descarta con los criterios del documento. Es una ordenación, no una promesa.
+- **NINGÚN REEL DE POTENCIAL BAJO LLEGA A POL (27-12-2026, Pol: «si tenen potencial baix o molt baix vull que els refacis»; `docs/formula-exitos.md` §7)**: puntúa el guion antes de renderizar; con menos de 50, rehazlo entero (mecánica, objeto, orden y gancho;
+  modelos csf-139 a 142), hasta 3 intentos, y si no, cambia de idea. Al menos 2 de los 3 Reels del día con ≥ 72. `send_review.py` bloquea los que no llegan; solo pasa una noticia o un plazo real, con `CSF_BAJO_MOTIVO`.
+- **TABLERO NUMERADO (27-12-2026, análisis de los 4 éxitos; `docs/formula-exitos.md`, en prueba E15, MANDA en los retos)**: en la portada, desde el fotograma 0, un conjunto numerado (días, sobres, casillas) donde el número son los euros, sin cuentas ni «=»;
+  «Son X. Solo…»; plantilla y palabra. Uno cada dos días a las 13:30, alternando con otro tipo de reto.
 - **REGALOS SOLO SI VALEN LA PENA (17-12-2026, Pol)**: elaborados y muy útiles (herramienta que calcula su caso,
   plantilla que guarda el progreso); si un Reel del día no tiene un regalo así, va sin regalo. `docs/regalos.md`.
 - **UN REGALO (útil) EN LOS REELS (14-12-2026, petición de Pol; `docs/regalos.md`)**: el calendario (csf-94) prometió una plantilla

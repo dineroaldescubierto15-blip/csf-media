@@ -33,6 +33,13 @@ def main():
         {"text": "✅ Aprobar", "callback_data": f"ok:{slug}"},
         {"text": "❌ Rechazar", "callback_data": f"no:{slug}"}]]}
     if post.get("type") == "reel":
+        # 27-12-2026 (Pol): un Reel de potencial bajo no se envía; antes se rehace (docs/formula-exitos.md §7)
+        f = pathlib.Path(__file__).resolve().parent.parent / "viralidad" / "puntuaciones.json"
+        x = (json.loads(f.read_text(encoding="utf-8")).get("reels", {}) if f.exists() else {}).get(slug, {}).get("indice")
+        if (x is None or x < 50) and not os.environ.get("CSF_BAJO_MOTIVO"):
+            sys.exit(f"NO ENVIADO: {slug} tiene índice {x} (mínimo 50). Rehazlo como en docs/formula-exitos.md §7 y puntúa otra vez. "
+                     "Solo si es una noticia o un plazo real que no admite otra mecánica: CSF_BAJO_MOTIVO=\"motivo\" (se añade al mensaje a Pol).")
+        if x is None or x < 50: mensaje += f"\n\nPotencial bajo ({x}) a propósito: {os.environ['CSF_BAJO_MOTIVO']}"
         cap = f"<b>🎬 {html.escape(titulo)}</b>" + (f"\n\n{html.escape(mensaje)}" if mensaje else "")
         api(token, "sendVideo", {"chat_id": chat, "video": post["video_url"], "caption": cap[:1024],
                                  "parse_mode": "HTML", "supports_streaming": True, "disable_notification": True})

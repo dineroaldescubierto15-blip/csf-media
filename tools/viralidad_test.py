@@ -61,14 +61,15 @@ def rasgos(t):
     port, g = t.lower().split("guion: "); port = port.replace("portada: ", "")
     reto = bool(re.search(r"es el reto|reto de|del reto|el reto|es el duelo|las reglas\. ", g)); regla = "la regla: " in g
     cal = bool(re.search(r"mirando el (calendario|mes)|número del (día|mes)|lunes a viernes|los (findes|domingos)|sumando la fecha|mirando la fecha|días pares|medio calendario|calendario al revés|última cifra del día", g))
+    tab = bool(re.search(r"número del día|sobres numerados|casillas|del uno al (cien|cuarenta|cincuenta)", g)) and not re.search(r"día más el mes|sumas? las cifras", g)  # tablero numerado: el número que ves son los euros (docs/formula-exitos.md, 27-12-2026)
     n = [float(x.replace(".", "").replace(",", ".")) for x in re.findall(r"(\d{1,3}(?:\.\d{3})+|\d+(?:,\d+)?) ?€", port)]
-    return {"reto": reto, "regla": regla, "calendario": cal and (reto or regla), "cifra": max(n) if n else 0}
+    return {"reto": reto, "regla": regla, "calendario": cal and (reto or regla), "tablero": tab and (reto or regla), "cifra": max(n) if n else 0}
 
 
 def indice(j, r):
     """0-100. Pesos: lo que separa nuestros Reels manda (formato y calendario); la literatura solo desempata."""
     reto = r["reto"] or (r["regla"] and j["juego"] >= 6) or (j["juego"] >= 7 and j["regla_accionable"] >= 7); mec = 1. if reto else .5 * (j["regla_accionable"] + j["juego"]) / 20
-    p = {"mecanica": 45 * mec, "objeto": 15 * (1 if r["calendario"] else (.6 if reto else .4) * j["objeto_cotidiano"] / 10),
+    p = {"mecanica": 45 * mec, "objeto": 15 * (1 if r["calendario"] or r.get("tablero") else (.6 if reto else .4) * j["objeto_cotidiano"] / 10),
          "cifra": 10 * min(1, max(0, math.log10(max(r["cifra"], 1)) - 2) / 1.75) * (1 if reto else .6), "hazlo_tu": 15 * (j["regla_accionable"] + j["juego"] + j["simplicidad"] + j["guardable"]) / 40,
          "gancho": 10 * (j["gancho_claro"] + j["curiosidad"]) / 20, "social": 5 * (j["compartible"] + j["comentable"] + j["emocion"] + j["regalo"]) / 40}
     p = {k: round(v, 1) for k, v in p.items()}; return round(sum(p.values()), 1), p

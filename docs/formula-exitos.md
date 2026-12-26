@@ -1,0 +1,40 @@
+# Fórmula de los éxitos: el tablero numerado (27-12-2026, análisis pedido por Pol)
+Comparación de los 4 retos con más éxito (csf-94 calendario, csf-118 de lunes a viernes, csf-165 el cinco, csf-75 los 100 sobres) con los otros 13 retos publicados. Informe completo con cifras: artefacto privado
+«Què tenen en comú els nostres vídeos d'èxit». Aquí, solo las reglas (el repo es público). **Manda en los retos** sobre lo que diga distinto `docs/formula-calendario.md`.
+
+## 1. Qué los separa de los demás (4 de 4 frente a 0 de 13)
+- **Un tablero numerado visible desde el primer fotograma** (días del mes, sobres), **y el número que ves son los euros que guardas**. Acierta los cuatro primeros puestos.
+- **Más de 16 s vistos de media.** Ningún otro reto pasa de 15. Pasan de largo menos del 45 %.
+- Los tres que se dispararon, además, tienen palabra para comentar y plantilla. csf-75 retenía igual, pero no pedía nada y se quedó en un nivel normal.
+
+## 2. Qué NO los separa (los que fallaron también lo tenían)
+Cifra enorme, cifra dorada sobre negro, 13:30, duración, ritmo de voz, volumen, cortes, personaje o interfaz, versión a la mitad, promesa de plantilla. Una cifra de cuatro dígitos altos no salva una regla con cuentas.
+
+## 3. Contraejemplos que hay que recordar
+- csf-104 (finde): misma regla que el calendario, pero la portada enseñaba letras (L M X…) y la voz decía el año antes que «solo». La regla sola no basta: hay que verla.
+- csf-107 (día + mes): más dinero que ninguno y una suma. Con cuentas, no.
+- csf-110, 115 y 127 (dado, edad, zapato): el número son los euros, pero es un número suelto, no un tablero que se llena.
+- csf-85 (7 días): secuencia 1-7, pero no salía en la portada y empezaba por el final.
+
+## 4. La receta
+1. Conjunto numerado que todos conocen o que se dibuja (días, sobres, casillas). 2. El número es lo que guardas: sin sumas, «cada mil» ni conversiones. 3. Tablero legible en la portada desde el fotograma 0, con 2-3 números marcados.
+4. «Son X. Solo…» en menos de 3 s, sin el año. 5. Promesa de la plantilla antes de los 9 s. 6. Regla y dos ejemplos, uno barato y uno caro. 7. La suma crece: un mes, el año, la cifra de la portada. 8. Salida fácil: mitad o días libres.
+9. «Comenta PALABRA» + plantilla que valga la pena, siempre. 10. 28-34 s.
+**Prueba de los 3 segundos**: tapa el texto y mira la portada. ¿Se sabe qué hay que hacer mañana y cuántos euros tocan? Si hace falta un «=», no.
+
+## 5. Reparto
+Un reto con tablero **cada dos días a las 13:30**, con otro tipo de reto entremedias: no quemarlos seguidos y poder comparar. En la cola cumplen la receta: csf-140, 144, 149, 150 y 152 (y csf-148, el mismo guion que csf-94: dejar pasar al menos 3 semanas).
+
+## 6. Límites y prueba (E15)
+Son 4 vídeos y la pauta se vio **después** de saber los resultados. Prueba: 5 con tablero frente a 5 sin él, misma franja, días alternos. A los 7 días del último: ≥ 2× de alcance mediano y > 16 s vistos → regla fija; < +25 % → se descarta.
+
+## 7. Los vídeos de cada mañana (Pol, 27-12-2026: «si tenen potencial baix o molt baix vull que els refacis»)
+**Ningún Reel de potencial bajo o muy bajo (índice < 50) llega a Pol.** Para cada Reel de la tarea diaria:
+1. Escribe el guion y puntúalo **antes de renderizar**: `python3 tools/viralidad_test.py puntuar <slug>`.
+2. ¿Menos de 50? Rehazlo entero, no retoques: cambia la mecánica (de «explicar» o «dividir entre los días» a un juego con regla de una frase), el objeto, el orden y el gancho. Modelos: csf-139 a 142 (antes «total ÷ días», ahora termómetro, 45 casillas,
+   matrícula y plano del piso) y `docs/estructura.md` para los que cuentan una historia. El tema y los datos con fuente se mantienen.
+3. Nunca fuerces la regla ni las palabras para subir la nota: la prueba es la de los 3 segundos (§4). Un número mejor con el mismo vídeo no sirve.
+4. Tras 3 intentos sigue por debajo de 50 → se descarta la idea y se elige otra (`nicho/ideas.json`, `recerca/seleccio`).
+5. Objetivo: al menos 2 de los 3 Reels del día con 72 o más. Bitcoin (lunes y jueves) también pasa por aquí: como prueba, reto o historia, no como noticia.
+6. Excepción: noticia muy relevante o plazo real que no admite otra mecánica. `CSF_BAJO_MOTIVO="motivo" python3 tools/send_review.py …`; el motivo sale en el mensaje a Pol.
+`tools/send_review.py` **bloquea** el envío sin índice o con menos de 50. En el resumen del día: índice de cada Reel y, si se rehízo, qué cambió (de X a Y).
