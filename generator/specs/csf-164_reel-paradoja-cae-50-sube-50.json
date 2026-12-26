@@ -180,6 +180,16 @@
    "planos": [
     {
      "accion": "saldo",
+     "por": "el total: 750, no 1.000",
+     "evento": "750",
+     "datos": {
+      "de": 750,
+      "a": 750,
+      "sombra": 1000
+     }
+    },
+    {
+     "accion": "saldo",
      "por": "para volver hace falta doblar",
      "evento": "doblar",
      "datos": {
@@ -187,16 +197,25 @@
       "a": 1000,
       "txt": "+100 %",
       "sombra": 1000
-     }
+     },
+     "en": "Para"
     }
    ],
-   "tarjeta": {
-    "tipo": "cifra",
-    "titulo": "TOTAL",
-    "cifra": "750 €",
-    "sub_en": "doblar",
-    "sub": "para volver: +100 %"
-   }
+   "tarjeta": [
+    {
+     "tipo": "cifra",
+     "titulo": "TOTAL",
+     "cifra": "750 €",
+     "sub": "y no 1.000 €",
+     "sub_en": "750"
+    },
+    {
+     "tipo": "cifra",
+     "desde": "Para",
+     "titulo": "DE 500 A 1.000",
+     "cifra": "+100 %"
+    }
+   ]
   },
   {
    "voz": "Por eso, antes de invertir, no preguntes solo cuánto puede subir. Pregunta cuánto puede caer.",
