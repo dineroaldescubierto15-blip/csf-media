@@ -1,0 +1,376 @@
+{
+ "slug": "csf-174_reel-ab-centimo-duplica-5-millones",
+ "voice": "csf",
+ "music_seed": 174,
+ "portada": {
+  "kicker": "¿A O B? · N.º 2",
+  "tema": "negro",
+  "titulo": "100.000 € o un céntimo",
+  "cifra": "5.368.709 €",
+  "icono": "coins",
+  "pose": "duda"
+ },
+ "personaje": {
+  "bucle": false,
+  "entorno": "cafeteria",
+  "analisis": {
+   "idea": "Dilema: 100.000 € hoy (A) o un céntimo que se duplica cada día durante 30 días (B). La B acaba en 5.368.709,12 €, pero el día 24 solo lleva 83.886 € y aún pierde: así es el interés compuesto, lento al principio y enorme al final.",
+   "entornos": "Cafetería (el dilema se plantea tomando algo con amigos: elegir y discutir) y restaurante (la comparación del día 24 y la lección, como sobremesa). Lo demás, objetos: el maletín con los 100.000 € y el gráfico de los 30 días.",
+   "nuevo": "Planos sin personaje creados para este guion: maletin (maletín abierto con 100.000 € y el céntimo al lado) y duplica (barras de los 30 días con el día y la cifra que suben; línea roja de los 100.000 € de la A)."
+  }
+ },
+ "plan": {
+  "formato": "¿A o B?",
+  "serie": "¿A o B? · N.º 2",
+  "marc": "ganancia",
+  "ganxo_tipus": "A/B (pregunta-paradoja con cifra)",
+  "visual": "maletín y gráfico a pantalla completa + personaje en la cafetería y el restaurante",
+  "experimentos": [
+   "E7"
+  ],
+  "idea": "100.000 € hoy o un céntimo que se duplica 30 días: la B gana, pero hasta el día 24 pierde",
+  "gancho": "¿Qué eliges? La A, cien mil. O la B, un céntimo que se duplica cada día, un mes.",
+  "ganchos": [
+   "¿Qué eliges? La A, cien mil. O la B, un céntimo que se duplica cada día, un mes. (5,4,5)",
+   "Un céntimo se convierte en cinco millones en treinta días. (4,4,3)",
+   "El día veinticuatro aún pierdes. El treinta, cinco millones. (4,4,3)"
+  ],
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "el dilema A o B con las dos cifras"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "la B acaba en más de cinco millones, pero casi todo al final"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "día 10: 5,12 €"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "día 20: 5.242 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "día 24: aún pierde"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "en 6 días, de 80.000 a 5 millones"
+   },
+   {
+    "escena": 7,
+    "nivel": "pico",
+    "que": "es el interés compuesto"
+   },
+   {
+    "escena": 8,
+    "nivel": "pico",
+    "que": "matiz: nada real crece así; la lección, empezar pronto"
+   },
+   {
+    "escena": 9,
+    "nivel": "cierre",
+    "que": "Comenta A o B"
+   }
+  ],
+  "bucle": "La escena 2 avisa de que casi todo llega al final; se paga en la escena 6 (del día 24 al 30)",
+  "donde_se_aplana": "Escena 7 (la explicación): corta, con el personaje mirando el móvil y la tarjeta que se marca",
+  "por_que_se_comparte": "Dilema clásico que se discute con amigos (A o B) y una cifra que sorprende",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "dilema",
+    "clave": "100.000 € / 0,01 €",
+    "visual": "maletín abierto y el céntimo",
+    "texto": "A 100.000 € · B 0,01 € × 2"
+   },
+   {
+    "escena": 2,
+    "idea": "resultado primero",
+    "clave": "5 millones",
+    "visual": "piensa en la cafetería",
+    "texto": "5.368.709 €"
+   },
+   {
+    "escena": 3,
+    "idea": "día 10",
+    "clave": "5,12 €",
+    "visual": "barras del 1 al 10",
+    "texto": "DÍA 10 · 5,12 €"
+   },
+   {
+    "escena": 4,
+    "idea": "día 20",
+    "clave": "5.242 €",
+    "visual": "barras del 10 al 20",
+    "texto": "DÍA 20 · 5.242,88 €"
+   },
+   {
+    "escena": 5,
+    "idea": "día 24 pierde",
+    "clave": "83.886 €",
+    "visual": "balanza A 100.000 € / B 83.886 €",
+    "texto": "A 100.000 € · B 83.886 €"
+   },
+   {
+    "escena": 6,
+    "idea": "el salto final",
+    "clave": "5.368.709 €",
+    "visual": "barras del 24 al 30 cruzan la línea de la A",
+    "texto": "DÍA 30 · 5.368.709,12 €"
+   },
+   {
+    "escena": 7,
+    "idea": "interés compuesto",
+    "clave": "compuesto",
+    "visual": "mira el móvil",
+    "texto": "lento al principio, enorme al final"
+   },
+   {
+    "escena": 8,
+    "idea": "matiz",
+    "clave": "empezar pronto",
+    "visual": "niega con el dedo",
+    "texto": "nada real se duplica cada día"
+   },
+   {
+    "escena": 9,
+    "idea": "cierre A/B",
+    "clave": "A o B",
+    "visual": "señala los comentarios",
+    "texto": "Comenta A o B"
+   }
+  ],
+  "fuentes": [
+   "Cálculo propio: 0,01 € × 2^(día − 1). Día 10: 5,12 €; día 20: 5.242,88 €; día 24: 83.886,08 €; día 25: 167.772,16 €; día 30: 5.368.709,12 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "¿Qué eliges? La A, cien mil. O la B, un céntimo que se duplica cada día, un mes.",
+   "texto": "¿Qué eliges? La A, 100.000. O la B, un céntimo que se duplica cada día, un mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "maletin",
+     "por": "las dos opciones a la vista: el maletín (A) y el céntimo (B)",
+     "evento": "céntimo"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿A O B? · N.º 2",
+    "a": [
+     "A · hoy",
+     "100.000 €"
+    ],
+    "b": [
+     "B · 30 días",
+     "0,01 € × 2"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "La B acaba en más de cinco millones. Pero casi todo llega al final.",
+   "texto": "La B acaba en más de 5 millones. Pero casi todo llega al final.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "cae en la cuenta: la B gana, pero con truco",
+     "evento": "millones."
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA B, EL DÍA 30",
+    "cifra": "5.368.709 €",
+    "sub": "pero casi todo llega al final"
+   }
+  },
+  {
+   "voz": "Día diez: cinco euros con doce.",
+   "texto": "Día 10: 5,12 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "duplica",
+     "por": "las barras suben hasta el día diez: casi nada",
+     "evento": "5,12",
+     "datos": {
+      "de": 1,
+      "a": 10
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DÍA 10",
+    "cifra": "5,12 €"
+   }
+  },
+  {
+   "voz": "Día veinte: cinco mil doscientos cuarenta y dos.",
+   "texto": "Día 20: 5.242.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "duplica",
+     "por": "del día diez al veinte: ya se nota",
+     "evento": "5.242.",
+     "datos": {
+      "de": 10,
+      "a": 20
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DÍA 20",
+    "cifra": "5.242,88 €"
+   }
+  },
+  {
+   "voz": "Y el día veinticuatro, aún pierdes contra la A.",
+   "texto": "Y el día 24, aún pierdes contra la A.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "en cada mano, la A y lo que lleva la B el día 24",
+     "entorno": "restaurante",
+     "evento": "A.",
+     "a": [
+      "A",
+      "100.000 €"
+     ],
+     "b": [
+      "B · día 24",
+      "83.886 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DÍA 24",
+    "a": [
+     "A",
+     "100.000 €"
+    ],
+    "b": [
+     "B",
+     "83.886 €"
+    ],
+    "en": "24,",
+    "b_en": "pierdes"
+   }
+  },
+  {
+   "voz": "En solo seis días más, pasa a más de cinco millones.",
+   "texto": "En solo 6 días más, pasa a más de 5 millones.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "duplica",
+     "por": "del día 24 al 30 las barras cruzan la línea de la A",
+     "evento": "millones.",
+     "datos": {
+      "de": 24,
+      "a": 30,
+      "linea": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DÍA 30",
+    "cifra": "5.368.709 €",
+    "sub": "cálculo: 0,01 € × 2 cada día"
+   }
+  },
+  {
+   "voz": "Así es el interés compuesto: lento al principio y enorme al final.",
+   "texto": "Así es el interés compuesto: lento al principio y enorme al final.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "lo comprueba en el móvil: interés compuesto",
+     "evento": "final."
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "INTERÉS COMPUESTO",
+    "lineas": [
+     [
+      "Al principio",
+      "lento",
+      "principio"
+     ],
+     [
+      "Al final",
+      "enorme",
+      "enorme"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Nada real se duplica cada día. Pero la lección vale: empieza pronto.",
+   "texto": "Nada real se duplica cada día. Pero la lección vale: empieza pronto.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "ojo: nada real se duplica cada día",
+     "entorno": "restaurante",
+     "evento": "Nada"
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "la lección: empezar pronto, aunque sea con poco",
+     "entorno": "restaurante",
+     "en": "Pero",
+     "evento": "pronto."
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "OJO",
+    "cifra": "EMPIEZA PRONTO",
+    "sub": "ninguna inversión real se duplica cada día"
+   }
+  },
+  {
+   "voz": "¿Cuál habrías elegido? Comenta A o B.",
+   "texto": "¿Cuál habrías elegido? Comenta A o B.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "pide la respuesta en los comentarios",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿CUÁL HABRÍAS ELEGIDO?",
+    "cifra": "A o B",
+    "sub": "Contenido informativo, no es asesoramiento financiero",
+    "en": "Comenta"
+   }
+  }
+ ]
+}
