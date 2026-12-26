@@ -1,357 +1,291 @@
 {
  "slug": "csf-141_reel-meta-carnet-1200",
  "voice": "csf",
- "music_seed": 141,
+ "music_seed": 341,
+ "portada": {
+  "kicker": "TU META EN 12 MESES · N.º 4",
+  "tema": "oro",
+  "titulo": "El reto de la matrícula",
+  "cifra": "1.642 €",
+  "icono": "car",
+  "pose": "sorpresa"
+ },
  "personaje": {
   "bucle": false,
-  "entorno": "habitacion",
-  "bote": "CARNET",
-  "calle": "ciudad",
-  "destino": "tienda",
-  "rotulo": "AUTOESCUELA",
   "lleva": "nada",
+  "bote": "CARNET",
+  "entorno": "habitacion",
   "analisis": {
-   "idea": "1.200 € de carnet son 100 € al mes; y si tu hijo tiene 17, a los 18 está pagado.",
-   "entornos": "Calle hacia la autoescuela, oficina (la cuenta), cocina (padres e hijos) y habitación (el bote).",
-   "nuevo": "Autoescuela como destino y el carnet en la mano."
+   "idea": "La primera matrícula que ves al salir de casa decide lo que guardas: su último número. De media, 1.200 € a finales de septiembre (el carnet) y 1.642 € en 2027.",
+   "entornos": "Los coches y sus matrículas son los protagonistas; él, en la calle y en casa.",
+   "nuevo": "Planos matricula y placas"
   }
  },
  "plan": {
-  "formato": "Tu meta en 12 meses · ep. 4",
-  "idea": "Pagar el carnet de conducir en un año, sin pedirlo prestado",
+  "formato": "Tu meta en 12 meses, versión juego (26-12-2026)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "objeto a pantalla completa (la matrícula del primer coche que ves) + personaje en planos sueltos",
+  "idea": "La primera matrícula que ves al salir de casa decide lo que guardas: su último número. De media, 1.200 € a finales de septiembre (el carnet) y 1.642 € en 2027.",
+  "guion_analisis": "Antes: dividir la meta entre los días (índice 43-48). Ahora: un juego con una regla de una frase, un objeto que tiene todo el mundo, la cifra que crece mes a mes y la meta como pago. Pregunta final que se contesta con un dato propio.",
+  "gancho": "Son mil seiscientos. Solo mirando matrículas.",
   "ganchos": [
-   "El carnet de conducir. Por 3 euros con 29 al día. (4,5,5)",
-   "¿Tu hijo tiene 17? Empieza hoy. (5,4,5)",
-   "Cada práctica de más: 12 días de ahorro. (4,5,3)"
+   "Son mil seiscientos. Solo mirando matrículas. (5,5,5)",
+   "El carnet te lo paga el primer coche que ves. (4,5,4)",
+   "¿Acaba en cero? Hoy te libras. (4,5,4)"
   ],
-  "gancho": "El carnet de conducir, pagado. Por menos de 3 euros y medio al día",
-  "bucle": "Hoja prometida en la escena 2, pagada al final",
-  "fuentes": [
-   "Carwow, 2026: entre 1.000 y 1.600 €; tasa DGT 94,05 € con dos convocatorias; prácticas entre 30 y 45 €",
-   "Cálculo propio: 1.200/365 = 3,29 €; 40/3,29 = 12 días"
-  ],
+  "bucle": "El objeto de la escena 1 vuelve vacío o con «¿?» en la última: te toca a ti",
   "palabra_reto": "CARNET",
-  "visual": "personaje CSF",
-  "experimentos": [
-   "E11"
-  ],
-  "mejoras_auditoria": [
-   "motivo para volver: se anuncia el próximo episodio",
-   "pregunta que pide conversación, no solo la palabra",
-   "una persona reconocible",
-   "40-60 s porque el tema se explica",
-   "regalo elaborado"
+  "fuentes": [
+   "Carwow (2026): el permiso B suele costar entre 1.000 y 1.600 €",
+   "Cálculo propio: media de 0 a 9 = 4,50 € al día; × 267 días (24-9-2027) = 1.201,50 €; × 365 = 1.642,50 €"
   ]
  },
  "scenes": [
   {
-   "voz": "El carnet de conducir, pagado. Por menos de tres euros y medio al día.",
-   "texto": "El carnet de conducir, pagado. Por menos de 3 euros y medio al día.",
+   "voz": "Son mil seiscientos. Solo mirando matrículas.",
+   "texto": "Son 1.600. Solo mirando matrículas.",
    "html": "<div></div>",
    "planos": [
     {
-     "accion": "mirar_objeto",
-     "por": "enseña el carnet",
-     "evento": "pagado",
-     "objeto": {
-      "tipo": "tarjeta",
-      "titulo": "CARNET",
-      "cifra": "PERMISO B"
+     "accion": "matricula",
+     "por": "frena un coche: su último número",
+     "evento": 0.75,
+     "datos": {
+      "num": "4827",
+      "let": "KLM",
+      "euros": "7 €",
+      "cerca": 1
      }
-    },
-    {
-     "accion": "dedo_arriba",
-     "por": "la clave",
-     "en": "Por"
     }
    ],
    "tarjeta": {
     "tipo": "cifra",
-    "titulo": "TU META EN 12 MESES · EP. 4",
-    "cifra": "1.200 €",
-    "sub": "carnet pagado: 3,29 € al día"
+    "titulo": "TU META EN 12 MESES · N.º 4",
+    "cifra": "1.642 €",
+    "sub": "solo mirando matrículas",
+    "en": -0.5,
+    "sub_en": -0.4
    }
   },
   {
-   "voz": "Sacárselo cuesta entre mil y mil seiscientos. Pongamos mil doscientos. Al final, te llevas la hoja con cada gasto, gratis.",
-   "texto": "Sacárselo cuesta entre 1.000 y 1.600. Pongamos 1.200. Al final, te llevas la hoja con cada gasto, gratis.",
+   "voz": "Es el reto de la matrícula. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto de la matrícula. Al final, la plantilla gratis para hacerlo.",
    "html": "<div></div>",
    "planos": [
     {
      "accion": "caminar",
-     "por": "va a la autoescuela"
+     "por": "sale de casa y mira los coches",
+     "calle": "ciudad",
+     "destino": "tienda",
+     "rotulo": "PANADERÍA",
+     "lleva": "nada"
     },
     {
-     "accion": "mirar_objeto",
-     "por": "el presupuesto",
-     "en": "Pongamos",
-     "evento": "1.200",
-     "objeto": {
-      "tipo": "papel",
-      "titulo": "AUTOESCUELA",
-      "cifra": "1.200 €"
-     },
-     "entorno": "oficina"
-    },
-    {
-     "accion": "abrir_brazos",
-     "por": "y la hoja, gratis",
-     "en": "final",
-     "entorno": "oficina"
-    },
-    {
-     "accion": "senalar_tarjeta",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "cada",
-     "entorno": "oficina"
-    }
-   ],
-   "tarjeta": [
-    {
-     "tipo": "cifra",
-     "titulo": "PRECIO HABITUAL EN 2026",
-     "cifra": "1.000-1.600 €",
-     "sub": "Carwow, 2026"
-    },
-    {
-     "tipo": "regalo",
-     "titulo": "HOJA GRATIS",
-     "palabra": "CARNET",
-     "desde": "final",
-     "palabra_en": "gratis"
-    }
-   ]
-  },
-  {
-   "voz": "Son cien euros al mes. O cada día, tres con veintinueve.",
-   "texto": "Son 100 euros al mes. O cada día, 3,29.",
-   "html": "<div></div>",
-   "planos": [
-    {
-     "accion": "portatil",
-     "por": "hace la cuenta",
-     "evento": "3,29",
-     "entorno": "oficina"
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "cafeteria"
     }
    ],
    "tarjeta": {
-    "tipo": "meta",
-    "titulo": "LA CUENTA",
-    "total": "1.200 €",
-    "dias": "365 días",
-    "dia": "3,29 €",
-    "en": "mes",
-    "b_en": "3,29"
+    "tipo": "regalo",
+    "palabra": "CARNET",
+    "en": "Al",
+    "palabra_en": "gratis"
    }
   },
   {
-   "voz": "¿Tu hijo acaba de cumplir diecisiete? Empieza hoy, y a los dieciocho lo tiene pagado.",
-   "texto": "¿Tu hijo acaba de cumplir 17? Empieza hoy, y a los 18 lo tiene pagado.",
+   "voz": "La regla: la primera matrícula que ves al salir de casa. Guardas su último número.",
+   "texto": "La regla: la primera matrícula que ves al salir de casa. Guardas su último número.",
    "html": "<div></div>",
    "planos": [
     {
-     "accion": "cara",
-     "por": "habla a los padres",
-     "evento": "17",
-     "entorno": "cocina",
-     "expresion": "complice"
+     "accion": "puerta",
+     "por": "sales de casa",
+     "evento": "salir"
     },
     {
-     "accion": "sacar_moneda",
-     "por": "lo de hoy",
-     "en": "Empieza",
-     "entorno": "cocina"
-    },
-    {
-     "accion": "soltar_moneda",
-     "por": "al bote CARNET",
-     "en": "18",
-     "evento": "18",
-     "entorno": "cocina",
-     "etiqueta": "+3,29 €"
-    }
-   ],
-   "tarjeta": {
-    "tipo": "compara",
-    "titulo": "SI EMPIEZAS HOY",
-    "a": [
-     "Con 17 años",
-     "3,29 €/día"
-    ],
-    "b": [
-     "Con 18 años",
-     "PAGADO"
-    ],
-    "en": "17",
-    "b_en": "18"
-   }
-  },
-  {
-   "voz": "Ahora, dónde se escapa el dinero. No es la matrícula: son las prácticas. Cada una, entre treinta y cuarenta y cinco.",
-   "texto": "Ahora, dónde se escapa el dinero. No es la matrícula: son las prácticas. Cada una, entre 30 y 45.",
-   "html": "<div></div>",
-   "planos": [
-    {
-     "accion": "pensar",
-     "por": "¿dónde se escapa?",
-     "evento": "escapa"
-    },
-    {
-     "accion": "negar",
-     "por": "no es la matrícula",
-     "en": "No"
-    },
-    {
-     "accion": "pagar",
-     "por": "otra práctica más",
-     "en": "prácticas",
-     "evento": "Cada",
-     "entorno": "oficina",
-     "cifra": "40 €"
-    },
-    {
-     "accion": "senalar_tarjeta",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "y",
-     "entorno": "oficina"
-    }
-   ],
-   "tarjeta": {
-    "tipo": "iceberg",
-    "a": [
-     "Lo que miras",
-     "La matrícula"
-    ],
-    "b": [
-     "Lo que pagas",
-     "Las prácticas"
-    ],
-    "b_en": "prácticas"
-   }
-  },
-  {
-   "voz": "Cada práctica de más son doce días de ahorro. Por eso, ve con la teoría aprobada, y haz las clases seguidas.",
-   "texto": "Cada práctica de más son 12 días de ahorro. Por eso, ve con la teoría aprobada, y haz las clases seguidas.",
-   "html": "<div></div>",
-   "planos": [
-    {
-     "accion": "cara",
-     "por": "doce días: sorpresa",
-     "expresion": "sorpresa",
-     "expresion_en": "12"
-    },
-    {
-     "accion": "abrir_brazos",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "12"
-    },
-    {
-     "accion": "dedo_arriba",
-     "por": "el consejo",
-     "en": "eso"
-    },
-    {
-     "accion": "celebrar",
-     "por": "y listo (gesto)",
-     "en": "clases",
-     "evento": "seguidas"
-    }
-   ],
-   "tarjeta": {
-    "tipo": "cifra",
-    "titulo": "UNA PRÁCTICA DE MÁS",
-    "cifra": "12 DÍAS",
-    "sub": "de ahorro (40 € ÷ 3,29 €)",
-    "en": "12"
-   }
-  },
-  {
-   "voz": "Y antes de firmar, pide el precio por escrito: matrícula, tasa, prácticas y qué pasa si suspendes.",
-   "texto": "Y antes de firmar, pide el precio por escrito: matrícula, tasa, prácticas y qué pasa si suspendes.",
-   "html": "<div></div>",
-   "planos": [
-    {
-     "accion": "mirar_objeto",
-     "por": "el presupuesto por escrito",
-     "evento": "escrito",
-     "entorno": "oficina",
-     "objeto": {
-      "tipo": "papel",
-      "titulo": "PRESUPUESTO",
-      "cifra": "POR ESCRITO"
+     "accion": "matricula",
+     "por": "el último número manda",
+     "evento": "último",
+     "en": "Guardas",
+     "datos": {
+      "num": "3064",
+      "let": "MPB",
+      "color": "#5f8fb0",
+      "euros": "4 €"
      }
-    },
-    {
-     "accion": "senalar_tarjeta",
-     "por": "repasa la lista",
-     "en": "matrícula",
-     "entorno": "oficina"
-    },
-    {
-     "accion": "abrir_brazos",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "qué",
-     "entorno": "oficina"
     }
    ],
    "tarjeta": {
     "tipo": "lista",
-    "titulo": "PÍDELO POR ESCRITO",
+    "titulo": "LA REGLA",
     "lineas": [
      [
-      "Matrícula",
-      "",
+      "El primer coche",
+      "que ves",
       "matrícula"
      ],
      [
-      "Tasa de la DGT",
-      "94,05 €",
-      "tasa"
-     ],
-     [
-      "Precio por práctica",
-      "",
-      "prácticas"
-     ],
-     [
-      "Si suspendes",
-      "¿?",
-      "suspendes"
+      "Guardas",
+      "su último número",
+      "último"
      ]
     ]
    }
   },
   {
-   "voz": "Comenta carnet y te envío la hoja gratis. ¿Cuántas prácticas hiciste tú? Próximo episodio: las llaves de tu primer piso.",
-   "texto": "Comenta «CARNET» y te envío la hoja gratis. ¿Cuántas prácticas hiciste tú? Próximo episodio: las llaves de tu primer piso.",
+   "voz": "¿Acaba en nueve? Nueve euros. ¿Acaba en cero? Hoy te libras.",
+   "texto": "¿Acaba en 9? 9 euros. ¿Acaba en 0? Hoy te libras.",
    "html": "<div></div>",
    "planos": [
     {
-     "accion": "senalar_abajo",
-     "por": "comenta aquí abajo"
+     "accion": "matricula",
+     "por": "acaba en nueve: nueve euros",
+     "evento": "euros",
+     "datos": {
+      "num": "7159",
+      "let": "JRT",
+      "color": "#5fa463",
+      "euros": "9 €"
+     }
     },
     {
-     "accion": "cara",
-     "por": "pregunta con duda",
-     "en": "Cuántas",
-     "expresion": "duda"
+     "accion": "matricula",
+     "por": "acaba en cero: hoy, nada",
+     "evento": "0",
+     "en": "Acaba#2",
+     "datos": {
+      "num": "2380",
+      "let": "LXC",
+      "color": "#d8b04a",
+      "euros": "0 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO DECIDE LA CALLE",
+    "a": [
+     "Acaba en 9",
+     "9 €"
+    ],
+    "b": [
+     "Acaba en 0",
+     "0 €"
+    ],
+    "en": "9",
+    "b_en": "0"
+   }
+  },
+  {
+   "voz": "Unos días más, otros menos. De media, en septiembre llevas mil doscientos.",
+   "texto": "Unos días más, otros menos. De media, en septiembre llevas 1.200.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "placas",
+     "por": "cinco mañanas, cinco matrículas",
+     "evento": "menos",
+     "datos": {
+      "m": [
+       [
+        "L",
+        "4827"
+       ],
+       [
+        "M",
+        "3064"
+       ],
+       [
+        "X",
+        "7159"
+       ],
+       [
+        "J",
+        "2380"
+       ],
+       [
+        "V",
+        "5512"
+       ]
+      ],
+      "total": "22 € esta semana"
+     }
     },
     {
-     "accion": "mirar_objeto",
-     "por": "las llaves: lo que viene",
-     "en": "Próximo",
-     "evento": "llaves",
-     "objeto": "llaves"
-    },
+     "accion": "abrazar_pot",
+     "por": "el bote del carnet",
+     "evento": "1.200",
+     "en": "De",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "24 DE SEPTIEMBRE, DE MEDIA",
+    "cifra": "1.200 €",
+    "sub": "si empiezas el 1 de enero"
+   }
+  },
+  {
+   "voz": "Justo lo que puede costarte el carnet de conducir.",
+   "texto": "Justo lo que puede costarte el carnet de conducir.",
+   "html": "<div></div>",
+   "planos": [
     {
-     "accion": "senalar_tarjeta",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "primer"
+     "accion": "autoescuela",
+     "por": "el dinero ya es el carnet",
+     "evento": "carnet",
+     "datos": {
+      "cartel": "1.200 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PERMISO B, EN 2026",
+    "cifra": "1.000-1.600 €",
+    "sub": "fuente: Carwow"
+   }
+  },
+  {
+   "voz": "Y si sigues todo el año, mil seiscientos.",
+   "texto": "Y si sigues todo el año, 1.600.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "el año entero",
+     "evento": 0.3,
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TODO 2027, DE MEDIA",
+    "cifra": "1.642 €",
+    "sub": "¿mucho? a la mitad, 821 €"
+   }
+  },
+  {
+   "voz": "Comenta carnet y te llega gratis. ¿En qué número acaba la tuya?",
+   "texto": "Comenta «CARNET» y te llega gratis. ¿En qué número acaba la tuya?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "matricula",
+     "por": "¿y la tuya?",
+     "evento": "tuya",
+     "datos": {
+      "num": "482?",
+      "let": "KLM"
+     }
     }
    ],
    "tarjeta": {
     "tipo": "regalo",
-    "titulo": "TU HOJA, GRATIS",
     "palabra": "CARNET",
     "palabra_en": "Comenta"
    }

@@ -1,380 +1,276 @@
 {
  "slug": "csf-140_reel-meta-colchon-1000",
  "voice": "csf",
- "music_seed": 140,
+ "music_seed": 340,
+ "portada": {
+  "kicker": "TU META EN 12 MESES · N.º 3",
+  "tema": "oro",
+  "titulo": "45 casillas",
+  "cifra": "1.035 €",
+  "icono": "grid-3x3",
+  "pose": "guino"
+ },
  "personaje": {
   "bucle": false,
-  "entorno": "cocina",
-  "bote": "COLCHÓN",
-  "calle": "ciudad",
-  "destino": "tienda",
-  "rotulo": "TALLER",
   "lleva": "nada",
+  "bote": "COLCHÓN",
+  "entorno": "habitacion",
   "analisis": {
-   "idea": "1.000 € de colchón son 2,74 € al día; el 36,4 % de los hogares no puede pagar un imprevisto (INE).",
-   "entornos": "Cocina (se rompe la lavadora), calle al taller, banco (dónde guardarlo) y habitación (la calma).",
-   "nuevo": "Tarjeta de hitos: qué imprevisto cubres en cada mes."
+   "idea": "Tablero del 1 al 45: eliges un número, lo guardas y lo tachas. Una casilla por semana y en noviembre tienes 1.035 €: el colchón para la lavadora.",
+   "entornos": "El tablero y la lavadora son los protagonistas; él elige según cómo va la semana.",
+   "nuevo": "Planos casillas y lavadora"
   }
  },
  "plan": {
-  "formato": "Tu meta en 12 meses · ep. 3",
-  "idea": "Colchón de 1.000 € en un año",
+  "formato": "Tu meta en 12 meses, versión juego (26-12-2026)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "objeto a pantalla completa (el tablero de 45 casillas) + personaje en planos sueltos",
+  "idea": "Tablero del 1 al 45: eliges un número, lo guardas y lo tachas. Una casilla por semana y en noviembre tienes 1.035 €: el colchón para la lavadora.",
+  "guion_analisis": "Antes: dividir la meta entre los días (índice 43-48). Ahora: un juego con una regla de una frase, un objeto que tiene todo el mundo, la cifra que crece mes a mes y la meta como pago. Pregunta final que se contesta con un dato propio.",
+  "gancho": "Son mil treinta y cinco. Solo tachando casillas.",
   "ganchos": [
-   "Se rompe la lavadora. Y no pasa nada. (5,4,5)",
-   "1.000 euros de calma. Por menos de 3 al día. (4,5,4)",
-   "Más de 1 de cada 3 casas no puede con un imprevisto. (4,4,3)"
+   "Son mil treinta y cinco. Solo tachando casillas. (5,4,5)",
+   "Tú eliges cuánto guardas hoy. (4,4,5)",
+   "Se rompe la lavadora y no pasa nada. (4,4,4)"
   ],
-  "gancho": "Se rompe la lavadora. Y no pasa nada.",
-  "bucle": "La hoja se promete en la escena 3 y se paga al final",
-  "fuentes": [
-   "INE, Encuesta de Condiciones de Vida 2025 (05-02-2026): el 36,4 % de los hogares no puede afrontar gastos imprevistos",
-   "Cálculo propio: 1.000/365 = 2,74 €; precios de los imprevistos: ejemplos"
-  ],
+  "bucle": "El objeto de la escena 1 vuelve vacío o con «¿?» en la última: te toca a ti",
   "palabra_reto": "COLCHON",
-  "visual": "personaje CSF",
-  "experimentos": [
-   "E11"
-  ],
-  "mejoras_auditoria": [
-   "motivo para volver: se anuncia el próximo episodio",
-   "pregunta que pide conversación, no solo la palabra",
-   "una persona reconocible",
-   "40-60 s porque el tema se explica",
-   "regalo elaborado"
+  "fuentes": [
+   "Cálculo propio: 1 + 2 + … + 45 = 1.035 €; a la mitad, 517,50 €; una casilla por semana desde el 1-1-2027, 45 semanas (hasta el 11-11-2027)",
+   "INE, Encuesta de Condiciones de Vida 2025: el 36,4 % de los hogares no puede afrontar un gasto imprevisto"
   ]
  },
  "scenes": [
   {
-   "voz": "Se rompe la lavadora. Y no pasa nada. Porque tienes esto.",
-   "texto": "Se rompe la lavadora. Y no pasa nada. Porque tienes esto.",
+   "voz": "Son mil treinta y cinco. Solo tachando casillas.",
+   "texto": "Son 1.035. Solo tachando casillas.",
    "html": "<div></div>",
    "planos": [
     {
-     "accion": "mirar_objeto",
-     "por": "la factura de la avería",
-     "evento": "rompe",
-     "objeto": {
-      "tipo": "papel",
-      "titulo": "LAVADORA",
-      "cifra": "390 €"
+     "accion": "casillas",
+     "por": "se tachan las casillas una tras otra",
+     "evento": 2.1,
+     "datos": {
+      "todas": 1
      }
-    },
-    {
-     "accion": "encogerse",
-     "por": "no pasa nada",
-     "en": "Y"
-    },
-    {
-     "accion": "senalar_tarjeta",
-     "por": "esto: el colchón",
-     "en": "Porque"
     }
    ],
    "tarjeta": {
     "tipo": "cifra",
-    "titulo": "TU META EN 12 MESES · EP. 3",
-    "cifra": "1.000 €",
-    "sub": "tu colchón: 2,74 € al día"
+    "titulo": "TU META EN 12 MESES · N.º 3",
+    "cifra": "1.035 €",
+    "sub": "solo tachando casillas",
+    "en": -0.5,
+    "sub_en": -0.4
    }
   },
   {
-   "voz": "Más de uno de cada tres hogares en España no puede pagar un imprevisto. Lo dice el ine.",
-   "texto": "Más de 1 de cada 3 hogares en España no puede pagar un imprevisto. Lo dice el INE.",
+   "voz": "Es el reto de las casillas. Al final, te las llevas gratis.",
+   "texto": "Es el reto de las casillas. Al final, te las llevas gratis.",
    "html": "<div></div>",
    "planos": [
-    {
-     "accion": "caminar",
-     "por": "va andando al taller"
-    },
-    {
-     "accion": "cara",
-     "por": "preocupado",
-     "en": "no",
-     "entorno": "banco",
-     "expresion": "preocupado"
-    },
-    {
-     "accion": "abrir_brazos",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "Lo",
-     "entorno": "banco"
-    }
-   ],
-   "tarjeta": {
-    "tipo": "puntos",
-    "valor": 36,
-    "titulo": "de cada 100 hogares",
-    "sub": "INE, 36,4 % en 2025",
-    "en": "1"
-   }
-  },
-  {
-   "voz": "Vamos a salir de ese grupo en un año. Al final, tu hoja gratis con el calendario.",
-   "texto": "Vamos a salir de ese grupo en un año. Al final, tu hoja gratis con el calendario.",
-   "html": "<div></div>",
-   "planos": [
-    {
-     "accion": "dedo_arriba",
-     "por": "el plan (gesto)"
-    },
-    {
-     "accion": "senalar_tarjeta",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "grupo"
-    },
     {
      "accion": "mirar_objeto",
-     "por": "la hoja (gesto)",
-     "en": "final",
-     "evento": "hoja",
+     "por": "enseña su tablero",
+     "evento": "casillas",
      "objeto": {
       "tipo": "papel",
-      "titulo": "PLAN",
-      "cifra": "1.000 €"
-     }
+      "titulo": "45 CASILLAS",
+      "cifra": "1.035 €"
+     },
+     "entorno": "cocina"
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "habitacion"
     }
    ],
    "tarjeta": {
     "tipo": "regalo",
-    "titulo": "HOJA GRATIS",
     "palabra": "COLCHÓN",
+    "en": "Al",
     "palabra_en": "gratis"
    }
   },
   {
-   "voz": "Mil euros entre los días del año. Cada día, dos con setenta y cuatro.",
-   "texto": "1.000 euros entre los días del año. Cada día, 2,74.",
-   "html": "<div></div>",
-   "planos": [
-    {
-     "accion": "sacar_moneda",
-     "por": "saca lo de hoy"
-    },
-    {
-     "accion": "cara",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "del",
-     "expresion": "duda"
-    },
-    {
-     "accion": "soltar_moneda",
-     "por": "cae en el bote COLCHÓN",
-     "en": "2,74",
-     "evento": "2,74",
-     "etiqueta": "+2,74 €"
-    }
-   ],
-   "tarjeta": {
-    "tipo": "meta",
-    "titulo": "LA CUENTA",
-    "total": "1.000 €",
-    "dias": "365 días",
-    "dia": "2,74 €",
-    "en": "días",
-    "b_en": "2,74"
-   }
-  },
-  {
-   "voz": "Y no hace falta esperar a diciembre. En febrero ya cubres un pinchazo. En mayo, la lavadora. En septiembre, el dentista.",
-   "texto": "Y no hace falta esperar a diciembre. En febrero ya cubres un pinchazo. En mayo, la lavadora. En septiembre, el dentista.",
-   "html": "<div></div>",
-   "planos": [
-    {
-     "accion": "negar",
-     "por": "no hace falta esperar"
-    },
-    {
-     "accion": "cartera",
-     "por": "ya tienes para un pinchazo",
-     "en": "febrero"
-    },
-    {
-     "accion": "soltar_monedas",
-     "por": "sigue cayendo",
-     "en": "mayo",
-     "evento": "lavadora"
-    },
-    {
-     "accion": "celebrar",
-     "por": "cada vez más cubierto",
-     "en": "septiembre",
-     "evento": "dentista"
-    }
-   ],
-   "tarjeta": {
-    "tipo": "hitos",
-    "titulo": "LO QUE YA CUBRES (EJEMPLOS)",
-    "max": 1000,
-    "lineas": [
-     [
-      "Pinchazo",
-      "150 €",
-      "febrero"
-     ],
-     [
-      "Lavadora",
-      "390 €",
-      "mayo"
-     ],
-     [
-      "Dentista",
-      "700 €",
-      "septiembre"
-     ]
-    ]
-   }
-  },
-  {
-   "voz": "¿Dónde lo guardas? Aparte de tu cuenta de cada día, y donde puedas sacarlo hoy mismo. Esto no se invierte.",
-   "texto": "¿Dónde lo guardas? Aparte de tu cuenta de cada día, y donde puedas sacarlo hoy mismo. Esto no se invierte.",
+   "voz": "La regla: eliges un número del uno al cuarenta y cinco. Ese guardas, y lo tachas.",
+   "texto": "La regla: eliges un número del 1 al 45. Ese guardas, y lo tachas.",
    "html": "<div></div>",
    "planos": [
     {
      "accion": "pensar",
-     "por": "¿dónde? (gesto)",
-     "evento": "Aparte",
-     "entorno": "banco"
+     "por": "¿cuál elijo hoy?",
+     "evento": "número",
+     "entorno": "cafeteria"
     },
     {
-     "accion": "senalar_tarjeta",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "tu",
-     "entorno": "banco"
-    },
-    {
-     "accion": "dedo_arriba",
-     "por": "que esté disponible",
-     "en": "donde#2",
-     "entorno": "banco"
-    },
-    {
-     "accion": "negar",
-     "por": "no se invierte",
-     "en": "Esto",
-     "entorno": "banco"
+     "accion": "casillas",
+     "por": "guarda ese y lo tacha",
+     "evento": "tachas",
+     "en": "Ese",
+     "datos": {
+      "tacha": [
+       12
+      ],
+      "euros": "12 €"
+     }
     }
    ],
    "tarjeta": {
     "tipo": "lista",
-    "titulo": "DÓNDE GUARDARLO",
+    "titulo": "LA REGLA",
     "lineas": [
      [
-      "Aparte de la cuenta diaria",
-      "SÍ",
-      "Aparte"
+      "Eliges",
+      "del 1 al 45",
+      "45"
      ],
      [
-      "Que lo saques hoy mismo",
-      "SÍ",
-      "puedas"
+      "Guardas",
+      "ese número",
+      "guardas"
      ],
      [
-      "Invertido",
-      "NO",
-      "invierte"
+      "Lo tachas",
+      "✓",
+      "tachas"
      ]
     ]
    }
   },
   {
-   "voz": "Y una regla para no tocarlo: solo salud, casa y trabajo. Unas zapatillas en oferta no son una emergencia.",
-   "texto": "Y una regla para no tocarlo: solo salud, casa y trabajo. Unas zapatillas en oferta no son una emergencia.",
+   "voz": "¿Mala semana? Tachas el tres. ¿Acabas de cobrar? Vas a por el cuarenta.",
+   "texto": "¿Mala semana? Tachas el 3. ¿Acabas de cobrar? Vas a por el 40.",
    "html": "<div></div>",
    "planos": [
     {
-     "accion": "abrir_brazos",
-     "por": "la regla",
-     "entorno": "habitacion"
-    },
-    {
-     "accion": "senalar_tarjeta",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "solo",
-     "entorno": "habitacion"
-    },
-    {
-     "accion": "mirar_objeto",
-     "por": "la oferta en el móvil",
-     "en": "Unas",
-     "evento": "oferta",
-     "entorno": "habitacion",
-     "objeto": {
-      "tipo": "movil",
-      "titulo": "OFERTA",
-      "cifra": "-50 %"
+     "accion": "casillas",
+     "por": "mala semana: el tres",
+     "evento": "3",
+     "datos": {
+      "ya": [
+       12,
+       20
+      ],
+      "tacha": [
+       3
+      ],
+      "euros": "3 €"
      }
     },
     {
-     "accion": "cara",
-     "por": "mirada cómplice",
-     "en": "no#2",
-     "entorno": "habitacion",
-     "expresion": "complice"
+     "accion": "casillas",
+     "por": "recién cobrado: el cuarenta",
+     "evento": "40",
+     "en": "Acabas",
+     "datos": {
+      "ya": [
+       12,
+       20,
+       3,
+       33
+      ],
+      "tacha": [
+       40
+      ],
+      "euros": "40 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DECIDES TÚ",
+    "a": [
+     "Mala semana",
+     "3 €"
+    ],
+    "b": [
+     "Día de cobro",
+     "40 €"
+    ],
+    "en": "3",
+    "b_en": "40"
+   }
+  },
+  {
+   "voz": "A una por semana, en noviembre las tienes todas.",
+   "texto": "A 1 por semana, en noviembre las tienes todas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "casillas",
+     "por": "se llenan todas",
+     "evento": "todas",
+     "datos": {
+      "todas": 1,
+      "euros": "1.035 €"
+     }
     }
    ],
    "tarjeta": {
     "tipo": "cifra",
-    "titulo": "SOLO PARA",
-    "cifra": "SALUD · CASA · TRABAJO"
+    "titulo": "UNA POR SEMANA",
+    "cifra": "NOVIEMBRE",
+    "sub": "si empiezas el 1 de enero"
    }
   },
   {
-   "voz": "¿Lo usas? Perfecto, para eso está. Lo rellenas y sigues.",
-   "texto": "¿Lo usas? Perfecto, para eso está. Lo rellenas y sigues.",
+   "voz": "Y el día que se rompe la lavadora, la pagas y ya está.",
+   "texto": "Y el día que se rompe la lavadora, la pagas y ya está.",
    "html": "<div></div>",
    "planos": [
     {
-     "accion": "abrazar_pot",
-     "por": "abraza su colchón",
-     "entorno": "habitacion"
-    },
-    {
-     "accion": "cara",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "Lo#2",
-     "entorno": "habitacion"
+     "accion": "lavadora",
+     "por": "se rompe… y está pagada",
+     "evento": "pagas"
     }
    ],
    "tarjeta": {
     "tipo": "cifra",
     "titulo": "TU COLCHÓN",
-    "cifra": "1.000 €",
-    "sub": "y duermes tranquilo"
+    "cifra": "1.035 €",
+    "sub": "para cuando se rompa algo"
    }
   },
   {
-   "voz": "Comenta colchón y te llega la hoja. ¿Cuál fue tu último imprevisto? Próximo episodio: el carnet de conducir.",
-   "texto": "Comenta «COLCHÓN» y te llega la hoja. ¿Cuál fue tu último imprevisto? Próximo episodio: el carnet de conducir.",
+   "voz": "¿Te parece mucho? A la mitad son quinientos.",
+   "texto": "¿Te parece mucho? A la mitad son 500.",
    "html": "<div></div>",
    "planos": [
     {
-     "accion": "senalar_abajo",
-     "por": "comenta aquí abajo",
-     "entorno": "habitacion"
-    },
-    {
-     "accion": "cara",
-     "por": "pregunta",
-     "en": "Cuál",
-     "entorno": "habitacion",
-     "expresion": "duda"
-    },
-    {
-     "accion": "saludar",
-     "por": "hasta el próximo",
-     "en": "Próximo",
-     "entorno": "habitacion"
-    },
-    {
-     "accion": "senalar_tarjeta",
-     "por": "sigue la misma idea: cambio de encuadre para no parar el ritmo",
-     "en": "conducir",
+     "accion": "abrazar_pot",
+     "por": "con la mitad también hay bote",
+     "evento": "500",
      "entorno": "habitacion"
     }
    ],
    "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "517,50 €",
+    "sub": "la casilla 12, 6 €"
+   }
+  },
+  {
+   "voz": "Comenta colchón y te llega gratis. ¿Qué número tachas hoy?",
+   "texto": "Comenta «COLCHÓN» y te llega gratis. ¿Qué número tachas hoy?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "casillas",
+     "por": "el tablero vacío: te toca",
+     "evento": "número",
+     "datos": {
+      "tacha": [],
+      "ya": []
+     }
+    }
+   ],
+   "tarjeta": {
     "tipo": "regalo",
-    "titulo": "TU HOJA, GRATIS",
     "palabra": "COLCHÓN",
     "palabra_en": "Comenta"
    }
