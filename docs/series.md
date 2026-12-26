@@ -104,3 +104,5 @@ Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del d
 | Errores con el dinero | 4 | csf-136 | «Sin intereses» con comisión de apertura: 600 € en 3 cuotas + 3 % (18 €) = TAE 20,1 %; cierre SÍ/NO (E1, E4) |
 | Paradojas | 2 | csf-164 | Cae un 50 % y sube un 50 %: de 1.000 € a 750 €; para recuperar un −50 % hace falta +100 % (−25 % → +33 %); cierre SÍ/NO (E7) |
 | Errores con el dinero | 5 | csf-166 | Ahorrar lo que sobra: sin apartar 50 €/mes faltan 6.000 € en 10 años (sin intereses); arreglo, transferencia automática el día de cobro; 20 € → 2.400 € (E1, idea I06) |
+| Historias de dinero en 30 s | 3 | csf-172 | Ronald Read: gasolinero 25 años y conserje 17; 95 empresas, no vendía; casi 8 M$ al morir, 6 M$ al hospital y la biblioteca (Wikipedia, NBC); cierre SÍ/NO (E5) |
+| ¿A o B? | 2 | csf-174 | 100.000 € hoy o un céntimo que se duplica 30 días: día 24 aún pierde (83.886 €), día 30 5.368.709 €; interés compuesto; cierre «Comenta A o B» (E7) |

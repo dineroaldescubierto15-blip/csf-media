@@ -86,9 +86,10 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 29 | csf-169 | Bip (cada pago con tarjeta o móvil, 1 €: con 3 al día, 818 € el 30-9 y 1.095 € en 2027; a la mitad, 547,50 €) · BIP | `posts/recursos/reto-bip-2027.png` + web `plantillas/contador.html?v=bip` |
 | 30 | csf-170 | Semáforo (cada rojo que te para, 1 €: con 4 al día, 1.200 € el 27-10 y 1.460 € en 2027; a la mitad, 730 €; si conduces, apuntarlo al llegar) · SEMÁFORO | `posts/recursos/reto-semaforo-2027.png` + `…?v=semaforo` |
 | 31 | csf-171 | Día cero (cada día sin comprar nada, 10 €: uno sí y uno no, 183 días, 1.830 € en 2027; con 5 €, 915 €) · CERO | `posts/recursos/reto-cero-2027.png` + `…?v=cero` |
+| 32 | csf-173 | Despertador (de lunes a viernes, si no pospones la alarma, 5 €; finde libre: 261 días, 1.305 € en 2027; a la mitad, 652,50 €) · ALARMA | `posts/recursos/reto-alarma-2027.png` + web `plantillas/calendario-versiones.html?v=alarma` |
 csf-148 repite el N.º 9 (mismo guion que csf-94, con el personaje) para comparar solo la imagen.
 
-Siguiente número libre: **32**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **33**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
