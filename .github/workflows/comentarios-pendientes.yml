@@ -41,9 +41,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/p"
           python3 tools/comentarios_pendientes.py --dias "$DIAS" --buscar "$BUSCAR" --json "$RUNNER_TEMP/p/reels.json" $AVISAR
           python3 tools/stats_crypto.py cifrar "$RUNNER_TEMP/p" > /dev/null
-      # Los textos solo salen del workflow cifrados; la clave privada está en el data store (config-stats)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pendientes
-          path: stats/pendientes.*.enc
-          retention-days: 1
+      # Los textos solo salen cifrados (AES + RSA); la clave privada está en el data store (config-stats)
+      - name: Detalle cifrado
+        run: |
+          echo "TAR:$(base64 -w0 stats/pendientes.tar.enc)"
+          echo "CLAU:$(base64 -w0 stats/pendientes.clau.enc)"
