@@ -46,14 +46,14 @@
  },
  "scenes": [
   {
-   "voz": "Son mil. Solo con cien casillas.",
-   "texto": "Son 1.000. Solo con 100 casillas.",
+   "voz": "Son mil euros. Solo con cien casillas.",
+   "texto": "Son 1.000 euros. Solo con 100 casillas.",
    "html": "<div></div>",
    "planos": [
     {
      "accion": "tablero",
      "por": "las cien casillas llenándose",
-     "evento": 1.7,
+     "evento": 2.0,
      "datos": {
       "titol": "100 CASILLAS",
       "n": 100,
@@ -174,8 +174,8 @@
    }
   },
   {
-   "voz": "Con dos por semana, a mitad de año llevas más de quinientos.",
-   "texto": "Con 2 por semana, a mitad de año llevas más de 500.",
+   "voz": "Con dos por semana, a mitad de año llevas más de quinientos euros.",
+   "texto": "Con 2 por semana, a mitad de año llevas más de 500 euros.",
    "html": "<div></div>",
    "planos": [
     {
@@ -202,8 +202,8 @@
    }
   },
   {
-   "voz": "Y en diciembre, mil.",
-   "texto": "Y en diciembre, 1.000.",
+   "voz": "Y en diciembre, mil euros.",
+   "texto": "Y en diciembre, 1.000 euros.",
    "html": "<div></div>",
    "planos": [
     {
