@@ -241,6 +241,21 @@
    "inicio": "2026-12-29",
    "estado": "en prova",
    "evidencia": "Cerca del 27-12: els reptes entre dos amb penyora són dels que més es comparteixen a TikTok. En contra: a Instagram, els vídeos de més d’un minut es veuen molt menys que els curts; per això no passem de 60 s i es compara amb la versió de 33 s."
+  },
+  {
+   "id": "E17",
+   "nom": "Dues setmanes només amb reptes i taulers",
+   "hipotesi": "Si les tres franges són reptes o sèries amb tauler, l'abast i els seguidors pugen, i no es cansen entre ells.",
+   "canvi": "Del 28-12 al 10-1, cap vídeo de bitcoin, mites, errors, històries ni carrusels; com a màxim una notícia per setmana. Es compara amb els 14 dies anteriors (del 13 al 26-12). Si la mediana d'abast per Reel es dobla, s'adopta; si no, torna la barreja.",
+   "campo": "experimentos",
+   "valores": [
+    "E17"
+   ],
+   "metrica": "reach",
+   "metrica_nom": "Abast",
+   "inicio": "2026-12-28",
+   "estado": "en prova",
+   "evidencia": "Dels 70 vídeos que no eren repte, cap ha arribat a 400 persones; els reptes fan el 84 % de l'abast. Atenció: el gener també ajuda els reptes d'estalvi, i això pot inflar el resultat."
   }
  ]
 }

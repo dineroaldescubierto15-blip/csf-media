@@ -1,5 +1,7 @@
 # Bitcoin: 2 Reels por semana (lunes y jueves) desde el 09-12-2026
 
+> **En pausa del 28-12-2026 al 10-1-2027** (prueba E17 en `CLAUDE.md`): ningún Reel de bitcoin esos días.
+
 > Del 27-11 al 08-12 fue 1 al día (prueba de Pol). Resultado con estadísticas (09-12-2026): 8 Reels, 24 % visto, ~67 de
 > alcance y 0 envíos, por debajo del resto. Pol decidió bajarlo a 2 por semana y dar el sitio a los retos de ahorro
 > (`docs/retos.md`). Mejor ángulo de bitcoin: historia/curiosidad (pizzas 35 %, caída 52 % 33 %), no noticias del día.
