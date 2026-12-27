@@ -128,6 +128,9 @@ Lo esencial está resumido abajo; si dudas, léelo.
   modelos csf-139 a 142), hasta 3 intentos, y si no, cambia de idea. Al menos 2 de los 3 Reels del día con ≥ 72. `send_review.py` bloquea los que no llegan; solo pasa una noticia o un plazo real, con `CSF_BAJO_MOTIVO`.
 - **TABLERO NUMERADO (27-12-2026, análisis de los 4 éxitos; `docs/formula-exitos.md`, en prueba E15, MANDA en los retos)**: en la portada, desde el fotograma 0, un conjunto numerado (días, sobres, casillas) donde el número son los euros, sin cuentas ni «=»;
   «Son X. Solo…»; plantilla y palabra. Uno cada dos días a las 13:30, alternando con otro tipo de reto.
+- **PLAN DE LAS 13:30 HASTA EL 5-1-2027 (27-12-2026, Pol: «Programa el pla»; `docs/formula-exitos.md` §5)**: esas franjas ya están asignadas (csf-168, 140, 170, 152, 169, 149, 141, 144, 139, 150). **Programar = `prioridad` 2 + `fecha`
+  futura** (11:05Z del día para las 13:30, hora de invierno): Make no publica nada cuya `fecha` no haya llegado. No cambies esas fechas ni crees otros registros con `prioridad` 2 o 3 que las adelanten; los retos nuevos, `prioridad` 1 (salen a las 10:30 o 19:30).
+  Si uno no se aprueba a tiempo, pásalo al primer día libre tras el 5-1 y avisa a Pol. Nunca pongas una `fecha` futura a lo que deba salir ya.
 - **REGALOS SOLO SI VALEN LA PENA (17-12-2026, Pol)**: elaborados y muy útiles (herramienta que calcula su caso,
   plantilla que guarda el progreso); si un Reel del día no tiene un regalo así, va sin regalo. `docs/regalos.md`.
 - **UN REGALO (útil) EN LOS REELS (14-12-2026, petición de Pol; `docs/regalos.md`)**: el calendario (csf-94) prometió una plantilla

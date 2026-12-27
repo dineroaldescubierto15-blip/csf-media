@@ -25,6 +25,10 @@ Cifra enorme, cifra dorada sobre negro, 13:30, duración, ritmo de voz, volumen,
 ## 5. Reparto
 Un reto con tablero **cada dos días a las 13:30**, con otro tipo de reto entremedias: no quemarlos seguidos y poder comparar. En la cola cumplen la receta: csf-140, 144, 149, 150 y 152 (y csf-148, el mismo guion que csf-94: dejar pasar al menos 3 semanas).
 
+**Programado (27-12-2026, Pol)**, 13:30: 27-12 csf-168 · 28-12 csf-140 (tablero) · 29-12 csf-170 · 30-12 csf-152 (tablero) · 31-12 csf-169 · 1-1 csf-149 (tablero) · 2-1 csf-141 · 3-1 csf-144 (tablero) · 4-1 csf-139 · 5-1 csf-150 (tablero).
+
+Cómo se programa: `prioridad` 2 y `fecha` futura en el data store. El módulo de búsqueda de Make exige `fecha` anterior a ahora, así que el vídeo espera. La `fecha` va después de la franja anterior y antes del aviso previo (13:30 → 12:05 de Madrid). Sigue haciendo falta que Pol lo apruebe; si lo aprueba tarde, sale en la franja siguiente. El Studio lo enseña en «Aprovats» («Programat», «falta aprovar») y permite quitar la programación.
+
 ## 6. Límites y prueba (E15)
 Son 4 vídeos y la pauta se vio **después** de saber los resultados. Prueba: 5 con tablero frente a 5 sin él, misma franja, días alternos. A los 7 días del último: ≥ 2× de alcance mediano y > 16 s vistos → regla fija; < +25 % → se descarta.
 

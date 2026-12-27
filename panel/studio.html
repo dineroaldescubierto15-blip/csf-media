@@ -226,7 +226,7 @@ const medViews=()=>med(D.reels.filter(r=>r.edad_h>=24).map(r=>r.views));
 
 /* ---------- INICI ---------- */
 const VIEWS={};
-VIEWS.inici=()=>{
+VIEWS.inici=()=>{pla();
  const h=+new Date().toLocaleString('en-GB',{hour:'2-digit',hour12:false,timeZone:TZ});
  const hola=h<6?'Bona nit':h<13?'Bon dia':h<20?'Bona tarda':'Bon vespre';
  const pend=D.cola.filter(c=>c.estado==='pendiente'),apr=D.cola.filter(c=>c.estado==='aprobado');
@@ -301,7 +301,7 @@ function wireTip(){document.querySelectorAll('[data-ptip]').forEach(b=>b.onclick
 VIEWS.pendents=()=>{const p=D.cola.filter(c=>c.estado==='pendiente'),tabs=p.length?tipTabs(p):'';
  return `<h1>Pendents d’aprovació</h1><p class="lead">${p.length} vídeos esperant. Aprova’ls o rebutja’ls aquí mateix (o des de Telegram). Si cal canviar alguna cosa, deixa-hi una nota: la tasca del matí la llegeix i el refà.</p>${liveBar()}${tabs}
  ${p.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">${p.map(c=>`<div class="card vc" data-tcard="${tipusReel(c)}"${PTIP!=='tots'&&tipusReel(c)!==PTIP?' hidden':''}>${thumb(c.thumb)}<div>
- <div class="meta">${esc(c.id)} · creat ${dshort(c.fecha)} ${c.prioridad?`<span class="tag acc">prioritat ${c.prioridad}</span>`:''}${virTag(c.slug||c.id)}</div>
+ <div class="meta">${esc(c.id)} · ${progr(c)?`<span class="tag acc">Programat: ${esc(dlong(franjaDe(c).toISOString()))}</span>`:'creat '+dshort(c.fecha)} ${c.prioridad&&!progr(c)?`<span class="tag acc">prioritat ${c.prioridad}</span>`:''}${virTag(c.slug||c.id)}</div>
  <h3>${esc(title(c.caption))}</h3><div>${serieTag(c.serie)}${c.regalo?`<span class="tag">regal: ${esc(c.regalo)}</span>`:''}</div>
  <div class="row" style="margin:8px 0"><button class="btn" type="button" data-dec="aprobado" data-id="${esc(c.slug||c.id)}">Aprova</button><button class="btn ghost" type="button" data-dec="rechazado" data-id="${esc(c.slug||c.id)}">Rebutja</button>${url(c.video_url)?`<a class="btn ghost" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}${url(c.web)?`<a class="btn ghost" href="${url(c.web)}" target="_blank" rel="noopener">Regal</a>`:''}</div>
  <details><summary>Text del post</summary><pre>${esc(c.caption)}</pre></details>
@@ -347,26 +347,34 @@ VIEWS.revisions=()=>{const rs=STATE.revs;
 
 
 /* ---------- APROVATS ---------- */
-VIEWS.aprovats=()=>{const a=D.cola.filter(c=>c.estado==='aprobado').sort((x,y)=>(y.prioridad||0)-(x.prioridad||0)||String(x.fecha).localeCompare(String(y.fecha)));
- const slots=[];const now=new Date();let d=new Date(now);for(let k=0;slots.length<9&&k<10;k++){const ds=new Date(now.getTime()+k*864e5).toLocaleDateString('sv-SE',{timeZone:TZ});for(const hm of ['10:30','13:30','19:30']){const t=new Date(ds+'T'+hm+':00+01:00');if(t>now&&slots.length<9)slots.push(t)}}
- a.forEach((c,i)=>{c.sale=slots[i]?slots[i].toISOString():null});const byT={};a.forEach(c=>{if(c.sale)byT[new Date(c.sale).getTime()]=c});
- return `<h1>Aprovats</h1><p class="lead">L’ordre en què sortiran: primer la prioritat més alta i, a igualtat, el més antic. Make publica a les 10:30, 13:30 i 19:30. Mou-los amb les fletxes o tria’n la franja; si un no ha de sortir, torna’l a pendents.</p>${liveBar()}
+// Simula Make: a cada franja surt l'aprovat amb data ja passada, prioritat més alta i, a igualtat, el més antic. Una data futura = programat.
+const fT=c=>new Date(c.fecha).getTime()||0,progr=c=>c.prioridad===2&&fT(c)>Date.now();
+const ordre=(x,y)=>(y.prioridad||0)-(x.prioridad||0)||fT(x)-fT(y);
+function franges(n){const s=[],now=new Date();for(let k=0;s.length<n&&k<60;k++){const ds=new Date(now.getTime()+k*864e5).toLocaleDateString('sv-SE',{timeZone:TZ});for(const hm of ['10:30','13:30','19:30']){let t=new Date(ds+'T'+hm+':00+01:00');if(t.toLocaleTimeString('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit'})!==hm)t=new Date(ds+'T'+hm+':00+02:00');if(t>now&&s.length<n)s.push(t)}}return s}
+const franjaDe=c=>franges(180).find(t=>t.getTime()>=fT(c));
+function pla(){const slots=franges(90),rest=D.cola.filter(c=>c.estado==='aprobado'),by={};rest.forEach(c=>c.sale=null);
+ for(const t of slots){const c=rest.filter(c=>fT(c)<=t.getTime()).sort(ordre)[0];if(c){c.sale=t.toISOString();by[t.getTime()]=c;rest.splice(rest.indexOf(c),1)}}
+ const res={};D.cola.filter(c=>c.estado==='pendiente'&&progr(c)).forEach(c=>{const t=franjaDe(c);if(t)res[t.getTime()]=c});return {slots,by,res}}
+VIEWS.aprovats=()=>{const {slots,by,res}=pla();const a=aprList(),pr=D.cola.filter(c=>c.estado==='aprobado'&&progr(c)).sort((x,y)=>fT(x)-fT(y));
+ const plan=slots.filter((t,i)=>i<9||by[t.getTime()]||res[t.getTime()]);
+ return `<h1>Aprovats</h1><p class="lead">L’ordre en què sortiran: els programats, el seu dia; la resta, primer la prioritat més alta i, a igualtat, el més antic. Make publica a les 10:30, 13:30 i 19:30. Mou-los amb les fletxes o tria’n la franja; si un no ha de sortir, torna’l a pendents.</p>${liveBar()}
  <div class="grid" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
- <div>${a.length?a.map((c,i)=>`<div class="card vc" style="margin-bottom:10px">${thumb(c.thumb)}<div><div class="lab">#${i+1} · ${esc(c.sale?dlong(c.sale):'—')}</div><h3>${esc(title(c.caption))}</h3><div class="meta">${esc(c.id)} ${serieTag(c.serie)} ${c.prioridad?`<span class="tag acc">prioritat ${c.prioridad}</span>`:''}</div><div class="row" style="margin-top:8px"><button class="chip" type="button" data-mv="-1" data-id="${esc(c.slug||c.id)}" ${i===0?'disabled':''} aria-label="Puja una franja">↑</button><button class="chip" type="button" data-mv="1" data-id="${esc(c.slug||c.id)}" ${i===a.length-1?'disabled':''} aria-label="Baixa una franja">↓</button><label class="meta">Franja <select data-slot="${esc(c.slug||c.id)}">${a.map((_,j)=>`<option value="${j}" ${j===i?'selected':''}>${esc(slots[j]?dlong(slots[j].toISOString()):'#'+(j+1))}</option>`).join('')}</select></label>${c.prioridad>=3?'<span class="tag acc">surt a la propera passada</span>':`<button class="chip" type="button" data-ara="${esc(c.slug||c.id)}">Publica’l ja</button>`}</div>
- <div class="row" style="margin-top:6px">${url(c.video_url)?`<a class="btn ghost" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}<button class="btn ghost" type="button" data-dec="pendiente" data-id="${esc(c.slug||c.id)}">Torna a pendents</button><button class="btn ghost" type="button" data-dec="rechazado" data-id="${esc(c.slug||c.id)}">Rebutja</button></div><p class="saved" data-decmsg="${esc(c.slug||c.id)}" role="status"></p></div></div>`).join(''):'<div class="card empty">No hi ha res aprovat.</div>'}</div>
- <div class="card"><div class="lab">Pla de publicació</div>${slots.map(t=>{const c=byT[t.getTime()];return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span>${esc(dlong(t.toISOString()))}</span>${c?`<span class="tag ok">${esc(c.id)}</span>`:'<span class="tag warn">buida</span>'}</div>`}).join('')}<p class="src">Make publica sempre el següent de la llista a la propera franja: no pot deixar una franja buida i guardar un vídeo per més tard. Per endarrerir-ne un, puja’n un altre o torna’l a pendents.</p></div></div>`;};
+ <div>${pr.map(c=>`<div class="card vc" style="margin-bottom:10px">${thumb(c.thumb)}<div><div class="lab">Programat · ${esc(c.sale?dlong(c.sale):'—')}</div><h3>${esc(title(c.caption))}</h3><div class="meta">${esc(c.id)} ${serieTag(c.serie)}</div><div class="row" style="margin-top:8px"><button class="chip" type="button" data-desp="${esc(c.slug||c.id)}">Treu la programació</button><button class="chip" type="button" data-ara="${esc(c.slug||c.id)}">Publica’l ja</button><button class="btn ghost" type="button" data-dec="pendiente" data-id="${esc(c.slug||c.id)}">Torna a pendents</button></div><p class="saved" data-decmsg="${esc(c.slug||c.id)}" role="status"></p></div></div>`).join('')}${a.length?a.map((c,i)=>`<div class="card vc" style="margin-bottom:10px">${thumb(c.thumb)}<div><div class="lab">#${i+1} · ${esc(c.sale?dlong(c.sale):'—')}</div><h3>${esc(title(c.caption))}</h3><div class="meta">${esc(c.id)} ${serieTag(c.serie)} ${c.prioridad?`<span class="tag acc">prioritat ${c.prioridad}</span>`:''}</div><div class="row" style="margin-top:8px"><button class="chip" type="button" data-mv="-1" data-id="${esc(c.slug||c.id)}" ${i===0?'disabled':''} aria-label="Puja una franja">↑</button><button class="chip" type="button" data-mv="1" data-id="${esc(c.slug||c.id)}" ${i===a.length-1?'disabled':''} aria-label="Baixa una franja">↓</button><label class="meta">Franja <select data-slot="${esc(c.slug||c.id)}">${a.map((o,j)=>`<option value="${j}" ${j===i?'selected':''}>${esc(o.sale?dlong(o.sale):'#'+(j+1))}</option>`).join('')}</select></label>${c.prioridad>=3?'<span class="tag acc">surt a la propera passada</span>':`<button class="chip" type="button" data-ara="${esc(c.slug||c.id)}">Publica’l ja</button>`}</div>
+ <div class="row" style="margin-top:6px">${url(c.video_url)?`<a class="btn ghost" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}<button class="btn ghost" type="button" data-dec="pendiente" data-id="${esc(c.slug||c.id)}">Torna a pendents</button><button class="btn ghost" type="button" data-dec="rechazado" data-id="${esc(c.slug||c.id)}">Rebutja</button></div><p class="saved" data-decmsg="${esc(c.slug||c.id)}" role="status"></p></div></div>`).join(''):(pr.length?'':'<div class="card empty">No hi ha res aprovat.</div>')}</div>
+ <div class="card"><div class="lab">Pla de publicació</div>${plan.map(t=>{const c=by[t.getTime()],q=res[t.getTime()];return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span>${esc(dlong(t.toISOString()))}</span>${c?`<span class="tag ok">${esc(c.id)}</span>`:q?`<span class="tag acc">${esc(q.id)} · falta aprovar</span>`:'<span class="tag warn">buida</span>'}</div>`}).join('')}<p class="src">Els programats esperen el seu dia; la resta omple les altres franges per ordre. Un programat només surt si l’has aprovat abans de l’hora: si l’aproves tard, surt a la franja següent.</p></div></div>`;};
 
 after.aprovats=()=>{wireDec();wireLive();wireMove()};
-const aprList=()=>D.cola.filter(c=>c.estado==='aprobado').sort((x,y)=>(y.prioridad||0)-(x.prioridad||0)||String(x.fecha).localeCompare(String(y.fecha)));
+const aprList=()=>D.cola.filter(c=>c.estado==='aprobado'&&!progr(c)).sort(ordre);
 let MOVING=false;
 function wireMove(){const say=(id,t)=>{const m=document.querySelector(`[data-decmsg="${CSS.escape(id)}"]`);if(m)m.textContent=t};
- const lock=on=>document.querySelectorAll('[data-mv],[data-slot],[data-ara],[data-dec]').forEach(x=>x.disabled=on);
+ const lock=on=>document.querySelectorAll('[data-mv],[data-slot],[data-ara],[data-desp],[data-dec]').forEach(x=>x.disabled=on);
  const run=async(id,fn)=>{if(MOVING)return;MOVING=true;lock(true);say(id,'Canviant l’ordre a Make…');try{await fn();toast('Ordre desat a Make.');MOVING=false;go('aprovats',false)}catch(e){MOVING=false;lock(false);say(id,errTxt(e)+(e&&['server_unavailable','upstream_error'].includes(e.code)?' Toca «Actualitza des de Make» per veure com ha quedat.':''))}};
  const moveTo=(id,j)=>run(id,async()=>{const a=aprList();const i=a.findIndex(c=>(c.slug||c.id)===id);if(i<0||j===i)return;const o=a.slice();const [x]=o.splice(i,1);o.splice(j,0,x);await reorder(a,o)});
  document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const id=b.dataset.id,a=aprList(),i=a.findIndex(c=>(c.slug||c.id)===id);moveTo(id,Math.max(0,Math.min(a.length-1,i+ +b.dataset.mv)))});
  document.querySelectorAll('[data-slot]').forEach(sel=>sel.onchange=()=>moveTo(sel.dataset.slot,+sel.value));
  document.querySelectorAll('[data-ara]').forEach(b=>b.onclick=()=>{const id=b.dataset.ara;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Segur? Sortirà a la propera passada de Make';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Publica’l ja'}},6000);return}
-  run(id,async()=>{await patchRecords({[id]:{prioridad:3}});const c=D.cola.find(x=>(x.slug||x.id)===id);if(c)c.prioridad=3})})}
+  run(id,async()=>{const ch={prioridad:3,fecha:new Date(Date.now()-6e4).toISOString()};await patchRecords({[id]:ch});const c=D.cola.find(x=>(x.slug||x.id)===id);if(c)Object.assign(c,ch)})});
+ document.querySelectorAll('[data-desp]').forEach(b=>b.onclick=()=>{const id=b.dataset.desp;run(id,async()=>{const ch={prioridad:0,fecha:new Date(Date.now()-6e4).toISOString()};await patchRecords({[id]:ch});const c=D.cola.find(x=>(x.slug||x.id)===id);if(c)Object.assign(c,ch)})})}
 async function patchRecords(changes){const recs=await allRecords();const byK={};recs.forEach(r=>byK[r.key]=r);
  for(const k of Object.keys(changes)){const r=byK[k];if(!r)throw{code:'tool_error',message:'No trobo '+k+' a la cua.'};if(r.data.publicado_en)throw{code:'publicat'};
   const data={...r.data,...changes[k]};Object.keys(data).forEach(f=>{if(data[f]===null||data[f]===undefined)delete data[f]});await mk('data_store_record_update',{dataStoreId:DS,key:k,data})}}
@@ -420,7 +428,7 @@ function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el
 let calM=null;
 VIEWS.calendari=()=>{const now=new Date();if(!calM)calM=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1));
  const y=calM.getUTCFullYear(),m=calM.getUTCMonth(),first=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
- const pub={},sch={};D.reels.forEach(r=>{(pub[r.dia]=pub[r.dia]||[]).push(r)});D.cola.filter(c=>c.sale).forEach(c=>{const k=new Date(c.sale).toLocaleDateString('sv-SE',{timeZone:TZ});(sch[k]=sch[k]||[]).push(c)});
+ pla();const pub={},sch={};D.reels.forEach(r=>{(pub[r.dia]=pub[r.dia]||[]).push(r)});D.cola.filter(c=>c.sale).forEach(c=>{const k=new Date(c.sale).toLocaleDateString('sv-SE',{timeZone:TZ});(sch[k]=sch[k]||[]).push(c)});
  const today=now.toLocaleDateString('sv-SE',{timeZone:TZ});let cells='';
  for(let i=0;i<first;i++)cells+='<div class="d o"></div>';
  for(let d=1;d<=days;d++){const k=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const ps=pub[k]||[],ss=sch[k]||[];
