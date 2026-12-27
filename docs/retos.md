@@ -90,10 +90,11 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 33 | csf-175 | 100 sobres con tablero (numeras 100 sobres, abres uno y metes su número: 5.050 €; 2 por semana, 50 semanas; a la mitad, 2.525 €). Rehace csf-75, que no pedía nada · SOBRES | `posts/recursos/reto-100-sobres-2027.png` + web `plantillas/casillas.html?v=sobres` |
 | 34 | csf-176 | Enero (solo 31 días, el número del día: 496 €; el día 15, 120 €; del 25 al 31, 196 €; a la mitad, 248 €) · ENERO | `posts/recursos/reto-enero-2027.png` + `…calendario-versiones.html?v=enero` |
 | 35 | csf-177 | Viernes (cada viernes, el número del día: 53 viernes, 829 €; enero 75 €; el 1-1 es viernes; a la mitad, 414,50 €) · VIERNES | `posts/recursos/reto-viernes-2027.png` + `…?v=viernes` |
+| 36 | csf-182 | Quincena (del 1 al 15 de cada mes, el número del día; del 16 al 31, nada: 120 € al mes, 1.440 € en 2027; a la mitad, 720 €) · QUINCENA | `posts/recursos/reto-quincena-2027.png` + `…calendario-versiones.html?v=quincena` |
 csf-178 (serie en pareja, sin número): 52 semanas en pareja con tablero (cada domingo, el número de la semana: 1.378 € cada uno, 2.756 € entre dos; al revés para que diciembre sea 1 €) · PAREJA · web `casillas.html?v=semanas`.
 csf-148 repite el N.º 9 (mismo guion que csf-94, con el personaje) para comparar solo la imagen.
 
-Siguiente número libre: **36**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **37**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)

@@ -81,6 +81,7 @@ Alternancia: el reto del día sigue fijo (prioridad 1) y los otros 2 Reels del d
 | Tu meta en 12 meses | 3 | csf-140 | 45 casillas: eliges un número del 1 al 45, lo guardas y lo tachas (1.035 €) · COLCHON |
 | Tu meta en 12 meses | 4 | csf-141 | Matrícula: el último número de la primera que ves (1.200 € el 24-9 de media; 1.642 € en 2027) · CARNET |
 | Tu meta en 12 meses | 5 | csf-142 | Pinta tu piso: 5 € = 1 cuadrito de 365; baño en enero … entrada en diciembre (1.825 €) · LLAVES |
+| Tu meta en 12 meses | 6 | csf-181 | Táper: cada día que comes de táper, 4 €; con 4 por semana, 16 € y 832 € en un año (un móvil al contado); a la mitad, 416 € · TÁPER |
 | Reto en pareja | 1 | csf-143 | 52 semanas cruzadas: siempre 53 €, 2.756 € · JUNTOS |
 | Reto en pareja | 2 | csf-144 | Pares 2.850 € contra impares 2.888 € · PARES |
 | Reto en pareja | 3 | csf-145 | Piedra, papel o tijera: 1.095 € · TIJERA |
