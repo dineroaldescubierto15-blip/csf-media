@@ -388,33 +388,6 @@
    }
   },
   {
-   "voz": "El truco es el orden: repartes el día que cobras, no con lo que sobra.",
-   "texto": "El truco es el orden: repartes el día que cobras, no con lo que sobra.",
-   "html": "<div></div>",
-   "planos": [
-    {
-     "accion": "mirar_movil",
-     "por": "el día de cobro, lo primero",
-     "evento": "cobras",
-     "entorno": "oficina"
-    }
-   ],
-   "tarjeta": {
-    "tipo": "compara",
-    "titulo": "¿CUÁNDO REPARTES?",
-    "a": [
-     "A fin de mes",
-     "lo que sobra"
-    ],
-    "b": [
-     "El día 1",
-     "lo que decides"
-    ],
-    "en": "orden",
-    "b_en": "cobras"
-   }
-  },
-  {
    "voz": "¿Y en un año? De ahorro, tres mil seiscientos. Para tu futuro, mil ochocientos. En total, cinco mil cuatrocientos.",
    "texto": "¿Y en 1 año? De ahorro, 3.600. Para tu futuro, 1.800. En total, 5.400.",
    "html": "<div></div>",
