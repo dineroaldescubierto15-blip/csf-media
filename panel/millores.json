@@ -98,11 +98,11 @@
  "accions": [
   {
    "id": "seguir-dm",
-   "t": "Regal només per a seguidors",
-   "d": "El missatge automàtic demana seguir abans d’enviar la plantilla.",
+   "t": "Plantilla en dos missatges, amb botó",
+   "d": "Primer missatge que convida a seguir i, en tocar el botó, la plantilla. Provat el 27-12; actiu al csf-175 per mesurar-ho.",
    "qui": "Claude",
    "impacte": "Molt alt",
-   "estat": "decidir"
+   "estat": "en marxa"
   },
   {
    "id": "motiu",
