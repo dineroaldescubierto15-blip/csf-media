@@ -25,6 +25,17 @@ for base, who in (("https://graph.instagram.com/v22.0", "me"), ("https://graph.f
     if "_error" not in me:
         break
 uid = me["id"]
+if "--uno" in sys.argv:  # un Reel, todas las vías (27-12-2026, csf-175: Instagram contaba 7 y la API, 0)
+    mid = sys.argv[sys.argv.index("--uno") + 1]
+    ver = lambda n, d: print(f"{n:46s}", d.get("_error") and (d["_error"], d["_body"][:150]) or [((c.get("text") or "")[:24], len((c.get("replies") or {}).get("data", []))) for c in d.get("data", [])])
+    print(get(base, mid, {"fields": "comments_count,like_count,is_comment_enabled,media_product_type,timestamp,permalink"}))
+    F = "id,text,timestamp,hidden,replies{id,text}"
+    for v in ("v19.0", "v21.0", "v22.0", "v23.0", "v24.0", "v25.0"):
+        b = base.rsplit("/", 1)[0] + "/" + v; ver(v + " /comments", get(b, f"{mid}/comments", {"fields": F, "limit": 50}))
+    for n, pr in (("sin campos", {}), ("filter=stream", {"filter": "stream", "fields": F}), ("order=chronological", {"order": "chronological", "fields": F}), ("reverse", {"order": "reverse_chronological", "fields": F}), ("limit 1", {"limit": 1})): ver(n, get(base, f"{mid}/comments", pr))
+    d = get(base, mid, {"fields": "comments.limit(50){" + F + "}"}); ver("anidada", d.get("comments", d if "_error" in d else {}))
+    d = get(base, uid, {"fields": "media.limit(1){comments_count,comments{" + F + "}}"}); print("desde la cuenta:", str(d)[:300])
+    sys.exit()
 ms = get(base, f"{uid}/media", {"fields": "id,caption,timestamp,media_product_type,comments_count", "limit": N})
 for m in ms.get("data", []):
     mid = m["id"]
