@@ -37,6 +37,26 @@ for m in ms.get("data", []):
                 d = get(b2, f"{mid}/comments", dict({"fields": "id,timestamp", "limit": 50}, **extra))
                 print(f"  {v} {extra}: {len(d.get('data', []))}" + (f" ERROR {d.get('_body','')[:120]}" if "_error" in d else ""))
         continue
+    if "--vias" in sys.argv:  # 27-12-2026: «Cinco» a secas no llega y «5» o «Cinco gracias» sí. Solo recuentos.
+        if (m.get("comments_count") or 0) < 20: continue
+        import collections, re as _re
+        def lee(b, path, p, clave=None):
+            ids, after, pag, err = {}, None, 0, ""
+            while pag < 14:
+                d = get(b, path, dict(p, **({"after": after} if after else {}))); pag += 1
+                if "_error" in d: err = d["_body"][:140]; break
+                if clave: d = d.get(clave) or {}
+                ids.update({c["id"]: c for c in d.get("data", [])}); after = d.get("paging", {}).get("cursors", {}).get("after")
+                if clave or not after or not d.get("paging", {}).get("next"): break
+            return ids, err
+        ref, _ = lee(base, f"{mid}/comments", {"fields": "id,text", "limit": 50})
+        tx = collections.Counter(_re.sub(r"\s+", " ", (c.get("text") or "")).strip() for c in ref.values()); print("  referencia:", len(ref), "· textos repetidos:", {t[:14]: n for t, n in tx.items() if n > 1})
+        raiz = base.rsplit("/", 1)[0]
+        for nom, b, path, p, cl in [(v, f"{raiz}/{v}", f"{mid}/comments", {"fields": "id", "limit": 100}, None) for v in ("v19.0", "v21.0", "v23.0", "v24.0", "v25.0")] + [
+            ("anidado", base, mid, {"fields": "comments.limit(100){id}"}, "comments"), ("filter=stream", base, f"{mid}/comments", {"fields": "id", "limit": 50, "filter": "stream"}, None),
+            ("filter=toplevel", base, f"{mid}/comments", {"fields": "id", "limit": 50, "filter": "toplevel"}, None), ("sin fields", base, f"{mid}/comments", {}, None), ("limit 5", base, f"{mid}/comments", {"fields": "id", "limit": 5}, None)]:
+            ids, err = lee(b, path, p, cl); print(f"  {nom}: {len(ids)}, nuevos {len(set(ids) - set(ref))} {err}")
+        continue
     if "--completo" in sys.argv:  # 27-12-2026: todas las páginas por cada vía; ¿alguna devuelve los que faltan?
         if (m.get("comments_count") or 0) < 20: continue
         base_ids = set()
