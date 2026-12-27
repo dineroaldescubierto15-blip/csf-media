@@ -22,6 +22,12 @@ Cifra enorme, cifra dorada sobre negro, 13:30, duración, ritmo de voz, volumen,
 9. «Comenta PALABRA» + plantilla que valga la pena, siempre. 10. 28-34 s.
 **Prueba de los 3 segundos**: tapa el texto y mira la portada. ¿Se sabe qué hay que hacer mañana y cuántos euros tocan? Si hace falta un «=», no.
 
+### 4b. Lo que enseña la curva de retención de csf-165 (27-12-2026, una sola curva: pista, no regla)
+- **La regla sostiene**: desde que sale el calendario con los días marcados hasta la suma, casi nadie se va. Lo que se pierde, se pierde antes (paseo por la calle y tarjeta «Plantilla gratis», sin nada del reto en pantalla) y después de la cifra total.
+- **Enseña el tablero ya en la escena 2** (hacia el s 3,5), con la promesa de la plantilla encima; no un plano de paso.
+- **Tras la cifra total quedan pocos segundos de atención**: «a la mitad» y la petición en ≤ 7 s, el cierre en ≤ 4 s, y algo pendiente hasta el final (la respuesta a una pregunta, una casilla sin tachar). En csf-165 fueron 10,5 s, y 6 con el mismo plano.
+- Pedir a Pol la curva de csf-118 y la de los de E15 para confirmarlo.
+
 ## 5. Reparto
 Un reto con tablero **cada dos días a las 13:30**, con otro tipo de reto entremedias: no quemarlos seguidos y poder comparar. En la cola cumplen la receta: csf-140, 144, 149, 150 y 152 (y csf-148, el mismo guion que csf-94: dejar pasar al menos 3 semanas).
 
