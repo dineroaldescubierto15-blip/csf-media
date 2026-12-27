@@ -1,0 +1,87 @@
+{
+ "id": "reto-calendario-al-reves-2027",
+ "titulo": "Calendario al revés:",
+ "total": "5.738 €",
+ "sub": "El día 1 guardas 31 € (30 o 28 si el mes es más corto) y cada día, 1 € menos. El último, 1 €. Marca cada mes al acabarlo.",
+ "modo": "filas",
+ "cabecera": [
+  "Mes",
+  "Este mes",
+  "Acumulado"
+ ],
+ "filas": [
+  [
+   1,
+   "enero",
+   "496 €",
+   "496 €"
+  ],
+  [
+   2,
+   "febrero",
+   "406 €",
+   "902 €"
+  ],
+  [
+   3,
+   "marzo",
+   "496 €",
+   "1.398 €"
+  ],
+  [
+   4,
+   "abril",
+   "465 €",
+   "1.863 €"
+  ],
+  [
+   5,
+   "mayo",
+   "496 €",
+   "2.359 €"
+  ],
+  [
+   6,
+   "junio",
+   "465 €",
+   "2.824 €"
+  ],
+  [
+   7,
+   "julio",
+   "496 €",
+   "3.320 €"
+  ],
+  [
+   8,
+   "agosto",
+   "496 €",
+   "3.816 €"
+  ],
+  [
+   9,
+   "septiembre",
+   "465 €",
+   "4.281 €"
+  ],
+  [
+   10,
+   "octubre",
+   "496 €",
+   "4.777 €"
+  ],
+  [
+   11,
+   "noviembre",
+   "465 €",
+   "5.242 €"
+  ],
+  [
+   12,
+   "diciembre",
+   "496 €",
+   "5.738 €"
+  ]
+ ],
+ "truco": "La primera semana es la cara, <b>recién cobrado</b>. A la mitad: <b>2.869 €</b>."
+}
