@@ -1,0 +1,385 @@
+{
+ "slug": "csf-183_reel-smi-guardar-subida-910",
+ "voice": "csf",
+ "music_seed": 383,
+ "portada": {
+  "kicker": "SALARIO MÍNIMO 2027",
+  "tema": "negro",
+  "titulo": "Guarda la subida",
+  "cifra": "910 €",
+  "icono": "trending-up",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "SUBIDA",
+  "entorno": "oficina",
+  "analisis": {
+   "idea": "El SMI sube en enero de 1.221 a 1.286 € (14 pagas): 65 € brutos más por paga. Si apartas la subida el día de cobro, son 910 € brutos en 2027 sin notarlo, porque en 2026 vivías sin ellos. Vale para cualquier subida.",
+   "entornos": "Las 14 pagas como tablero (portada, total y cierre); la línea del BOE con lupa; el saldo que sube; dos sobres (nómina y subida); él en el salón de Navidad (se entera), en la oficina (cae en la cuenta) y en un piso vacío (cualquier subida).",
+   "nuevo": "nada: tablero de 14, folleto, saldo y sobres4 ya existen"
+  }
+ },
+ "plan": {
+  "formato": "Actualidad explicada convertida en juego (idea I30 del banco)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "14 pagas como tablero numerado; objetos a pantalla completa (BOE, saldo, sobres); personaje solo al reaccionar",
+  "bucle": "Las pagas tachadas de la portada vuelven vacías en el cierre: te toca",
+  "experimentos": [
+   "E7",
+   "E3"
+  ],
+  "idea_banco": "I30",
+  "idea": "La subida del salario mínimo como reto: apartarla el día de cobro. Dato oficial y regla de una frase.",
+  "gancho": "Son novecientos diez. Solo guardando la subida.",
+  "ganchos": [
+   "Son novecientos diez. Solo guardando la subida. (5,5,5)",
+   "En enero te suben sesenta y cinco euros. No los toques. (4,4,5)",
+   "El año pasado vivías sin esto. Guárdalo. (4,3,4)"
+  ],
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "70: 910 € y las pagas"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "90: dato oficial, 1.286"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "pico: +65 por paga"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "pico: la regla"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "pico: no la echas de menos"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "pago: 910 al año"
+   },
+   {
+    "escena": 7,
+    "nivel": "respiro",
+    "que": "giro: cualquier subida"
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "cierre: SÍ o NO"
+   }
+  ],
+  "donde_se_aplana": "E7: corta, con el gesto",
+  "por_que_se_comparte": "Noticia que afecta a millones de nóminas en enero, con una regla para cualquier subida",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "resultado primero",
+    "clave": "910 €",
+    "visual": "tablero de 14 pagas con tres tachadas; ficha +65 €",
+    "texto": "910 €"
+   },
+   {
+    "escena": 2,
+    "idea": "dato oficial",
+    "clave": "1.286",
+    "visual": "lupa sobre la línea del BOE",
+    "texto": "2026 1.221 € / 2027 1.286 €"
+   },
+   {
+    "escena": 3,
+    "idea": "la diferencia",
+    "clave": "65",
+    "visual": "la barra del saldo sube; lo ve en el móvil",
+    "texto": "+65 €"
+   },
+   {
+    "escena": 4,
+    "idea": "la regla",
+    "clave": "subida",
+    "visual": "dos sobres: nómina y subida",
+    "texto": "LA REGLA"
+   },
+   {
+    "escena": 5,
+    "idea": "por qué funciona",
+    "clave": "pasado",
+    "visual": "pensar en la oficina",
+    "texto": "1.221 €"
+   },
+   {
+    "escena": 6,
+    "idea": "el pago",
+    "clave": "910",
+    "visual": "las 14 pagas se tachan",
+    "texto": "910 €"
+   },
+   {
+    "escena": 7,
+    "idea": "giro",
+    "clave": "regla",
+    "visual": "se encoge: vale para todo",
+    "texto": "× 14"
+   },
+   {
+    "escena": 8,
+    "idea": "cierre",
+    "clave": "SÍ o NO",
+    "visual": "pagas vacías",
+    "texto": "SÍ / NO"
+   }
+  ],
+  "skills": [
+   "animation-principles"
+  ],
+  "fuentes": [
+   "Real Decreto 1013/2026 (BOE 19-11-2026): SMI 2027 de 1.286 € al mes en 14 pagas (+5,3 %); laboral-social.com, cuestioneslaborales.es, consultado el 27-12-2026",
+   "SMI 2026: 1.221 € (RD 126/2026, BOE-A-2026-3815)",
+   "Cálculo propio: 1.286 − 1.221 = 65 € brutos por paga; × 14 = 910 € brutos"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son novecientos diez. Solo guardando la subida.",
+   "texto": "Son 910. Solo guardando la subida.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las 14 pagas de 2027, cada una con su subida",
+     "evento": 1.9,
+     "datos": {
+      "n": 14,
+      "cols": 7,
+      "titol": "14 PAGAS DE 2027",
+      "ya": [
+       1,
+       2
+      ],
+      "tacha": [
+       3
+      ],
+      "euros": "+65 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SALARIO MÍNIMO 2027",
+    "cifra": "910 €",
+    "sub": "brutos, solo con la subida",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "En enero, el salario mínimo sube a mil doscientos ochenta y seis.",
+   "texto": "En enero, el salario mínimo sube a 1.286.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "folleto",
+     "por": "la línea del BOE con la nueva cifra",
+     "evento": "1.286",
+     "datos": {
+      "linea": "SMI 2027: 1.286 €",
+      "titulo": "BOE · REAL DECRETO 1013/2026",
+      "col": "#3f8a4a"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SMI · BOE 19-11-2026",
+    "a": [
+     "2026",
+     "1.221 €"
+    ],
+    "b": [
+     "2027",
+     "1.286 €"
+    ],
+    "b_en": "1.286"
+   }
+  },
+  {
+   "voz": "Son sesentaicinco euros más por paga.",
+   "texto": "Son 65 euros más por paga.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "la paga sube sesenta y cinco",
+     "evento": "65",
+     "datos": {
+      "de": 1221,
+      "a": 1286,
+      "base": 1400,
+      "txt": "+65 €"
+     }
+    },
+    {
+     "accion": "mirar_movil",
+     "por": "lo ve en el móvil",
+     "en": "más",
+     "evento": "paga",
+     "entorno": "salon_navidad"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CADA PAGA",
+    "cifra": "+65 €",
+    "sub": "en bruto"
+   }
+  },
+  {
+   "voz": "La regla: el día que cobras, apartas la subida antes de verla.",
+   "texto": "La regla: el día que cobras, apartas la subida antes de verla.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres4",
+     "por": "la nómina en un sobre y la subida en otro",
+     "evento": "subida",
+     "datos": {
+      "s": [
+       [
+        "NÓMINA",
+        "1.221 €"
+       ],
+       [
+        "SUBIDA",
+        "65 €"
+       ]
+      ],
+      "abre": 1
+     }
+    },
+    {
+     "accion": "portatil",
+     "por": "aparta la subida con una transferencia",
+     "en": "antes",
+     "evento": "verla",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LA REGLA",
+    "lineas": [
+     [
+      "El día que cobras",
+      "",
+      "cobras"
+     ],
+     [
+      "Apartas",
+      "65 €",
+      "subida"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "No la echas de menos: el año pasado vivías sin ella.",
+   "texto": "No la echas de menos: el año pasado vivías sin ella.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "cae en la cuenta: ya vivía con menos",
+     "evento": "pasado",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN 2026 COBRABAS",
+    "cifra": "1.221 €",
+    "sub": "y te llegaba",
+    "sub_en": "vivías"
+   }
+  },
+  {
+   "voz": "Catorce pagas. En bruto, son novecientos diez.",
+   "texto": "14 pagas. En bruto, son 910.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las catorce pagas, una a una",
+     "evento": "910",
+     "datos": {
+      "n": 14,
+      "cols": 7,
+      "titol": "14 PAGAS DE 2027",
+      "todas": 1,
+      "orden": 1,
+      "euros": "910 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN 2027",
+    "cifra": "910 €",
+    "sub": "brutos, sin notarlo"
+   }
+  },
+  {
+   "voz": "¿Te suben otra cifra? Misma regla.",
+   "texto": "¿Te suben otra cifra? Misma regla.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "sirve para cualquier subida",
+     "evento": "regla",
+     "entorno": "piso_vacio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TU SUBIDA",
+    "cifra": "× 14",
+    "sub": "apártala el día de cobro"
+   }
+  },
+  {
+   "voz": "¿Te la vas a guardar? Comenta sí o no.",
+   "texto": "¿Te la vas a guardar? Comenta SÍ o NO.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las pagas vacías: te toca",
+     "evento": "Comenta",
+     "datos": {
+      "n": 14,
+      "cols": 7,
+      "titol": "14 PAGAS DE 2027"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿TE LA GUARDAS?",
+    "cifra": "SÍ / NO",
+    "sub": "comenta"
+   }
+  }
+ ]
+}
