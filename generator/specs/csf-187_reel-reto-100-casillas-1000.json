@@ -1,0 +1,255 @@
+{
+ "slug": "csf-187_reel-reto-100-casillas-1000",
+ "voice": "csf",
+ "music_seed": 387,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 39",
+  "tema": "oro",
+  "titulo": "Solo 100 casillas",
+  "cifra": "1.000 €",
+  "icono": "layout-grid",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "piso_vacio",
+  "analisis": {
+   "idea": "Cien casillas de 10 €. Cada vez que puedes, guardas 10 € y pintas una. 1.000 € sin fechas ni calendario; a dos por semana, 50 semanas.",
+   "entornos": "El tablero de 100 casillas llenándose; el restaurante (los 10 € que te ahorras) y la habitación (la hoja en la pared).",
+   "nuevo": "nada, porque «tablero» ya admite 100 casillas; aquí se pintan todas del mismo valor"
+  }
+ },
+ "plan": {
+  "formato": "Reto con tablero numerado (docs/formula-exitos.md)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero numerado a pantalla completa desde el fotograma 0; el personaje, solo cuando reacciona",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E15"
+  ],
+  "idea": "Para quien odia los retos con fechas: el mismo valor siempre y ver cómo se llena. Total redondo.",
+  "guion_analisis": "Sin fechas: si una semana no puedes, no pasa nada. Dos por semana son 50 semanas. A la mitad, 500 €.",
+  "gancho": "Son mil. Solo con cien casillas.",
+  "ganchos": [
+   "Son mil. Solo con cien casillas. (5,5,5)",
+   "Un reto sin fechas. (4,3,5)",
+   "Pinta una y ya llevas diez. (3,4,5)"
+  ],
+  "palabra_reto": "CASILLAS",
+  "fuentes": [
+   "Cálculo propio: 100 × 10 € = 1.000 €; dos por semana, 50 semanas; a la mitad, 500 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil. Solo con cien casillas.",
+   "texto": "Son 1.000. Solo con 100 casillas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las cien casillas llenándose",
+     "evento": 1.7,
+     "datos": {
+      "titol": "100 CASILLAS",
+      "n": 100,
+      "cols": 10,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 39",
+    "cifra": "1.000 €",
+    "sub": "solo con 100 casillas",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto sin fechas. Al final, el tablero gratis.",
+   "texto": "Es el reto sin fechas. Al final, el tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "se pinta en el orden que quieras",
+     "evento": "fechas",
+     "datos": {
+      "titol": "100 CASILLAS",
+      "n": 100,
+      "cols": 10,
+      "tacha": [
+       34,
+       7,
+       58
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "CASILLAS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada vez que puedas, guardas diez euros. Y pintas una.",
+   "texto": "La regla: cada vez que puedas, guardas 10 euros. Y pintas 1.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "diez euros al bote",
+     "evento": "10",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "tablero",
+     "por": "una casilla pintada",
+     "en": "Y",
+     "evento": "1",
+     "datos": {
+      "titol": "100 CASILLAS",
+      "n": 100,
+      "cols": 10,
+      "ya": [
+       7,
+       34,
+       58
+      ],
+      "tacha": [
+       72
+      ],
+      "euros": "10 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Guardas",
+     "10 €"
+    ],
+    "b": [
+     "Pintas",
+     "1 casilla"
+    ],
+    "en": "10",
+    "b_en": "pintas"
+   }
+  },
+  {
+   "voz": "¿Una semana no puedes? No pasa nada. La casilla te espera.",
+   "texto": "¿1 semana no puedes? No pasa nada. La casilla te espera.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "sin culpa y sin perder el reto",
+     "evento": "nada",
+     "entorno": "restaurante"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI UNA SEMANA NO PUEDES",
+    "cifra": "0 €",
+    "sub": "sigues donde estabas",
+    "sub_en": "espera"
+   }
+  },
+  {
+   "voz": "Con dos por semana, a mitad de año llevas más de quinientos.",
+   "texto": "Con 2 por semana, a mitad de año llevas más de 500.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "medio tablero pintado",
+     "evento": "500",
+     "datos": {
+      "titol": "100 CASILLAS",
+      "n": 100,
+      "cols": 10,
+      "todas": 1,
+      "fins": 52,
+      "euros": "520 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DOS POR SEMANA, EN JUNIO",
+    "cifra": "520 €",
+    "sub": "26 semanas",
+    "sub_en": "año",
+    "en": "mitad"
+   }
+  },
+  {
+   "voz": "Y en diciembre, mil.",
+   "texto": "Y en diciembre, 1.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "el tablero, completo",
+     "evento": "1.000",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DOS POR SEMANA",
+    "a": [
+     "Junio",
+     "520 €"
+    ],
+    "b": [
+     "Diciembre",
+     "1.000 €"
+    ],
+    "en": "Y",
+    "b_en": "1.000"
+   }
+  },
+  {
+   "voz": "Comenta casillas y te llega gratis. ¿Cuántas pintarías este mes?",
+   "texto": "Comenta «CASILLAS» y te llega gratis. ¿Cuántas pintarías este mes?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero vacío: te toca",
+     "evento": "Cuántas",
+     "datos": {
+      "titol": "100 CASILLAS",
+      "n": 100,
+      "cols": 10
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "CASILLAS",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
