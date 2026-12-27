@@ -1,0 +1,273 @@
+{
+ "slug": "csf-176_reel-reto-enero-496",
+ "voice": "csf",
+ "music_seed": 376,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 34",
+  "tema": "oro",
+  "titulo": "Solo enero",
+  "cifra": "496 €",
+  "icono": "calendar-days",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "habitacion",
+  "analisis": {
+   "idea": "Solo 31 días: cada día de enero guardas el número del día. 496 € el 31 de enero, en plena cuesta de enero.",
+   "entornos": "El calendario de enero en la pared y la mesilla; él, en la habitación, solo para el truco y el final.",
+   "nuevo": "Plano «calendario_pared» (el mes entero, los días se rodean uno a uno)"
+  }
+ },
+ "plan": {
+  "formato": "Reto con tablero numerado (docs/formula-exitos.md)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero numerado a pantalla completa desde el fotograma 0; el personaje, solo cuando reacciona",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E15"
+  ],
+  "idea": "El calendario (csf-94), en su versión más corta: un mes. Quien duda con un año, puede con 31 días.",
+  "guion_analisis": "Compromiso pequeño; a mitad de mes ya hay cifra; la última semana es la dura y se da el truco (al revés).",
+  "gancho": "Son cuatrocientos noventa y seis. Solo en enero.",
+  "ganchos": [
+   "Son cuatrocientos noventa y seis. Solo en enero. (5,5,4)",
+   "Treinta y un días y casi quinientos euros. (4,5,4)",
+   "La cuesta de enero, al revés. (4,3,4)"
+  ],
+  "palabra_reto": "ENERO",
+  "fuentes": [
+   "Cálculo propio: 1 + … + 31 = 496 €; del 1 al 15, 120 €; del 25 al 31, 196 €; a la mitad, 248 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son cuatrocientos noventa y seis. Solo en enero.",
+   "texto": "Son 496. Solo en enero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "enero se rodea día a día",
+     "evento": 2.2,
+     "datos": {
+      "mes": 1,
+      "hasta": 31
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 34",
+    "cifra": "496 €",
+    "sub": "solo en enero",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de enero: treinta y un días y ya está. Al final, la plantilla gratis.",
+   "texto": "Es el reto de enero: 31 días y ya está. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "solo un mes: del uno al treinta y uno",
+     "evento": "31",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       1,
+       31
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "supermercado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "ENERO",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada día guardas el número del día. El uno, un euro. El diez, diez.",
+   "texto": "La regla: cada día guardas el número del día. El 1, 1 euro. El 10, 10.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el número del día es lo que guardas",
+     "evento": "10#2",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       1,
+       10
+      ],
+      "euros": "10 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE GUARDAS",
+    "lineas": [
+     [
+      "Día 1",
+      "1 €",
+      "1"
+     ],
+     [
+      "Día 10",
+      "10 €",
+      "10"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "El día quince ya llevas ciento veinte.",
+   "texto": "El día 15 ya llevas 120.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "soltar_monedas",
+     "por": "a mitad de mes, el bote ya pesa",
+     "evento": "120"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DÍA 15",
+    "cifra": "120 €",
+    "sub": "y vas por la mitad",
+    "sub_en": "120"
+   }
+  },
+  {
+   "voz": "La última semana es la dura: ciento noventa y seis. El truco: hazlo al revés, y empieza por el treinta y uno.",
+   "texto": "La última semana es la dura: 196. El truco: hazlo al revés, y empieza por el 31.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "la última semana, la más cara",
+     "evento": "196",
+     "datos": {
+      "mes": 1,
+      "desde": 25,
+      "hasta": 31,
+      "euros": "196 €"
+     }
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "al revés: el día uno, treinta y uno",
+     "en": "truco",
+     "evento": "31",
+     "datos": {
+      "mes": 1,
+      "reves": 1,
+      "tacha": [
+       1
+      ],
+      "euros": "31 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DÍA 1 · RECIÉN COBRADO",
+    "a": [
+     "Normal",
+     "1 €"
+    ],
+    "b": [
+     "Al revés",
+     "31 €"
+    ],
+    "en": "truco",
+    "b_en": "31"
+   }
+  },
+  {
+   "voz": "En plena cuesta de enero, tú tienes cuatrocientos noventa y seis.",
+   "texto": "En plena cuesta de enero, tú tienes 496.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "columnas",
+     "por": "semana a semana, el bote crece",
+     "evento": "enero",
+     "datos": {
+      "col": [
+       [
+        "1-7",
+        28
+       ],
+       [
+        "8-14",
+        77
+       ],
+       [
+        "15-21",
+        126
+       ],
+       [
+        "22-31",
+        265
+       ]
+      ],
+      "esc": 22,
+      "sufix": " €"
+     }
+    },
+    {
+     "accion": "celebrar",
+     "por": "a fin de mes, el total",
+     "en": "tú",
+     "evento": "496",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "31 DE ENERO",
+    "cifra": "496 €",
+    "sub": "a la mitad, 248 €",
+    "sub_en": "496"
+   }
+  },
+  {
+   "voz": "Comenta enero y te llega gratis. ¿Aguantas los treinta y un días?",
+   "texto": "Comenta «ENERO» y te llega gratis. ¿Aguantas los 31 días?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "enero vacío: te toca",
+     "evento": "31",
+     "datos": {
+      "mes": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "ENERO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "slug": "csf-175_reel-reto-100-sobres-tablero-5050",
+ "voice": "csf",
+ "music_seed": 375,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 33",
+  "tema": "oro",
+  "titulo": "100 sobres",
+  "cifra": "5.050 €",
+  "icono": "mail",
+  "pose": "alegria"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "habitacion",
+  "analisis": {
+   "idea": "Cien sobres numerados del 1 al 100. Abres uno, metes dentro su número en euros. A dos por semana, en 50 semanas los tienes todos: 5.050 €.",
+   "entornos": "El tablero de sobres manda; él aparece en la habitación solo para elegir y al ver el total.",
+   "nuevo": "Plano «tablero» (sobres numerados que se llenan y uno que sale en grande)"
+  }
+ },
+ "plan": {
+  "formato": "Reto con tablero numerado (docs/formula-exitos.md)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero numerado a pantalla completa desde el fotograma 0; el personaje, solo cuando reacciona",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E15"
+  ],
+  "idea": "Segunda versión de csf-75 (17,1 s vistos y sin palabra ni plantilla): misma regla, portada con el tablero, palabra y plantilla.",
+  "guion_analisis": "Regla de una frase, dos ejemplos (barato y caro), ritmo realista y total. En csf-75 el final iba primero y no se pedía nada.",
+  "gancho": "Son cinco mil cincuenta. Solo con cien sobres.",
+  "ganchos": [
+   "Son cinco mil cincuenta. Solo con cien sobres. (5,5,5)",
+   "Cien sobres. Cada semana abres dos. (4,4,4)",
+   "El sobre cien vale cien euros. (4,5,3)"
+  ],
+  "palabra_reto": "SOBRES",
+  "fuentes": [
+   "Cálculo propio: 1 + 2 + … + 100 = 5.050 €; a la mitad, 2.525 €; a 2 por semana desde el 1-1-2027, 50 semanas"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son cinco mil cincuenta. Solo con cien sobres.",
+   "texto": "Son 5.050. Solo con 100 sobres.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "los cien sobres se van llenando",
+     "evento": 2.2,
+     "datos": {
+      "titol": "100 SOBRES",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 33",
+    "cifra": "5.050 €",
+    "sub": "solo con 100 sobres",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de los cien sobres. Al final, te llevas el tablero gratis.",
+   "texto": "Es el reto de los 100 sobres. Al final, te llevas el tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero que te vas a llevar",
+     "evento": "tablero",
+     "datos": {
+      "titol": "100 SOBRES",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1,
+      "yaFins": 0,
+      "tacha": [
+       7,
+       23,
+       41,
+       68
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SOBRES",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: numeras los sobres del uno al cien. Abres uno y metes dentro su número.",
+   "texto": "La regla: numeras los sobres del 1 al 100. Abres 1 y metes dentro su número.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿cuál abro hoy?",
+     "evento": "sobres",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "tablero",
+     "por": "abre uno y mete dentro su número",
+     "en": "Abres",
+     "evento": "número",
+     "datos": {
+      "titol": "100 SOBRES",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1,
+      "ya": [
+       23,
+       41,
+       68
+      ],
+      "tacha": [
+       7
+      ],
+      "gran": 7,
+      "euros": "7 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LA REGLA",
+    "lineas": [
+     [
+      "Numeras",
+      "del 1 al 100",
+      "100"
+     ],
+     [
+      "Abres",
+      "1 sobre",
+      "Abres"
+     ],
+     [
+      "Metes",
+      "su número",
+      "número"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Mala semana? Abres el siete. ¿Acabas de cobrar? Vas a por el noventa.",
+   "texto": "¿Mala semana? Abres el 7. ¿Acabas de cobrar? Vas a por el 90.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "soltar_moneda",
+     "por": "siete euros al sobre pequeño",
+     "evento": "7",
+     "etiqueta": "+7 €"
+    },
+    {
+     "accion": "tablero",
+     "por": "recién cobrado, el noventa",
+     "en": "Acabas",
+     "evento": "90",
+     "datos": {
+      "titol": "100 SOBRES",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1,
+      "ya": [
+       7,
+       23,
+       41,
+       68,
+       12,
+       55
+      ],
+      "tacha": [
+       90
+      ],
+      "gran": 90,
+      "euros": "90 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ELIGES TÚ EL ORDEN",
+    "a": [
+     "Mala semana",
+     "7 €"
+    ],
+    "b": [
+     "Día de cobro",
+     "90 €"
+    ],
+    "en": "7",
+    "b_en": "90"
+   }
+  },
+  {
+   "voz": "A dos por semana, en diciembre los tienes todos.",
+   "texto": "A 2 por semana, en diciembre los tienes todos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "de dos en dos, se llenan",
+     "evento": "todos",
+     "datos": {
+      "titol": "2 SOBRES POR SEMANA",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1,
+      "todas": 1,
+      "orden": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "2 POR SEMANA",
+    "cifra": "DICIEMBRE",
+    "sub": "si empiezas el 1 de enero",
+    "sub_en": "diciembre"
+   }
+  },
+  {
+   "voz": "Y dentro hay cinco mil cincuenta.",
+   "texto": "Y dentro hay 5.050.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "el total de los cien sobres",
+     "evento": "5.050",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LOS 100 SOBRES",
+    "cifra": "5.050 €",
+    "sub": "a la mitad, 2.525 €",
+    "sub_en": "5.050"
+   }
+  },
+  {
+   "voz": "Comenta sobres y te llega gratis. ¿Qué número abres hoy?",
+   "texto": "Comenta «SOBRES» y te llega gratis. ¿Qué número abres hoy?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero vacío: te toca",
+     "evento": "número",
+     "datos": {
+      "titol": "100 SOBRES",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SOBRES",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

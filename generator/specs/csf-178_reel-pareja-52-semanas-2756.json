@@ -1,0 +1,267 @@
+{
+ "slug": "csf-178_reel-pareja-52-semanas-2756",
+ "voice": "csf",
+ "music_seed": 378,
+ "portada": {
+  "kicker": "RETO EN PAREJA · 52 SEMANAS",
+  "tema": "claro",
+  "titulo": "52 semanas en pareja",
+  "cifra": "2.756 €",
+  "icono": "heart",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "JUNTOS",
+  "entorno": "piso_vacio",
+  "analisis": {
+   "idea": "52 casillas, una por domingo. Los dos guardáis el número de la semana: 1.378 € cada uno, 2.756 € entre los dos.",
+   "entornos": "El tablero de 52 casillas (dos fichas por casilla, una por persona), la cafetería del domingo y la cocina con el bote de los dos.",
+   "nuevo": "El plano «tablero» de csf-175 con dos fichas por casilla"
+  }
+ },
+ "plan": {
+  "formato": "Reto en pareja, versión corta con tablero (nicho: las tablas de ahorro en pareja son lo más visto del mes)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero numerado a pantalla completa desde el fotograma 0; el personaje, solo cuando reacciona",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E15"
+  ],
+  "idea": "El reto de las 52 semanas, en pareja, con tablero y el truco que casi nadie da: al revés, para que diciembre no duela.",
+  "guion_analisis": "Versión de ~33 s de una idea que en csf-143 duró 57 s (19 % visto). Regla de una frase, medio año, problema real de Navidad y solución.",
+  "gancho": "Son dos mil setecientos, entre dos. Solo los domingos.",
+  "ganchos": [
+   "Son dos mil setecientos, entre dos. Solo los domingos. (5,5,5)",
+   "Un domingo, un euro cada uno. (4,4,5)",
+   "En Navidad tocan cincuenta y dos. O no. (4,4,3)"
+  ],
+  "palabra_reto": "PAREJA",
+  "fuentes": [
+   "Cálculo propio: 1 + 2 + … + 52 = 1.378 € por persona, 2.756 € entre dos; las 26 primeras semanas, 351 € cada uno (702 €); 2027 tiene 52 domingos"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son dos mil setecientos, entre dos. Solo los domingos.",
+   "texto": "Son 2.756, entre dos. Solo los domingos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "52 domingos, dos fichas en cada uno",
+     "evento": 2.4,
+     "datos": {
+      "titol": "52 DOMINGOS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETO EN PAREJA",
+    "cifra": "2.756 €",
+    "sub": "entre dos · solo los domingos",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de las cincuenta y dos semanas, en pareja. Al final, el tablero gratis.",
+   "texto": "Es el reto de las 52 semanas, en pareja. Al final, el tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "una casilla por semana",
+     "evento": "52",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "tacha": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quedaos, hay regalo",
+     "en": "Al",
+     "entorno": "piso_vacio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "PAREJA",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada domingo, los dos guardáis el número de la semana. En la uno, un euro. En la diez, diez.",
+   "texto": "La regla: cada domingo, los dos guardáis el número de la semana. En la 1, 1 euro. En la 10, 10.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "la semana diez: diez euros cada uno",
+     "evento": "10",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "yaFins": 0,
+      "tacha": [
+       1,
+       10
+      ],
+      "euros": "10 € + 10 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "CADA DOMINGO",
+    "nombres": [
+     "Tú",
+     "Tu pareja"
+    ],
+    "lineas": [
+     [
+      "1 €",
+      "1 €",
+      "1"
+     ],
+     [
+      "10 €",
+      "10 €",
+      "10"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "A mitad de año ya tenéis setecientos dos.",
+   "texto": "A mitad de año ya tenéis 702.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "medio tablero lleno",
+     "evento": "702",
+     "datos": {
+      "titol": "26 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "todas": 1,
+      "fins": 26,
+      "euros": "702 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A FINALES DE JUNIO",
+    "cifra": "702 €",
+    "sub": "entre los dos"
+   }
+  },
+  {
+   "voz": "¿Y en Navidad? Os tocan cincuenta y dos. El truco: hacedlo al revés. Lo caro, en enero. Y en diciembre, un euro.",
+   "texto": "¿Y en Navidad? Os tocan 52. El truco: hacedlo al revés. Lo caro, en enero. Y en diciembre, 1 euro.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "diciembre es el peor mes para el tramo caro",
+     "evento": "52",
+     "entorno": "banco"
+    },
+    {
+     "accion": "balanza",
+     "por": "lo caro en enero, lo barato en diciembre",
+     "en": "revés",
+     "evento": "diciembre",
+     "a": [
+      "Enero",
+      "52 €"
+     ],
+     "b": [
+      "Diciembre",
+      "1 €"
+     ],
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "AL REVÉS",
+    "a": [
+     "Enero",
+     "52 €"
+    ],
+    "b": [
+     "Diciembre",
+     "1 €"
+    ],
+    "en": "revés",
+    "b_en": "diciembre"
+   }
+  },
+  {
+   "voz": "Y juntos, dos mil setecientos cincuenta y seis.",
+   "texto": "Y juntos, 2.756.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote de los dos",
+     "evento": "2.756",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "52 SEMANAS · ENTRE DOS",
+    "cifra": "2.756 €",
+    "sub": "1.378 € cada uno",
+    "sub_en": "2.756"
+   }
+  },
+  {
+   "voz": "Comenta pareja y te llega gratis. ¿Quién de los dos se va a olvidar primero?",
+   "texto": "Comenta «PAREJA» y te llega gratis. ¿Quién de los 2 se va a olvidar primero?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero vacío: os toca",
+     "evento": "olvidar",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "PAREJA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

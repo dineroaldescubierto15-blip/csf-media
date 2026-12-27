@@ -329,6 +329,8 @@ def sonido(pl, voz, spec, out):
         elif n == "movil_tiempo": pon("pop", ev, .22)
         elif n == "casillas":
             D_ = p.get("datos") or {}; m = 12 if D_.get("todas") else max(1, len(D_.get("tacha") or [1])); [pon("scratch", a + max(.7, ev - a) * (i / (m - 1) if m > 1 else 1), .12 if m > 6 else .3, r.uniform(1.1, 1.5), .22) for i in range(m)]; pon("coin", ev + .1, .28) if D_.get("euros") else None
+        elif n in ("tablero", "calendario_pared"):
+            D_ = p.get("datos") or {}; m = 12 if D_.get("todas") or D_.get("hasta") else max(1, len(D_.get("tacha") or [1])); [pon("paper" if D_.get("sobre") and m == 1 else "scratch" if m < 7 else "tick", a + max(.7, ev - a) * (i / (m - 1) if m > 1 else 1), .13 if m > 6 else .28, r.uniform(1.0, 1.4), .22) for i in range(m)]; pon("coin", ev + .1, .28) if D_.get("euros") else None
         elif n == "lavadora": pon("rumble" if (ROOT / "generator/sfx/rumble.wav").exists() else "aire", a, .18, 1, max(.4, ev - a)); pon(golpe(.6, 70, 5, .16), ev + .1, 1); pon("cash", ev + .15, .14)
         elif n == "matricula": pon("swoosh", a, .2, .8); pon("pop", ev, .26); pon("coin", ev + .14, .3) if (p.get("datos") or {}).get("euros") else None
         elif n == "placas": [pon("swipe", a + max(.8, ev - a) * .85 * i / 5, .16, 1 + .05 * i) for i in range(5)]; pon("coin", ev, .34)
