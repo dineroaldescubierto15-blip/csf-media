@@ -73,3 +73,9 @@ No depende de cómo se pida: 5 versiones de la API, filtros, páginas y consulta
 Sin el id del comentario no se puede contestar ni enviar el privado: hay que hacerlo desde la app. Lo más rápido es responder «Escribe 5 (el número) y te llega» con otra palabra o alias que sí llegue: al comentarla, la plantilla sale sola.
 `comentarios_pendientes.py` avisa a Pol cada mañana si en un Reel de los últimos 3 días faltan 5 o más. Diagnóstico: workflow `diag-comentarios.yml`, `modo` = `--vias` o `--completo`.
 **Norma (27-12-2026, Pol)**: la palabra para comentar nunca es un número en letras. En pantalla, subtítulo y caption va la cifra («Comenta 5»), y la palabra en letras queda como alias. `render.py --comprobar` no deja pasar lo contrario. «MESES» también falló, así que ninguna palabra es segura al 100 %: si faltan comentarios, el aviso llega en minutos.
+
+## Plantilla en dos mensajes, con botón (27-12-2026, idea de Pol; EN PRUEBA)
+`tools/dm_boton.py` + workflow `probar-boton.yml`. 1) Al comentar llega un mensaje que invita a seguir, con dos botones: «Seguir la cuenta» (abre el perfil) y «Quiero mi plantilla».
+2) Al tocar el segundo, llega la plantilla del Reel y el enlace a todas; si Instagram dice que aún no nos sigue, se lo recuerda. **Llega a todo el que lo toca, siga o no**: las normas de spam prohíben condicionar un regalo a seguir.
+Sin webhook: se leen las conversaciones (`<ig>/conversations`, funciona con el token actual) cada ~10 s. Solo hay un primer mensaje por comentario: si el botón fallara, esa persona se queda sin plantilla. Por eso **no se activa para todos hasta que la prueba con la palabra BOTON salga bien**.
+Al activarlo: primero en un Reel, y comparar cuántos tocan el botón y cuántos nos siguen (el registro solo guarda recuentos).
