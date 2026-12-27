@@ -14,28 +14,12 @@ PERFIL = "https://www.instagram.com/capital.sin.filtros/"
 MARCA = "🎁 Todas las plantillas, gratis:"  # está en el segundo mensaje: si ya se envió, no se repite
 
 def entrar(tok):
-    """Devuelve (ig, conv, ids, tokconv). Token de Instagram: todo en /me. Token de Facebook: comentarios y envíos en la cuenta de Instagram y conversaciones en la página vinculada."""
+    """Devuelve (ig, conv, ids, tokconv). Token de Instagram: todo en /me. Token de Facebook: todo en la cuenta de Instagram."""
     uid = os.environ.get("IG_USER_ID", "").strip() or "17841428832055293"
     if tok.startswith("IG"):
         yo = R.call("GET", "me", {"fields": "user_id,id"}, tok); return yo["id"], yo["id"], {str(yo.get("id")), str(yo.get("user_id"))}, tok
-    R.BASE = f"https://graph.facebook.com/{R.VER}"; R.call("GET", uid, {"fields": "id"}, tok)
-    for ruta in ("me/accounts", "me"):  # token de usuario o ya de página
-        try:
-            d = R.call("GET", ruta, {"fields": "id,access_token,instagram_business_account{id}"}, tok)
-            for pg in d.get("data", [d]):
-                if (pg.get("instagram_business_account") or {}).get("id") == uid: return uid, pg["id"], {uid, pg["id"]}, pg.get("access_token") or tok
-        except RuntimeError as e: print(ruta.replace("/", " "), "→", e)
-    for ruta, f in (("me/permissions", None), ("me/accounts", "id,instagram_business_account{id},connected_instagram_account{id},tasks"), (uid + "/conversations", "id"), ("debug_token", None)):
-        try:
-            pr = {"fields": f} if f else {}
-            if ruta == "debug_token": pr["input_token"] = tok
-            if "conversations" in ruta: pr["platform"] = "instagram"
-            d = R.call("GET", ruta, pr, tok); x = d.get("data", d)
-            if ruta == "debug_token": print("token:", x.get("type"), x.get("scopes"), "páginas con permiso:", [(g.get("scope"), len(g.get("target_ids") or [])) for g in x.get("granular_scopes", [])], "caduca:", x.get("expires_at"))
-            elif "permissions" in ruta: print("permisos:", [(i["permission"], i["status"]) for i in x])
-            else: print(ruta.split("/")[-1], "→", len(x), [("ig" if i.get("instagram_business_account") else "sin ig", "coincide" if (i.get("instagram_business_account") or {}).get("id") == uid else "") for i in x][:3])
-        except RuntimeError as e: print(ruta.split("/")[-1], "→", e)
-    sys.exit("No encuentro la página vinculada a la cuenta de Instagram: faltan permisos en el token (pages_show_list).")
+    R.BASE = f"https://graph.facebook.com/{R.VER}"; R.call("GET", uid, {"fields": "id"}, tok)  # comprobado el 27-12-2026: <ig>/conversations funciona con este token
+    return uid, uid, {uid}, tok
 
 def primero(cfg, user=""):
     hola = f"¡@{user}, " if user else "¡"
@@ -58,13 +42,18 @@ def cfg_de(texto, claves):
     c = [dict(v, _slug=s) for s, v in claves["reels"].items() if R.titulo(v) in (texto or "")]
     return max(c, key=lambda v: (len(R.titulo(v)), bool(v.get("web")))) if c else None
 
+def propio(m, ids):
+    f = m.get("from") or {}
+    return str(f.get("id")) in ids or f.get("username") == "capital.sin.filtros"
+
 def pulsados(me, pag, ids, tok, claves, n, detalle=False):
     d = R.call("GET", f"{pag}/conversations", {"platform": "instagram", "limit": 25, "fields": "id,updated_time,messages.limit(6){id,created_time,from,message}"}, tok)
     for conv in d.get("data", []):
         ms = (conv.get("messages") or {}).get("data", [])
+        if detalle: n["propios"] = n.get("propios", 0) + any(propio(m, ids) for m in ms)
         if not ms: continue
-        i = next((k for k, m in enumerate(ms) if str((m.get("from") or {}).get("id")) not in ids and (m.get("message") or "").strip().lower() == BOTON.lower()), None)
-        if detalle and i is None and ms and str((ms[0].get("from") or {}).get("id")) not in ids: n["otros"] = n.get("otros", 0) + 1
+        i = next((k for k, m in enumerate(ms) if not propio(m, ids) and (m.get("message") or "").strip().lower() == BOTON.lower()), None)
+        if detalle and i is None and ms and not propio(ms[0], ids): n["otros"] = n.get("otros", 0) + 1
         if i is None or any(MARCA in (m.get("message") or "") for m in ms[:i]): continue
         quien = ms[i]["from"]["id"]
         cfg = next((c for c in (cfg_de(m.get("message"), claves) for m in ms[i + 1:]) if c), None) or claves.get("_defecto")
@@ -94,7 +83,7 @@ def prueba(minutos, palabra="BOTON"):
                     R.call("POST", f"{me}/messages", {"recipient": {"comment_id": c["id"]}, "message": primero(cfg, c.get("username") or "")}, tok); n["primeros"] += 1; print("PRIMER MENSAJE (con botones) aceptado por Instagram")
                     R.call("POST", f"{c['id']}/replies", {"message": R.publica(c["id"], cfg)}, tok)
             if k == 0: print("Conversaciones legibles:", len(R.call("GET", f"{pag}/conversations", {"platform": "instagram", "limit": 5, "fields": "id"}, tokc).get("data", [])))
-            if n["primeros"] or k == 0: pulsados(me, pag, ids, tokc, claves, n, True)
+            if n["primeros"] or k == 0: pulsados(me, pag, ids, tokc, claves, n, k == 0)
         except (RuntimeError, OSError) as e: print("ERROR:", e)
         if n != antes: print(datetime.datetime.utcnow().strftime("%H:%M:%S"), n, flush=True); antes = dict(n)
         k += 1; time.sleep(10)
