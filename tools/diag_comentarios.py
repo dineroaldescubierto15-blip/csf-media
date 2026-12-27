@@ -37,6 +37,21 @@ for m in ms.get("data", []):
                 d = get(b2, f"{mid}/comments", dict({"fields": "id,timestamp", "limit": 50}, **extra))
                 print(f"  {v} {extra}: {len(d.get('data', []))}" + (f" ERROR {d.get('_body','')[:120]}" if "_error" in d else ""))
         continue
+    if "--completo" in sys.argv:  # 27-12-2026: todas las páginas por cada vía; ¿alguna devuelve los que faltan?
+        if (m.get("comments_count") or 0) < 20: continue
+        base_ids = set()
+        for nom, extra in (("normal", {}), ("cronológico", {"order": "chronological"}), ("inverso", {"order": "reverse_chronological"}), ("lotes de 10", {"limit": 10}), ("sin next", {"_seguir": 1})):
+            seguir = extra.pop("_seguir", None); ids, after, pag, d = {}, None, 0, {}
+            while pag < 60:
+                d = get(base, f"{mid}/comments", dict({"fields": "id,timestamp,hidden,parent_id", "limit": 50}, **extra, **({"after": after} if after else {})))
+                if "_error" in d: print("   ERROR", d["_body"][:160]); break
+                pag += 1; ids.update({c["id"]: c for c in d.get("data", [])})
+                nuevo = d.get("paging", {}).get("cursors", {}).get("after")
+                if not nuevo or nuevo == after or not (seguir or d.get("paging", {}).get("next")): break
+                after = nuevo
+            base_ids = base_ids or set(ids); ts = sorted(c["timestamp"] for c in ids.values())
+            print(f"  {nom}: {len(ids)} en {pag} páginas, {len(set(ids) - base_ids)} nuevos, ocultos {sum(bool(c.get('hidden')) for c in ids.values())}, {ts[0] if ts else '-'} → {ts[-1] if ts else '-'}")
+        continue
     if "--rapido" in sys.argv:
         d = get(base, f"{mid}/comments", {"fields": "id,timestamp", "limit": 50})
         print(f"  API: {len(d.get('data', []))} de primer nivel" + (f" ERROR {d.get('_body','')[:150]}" if "_error" in d else "")); continue

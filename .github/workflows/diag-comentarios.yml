@@ -7,6 +7,10 @@ on:
         description: "Cuántos Reels recientes revisar"
         required: false
         default: "4"
+      modo:
+        description: "--versiones, --rapido o --completo"
+        required: false
+        default: "--versiones"
 permissions:
   contents: read
 jobs:
@@ -19,4 +23,4 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python3 tools/diag_comentarios.py "${{ inputs.n }}" --versiones
+        run: python3 tools/diag_comentarios.py "${{ inputs.n }}" ${{ inputs.modo }}
