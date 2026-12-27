@@ -3,10 +3,12 @@
 la plantilla del Reel y el enlace a todas. Sin webhook: se leen las conversaciones cada pocos segundos. Ver docs/respuestas.md.
 
   IG_TOKEN=... python3 tools/dm_boton.py --prueba [--minutos 60]   solo contesta a comentarios con la palabra de prueba (BOTON)
+  IG_TOKEN=... python3 tools/dm_boton.py --toques [--minutos 58]   segundo mensaje a quien toca el botón (de fondo en responder-comentarios.yml)
+El primer mensaje lo envía responder_comentarios.py en los Reels con "boton": true en respuestas/claves.json.
 
 El segundo mensaje llega a quien toca el botón, siga o no la cuenta (las normas de spam prohíben condicionar un regalo a seguir).
 Registro público: solo recuentos y errores; nunca nombres, ids ni textos de nadie."""
-import json, sys, time, datetime, os, re
+import json, sys, time, datetime, os, re, urllib.parse, urllib.request
 import responder_comentarios as R
 
 BOTON = "Quiero mi plantilla"  # ≤ 20 caracteres; también es el texto que se busca en la conversación
@@ -66,6 +68,39 @@ def pulsados(me, pag, ids, tok, claves, n, detalle=False):
         except Exception: hace = -1
         print(f"SEGUNDO MENSAJE enviado {hace} s después del toque")
 
+def toques(minutos, cada=3):
+    """Bucle rápido: cada ~3 s mira qué conversaciones han cambiado y solo lee esas. Corre de fondo en responder-comentarios.yml."""
+    tok = os.environ["IG_TOKEN"].strip(); me, pag, ids, tokc = entrar(tok); claves = json.loads((R.ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))
+    todas = {"regalo": "todas las plantillas", "web": R.HUB}; fin = time.time() + minutos * 60; visto, hecho, falla = {}, set(), {}; n = {"toques": 0, "siguen": 0, "no_siguen": 0, "sin_dato": 0, "errores": 0}; seg = []; uso = 0
+    while time.time() < fin:
+        t0 = time.time()
+        try:
+            url = f"{R.BASE}/{pag}/conversations?" + urllib.parse.urlencode({"platform": "instagram", "limit": 50 if not visto else 20, "fields": "id,updated_time", "access_token": tokc})
+            with urllib.request.urlopen(url, timeout=30) as r:
+                d = json.load(r)
+                if time.time() > uso: print("uso de la API:", r.headers.get("x-app-usage"), flush=True); uso = time.time() + 600
+            for conv in d.get("data", []):
+                if visto.get(conv["id"]) == conv["updated_time"]: continue
+                ms = R.call("GET", conv["id"], {"fields": "messages.limit(8){id,created_time,from,message}"}, tokc).get("messages", {}).get("data", [])
+                visto[conv["id"]] = conv["updated_time"]
+                i = next((k for k, m in enumerate(ms) if not propio(m, ids) and (m.get("message") or "").strip().lower() == BOTON.lower()), None)
+                if i is None or ms[i]["id"] in hecho or any(MARCA in (m.get("message") or "") for m in ms[:i]): continue
+                hace = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.strptime(ms[i]["created_time"], "%Y-%m-%dT%H:%M:%S%z")).total_seconds()
+                if hace > 23 * 3600: continue  # fuera de la ventana de 24 h
+                quien = ms[i]["from"]["id"]; cfg = next((c for c in (cfg_de(m.get("message"), claves) for m in ms[i + 1:]) if c), None) or todas
+                try: sigue = R.call("GET", quien, {"fields": "is_user_follow_business"}, tok).get("is_user_follow_business")
+                except RuntimeError: sigue = None
+                try: R.call("POST", f"{me}/messages", {"recipient": {"id": quien}, "message": {"text": segundo(cfg, sigue)}}, tok)
+                except RuntimeError as e:
+                    n["errores"] += 1; falla[ms[i]["id"]] = falla.get(ms[i]["id"], 0) + 1; print("ERROR al enviar el segundo mensaje:", e, flush=True)
+                    if falla[ms[i]["id"]] < 3: visto.pop(conv["id"], None)
+                    continue
+                hecho.add(ms[i]["id"]); n["toques"] += 1; n["siguen" if sigue else "no_siguen" if sigue is False else "sin_dato"] += 1; seg.append(round(hace)); print("segundo mensaje enviado", round(hace), "s después del toque ·", n, flush=True)
+        except (RuntimeError, OSError, ValueError, KeyError) as e:
+            n["errores"] += 1; print("ERROR en los toques:", type(e).__name__, str(e)[:160] if isinstance(e, RuntimeError) else "", flush=True); time.sleep(min(60, 5 * n["errores"]))
+        time.sleep(max(.5, cada - (time.time() - t0)))
+    print("FIN toques", n, "segundos:", seg[-20:])
+
 def prueba(minutos, palabra="BOTON"):
     tok = os.environ["IG_TOKEN"].strip(); me, pag, ids, tokc = entrar(tok)
     claves = json.loads((R.ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))
@@ -92,5 +127,5 @@ def prueba(minutos, palabra="BOTON"):
     print("FIN", n)
 
 if __name__ == "__main__":
-    if "--prueba" not in sys.argv: sys.exit(__doc__)
-    prueba(int(sys.argv[sys.argv.index("--minutos") + 1]) if "--minutos" in sys.argv else 60)
+    minutos = float(sys.argv[sys.argv.index("--minutos") + 1]) if "--minutos" in sys.argv else 60
+    toques(minutos) if "--toques" in sys.argv else prueba(minutos) if "--prueba" in sys.argv else sys.exit(__doc__)

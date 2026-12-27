@@ -55,6 +55,8 @@ jobs:
           fi
           # 18 pasadas, una cada 3 minutos (~54 min; 13-12-2026: con 27 min quedaban huecos de 1 h por los retrasos del cron). Un fallo en una pasada no corta las siguientes.
           nerr=0
+          # Plantilla en dos mensajes (27-12-2026, Pol): quien toca «Quiero mi plantilla» la recibe en segundos. De fondo toda la hora.
+          (python3 -u tools/dm_boton.py --toques --minutos 64 > toques.log 2>&1 || true) & toques=$!
           for i in $(seq 1 18); do
             echo "== Pasada $i ($(date -u +%H:%M) UTC)"
             python3 tools/responder_comentarios.py > pasada.log 2>&1 && rc=0 || rc=$?
@@ -79,6 +81,7 @@ jobs:
             if [ "$i" -lt 18 ]; then sleep 180; fi
           done
           python3 tools/vigilancia_respuestas.py errores "$nerr" || true
+          kill $toques 2>/dev/null || true; echo "== Toques del botón"; tail -n 60 toques.log
       - name: Guardar los comentarios de TikTok contestados
         if: always()
         run: |

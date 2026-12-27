@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       minutos: {description: "Minutos de escucha", required: false, default: "60"}
+      modo: {description: "--prueba o --toques", required: false, default: "--toques"}
 permissions:
   contents: read
 concurrency: {group: probar-boton, cancel-in-progress: true}
@@ -17,4 +18,4 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           MIN: ${{ inputs.minutos }}
-        run: python3 -u tools/dm_boton.py --prueba --minutos "$MIN"
+        run: python3 -u tools/dm_boton.py ${{ inputs.modo }} --minutos "$MIN"

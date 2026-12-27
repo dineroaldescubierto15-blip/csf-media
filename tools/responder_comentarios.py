@@ -291,6 +291,16 @@ def main():
                 cfg_c = dict(cfg_c, _slug=claves["pruebas"][prueba] if prueba else slug)
                 user = c.get("username") or (c.get("from") or {}).get("username") or ""
                 try:
+                    if cfg_c.get("boton"):  # dos mensajes (27-12-2026, Pol): invitación con botones; la plantilla la envía tools/dm_boton.py al tocar
+                        import dm_boton
+                        try: call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": dm_boton.primero(cfg_c, user)}, tok)
+                        except RuntimeError as e:  # si Instagram rechaza los botones, el mensaje de siempre
+                            if "2534025" in str(e): raise
+                            print(f"{slug}: botones rechazados, va el texto: {e}")
+                            call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": (mensaje_web if cfg_c.get("web") else mensaje)(cfg_c, user)}}, tok)
+                        call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
+                        total["enviados"] += 1; n["enviados"] += 1; total["con_boton"] = total.get("con_boton", 0) + 1
+                        continue
                     if cfg_c.get("web"):  # plantilla interactiva (GitHub Pages): un texto con el enlace
                         call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje_web(cfg_c, user)}}, tok)
                         call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
