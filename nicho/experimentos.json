@@ -256,6 +256,21 @@
    "inicio": "2026-12-28",
    "estado": "en prova",
    "evidencia": "Dels 70 vídeos que no eren repte, cap ha arribat a 400 persones; els reptes fan el 84 % de l'abast. Atenció: el gener també ajuda els reptes d'estalvi, i això pot inflar el resultat."
+  },
+  {
+   "id": "E18",
+   "nom": "Reels de prova: tauler o personatge a la portada",
+   "hipotesi": "El tauler numerat des del primer fotograma reté més als 3 segons que el personatge amb la xifra gran.",
+   "canvi": "Mateix repte en dues versions que només canvien l'escena 1, pujades per Pol com a Reels de prova (docs/trial-reels.md). S'adopta si guanya en 4 de 5 parelles.",
+   "campo": "experimentos",
+   "valores": [
+    "E18"
+   ],
+   "metrica": "reach",
+   "metrica_nom": "Retenció a 3 s (a mà)",
+   "inicio": "2026-12-28",
+   "estado": "en prova",
+   "evidencia": "csf-165 obre amb el personatge i csf-118 i csf-94 amb el tauler: els tres han funcionat, i no sabem quina portada ajuda més."
   }
  ]
 }

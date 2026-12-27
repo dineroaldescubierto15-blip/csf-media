@@ -303,7 +303,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    clave del registro `config-stats` (`docs/estadisticas.md`), lee `resum.md` y ajusta
    formatos, ganchos y temas según el % visto y los envíos; anota 1-2 conclusiones en el resumen.
    **Trial Reels ya activados (27-12-2026)**: Instagram → Tipo de perfil y herramientas → «Reels de prueba»;
-   los sube Pol a mano, en modo manual, para probar 2 ganchos del mismo Reel con no seguidores (13-12-2026).
+   los sube Pol a mano, en modo manual, para probar 2 ganchos del mismo Reel con no seguidores (`docs/trial-reels.md`).
 2d. **Panell CSF (17-12-2026, petició de Pol)**: https://claude.ai/artifact/A2eTxURH6V4eBKvp1Xyr8c (artefacte de tipus Data:
    miniatures, totes les mètriques per vídeo, comparativa, què funciona, pendents, audiència i "Anàlisi i propostes").
    Cada dia, després de 2c: `tools/historial_stats.py <fora del repo>/historial.json` → guarda la cua del data store
