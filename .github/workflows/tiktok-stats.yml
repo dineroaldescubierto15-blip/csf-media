@@ -18,6 +18,7 @@ jobs:
       - env:
           NICHO_DIR: ${{ runner.temp }}/tt
           CSF_CRYPTO_NOMBRE: tiktok
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
         run: |
           pip install -q "yt-dlp[default,curl-cffi]"
           for i in 1 2 3; do python3 tools/tiktok_stats.py && break; sleep 20; done
