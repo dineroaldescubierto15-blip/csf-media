@@ -13,6 +13,20 @@ BOTON = "Quiero mi plantilla"  # ≤ 20 caracteres; también es el texto que se 
 PERFIL = "https://www.instagram.com/capital.sin.filtros/"
 MARCA = "🎁 Todas las plantillas, gratis:"  # está en el segundo mensaje: si ya se envió, no se repite
 
+def entrar(tok):
+    """Devuelve (ig, conv, ids, tokconv). Token de Instagram: todo en /me. Token de Facebook: comentarios y envíos en la cuenta de Instagram y conversaciones en la página vinculada."""
+    uid = os.environ.get("IG_USER_ID", "").strip() or "17841428832055293"
+    if tok.startswith("IG"):
+        yo = R.call("GET", "me", {"fields": "user_id,id"}, tok); return yo["id"], yo["id"], {str(yo.get("id")), str(yo.get("user_id"))}, tok
+    R.BASE = f"https://graph.facebook.com/{R.VER}"; R.call("GET", uid, {"fields": "id"}, tok)
+    for ruta in ("me/accounts", "me"):  # token de usuario o ya de página
+        try:
+            d = R.call("GET", ruta, {"fields": "id,access_token,instagram_business_account{id}"}, tok)
+            for pg in d.get("data", [d]):
+                if (pg.get("instagram_business_account") or {}).get("id") == uid: return uid, pg["id"], {uid, pg["id"]}, pg.get("access_token") or tok
+        except RuntimeError as e: print(ruta.replace("/", " "), "→", e)
+    sys.exit("No encuentro la página vinculada a la cuenta de Instagram: faltan permisos en el token (pages_show_list).")
+
 def primero(cfg, user=""):
     hola = f"¡@{user}, " if user else "¡"
     t = (f"{hola}{R.titulo(cfg)} ya está lista! 📩\n\n"
@@ -34,8 +48,8 @@ def cfg_de(texto, claves):
     c = [dict(v, _slug=s) for s, v in claves["reels"].items() if R.titulo(v) in (texto or "")]
     return max(c, key=lambda v: (len(R.titulo(v)), bool(v.get("web")))) if c else None
 
-def pulsados(me, ids, tok, claves, n, detalle=False):
-    d = R.call("GET", f"{me}/conversations", {"platform": "instagram", "limit": 25, "fields": "id,updated_time,messages.limit(6){id,created_time,from,message}"}, tok)
+def pulsados(me, pag, ids, tok, claves, n, detalle=False):
+    d = R.call("GET", f"{pag}/conversations", {"platform": "instagram", "limit": 25, "fields": "id,updated_time,messages.limit(6){id,created_time,from,message}"}, tok)
     for conv in d.get("data", []):
         ms = (conv.get("messages") or {}).get("data", [])
         if not ms: continue
@@ -54,8 +68,8 @@ def pulsados(me, ids, tok, claves, n, detalle=False):
         print(f"SEGUNDO MENSAJE enviado {hace} s después del toque")
 
 def prueba(minutos, palabra="BOTON"):
-    tok = os.environ["IG_TOKEN"].strip(); yo = R.call("GET", "me", {"fields": "user_id,id"}, tok); me = yo["id"]
-    ids = {str(yo.get("id")), str(yo.get("user_id"))}; claves = json.loads((R.ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))
+    tok = os.environ["IG_TOKEN"].strip(); me, pag, ids, tokc = entrar(tok)
+    claves = json.loads((R.ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))
     caps = R.slug_por_caption(set(claves["reels"])); fin = time.time() + minutos * 60; n = {"primeros": 0, "segundos": 0}; k = 0; vistos = set(); antes = None
     while time.time() < fin:
         try:
@@ -69,7 +83,8 @@ def prueba(minutos, palabra="BOTON"):
                     cfg = dict(cfg, _slug=slug or ""); claves["_defecto"] = cfg
                     R.call("POST", f"{me}/messages", {"recipient": {"comment_id": c["id"]}, "message": primero(cfg, c.get("username") or "")}, tok); n["primeros"] += 1; print("PRIMER MENSAJE (con botones) aceptado por Instagram")
                     R.call("POST", f"{c['id']}/replies", {"message": R.publica(c["id"], cfg)}, tok)
-            if n["primeros"] or k == 0: pulsados(me, ids, tok, claves, n, True)
+            if k == 0: print("Conversaciones legibles:", len(R.call("GET", f"{pag}/conversations", {"platform": "instagram", "limit": 5, "fields": "id"}, tokc).get("data", [])))
+            if n["primeros"] or k == 0: pulsados(me, pag, ids, tokc, claves, n, True)
         except (RuntimeError, OSError) as e: print("ERROR:", e)
         if n != antes: print(datetime.datetime.utcnow().strftime("%H:%M:%S"), n, flush=True); antes = dict(n)
         k += 1; time.sleep(10)
