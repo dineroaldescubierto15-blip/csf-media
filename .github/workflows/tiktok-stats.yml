@@ -1,0 +1,30 @@
+# Visualizaciones de nuestros vídeos de TikTok: lee el perfil público (tools/tiktok_stats.py) y lo guarda CIFRADO en stats/tiktok.*.enc
+name: Estadísticas de TikTok
+on:
+  schedule:
+    - cron: "25 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tiktok-stats
+  cancel-in-progress: false
+jobs:
+  leer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          NICHO_DIR: ${{ runner.temp }}/tt
+          CSF_CRYPTO_NOMBRE: tiktok
+        run: |
+          pip install -q "yt-dlp[default,curl-cffi]"
+          for i in 1 2 3; do python3 tools/tiktok_stats.py && break; sleep 20; done
+          test -s "$NICHO_DIR/nicho.json" && python3 tools/stats_crypto.py cifrar "$NICHO_DIR"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/tiktok.tar.enc stats/tiktok.clau.enc; git diff --cached --quiet && exit 0
+          git commit -m "Estadísticas de TikTok ($(date -u +%F))"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
