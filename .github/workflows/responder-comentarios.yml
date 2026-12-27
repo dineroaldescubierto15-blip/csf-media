@@ -81,7 +81,7 @@ jobs:
             if [ "$i" -lt 18 ]; then sleep 180; fi
           done
           python3 tools/vigilancia_respuestas.py errores "$nerr" || true
-          pkill -INT -f "dm_boton.py --toques" 2>/dev/null; sleep 2; kill $toques 2>/dev/null || true
+          pkill -f "dm_boton.py --toques" 2>/dev/null; kill $toques 2>/dev/null || true
       - name: Guardar los comentarios de TikTok contestados
         if: always()
         run: |
