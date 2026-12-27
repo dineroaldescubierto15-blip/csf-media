@@ -4,7 +4,7 @@ Mismo sistema que `mustang-media`: **Zernio** (API oficial de TikTok, plan gratu
 límite). Cada Reel que sale en Instagram se publica solo en TikTok, en público, con su texto.
 
 ## Lo que hace Pol (una vez)
-1. App de TikTok: cuenta `capital.sin.filtros`, cambiar a **cuenta de empresa** (Configuración y privacidad → Cuenta),
+1. App de TikTok: cuenta `capitalsinfiltros` (así se llama en TikTok), cambiar a **cuenta de empresa** (Configuración y privacidad → Cuenta),
    foto y bio como en Instagram.
 2. zernio.com (la misma cuenta que Mustang si solo tiene 1 cuenta conectada; si ya tiene 2, una cuenta nueva de Zernio
    con otro correo): **Connect account → TikTok** e inicia sesión con el TikTok de CSF.
