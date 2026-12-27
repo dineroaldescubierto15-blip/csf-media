@@ -128,4 +128,5 @@ def prueba(minutos, palabra="BOTON"):
 
 if __name__ == "__main__":
     minutos = float(sys.argv[sys.argv.index("--minutos") + 1]) if "--minutos" in sys.argv else 60
-    toques(minutos) if "--toques" in sys.argv else prueba(minutos) if "--prueba" in sys.argv else sys.exit(__doc__)
+    try: toques(minutos) if "--toques" in sys.argv else prueba(minutos) if "--prueba" in sys.argv else sys.exit(__doc__)
+    except KeyboardInterrupt: print("Toques: fin de la pasada")
