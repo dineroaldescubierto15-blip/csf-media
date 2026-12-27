@@ -6,7 +6,7 @@
   "kicker": "TU SUELDO AL DESNUDO",
   "tema": "negro",
   "titulo": "4 sobres para tu sueldo",
-  "cifra": "1.500 €",
+  "cifra": "5.400 €",
   "icono": "mail",
   "pose": "sorpresa"
  },
@@ -33,9 +33,9 @@
   ],
   "idea": "Repartir el sueldo el día que entra, en cuatro sobres; el cuarto se guarda para el final.",
   "guion_analisis": "No es un reto, pero tiene lo que comparten los que funcionan: conjunto numerado que se llena, regla de una frase y un hueco (el cuarto sobre) que se paga en la escena 6.",
-  "gancho": "Cobras mil quinientos. Solo necesitas cuatro sobres.",
+  "gancho": "Son cinco mil cuatrocientos. Solo con cuatro sobres.",
   "ganchos": [
-   "Cobras mil quinientos. Solo necesitas cuatro sobres. (5,5,5)",
+   "Son cinco mil cuatrocientos. Solo con cuatro sobres. (5,5,5)",
    "El cuarto sobre suele estar vacío. (5,3,4)",
    "Reparte antes de gastar. (3,3,5)"
   ],
@@ -46,8 +46,8 @@
  },
  "scenes": [
   {
-   "voz": "Cobras mil quinientos. Solo necesitas cuatro sobres.",
-   "texto": "Cobras 1.500. Solo necesitas 4 sobres.",
+   "voz": "Son cinco mil cuatrocientos. Solo con cuatro sobres.",
+   "texto": "Son 5.400. Solo con 4 sobres.",
    "html": "<div></div>",
    "planos": [
     {
@@ -80,16 +80,16 @@
    ],
    "tarjeta": {
     "tipo": "cifra",
-    "titulo": "EL DÍA QUE COBRAS",
-    "cifra": "1.500 €",
-    "sub": "solo 4 sobres",
+    "titulo": "EN UN AÑO, COBRANDO 1.500 €",
+    "cifra": "5.400 €",
+    "sub": "solo con 4 sobres",
     "en": -0.5,
     "sub_en": -0.4
    }
   },
   {
-   "voz": "Y el cuarto suele estar vacío. Al final, la calculadora con tu sueldo, gratis.",
-   "texto": "Y el 4º suele estar vacío. Al final, la calculadora con tu sueldo, gratis.",
+   "voz": "Es el reto de los cuatro sobres: el día que cobras, repartes. Y el último suele estar vacío. Al final, la calculadora con tu sueldo, gratis.",
+   "texto": "Es el reto de los 4 sobres: el día que cobras, repartes. Y el último suele estar vacío. Al final, la calculadora con tu sueldo, gratis.",
    "html": "<div></div>",
    "planos": [
     {
@@ -137,8 +137,8 @@
    }
   },
   {
-   "voz": "Sobre uno: lo que hay que pagar. Alquiler, luz, comida. La mitad.",
-   "texto": "Sobre 1: lo que hay que pagar. Alquiler, luz, comida. La mitad.",
+   "voz": "Cobras mil quinientos. Sobre uno: lo que hay que pagar. Alquiler, luz, comida. La mitad.",
+   "texto": "Cobras 1.500. Sobre 1: lo que hay que pagar. Alquiler, luz, comida. La mitad.",
    "html": "<div></div>",
    "planos": [
     {
@@ -415,30 +415,51 @@
    }
   },
   {
-   "voz": "¿Y en un año? De ahorro, tres mil seiscientos. Y para tu futuro, mil ochocientos.",
-   "texto": "¿Y en 1 año? De ahorro, 3.600. Y para tu futuro, 1.800.",
+   "voz": "¿Y en un año? De ahorro, tres mil seiscientos. Para tu futuro, mil ochocientos. En total, cinco mil cuatrocientos.",
+   "texto": "¿Y en 1 año? De ahorro, 3.600. Para tu futuro, 1.800. En total, 5.400.",
    "html": "<div></div>",
    "planos": [
     {
+     "accion": "sobres4",
+     "por": "doce meses en cada sobre",
+     "evento": "1.800",
+     "datos": {
+      "s": [
+       [
+        "PAGOS",
+        "todo pagado"
+       ],
+       [
+        "CAPRICHOS",
+        "disfrutados"
+       ],
+       [
+        "AHORRO",
+        "3.600 €"
+       ],
+       [
+        "TU FUTURO",
+        "1.800 €"
+       ]
+      ],
+      "abre": 3
+     }
+    },
+    {
      "accion": "celebrar",
-     "por": "doce meses después",
-     "evento": "3.600",
+     "por": "el total del año",
+     "en": "total",
+     "evento": "5.400",
      "entorno": "oficina"
     }
    ],
    "tarjeta": {
-    "tipo": "compara",
+    "tipo": "cifra",
     "titulo": "EN UN AÑO",
-    "a": [
-     "Ahorro",
-     "3.600 €"
-    ],
-    "b": [
-     "Tu futuro",
-     "1.800 €"
-    ],
-    "en": "3.600",
-    "b_en": "1.800"
+    "cifra": "5.400 €",
+    "en": "5.400",
+    "sub": "apartados · cobrando 1.500 €",
+    "sub_en": "5.400"
    }
   },
   {
