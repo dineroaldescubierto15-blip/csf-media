@@ -1,0 +1,485 @@
+{
+ "slug": "csf-180_reel-sueldo-4-sobres-1500",
+ "voice": "csf",
+ "music_seed": 380,
+ "portada": {
+  "kicker": "TU SUELDO AL DESNUDO",
+  "tema": "negro",
+  "titulo": "4 sobres para tu sueldo",
+  "cifra": "1.500 €",
+  "icono": "mail",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "oficina",
+  "analisis": {
+   "idea": "El día que cobras, repartes 1.500 € en cuatro sobres: pagos, caprichos, ahorro y futuro. En un año, 3.600 € ahorrados y 1.800 € para el futuro.",
+   "entornos": "Los cuatro sobres son el escenario; él, en la oficina (el día de cobro) y la cafetería (el capricho).",
+   "nuevo": "Plano «sobres4» (cuatro sobres grandes que se van llenando)"
+  }
+ },
+ "plan": {
+  "formato": "Método con objeto (4 sobres), 50-60 s: E16",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero numerado a pantalla completa desde el fotograma 0; el personaje, solo cuando reacciona",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E16"
+  ],
+  "idea": "Repartir el sueldo el día que entra, en cuatro sobres; el cuarto se guarda para el final.",
+  "guion_analisis": "No es un reto, pero tiene lo que comparten los que funcionan: conjunto numerado que se llena, regla de una frase y un hueco (el cuarto sobre) que se paga en la escena 6.",
+  "gancho": "Cobras mil quinientos. Solo necesitas cuatro sobres.",
+  "ganchos": [
+   "Cobras mil quinientos. Solo necesitas cuatro sobres. (5,5,5)",
+   "El cuarto sobre suele estar vacío. (5,3,4)",
+   "Reparte antes de gastar. (3,3,5)"
+  ],
+  "palabra_reto": "REPARTO",
+  "fuentes": [
+   "Cálculo propio con 1.500 € netos: 50 % 750 €, 20 % 300 €, 20 % 300 €, 10 % 150 €; al año, 3.600 € y 1.800 €. Es una regla orientativa, no una norma"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Cobras mil quinientos. Solo necesitas cuatro sobres.",
+   "texto": "Cobras 1.500. Solo necesitas 4 sobres.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres4",
+     "por": "los cuatro sobres; el último, vacío",
+     "evento": 1.8,
+     "datos": {
+      "s": [
+       [
+        "PAGOS",
+        "750 €"
+       ],
+       [
+        "CAPRICHOS",
+        "300 €"
+       ],
+       [
+        "AHORRO",
+        "300 €"
+       ],
+       [
+        "TU FUTURO",
+        "150 €"
+       ]
+      ],
+      "abre": 2,
+      "buit": 4
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL DÍA QUE COBRAS",
+    "cifra": "1.500 €",
+    "sub": "solo 4 sobres",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Y el cuarto suele estar vacío. Al final, la calculadora con tu sueldo, gratis.",
+   "texto": "Y el 4º suele estar vacío. Al final, la calculadora con tu sueldo, gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres4",
+     "por": "el cuarto, con un interrogante",
+     "evento": "vacío",
+     "datos": {
+      "s": [
+       [
+        "PAGOS",
+        "750 €"
+       ],
+       [
+        "CAPRICHOS",
+        "300 €"
+       ],
+       [
+        "AHORRO",
+        "300 €"
+       ],
+       [
+        "TU FUTURO",
+        "150 €"
+       ]
+      ],
+      "abre": 3,
+      "quiets": 1,
+      "foco": 4,
+      "buit": 4
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "REPARTO",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "Sobre uno: lo que hay que pagar. Alquiler, luz, comida. La mitad.",
+   "texto": "Sobre 1: lo que hay que pagar. Alquiler, luz, comida. La mitad.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "los recibos del mes: alquiler, luz, comida",
+     "evento": "comida",
+     "entorno": "oficina",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "RECIBOS|DEL MES",
+      "cifra": "750 €"
+     }
+    },
+    {
+     "accion": "sobres4",
+     "por": "la mitad, al primer sobre",
+     "en": "La",
+     "evento": "mitad",
+     "datos": {
+      "s": [
+       [
+        "PAGOS",
+        "750 €"
+       ],
+       [
+        "CAPRICHOS",
+        "300 €"
+       ],
+       [
+        "AHORRO",
+        "300 €"
+       ],
+       [
+        "TU FUTURO",
+        "150 €"
+       ]
+      ],
+      "abre": 0,
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOBRE 1 · PAGOS",
+    "cifra": "750 €",
+    "en": "mitad",
+    "sub": "la mitad",
+    "sub_en": "mitad"
+   }
+  },
+  {
+   "voz": "Sobre dos: caprichos. Trescientos. Y no te lo saltes: sin caprichos, casi nadie aguanta un año.",
+   "texto": "Sobre 2: caprichos. 300. Y no te lo saltes: sin caprichos, casi nadie aguanta 1 año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres4",
+     "por": "el segundo sobre se llena",
+     "evento": "300",
+     "datos": {
+      "s": [
+       [
+        "PAGOS",
+        "750 €"
+       ],
+       [
+        "CAPRICHOS",
+        "300 €"
+       ],
+       [
+        "AHORRO",
+        "300 €"
+       ],
+       [
+        "TU FUTURO",
+        "150 €"
+       ]
+      ],
+      "abre": 1,
+      "foco": 2
+     }
+    },
+    {
+     "accion": "pagar",
+     "por": "la cena con amigos, sin culpa",
+     "en": "caprichos#2",
+     "evento": "aguanta",
+     "entorno": "cafeteria",
+     "cifra": "18 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOBRE 2 · CAPRICHOS",
+    "cifra": "300 €",
+    "en": "300",
+    "sub": "este también cuenta",
+    "sub_en": "saltes"
+   }
+  },
+  {
+   "voz": "Sobre tres: ahorro. Otros trescientos, y no se tocan.",
+   "texto": "Sobre 3: ahorro. Otros 300, y no se tocan.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres4",
+     "por": "el tercero",
+     "evento": "300",
+     "datos": {
+      "s": [
+       [
+        "PAGOS",
+        "750 €"
+       ],
+       [
+        "CAPRICHOS",
+        "300 €"
+       ],
+       [
+        "AHORRO",
+        "300 €"
+       ],
+       [
+        "TU FUTURO",
+        "150 €"
+       ]
+      ],
+      "abre": 2,
+      "foco": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOBRE 3 · AHORRO",
+    "cifra": "300 €",
+    "en": "300",
+    "sub": "tu colchón",
+    "sub_en": "tocan"
+   }
+  },
+  {
+   "voz": "¿Y el cuarto? Ciento cincuenta para tu futuro: formarte, un proyecto, o invertir si entiendes el riesgo.",
+   "texto": "¿Y el 4º? 150 para tu futuro: formarte, un proyecto, o invertir si entiendes el riesgo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres4",
+     "por": "por fin, el cuarto",
+     "evento": "150",
+     "datos": {
+      "s": [
+       [
+        "PAGOS",
+        "750 €"
+       ],
+       [
+        "CAPRICHOS",
+        "300 €"
+       ],
+       [
+        "AHORRO",
+        "300 €"
+       ],
+       [
+        "TU FUTURO",
+        "150 €"
+       ]
+      ],
+      "abre": 3,
+      "foco": 4
+     }
+    },
+    {
+     "accion": "pensar",
+     "por": "¿en qué lo pondrías?",
+     "en": "formarte",
+     "evento": "riesgo",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOBRE 4 · TU FUTURO",
+    "cifra": "150 €",
+    "en": "150",
+    "sub": "el que suele estar vacío",
+    "sub_en": "futuro"
+   }
+  },
+  {
+   "voz": "¿El alquiler se come más de la mitad? Le pasa a mucha gente. Baja los otros, pero no dejes ninguno a cero.",
+   "texto": "¿El alquiler se come más de la mitad? Le pasa a mucha gente. Baja los otros, pero no dejes ninguno a 0.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "pasa, y mucho",
+     "evento": "gente",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "sobres4",
+     "por": "más pequeños, pero ninguno vacío",
+     "en": "Baja",
+     "evento": "0",
+     "datos": {
+      "s": [
+       [
+        "PAGOS",
+        "1.000 €"
+       ],
+       [
+        "CAPRICHOS",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "200 €"
+       ],
+       [
+        "TU FUTURO",
+        "100 €"
+       ]
+      ],
+      "abre": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "SI EL ALQUILER ES CARO",
+    "lineas": [
+     [
+      "Pagos",
+      "1.000 €",
+      "mitad"
+     ],
+     [
+      "Los otros tres",
+      "200 · 200 · 100 €",
+      "Baja"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "El truco es el orden: repartes el día que cobras, no con lo que sobra.",
+   "texto": "El truco es el orden: repartes el día que cobras, no con lo que sobra.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "el día de cobro, lo primero",
+     "evento": "cobras",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿CUÁNDO REPARTES?",
+    "a": [
+     "A fin de mes",
+     "lo que sobra"
+    ],
+    "b": [
+     "El día 1",
+     "lo que decides"
+    ],
+    "en": "orden",
+    "b_en": "cobras"
+   }
+  },
+  {
+   "voz": "¿Y en un año? De ahorro, tres mil seiscientos. Y para tu futuro, mil ochocientos.",
+   "texto": "¿Y en 1 año? De ahorro, 3.600. Y para tu futuro, 1.800.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "doce meses después",
+     "evento": "3.600",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN UN AÑO",
+    "a": [
+     "Ahorro",
+     "3.600 €"
+    ],
+    "b": [
+     "Tu futuro",
+     "1.800 €"
+    ],
+    "en": "3.600",
+    "b_en": "1.800"
+   }
+  },
+  {
+   "voz": "Comenta reparto y te llega la calculadora. ¿Qué sobre tienes vacío ahora mismo?",
+   "texto": "Comenta «REPARTO» y te llega la calculadora. ¿Qué sobre tienes vacío ahora mismo?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres4",
+     "por": "los cuatro vacíos: te toca",
+     "evento": "vacío",
+     "datos": {
+      "s": [
+       [
+        "PAGOS",
+        ""
+       ],
+       [
+        "CAPRICHOS",
+        ""
+       ],
+       [
+        "AHORRO",
+        ""
+       ],
+       [
+        "TU FUTURO",
+        ""
+       ]
+      ],
+      "abre": 0,
+      "quiets": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "REPARTO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Tu sueldo en 4 sobres · Capital Sin Filtros</title>
+<meta name="description" content="Pon lo que cobras y reparte en cuatro sobres: pagos, caprichos, ahorro y futuro. Mira cuánto suma en un año. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+
+
+.s4{margin-top:18px}.s4 .h{display:flex;align-items:baseline;gap:10px}.s4 .h b{font-size:17px;font-weight:800}.s4 .h .e{margin-left:auto;font-weight:900;font-size:24px;color:var(--gold);font-variant-numeric:tabular-nums}.s4 .h i{font-style:normal;color:#B9B9B4;font-size:14px;min-width:40px;text-align:right}.s4 p{color:#B9B9B4;font-size:13.5px;margin-top:2px}.s4 input{width:100%;height:44px;accent-color:#F4C542;cursor:pointer}
+.tira{display:flex;height:16px;border-radius:8px;overflow:hidden;margin-top:18px}.tira span{display:block;transition:flex-basis .2s}.av{font-size:14px;margin-top:10px;color:#F5F5F2}.anio{display:grid;grid-template-columns:1fr 1fr;gap:14px}.anio b{display:block;font-weight:900;font-size:30px;color:var(--gold);font-variant-numeric:tabular-nums}.anio small{color:#B9B9B4;font-size:14px}
+@media print{#iab,.s4 input{display:none!important}.card{box-shadow:none}}
+</style>
+</head>
+<body><main>
+<span class="tag">TU SUELDO AL DESNUDO</span>
+<h1>Tu sueldo en <span>4 sobres</span></h1>
+<p class="sub">Pon lo que te entra al mes, neto, y repártelo el día que cobras. Mueve cada sobre hasta que te cuadre: los demás se ajustan solos. Se guarda en tu móvil.</p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder tu progreso</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+<div class="card">
+ <label for="sueldo">Lo que cobras al mes (neto)</label>
+ <div class="inp"><input id="sueldo" inputmode="numeric" value="1500" autocomplete="off"><span>€</span></div>
+ <div class="tira" id="tira" aria-hidden="true"></div>
+ <div id="sobres"></div>
+ <p class="av" id="av" role="status"></p>
+</div>
+<div class="card res"><div class="anio"><div><b id="ah"></b><small>ahorro en un año</small></div><div><b id="fu"></b><small>para tu futuro en un año</small></div></div></div>
+<div class="truco"><b>Truco:</b> programa tres transferencias automáticas para el día que cobras. Lo que se queda en la cuenta es para gastar, y no hay que decidir nada más en todo el mes.</div>
+<p class="src">El reparto de partida (50 %, 20 %, 20 % y 10 %) es una orientación, no una norma: si el alquiler se come más de la mitad, sube el primer sobre y baja los demás. Cálculo propio: 12 meses, sin pagas extra ni intereses. Invertir tiene riesgo: puedes perder dinero.
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),S=[["Pagos","Alquiler, luz, comida, transporte","#e59a2f"],["Caprichos","Cenas, ropa, planes. También cuenta","#c9705a"],["Ahorro","Tu colchón: no se toca","#5fa463"],["Tu futuro","Formarte, un proyecto o invertir","#4f86a8"]],K="csf-reparto";
+let st={s:1500,p:[50,20,20,10]};try{const g=JSON.parse(localStorage.getItem(K)||"null");if(g&&Array.isArray(g.p)&&g.p.length===4&&g.p.reduce((a,b)=>a+b,0)===100&&g.s>=0)st=g}catch(e){}
+const f=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=document.getElementById("iab"),a=document.getElementById("abrir");box.hidden=false;
+ const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else{a.href="x-safari-"+url();document.getElementById("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+$("sobres").innerHTML=S.map((x,i)=>`<div class="s4"><div class="h"><b>${i+1}. ${x[0]}</b><span class="e" id="e${i}"></span><i id="p${i}"></i></div><p>${x[1]}</p><input type="range" id="r${i}" min="0" max="100" aria-label="${x[0]}, porcentaje"></div>`).join("");
+// Al mover un sobre, los otros tres se reparten el resto en su misma proporción y siempre suman 100
+function mueve(i,v){const o=[0,1,2,3].filter(j=>j!==i),q=100-v,t=o.reduce((a,j)=>a+st.p[j],0);const n=o.map(j=>t?st.p[j]*q/t:q/3),b=n.map(Math.floor);let falta=q-b.reduce((a,c)=>a+c,0);n.map((x,k)=>[x-b[k],k]).sort((a,c)=>c[0]-a[0]).forEach(([_,k])=>{if(falta>0){b[k]++;falta--}});st.p[i]=v;o.forEach((j,k)=>st.p[j]=b[k]);pinta()}
+function pinta(){const s=st.s;st.p.forEach((p,i)=>{$("e"+i).textContent=f(s*p/100);$("p"+i).textContent=p+" %";$("r"+i).value=p});$("tira").innerHTML=st.p.map((p,i)=>`<span style="flex-basis:${p}%;background:${S[i][2]}"></span>`).join("");
+ $("ah").textContent=f(s*st.p[2]*12/100);$("fu").textContent=f(s*st.p[3]*12/100);const z=st.p.indexOf(0);$("av").textContent=z>=0?"El sobre «"+S[z][0]+"» está a cero. Aunque sean 10 €, mejor que tenga algo.":st.p[0]>65?"Los pagos se llevan más de dos tercios. Mira primero el alquiler y los recibos fijos: es donde más se nota un cambio.":"";try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+S.forEach((_,i)=>$("r"+i).oninput=e=>mueve(i,+e.target.value));$("sueldo").value=st.s;$("sueldo").oninput=e=>{st.s=Math.min(100000,parseInt(e.target.value.replace(/\D/g,""),10)||0);pinta()};pinta();
+</script>
+<script src="seguir.js" defer></script>
+</body></html>
