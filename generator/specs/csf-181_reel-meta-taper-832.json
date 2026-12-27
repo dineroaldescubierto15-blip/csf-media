@@ -1,0 +1,414 @@
+{
+ "slug": "csf-181_reel-meta-taper-832",
+ "voice": "csf",
+ "music_seed": 381,
+ "portada": {
+  "kicker": "TU META EN 12 MESES · N.º 6",
+  "tema": "oro",
+  "titulo": "El reto del táper",
+  "cifra": "832 €",
+  "icono": "utensils",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "MÓVIL",
+  "entorno": "oficina",
+  "analisis": {
+   "idea": "Cada día que comes de táper, 4 € al bote. Con 4 tápers por semana, 16 € a la semana y 832 € en un año: un móvil nuevo al contado, sin plazos.",
+   "entornos": "El táper a pantalla completa (el objeto del juego); el calendario de enero con los días de táper; el restaurante (el día que comes fuera); la tienda (pagar el móvil al contado).",
+   "nuevo": "Plano «taper» (táper grande con el día y los euros), creado para este Reel"
+  }
+ },
+ "plan": {
+  "formato": "Tu meta en 12 meses, versión juego (26-12-2026)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "objeto a pantalla completa (el táper) + calendario y barras; personaje solo al reaccionar",
+  "idea": "Un juego con regla de una frase y objeto que todo el mundo tiene: el táper. La meta (un móvil al contado) es el pago al final.",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "resultado primero",
+    "clave": "832 €",
+    "visual": "táper lleno a pantalla completa que se cierra; 4 €",
+    "texto": "832 €"
+   },
+   {
+    "escena": 2,
+    "idea": "nombre del reto + promesa",
+    "clave": "plantilla gratis",
+    "visual": "enero con los días de trabajo marcándose; saluda en la oficina",
+    "texto": "TÁPER"
+   },
+   {
+    "escena": 3,
+    "idea": "la regla",
+    "clave": "4 €",
+    "visual": "táper del martes, cae 4 €; la moneda al bote",
+    "texto": "Comes de táper 4 €"
+   },
+   {
+    "escena": 4,
+    "idea": "contraste",
+    "clave": "0 €",
+    "visual": "restaurante, se encoge",
+    "texto": "Fuera 0 €"
+   },
+   {
+    "escena": 5,
+    "idea": "la cifra crece",
+    "clave": "832",
+    "visual": "barras de monedas por meses hasta 832",
+    "texto": "16 € / 832 €"
+   },
+   {
+    "escena": 6,
+    "idea": "la meta",
+    "clave": "contado",
+    "visual": "tarjeta en el datáfono: 832 €",
+    "texto": "832 €"
+   },
+   {
+    "escena": 7,
+    "idea": "salida fácil",
+    "clave": "416",
+    "visual": "enero otra vez, a medias",
+    "texto": "416 €"
+   },
+   {
+    "escena": 8,
+    "idea": "cierre + pregunta",
+    "clave": "TÁPER",
+    "visual": "táper vacío con ¿?",
+    "texto": "TÁPER"
+   }
+  ],
+  "gancho": "Son ochocientos treinta y dos. Solo llevando táper.",
+  "ganchos": [
+   "Son ochocientos treinta y dos. Solo llevando táper. (5,5,5)",
+   "Tu próximo móvil, al contado. Lo paga tu táper. (4,4,5)",
+   "Cuatro euros cada vez que abres el táper. (3,4,4)"
+  ],
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "70: 832 € y el táper"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "90: el reto tiene nombre y regalo"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "pico: la regla, 4 €"
+   },
+   {
+    "escena": 4,
+    "nivel": "respiro",
+    "que": "respiro: comer fuera, 0 €"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "pico: 16 € → 832 €"
+   },
+   {
+    "escena": 6,
+    "nivel": "pico",
+    "que": "pago: el móvil al contado"
+   },
+   {
+    "escena": 7,
+    "nivel": "respiro",
+    "que": "salida fácil: 416 €"
+   },
+   {
+    "escena": 8,
+    "nivel": "cierre",
+    "que": "cierre: palabra y pregunta"
+   }
+  ],
+  "bucle": "El táper lleno de la portada vuelve vacío con «¿?» en el cierre: te toca a ti",
+  "donde_se_aplana": "E4 (comer fuera): plano corto con contraste 4 € frente a 0 €",
+  "por_que_se_comparte": "Todo el mundo tiene un compañero que siempre come fuera",
+  "experimentos": [
+   "E3"
+  ],
+  "palabra_reto": "TÁPER",
+  "skills": [
+   "animation-principles"
+  ],
+  "fuentes": [
+   "Cálculo propio: 4 tápers por semana × 4 € = 16 € a la semana; × 52 semanas = 832 €; con 2 a la semana, 416 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son ochocientos treinta y dos. Solo llevando táper.",
+   "texto": "Son 832. Solo llevando táper.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taper",
+     "por": "el táper lleno, el objeto del juego",
+     "evento": 1.5,
+     "datos": {
+      "dia": "LUNES",
+      "euros": "4 €",
+      "tapa": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TU META EN 12 MESES · N.º 6",
+    "cifra": "832 €",
+    "sub": "solo llevando táper",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto del táper. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del táper. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mes_laborables",
+     "por": "los días de trabajo de enero, los del táper",
+     "evento": "táper",
+     "datos": {
+      "dias": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "euro": "4 €"
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate: hay plantilla",
+     "en": "Al",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "TÁPER",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada día que comes de táper, cuatro euros al bote.",
+   "texto": "La regla: cada día que comes de táper, 4 euros al bote.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taper",
+     "por": "abres el táper: cuatro euros",
+     "evento": "4",
+     "datos": {
+      "dia": "MARTES",
+      "euros": "4 €",
+      "tapa": 1
+     }
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "van al bote",
+     "en": "al",
+     "evento": "bote"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LA REGLA",
+    "lineas": [
+     [
+      "Comes de táper",
+      "4 €",
+      "4"
+     ],
+     [
+      "Comes fuera",
+      "0 €",
+      "bote"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿El viernes comes fuera? Ese día, nada.",
+   "texto": "¿El viernes comes fuera? Ese día, nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "comer fuera: hoy no guardas",
+     "evento": "nada",
+     "entorno": "restaurante"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO DECIDE TU COMIDA",
+    "a": [
+     "Táper",
+     "4 €"
+    ],
+    "b": [
+     "Fuera",
+     "0 €"
+    ],
+    "b_en": "nada"
+   }
+  },
+  {
+   "voz": "Cuatro tápers por semana son dieciséis euros. En un año, ochocientos treinta y dos.",
+   "texto": "4 tápers por semana son 16 euros. En un año, 832.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "dieciséis euros a la semana en el bote",
+     "evento": "16",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "columnas",
+     "por": "semana a semana, el bote crece",
+     "evento": "832",
+     "datos": {
+      "col": [
+       [
+        "feb",
+        128
+       ],
+       [
+        "abr",
+        272
+       ],
+       [
+        "jun",
+        416
+       ],
+       [
+        "ago",
+        560
+       ],
+       [
+        "oct",
+        688
+       ],
+       [
+        "dic",
+        832
+       ]
+      ],
+      "esc": 66,
+      "sufix": " €"
+     },
+     "en": "En"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "4 TÁPERS POR SEMANA",
+    "a": [
+     "Una semana",
+     "16 €"
+    ],
+    "b": [
+     "Un año",
+     "832 €"
+    ],
+    "en": "16",
+    "b_en": "832"
+   }
+  },
+  {
+   "voz": "Un móvil nuevo, pagado al contado. Sin plazos.",
+   "texto": "Un móvil nuevo, pagado al contado. Sin plazos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "datafono",
+     "por": "el móvil, de una vez",
+     "evento": "contado",
+     "datos": {
+      "cifra": "832 €",
+      "txt": "PAGADO"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TU META",
+    "cifra": "832 €",
+    "sub": "un móvil, sin plazos"
+   }
+  },
+  {
+   "voz": "¿Mucho? Con dos a la semana, cuatrocientos dieciséis.",
+   "texto": "¿Mucho? Con 2 a la semana, 416.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mes_laborables",
+     "por": "la mitad de los días, también vale",
+     "evento": "416",
+     "datos": {
+      "dias": [
+       0,
+       2
+      ],
+      "euro": "4 €",
+      "total": "8 € a la semana"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "416 €",
+    "sub": "2 tápers por semana",
+    "sub_en": "2"
+   }
+  },
+  {
+   "voz": "Comenta táper y te llega gratis. ¿Cuántos días comes fuera?",
+   "texto": "Comenta «TÁPER» y te llega gratis. ¿Cuántos días comes fuera?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "se pide en los comentarios",
+     "evento": "Comenta",
+     "entorno": "cafeteria"
+    },
+    {
+     "accion": "taper",
+     "por": "el táper vacío: te toca",
+     "en": "Cuántos",
+     "evento": "fuera",
+     "datos": {
+      "vacio": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "TÁPER",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

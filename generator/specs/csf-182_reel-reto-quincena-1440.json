@@ -1,0 +1,432 @@
+{
+ "slug": "csf-182_reel-reto-quincena-1440",
+ "voice": "csf",
+ "music_seed": 382,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 36",
+  "tema": "oro",
+  "titulo": "Solo del 1 al 15",
+  "cifra": "1.440 €",
+  "icono": "calendar-range",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "habitacion",
+  "analisis": {
+   "idea": "Del 1 al 15 de cada mes guardas el número del día; del 16 al 31, nada. 120 € al mes y 1.440 € en 2027. La regla va con el sueldo: guardas cuando acabas de cobrar.",
+   "entornos": "El tablero del 1 al 15 a pantalla completa (portada, promesa, mitad y cierre); el calendario de enero con la segunda quincena apagada; la oficina (lo aparta en el móvil), la cocina (fin de mes, nada) y la cafetería.",
+   "nuevo": "nada: el plano «tablero» admite 15 casillas en 5 columnas y el título «DEL 1 AL 15»"
+  }
+ },
+ "plan": {
+  "formato": "Reto con tablero numerado (docs/formula-exitos.md)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero de 15 casillas numeradas desde el fotograma 0 (no calendario: variedad frente a csf-176 y 177); calendario solo en la regla",
+  "bucle": "El tablero con 3, 8 y 15 marcados de la portada vuelve vacío en el cierre: te toca",
+  "retencion": "tablero en la escena 1 y en la 2; desde el total hasta el final, ≤ 6 s",
+  "experimentos": [
+   "E15",
+   "E3"
+  ],
+  "idea": "Hermano de los retos de «solo algunos días» que se dispararon (csf-118, csf-165), con una razón que todos entienden: guardas justo después de cobrar.",
+  "gancho": "Son mil cuatrocientos cuarenta. Solo la primera quincena.",
+  "ganchos": [
+   "Son mil cuatrocientos cuarenta. Solo la primera quincena. (5,5,5)",
+   "Del uno al quince, guarda el número del día. (4,4,5)",
+   "Cuando el sueldo aprieta, no guardas nada. (4,3,5)"
+  ],
+  "arco": [
+   {
+    "escena": 1,
+    "nivel": 70,
+    "que": "70: 1.440 € y el tablero"
+   },
+   {
+    "escena": 2,
+    "nivel": 90,
+    "que": "90: nombre y plantilla"
+   },
+   {
+    "escena": 3,
+    "nivel": "pico",
+    "que": "pico: la regla con dos ejemplos"
+   },
+   {
+    "escena": 4,
+    "nivel": "pico",
+    "que": "pico: del 16 al 31, nada"
+   },
+   {
+    "escena": 5,
+    "nivel": "pico",
+    "que": "pico: 120 al mes → 1.440"
+   },
+   {
+    "escena": 6,
+    "nivel": "respiro",
+    "que": "salida fácil: 720"
+   },
+   {
+    "escena": 7,
+    "nivel": "cierre",
+    "que": "cierre: palabra y pregunta"
+   }
+  ],
+  "donde_se_aplana": "E6 (a la mitad): corta, con el tablero que se tacha",
+  "por_que_se_comparte": "Encaja con el día de cobro de cualquiera: la pregunta final se contesta con un número",
+  "guion_analisis": [
+   {
+    "escena": 1,
+    "idea": "resultado primero",
+    "clave": "1.440 €",
+    "visual": "tablero 1-15 con 3, 8 y 15 marcados; ficha 15 €",
+    "texto": "1.440 €"
+   },
+   {
+    "escena": 2,
+    "idea": "nombre + promesa",
+    "clave": "plantilla gratis",
+    "visual": "el tablero se tacha en orden; saluda en la cafetería",
+    "texto": "QUINCENA"
+   },
+   {
+    "escena": 3,
+    "idea": "la regla",
+    "clave": "número del día",
+    "visual": "lo aparta en el móvil; calendario de enero con 1-15 marcados y 3 y 15 tachados",
+    "texto": "Día 3 3 € / Día 15 15 €"
+   },
+   {
+    "escena": 4,
+    "idea": "contraste",
+    "clave": "nada",
+    "visual": "en la cocina se encoge",
+    "texto": "0 €"
+   },
+   {
+    "escena": 5,
+    "idea": "la suma crece",
+    "clave": "1.440",
+    "visual": "caen monedas; barras por meses hasta 1.440",
+    "texto": "120 € / 1.440 €"
+   },
+   {
+    "escena": 6,
+    "idea": "salida fácil",
+    "clave": "720",
+    "visual": "tablero «A LA MITAD» que se tacha",
+    "texto": "720 €"
+   },
+   {
+    "escena": 7,
+    "idea": "cierre + pregunta",
+    "clave": "QUINCENA",
+    "visual": "tablero vacío",
+    "texto": "QUINCENA"
+   }
+  ],
+  "palabra_reto": "QUINCENA",
+  "skills": [
+   "animation-principles"
+  ],
+  "fuentes": [
+   "Cálculo propio: 1+2+…+15 = 120 € al mes; × 12 = 1.440 € en 2027; a la mitad, 720 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil cuatrocientos cuarenta. Solo la primera quincena.",
+   "texto": "Son 1.440. Solo la primera quincena.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "del 1 al 15: los números que guardas",
+     "evento": 1.9,
+     "datos": {
+      "n": 15,
+      "cols": 5,
+      "titol": "DEL 1 AL 15",
+      "ya": [
+       3,
+       8
+      ],
+      "tacha": [
+       15
+      ],
+      "euros": "15 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 36",
+    "cifra": "1.440 €",
+    "sub": "solo del 1 al 15",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de la quincena. Al final, la plantilla gratis.",
+   "texto": "Es el reto de la quincena. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero se va tachando",
+     "evento": "quincena",
+     "datos": {
+      "n": 15,
+      "cols": 5,
+      "titol": "DEL 1 AL 15",
+      "todas": 1,
+      "orden": 1
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate: hay plantilla",
+     "en": "Al",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "QUINCENA",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: del uno al quince, guardas el número del día. El día tres, tres euros. El día quince, guardas quince euros.",
+   "texto": "La regla: del 1 al 15, guardas el número del día. El día 3, 3 euros. El día 15, guardas 15 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "lo aparta en el móvil",
+     "evento": "número",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "el tres y el quince",
+     "en": "El",
+     "evento": "15#2",
+     "datos": {
+      "mes": 1,
+      "marca": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "tacha": [
+       3,
+       15
+      ],
+      "gris": 1,
+      "euros": "15 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE GUARDAS",
+    "lineas": [
+     [
+      "Día 3",
+      "3 €",
+      "3"
+     ],
+     [
+      "Día 15",
+      "15 €",
+      "15#2"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Del dieciséis al treinta y uno, nada. Justo cuando el sueldo aprieta.",
+   "texto": "Del 16 al 31, nada. Justo cuando el sueldo aprieta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "la segunda quincena, libre",
+     "evento": "nada",
+     "entorno": "supermercado"
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "la segunda quincena, apagada",
+     "en": "Justo",
+     "evento": "aprieta",
+     "datos": {
+      "mes": 1,
+      "marca": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DEL 16 AL 31",
+    "cifra": "0 €",
+    "sub": "cuando el sueldo aprieta",
+    "sub_en": "Justo"
+   }
+  },
+  {
+   "voz": "Cada mes suma ciento veinte. Y todo el año, mil cuatrocientos cuarenta.",
+   "texto": "Cada mes suma 120. Y todo el año, 1.440.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "soltar_monedas",
+     "por": "ciento veinte al bote cada mes",
+     "evento": "120"
+    },
+    {
+     "accion": "columnas",
+     "por": "mes a mes, la quincena suma",
+     "en": "todo",
+     "evento": "1.440",
+     "datos": {
+      "col": [
+       [
+        "feb",
+        240
+       ],
+       [
+        "abr",
+        480
+       ],
+       [
+        "jun",
+        720
+       ],
+       [
+        "ago",
+        960
+       ],
+       [
+        "oct",
+        1200
+       ],
+       [
+        "dic",
+        1440
+       ]
+      ],
+      "esc": 120,
+      "sufix": " €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SOLO DEL 1 AL 15",
+    "a": [
+     "Un mes",
+     "120 €"
+    ],
+    "b": [
+     "Todo 2027",
+     "1.440 €"
+    ],
+    "en": "120",
+    "b_en": "1.440"
+   }
+  },
+  {
+   "voz": "¿Mucho? A la mitad, setecientos veinte.",
+   "texto": "¿Mucho? A la mitad, 720.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "la mitad de cada número",
+     "evento": "720",
+     "datos": {
+      "n": 15,
+      "cols": 5,
+      "titol": "A LA MITAD",
+      "todas": 1,
+      "orden": 1,
+      "euros": "720 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "720 €",
+    "sub": "el día 15, 7,50 €",
+    "sub_en": "mitad"
+   }
+  },
+  {
+   "voz": "Comenta quincena y te llega gratis. ¿Qué día cobras tú?",
+   "texto": "Comenta «QUINCENA» y te llega gratis. ¿Qué día cobras tú?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "se pide en los comentarios",
+     "evento": "Comenta",
+     "entorno": "banco"
+    },
+    {
+     "accion": "tablero",
+     "por": "el tablero vacío: te toca",
+     "en": "Qué",
+     "evento": "cobras",
+     "datos": {
+      "n": 15,
+      "cols": 5,
+      "titol": "DEL 1 AL 15"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "QUINCENA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
