@@ -85,3 +85,9 @@ Ampliar a todos los Reels si toca el botón ≥ 60 % de quien recibe el primer m
 csf-175: Instagram contaba 7 y la API devolvía 0 por todas las vías (`diag_comentarios.py 1 --uno <id del reel>`: 6 versiones, órdenes, anidada). Causa probable, sin confirmar: la app de Meta está en **modo desarrollo** (otros desarrolladores describen la misma lista vacía sin error).
 1. **Gratis**: pasar la app a modo Activo (Live), con la política `docs/privacidad.html`. Se comprueba con `--uno`: si pasan a verse los comentarios, resuelto. Es reversible.
 2. **Zernio** (6 $/mes por la tercera cuenta: las 2 gratis son los TikTok de Mustang y CSF): app ya aprobada por Meta, aviso inmediato por webhook y repaso cada 10 min; automatización con `keywords` vacío (cualquier comentario) y `followGate` con `tapToUnlock: true` (= nuestro mensaje con botón, sin exigir seguir). Antes de activarla: comprobar que ve los comentarios que faltan y apagar la nuestra para no contestar dos veces.
+
+**Resultado (27-12)**: app publicada en modo Activo y sigue igual (un «SOBRES» nuevo cuenta, pero la API no lo entrega; los «5» sí): el modo desarrollo no era la causa. Opciones gratuitas, por orden:
+1. **Meta Business Suite** (herramienta de Meta, gratis, solo en ordenador): Bandeja de entrada → Automatizaciones → «Comentario a mensaje». Hasta 5 palabras por automatización, exactas (distingue mayúsculas): pon las variantes. Prueba en csf-175.
+2. **ReplyRush** plan gratuito (1.500 mensajes al mes según su web): app externa con acceso a la cuenta.
+3. **Webhook propio** en Cloudflare Workers (gratis; p. ej. `theChitranshM/ig-comment-dm`, sin revisar): aviso inmediato con nuestra app, pero podría perder los mismos comentarios.
+Nunca dos robots contestando el mismo Reel.
