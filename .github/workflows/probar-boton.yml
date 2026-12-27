@@ -1,0 +1,19 @@
+# Prueba del mensaje con botón (27-12-2026, idea de Pol; tools/dm_boton.py): solo contesta a comentarios con la palabra BOTON.
+name: Probar mensaje con botón
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: {description: "Minutos de escucha", required: false, default: "60"}
+permissions:
+  contents: read
+concurrency: {group: probar-boton, cancel-in-progress: true}
+jobs:
+  probar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MIN: ${{ inputs.minutos }}
+        run: python3 -u tools/dm_boton.py --prueba --minutos "$MIN"
