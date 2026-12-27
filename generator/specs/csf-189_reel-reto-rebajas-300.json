@@ -1,0 +1,235 @@
+{
+ "slug": "csf-189_reel-reto-rebajas-300",
+ "voice": "csf",
+ "music_seed": 389,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 40",
+  "tema": "oro",
+  "titulo": "10 cosas que dejas",
+  "cifra": "300 €",
+  "icono": "tag",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "supermercado",
+  "analisis": {
+   "idea": "En rebajas, cada cosa que dejas en la tienda va al bote con su precio. Diez cosas de 30 € son 300 €. No es no comprar: es esperar 48 horas.",
+   "entornos": "Las diez etiquetas colgadas; el supermercado como tienda (deja la prenda) y la cocina (el bote).",
+   "nuevo": "Plano «etiquetas»: diez etiquetas de rebajas que se giran de «−50 %» a «GUARDAS +30 €»"
+  }
+ },
+ "plan": {
+  "formato": "Reto con tablero numerado (docs/formula-exitos.md)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero numerado a pantalla completa desde el fotograma 0; el personaje, solo cuando reacciona",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E15"
+  ],
+  "idea": "Reto de temporada para las rebajas de enero: da la vuelta al «me ahorro un 50 %» si no lo necesitabas.",
+  "guion_analisis": "Regla de una frase, un ejemplo con precio, la excepción honesta (si a las 48 h lo necesitas, cómpralo) y el total.",
+  "gancho": "Son trescientos. Solo con diez cosas que no compras.",
+  "ganchos": [
+   "Son trescientos. Solo con diez cosas que no compras. (5,5,5)",
+   "La rebaja más grande es no comprarlo. (4,3,5)",
+   "Déjalo en la tienda y guarda su precio. (4,4,4)"
+  ],
+  "palabra_reto": "REBAJAS",
+  "fuentes": [
+   "Ejemplo con cálculo propio: 10 cosas × 30 € = 300 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son trescientos. Solo con diez cosas que no compras.",
+   "texto": "Son 300. Solo con 10 cosas que no compras.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "diez cosas, una a una",
+     "evento": 2.0,
+     "datos": {
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 40",
+    "cifra": "300 €",
+    "sub": "solo con 10 cosas que no compras",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de las rebajas. Al final, la plantilla gratis.",
+   "texto": "Es el reto de las rebajas. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "las tres primeras",
+     "evento": "rebajas",
+     "datos": {
+      "tacha": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "supermercado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "REBAJAS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: lo dejas en la tienda y guardas su precio. ¿Costaba treinta? Guardas treinta.",
+   "texto": "La regla: lo dejas en la tienda y guardas su precio. ¿Costaba 30? Guardas 30.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "lo deja en su sitio",
+     "evento": "tienda",
+     "entorno": "supermercado"
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "los treinta, al bote",
+     "en": "Costaba",
+     "evento": "30#2",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Costaba",
+     "30 €"
+    ],
+    "b": [
+     "Guardas",
+     "30 €"
+    ],
+    "en": "Costaba",
+    "b_en": "30#2"
+   }
+  },
+  {
+   "voz": "Porque un descuento del cincuenta por ciento sigue siendo un gasto, si no lo necesitabas.",
+   "texto": "Porque un descuento del 50 % sigue siendo un gasto, si no lo necesitabas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "de 60 a 30 sigue siendo pagar 30; al dejarla, se gira",
+     "evento": "necesitabas",
+     "datos": {
+      "gran": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DE 60 € A 30 €",
+    "a": [
+     "Lo compras",
+     "−30 €"
+    ],
+    "b": [
+     "Lo dejas",
+     "+30 €"
+    ],
+    "en": "descuento",
+    "b_en": "gasto"
+   }
+  },
+  {
+   "voz": "¿Y si te hace falta? Espera dos días. Si lo sigues necesitando, cómpralo.",
+   "texto": "¿Y si te hace falta? Espera 2 días. Si lo sigues necesitando, cómpralo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "se da dos días",
+     "evento": "Espera",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ANTES DE COMPRAR",
+    "cifra": "48 HORAS",
+    "sub": "si lo necesitas, cómpralo",
+    "en": "Espera",
+    "sub_en": "cómpralo"
+   }
+  },
+  {
+   "voz": "Diez cosas de treinta. En total, trescientos.",
+   "texto": "10 cosas de 30. En total, 300.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "las diez, tachadas",
+     "evento": "300",
+     "datos": {
+      "todas": 1,
+      "euros": "300 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO QUE SE QUEDA CONTIGO",
+    "a": [
+     "10 cosas",
+     "30 € cada una"
+    ],
+    "b": [
+     "Total",
+     "300 €"
+    ],
+    "en": "cosas",
+    "b_en": "300"
+   }
+  },
+  {
+   "voz": "Comenta rebajas y te llega gratis. ¿Qué fue lo último que dejaste en la tienda?",
+   "texto": "Comenta «REBAJAS» y te llega gratis. ¿Qué fue lo último que dejaste en la tienda?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "vacío: te toca",
+     "evento": "último",
+     "datos": {}
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "REBAJAS",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
