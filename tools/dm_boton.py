@@ -25,6 +25,16 @@ def entrar(tok):
             for pg in d.get("data", [d]):
                 if (pg.get("instagram_business_account") or {}).get("id") == uid: return uid, pg["id"], {uid, pg["id"]}, pg.get("access_token") or tok
         except RuntimeError as e: print(ruta.replace("/", " "), "→", e)
+    for ruta, f in (("me/permissions", None), ("me/accounts", "id,instagram_business_account{id},connected_instagram_account{id},tasks"), (uid + "/conversations", "id"), ("debug_token", None)):
+        try:
+            pr = {"fields": f} if f else {}
+            if ruta == "debug_token": pr["input_token"] = tok
+            if "conversations" in ruta: pr["platform"] = "instagram"
+            d = R.call("GET", ruta, pr, tok); x = d.get("data", d)
+            if ruta == "debug_token": print("token:", x.get("type"), x.get("scopes"), "páginas con permiso:", [(g.get("scope"), len(g.get("target_ids") or [])) for g in x.get("granular_scopes", [])], "caduca:", x.get("expires_at"))
+            elif "permissions" in ruta: print("permisos:", [(i["permission"], i["status"]) for i in x])
+            else: print(ruta.split("/")[-1], "→", len(x), [("ig" if i.get("instagram_business_account") else "sin ig", "coincide" if (i.get("instagram_business_account") or {}).get("id") == uid else "") for i in x][:3])
+        except RuntimeError as e: print(ruta.split("/")[-1], "→", e)
     sys.exit("No encuentro la página vinculada a la cuenta de Instagram: faltan permisos en el token (pages_show_list).")
 
 def primero(cfg, user=""):
