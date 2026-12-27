@@ -11,6 +11,8 @@ window.RETOS=[
 {t:"Meses",r:"Cada día, el número del mes.",e:2382,u:"meses.html"},
 {t:"Céntimo",r:"Cada día, un céntimo más.",e:668,u:"calendario-versiones.html?v=centimo"},
 {t:"Viernes",r:"Cada viernes, el número del día.",e:829,u:"calendario-versiones.html?v=viernes",d:"2026-12-31"},
+{t:"Días 10, 20 y 30",r:"Solo tres días al mes.",e:690,u:"calendario-versiones.html?v=diez",d:"2027-01-06"},
+{t:"Primera semana",r:"Del 1 al 7, el número del día.",e:336,u:"calendario-versiones.html?v=semana",d:"2027-01-07"},
 {t:"Enero",r:"Solo 31 días: el número del día.",e:496,u:"calendario-versiones.html?v=enero",d:"2026-12-30"},
 {t:"100 sobres",r:"Abres un sobre y metes su número.",e:5050,u:"casillas.html?v=sobres",d:"2026-12-29"},
 {t:"45 casillas",r:"Eliges un número, lo guardas y lo tachas.",e:1035,u:"casillas.html?v=colchon",d:"2026-12-28"},

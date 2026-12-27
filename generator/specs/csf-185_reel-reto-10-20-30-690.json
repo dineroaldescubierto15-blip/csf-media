@@ -1,0 +1,332 @@
+{
+ "slug": "csf-185_reel-reto-10-20-30-690",
+ "voice": "csf",
+ "music_seed": 385,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 37",
+  "tema": "oro",
+  "titulo": "Solo 3 días al mes",
+  "cifra": "690 €",
+  "icono": "calendar-check",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "oficina",
+  "analisis": {
+   "idea": "Solo tres días al mes: el 10, el 20 y el 30 guardas el número del día. 60 € al mes, 690 € en 2027. Los otros 27 días, nada.",
+   "entornos": "El calendario con tres días marcados; el supermercado (la vida normal) y la habitación (la alarma del móvil).",
+   "nuevo": "nada, porque «calendario_pared» marca aquí los tres días redondos"
+  }
+ },
+ "plan": {
+  "formato": "Reto con tablero numerado (docs/formula-exitos.md)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero numerado a pantalla completa desde el fotograma 0; el personaje, solo cuando reacciona",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E15"
+  ],
+  "idea": "Hermano pequeño de csf-165 (solo algunos días): el más fácil de recordar, tres fechas redondas.",
+  "guion_analisis": "Tres fechas que se recuerdan sin apuntar nada; un mes son 60 €; febrero solo tiene dos; el truco es ponerse tres alarmas.",
+  "gancho": "Son seiscientos noventa. Solo tres días al mes.",
+  "ganchos": [
+   "Son seiscientos noventa. Solo tres días al mes. (5,5,5)",
+   "El diez, el veinte y el treinta. Y ya está. (4,4,4)",
+   "Tres alarmas y un bote. (4,3,4)"
+  ],
+  "palabra_reto": "10",
+  "fuentes": [
+   "Cálculo propio con el calendario de 2027: días 10, 20 y 30 (febrero, 10 y 20), 35 días, 690 €; mes normal, 60 €; a la mitad, 345 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son seiscientos noventa. Solo tres días al mes.",
+   "texto": "Son 690. Solo 3 días al mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los tres días, uno a uno",
+     "evento": 1.8,
+     "datos": {
+      "mes": 1,
+      "gris": 1,
+      "marca": [
+       10,
+       20,
+       30
+      ],
+      "tacha": [
+       10,
+       20,
+       30
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 37",
+    "cifra": "690 €",
+    "sub": "solo 3 días al mes",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto del diez, veinte y treinta. Al final, la plantilla gratis.",
+   "texto": "Es el reto del 10, 20 y 30. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "las tres fechas redondas",
+     "evento": "30",
+     "datos": {
+      "mes": 3,
+      "gris": 1,
+      "marca": [
+       10,
+       20,
+       30
+      ],
+      "tacha": [
+       10,
+       20,
+       30
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "supermercado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "10",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: esos días guardas el número del día. El diez, diez euros. El veinte, guardas veinte euros. Y el treinta, treinta.",
+   "texto": "La regla: esos días guardas el número del día. El 10, 10 euros. El 20, guardas 20 euros. Y el 30, 30.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "diez, veinte y treinta",
+     "evento": "20",
+     "datos": {
+      "mes": 1,
+      "gris": 1,
+      "marca": [
+       10,
+       20,
+       30
+      ],
+      "tacha": [
+       10,
+       20
+      ]
+     }
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "el treinta cierra el mes",
+     "en": "Y",
+     "evento": "30#2",
+     "datos": {
+      "mes": 1,
+      "gris": 1,
+      "marca": [
+       10,
+       20,
+       30
+      ],
+      "yaFins": 0,
+      "tacha": [
+       30
+      ],
+      "euros": "60 € al mes"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE GUARDAS",
+    "lineas": [
+     [
+      "Día 10",
+      "10 €",
+      "10"
+     ],
+     [
+      "Día 20",
+      "20 €",
+      "20"
+     ],
+     [
+      "Día 30",
+      "30 €",
+      "30"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Los otros veintisiete días, nada.",
+   "texto": "Los otros 27 días, nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "el resto del mes, libre",
+     "evento": "nada",
+     "entorno": "supermercado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LOS OTROS DÍAS",
+    "cifra": "0 €",
+    "sub": "mes libre"
+   }
+  },
+  {
+   "voz": "¿El truco? Tres alarmas en el móvil. Un minuto, y ya no se te olvida.",
+   "texto": "¿El truco? 3 alarmas en el móvil. 1 minuto, y ya no se te olvida.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "pone las tres alarmas",
+     "evento": "alarmas",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "tres avisos en tres días",
+     "en": "1",
+     "evento": "olvida",
+     "datos": {
+      "mes": 4,
+      "gris": 1,
+      "marca": [
+       10,
+       20,
+       30
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "TUS ALARMAS",
+    "lineas": [
+     [
+      "Día 10",
+      "10 €",
+      "alarmas"
+     ],
+     [
+      "Día 20",
+      "20 €",
+      "móvil"
+     ],
+     [
+      "Día 30",
+      "30 €",
+      "minuto"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Son sesenta al mes. Y en diciembre, seiscientos noventa.",
+   "texto": "Son 60 al mes. Y en diciembre, 690.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "columnas",
+     "por": "mes a mes, sin darte cuenta",
+     "evento": "690",
+     "datos": {
+      "col": [
+       [
+        "feb",
+        90
+       ],
+       [
+        "abr",
+        210
+       ],
+       [
+        "jun",
+        330
+       ],
+       [
+        "ago",
+        450
+       ],
+       [
+        "oct",
+        570
+       ],
+       [
+        "dic",
+        690
+       ]
+      ],
+      "esc": 66,
+      "sufix": " €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SOLO 3 DÍAS AL MES",
+    "a": [
+     "Un mes",
+     "60 €"
+    ],
+    "b": [
+     "Todo 2027",
+     "690 €"
+    ],
+    "en": "60",
+    "b_en": "690"
+   }
+  },
+  {
+   "voz": "Comenta diez y te llega gratis. ¿Qué día cobras tú?",
+   "texto": "Comenta «10» y te llega gratis. ¿Qué día cobras tú?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el mes vacío: te toca",
+     "evento": "cobras",
+     "datos": {
+      "mes": 1,
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "10",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

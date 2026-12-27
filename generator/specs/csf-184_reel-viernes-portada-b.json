@@ -1,0 +1,286 @@
+{
+ "slug": "csf-184_reel-viernes-portada-b",
+ "voice": "csf",
+ "music_seed": 377,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 35",
+  "tema": "oro",
+  "titulo": "Solo los viernes",
+  "cifra": "829 €",
+  "icono": "calendar-check",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "oficina",
+  "analisis": {
+   "idea": "Cada viernes, antes de salir, guardas el número del día. 53 viernes en 2027 y 829 €. El 1 de enero cae en viernes: empiezas con 1 €.",
+   "entornos": "El calendario de enero con los viernes marcados; la oficina (el viernes al salir) y la cafetería (el plan del viernes).",
+   "nuevo": "nada, porque el plano «calendario_pared» creado para csf-176 marca aquí solo la columna de los viernes"
+  }
+ },
+ "plan": {
+  "formato": "Reto con tablero numerado (docs/formula-exitos.md)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "PRUEBA (Trial Reels): igual que csf-177, pero la escena 1 abre con el personaje y la cifra grande, sin tablero",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E15"
+  ],
+  "idea": "Hermano de los dos retos de «solo algunos días» que se dispararon (csf-165 y csf-118): un día por semana, el que todo el mundo espera.",
+  "guion_analisis": "Un solo día por semana, dos ejemplos reales de enero, el mes suma 75 € y el dato que invita a empezar: el 1 de enero es viernes.",
+  "gancho": "Son ochocientos veintinueve. Solo los viernes.",
+  "ganchos": [
+   "Son ochocientos veintinueve. Solo los viernes. (5,5,5)",
+   "El 1 de enero cae en viernes. Guarda un euro. (4,4,4)",
+   "Antes de salir el viernes, guarda esto. (4,3,5)"
+  ],
+  "palabra_reto": "VIERNES",
+  "fuentes": [
+   "Cálculo propio con el calendario de 2027: 53 viernes, suma de sus días 829 €; enero (1, 8, 15, 22 y 29), 75 €; a la mitad, 414,50 €"
+  ],
+  "trial": "B de csf-177"
+ },
+ "scenes": [
+  {
+   "voz": "Son ochocientos veintinueve. Solo los viernes.",
+   "texto": "Son 829. Solo los viernes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saludar",
+     "por": "mira a cámara y cuenta el secreto de los viernes",
+     "evento": 1.9,
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 35",
+    "cifra": "829 €",
+    "sub": "solo los viernes",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de los viernes. Al final, la plantilla gratis.",
+   "texto": "Es el reto de los viernes. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "la columna de los viernes manda",
+     "evento": "viernes",
+     "datos": {
+      "mes": 2,
+      "marca": [
+       5,
+       12,
+       19,
+       26
+      ],
+      "gris": 1
+     }
+    },
+    {
+     "accion": "senalar_abajo",
+     "por": "se pide en los comentarios",
+     "en": "Al",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "VIERNES",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: antes de salir, guardas el número del día. El viernes ocho, ocho euros. El viernes veintinueve, guardas veintinueve euros.",
+   "texto": "La regla: antes de salir, guardas el número del día. El viernes 8, 8 euros. El viernes 29, guardas 29 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "viernes, a punto de salir: lo aparta en el móvil",
+     "evento": "salir",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "el ocho y el veintinueve",
+     "en": "El",
+     "evento": "29",
+     "datos": {
+      "mes": 1,
+      "marca": [
+       1,
+       8,
+       15,
+       22,
+       29
+      ],
+      "tacha": [
+       8,
+       29
+      ],
+      "gris": 1,
+      "euros": "29 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE GUARDAS",
+    "lineas": [
+     [
+      "Viernes 8",
+      "8 €",
+      "8"
+     ],
+     [
+      "Viernes 29",
+      "29 €",
+      "29"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "De sábado a jueves, nada.",
+   "texto": "De sábado a jueves, nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "el resto de la semana, libre",
+     "evento": "nada",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DE SÁBADO A JUEVES",
+    "cifra": "0 €",
+    "sub": "semana libre"
+   }
+  },
+  {
+   "voz": "Enero suma setenta y cinco. Y todo el año, ochocientos veintinueve.",
+   "texto": "Enero suma 75. Y todo el año, 829.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "los viernes van al bote",
+     "evento": "75",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "columnas",
+     "por": "mes a mes, los viernes suman",
+     "en": "todo",
+     "evento": "829",
+     "datos": {
+      "col": [
+       [
+        "feb",
+        137
+       ],
+       [
+        "abr",
+        279
+       ],
+       [
+        "jun",
+        407
+       ],
+       [
+        "ago",
+        553
+       ],
+       [
+        "oct",
+        682
+       ],
+       [
+        "dic",
+        829
+       ]
+      ],
+      "esc": 66,
+      "sufix": " €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SOLO LOS VIERNES",
+    "a": [
+     "Enero",
+     "75 €"
+    ],
+    "b": [
+     "Todo 2027",
+     "829 €"
+    ],
+    "en": "75",
+    "b_en": "829"
+   }
+  },
+  {
+   "voz": "Y el uno de enero cae en viernes. Empiezas con un euro.",
+   "texto": "Y el 1 de enero cae en viernes. Empiezas con 1 euro.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el primer día del año ya es viernes",
+     "evento": "viernes",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       1
+      ],
+      "gris": 1,
+      "euros": "1 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "VIERNES 1 DE ENERO",
+    "cifra": "1 €",
+    "sub": "el primer paso",
+    "sub_en": "Empiezas"
+   }
+  },
+  {
+   "voz": "Comenta viernes y te llega gratis. ¿Qué haces tú los viernes?",
+   "texto": "Comenta «VIERNES» y te llega gratis. ¿Qué haces tú los viernes?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "enero vacío: te toca",
+     "evento": "haces",
+     "datos": {
+      "mes": 1,
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "VIERNES",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

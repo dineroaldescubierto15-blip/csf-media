@@ -1,0 +1,312 @@
+{
+ "slug": "csf-186_reel-reto-primera-semana-336",
+ "voice": "csf",
+ "music_seed": 386,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 38",
+  "tema": "oro",
+  "titulo": "Solo la primera semana",
+  "cifra": "336 €",
+  "icono": "calendar-check",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "banco",
+  "analisis": {
+   "idea": "Los siete primeros días de cada mes guardas el número del día: 28 € al mes y 336 € en 2027. El más barato de la serie, para quien empieza de cero.",
+   "entornos": "El calendario con la primera fila marcada; banco (28 € no se notan) y la cocina (el bote).",
+   "nuevo": "nada, porque «calendario_pared» marca aquí los siete primeros días"
+  }
+ },
+ "plan": {
+  "formato": "Reto con tablero numerado (docs/formula-exitos.md)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero numerado a pantalla completa desde el fotograma 0; el personaje, solo cuando reacciona",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E15"
+  ],
+  "idea": "El reto para quien nunca ha acabado ninguno: siete días al mes y como mucho 7 € en un día.",
+  "guion_analisis": "Como mucho 7 € en un día; justo al empezar el mes; 28 € al mes; el giro es que el doble son 672 €.",
+  "gancho": "Son trescientos treinta y seis. Solo la primera semana del mes.",
+  "ganchos": [
+   "Son trescientos treinta y seis. Solo la primera semana del mes. (5,4,5)",
+   "Como mucho, siete euros en un día. (4,4,5)",
+   "El reto para quien nunca acaba ninguno. (4,3,5)"
+  ],
+  "palabra_reto": "SEMANA",
+  "fuentes": [
+   "Cálculo propio: del 1 al 7 suman 28 €; × 12 meses, 336 € en 2027; con el doble, 672 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son trescientos treintaiséis. Solo la primera semana del mes.",
+   "texto": "Son 336. Solo la primera semana del mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los siete primeros días, uno a uno",
+     "evento": 2.0,
+     "datos": {
+      "mes": 2,
+      "gris": 1,
+      "marca": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "tacha": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 38",
+    "cifra": "336 €",
+    "sub": "solo la primera semana del mes",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto para quien nunca acaba ninguno. Al final, la plantilla gratis.",
+   "texto": "Es el reto para quien nunca acaba ninguno. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "solo una fila",
+     "evento": "ninguno",
+     "datos": {
+      "mes": 2,
+      "gris": 1,
+      "marca": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "te guardo el regalo",
+     "en": "Al",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SEMANA",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: del uno al siete, guardas el número del día. El dos, dos euros. El siete, guardas siete euros.",
+   "texto": "La regla: del 1 al 7, guardas el número del día. El 2, 2 euros. El 7, guardas 7 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el dos y el siete",
+     "evento": "7#2",
+     "datos": {
+      "mes": 2,
+      "gris": 1,
+      "marca": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "tacha": [
+       2,
+       7
+      ],
+      "euros": "7 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE GUARDAS",
+    "lineas": [
+     [
+      "Día 2",
+      "2 €",
+      "2"
+     ],
+     [
+      "Día 7",
+      "7 €",
+      "7#2"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y el ocho, se acabó. Hasta el mes que viene, nada.",
+   "texto": "Y el 8, se acabó. Hasta el mes que viene, nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "ya está hecho",
+     "evento": "acabó",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DEL DÍA 8 AL 31",
+    "cifra": "0 €",
+    "sub": "mes libre"
+   }
+  },
+  {
+   "voz": "Cada mes son veintiocho. Y todo el año, trescientos treintaiséis.",
+   "texto": "Cada mes son 28. Y todo el año, 336.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "los siete días van al bote",
+     "evento": "28",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "columnas",
+     "por": "mes a mes",
+     "en": "todo",
+     "evento": "336",
+     "datos": {
+      "col": [
+       [
+        "feb",
+        56
+       ],
+       [
+        "abr",
+        112
+       ],
+       [
+        "jun",
+        168
+       ],
+       [
+        "ago",
+        224
+       ],
+       [
+        "oct",
+        280
+       ],
+       [
+        "dic",
+        336
+       ]
+      ],
+      "esc": 66,
+      "sufix": " €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SOLO LA PRIMERA SEMANA",
+    "a": [
+     "Un mes",
+     "28 €"
+    ],
+    "b": [
+     "Todo 2027",
+     "336 €"
+    ],
+    "en": "28",
+    "b_en": "336"
+   }
+  },
+  {
+   "voz": "¿Te parece poco? Guarda el doble: seiscientos setentaidós.",
+   "texto": "¿Te parece poco? Guarda el doble: 672.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "normal o doble, tú eliges",
+     "evento": "672",
+     "a": [
+      "Normal",
+      "336 €"
+     ],
+     "b": [
+      "Doble",
+      "672 €"
+     ],
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TÚ ELIGES",
+    "a": [
+     "Normal",
+     "336 €"
+    ],
+    "b": [
+     "Doble",
+     "672 €"
+    ],
+    "en": "poco",
+    "b_en": "672"
+   }
+  },
+  {
+   "voz": "Comenta semana y te llega gratis. ¿Cuál es el reto que no acabaste?",
+   "texto": "Comenta «SEMANA» y te llega gratis. ¿Cuál es el reto que no acabaste?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el mes vacío: te toca",
+     "evento": "acabaste",
+     "datos": {
+      "mes": 2,
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SEMANA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
