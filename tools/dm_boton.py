@@ -83,7 +83,7 @@ def prueba(minutos, palabra="BOTON"):
                     R.call("POST", f"{me}/messages", {"recipient": {"comment_id": c["id"]}, "message": primero(cfg, c.get("username") or "")}, tok); n["primeros"] += 1; print("PRIMER MENSAJE (con botones) aceptado por Instagram")
                     R.call("POST", f"{c['id']}/replies", {"message": R.publica(c["id"], cfg)}, tok)
             if k == 0: print("Conversaciones legibles:", len(R.call("GET", f"{pag}/conversations", {"platform": "instagram", "limit": 5, "fields": "id"}, tokc).get("data", [])))
-            if n["primeros"] or k == 0: pulsados(me, pag, ids, tokc, claves, n, k == 0)
+            pulsados(me, pag, ids, tokc, claves, n, k == 0)
         except (RuntimeError, OSError) as e: print("ERROR:", e)
         if n != antes: print(datetime.datetime.utcnow().strftime("%H:%M:%S"), n, flush=True); antes = dict(n)
         k += 1; time.sleep(10)
