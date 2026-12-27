@@ -73,8 +73,10 @@ def prueba(minutos, palabra="BOTON"):
     while time.time() < fin:
         try:
             ms = R.call("GET", f"{me}/media", {"fields": "id,caption,timestamp", "limit": 8}, tok).get("data", []) if k % 8 == 0 else ms
+            if k % 18 == 0:
+                for m in ms: d = R.call("GET", m["id"], {"fields": "comments_count,comments.limit(50){id,text,timestamp}"}, tok); q = (d.get("comments") or {}).get("data", []); print("  ", (caps.get(R.caption_key(m.get("caption"))) or "?")[:7], "Instagram cuenta", d.get("comments_count"), "· la API entrega", len(q), "· último", max([c["timestamp"] for c in q], default="-")[:19], "· con palabra", sum(palabra in R.norm(c.get("text")).upper() for c in q))
             for m in ms:
-                for c in R.call("GET", f"{m['id']}/comments", {"fields": "id,text,username,from{id},replies{from{id}}", "limit": 30}, tok).get("data", []) if k % 2 == 0 else []:
+                for c in R.call("GET", f"{m['id']}/comments", {"fields": "id,text,username,from{id},replies{from{id}}", "limit": 50}, tok).get("data", []) if k % 2 == 0 else []:
                     if c["id"] in vistos or not re.search(rf"\b{palabra}\b", R.norm(c.get("text")).upper()): continue
                     vistos.add(c["id"])
                     if any(str((r.get("from") or {}).get("id")) in ids for r in (c.get("replies") or {}).get("data", [])): print("comentario de prueba ya contestado"); continue
