@@ -236,12 +236,18 @@
     }
    ],
    "tarjeta": {
-    "tipo": "cifra",
-    "titulo": "ENERO: 75 €",
-    "cifra": "829 €",
-    "en": "829",
-    "sub": "a la mitad, 414,50 €",
-    "sub_en": "829"
+    "tipo": "compara",
+    "titulo": "SOLO LOS VIERNES",
+    "a": [
+     "Enero",
+     "75 €"
+    ],
+    "b": [
+     "Todo 2027",
+     "829 €"
+    ],
+    "en": "75",
+    "b_en": "829"
    }
   },
   {

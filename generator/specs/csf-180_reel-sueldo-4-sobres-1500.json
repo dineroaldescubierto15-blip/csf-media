@@ -148,7 +148,7 @@
      "entorno": "oficina",
      "objeto": {
       "tipo": "papel",
-      "titulo": "RECIBOS|DEL MES",
+      "titulo": "RECIBOS",
       "cifra": "750 €"
      }
     },
@@ -454,12 +454,25 @@
     }
    ],
    "tarjeta": {
-    "tipo": "cifra",
-    "titulo": "EN UN AÑO",
-    "cifra": "5.400 €",
-    "en": "5.400",
-    "sub": "apartados · cobrando 1.500 €",
-    "sub_en": "5.400"
+    "tipo": "lista",
+    "titulo": "EN UN AÑO, COBRANDO 1.500 €",
+    "lineas": [
+     [
+      "Ahorro",
+      "3.600 €",
+      "3.600"
+     ],
+     [
+      "Tu futuro",
+      "1.800 €",
+      "1.800"
+     ],
+     [
+      "Total",
+      "5.400 €",
+      "5.400"
+     ]
+    ]
    }
   },
   {
