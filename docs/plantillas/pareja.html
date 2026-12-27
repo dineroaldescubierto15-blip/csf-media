@@ -147,4 +147,5 @@ $("juego").onclick=e=>{const b=e.target.closest("button,input[type=checkbox]");i
 $("juego").onchange=e=>{const i=e.target.id;if(i==="cuo"){st.cuota=num(e.target.value)||5;pinta()}else if(i==="top"){st.tope=num(e.target.value)||100;pinta()}else if(i==="gente"){const n=Math.min(12,Math.max(2,Math.round(num(e.target.value))||2));while(st.n.length<n)st.n.push("Amigo "+(st.n.length+1));st.n.length=n;pinta()}else if(i==="noms"){const l=e.target.value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,12);if(l.length>1)st.n=l;pinta()}};
 pinta();
 
-</script></body></html>
+</script><script src="seguir.js" defer></script>
+</body></html>

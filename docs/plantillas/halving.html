@@ -107,5 +107,6 @@ ul{margin:4px 0 0 18px;color:var(--cfg);font-size:15px;line-height:1.55}
   fetch("https://mempool.space/api/blocks/tip/height").then(r=>r.ok?r.text():Promise.reject()).then(t=>{const h=parseInt(t,10); if(h>ULT&&h<OBJ+100000) pinta(h,true);}).catch(()=>{});
 })();
 </script>
+<script src="seguir.js" defer></script>
 </body>
 </html>

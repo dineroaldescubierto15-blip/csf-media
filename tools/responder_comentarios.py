@@ -141,7 +141,7 @@ COMPLETA = {  # reto que completa a otro (cifras de los Reels)
     "FINDE": ("el reto de lunes a viernes", "5.738 €", "el calendario entero"),
 }
 INICIO = {"LUNES": ("2027-01-04", "el lunes 4 de enero"), "EDAD": ("2027-01-04", "el lunes 4 de enero"),
-          "FINDE": ("2027-01-02", "el sábado 2 de enero"), "ZAPATO": ("2027-01-03", "el domingo 3 de enero")}
+          "FINDE": ("2027-01-02", "el sábado 2 de enero"), "PAREJA": ("2027-01-03", "el domingo 3 de enero"), "ZAPATO": ("2027-01-03", "el domingo 3 de enero")}
 SERIE_HASTA = datetime.date(2027, 1, 4)  # «un reto nuevo cada día hasta enero» (CLAUDE.md)
 
 def _total(cfg):
@@ -192,6 +192,20 @@ def mensaje(cfg, user=""):
     fin = cierre_reto(cfg) if cfg.get("reto") and not cfg.get("cierre") else cierre(cfg)
     return f"{saludo(user)} {titulo(cfg)}! 📩\n{url}\n\n{uso}" + fin
 
+def avisa_no_entregados(faltan):
+    """Instagram cuenta comentarios que la API no entrega (27-12-2026, «Cinco» en csf-165; docs/respuestas.md): avisa a Pol
+    en cuanto pasa, no a la mañana siguiente. Un aviso por Reel y otro solo si se dobla (respuestas/avisos.json: slug → recuento)."""
+    f = ROOT / "respuestas" / "avisos.json"
+    try: ya = json.loads(f.read_text(encoding="utf-8"))
+    except Exception: ya = {}
+    nuevos = {s: n for s, n in faltan.items() if n >= 8 and n >= 2 * ya.get(s, 0)}
+    tg, chat = os.environ.get("CSF_TG_TOKEN", "").strip(), os.environ.get("CSF_TG_CHAT", "").strip()
+    if not nuevos or not tg or not chat: return
+    txt = "⚠️ Instagram no em deixa llegir alguns comentaris (no els puc contestar jo):\n" + "\n".join(f"• {s[:7].rstrip('_')}: uns {n}" for s, n in nuevos.items()) + "\n\nSolució ràpida: fixa un comentari teu que demani una altra paraula, per exemple «Escribe PLANTILLA y te llega», i respon els que vegis amb el mateix text. Qualsevol paraula serveix: el Reel contesta tot el que rebo."
+    d = urllib.parse.urlencode({"chat_id": chat, "text": txt}).encode()
+    urllib.request.urlopen(f"https://api.telegram.org/bot{tg}/sendMessage", d, timeout=30).read()
+    ya.update(nuevos); f.write_text(json.dumps(ya, indent=1), encoding="utf-8"); print("Aviso enviado: comentarios no entregados en", len(nuevos), "Reels")
+
 def main():
     tok = os.environ.get("IG_TOKEN", "").strip()
     if not tok:
@@ -216,6 +230,7 @@ def main():
     print(f"API: {BASE.split('/')[2]}")
     desde = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)
     caps = slug_por_caption(set(claves["reels"]))
+    recientes = set()  # Reels de los últimos 3 días: solo de esos se avisa
     ncom = {}  # comments_count de Instagram por Reel (diagnóstico, 15-12-2026)
     media, url, params = [], f"{me_id}/media", {"fields": "id,caption,timestamp,media_product_type,comments_count", "limit": 50}
     while True:
@@ -228,25 +243,29 @@ def main():
             if slug in claves["reels"]:
                 media.append((slug, m["id"]))
                 ncom[m["id"]] = m.get("comments_count")
+                if datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z") > datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=3): recientes.add(m["id"])
         nxt = d.get("paging", {}).get("cursors", {}).get("after")
         if stop or not nxt or not d.get("paging", {}).get("next"):
             break
         params = dict(params, after=nxt)
+    faltan = {}
     total = {"vistos": 0, "con_palabra": 0, "ya_respondidos": 0, "enviados": 0, "errores": 0}
     errores = []
     for slug, mid in media:
         cfg = claves["reels"][slug]
-        n = {"con_palabra": 0, "enviados": 0, "api": 0, "propios": 0, "antiguos": 0}
-        after = None
+        n = {"con_palabra": 0, "enviados": 0, "api": 0, "propios": 0, "antiguos": 0, "hilo": 0}
+        after, completo = None, True
         while True:
             p = {"fields": "id,text,timestamp,username,from{id,username},replies{from{id}}", "limit": 50}
             if after: p["after"] = after
             try:
                 d = call("GET", f"{mid}/comments", p, tok)
             except RuntimeError as e:
-                errores.append(f"{slug}: leer comentarios: {e}"); total["errores"] += 1; break
+                errores.append(f"{slug}: leer comentarios: {e}"); total["errores"] += 1; completo = False; break
             for c in d.get("data", []):
                 total["vistos"] += 1; n["api"] += 1
+                rs = c.get("replies") or {}
+                n["hilo"] += len(rs.get("data", []))
                 if (c.get("from") or {}).get("id") == me_id:
                     n["propios"] += 1
                     continue
@@ -293,11 +312,16 @@ def main():
             after = d.get("paging", {}).get("cursors", {}).get("after")
             if not after or not d.get("paging", {}).get("next"):
                 break
+        if completo and ncom.get(mid) and mid in recientes:
+            faltan[slug] = ncom[mid] - n["api"] - n["hilo"] - n["enviados"]
         print(f"{slug}: palabra {cfg['palabra']}: {n['con_palabra']} comentarios con palabra, {n['enviados']} plantillas enviadas"
               f" (Instagram cuenta {ncom.get(mid)}; la API devuelve {n['api']} de primer nivel: {n['propios']} propios, {n['antiguos']} antiguos)")
     print(("PRUEBA (no se envía nada): " if probar else "") + ", ".join(f"{k} {v}" for k, v in total.items()))
     for e in errores[:10]:
         print("ERROR:", e)
+    if not probar:
+        try: avisa_no_entregados(faltan)
+        except Exception as e: print("aviso de no entregados:", type(e).__name__)
     if errores and not total["enviados"] and total["errores"] >= 1 and any("permission" in e.lower() or "(#10)" in e or "(#200)" in e or "code 10" in e or "code 200" in e or "code 3" in e for e in errores):
         print("Parece un problema de permisos del token: ver docs/respuestas.md (instagram_business_manage_comments y instagram_business_manage_messages).")
         sys.exit(1)

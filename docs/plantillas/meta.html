@@ -142,4 +142,5 @@ $("ini").onchange=e=>{if(e.target.value)st.ini=e.target.value;pinta()};$("fin").
 $("apuntar").onclick=()=>{const v=num($("cant").value);if(!v)return;st.h.push([new Date().toLocaleDateString("es-ES",{day:"numeric",month:"short"}),v]);$("cant").value="";pinta()};$("hist").onclick=e=>{const b=e.target.dataset.b;if(b!=null){st.h.splice(b,1);pinta()}};
 $("rec").onclick=()=>ics("Guardar para "+C.c+": "+$("sem").textContent,"FREQ=WEEKLY","Capital Sin Filtros");$("env").onclick=()=>copia("env");pinta(true);
 
-</script></body></html>
+</script><script src="seguir.js" defer></script>
+</body></html>

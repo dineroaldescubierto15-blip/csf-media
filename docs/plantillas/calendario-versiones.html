@@ -108,9 +108,11 @@ sol:{n:21,t:"sol",x:"Cada día guardas 1 € por cada hora de sol, redondeada a 
 cinco:{n:26,t:"cinco",x:"Solo los días que acaban en 5 o en 0 guardas el número del día: el 5, 5 €; el 10, 10 €… el 30, 30 €. Los demás días, nada. 71 días en 2027.",f:(d,m,N)=>d%5===0?d:0,o:"A la mitad",nota:"Cálculo propio: días 5, 10, 15, 20, 25 y 30 de cada mes de 2027 (febrero sin el 30). Total: 1.230 €; a la mitad, 615 €."},
 ultima:{n:27,t:"última cifra",x:"Cada día guardas solo la última cifra del día: el 13, 3 €; el 27, 7 €. Los días 10, 20 y 30, nada. Nunca más de 9 €. Si empiezas el 1 de enero, el 15 de agosto llevas 1.000 €.",f:(d,m,N)=>d%10,o:"A la mitad",nota:"Cálculo propio: última cifra de cada día de 2027. Total: 1.618 €; a la mitad, 809 €."},
 alarma:{n:32,t:"despertador",x:"De lunes a viernes, si te levantas a la primera (sin posponer la alarma), guardas 5 €. Sábados y domingos, libres. 261 días de lunes a viernes en 2027.",f:(d,m,N)=>{const w=new Date(2027,m,d).getDay();return w===0||w===6?0:5},o:"A la mitad",nota:"Cálculo propio: 261 días de lunes a viernes en 2027 × 5 € = 1.305 €; a la mitad, 652,50 €."},
+enero:{n:34,t:"mes de enero",x:"Solo 31 días: cada día de enero guardas el número del día. El 1, 1 €; el 15 ya llevas 120 €; el 31, 496 €. Si la última semana te aprieta, hazlo al revés: empieza por 31 € y ve bajando.",f:(d,m,N)=>m===0?d:0,o:"A la mitad",nota:"Cálculo propio: 1 + 2 + … + 31 = 496 €; del 25 al 31, 196 €. A la mitad, 248 €."},
+viernes:{n:35,t:"viernes",x:"Cada viernes, antes de salir, guardas el número del día: el viernes 8, 8 €; el viernes 29, 29 €. El 1 de enero cae en viernes: empiezas con 1 €. De sábado a jueves, nada. 53 viernes en 2027.",f:(d,m,N)=>new Date(2027,m,d).getDay()===5?d:0,o:"A la mitad",nota:"Cálculo propio: los 53 viernes de 2027 suman 829 €. Enero, 75 €. A la mitad, 414,50 €."},
 domingo:{n:25,t:"calendario con domingos libres",x:"Cada día guardas el número del día, menos los domingos: esos descansas.",f:(d,m,N)=>new Date(2027,m,d).getDay()===0?0:d,o:"A la mitad",nota:"Cálculo propio: calendario de 2027 sin sus 52 domingos."}};
 const V=VS[new URLSearchParams(location.search).get("v")]?new URLSearchParams(location.search).get("v"):"mitad",CF=VS[V];
-document.getElementById("tag").textContent="RETOS DE AHORRO 2027 · N.º "+CF.n;document.getElementById("tit").innerHTML='Reto del <span>'+CF.t+'</span>';if(V==="suma"||V==="ultima")document.getElementById("tit").innerHTML='Reto de la <span>'+CF.t+'</span>';
+document.getElementById("tag").textContent="RETOS DE AHORRO 2027 · N.º "+CF.n;document.getElementById("tit").innerHTML='Reto del <span>'+CF.t+'</span>';if(V==="viernes")document.getElementById("tit").innerHTML='Reto de los <span>viernes</span>';if(V==="suma"||V==="ultima")document.getElementById("tit").innerHTML='Reto de la <span>'+CF.t+'</span>';
 document.getElementById("sub").textContent=CF.x+" Marca cada día al apartarlo: se guarda en tu móvil.";document.getElementById("nota").textContent=CF.nota;
 document.getElementById("vers").innerHTML=Object.keys(VS).filter(k=>k!==V).map(k=>'<a href="?v='+k+'" style="color:#0A0A0A;font-weight:700">'+VS[k].t+'</a>').join(" · ");
 const K="csf-calendario-"+V+"-2027";
@@ -156,6 +158,7 @@ function pintar(){
   const abierto=(hoy.getFullYear()===2027&&hoy.getMonth()===mi)||(hoy.getFullYear()<2027&&mi===0);
   cont.insertAdjacentHTML("beforeend",`<details ${abierto?"open":""}><summary><span class="m">${m}</span><span class="t"><b>${f(hm)}</b> / ${f(sm)}</span></summary><table><tr><td></td><td class="d">día</td><td class="n">apartas</td><td class="a">llevas</td></tr>${filas}<tr class="tot"><td></td><td class="d">total ${m}</td><td class="n">${f(sm)}</td><td class="a">${f(acum)}</td></tr></table></details>`);
  });
+ [...document.querySelectorAll("#meses details")].forEach((x,i)=>{if(/ \/ 0 €/.test(x.querySelector(".t").textContent))x.style.display="none"});
  document.getElementById("ahorrado").textContent=f(ahorr);
  document.getElementById("meta").textContent=f(tot);
  document.getElementById("dias").textContent=marc;document.getElementById("ndias").textContent=nd;
@@ -171,4 +174,5 @@ document.getElementById("bC").onclick=()=>{st.mitad=false;guardar();pintar()};
 document.getElementById("bM").onclick=()=>{st.mitad=true;guardar();pintar()};
 pintar();
 </script>
+<script src="seguir.js" defer></script>
 </body></html>

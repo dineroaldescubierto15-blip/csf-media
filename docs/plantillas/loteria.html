@@ -128,5 +128,6 @@ function calc(){const n=Math.max(1,Math.min(1000,parseInt($("n").value)||1)),p=p
  try{localStorage.setItem(K,JSON.stringify({n:$("n").value,p:$("p").value,m:mismo}))}catch(e){}}
 $("n").oninput=calc;$("p").oninput=calc;$("dist").onclick=()=>{mismo=false;calc()};$("mismo").onclick=()=>{mismo=true;calc()};calc();
 </script>
+<script src="seguir.js" defer></script>
 </body>
 </html>
