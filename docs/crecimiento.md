@@ -8,6 +8,12 @@ Cuenta nueva (0 seguidores, noviembre 2026). Objetivo: crecer con contenido úti
 - **Fijados**: csf-65 (52 semanas), csf-75 (100 sobres) y el siguiente reto que funcione.
 - **Destacada** "Retos 2027" con las tablas (PNG de `posts/recursos/`).
 
+## 0b. Perfil desde el 27-12-2026 (manda sobre §0 y §1)
+- **Nombre**: `Capital Sin Filtros | Retos de ahorro`
+- **Bio** (133 caracteres): `Un reto de ahorro nuevo cada día 💸` / `Reglas de una frase, sin vivir peor` / `🎁 Todas las plantillas, gratis 👇` / `Informativo, no asesoramiento`. No digas «para seguidores»: las recibe todo el mundo.
+- **Foto**: `perfil/03.jpg`. **Fijados**: csf-165, csf-118 y csf-94; cuando un «Reto en pareja» funcione, sustituye a csf-118.
+- **Historias**: 1 al día, `destacadas/stories-<lunes>/01-07.jpg` (spec con `"sueltas": 1`); Pol añade la pegatina.
+
 ## 1. Perfil (hacer una vez, a mano)
 - **Nombre** (campo "Nombre", sale en búsquedas): `Capital Sin Filtros | Finanzas personales`
 - **Bio** (elige una; ≤ 150 caracteres):

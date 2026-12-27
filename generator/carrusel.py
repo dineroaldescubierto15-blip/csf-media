@@ -66,7 +66,7 @@ def main():
     o = ROOT / "destacadas" / sp["slug"] if hi else ROOT / "posts" / sp["slug"]; o.mkdir(parents=True, exist_ok=True)
     if not 2 <= len(S) <= 10: sys.exit("Un carrusel necesita entre 2 y 10 slides.")
     for x in o.glob("[0-9][0-9].jpg"): x.unlink()
-    h = G / f".car_{sp['slug']}.html"; h.write_text(f"<!doctype html><meta charset=utf-8><style>{CSS}{HIS if hi else ''}</style>" + "".join(slide(s, i, len(S)) for i, s in enumerate(S)), encoding="utf-8")
+    h = G / f".car_{sp['slug']}.html"; h.write_text(f"<!doctype html><meta charset=utf-8><style>{CSS}{HIS if hi else ''}{'.d{display:none!important}' if sp.get('sueltas') else ''}</style>" + "".join(slide(s, i, len(S)) for i, s in enumerate(S)), encoding="utf-8")
     from playwright.sync_api import sync_playwright
     from PIL import Image
     exe = "/opt/pw-browsers/chromium"
