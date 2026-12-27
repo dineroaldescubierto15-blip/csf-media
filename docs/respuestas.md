@@ -81,3 +81,7 @@ Sin el id del comentario no se puede contestar ni enviar el privado: hay que hac
 Prueba real de Pol (27-12): botones aceptados y segundo mensaje 16 s después del toque (con el bucle de 10 s). Un «BOTON» a secas no llegó por la API (mismo fallo que «Cinco»); una frase, sí.
 El registro solo guarda recuentos: `con_boton` (primeros mensajes), `toques`, `siguen`, `no_siguen`. Para probar sin público: `probar-boton.yml` con `modo` = `--prueba` y la palabra BOTON.
 Ampliar a todos los Reels si toca el botón ≥ 60 % de quien recibe el primer mensaje; si toca menos, vuelve el mensaje único.
+## Comentarios que la API no entrega: causa probable y plan (27-12-2026)
+csf-175: Instagram contaba 7 y la API devolvía 0 por todas las vías (`diag_comentarios.py 1 --uno <id del reel>`: 6 versiones, órdenes, anidada). Causa probable, sin confirmar: la app de Meta está en **modo desarrollo** (otros desarrolladores describen la misma lista vacía sin error).
+1. **Gratis**: pasar la app a modo Activo (Live), con la política `docs/privacidad.html`. Se comprueba con `--uno`: si pasan a verse los comentarios, resuelto. Es reversible.
+2. **Zernio** (6 $/mes por la tercera cuenta: las 2 gratis son los TikTok de Mustang y CSF): app ya aprobada por Meta, aviso inmediato por webhook y repaso cada 10 min; automatización con `keywords` vacío (cualquier comentario) y `followGate` con `tapToUnlock: true` (= nuestro mensaje con botón, sin exigir seguir). Antes de activarla: comprobar que ve los comentarios que faltan y apagar la nuestra para no contestar dos veces.
