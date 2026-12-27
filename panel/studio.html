@@ -253,12 +253,19 @@ VIEWS.inici=()=>{pla();
   <div class="card step hc" data-go="aprovats"><b>${avuiN}/3</b><span>Franges d’avui cobertes</span></div>
   <div class="card step hc" data-go="reels"><b>${D.reels.length}</b><span>Publicats</span></div>
  </div>
- <h2>Properes publicacions</h2>
- ${apr.length?`<div class="grid g3">${apr.map(c=>`<div class="card vc">${thumb(c.thumb)}<div><div class="lab">${esc(dlong(c.sale))}</div><h3>${esc(title(c.caption))}</h3><div class="meta">${esc(c.id)} ${serieTag(c.serie)}</div></div></div>`).join('')}</div>`:`<div class="card empty">No hi ha res aprovat: la propera franja sortirà buida.</div>`}
+ <h2>Les properes franges</h2>${franjesHTML()}
  <h2>Últims publicats</h2>
  <div class="thumbs">${last.map(tcard).join('')}</div>`;
 };
-after.inici=()=>{
+// Portada: les 9 properes franges amb el que hi va, el que falta aprovar i, si n'hi ha cap de buida, el pendent amb més potencial
+function franjesHTML(){const {slots,by,res}=pla(),us=new Set(),lliures=D.cola.filter(c=>c.estado==='pendiente'&&!progr(c)&&!(c.id==='csf-148'&&Date.now()<Date.UTC(2027,0,3))&&(virOf(c.slug||c.id)||{}).indice>=50).sort((x,y)=>virOf(y.slug||y.id).indice-virOf(x.slug||x.id).indice),falten=D.cola.filter(c=>c.estado==='pendiente'&&progr(c));
+ const fila=t=>{const k=t.getTime(),a=by[k],q=res[k],h=t.toLocaleTimeString('ca-ES',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});let c=a||q,e;
+  if(a)e='<span class="tag ok">aprovat</span>';else if(q)e='<span class="tag acc">programat · falta aprovar</span>';else{c=lliures.find(x=>!us.has(x));if(c){us.add(c);e='<span class="tag warn">buida</span> <span class="meta">proposta per potencial</span>'}else e='<span class="tag warn">buida</span>'}
+  const id=c&&(c.slug||c.id);return `<div class="card vc" style="margin-bottom:10px">${c?thumb(c.thumb):''}<div style="min-width:0"><div class="lab">${esc(dlong(t.toISOString()))}</div>${c?`<h3>${esc(title(c.caption))}</h3><div class="meta">${esc(c.id)}${virTag(id)}</div>`:''}<div class="row" style="margin-top:8px">${e}${c&&!a?`<button class="btn" type="button" data-dec="aprobado" data-id="${esc(id)}">Aprova</button>`:''}${c&&url(c.video_url)?`<a class="btn ghost" href="${url(c.video_url)}" target="_blank" rel="noopener">Veure el vídeo</a>`:''}</div>${id?`<p class="saved" data-decmsg="${esc(id)}" role="status"></p>`:''}</div></div>`};
+ return `${falten.length>1?`<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><span>${falten.length} vídeos programats esperen el teu OK. Cadascun sortirà el seu dia.</span><button class="btn" type="button" id="aprovatots">Aprova’ls tots ${falten.length}</button></div><p class="saved" id="aprovatotsmsg" role="status"></p></div>`:''}<div class="grid g3">${slots.slice(0,9).map(fila).join('')}</div>`}
+function wireTots(){const b=$('#aprovatots');if(!b)return;b.onclick=async()=>{const m=$('#aprovatotsmsg'),L=D.cola.filter(c=>c.estado==='pendiente'&&progr(c)).sort((x,y)=>fT(x)-fT(y));if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Segur? Toca per aprovar-los';setTimeout(()=>{if(b.isConnected&&!b.disabled){b.dataset.sure='';b.textContent='Aprova’ls tots '+L.length}},6000);return}
+ b.disabled=true;let n=0;try{for(const c of L){m.textContent=`Aprovant ${n+1} de ${L.length}: ${c.id}…`;await decide(c.slug||c.id,'aprobado');c.estado='aprobado';n++;if(DB)DB.doc('decisions/'+(c.slug||c.id).replace(/[^A-Za-z0-9_.-]/g,'_')).set({slug:c.slug||c.id,estado:'aprobado',via:'make',at:new Date().toISOString()}).catch(()=>{})}toast(n+' vídeos aprovats.');go('inici',false)}catch(e){m.textContent=(n?n+' aprovats. ':'')+errTxt(e);b.disabled=false}}}
+after.inici=()=>{wireDec();wireTots();
  let kind='Repte';
  document.querySelectorAll('#ideaform .chip').forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll('#ideaform .chip').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  $('#ideaform').onsubmit=async e=>{e.preventDefault();const t=$('#ideatxt').value.trim();if(!t)return;const m=$('#ideamsg');
