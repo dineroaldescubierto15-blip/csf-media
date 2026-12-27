@@ -30,6 +30,9 @@ h2{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
 .grid .c{margin-top:0;padding:14px}
 .grid .c .t{font-size:15px}
 .note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:26px}
+.busca{background:#fbfaf6;border:2px solid #111110;border-radius:16px;padding:18px}.busca label{font-weight:800;font-size:17px}.busca .v{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 4px}.busca .v b{font-weight:900;font-size:42px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.busca .v span{color:var(--muted);font-size:14px}
+.busca input{width:100%;height:44px;accent-color:#111110;cursor:pointer}.busca .seg{display:flex;gap:8px}.busca button{flex:1;min-height:44px;border:2px solid #111110;border-radius:10px;background:transparent;color:#111110;font:800 15px Inter,sans-serif;cursor:pointer}.busca button[aria-pressed=true]{background:var(--gold)}.busca :focus-visible{outline:3px solid #111110;outline-offset:2px}
+#tusretos small{font-weight:600;font-size:13px;color:var(--cm)}#tusretos .t span:last-child{font-size:19px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -38,8 +41,20 @@ h2{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
 <h1>Capital Sin Filtros</h1>
 <p class="sub">Finanzas explicadas de forma clara, directa y sin humo. Aquí tienes todas las plantillas gratis de los vídeos y las herramientas que usamos, con sus condiciones.</p>
 <nav>
- <a href="#regalos">🎁 Gratis</a><a href="#ahorro">💶 Ahorro</a><a href="#invertir">📈 Invertir</a><a href="#viajar">✈️ Viajar</a><a href="#oficial">🧾 Oficial</a><a href="#reels">🎬 Vídeos</a>
+ <a href="#tureto">🎯 Tu reto</a><a href="#regalos">🎁 Gratis</a><a href="#ahorro">💶 Ahorro</a><a href="#invertir">📈 Invertir</a><a href="#viajar">✈️ Viajar</a><a href="#oficial">🧾 Oficial</a><a href="#reels">🎬 Vídeos</a>
 </nav>
+
+<section id="tureto">
+ <h2>Encuentra tu reto</h2>
+ <div class="busca">
+  <label for="meta">¿Cuánto quieres juntar en 2027?</label>
+  <div class="v"><b id="metav"></b><span id="alsemana"></span></div>
+  <input type="range" id="meta" min="300" max="6000" step="50" value="1500">
+  <div class="seg"><button type="button" id="solo" aria-pressed="true">Yo</button><button type="button" id="dos" aria-pressed="false">Entre dos</button></div>
+ </div>
+ <div id="tusretos" aria-live="polite"></div>
+ <p class="note" style="margin-top:10px">Los que llevan «~» dependen de ti: es una media. Es ahorro, no inversión: no da rentabilidad.</p>
+</section>
 
 <section id="regalos">
  <h2>🎁 Plantillas y calculadoras gratis</h2>
@@ -109,5 +124,6 @@ h2{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
 
 <p class="note">Condiciones consultadas el 14/12/2026: cambian a menudo, compruébalas siempre en la web de cada entidad. Ninguna es "la mejor": depende de lo que necesites. Los enlaces marcados «Publicidad · enlace de invitación» son de los programas de invitación de cada entidad: si te das de alta con ellos, podemos recibir una recompensa (y a veces tú también, según sus condiciones), y a ti no te cuesta más. Las elegimos porque las usamos, no por la recompensa. Invertir conlleva riesgos: puedes perder parte del dinero invertido y las rentabilidades pasadas no garantizan las futuras. Contenido informativo, no es asesoramiento financiero ni una recomendación personalizada.</p>
 </main>
+<script src="retos.js"></script>
 </body>
 </html>
