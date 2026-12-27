@@ -194,11 +194,11 @@ def mensaje(cfg, user=""):
 
 def avisa_no_entregados(faltan):
     """Instagram cuenta comentarios que la API no entrega (27-12-2026, «Cinco» en csf-165; docs/respuestas.md): avisa a Pol
-    en cuanto pasa, no a la mañana siguiente. Un aviso por Reel y otro solo si se dobla (respuestas/avisos.json: slug → recuento)."""
+    en cuanto pasa, no a la mañana siguiente. Un aviso por Reel y otro solo si se triplica: al contestarlos a mano, cada respuesta también cuenta y la API tampoco la entrega (respuestas/avisos.json: slug → recuento)."""
     f = ROOT / "respuestas" / "avisos.json"
     try: ya = json.loads(f.read_text(encoding="utf-8"))
     except Exception: ya = {}
-    nuevos = {s: n for s, n in faltan.items() if n >= 8 and n >= 2 * ya.get(s, 0)}
+    nuevos = {s: n for s, n in faltan.items() if n >= 8 and n >= 3 * ya.get(s, 0)}
     tg, chat = os.environ.get("CSF_TG_TOKEN", "").strip(), os.environ.get("CSF_TG_CHAT", "").strip()
     if not nuevos or not tg or not chat: return
     txt = "⚠️ Instagram no em deixa llegir alguns comentaris (no els puc contestar jo):\n" + "\n".join(f"• {s[:7].rstrip('_')}: uns {n}" for s, n in nuevos.items()) + "\n\nSolució ràpida: fixa un comentari teu que demani una altra paraula, per exemple «Escribe PLANTILLA y te llega», i respon els que vegis amb el mateix text. Qualsevol paraula serveix: el Reel contesta tot el que rebo."
