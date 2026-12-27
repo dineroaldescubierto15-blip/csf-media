@@ -302,8 +302,8 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
 2c. Estadísticas: si existe `stats/estadisticas.tar.enc` (workflow `stats-reels.yml`), descífralo FUERA del repo con la
    clave del registro `config-stats` (`docs/estadisticas.md`), lee `resum.md` y ajusta
    formatos, ganchos y temas según el % visto y los envíos; anota 1-2 conclusiones en el resumen.
-   Si `cuenta.followers_count` llega a 200 (y otra vez a 1.000), avisa a Pol en el resumen: puede que ya tenga los
-   **Trial Reels** (toggle "Prueba" al publicar), para probar 2 ganchos del mismo Reel con no seguidores (13-12-2026).
+   **Trial Reels ya activados (27-12-2026)**: Instagram → Tipo de perfil y herramientas → «Reels de prueba»;
+   los sube Pol a mano, en modo manual, para probar 2 ganchos del mismo Reel con no seguidores (13-12-2026).
 2d. **Panell CSF (17-12-2026, petició de Pol)**: https://claude.ai/artifact/A2eTxURH6V4eBKvp1Xyr8c (artefacte de tipus Data:
    miniatures, totes les mètriques per vídeo, comparativa, què funciona, pendents, audiència i "Anàlisi i propostes").
    Cada dia, després de 2c: `tools/historial_stats.py <fora del repo>/historial.json` → guarda la cua del data store
