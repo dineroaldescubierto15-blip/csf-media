@@ -335,7 +335,7 @@ def sonido(pl, voz, spec, out):
         elif n == "movil_tiempo": pon("pop", ev, .22)
         elif n == "casillas":
             D_ = p.get("datos") or {}; m = 12 if D_.get("todas") else max(1, len(D_.get("tacha") or [1])); [pon("scratch", a + max(.7, ev - a) * (i / (m - 1) if m > 1 else 1), .12 if m > 6 else .3, r.uniform(1.1, 1.5), .22) for i in range(m)]; pon("coin", ev + .1, .28) if D_.get("euros") else None
-        elif n in ("tablero", "calendario_pared"):
+        elif n in ("tablero", "calendario_pared", "raya4"):
             D_ = p.get("datos") or {}; m = 12 if D_.get("todas") or D_.get("hasta") else max(1, len(D_.get("tacha") or [1])); [pon("paper" if D_.get("sobre") and m == 1 else "scratch" if m < 7 else "tick", a + max(.7, ev - a) * (i / (m - 1) if m > 1 else 1), .13 if m > 6 else .28, r.uniform(1.0, 1.4), .22) for i in range(m)]; pon("coin", ev + .1, .28) if D_.get("euros") else None
         elif n == "sobres4": pon("paper", ev - .3, .26); pon("cash", ev, .2)
         elif n == "xat":

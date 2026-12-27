@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>4 en raya del ahorro · Capital Sin Filtros</title>
+<meta name="description" content="Tablero de ahorro: las 45 casillas y el plano de tu piso. Toca, pinta y guarda tu progreso. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+
+.tab{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.tab button{aspect-ratio:1.35;border:0;border-radius:10px;background:#2b2b29;color:#F5F5F2;font:800 19px Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.tab button[aria-pressed=true]{background:#F4C542;color:#6d5210;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#d2553f}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg .c{cursor:pointer}.hoyt{text-align:center;color:#B9B9B4;font-size:14px;margin-top:12px;line-height:1.5}.hoyt b{color:#F4C542}
+.hab{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.hab button{border:1px solid #3a3a3a;background:#0f0f0f;color:#F5F5F2;font:700 14px Inter,sans-serif;padding:9px 12px;border-radius:999px;cursor:pointer}.hab button[aria-pressed=true]{background:#F4C542;color:#0A0A0A;border-color:#F4C542}
+.t10{grid-template-columns:repeat(8,1fr);gap:6px}.t10 button{font-size:16px;aspect-ratio:1.1;border-radius:7px}
+.r4{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;background:#2f6fb0;padding:10px;border-radius:14px}.r4 button{aspect-ratio:1;border:0;border-radius:50%;background:#111110;cursor:pointer;padding:0}.r4 .a{background:#F4C542}.r4 .b{background:#d2553f}.r4 .g{outline:4px solid #fff;outline-offset:-4px}
+.fila{display:flex;gap:10px;margin-top:12px}.fila .btn{flex:1}.sec{background:#2b2b29;color:#F5F5F2}
+@media print{#iab,.fila,.hab,.seg,.copia,.hoyt{display:none!important}body{padding:0}.card{box-shadow:none;break-inside:avoid}.tab button{background:#fff;color:#000;border:2px solid #000}}
+</style>
+</head>
+<body><main>
+<span class="tag" id="tag"></span>
+<h1 id="tit"></h1>
+<p class="sub" id="sub"></p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder tu progreso</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+<div class="card" id="tablero"></div>
+<div class="card">
+ <div class="seg" style="margin-top:0"><button id="bC" aria-pressed="true">Completo</button><button id="bM" aria-pressed="false">A la mitad</button></div>
+ <div class="res"><div class="big" id="ahorrado">0 €</div><small id="det"></small></div>
+ <div class="bar"><i id="barra"></i></div>
+ <div class="prog" id="prog"></div>
+</div>
+<div class="card copia">
+ <b style="font-size:16px">Copia de seguridad</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Tu progreso se guarda solo en este móvil y también va dentro del enlace. Guarda el enlace (en notas o envíatelo) para recuperarlo en cualquier móvil.</p>
+ <button class="btn" id="copiar">Copiar mi enlace con el progreso</button>
+ <p id="copiado" hidden style="color:#F4C542;font-size:13px;margin-top:8px">Copiado. Pégalo en tus notas o envíatelo por mensaje.</p>
+</div>
+<div class="truco" id="truco"></div>
+<p class="src"><span id="nota"></span> Es ahorro, no inversión: no da rentabilidad.
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),K="csf-4raya-2027";
+$("tag").textContent="RETO EN PAREJA (O CON AMIGOS)";$("tit").innerHTML='4 en raya <span style="color:var(--gold)">del ahorro</span>';
+$("sub").textContent="Cada domingo, cada uno suelta una ficha y guarda 10 €. Quien hace 4 en raya, gana; quien pierde, invita. El dinero es de los dos. Con el tablero lleno son 42 fichas y 420 €. Se guarda en este móvil: elegid quién lo lleva.";
+$("truco").innerHTML="<b>Truco:</b> si alguien gana antes, seguid llenando el tablero o empezad otra partida: lo guardado se suma. ¿10 € es mucho? <b>A la mitad</b>, 5 € por ficha: 210 € el tablero.";
+$("nota").textContent="Cálculo propio: 7 columnas × 6 filas = 42 fichas; × 10 € = 420 €. Con dos fichas cada domingo, 21 domingos.";
+let st={mitad:false,m:"",antes:0};// m: columnas jugadas en orden (0-6); empieza dorado. antes: € de partidas acabadas (con el valor de entonces)
+const ok=x=>x&&/^[0-6]{0,42}$/.test(x.m||"")&&[..."0123456"].every(c=>x.m.split(c).length-1<=6);
+try{const g=JSON.parse(localStorage.getItem(K)||"null");if(ok(g))st=Object.assign(st,g)}catch(e){}
+const mh=location.hash.match(/p=([01])-(\d+)-([0-6]*)/);if(mh&&!st.m&&!st.antes){const g={mitad:mh[1]==="1",antes:+mh[2],m:mh[3]};if(ok(g))st=g}
+const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}try{history.replaceState(null,"",location.pathname+location.search+"#p="+(st.mitad?1:0)+"-"+st.antes+"-"+st.m)}catch(e){}};guardar();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=$("iab"),a=$("abrir");box.hidden=false;const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}else{a.href="x-safari-"+url();$("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+$("copiar").onclick=async()=>{guardar();const u=location.href;try{await navigator.clipboard.writeText(u)}catch(e){const x=document.createElement("textarea");x.value=u;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}$("copiado").hidden=false};
+const f=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €",val=()=>st.mitad?5:10;
+$("tablero").innerHTML='<div class="r4">'+Array.from({length:42},(_,i)=>`<button data-c="${i%7}" aria-label="Columna ${i%7+1}"></button>`).join("")+'</div><p class="hoyt" id="hoyt"></p><div class="fila"><button class="btn sec" id="des">Deshacer</button><button class="btn sec" id="otra">Otra partida</button></div>';
+function juego(){const g=Array(42).fill(0),al=Array(7).fill(0);let gana=0,lin=[];[...st.m].forEach((c,k)=>{c=+c;const r=5-al[c]++,q=k%2?2:1;g[r*7+c]=q;if(gana)return;
+ for(const[dx,dy]of[[1,0],[0,1],[1,1],[1,-1]]){const L=[r*7+c];for(const s of[1,-1])for(let j=1;j<4;j++){const x=c+dx*j*s,y=r+dy*j*s;if(x<0||x>6||y<0||y>5||g[y*7+x]!==q)break;L.push(y*7+x)}if(L.length>3){gana=q;lin=L}}});return{g,al,gana,lin}}
+function pintar(){const{g,gana,lin}=juego(),n=st.m.length;$("tablero").querySelectorAll("[data-c]").forEach((b,i)=>{b.className=(g[i]===1?"a":g[i]===2?"b":"")+(lin.includes(i)?" g":"")});
+ const t=n%2?"rojo":"dorado",G=gana===1?"dorado":"rojo",P=gana===1?"rojo":"dorado";
+ $("hoyt").innerHTML=(gana?"<b>¡4 en raya! Gana "+G+".</b> Invita "+P+". ":"")+(n===42?"Tablero lleno: <b>"+f(42*val())+"</b>.":"Turno de <b>"+t+"</b>: toca una columna y guarda "+f(val())+".");
+ $("ahorrado").textContent=f(st.antes+n*val());$("det").textContent=st.antes?"guardado entre los dos, con "+f(st.antes)+" de partidas anteriores":"guardado entre los dos, de "+f(42*val());$("barra").style.width=100*n/42+"%";$("prog").innerHTML="<b>"+n+"</b> de 42 fichas";
+ $("bC").setAttribute("aria-pressed",!st.mitad);$("bM").setAttribute("aria-pressed",st.mitad)}
+$("tablero").querySelector(".r4").onclick=e=>{const c=e.target.dataset.c;if(c==null||juego().al[+c]>5)return;st.m+=c;guardar();pintar()};
+$("des").onclick=()=>{st.m=st.m.slice(0,-1);guardar();pintar()};
+$("otra").onclick=()=>{if(st.m&&confirm("¿Empezar otra partida? Lo guardado se suma.")){st.antes+=st.m.length*val();st.m="";guardar();pintar()}};
+$("bC").onclick=()=>{st.mitad=false;guardar();pintar()};$("bM").onclick=()=>{st.mitad=true;guardar();pintar()};pintar();
+</script>
+<script src="seguir.js" defer></script>
+</body></html>

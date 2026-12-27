@@ -1,0 +1,294 @@
+{
+ "slug": "csf-188_reel-pareja-4-en-raya-420",
+ "voice": "csf",
+ "music_seed": 388,
+ "portada": {
+  "kicker": "RETO EN PAREJA",
+  "tema": "claro",
+  "titulo": "4 en raya: 420 €",
+  "cifra": "420 €",
+  "icono": "gamepad-2",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "restaurante",
+  "analisis": {
+   "idea": "Un 4 en raya de dos. Cada domingo cada uno suelta una ficha y guarda 10 €. Quien pierde, invita. Con el tablero lleno, 42 fichas y 420 €, para los dos.",
+   "entornos": "El tablero azul del 4 en raya llenándose; el restaurante (quien pierde, invita) y el piso vacío (para qué lo queréis).",
+   "nuevo": "Plano «raya4»: tablero de 4 en raya con fichas que caen, dos colores y la línea ganadora"
+  }
+ },
+ "plan": {
+  "formato": "Reto en pareja (o con amigos) con tablero: juego",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero de 4 en raya a pantalla completa desde el fotograma 0",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E15",
+   "E16"
+  ],
+  "idea": "Un juego que todos saben jugar, convertido en ahorro: se juega una vez por semana y nadie quiere perder.",
+  "guion_analisis": "Regla de una frase con un juego conocido, la prenda, qué pasa si alguien gana pronto y la cifra del tablero lleno. Se cierra con una pregunta para etiquetar al rival.",
+  "gancho": "Son cuatrocientos veinte. Solo jugando al cuatro en raya.",
+  "ganchos": [
+   "Son cuatrocientos veinte. Solo jugando al cuatro en raya. (5,5,5)",
+   "Quien pierde, paga la cena. (4,3,5)",
+   "Una ficha, diez euros. (4,4,4)"
+  ],
+  "palabra_reto": "RAYA",
+  "fuentes": [
+   "Cálculo propio: 7 × 6 = 42 fichas × 10 € = 420 €; dos fichas por domingo, 21 domingos; a la mitad, 210 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son cuatrocientos veinte. Solo jugando al cuatro en raya.",
+   "texto": "Son 420. Solo jugando al 4 en raya.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "raya4",
+     "por": "el tablero se llena de fichas",
+     "evento": 2.1,
+     "datos": {
+      "m": "300651561013662526042301432053443145224651",
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETO EN PAREJA",
+    "cifra": "420 €",
+    "sub": "solo jugando al 4 en raya",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto para dos. Al final, el tablero gratis.",
+   "texto": "Es el reto para 2. Al final, el tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "raya4",
+     "por": "dorado contra rojo",
+     "evento": "2",
+     "datos": {
+      "m": "3324",
+      "tacha": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quedaos, hay regalo",
+     "en": "Al",
+     "entorno": "piso_vacio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "RAYA",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada domingo, una ficha cada uno. Y por cada ficha, guardas diez euros.",
+   "texto": "La regla: cada domingo, 1 ficha cada uno. Y por cada ficha, guardas 10 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "raya4",
+     "por": "una ficha cada uno",
+     "evento": "uno",
+     "datos": {
+      "m": "332415",
+      "ya": 4,
+      "tacha": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "diez euros por ficha, al bote",
+     "en": "Y",
+     "evento": "10",
+     "entorno": "piso_vacio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CADA DOMINGO",
+    "a": [
+     "Tú",
+     "10 €"
+    ],
+    "b": [
+     "Tu pareja",
+     "10 €"
+    ],
+    "en": "ficha",
+    "b_en": "uno"
+   }
+  },
+  {
+   "voz": "¿Quién gana? El que hace cuatro en raya. Y el que pierde, invita a cenar.",
+   "texto": "¿Quién gana? El que hace 4 en raya. Y el que pierde, invita a cenar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "raya4",
+     "por": "cuatro doradas en línea",
+     "evento": "raya",
+     "datos": {
+      "m": "3324150",
+      "ya": 6,
+      "linea": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "tacha": [
+       1
+      ]
+     }
+    },
+    {
+     "accion": "pagar",
+     "por": "la prenda: paga la cena",
+     "en": "pierde",
+     "evento": "cenar",
+     "entorno": "restaurante",
+     "cifra": "36 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL QUE PIERDE",
+    "cifra": "INVITA",
+    "sub": "la prenda la elegís vosotros",
+    "en": "pierde",
+    "sub_en": "cenar"
+   }
+  },
+  {
+   "voz": "¿Acabáis pronto? Seguid hasta llenar el tablero. Lo guardado es de los dos.",
+   "texto": "¿Acabáis pronto? Seguid hasta llenar el tablero. Lo guardado es de los 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "raya4",
+     "por": "el tablero se sigue llenando",
+     "evento": "tablero",
+     "datos": {
+      "m": "300651561013662526042301432053443145224651",
+      "todas": 1,
+      "ya": 7
+     }
+    },
+    {
+     "accion": "celebrar",
+     "por": "los dos ganan",
+     "en": "Lo",
+     "evento": "2",
+     "entorno": "piso_vacio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL DINERO",
+    "cifra": "DE LOS DOS",
+    "sub": "gane quien gane",
+    "en": "guardado",
+    "sub_en": "2"
+   }
+  },
+  {
+   "voz": "Son cuarentaidós fichas y veintiún domingos. En total, cuatrocientos veinte.",
+   "texto": "Son 42 fichas y 21 domingos. En total, 420.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "raya4",
+     "por": "el tablero lleno",
+     "evento": "420",
+     "datos": {
+      "m": "300651561013662526042301432053443145224651",
+      "todas": 1,
+      "ya": 20,
+      "euros": "420 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "TABLERO LLENO",
+    "lineas": [
+     [
+      "Fichas",
+      "42",
+      "42"
+     ],
+     [
+      "Domingos",
+      "21",
+      "21"
+     ],
+     [
+      "Total",
+      "420 €",
+      "420"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Comenta raya y te llega gratis. ¿A quién le ganarías?",
+   "texto": "Comenta «RAYA» y te llega gratis. ¿A quién le ganarías?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "raya4",
+     "por": "el tablero vacío: os toca",
+     "evento": "ganarías",
+     "datos": {
+      "m": ""
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "RAYA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
