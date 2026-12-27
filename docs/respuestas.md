@@ -66,3 +66,8 @@ pregunta. Regla de Pol: persuasivo sí, mentir nunca. Un `"cierre"` propio en cl
 
 ## Comentarios sin contestar (25-12-2026)
 `comentarios-pendientes.yml` (cada mañana, y a mano) manda a Pol por Telegram los que han quedado sin respuesta, también dentro de los hilos, que el sistema automático no contesta. Solo lee. **Todo Reel que pida comentar una palabra necesita entrada en `respuestas/claves.json`** o que Pol conteste a mano: csf-76 pedía COMPLETO o MITAD y no la tenía. La API no deja leer los comentarios de csf-97: míralos en la app.
+
+## Comentarios que la API no entrega (27-12-2026)
+En un Reel con mucho movimiento, Instagram contaba 271 comentarios y la API devolvía 206 (99 de primer nivel y 107 respuestas). Con cinco formas de pedirlos salen los mismos, y las páginas llegan incompletas: Instagram los retira antes de entregarlos, así que el sistema no puede verlos ni contestarlos.
+La causa no la dice (posible: filtro de comentarios ocultos). Qué hacer: en la app, abrir los comentarios del Reel → «Ver comentarios ocultos» → mostrarlos; si entonces la API los entrega, la respuesta automática sale en la pasada siguiente. Plazo del privado: 7 días.
+Para comprobarlo: workflow `diag-comentarios.yml` con `modo` = `--completo`.
