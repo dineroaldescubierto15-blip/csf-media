@@ -34,6 +34,14 @@ if "--uno" in sys.argv:  # un Reel, todas las vías (27-12-2026, csf-175: Instag
         b = base.rsplit("/", 1)[0] + "/" + v; ver(v + " /comments", get(b, f"{mid}/comments", {"fields": F, "limit": 50}))
     for n, pr in (("sin campos", {}), ("filter=stream", {"filter": "stream", "fields": F}), ("order=chronological", {"order": "chronological", "fields": F}), ("reverse", {"order": "reverse_chronological", "fields": F}), ("limit 1", {"limit": 1})): ver(n, get(base, f"{mid}/comments", pr))
     d = get(base, mid, {"fields": "comments.limit(50){" + F + "}"}); ver("anidada", d.get("comments", d if "_error" in d else {}))
+    if "--vigila" in sys.argv:  # 12 min: avisa cuando cambia lo que entrega la API en los 6 últimos Reels
+        import time; prev = {}
+        for _ in range(30):
+            for m in get(base, f"{uid}/media", {"fields": "id,caption,comments_count,comments.limit(50){id,text,timestamp,replies{id}}", "limit": 6}).get("data", []):
+                q = (m.get("comments") or {}).get("data", []); v = (m["comments_count"], len(q))
+                if prev.get(m["id"]) != v: prev[m["id"]] = v; print(time.strftime("%H:%M:%S"), (m.get("caption") or "")[:26], "· cuenta", v[0], "· entrega", v[1], "·", [((c.get("text") or "")[:20], c["timestamp"][11:19]) for c in q[:3]], flush=True)
+            time.sleep(20)
+        sys.exit()
     d = get(base, uid, {"fields": "media.limit(1){comments_count,comments{" + F + "}}"}); print("desde la cuenta:", str(d)[:300])
     sys.exit()
 ms = get(base, f"{uid}/media", {"fields": "id,caption,timestamp,media_product_type,comments_count", "limit": N})

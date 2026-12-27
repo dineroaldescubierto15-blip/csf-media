@@ -16,11 +16,11 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Diagnóstico
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python3 tools/diag_comentarios.py "${{ inputs.n }}" ${{ inputs.modo }}
+        run: python3 -u tools/diag_comentarios.py "${{ inputs.n }}" ${{ inputs.modo }}
