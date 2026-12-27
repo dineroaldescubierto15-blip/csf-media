@@ -186,7 +186,7 @@ const IC={home:I('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1
 const NAV=[
  {s:null,items:[['inici','Inici','home']]},
  {s:'El teu contingut',items:[['pendents','Pendents d’aprovació','clock'],['aprovats','Aprovats','check'],['revisions','Revisions en directe','clock'],['calendari','Calendari','cal'],['reels','Els meus reels','grid'],['carrusels','Carrusels','layers'],['destacades','Destacades','star'],['resultats','Resultats','chart'],['audiencia','Audiència','users']]},
- {s:'El teu equip',items:[['viralitat','Test de viralitat','flask'],['perfil','Millores del perfil','users'],['estrateg','Estrateg · nínxol','star'],['competencia','Competència','eye'],['guionista','Guionista · idees','pen'],['ganxos','Banc de ganxos','hook'],['series','Sèries i reptes','layers'],['regals','Regals','gift'],['experiments','Experiments','flask'],['recerca','Recerca · problemes reals','globe']]},
+ {s:'El teu equip',items:[['viralitat','Test de viralitat','flask'],['perfil','Millores del perfil','users'],['estrateg','Estrateg · nínxol','star'],['competencia','Competència','eye'],['radar','Radar de reptes','eye'],['guionista','Guionista · idees','pen'],['ganxos','Banc de ganxos','hook'],['series','Sèries i reptes','layers'],['regals','Regals','gift'],['experiments','Experiments','flask'],['recerca','Recerca · problemes reals','globe']]},
  {s:'La marca',items:[['cervell','Cervell','brain'],['paleta','Paleta','pal']]}];
 let D=null,DB=null,STATE={idees:[],notes:{},fer:{},marca:[],revs:[]};let REVTRIG=null;
 const BRAIN=[
@@ -510,6 +510,13 @@ after.estrateg=()=>document.querySelectorAll('[data-nf]').forEach(b=>b.onclick=(
 
 /* ---------- COMPETÈNCIA ---------- */
 let cf={es:true};
+// Radar de reptes: cerca puntual dels reptes d'estalvi més vistos (tools/radar_retos.py); dades a radar.json, a part de studio.json perquè la tasca diària no les trepitgi
+let RD=null;
+VIEWS.radar=()=>{if(!RD){fetch('radar.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RD=d;if(cur==='radar')go('radar',false)}).catch(()=>{RD={videos:[],durades:[]};if(cur==='radar')go('radar',false)});return '<h1>Radar de reptes</h1><p class="empty">Carregant…</p>'}
+ if(!RD.videos.length)return '<h1>Radar de reptes</h1><p class="card empty">No s’han pogut carregar les dades. Torna-ho a provar d’aquí a una estona.</p>';
+ return `<h1>Radar de reptes</h1><p class="lead">Els ${RD.videos.length} reptes d’estalvi més vistos d’una cerca de ${RD.n} vídeos (${dshort(RD.fecha)}). Serveix per veure quines idees funcionen; el guió, el dibuix i els números han de ser sempre nostres.</p>
+ <div class="card"><h2 style="margin-top:0">La durada depèn de la xarxa</h2><p>Visualitzacions medianes dels vídeos trobats.</p><div class="tw"><table class="stack"><thead><tr><th>Xarxa</th><th class="n">Fins a 1 minut</th><th class="n">Més d’1 minut</th></tr></thead><tbody>${(RD.xarxes||[]).map(x=>`<tr><td data-l="Xarxa">${esc(x[0])}</td><td class="n" data-l="Fins a 1 min">${n(x[1])}</td><td class="n" data-l="Més d’1 min">${n(x[2])}</td></tr>`).join('')}</tbody></table></div><p class="src">Mostra petita (de 16 a 32 vídeos per grup) i només del que surt a la cerca: orienta, no demostra.</p></div>
+ <div class="grid g3" style="margin-top:14px">${RD.videos.map(v=>`<div class="card"><div class="meta">@${esc(v.cuenta)} · ${esc(v.plataforma)} · ${dshort(v.fecha)}${(v.fecha||'').slice(0,4)<'2026'?' '+v.fecha.slice(0,4):''}${v.dur?' · '+v.dur+' s':''}</div><b style="font:800 26px Inter,sans-serif;display:block;margin:4px 0">${n(v.vistas)}</b><div class="meta">visualitzacions${v.comp!=null?' · '+n(v.comp)+' enviaments':''}${v.coment!=null?' · '+n(v.coment)+' comentaris':''}</div><p style="font-size:13.5px;margin:8px 0">${esc(v.caption)}</p>${v.gancho?`<p class="meta" style="margin:0 0 8px">Comença dient: «${esc(v.gancho)}»</p>`:''}${url(v.url)?`<a href="${url(v.url)}" target="_blank" rel="noopener">Veure el vídeo ↗</a>`:''}</div>`).join('')}</div>`};
 VIEWS.competencia=()=>{let c=D.competencia;if(cf.es)c=c.filter(x=>x.es);
  return `<h1>Competència</h1><p class="lead">Els comptes que seguim al nínxol: mida, ritme de publicació i els seus 3 millors posts recents.</p>
  <div class="filters"><button class="chip" type="button" id="ces" aria-pressed="${cf.es}">Només en espanyol</button></div>

@@ -30,7 +30,8 @@ Cifra enorme, cifra dorada sobre negro, 13:30, duración, ritmo de voz, volumen,
 
 ### 4c. Lo que enseña el nicho (búsqueda del 27-12-2026: 106 vídeos, 14 analizados uno a uno; datos cifrados en `stats/radar.*.enc`)
 - **Los 14 más vistos parten de casillas, tablas, sobres o las 52 semanas.** Es la misma pauta que nuestros 4 éxitos, vista por separado: refuerza el tablero.
-- **10 de 14 duran más de un minuto** y hablan más despacio que nosotros (2,4-3,5 palabras por segundo). Aguantan porque cuentan algo: regla → «el problema llega en diciembre» → «hazlo al revés» → a quién enviárselo.
+- **La duración depende de la red.** En TikTok, los de más de un minuto se ven muchísimo más que los cortos (17 frente a 32 vídeos). **En Instagram es al revés**: los de menos de un minuto ganan con mucha diferencia (32 frente a 16). No alargues los Reels por lo que se ve en TikTok: 28-35 s sigue mandando y ninguno pasa de 60 s.
+- Lo que sí se puede traer es **cómo cuentan**: regla → «el problema llega en diciembre» → «hazlo al revés» → a quién enviárselo. Hablan más despacio que nosotros (2,4-3,5 palabras por segundo).
 - **Los que más se comparten son retos entre dos** (pareja, amigo) con día fijo y una prenda pequeña para quien falla. Terminan pidiendo que se lo envíes a esa persona, no solo un comentario.
 - Son canales sin cara, con un personaje dibujado: nuestro formato compite de igual a igual.
 - Ojo: son de TikTok y la mayoría de América Latina; la búsqueda enseña lo que triunfó, no lo que falló. Por eso es la prueba E16 (csf-179 y 180) y no una regla.
