@@ -42,3 +42,7 @@ TikTok eliminó csf-125 (lotería) por sus normas de juegos de azar y restringi�
 el mismo día, se levantó la restricción y envió la apelación (respuesta en 7 días).
 **Regla fija (22-12-2026, Pol): nunca se publica en TikTok nada de lotería, décimos, sorteos, apuestas ni juegos de azar.**
 `tools/tiktok_publicar.py` los detecta por slug y caption (regex `AZAR`) y los marca como omitidos. En Instagram sí se publican.
+
+## Medir TikTok (27-12-2026)
+`tiktok-stats.yml` (diario, 03:25 UTC) lee el perfil público `@capitalsinfiltros` y guarda las cifras cifradas en `stats/tiktok.*.enc` (`CSF_CRYPTO_NOMBRE=tiktok`, archivo `nicho.json`). Si yt-dlp falla, prueba la analítica de Zernio.
+Un vídeo que está en `tiktok/publicados.json` y no sale en el perfil puede estar retirado o limitado: revísalo en la app.

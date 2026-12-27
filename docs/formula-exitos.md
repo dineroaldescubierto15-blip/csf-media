@@ -28,6 +28,15 @@ Cifra enorme, cifra dorada sobre negro, 13:30, duración, ritmo de voz, volumen,
 - **Tras la cifra total quedan pocos segundos de atención**: «a la mitad» y la petición en ≤ 7 s, el cierre en ≤ 4 s, y algo pendiente hasta el final (la respuesta a una pregunta, una casilla sin tachar). En csf-165 fueron 10,5 s, y 6 con el mismo plano.
 - Pedir a Pol la curva de csf-118 y la de los de E15 para confirmarlo.
 
+### 4c. Lo que enseña el nicho (búsqueda del 27-12-2026: 106 vídeos, 14 analizados uno a uno; datos cifrados en `stats/radar.*.enc`)
+- **Los 14 más vistos parten de casillas, tablas, sobres o las 52 semanas.** Es la misma pauta que nuestros 4 éxitos, vista por separado: refuerza el tablero.
+- **10 de 14 duran más de un minuto** y hablan más despacio que nosotros (2,4-3,5 palabras por segundo). Aguantan porque cuentan algo: regla → «el problema llega en diciembre» → «hazlo al revés» → a quién enviárselo.
+- **Los que más se comparten son retos entre dos** (pareja, amigo) con día fijo y una prenda pequeña para quien falla. Terminan pidiendo que se lo envíes a esa persona, no solo un comentario.
+- Son canales sin cara, con un personaje dibujado: nuestro formato compite de igual a igual.
+- Ojo: son de TikTok y la mayoría de América Latina; la búsqueda enseña lo que triunfó, no lo que falló. Por eso es la prueba E16 (csf-179 y 180) y no una regla.
+- Ideas y estructura, sí; frases, dibujos y cifras de otros, nunca: guion y cálculo propios.
+- Para repetirla: workflow `radar-retos.yml` (2 créditos de ScrapeCreators por búsqueda; quedan pocos).
+
 ## 5. Reparto
 Un reto con tablero **cada dos días a las 13:30**, con otro tipo de reto entremedias: no quemarlos seguidos y poder comparar. En la cola cumplen la receta: csf-140, 144, 149, 150 y 152 (y csf-148, el mismo guion que csf-94: dejar pasar al menos 3 semanas).
 
