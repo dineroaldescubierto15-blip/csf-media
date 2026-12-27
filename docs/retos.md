@@ -82,7 +82,7 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 
 | 26 | csf-165 | Cinco (solo los días 5, 10, 15, 20, 25 y 30, el número del día: 71 días, 1.230 € en 2027; un mes 105 €, febrero 75 €; a la mitad, 615 €) · CINCO | `posts/recursos/reto-cinco-2027.png` + `…?v=cinco` |
 | 27 | csf-167 | Última cifra (cada día, la última cifra del día: el 13, 3 €; el 27, 7 €; los días 10, 20 y 30, nada; 1.000 € el 15-8 y 1.618 € en todo 2027; a la mitad, 809 €) · CIFRA | `posts/recursos/reto-ultima-cifra-2027.png` + `…?v=ultima` |
-| 28 | csf-168 | Batería (antes de dormir, 1 € por cada 10 % de batería que te queda: 80 %, 8 €; 30 %, 3 €; apagado, 0; con un 50 % de media, 5 € al día, 1.060 € el 1-8 y 1.825 € en 2027; a la mitad, 912,50 €) · BATERÍA | `posts/recursos/reto-bateria-2027.png` + web `plantillas/bateria.html` |
+| 28 | csf-168 | **RECHAZADO por Pol (27-12)** Batería (antes de dormir, 1 € por cada 10 % de batería que te queda: 80 %, 8 €; 30 %, 3 €; apagado, 0; con un 50 % de media, 5 € al día, 1.060 € el 1-8 y 1.825 € en 2027; a la mitad, 912,50 €) · BATERÍA | `posts/recursos/reto-bateria-2027.png` + web `plantillas/bateria.html` |
 | 29 | csf-169 | Bip (cada pago con tarjeta o móvil, 1 €: con 3 al día, 818 € el 30-9 y 1.095 € en 2027; a la mitad, 547,50 €) · BIP | `posts/recursos/reto-bip-2027.png` + web `plantillas/contador.html?v=bip` |
 | 30 | csf-170 | Semáforo (cada rojo que te para, 1 €: con 4 al día, 1.200 € el 27-10 y 1.460 € en 2027; a la mitad, 730 €; si conduces, apuntarlo al llegar) · SEMÁFORO | `posts/recursos/reto-semaforo-2027.png` + `…?v=semaforo` |
 | 31 | csf-171 | Día cero (cada día sin comprar nada, 10 €: uno sí y uno no, 183 días, 1.830 € en 2027; con 5 €, 915 €) · CERO | `posts/recursos/reto-cero-2027.png` + `…?v=cero` |
@@ -102,6 +102,12 @@ csf-148 repite el N.º 9 (mismo guion que csf-94, con el personaje) para compara
 
 Siguiente número libre: **42**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
+
+## Prueba del sentido (27-12-2026, Pol, al rechazar csf-168: «no li acabo de trobar el sentit… te interessos que xoquen, i no te un regal que aporti gaire»)
+Antes de escribir un reto, las tres respuestas deben ser sí:
+1. **¿Se entiende por qué guardas justo esa cifra?** El número está en el objeto (día, sobre, casilla) o es el precio de lo que no compras.
+2. **¿Guardar y hacerlo bien van en la misma dirección?** Si portarte bien te cuesta más (cargar el móvil, dormir más), el reto choca y se descarta.
+3. **¿El regalo sirve de verdad?** Un tablero que se llena, un juego o una calculadora con su caso; un contador suelto no basta.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
 - **HECHO en csf-100 (15-12-2026). (Pedido por una seguidora, 14-12-2026: "¿alguna para guardar todos los meses 600 €?")**: reto de ahorro
