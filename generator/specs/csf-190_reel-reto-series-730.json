@@ -1,0 +1,258 @@
+{
+ "slug": "csf-190_reel-reto-series-730",
+ "voice": "csf",
+ "music_seed": 390,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 41",
+  "tema": "oro",
+  "titulo": "Solo viendo series",
+  "cifra": "730 €",
+  "icono": "tv",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "habitacion",
+  "analisis": {
+   "idea": "Cada capítulo que ves, 1 €. Con dos al día, 300 € a finales de mayo y 730 € en 2027.",
+   "entornos": "La tele con el capítulo en marcha y el muro de capítulos; la habitación (el móvil mientras salen los créditos).",
+   "nuevo": "Plano «tele»: capítulo con barra de progreso, botón SIGUIENTE y muro de capítulos que se marcan"
+  }
+ },
+ "plan": {
+  "formato": "Reto con hábito diario y tablero de capítulos",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "muro de capítulos que se marcan desde el fotograma 0",
+  "bucle": "El tablero lleno de la escena 1 vuelve vacío en la última: te toca",
+  "retencion": "tablero en pantalla desde la escena 1 y en la 2 (curva de csf-165); desde el total hasta el final, <= 9 s",
+  "experimentos": [
+   "E15"
+  ],
+  "idea": "El hábito que casi todos tienen por la noche, convertido en hucha: no pide dejar nada.",
+  "guion_analisis": "Regla de una frase, dos ejemplos (una noche normal y un maratón), el momento exacto (los créditos), la cifra a mitad de camino y el total.",
+  "gancho": "Son setecientos treinta. Solo viendo series.",
+  "ganchos": [
+   "Son setecientos treinta. Solo viendo series. (5,5,5)",
+   "Cada capítulo, un euro. (4,4,5)",
+   "Un maratón de cinco, cinco euros. (3,4,4)"
+  ],
+  "palabra_reto": "SERIE",
+  "fuentes": [
+   "Cálculo propio: 2 € × 365 = 730 €; 2 € × 150 días (30 de mayo) = 300 €; a la mitad, 365 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son setecientos treinta. Solo viendo series.",
+   "texto": "Son 730. Solo viendo series.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tele",
+     "por": "los capítulos se marcan uno a uno",
+     "evento": 1.8,
+     "datos": {
+      "muro": 16,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 41",
+    "cifra": "730 €",
+    "sub": "solo viendo series",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de las series. Al final, la plantilla gratis.",
+   "texto": "Es el reto de las series. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tele",
+     "por": "acaba el primero, empieza otro",
+     "evento": "series",
+     "datos": {
+      "ep": 1,
+      "sig": 1
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SERIE",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: por cada capítulo que ves, guardas un euro. ¿Una noche de dos? Guardas dos euros.",
+   "texto": "La regla: por cada capítulo que ves, guardas 1 euro. ¿Una noche de 2? Guardas 2 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tele",
+     "por": "termina el capítulo: un euro",
+     "evento": "1",
+     "datos": {
+      "ep": 1,
+      "euros": "+1 €"
+     }
+    },
+    {
+     "accion": "tele",
+     "por": "y el segundo",
+     "en": "Una",
+     "evento": "2#2",
+     "datos": {
+      "ep": 2,
+      "euros": "+2 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE GUARDAS",
+    "lineas": [
+     [
+      "1 capítulo",
+      "1 €",
+      "1"
+     ],
+     [
+      "Noche de 2",
+      "2 €",
+      "2#2"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Cuándo? Mientras salen los créditos. Antes de darle a siguiente.",
+   "texto": "¿Cuándo? Mientras salen los créditos. Antes de darle a siguiente.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "lo aparta con el móvil durante los créditos",
+     "evento": "créditos",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "tele",
+     "por": "el botón que todos conocemos",
+     "en": "Antes",
+     "evento": "siguiente",
+     "datos": {
+      "ep": 3,
+      "sig": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "MIENTRAS SALEN LOS CRÉDITOS",
+    "cifra": "1 €",
+    "sub": "antes del siguiente",
+    "en": "créditos",
+    "sub_en": "siguiente"
+   }
+  },
+  {
+   "voz": "Con dos al día, a finales de mayo llevas trescientos. Y en todo el año, setecientos treinta.",
+   "texto": "Con 2 al día, a finales de mayo llevas 300. Y en todo el año, 730.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "columnas",
+     "por": "mes a mes, capítulo a capítulo",
+     "evento": "300",
+     "datos": {
+      "col": [
+       [
+        "feb",
+        118
+       ],
+       [
+        "abr",
+        240
+       ],
+       [
+        "jun",
+        362
+       ],
+       [
+        "ago",
+        486
+       ],
+       [
+        "oct",
+        608
+       ],
+       [
+        "dic",
+        730
+       ]
+      ],
+      "esc": 66,
+      "sufix": " €"
+     }
+    },
+    {
+     "accion": "celebrar",
+     "por": "sin dejar de ver nada",
+     "en": "Y",
+     "evento": "730",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CON 2 CAPÍTULOS AL DÍA",
+    "a": [
+     "30 de mayo",
+     "300 €"
+    ],
+    "b": [
+     "Todo 2027",
+     "730 €"
+    ],
+    "en": "300",
+    "b_en": "730"
+   }
+  },
+  {
+   "voz": "Comenta serie y te llega gratis. ¿Qué serie estás viendo ahora?",
+   "texto": "Comenta «SERIE» y te llega gratis. ¿Qué serie estás viendo ahora?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tele",
+     "por": "sin marcar: te toca",
+     "evento": "serie#2",
+     "datos": {
+      "muro": 16,
+      "vacio": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SERIE",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

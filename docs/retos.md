@@ -95,11 +95,12 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 38 | csf-186 | Primera semana (del 1 al 7, el número del día: 28 € al mes, 336 € en 2027; el doble, 672 €) · SEMANA | `posts/recursos/reto-semana-2027.png` + `…?v=semana` |
 | 39 | csf-187 | 100 casillas (cada casilla, 10 €; pintas una cuando puedes: 1.000 €; dos por semana, 50 semanas; a la mitad, 500 €) · CASILLAS | `posts/recursos/reto-100-casillas-2027.png` + web `plantillas/casillas.html?v=mil` |
 | 40 | csf-189 | Rebajas (cada cosa que dejas en la tienda, su precio al bote; 10 cosas de 30 €, 300 €) · REBAJAS | `posts/recursos/reto-rebajas-2027.png` + web `plantillas/rebajas.html` |
+| 41 | csf-190 | Series (cada capítulo que ves, 1 €: con 2 al día, 300 € el 30-5 y 730 € en 2027; a la mitad, 365 €) · SERIE | `posts/recursos/reto-series-2027.png` + web `plantillas/contador.html?v=serie` |
 csf-178 (serie en pareja, sin número): 52 semanas en pareja con tablero (cada domingo, el número de la semana: 1.378 € cada uno, 2.756 € entre dos; al revés para que diciembre sea 1 €) · PAREJA · web `casillas.html?v=semanas`.
 csf-188 (serie en pareja, sin número): 4 en raya (cada domingo, una ficha cada uno y 10 € por ficha; 42 fichas, 21 domingos, 420 € entre los dos; quien pierde, invita) · RAYA · web `raya.html`; plano nuevo `raya4`.
 csf-148 repite el N.º 9 (mismo guion que csf-94, con el personaje) para comparar solo la imagen.
 
-Siguiente número libre: **41**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **42**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)

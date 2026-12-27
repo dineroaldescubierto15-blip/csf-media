@@ -45,6 +45,9 @@ Un reto con tablero **cada dos días a las 13:30**, con otro tipo de reto entrem
 
 Cómo se programa: `prioridad` 2 y `fecha` futura en el data store. El módulo de búsqueda de Make exige `fecha` anterior a ahora, así que el vídeo espera. La `fecha` va después de la franja anterior y antes del aviso previo (13:30 → 12:05 de Madrid). Sigue haciendo falta que Pol lo apruebe; si lo aprueba tarde, sale en la franja siguiente. El Studio lo enseña en «Aprovats» («Programat», «falta aprovar») y permite quitar la programación.
 
+**Del 6 al 10-1-2027 (27-12-2026)**, ya con spec, plantilla y palabra; el registro se crea con `prioridad` 2 al revisar cada render: 6-1 13:30 csf-187 (100 casillas) · 7-1 13:30 csf-189 (rebajas) · 8-1 13:30 csf-185 (10, 20 y 30) · 9-1 13:30 csf-190 (series) y 19:30 csf-188 (4 en raya) · 10-1 13:30 csf-186 (primera semana).
+Quedan libres las 10:30 de esos cinco días y las 19:30 del 6, 7, 8 y 10. csf-184 es la portada B de csf-177 para los Reels de prueba: **no lleva registro ni se publica por Make**.
+
 ## 6. Límites y prueba (E15)
 Son 4 vídeos y la pauta se vio **después** de saber los resultados. Prueba: 5 con tablero frente a 5 sin él, misma franja, días alternos. A los 7 días del último: ≥ 2× de alcance mediano y > 16 s vistos → regla fija; < +25 % → se descarta.
 
