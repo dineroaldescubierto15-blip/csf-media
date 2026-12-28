@@ -43,7 +43,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add viralidad/puntuaciones.json "posts/${{ inputs.slug }}/gemini.json" 2>/dev/null || true
+          git add viralidad/puntuaciones.json
+          [ -f "posts/${{ inputs.slug }}/gemini.json" ] && git add "posts/${{ inputs.slug }}/gemini.json"
+          true
           git diff --cached --quiet && exit 0
           git commit -m "Gemini (${{ inputs.modo }}): ${{ inputs.slug }}"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 7; done; exit 1

@@ -45,7 +45,7 @@
    "E15",
    "E17"
   ],
-  "guion_analisis": "E1 la tabla con 1, 12, 25 y 90 tachadas + 3.025 €. E2 la tabla en papel en la biblioteca + promesa de plantilla. E3 la regla: se tacha el 9. E4 4 € frente a 90 €. E5 se iluminan las 27 casillas de 10 € o menos. E6 se llena. E7 solo la mitad de arriba, 825 €. E8 tabla vacía y la palabra.",
+  "guion_analisis": "E1 la tabla con 1, 12, 25 y 90 tachadas + 3.025 €. E2 «es el reto de la tabla»: la tabla en papel en la biblioteca + promesa de plantilla. E3 la regla: se tacha el 9. E4 4 € frente a 90 €. E5 se iluminan las 27 casillas de 10 € o menos. E6 se llena. E7 solo la mitad de arriba, 825 €. E8 tabla vacía y la palabra.",
   "gancho": "Son tres mil veinticinco euros. Solo con la tabla del cole.",
   "ganchos": [
    "Son tres mil veinticinco euros. Solo con la tabla del cole. (5,5,4)",
@@ -179,10 +179,12 @@
       ],
       "cab": 1,
       "tacha": [
+       90
+      ],
+      "ya": [
        1,
        16,
-       45,
-       90
+       45
       ]
      }
     }
@@ -197,14 +199,14 @@
    }
   },
   {
-   "voz": "La de multiplicar, sí. Al final, la plantilla gratis.",
-   "texto": "La de multiplicar, sí. Al final, la plantilla gratis.",
+   "voz": "Es el reto de la tabla de multiplicar. Al final, la plantilla gratis.",
+   "texto": "Es el reto de la tabla de multiplicar. Al final, la plantilla gratis.",
    "html": "<div></div>",
    "planos": [
     {
      "accion": "mirar_objeto",
      "por": "saca la tabla de multiplicar de un libro, como en el cole, y te la enseña",
-     "evento": "sí",
+     "evento": "multiplicar",
      "entorno": "biblioteca",
      "objeto": {
       "tipo": "papel",
@@ -348,14 +350,14 @@
     "titulo": "LA REGLA",
     "lineas": [
      [
-      "1 · Tachas una casilla",
-      "",
-      "Tachas"
+      "1 · Cada casilla",
+      "son euros",
+      "euros"
      ],
      [
-      "2 · Guardas su número",
-      "en euros",
-      "euros"
+      "2 · Tachas",
+      "la que quieras",
+      "Tachas"
      ]
     ],
     "en": "Cada"
@@ -511,8 +513,8 @@
    }
   },
   {
-   "voz": "¿Cuántas valen diez euros o menos? Veintisiete.",
-   "texto": "¿Cuántas valen 10 euros o menos? 27.",
+   "voz": "¿Cuántas casillas valen diez euros o menos? Veintisiete.",
+   "texto": "¿Cuántas casillas valen 10 euros o menos? 27.",
    "html": "<div></div>",
    "planos": [
     {
