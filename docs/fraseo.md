@@ -32,10 +32,20 @@ Frase a frase (404 del nicho y 362 nuestras):
 Lo que **no** sabemos: que esto dé más alcance. Los cuatro Reels que mejor han ido (csf-94, 118, 165, 175) tienen el mismo fraseo cortado que los demás. Entre los vídeos del nicho,
 los que más destacan solo se separan en pausas algo más cortas (245 ms frente a 330 ms). Es una mejora de cómo suena, no una promesa de visualizaciones.
 
-## Cómo escribir `"voz"` (en prueba hasta que Pol elija de oído)
+## Cómo escribir `"voz"` (ADOPTADO el 28-12-2026: Pol eligió la versión ligada de oído, «l'A m'agrada»)
+Se aplica a todos los guiones nuevos. Los Reels ya renderizados no se rehacen por esto.
 1. **Un tramo, una idea: 9-14 sílabas.** Une con «y», «que», «si» o «porque» y sin coma: «Con una al día en dos meses ya llevas ciento veinte.»
-2. **La coma cuesta una pausa.** Ponla solo donde quieras que se pare. «La regla: si te dan…» son dos paradas; «Cada moneda de dos euros que te den…», ninguna.
-3. **El punto, para cerrar de verdad**: tras la cifra que importa y al final de la escena. No tres seguidos en frases de 5 sílabas o menos.
-4. **El golpe corto se guarda para un momento** («Va al bote.»): uno o dos por Reel.
-5. La portada no cambia: «Son X euros.» lenta y cerrada. Es lo que tienen en común los Reels que han funcionado.
+2. **La coma y los dos puntos cuestan una pausa.** Ponlos solo donde quieras que se pare. «La regla: si te dan…» son dos paradas; «Cada moneda de dos euros que te den…», ninguna.
+3. **El punto, para cerrar de verdad**: al final de la escena o tras la cifra que importa. Nunca tres seguidos en frases de 5 sílabas o menos.
+4. **El golpe corto se guarda para un momento** por Reel.
+5. La portada también va ligada: «Son 730 euros solo con monedas de dos.» (en vez de «Son 730 euros. Solo con…»). Sigue diciendo la moneda.
 6. Siguen mandando las reglas de cifras y siglas de `docs/pronunciacion.md`: la cifra, al final del tramo, o seguida de «euros».
+7. `python3 tools/fraseo.py guion <spec>` debe dar «Fraseo OK» antes de renderizar.
+
+| Antes (a golpes) | Ahora (ligado) |
+|---|---|
+| Es el reto de la moneda prohibida. Al final, la plantilla gratis. | Es el reto de la moneda prohibida y al final tienes la plantilla gratis. |
+| La regla: si te dan una moneda de dos euros, ya no se gasta. Va al bote. | Cada moneda de dos euros que te den se queda sin gastar y va directa al bote. |
+| ¿Pagas siempre con el móvil? Entonces, transfiere dos euros cada noche. | Y si pagas siempre con el móvil transfieres dos euros cada noche. |
+
+**Micro pausa dentro de la cifra (28-12-2026, Pol: «entre 300 i 65 fa una mini pausa»)**: en «trescientos sesentaicinco» hay 55 ms de silencio total entre las dos partes. Se mide con `tools/junta.py <audio>`.

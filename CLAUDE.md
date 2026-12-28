@@ -59,6 +59,8 @@ Lo esencial está resumido abajo; si dudas, léelo.
   cada cifra en su última palabra ("diez MIL"). **Cifras compuestas (19-12-2026, error muy frecuente)**: la cifra cierra la frase tras una
   palabra ("Son trescientos sesenta y siete.") o, si va seguida de "euros", con la última parte junta ("setentaidós euros");
   nunca "setenta y dos euros" ni la cifra al principio seguida de otra palabra. **Misma cifra dos veces seguidas (20-12-2026, Pol)**: la segunda con otra palabra delante y "euros" detrás ("El viernes veintinueve, guardas veintinueve euros"), nunca "veintinueve, veintinueve". Con una sigla o una tónica mal dicha, el Reel no se envía.
+- **FRASEO LIGADO EN TODOS LOS GUIONES NUEVOS (28-12-2026, elegido por Pol de oído; `docs/fraseo.md`, MANDA sobre «frases cortas»)**: la voz hace una pausa en cada signo, también en la coma y los dos puntos. En `"voz"`, tramos de 9-14 sílabas
+  unidos con «y», «que» o «si», sin coma; el punto, solo para cerrar de verdad; la portada también ligada («Son 730 euros solo con monedas de dos.»). `python3 tools/fraseo.py guion <spec>` debe dar «Fraseo OK» antes de renderizar, y mira `posts/<slug>/fraseo.txt` después. La voz no cambia.
 - **ESTILO v3-A EN TODOS LOS REELS (12-12-2026, decisión de Pol; `docs/estilo-v3a.md`)**: interfaz clara (fondo #E7E7E3,
   tarjetas negras de interfaz, dorado en la cifra, indicador de pasos arriba), movimiento suave y SIN giros 3D ni sonidos
   extra. En el spec `"estilo": "v3a"` y `"pasos"`, con los atajos `data-dock` y `data-win`: el CSS ya lo pone el
