@@ -32,6 +32,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:   # sin los vídeos: de ~5 min a segundos (28-12-2026)
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /respuestas/
+            /trials/
+            /stats/clau_publica.pem
+            /posts/*/post.json
+            /posts/*/caption.txt
       - env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
