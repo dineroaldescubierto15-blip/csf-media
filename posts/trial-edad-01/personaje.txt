@@ -3,19 +3,17 @@ Análisis: Cuánto deberías tener ahorrado a tu edad, de 5 en 5 años: (edad �
 Entornos: oficina, salon · nuevo: Planos nuevos «escala_edad» y «resta_edad»
 AVISO: plano «resta_edad» de 5.4 s: la acción dura 2.6 s y después solo habla; mejor partirlo
 AVISO: plano «escala_edad» de 8.6 s: la acción dura 2.6 s y después solo habla; mejor partirlo
-AVISO: plano «hucha» de 4.6 s: la acción dura 2.4 s y después solo habla; mejor partirlo
-AVISO: plano «escala_edad» de 5.4 s: la acción dura 2.6 s y después solo habla; mejor partirlo
-Plan: 39.6 s, 11 planos, bucle no
+AVISO: plano «hucha» de 4.3 s: la acción dura 2.4 s y después solo habla; mejor partirlo
+Plan: 36.2 s, 10 planos, bucle no
     0.00  escala_edad
     2.94  saludar
     5.24  resta_edad (clave 8.78)
    10.62  escala_edad (clave 17.90)
    19.18  escala_edad (clave 20.20)
    21.32  escala_edad (clave 22.04)
-   23.94  negar
+   23.82  negar
    24.96  hucha (clave 27.50)
-   29.58  susurrar
-   32.32  columnas (clave 33.36)
-   34.24  escala_edad
-Física: 1188 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 0 []
-OK /home/runner/work/csf-media/csf-media/posts/trial-edad-01/reel.mp4 (39.6 s)
+   29.28  susurrar
+   32.54  escala_edad
+Física: 1086 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 0 []
+OK /home/runner/work/csf-media/csf-media/posts/trial-edad-01/reel.mp4 (36.2 s)
