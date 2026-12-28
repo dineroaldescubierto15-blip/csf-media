@@ -1,0 +1,35 @@
+# Un comentario nuestro en un Reel nuestro para quien la API no nos deja contestar (tools/avisar_comentarios.py). Solo a mano y con el visto bueno de Pol.
+name: Avisar en comentarios
+on:
+  workflow_dispatch:
+    inputs:
+      slug: {description: "Slug del Reel", required: true}
+      texto: {description: "Texto del comentario", required: true}
+      en: {description: "Id de un comentario nuestro para responder dentro (opcional)", required: false, default: ""}
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /respuestas/
+            /posts/*/post.json
+            /posts/*/caption.txt
+            /docs/plantillas/
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          SLUG: ${{ inputs.slug }}
+          TEXTO: ${{ inputs.texto }}
+          EN: ${{ inputs.en }}
+        run: |
+          case "$SLUG" in *[!a-z0-9_-]*|"") exit 1;; esac
+          case "$EN" in *[!0-9]*) exit 1;; esac
+          if [ -n "$EN" ]; then python3 tools/avisar_comentarios.py "$SLUG" "$TEXTO" --en "$EN"; else python3 tools/avisar_comentarios.py "$SLUG" "$TEXTO"; fi

@@ -91,3 +91,6 @@ csf-175: Instagram contaba 7 y la API devolvía 0 por todas las vías (`diag_com
 2. **ReplyRush** plan gratuito (1.500 mensajes al mes según su web): app externa con acceso a la cuenta.
 3. **Webhook propio** en Cloudflare Workers (gratis; p. ej. `theChitranshM/ig-comment-dm`, sin revisar): aviso inmediato con nuestra app, pero podría perder los mismos comentarios.
 Nunca dos robots contestando el mismo Reel.
+
+**Patrón confirmado en csf-175 (28-12-2026)**: Instagram contaba 27 y entregaba 3: «Sobres... Gracias», «Sobres !!!» y «Sobres, gracias 😊». «Sobres» a secas, ninguno (unos 21). Igual que «Cinco», «Meses» y «Boton»; «Calendario», «Lunes», «Fecha» y «5» a secas sí llegan.
+Salida: un comentario nuestro que pida «Sobres, gracias» (`avisar-comentarios.yml`, con el visto bueno de Pol) y, con los nombres que Pol vea en la app, una respuesta que los mencione.
