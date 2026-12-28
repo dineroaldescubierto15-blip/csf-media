@@ -1,0 +1,412 @@
+{
+ "slug": "csf-191_reel-reto-52-semanas-reves-1378",
+ "voice": "csf",
+ "music_seed": 391,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 42",
+  "tema": "oro",
+  "titulo": "52 semanas al revés",
+  "cifra": "1.378 €",
+  "icono": "arrow-down-wide-narrow",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "analisis": {
+   "idea": "El reto de las 52 semanas al revés: la primera, 52 €; cada semana, uno menos; la última, 1 €. Lo difícil se hace con ganas y diciembre es lo más fácil. En la semana 26 ya llevas 1.027 € de 1.378 €.",
+   "entornos": "El tablero de 52 casillas que se tacha desde el 52; el salón (el plan en casa) y la tienda de ropa (diciembre, los regalos).",
+   "nuevo": "Se estrenan los entornos «salon» y «tienda_ropa» y los gestos «susurrar» y «contar_dedos»"
+  }
+ },
+ "plan": {
+  "formato": "Reto con tablero numerado (docs/formula-exitos.md)",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "tablero numerado que se tacha hacia atrás desde el fotograma 0",
+  "bucle": "¿Por qué al revés? Se paga en la escena 5: en junio ya está casi hecho y en diciembre es un euro",
+  "retencion": "tablero en las escenas 1 y 2; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "La mecánica que más se repite fuera entre los vídeos con más vistas de diciembre: 52 semanas al revés, para no abandonar en noviembre.",
+  "guion_analisis": "52 → 1. Sentido: el número de la casilla son los euros. Enero cuesta (202 €) y se dice: a la mitad.",
+  "gancho": "Son mil trescientos setentaiocho euros. Solo contando hacia atrás.",
+  "ganchos": [
+   "Son mil trescientos setentaiocho euros. Solo contando hacia atrás. (5,5,4)",
+   "El reto de las 52 semanas, pero al revés. (4,4,4)",
+   "En diciembre solo guardas un euro. (4,4,4)"
+  ],
+  "palabra_reto": "ATRAS",
+  "fuentes": [
+   "Cálculo propio: 52+51+…+1 = 1.378 €; semanas 1-26 (52 a 27) = 1.027 €; primer mes 52+51+50+49 = 202 €; a la mitad, 689 €"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil trescientos setentaiocho euros. Solo contando hacia atrás.",
+   "texto": "Son 1.378 euros. Solo contando hacia atrás.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las casillas se tachan desde el 52 hacia atrás",
+     "evento": 2.2,
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "tacha": [
+       52,
+       51,
+       50,
+       49,
+       48,
+       47,
+       46,
+       45,
+       44,
+       43,
+       42,
+       41,
+       40,
+       39,
+       38,
+       37,
+       36,
+       35,
+       34,
+       33,
+       32,
+       31
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 42",
+    "cifra": "1.378 €",
+    "sub": "solo contando hacia atrás",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el clásico de las semanas, al revés. Al final, la plantilla gratis.",
+   "texto": "Es el clásico de las semanas, al revés. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "la casilla 52, la primera",
+     "evento": "revés",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "gran": 52
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "te cuenta en confianza que hay regalo al final",
+     "en": "Al",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "ATRÁS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La primera semana, guardas cincuentaidós euros. La siguiente, cincuenta y uno. Y así, uno menos cada vez.",
+   "texto": "La primera semana, guardas 52 euros. La siguiente, 51. Y así, 1 menos cada vez.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "se tacha el 52 y después el 51",
+     "evento": "51",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "tacha": [
+       52,
+       51
+      ],
+      "euros": "51 €"
+     }
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "el dinero de la semana, al bote",
+     "en": "Y",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Semana 1",
+     "52 €"
+    ],
+    "b": [
+     "Semana 2",
+     "51 €"
+    ],
+    "en": "52",
+    "b_en": "51"
+   }
+  },
+  {
+   "voz": "¿Por qué al revés? Porque lo difícil lo haces ahora, que tienes ganas.",
+   "texto": "¿Por qué al revés? Porque lo difícil lo haces ahora, que tienes ganas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "la pregunta: por qué al revés, y cae en la cuenta",
+     "evento": "revés",
+     "entorno": "salon"
+    },
+    {
+     "accion": "tablero",
+     "por": "las casillas altas, las difíciles, caen primero",
+     "en": "lo",
+     "evento": "ahora",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "ya": [
+       52,
+       51
+      ],
+      "tacha": [
+       50,
+       49,
+       48,
+       47,
+       46,
+       45
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EMPIEZAS CON",
+    "a": [
+     "Normal",
+     "1 €"
+    ],
+    "b": [
+     "Al revés",
+     "52 €"
+    ],
+    "en": "revés",
+    "b_en": "difícil"
+   }
+  },
+  {
+   "voz": "¿Cuántos euros llevas a mitad de camino? Mil veintisiete.",
+   "texto": "¿Cuántos euros llevas a mitad de camino? 1.027.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "la mitad alta del tablero, tachada",
+     "evento": "1.027",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "ya": [
+       52,
+       51,
+       50,
+       49,
+       48,
+       47,
+       46,
+       45,
+       44,
+       43,
+       42,
+       41,
+       40
+      ],
+      "tacha": [
+       39,
+       38,
+       37,
+       36,
+       35,
+       34,
+       33,
+       32,
+       31,
+       30,
+       29,
+       28,
+       27
+      ],
+      "euros": "1.027 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SEMANA 26 DE 52",
+    "cifra": "1.027 €",
+    "sub": "de 1.378 €",
+    "en": "1.027",
+    "sub_en": "1.027"
+   }
+  },
+  {
+   "voz": "Y la última semana, solo un euro.",
+   "texto": "Y la última semana, solo 1 euro.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saludar",
+     "por": "se despide del reto en plenas compras: solo queda un euro",
+     "entorno": "tienda_ropa",
+     "letrero": "REGALOS"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA ÚLTIMA SEMANA",
+    "a": [
+     "Normal",
+     "52 €"
+    ],
+    "b": [
+     "Al revés",
+     "1 €"
+    ],
+    "en": "Y",
+    "b_en": "1"
+   }
+  },
+  {
+   "voz": "¿Mucho? A la mitad son seiscientos ochentainueve.",
+   "texto": "¿Mucho? A la mitad son 689.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el mismo tablero, a la mitad",
+     "evento": "689",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "ya": [
+       52,
+       51,
+       50,
+       49,
+       48,
+       47,
+       46,
+       45,
+       44,
+       43,
+       42,
+       41,
+       40,
+       39,
+       38,
+       37,
+       36,
+       35,
+       34,
+       33,
+       32,
+       31,
+       30,
+       29,
+       28,
+       27,
+       26,
+       25,
+       24,
+       23,
+       22,
+       21,
+       20,
+       19,
+       18,
+       17,
+       16,
+       15,
+       14,
+       13,
+       12,
+       11,
+       10,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4,
+       3,
+       2,
+       1
+      ],
+      "euros": "689 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "689 €",
+    "sub": "empiezas con 26 €",
+    "en": "mitad",
+    "sub_en": "689"
+   }
+  },
+  {
+   "voz": "Comenta atrás y te llega gratis. ¿Empiezas por arriba o por abajo?",
+   "texto": "Comenta «ATRÁS» y te llega gratis. ¿Empiezas por arriba o por abajo?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "te pide que elijas",
+     "entorno": "salon"
+    },
+    {
+     "accion": "tablero",
+     "por": "el tablero vacío: te toca",
+     "evento": "arriba",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8
+     },
+     "en": "Empiezas"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "ATRÁS",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

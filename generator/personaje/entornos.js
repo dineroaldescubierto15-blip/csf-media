@@ -14,6 +14,11 @@ const ENTORNOS={
  salon_navidad:{foto:1},
  aeropuerto:{foto:1},
  restaurante:{foto:1},
+ salon:{foto:1},
+ gimnasio:{foto:1},
+ biblioteca:{foto:1},
+ tienda_ropa:{foto:1,letrero:'REBAJAS',textos:[[830,812,54,380,0,null]]},
+ lavanderia:{foto:1},
  piso_vacio:{foto:1,letrero:'SE ALQUILA',textos:[[806,864,46,300,.04,null]]}
 };
 for(const[n,E]of Object.entries(ENTORNOS)){E.foto=`fondos/${n}.jpg`;E.mesa={foto:`fondos/${n}_mesa.webp`}}

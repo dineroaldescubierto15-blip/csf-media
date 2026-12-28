@@ -60,6 +60,9 @@ aspecto tras 8 versiones; las reglas de abajo salen de sus correcciones y no se 
 | `saludar` | saluda con la mano | 1,5 | |
 | `mirar_movil` | usa su móvil (se ve el dorso) y levanta la vista | 2,2 | levanta la vista |
 | `senalar_abajo` | señala hacia los comentarios | 1,5 | |
+| `susurrar` | mano junto a la boca: te lo cuenta en confianza (28-12-2026) | 1,9 | lo dice |
+| `contar_dedos` | uno, dos y tres con los dedos (28-12-2026) | 2,1 | el primero; los otros, cada 0,5 s |
+| `aplaudir` | tres palmadas: lo has conseguido (28-12-2026) | 1,8 | la primera |
 
 `objeto`: `"llaves"` o `{"tipo": "movil", "titulo": "GASTADO|EN 2027", "cifra": "1.095 €"}`. Tipos: `movil`, `papel` (ticket, factura, contrato), `tarjeta`, `llaves`, `billete`.
 
@@ -75,7 +78,7 @@ En los 22 primeros Reels, señalar la tarjeta salía en los 22 y el dedo arriba,
 - hay menos de un 30 % de planos sin personaje; · un gesto gastado (`caminar`, `senalar_tarjeta`, `dedo_arriba`, `mirar_objeto`, `cara`, `abrir_brazos`, `senalar_abajo`) sale más de una vez, o entre todos pasan de 3 (o de 1/4 de los planos);
 - más de la mitad de los sitios coinciden con los de los 2 últimos Reels.
 **Cada guion manda en su puesta en escena**: elige el objeto del que habla (batería, ticket, llaves…) y dale planos a pantalla completa. El personaje entra cuando hay una reacción o una acción que contar.
-Los planos sin personaje están en `planos.js`: `raya4` (4 en raya con fichas que caen), `tele` (capítulo en marcha o muro de capítulos), `etiquetas` (rebajas que se giran de «−50 %» a «GUARDAS»), `bateria`, `mesilla`, `columnas` (barras de monedas con datos), `bote_playa`, `apagado`, `panel` (salidas del aeropuerto con filas de datos), `datafono`, `compra` (café, cesta, compra de madrugada), `arbol`, `semaforo`, `autoescuela`, `dia_rojos`, `cartera_cero`, `kit_cero`, `mes_cero`, `puerta`, `usb`, `papel_vuela`, `btc_quietos`, `correo`, `registro`, `contrato_paga`, `moneda_doble`, `carrera`, `torres`, `reloj_deuda`, `carta`, `saldo`, `cuenta_atras`, `donativo`, `coche_menos`, `folleto`, `tablero` (N casillas o sobres numerados, pareja con `doble`), `calendario_pared` (el mes entero, días que se rodean); se piden como cualquier acción, con `"datos": {…}`. No reutilices siempre estos: **crea los del
+Los planos sin personaje están en `planos.js`: `hucha`, `notas`, `nevera`, `agenda`, `pilas` y `dos_botes` (28-12-2026, creados para los Reels de prueba del 5), `raya4` (4 en raya con fichas que caen), `tele` (capítulo en marcha o muro de capítulos), `etiquetas` (rebajas que se giran de «−50 %» a «GUARDAS»), `bateria`, `mesilla`, `columnas` (barras de monedas con datos), `bote_playa`, `apagado`, `panel` (salidas del aeropuerto con filas de datos), `datafono`, `compra` (café, cesta, compra de madrugada), `arbol`, `semaforo`, `autoescuela`, `dia_rojos`, `cartera_cero`, `kit_cero`, `mes_cero`, `puerta`, `usb`, `papel_vuela`, `btc_quietos`, `correo`, `registro`, `contrato_paga`, `moneda_doble`, `carrera`, `torres`, `reloj_deuda`, `carta`, `saldo`, `cuenta_atras`, `donativo`, `coche_menos`, `folleto`, `tablero` (N casillas o sobres numerados, pareja con `doble`), `calendario_pared` (el mes entero, días que se rodean); se piden como cualquier acción, con `"datos": {…}`. No reutilices siempre estos: **crea los del
 objeto de cada Reel** (formato al principio del archivo; todo se mueve algo desde el primer fotograma) y míralos ampliados. Ejemplo: `csf-168_reel-reto-bateria-1825.json`.
 
 ## 3. Entornos
@@ -88,6 +91,11 @@ objeto de cada Reel** (formato al principio del archivo; todo se mueve algo desd
 | `supermercado` | IPC, precios, la compra |
 | `cafeteria` | gasto hormiga, planes con amigos (`letrero`) |
 | `piso_vacio` | alquiler, compra, mudanza (`letrero`: SE ALQUILA, SE VENDE) |
+| `salon` | planes en casa, pareja, tele y suscripciones (28-12-2026) |
+| `gimnasio` | cuotas, hábitos, constancia (28-12-2026) |
+| `biblioteca` | aprender, estudios, normas y reglas (28-12-2026) |
+| `tienda_ropa` | rebajas, regalos, compras (`letrero`: REBAJAS) (28-12-2026) |
+| `lavanderia` | gastos de casa, electrodomésticos, rutina semanal (28-12-2026) |
 
 Calle (`caminar`): `calle` = `ciudad` · `comercial` · `parque`; `destino` = `edificio` · `tienda` · `casa` (con `rotulo`); `lleva` = `maletin` · `bolsa` · `nada`.
 El bote solo está en `habitacion` y `cocina`: en los demás sitios, `abrir_brazos`, `senalar_tarjeta`, `dedo_arriba`, `cara` y `celebrar` salen sin él; las acciones
@@ -128,6 +136,9 @@ Los interiores son **fondo + mesa renderizados una sola vez en Blender**; el chi
 Reglas: pared **clara** y sin objetos oscuros entre y 640 y 735 (ahí van los subtítulos); lo que identifica el sitio, entre 750 y 1430, sobre todo a la derecha; luz de ventana por la izquierda, cantos
 redondeados, paleta apagada, dorado solo en 1-2 detalles; que se reconozca en medio segundo y también desenfocado. No subas renders a medias.
 Calles (`CALLES`) y destinos (`DESTINOS`, y su nombre en `render.py`) siguen dibujados: se mueven con paralaje al caminar.
+
+## 6b. Variaciones de color (`look`, 28-12-2026)
+`"look": {"color": {"shirt", "shirtS", "shirtL"}, "tarjeta": color, "fons": "filtro CSS"}` en `personaje`: cambia el polo, la tarjeta o la luz del fondo sin tocar nada más. Colores de polo ya probados en `POLO` (`generator/trials.py`).
 
 ## 7. Piezas (`generator/personaje/`)
 `motor.js` cabeza, cuerpo, manos (`HAND`), ropa, marcha (captura CMU 02_01, uso libre) y boca (`VIS`) · `acciones.js` y `entornos.js` bibliotecas que crecen con cada guion · `escena.js` habitación, calle, bote,
