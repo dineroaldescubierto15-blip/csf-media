@@ -97,11 +97,12 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 40 | csf-189 | Rebajas (cada cosa que dejas en la tienda, su precio al bote; 10 cosas de 30 €, 300 €) · REBAJAS | `posts/recursos/reto-rebajas-2027.png` + web `plantillas/rebajas.html` |
 | 41 | csf-190 | Series (cada capítulo que ves, 1 €: con 2 al día, 300 € el 30-5 y 730 € en 2027; a la mitad, 365 €) · SERIE | `posts/recursos/reto-series-2027.png` + web `plantillas/contador.html?v=serie` |
 | 42 | csf-191 | 52 semanas al revés (la primera, 52 €; cada semana, un euro menos; 1.378 €; en la semana 26, 1.027 €; a la mitad, 689 €) · ATRÁS | `posts/recursos/reto-52-semanas-reves-2027.png` + web `plantillas/casillas.html?v=reves` |
+| 43 | csf-192 | Tabla de multiplicar (las 100 casillas de la tabla del 1 al 10; tachas la que quieras y guardas el número que pone: 3.025 €; 27 casillas valen 10 € o menos; la mitad de arriba, filas 1-5, 825 €) · TABLA | `posts/recursos/reto-tabla-multiplicar-2027.png` + web `plantillas/casillas.html?v=tabla` |
 csf-178 (serie en pareja, sin número): 52 semanas en pareja con tablero (cada domingo, el número de la semana: 1.378 € cada uno, 2.756 € entre dos; al revés para que diciembre sea 1 €) · PAREJA · web `casillas.html?v=semanas`.
 csf-188 (serie en pareja, sin número): 4 en raya (cada domingo, una ficha cada uno y 10 € por ficha; 42 fichas, 21 domingos, 420 € entre los dos; quien pierde, invita) · RAYA · web `raya.html`; plano nuevo `raya4`.
 csf-148 repite el N.º 9 (mismo guion que csf-94, con el personaje) para comparar solo la imagen.
 
-Siguiente número libre: **43**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **44**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Prueba del sentido (27-12-2026, Pol, al rechazar csf-168: «no li acabo de trobar el sentit… te interessos que xoquen, i no te un regal que aporti gaire»)
