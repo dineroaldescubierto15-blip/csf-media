@@ -205,9 +205,19 @@ def main():
     rows, url, params = [], f"{base}/{me}/media", {
         "fields": "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count,thumbnail_url",
         "limit": 50, "access_token": tok}
+    vistos, tf = set(), ROOT / "trials" / "publicados.json"  # Reels de prueba: puede que no salgan en la lista de la cuenta; se leen por su id
+    trials = [x["media_id"] for x in (json.loads(tf.read_text(encoding="utf-8"))["publicados"] if tf.exists() else {}).values()]
     while url:
-        d = get(url, params) if params else json.load(urllib.request.urlopen(url, timeout=60))
+        if url == "trials":
+            d = {"data": []}
+            for i in trials:
+                if i not in vistos:
+                    try: d["data"].append(get(f"{base}/{i}", {"fields": "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count", "access_token": tok}))
+                    except RuntimeError as e: print(f"  Reel de prueba {i}: no disponible ({e})")
+        else:
+            d = get(url, params) if params else json.load(urllib.request.urlopen(url, timeout=60))
         params = None
+        vistos.update(m["id"] for m in d.get("data", []))
         stop = False
         for m in d.get("data", []):
             ts = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
@@ -226,7 +236,8 @@ def main():
                          "pct_visto": round(100 * avg / dur) if dur and avg else None,
                          "envios_por_1000_alcance": round(1000 * (ins.get("shares") or 0) / reach, 1) if reach else None,
                          **ins})
-        url = None if stop else d.get("paging", {}).get("next")
+        sig = None if stop else d.get("paging", {}).get("next")
+        url = sig or ("trials" if trials and url != "trials" else None)
     OUT.mkdir(exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     try:

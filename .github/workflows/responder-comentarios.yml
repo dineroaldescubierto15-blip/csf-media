@@ -68,6 +68,7 @@ jobs:
             # TikTok (14-12-2026): respuesta pública que manda a Instagram, cada 3 pasadas (~9 min)
             if [ -n "$ZERNIO_API_KEY" ] && [ $((i % 3)) -eq 1 ]; then
               git fetch -q origin main && git checkout origin/main -- tiktok/publicados.json respuestas/claves.json 2>/dev/null || true
+              git checkout origin/main -- trials 2>/dev/null || true  # Reels de prueba subidos por la API (28-12-2026)
               python3 tools/tiktok_comentarios.py || echo "TikTok: pasada $i con errores"
             fi
             # Franjas de TikTok a la hora exacta (14-12-2026: el cron de GitHub llegaba con 1-2 h de retraso). Lanza

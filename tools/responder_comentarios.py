@@ -248,6 +248,12 @@ def main():
         if stop or not nxt or not d.get("paging", {}).get("next"):
             break
         params = dict(params, after=nxt)
+    tf = ROOT / "trials" / "publicados.json"  # Reels de prueba subidos por la API: puede que no salgan en la lista de la cuenta (docs/trial-reels.md §3)
+    for slug, x in (json.loads(tf.read_text(encoding="utf-8"))["publicados"] if tf.exists() else {}).items():
+        if slug in claves["reels"] and all(m[1] != x["media_id"] for m in media):
+            try: ncom[x["media_id"]] = call("GET", x["media_id"], {"fields": "comments_count"}, tok).get("comments_count")
+            except RuntimeError as e: print(f"{slug}: no se puede leer: {e}"); continue
+            media.append((slug, x["media_id"]))
     faltan = {}
     total = {"vistos": 0, "con_palabra": 0, "ya_respondidos": 0, "enviados": 0, "errores": 0}
     errores = []
