@@ -2,6 +2,7 @@
 """Sube un Reel de prueba (Trial Reel) por la API oficial de Meta (trial_params, desde el 3-12-2025). Guía: docs/trial-reels.md §3
   IG_TOKEN=... python3 tools/publicar_trial.py probar <slug>     crea el contenedor y mira si Instagram lo acepta; NO publica (caduca solo en 24 h)
   IG_TOKEN=... python3 tools/publicar_trial.py publicar <slug>   lo publica como prueba: solo lo ven no seguidores, no sale en el perfil
+  IG_TOKEN=... python3 tools/publicar_trial.py estado todos      solo lee: ¿salen en la lista de la cuenta?, ¿se leen sus comentarios y estadísticas?
 Solo slugs trial-*. Modo MANUAL: Instagram nunca lo pasa a los seguidores por su cuenta (lo decide Pol en la app; no hay API para eso).
 Guarda en trials/publicados.json el id del vídeo: así se leen sus estadísticas y sus comentarios aunque no salga en la lista del perfil."""
 import datetime, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -18,8 +19,25 @@ def call(method, url, params):
         except ValueError: x = {}
         sys.exit(f"Instagram dice que no: HTTP {e.code} · código {x.get('code')}/{x.get('error_subcode')} · {x.get('message')} · {x.get('error_user_title') or ''} {x.get('error_user_msg') or ''}")
 
+def leer(url, params):
+    try:
+        with urllib.request.urlopen(url + "?" + urllib.parse.urlencode(params), timeout=60) as r: return json.load(r)
+    except urllib.error.HTTPError as e:
+        try: return {"_error": json.loads(e.read())["error"].get("message", "")[:160]}
+        except (ValueError, KeyError): return {"_error": f"HTTP {e.code}"}
+
+def estado():
+    tok = os.environ["IG_TOKEN"].strip(); uid = os.environ.get("IG_USER_ID", "").strip() or "17841428832055293"
+    base = f"https://graph.{'instagram' if tok.startswith('IG') else 'facebook'}.com/{VER}"; a = {"access_token": tok}
+    L = [m["id"] for m in leer(f"{base}/{uid}/media", {"fields": "id", "limit": 25, **a}).get("data", [])]
+    for s, x in (json.loads(REG.read_text(encoding="utf-8"))["publicados"] if REG.exists() else {}).items():
+        i = x["media_id"]; m = leer(f"{base}/{i}", {"fields": "permalink,timestamp,media_product_type,comments_count,is_comment_enabled", **a})
+        c = leer(f"{base}/{i}/comments", {"fields": "id", "limit": 50, **a}); n = leer(f"{base}/{i}/insights", {"metric": "views,reach,shares,ig_reels_avg_watch_time,reels_skip_rate", **a})
+        print(f"{s} · en la lista: {'sí' if i in L else 'no'} · {m} · comentarios leídos: {c.get('_error') or len(c.get('data', []))} · datos: {n.get('_error') or {k['name']: (k.get('values') or [{}])[0].get('value') for k in n.get('data', [])}}")
+
 def main():
     modo, slug = sys.argv[1], sys.argv[2]
+    if modo == "estado": return estado()
     if modo not in ("probar", "publicar") or not re.fullmatch(r"trial-[a-z0-9-]+", slug):
         sys.exit("Uso: publicar_trial.py probar|publicar trial-…")
     reg = json.loads(REG.read_text(encoding="utf-8")) if REG.exists() else {"publicados": {}}
