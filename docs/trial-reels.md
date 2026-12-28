@@ -32,7 +32,7 @@ Meta permite crear Reels de prueba con `trial_params` desde el 3-12-2025. `tools
 | N.º | Gancho | Tipo |
 |---|---|---|
 | 1 | ¿Cuánto dinero deberías tener ahorrado a tu edad? | pregunta directa |
-| 2 | Con 30, un año de sueldo ahorrado. Con 40, tres. ¿Y con tu edad? | resultado primero |
+| 2 | Con 30 deberías tener ahorrado 1 año de sueldo y con 40 ya son 3. ¿Y con tu edad? | resultado primero |
 | 3 | Con 40 años deberías tener 72.000 euros. ¿Los tienes? | cifra que choca |
 | 4 | Coge tu edad y réstale 25. Así sabrás cuánto deberías tener ahorrado. | truco con tu edad |
 | 5 | ¿Vas tarde con tus ahorros? Lo sabes en 10 segundos, solo con tu edad. | reto personal |

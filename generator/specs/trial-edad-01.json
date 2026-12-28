@@ -56,8 +56,8 @@
    }
   },
   {
-   "voz": "Al final, tu cifra gratis.",
-   "texto": "Al final, tu cifra gratis.",
+   "voz": "Al final tienes tu cifra gratis.",
+   "texto": "Al final tienes tu cifra gratis.",
    "html": "<div></div>",
    "planos": [
     {
@@ -75,14 +75,14 @@
    }
   },
   {
-   "voz": "La regla: resta veinticinco a tu edad y divide entre cinco. Son tus años de sueldo.",
-   "texto": "La regla: resta 25 a tu edad y divide entre 5. Son tus años de sueldo.",
+   "voz": "Resta veinticinco a tu edad y divide entre cinco. Son los años de sueldo que te tocan.",
+   "texto": "Resta 25 a tu edad y divide entre 5. Son los años de sueldo que te tocan.",
    "html": "<div></div>",
    "planos": [
     {
      "accion": "resta_edad",
      "por": "la cuenta con cuarenta años",
-     "evento": "Son",
+     "evento": "años",
      "datos": {
       "edad": 40,
       "en": [
@@ -109,8 +109,8 @@
    }
   },
   {
-   "voz": "A los treinta, uno. A los treintaicinco, dos. A los cuarenta, tres. Cada cinco años, un sueldo más, hasta ocho a los sesentaicinco.",
-   "texto": "A los 30, 1. A los 35, 2. A los 40, 3. Cada 5 años, 1 sueldo más, hasta 8 a los 65.",
+   "voz": "A los treinta es uno y a los treintaicinco son dos. Cada cinco años sumas otro año de sueldo, hasta ocho a los sesentaicinco.",
+   "texto": "A los 30 es 1 y a los 35 son 2. Cada 5 años sumas otro año de sueldo, hasta 8 a los 65.",
    "html": "<div></div>",
    "planos": [
     {
@@ -119,9 +119,8 @@
      "evento": "65.",
      "datos": {
       "en": [
-       "1.",
-       "2.",
-       "3."
+       "1",
+       "2."
       ]
      }
     }
@@ -129,21 +128,21 @@
    "tarjeta": {
     "tipo": "cifra",
     "titulo": "CADA 5 AÑOS",
-    "cifra": "+1 sueldo",
-    "sub": "brutos, de un año entero",
+    "cifra": "+1 año",
+    "sub": "de sueldo bruto",
     "en": "Cada",
-    "sub_en": "más,"
+    "sub_en": "otro"
    }
   },
   {
-   "voz": "Con un sueldo de veinticuatro mil, a los cuarenta son setentaidós mil euros.",
-   "texto": "Con un sueldo de 24.000, a los 40 son 72.000 euros.",
+   "voz": "Con un sueldo de veinticuatro mil a los cuarenta son setentaidós mil euros.",
+   "texto": "Con un sueldo de 24.000 a los 40 son 72.000 euros.",
    "html": "<div></div>",
    "planos": [
     {
      "accion": "escala_edad",
      "por": "un escalón son veinticuatro mil euros",
-     "evento": "24.000,",
+     "evento": "24.000",
      "datos": {
       "ya": 1,
       "foco": 0,
@@ -209,8 +208,8 @@
    }
   },
   {
-   "voz": "Y ojo: es una regla de Estados Unidos.",
-   "texto": "Y ojo: es una regla de Estados Unidos.",
+   "voz": "Y ojo que es una regla de Estados Unidos.",
+   "texto": "Y ojo que es una regla de Estados Unidos.",
    "html": "<div></div>",
    "planos": [
     {
@@ -230,7 +229,7 @@
      "En España",
      "80 %"
     ],
-    "en": "ojo:",
+    "en": "ojo",
     "b_en": "Estados"
    }
   },

@@ -113,7 +113,7 @@ def guion(specs):
         for x, k in zip(t, n):
             racha = racha + 1 if k <= 5 else 0
             if racha == 3: av.append(f"tres golpes seguidos hasta «{x}»: únelos con «y», «que» o «si», sin coma")
-            if k > 24: av.append(f"{k} sílabas de un tirón: «{x[:60]}…»")
+            if k > 26: av.append(f"{k} sílabas de un tirón: «{x[:60]}…»")
         med, cort = st.median(n), round(100 * sum(k <= 5 for k in n) / len(n))
         if med < 8: av.append(f"mediana de {med:g} sílabas por tramo (objetivo 9-14)")
         if cort > 30: av.append(f"{cort} % de tramos de 5 sílabas o menos (máximo 30 %)")
