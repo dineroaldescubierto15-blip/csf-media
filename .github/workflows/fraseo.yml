@@ -1,0 +1,48 @@
+# Fraseo y entonación (28-12-2026, petición de Pol): compara la voz de los Reels más fuertes del nicho en España con la nuestra (tools/fraseo.py).
+# Solo mide. Los vídeos ajenos se borran y sus datos se guardan CIFRADOS en stats/voces.*.enc. No toca la voz (VOZ BLOQUEADA).
+name: Fraseo
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "corpus o revisar"
+        default: "corpus"
+      arg:
+        description: "corpus: cuántos vídeos; revisar: slugs separados por espacios"
+        default: "24"
+
+permissions:
+  contents: write
+
+jobs:
+  fraseo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs==4.0.1 soundfile praat-parselmouth faster-whisper "av<14" "numpy<2"
+      - name: Medir
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          REF_DIR: ${{ runner.temp }}/voces
+          CSF_CRYPTO_NOMBRE: voces
+          HF_HUB_DISABLE_XET: "1"
+          MODO: ${{ inputs.modo }}
+          ARG: ${{ inputs.arg }}
+        run: |
+          case "$MODO" in corpus) case "$ARG" in *[!0-9]*) exit 1;; esac;; revisar) case "$ARG" in *[!a-z0-9\ _-]*) exit 1;; esac;; *) exit 1;; esac
+          python3 tools/fraseo.py "$MODO" $ARG
+          [ "$MODO" = corpus ] || exit 0
+          pip install -q cryptography
+          python3 tools/stats_crypto.py cifrar "$REF_DIR"; rm -rf "$REF_DIR"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/voces.*.enc; git diff --cached --quiet && exit 0; git commit -m "Fraseo: voces medidas ($(date -u +%F))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
