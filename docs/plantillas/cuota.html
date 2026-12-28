@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Redondea tu cuota · Capital Sin Filtros</title>
+<meta name="description" content="Calcula cuánto te ahorras en intereses si redondeas la cuota de tu préstamo.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+td.n input{all:unset;width:92px;text-align:right;border:1px solid #3a3a3a;border-radius:8px;padding:6px 8px;background:#0f0f0f;color:#F5F5F2;font-weight:700;font-size:15px}
+.quick{display:flex;gap:8px;margin-top:12px}.quick .inp{flex:1}.quick .btn{width:auto;padding:0 18px}
+td.c{width:40px}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+select{all:unset;flex:1;font-size:18px;font-weight:700;color:#F5F5F2}
+</style>
+</head>
+<body><main>
+<span class="tag">RETOS DE AHORRO 2027 · N.º 51</span>
+<h1>Redondea <span style="color:var(--gold)">tu cuota</span></h1>
+<p class="sub">Pon los datos de tu préstamo y hasta dónde redondearías. Verás cuántas cuotas te quitas y cuánto te ahorras en intereses.</p>
+<div class="card">
+ <div class="row2"><div><label for="cap">Lo que te queda por pagar</label><div class="inp"><input id="cap" inputmode="numeric" value="10.000"><span>€</span></div></div>
+ <div><label for="tin">Interés (TIN)</label><div class="inp"><input id="tin" inputmode="decimal" value="8"><span>%</span></div></div></div>
+ <div class="row2" style="margin-top:12px"><div><label for="mes">Cuotas que faltan</label><div class="inp"><input id="mes" inputmode="numeric" value="36"><span>meses</span></div></div>
+ <div><label for="nue">Redondeas a</label><div class="inp"><input id="nue" inputmode="decimal" value="400"><span>€</span></div></div></div>
+ <div class="row2" style="margin-top:12px"><div><label for="com">Comisión por adelantar</label><div class="inp"><input id="com" inputmode="decimal" value="0"><span>%</span></div></div><div></div></div>
+ <div class="seg" id="ata"></div>
+ <div class="res"><div class="big" id="aho"></div><small id="det"></small></div>
+ <div class="prog" id="cuo" style="line-height:1.7"></div>
+</div>
+<div class="truco"><b>Antes de hacerlo, pregunta a tu banco:</b> si cobra comisión por adelantar dinero (viene en el contrato) y que lo adelantado <b>acorte el plazo</b>, no la cuota. Y no uses tu colchón de emergencia para esto.</div>
+<p class="src">Cálculo propio: préstamo de cuota fija; cada mes pagas la cuota redondeada y la diferencia reduce lo que debes. La comisión se calcula sobre lo adelantado. Es una estimación: tu cuadro de amortización manda.
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),IDS=["cap","tin","mes","nue","com"],K="csf-cuota";
+const n=(i)=>{let s=$(i).value.replace(/[^\d.,]/g,"");s=s.includes(",")?s.replace(/\./g,"").replace(",","."):/^\d{1,3}(\.\d{3})+$/.test(s)?s.replace(/\./g,""):s;return parseFloat(s)||0};
+const f=(x,d=0)=>{const[e,c]=Math.abs(x).toFixed(d).split(".");return(x<-.5?"−":"")+e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(c?","+c:"")+" €"};
+try{const g=JSON.parse(localStorage.getItem(K)||"null");if(g)IDS.forEach(i=>{if(g[i]!=null)$(i).value=g[i]})}catch(e){}
+function calc(){const P=n("cap"),i=n("tin")/1200,N=Math.min(600,Math.round(n("mes"))),q1=n("nue"),co=n("com")/100;try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(IDS.map(k=>[k,$(k).value]))))}catch(e){}
+ if(P<=0||N<=0){$("aho").textContent="–";$("det").textContent="Pon lo que debes y las cuotas que faltan";$("cuo").textContent="";return}
+ const c=i?P*i/(1-(1+i)**-N):P/N,int0=c*N-P,h=x=>Math.ceil((c+.01)/x)*x;$("ata").innerHTML=[...new Set([h(10),h(50),h(100)])].map(v=>`<button type="button" data-v="${v}" aria-pressed="${Math.abs(v-q1)<.01}">${f(v)}</button>`).join("");
+ if(q1<c-.005){$("aho").textContent="–";$("det").textContent="Tu cuota ya es de "+f(c,2)+": redondea por encima";$("cuo").textContent="";return}
+ let b=P,m=0,it=0,ex=0;while(b>.005&&m<1200){const k=b*i;it+=k;const pago=Math.min(q1,b+k);ex+=Math.max(0,pago-Math.min(c,b+k));b=b+k-pago;m++}
+ const ah=int0-it-ex*co;$("aho").textContent=f(ah);$("det").textContent=ah>=0?"menos en intereses"+(co?", ya descontada la comisión":""):"más: con esa comisión no compensa";
+ $("cuo").innerHTML="Tu cuota: <b>"+f(c,2)+"</b> · pones <b>"+f(q1-c,2)+"</b> más al mes<br>Acabas en <b>"+m+"</b> meses en vez de <b>"+N+"</b>: te quitas <b>"+(N-m)+"</b> "+(N-m===1?"cuota":"cuotas")}
+IDS.forEach(i=>$(i).addEventListener("input",calc));$("ata").onclick=e=>{const v=e.target.dataset.v;if(v){$("nue").value=v;calc()}};calc();
+</script>
+<script src="seguir.js" defer></script>
+</body></html>

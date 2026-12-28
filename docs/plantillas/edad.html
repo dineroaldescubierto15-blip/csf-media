@@ -104,9 +104,11 @@ Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es ases
 </main>
 <script>
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const K="csf-edad-2027";
-const LUN=[];for(let d=new Date(2027,0,4);d.getFullYear()===2027;d.setDate(d.getDate()+7))LUN.push(new Date(d));
-let st={edad:25,mitad:false,cum:"",h:[]};
+// ?v=jubilacion: cada lunes, los años que faltan para los 67 · ?v=cumple: cada domingo, el día en que naciste (28-12-2026)
+const VV=new URLSearchParams(location.search).get("v"),JUB=VV==="jubilacion",CUM=VV==="cumple",DIA=CUM?"domingo":"lunes";
+const K="csf-"+(JUB?"jubilacion":CUM?"cumple":"edad")+"-2027";
+const LUN=[];for(let d=new Date(2027,0,CUM?3:4);d.getFullYear()===2027;d.setDate(d.getDate()+7))LUN.push(new Date(d));
+let st={edad:JUB?30:CUM?17:25,mitad:false,cum:"",h:[]};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
 const AB="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 function codificar(){let bits="";for(let i=0;i<52;i++)bits+=st.h.includes(i)?"1":"0";while(bits.length%6)bits+="0";
@@ -132,13 +134,13 @@ const f=n=>{const [e,c]=(Math.round(n*100)/100).toFixed(n%1?2:0).split(".");retu
 const sel=document.getElementById("cum");
 MESES.forEach((m,mi)=>{const n=new Date(2027,mi+1,0).getDate();for(let d=1;d<=n;d++){const o=document.createElement("option");o.value=(mi+1)+"-"+d;o.textContent=d+" de "+m;sel.appendChild(o)}});
 function cumDate(){if(!st.cum)return null;const [m,d]=st.cum.split("-").map(Number);return new Date(2027,m-1,d)}
-function cuota(i){const c=cumDate();const e=st.edad+(c&&LUN[i]>=c?1:0);return e*(st.mitad?0.5:1)}
+function cuota(i){const c=cumDate();const m=c&&LUN[i]>=c?1:0,e=CUM?Math.min(31,st.edad):JUB?Math.max(0,67-st.edad-m):st.edad+m;return e*(st.mitad?0.5:1)}
 function pintar(){
  const cont=document.getElementById("meses");const op=[...cont.querySelectorAll("details")].map(x=>x.open);cont.innerHTML="";
  let acum=0,meta=0;const hoy=new Date();
  MESES.forEach((m,mi)=>{let sm=0,mt=0,filas="";
   LUN.forEach((d,i)=>{if(d.getMonth()!==mi)return;const q=cuota(i),ok=st.h.includes(i);mt+=q;meta+=q;if(ok){sm+=q;acum+=q}
-   filas+=`<tr class="${ok?"done":""}"><td class="c"><input type="checkbox" data-i="${i}" ${ok?"checked":""}></td><td class="d">lunes ${d.getDate()}</td><td class="a">${f(q)}</td></tr>`});
+   filas+=`<tr class="${ok?"done":""}"><td class="c"><input type="checkbox" data-i="${i}" ${ok?"checked":""}></td><td class="d">${DIA} ${d.getDate()}</td><td class="a">${f(q)}</td></tr>`});
   const abierto=op.length?op[mi]:((hoy.getFullYear()===2027&&hoy.getMonth()===mi)||(hoy.getFullYear()<2027&&mi===0));
   cont.insertAdjacentHTML("beforeend",`<details ${abierto?"open":""}><summary><span class="m">${m}</span><span class="t"><b>${f(sm)}</b> / ${f(mt)}</span></summary><table>${filas}</table></details>`);
  });
@@ -147,7 +149,7 @@ function pintar(){
  document.getElementById("hechos").textContent=st.h.length;
  document.getElementById("barra").style.width=Math.min(100,meta?acum/meta*100:0)+"%";
  let toca="—";const ix=LUN.findIndex(d=>d>=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()));
- if(hoy.getFullYear()<2027)toca="empieza el lunes 4 de enero ("+f(cuota(0))+")";else if(ix>=0)toca="lunes "+LUN[ix].getDate()+" de "+MESES[LUN[ix].getMonth()]+" ("+f(cuota(ix))+")";
+ if(hoy.getFullYear()<2027)toca="empieza el "+DIA+" "+LUN[0].getDate()+" de enero ("+f(cuota(0))+")";else if(ix>=0)toca=DIA+" "+LUN[ix].getDate()+" de "+MESES[LUN[ix].getMonth()]+" ("+f(cuota(ix))+")";
  document.getElementById("toca").textContent=toca;
  document.getElementById("bC").setAttribute("aria-pressed",!st.mitad);
  document.getElementById("bM").setAttribute("aria-pressed",st.mitad);
@@ -159,6 +161,13 @@ document.getElementById("edad").addEventListener("input",e=>{const n=parseInt(e.
 sel.onchange=()=>{st.cum=sel.value;guardar();pintar()};
 document.getElementById("bC").onclick=()=>{st.mitad=false;guardar();pintar()};
 document.getElementById("bM").onclick=()=>{st.mitad=true;guardar();pintar()};
+if(JUB||CUM){const q=s=>document.querySelector(s),L=document.querySelectorAll(".row2 label");q(".tag").textContent="RETOS DE AHORRO 2027 · N.º "+(JUB?54:55);
+ q("h1").innerHTML=JUB?'Los años <span style="color:var(--gold)">que te faltan</span>':'El día <span style="color:var(--gold)">en que naciste</span>';
+ q("p.sub").textContent=JUB?"Cada lunes guardas tantos euros como años te faltan para los 67. Con 30, 37 €; con 50, 17 €. Y cada cumpleaños, un euro menos. Pon tu edad y marca cada lunes: se guarda en tu móvil.":"Cada domingo guardas el día de tu cumpleaños: si naciste un 17, 17 €. Son 52 domingos en 2027. Pon tu día y marca cada domingo: se guarda en tu móvil.";
+ const nota=document.querySelectorAll(".row2+p")[0];if(JUB)nota.textContent="Si pones tu cumpleaños, desde ese lunes guardas un euro menos.";else{nota.textContent="Solo el día, del 1 al 31. ¿Te ha tocado uno alto? Pásate a la mitad.";L[0].textContent="El día en que naciste";q(".inp span").textContent="";document.querySelectorAll(".row2>div")[1].hidden=true}
+ q(".prog").innerHTML=q(".prog").innerHTML.replace("lunes",CUM?"domingos":"lunes");
+ q(".truco").innerHTML=JUB?"<b>Truco:</b> programa la transferencia cada lunes. Con 40 años son <b>1.404 €</b> en el año; con 50, <b>884 €</b>.":"<b>Truco:</b> si sois varios en casa, elegid el cumpleaños de quien menos os cueste. Del día 3 son <b>156 €</b> en el año; del 31, <b>1.612 €</b>.";
+ q("p.src").textContent=(JUB?"Cálculo propio: (67 − 30) × 52 lunes = 1.924 €. 67 es la edad ordinaria desde 2027 si no llegas a 38 años y 6 meses cotizados; con esa carrera, 65 (Seguridad Social). Es ahorro, no inversión: no da rentabilidad ni sustituye a una pensión. ":"Cálculo propio: 17 € × 52 domingos (del 3 de enero al 26 de diciembre de 2027) = 884 €. Es ahorro, no inversión: no da rentabilidad. ")+"Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero."}
 pintar();
 </script>
 <script src="seguir.js" defer></script>

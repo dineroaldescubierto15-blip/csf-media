@@ -98,11 +98,25 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 41 | csf-190 | Series (cada capítulo que ves, 1 €: con 2 al día, 300 € el 30-5 y 730 € en 2027; a la mitad, 365 €) · SERIE | `posts/recursos/reto-series-2027.png` + web `plantillas/contador.html?v=serie` |
 | 42 | csf-191 | 52 semanas al revés (la primera, 52 €; cada semana, un euro menos; 1.378 €; en la semana 26, 1.027 €; a la mitad, 689 €) · ATRÁS | `posts/recursos/reto-52-semanas-reves-2027.png` + web `plantillas/casillas.html?v=reves` |
 | 43 | csf-192 | Tabla de multiplicar (las 100 casillas de la tabla del 1 al 10; tachas la que quieras y guardas el número que pone: 3.025 €; 27 casillas valen 10 € o menos; la mitad de arriba, filas 1-5, 825 €) · TABLA | `posts/recursos/reto-tabla-multiplicar-2027.png` + web `plantillas/casillas.html?v=tabla` |
+| 44 | csf-193 | Cada mes, un euro más al día hasta la mitad y un euro menos después. Nunca más de 16 €. 2.962 € en 2027. Sustituye a csf-164 · SUBE | web `plantillas/calendario-versiones.html?v=sube` |
+| 45 | csf-194 | Solo dos días al mes, los de cifras iguales: el 11, 11 €; el 22, 22 €. 33 € al mes, 396 € al año. Sustituye a csf-24 · GEMELOS | web `plantillas/calendario-versiones.html?v=gemelos` |
+| 46 | csf-195 | Cada vez que miras el móvil y son las 11:11, guardas 11 €. Una vez por semana, 572 € al año. Sustituye a csf-23 · HORA | web `plantillas/contador.html?v=hora` |
+| 47 | csf-196 | Empiezas con 1 € y cada casilla vale el doble que la anterior. Diez casillas, 1.023 €. Las eliges en el orden que quieras. Sustituye a csf-174 · DOBLE | web `plantillas/casillas.html?v=doble` |
+| 48 | csf-197 | Un edificio con 50 ventanas numeradas. Enciendes la que quieras y guardas su número: 1.275 €. Una por semana, 50 semanas. Sustituye a csf-153 · VENTANA | web `plantillas/casillas.html?v=ventanas` |
+| 49 | csf-198 | La fianza de tu próximo piso en 42 cajas numeradas: 903 €. Un piso de 60 m² sale de media por 912 € al mes. Sustituye a csf-133 · CAJA | web `plantillas/casillas.html?v=cajas` |
+| 50 | csf-199 | Cada vez que te pasa algo bueno, 10 € para una causa. Con 25 son 250 € y, si pagas IRPF, en la renta se descuentan 200. Sustituye a csf-131 · BUENA | web `plantillas/casillas.html?v=buenas` |
+| 51 | csf-200 | Redondear la cuota de 313 a 400 €: 28 meses en vez de 36 y 305 € menos de intereses (10.000 € al 8 %, 3 años, sin comisión). Sustituye a csf-93 · CUOTA | web `plantillas/cuota.html` |
+| 52 | csf-201 | En vez de comprar a plazos, te pagas la cuota a ti antes: 12 de 50 € y compras al contado. A plazos al 20 % TAE serían 61 € más. Sustituye a csf-136 · PLAZOS | web `plantillas/casillas.html?v=plazos` |
+| 53 | csf-202 | Doce sobres, uno por mes, para abrirlos en diciembre: enero 10 €, febrero 20 €… diciembre 120 €. 780 €. Sustituye a csf-166 · FUTURO | web `plantillas/casillas.html?v=sobres12` |
+| 54 | csf-203 | Cada lunes, tantos euros como años te faltan para los 67. Con 30, 37 €: 1.924 € en 2027. Y cada cumpleaños baja uno. Sustituye a csf-109 · AÑOS | web `plantillas/edad.html?v=jubilacion` |
+| 55 | csf-204 | Cada domingo guardas el día en que naciste: el 17, 17 €. 52 domingos, 884 €. Del 1 (52 €) al 31 (1.612 €). Sustituye a csf-128 · CUMPLE | web `plantillas/edad.html?v=cumple` |
+| 56 | csf-205 | Un reto corto: 21 días. El primero, 1 €; el último, 21 €. 231 € en tres semanas y empieza cuando quieras. Sustituye a csf-108 · 21 | web `plantillas/casillas.html?v=dias21` |
+| 57 | csf-206 | Cada moneda de 2 € que te llega, al bote: no se gasta nunca. Con una al día, 730 € al año. Sustituye a csf-172 · MONEDA | web `plantillas/contador.html?v=moneda` |
 csf-178 (serie en pareja, sin número): 52 semanas en pareja con tablero (cada domingo, el número de la semana: 1.378 € cada uno, 2.756 € entre dos; al revés para que diciembre sea 1 €) · PAREJA · web `casillas.html?v=semanas`.
 csf-188 (serie en pareja, sin número): 4 en raya (cada domingo, una ficha cada uno y 10 € por ficha; 42 fichas, 21 domingos, 420 € entre los dos; quien pierde, invita) · RAYA · web `raya.html`; plano nuevo `raya4`.
 csf-148 repite el N.º 9 (mismo guion que csf-94, con el personaje) para comparar solo la imagen.
 
-Siguiente número libre: **44**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **58**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Prueba del sentido (27-12-2026, Pol, al rechazar csf-168: «no li acabo de trobar el sentit… te interessos que xoquen, i no te un regal que aporti gaire»)

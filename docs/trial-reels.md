@@ -24,7 +24,8 @@ Sirven para comparar ganchos con gente que no sigue la cuenta. No sustituyen a l
 Meta permite crear Reels de prueba con `trial_params` desde el 3-12-2025. `tools/publicar_trial.py` + workflow `publicar-trial.yml` (solo a mano): `probar` crea el contenedor sin publicarlo; `publicar` lo sube.
 - Comprobado el 28-12-2026 con trial-cinco-08: el token `IG_TOKEN` tiene `instagram_content_publish` y Instagram acepta el vídeo como prueba con portada propia. No se publicó.
 - Modo `MANUAL`: Instagram no lo pasa solo a los seguidores. No hay API para compartirlo con todos: eso lo hace Pol en la app.
-- **No lances `publicar` ni pongas horario sin el visto bueno de Pol.** Sin comprobar hasta la primera: que los comentarios y las estadísticas de un Reel de prueba lleguen por la API (por eso se guarda el `media_id` en `trials/publicados.json`).
+- **28-12-2026, con el visto bueno de Pol**: publicados trial-cinco-08 (12:34) y trial-calendario-07. Salen en la lista de la cuenta y la API deja leer sus comentarios y estadísticas (`publicar_trial.py estado todos`). Falta ver una respuesta automática con un comentario real.
+- El resto de la tanda, solo si los dos primeros pasan de 300 reproducciones a las 72 horas (31-12) y con el OK de Pol.
 
 ## Por comprobar en la primera
 - Si la respuesta automática con la plantilla llega en un Reel de prueba (Pol comenta la palabra desde otra cuenta).
