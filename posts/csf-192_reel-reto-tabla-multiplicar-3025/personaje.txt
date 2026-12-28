@@ -1,0 +1,22 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Análisis: Reto de la tabla de multiplicar: las 100 casillas de la tabla del 1 al 10; tachas la que quieras y guardas el número que pone. Suman 3.025 €; 27 casillas valen 10 € o menos; la mitad de arriba (filas del 1 al 5), 825 €.
+Entornos: biblioteca, habitacion · nuevo: El plano «tablero» admite ahora lo que pone cada casilla (vals), cabecera gris (cab) y casillas fuera de juego (apaga): la tabla de multiplicar sin crear otro plano.
+AVISO: plano «mirar_objeto» de 4.9 s: la acción dura 2.0 s y después solo habla; mejor partirlo
+AVISO: plano «tablero» de 4.1 s: la acción dura 2.4 s y después solo habla; mejor partirlo
+AVISO: plano «soltar_moneda» de 3.4 s: la acción dura 0.87 s y después solo habla; mejor partirlo
+AVISO: plano «tablero» de 4.5 s: la acción dura 2.4 s y después solo habla; mejor partirlo
+Plan: 34.0 s, 12 planos, bucle no
+    0.00  tablero (clave 2.00)
+    3.72  mirar_objeto (clave 5.48)
+    8.62  tablero (clave 10.98)
+   12.70  soltar_moneda (clave 15.52)
+   16.10  tablero (clave 17.18)
+   18.10  pensar (clave 20.22)
+   20.64  tablero (clave 20.64)
+   21.82  tablero (clave 24.18)
+   24.18  aplaudir
+   25.12  tablero (clave 27.40)
+   29.60  senalar_abajo
+   31.76  tablero (clave 32.60)
+Física: 1019 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 0 []
+OK /home/runner/work/csf-media/csf-media/posts/csf-192_reel-reto-tabla-multiplicar-3025/reel.mp4 (34.0 s)
