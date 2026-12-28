@@ -123,7 +123,7 @@ def analisis(spec):
             if o is not None and o not in OBJETOS: err.append(f"escena {i + 1}: objeto «{o}» no existe ({', '.join(sorted(OBJETOS))}); créalo en entornos.js")
             if p.get("accion") == "mirar_objeto" and not o: err.append(f"escena {i + 1}: «mirar_objeto» necesita «objeto»")
     sec = lambda e: [p.get("accion") for s in e["scenes"] for p in s.get("planos") or []]; num = lambda f: int((re.match(r"csf-(\d+)", f.name) or [0, 0])[1])
-    yo = num(pathlib.Path(spec["slug"])); ant = sorted((f for f in (ROOT / "generator/specs").glob("csf-*.json") if (not yo or num(f) < yo) and '"personaje"' in f.read_text(encoding="utf-8")), key=num)[-3:]
+    yo = num(pathlib.Path(spec["slug"])); ant = [] if spec.get("trial") else sorted((f for f in (ROOT / "generator/specs").glob("csf-*.json") if (not yo or num(f) < yo) and '"personaje"' in f.read_text(encoding="utf-8")), key=num)[-3:]
     for f in ant:
         e = json.loads(f.read_text(encoding="utf-8")); q = difflib.SequenceMatcher(None, sec(spec), sec(e), autojunk=False).ratio() if e.get("personaje") else 0
         if q > .7: err.append(f"la secuencia de acciones se parece demasiado a {f.stem} ({q:.0%}): varíala")
@@ -201,7 +201,7 @@ def plan(spec, audio, modelo):
     while t < dur - 1.8:
         c = [p["t"] + .3 for p in planos if abs(p["t"] + .3 - t) < .5]; parp.append(round(c[0] if c else t, 2)); t = parp[-1] + r.uniform(2, 3.6)
     return {"dur": dur, "finvoz": round(fin, 3), "palabras": pal, "subs": frases(txt), "env": env, "planos": planos, "tarjetas": sorted(tarj, key=lambda c: c["t"]), "parpadeos": parp,
-            "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "entorno": P.get("entorno", "habitacion"), "bote": P.get("bote"), "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True)}
+            "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "entorno": P.get("entorno", "habitacion"), "bote": P.get("bote"), "look": P.get("look") or {}, "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True)}
 
 
 # ------------------------------------------------------------------ dibujo
@@ -337,6 +337,11 @@ def sonido(pl, voz, spec, out):
             D_ = p.get("datos") or {}; m = 12 if D_.get("todas") else max(1, len(D_.get("tacha") or [1])); [pon("scratch", a + max(.7, ev - a) * (i / (m - 1) if m > 1 else 1), .12 if m > 6 else .3, r.uniform(1.1, 1.5), .22) for i in range(m)]; pon("coin", ev + .1, .28) if D_.get("euros") else None
         elif n in ("tablero", "calendario_pared", "raya4", "etiquetas", "tele"):
             D_ = p.get("datos") or {}; m = 12 if D_.get("todas") or D_.get("hasta") else max(1, len(D_.get("tacha") or [1])); [pon("paper" if D_.get("sobre") and m == 1 else "scratch" if m < 7 else "tick", a + max(.7, ev - a) * (i / (m - 1) if m > 1 else 1), .13 if m > 6 else .28, r.uniform(1.0, 1.4), .22) for i in range(m)]; pon("coin", ev + .1, .28) if D_.get("euros") else None
+        elif n in ("hucha", "notas", "nevera", "agenda", "pilas", "dos_botes"):
+            D_ = p.get("datos") or {}; m = len(D_.get("dias") or [1] * (D_.get("n") or 3)); s_ = {"hucha": "coin", "notas": "pop", "nevera": "scratch", "agenda": "scratch", "pilas": "coin", "dos_botes": "coin"}[n]
+            if n == "dos_botes": pon("coin", a + .1, .2); pon("coin", ev, .3)
+            else: [pon(s_, a + max(.7, ev - a) * (i + .5) / m, .2 if m > 3 else .3, r.uniform(1.0, 1.25), .3) for i in range(m)]
+            if D_.get("euros"): pon("pop", ev + .05, .24)
         elif n == "sobres4": pon("paper", ev - .3, .26); pon("cash", ev, .2)
         elif n == "xat":
             m = len((p.get("datos") or {}).get("m") or [1]); [pon("pop", a + (max(.6, ev - a) * i / (m - 1) if m > 1 else max(.6, ev - a)), .26, 1 + .08 * (i % 2), .15) for i in range(m)]

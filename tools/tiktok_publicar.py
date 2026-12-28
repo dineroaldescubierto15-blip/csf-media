@@ -67,6 +67,8 @@ def reels_instagram():
 def posts_por_caption():
     out = {}
     for p in (ROOT / "posts").glob("*/post.json"):
+        if p.parent.name.startswith("trial-"):  # Reels de prueba (28-12-2026): nunca se publican en TikTok
+            continue
         try:
             d = json.loads(p.read_text())
         except Exception:

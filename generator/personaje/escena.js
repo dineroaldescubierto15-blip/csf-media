@@ -2,6 +2,8 @@
    Dos relojes: t = tiempo real del Reel (voz, boca, parpadeo, subtítulos, tarjetas) y T = tiempo de la coreografía de cada acción.
    El plan (window.PLAN) lo escribe render.py a partir del spec. Ver docs/personaje.md. */
 const W=1080,H=1920,S0=.427,GY=1600,PLAN=window.PLAN,DUR=PLAN.dur;
+/* Variaciones de color de un mismo vídeo (28-12-2026, Reels de prueba): "look":{color:{shirt,shirtS,shirtL,pant…}, tarjeta:'#10202b', fons:'hue-rotate(12deg)'} */
+const LOOK=PLAN.look||{};Object.assign(C,LOOK.color||{});
 const EV=buildVis(PLAN.palabras),ENV=PLAN.env;
 let RT=0,WP=0;// reloj real y fase del paso del fotograma actual
 let c=document.getElementById('c').getContext('2d');
@@ -22,16 +24,16 @@ let ROTULO='OFICINA';function office(x){const w=520,h=800,y=GY-10-h;fillP(c,rr(x
 function tree(x,s=1){c.save();c.translate(x,GY-10);c.scale(s,s);fillP(c,rr(-10,-150,20,150,6),'#8a7a66');for(const[a,b,r]of[[-38,-190,62],[42,-196,58],[0,-262,72]]){c.fillStyle='#a9b8a0';c.beginPath();c.arc(a,b,r,0,TAU);c.fill()}c.fillStyle='#bccab3';c.beginPath();c.arc(-14,-280,44,0,TAU);c.fill();c.restore()}
 function lamp(x){line(c,`M${x},${GY-10} L${x},${GY-430} C${x},${GY-474} ${x+66},${GY-474} ${x+70},${GY-446}`,'#4a4a46',10);c.fillStyle=C.gold;c.beginPath();c.arc(x+70,GY-432,18,0,TAU);c.fill()}
 
-function card(y,inn,sc=1){at(540,y+190,sc,()=>{c.save();c.translate(-540,-190);c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=40;c.shadowOffsetY=16;fillP(c,rr(80,0,920,380,40),'#0A0A0A');c.restore();for(let i=0;i<3;i++){c.fillStyle=i?'#4b4b48':C.gold;c.beginPath();c.arc(126+i*24,40,7,0,TAU);c.fill()}inn();c.restore()})}
+function card(y,inn,sc=1){at(540,y+190,sc,()=>{c.save();c.translate(-540,-190);c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=40;c.shadowOffsetY=16;fillP(c,rr(80,0,920,380,40),LOOK.tarjeta||'#0A0A0A');c.restore();for(let i=0;i<3;i++){c.fillStyle=i?'#4b4b48':C.gold;c.beginPath();c.arc(126+i*24,40,7,0,TAU);c.fill()}inn();c.restore()})}
 function big(txt,y,sz,s=1){at(540,y,s,()=>glow('rgba(244,197,66,.55)',34,()=>T(txt,0,0,sz,C.gold)))}
 /* pot de monedes */
 const JX=700,JB=1432,JH=232,JW=226;const DROPS=[[12.55,0]];for(let i=0;i<16;i++)DROPS.push([14.78+i*.07,i%5-2]);
 const PILE=[];{const perRow=5;for(let i=0;i<34;i++){const r=Math.floor(i/perRow);PILE.push([-76+(i%perRow)*38+(r%2)*10-3,-24-r*25,((i*37)%7-3)*.12])}}
 let LM=null;function lieMap(){if(LM)return LM;// cada moneda rellisca al lloc lliure més proper, sense creuar-se
  const L=LYING.slice(0,34).map((p,r)=>({x:p[0],y:p[1],r})),m=PILE.slice(0,34).map((_,i)=>L[i]);const d=(i,q)=>(PILE[i][0]-q.x)**2+(PILE[i][1]-q.y)**2;for(let k=0,ch=1;k<60&&ch;k++){ch=0;for(let i=0;i<34;i++)for(let j=i+1;j<34;j++)if(d(i,m[j])+d(j,m[i])<d(i,m[i])+d(j,m[j])-1e-6){[m[i],m[j]]=[m[j],m[i]];ch=1}}return LM=m}
-function jarAt(x,y,rot,n,front){c.save();c.translate(x,y);c.rotate(rot);c.translate(0,JH/2);
+function jarAt(x,y,rot,n,front,ord){c.save();c.translate(x,y);c.rotate(rot);c.translate(0,JH/2);
  const g=new Path2D(`M${-JW/2+18},${-JH} L${JW/2-18},${-JH} C${JW/2+4},${-JH+18} ${JW/2+8},${-JH+40} ${JW/2+8},${-JH+66} L${JW/2+8},-30 C${JW/2+8},-8 ${JW/2-8},0 ${JW/2-26},0 L${-JW/2+26},0 C${-JW/2+8},0 ${-JW/2-8},-8 ${-JW/2-8},-30 L${-JW/2-8},${-JH+66} C${-JW/2-8},${-JH+40} ${-JW/2-4},${-JH+18} ${-JW/2+18},${-JH} Z`);
- fillP(c,g,'rgba(255,255,255,.6)');c.save();c.clip(g);const kk=mj((rot-.2)/1.35),mp=lieMap();for(let i=0;i<34;i++)if(n>=34||mp[i].r<n)coin(mix(PILE[i][0],mp[i].x,kk),mix(PILE[i][1],mp[i].y,kk),25,.96,PILE[i][2]);c.restore();
+ fillP(c,g,'rgba(255,255,255,.6)');c.save();c.clip(g);const kk=mj((rot-.2)/1.35),mp=lieMap();for(let i=0;i<34;i++)if(n>=34||(ord?i:mp[i].r)<n)coin(mix(PILE[i][0],mp[i].x,kk),mix(PILE[i][1],mp[i].y,kk),25,.96,PILE[i][2]);c.restore();
  c.strokeStyle='#6f8791';c.lineWidth=7;c.stroke(g);const lid=rr(-JW/2+8,-JH-8,JW-16,18,9);OL(c,lid,'#6f8791',3);fillP(c,lid,'rgba(235,243,246,.9)');line(c,`M${-JW/2+16},${-JH+80} L${-JW/2+16},-60`,'rgba(255,255,255,.95)',11);
  const lab=rr(-72,-134,144,66,12);fillP(c,lab,'#0A0A0A');T(PLAN.bote||'AHORRO',0,-100,fit(PLAN.bote||'AHORRO',28,130),C.gold);c.restore()}
 function jar(t,dy,n0=6){c.save();c.translate(JX,JB+dy);const last=DROPS.filter(d=>t>d[0]+.27).pop(),w=last?Math.exp(-(t-last[0]-.27)*9)*Math.sin((t-last[0]-.27)*40)*.022:0;c.rotate(w);

@@ -1,0 +1,273 @@
+{
+ "slug": "trial-cinco-01",
+ "voice": "csf",
+ "music_seed": 165,
+ "personaje": {
+  "bucle": true,
+  "bote": "2027",
+  "entorno": "cocina",
+  "analisis": {
+   "idea": "Solo los días que acaban en 5 o en 0 guardas el número del día (el 5, 5 €; el 30, 30 €): 71 días y 1.230 € en 2027; a la mitad, 615 €.",
+   "entornos": "Cocina (el bote del año: abre y cierra el bucle y recibe las monedas de los días 5 y 30) y la calle comercial para la promesa de la plantilla (sale a por ella); vuelta a la cocina para las cifras.",
+   "nuevo": "nada, porque la tarjeta calendario marca los seis días y el móvil enseña la alarma de los días 5, 10, 15, 20, 25 y 30"
+  },
+  "look": {
+   "color": {
+    "shirt": "#dbe7f3",
+    "shirtS": "#b3c8dd",
+    "shirtL": "#4c6480"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "voz": "Son mil doscientos treinta. Solo seis días al mes.",
+   "texto": "Son 1.230. Solo 6 días al mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abocar_pot",
+     "por": "el bote del año se vacía: el resultado primero"
+    },
+    {
+     "accion": "sorpresa_pot",
+     "por": "y solo seis días al mes",
+     "en": "Solo"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 26",
+    "cifra": "1.230 €",
+    "sub": "solo los días 5, 10, 15, 20, 25 y 30",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto del cinco. Al final, la plantilla gratis para hacerlo.",
+   "texto": "Es el reto del cinco. Al final, la plantilla gratis para hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "sale a la calle a por la plantilla del reto del cinco",
+     "calle": "comercial",
+     "destino": "tienda",
+     "rotulo": "CINCO",
+     "lleva": "bolsa"
+    },
+    {
+     "accion": "senalar_abajo",
+     "por": "al final, la plantilla gratis",
+     "en": "plantilla"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "5",
+    "en": "plantilla",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: solo los días que acaban en cinco o en cero. Guardas el número del día.",
+   "texto": "La regla: solo los días que acaban en 5 o en 0. Guardas el número del día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "nevera",
+     "por": "los seis días, rodeados en el calendario de la nevera",
+     "evento": "acaban",
+     "datos": {
+      "dias": [
+       5,
+       10,
+       15,
+       20,
+       25,
+       30
+      ]
+     }
+    },
+    {
+     "accion": "senalar_tarjeta",
+     "por": "en el calendario, solo esos días",
+     "en": "Guardas"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "calendario",
+    "anio": 2027,
+    "mes": 1,
+    "marcar": [
+     5,
+     10,
+     15,
+     20,
+     25,
+     30
+    ],
+    "resaltar": [
+     [
+      5,
+      0.6
+     ],
+     [
+      30,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "El día cinco, guardas cinco euros. El día treinta, guardas treinta euros.",
+   "texto": "El día 5, guardas 5 euros. El día 30, guardas 30 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sacar_moneda",
+     "por": "el día cinco saca cinco euros",
+     "en": "El",
+     "evento": "guardas"
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "caen los cinco",
+     "en": "5#2",
+     "evento": "euros",
+     "etiqueta": "+5 €"
+    },
+    {
+     "accion": "cartera",
+     "por": "el día treinta, más monedas",
+     "en": "día#2"
+    },
+    {
+     "accion": "soltar_monedas",
+     "por": "caen treinta",
+     "en": "guardas#2",
+     "evento": "euros#2",
+     "etiqueta": "+30 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE GUARDAS ESE DÍA",
+    "lineas": [
+     [
+      "Día 5",
+      "5 €",
+      "5"
+     ],
+     [
+      "Día 30",
+      "30 €",
+      "30"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Un mes suma ciento cinco. Y doce meses de dos mil veintisiete, mil doscientos treinta.",
+   "texto": "Un mes suma 105. Y 12 meses de 2027, 1.230.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "suma el mes en el portátil",
+     "evento": "105"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "y doce meses de dos mil veintisiete",
+     "en": "12"
+    },
+    {
+     "accion": "celebrar",
+     "por": "la cifra del año",
+     "en": "1.230",
+     "evento": "1.230"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UN MES: 105 € · FEBRERO: 75 €",
+    "cifra": "1.230 €",
+    "en": "suma",
+    "sub": "71 días de 365",
+    "sub_en": "1.230"
+   }
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son seiscientos quince.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son 615.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "¿te parece mucho?",
+     "expresion": "duda"
+    },
+    {
+     "accion": "balanza",
+     "por": "entero o a la mitad, una opción en cada mano",
+     "en": "Hazlo",
+     "evento": "615",
+     "a": [
+      "Entero",
+      "1.230 €"
+     ],
+     "b": [
+      "A la mitad",
+      "615 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿ENTERO O A LA MITAD?",
+    "a": [
+     "Entero",
+     "1.230 €"
+    ],
+    "b": [
+     "A la mitad",
+     "615 €"
+    ],
+    "en": "mucho",
+    "b_en": "615"
+   }
+  },
+  {
+   "voz": "Comenta cinco y te llega la plantilla gratis.",
+   "texto": "Comenta «5» y te llega la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "final_pot",
+     "por": "pide la palabra y el bote vuelve a volcarse: enlaza con el inicio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "5",
+    "palabra_en": "Comenta"
+   }
+  }
+ ],
+ "plan": {
+  "trial": "Reel de prueba: versión casi igual de csf-165",
+  "cambia": "polo azul claro · la nevera con el calendario en lugar del móvil",
+  "gancho": "Son mil doscientos treinta. Solo seis días al mes."
+ },
+ "trial": "csf-165",
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 26",
+  "titulo": "El reto del cinco",
+  "cifra": "1.230 €",
+  "icono": "calendar-days",
+  "pose": "moneda",
+  "tema": "oro"
+ }
+}
