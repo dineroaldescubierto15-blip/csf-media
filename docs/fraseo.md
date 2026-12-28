@@ -23,6 +23,12 @@ Pol pidió una herramienta que mire vídeos de Instagram y sirva para mejorar la
 Lectura: la voz va bien de velocidad y de tono, pero **se para cada 6 sílabas y cierra cada trozo como si acabara el vídeo**. La causa es la escritura: la voz csf
 hace una pausa de unos 0,3 s en **cada signo**, también en la coma y en los dos puntos.
 
+Frase a frase (404 del nicho y 362 nuestras):
+- En la **coma**, ellos se quedan arriba (0 semitonos) y siguen; nuestra voz baja casi 3, como si acabara.
+- Tramos de 6 sílabas o menos: 21 % ellos, **53 % nosotros**. De 12 o más: 54 % y 10 %.
+- La primera frase: 20 sílabas de un tirón ellos; nosotros, 4 («Son…» y la cifra).
+- Comprobado el 28-12-2026 con la voz csf: el mismo guion sin comas ni dos puntos sale sin una sola pausa dentro de la frase.
+
 Lo que **no** sabemos: que esto dé más alcance. Los cuatro Reels que mejor han ido (csf-94, 118, 165, 175) tienen el mismo fraseo cortado que los demás. Entre los vídeos del nicho,
 los que más destacan solo se separan en pausas algo más cortas (245 ms frente a 330 ms). Es una mejora de cómo suena, no una promesa de visualizaciones.
 
