@@ -3,6 +3,7 @@
 
   IG_TOKEN=… REF_DIR=<carpeta temporal> python3 tools/fraseo.py corpus [n]   baja por la API oficial de Instagram los Reels con más «me gusta» de cuentas de finanzas de España, mide su voz y la nuestra
   python3 tools/fraseo.py medir <video|audio> […]                            JSON de un archivo
+  python3 tools/fraseo.py guion <spec> […]                                   ANTES de renderizar: sílabas por tramo del texto de "voz" (avisa si va a golpes)
   python3 tools/fraseo.py revisar <slug> […]                                 marca en un Reel nuestro las frases que se salen de docs/fraseo.json
 
 Cómo: Demucs separa la voz de la música, Whisper da las palabras con su tiempo y Praat (parselmouth) la melodía. Tono en semitonos (st) respecto a la mediana de cada voz: así se comparan voces distintas.
@@ -17,6 +18,7 @@ def silabas(w):
     return max(1, len(re.findall(r"[aeiouáéíóúü]+", re.sub(r"(?<=[qg])u(?=[eiéí])", "", w.lower()))))
 
 def solo_voz(f, td, seg=55):
+    if str(f).endswith(".wav"): return str(f)   # ya es la voz sola (posts/<slug>/voz.wav, durante el render)
     a = os.path.join(td, "a.wav"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-t", str(seg), "-ac", "2", "-ar", "44100", a], check=True)
     r = subprocess.run([sys.executable, "-m", "demucs", "--two-stems", "vocals", "-n", "htdemucs", "-o", td, a], capture_output=True)
     v = pathlib.Path(td) / "htdemucs" / "a" / "vocals.wav"
@@ -101,10 +103,26 @@ def corpus(n):
         a = [x["resumen"][k] for x in res if x["resumen"][k] is not None]; b = [x["resumen"][k] for x in ours if x["resumen"][k] is not None]
         if a and b: print(f"TABLA {k:22s} ref {np.median(a):7.2f}  [{np.percentile(a, 25):6.2f} – {np.percentile(a, 75):6.2f}]   csf {np.median(b):7.2f}")
 
+def guion(specs):
+    """Fraseo escrito, por tramos. La voz csf hace una pausa (~0,3 s) en CADA signo, también en la coma y los dos puntos: un tramo = lo que se dice de un tirón."""
+    mal = 0
+    for f in specs:
+        d = json.loads(pathlib.Path(f).read_text(encoding="utf-8")); t = [x.strip() for e in d["scenes"] for x in re.split(r"[.?!…,:;]+", e.get("voz") or "") if x.strip()]
+        n = [sum(silabas(w) for w in re.findall(r"[\wáéíóúüñ]+", x)) for x in t]; av = []; racha = 0
+        for x, k in zip(t, n):
+            racha = racha + 1 if k <= 5 else 0
+            if racha == 3: av.append(f"tres golpes seguidos hasta «{x}»: únelos con «y», «que» o «si», sin coma")
+            if k > 24: av.append(f"{k} sílabas de un tirón: «{x[:60]}…»")
+        med, cort = st.median(n), round(100 * sum(k <= 5 for k in n) / len(n))
+        if med < 8: av.append(f"mediana de {med:g} sílabas por tramo (objetivo 9-14)")
+        if cort > 30: av.append(f"{cort} % de tramos de 5 sílabas o menos (máximo 30 %)")
+        print(f"{pathlib.Path(f).stem}: {'Fraseo OK' if not av else 'REVISAR'} · {len(t)} tramos · mediana {med:g} sílabas · {cort} % golpes"); [print("  -", a) for a in av]; mal += bool(av)
+    return mal
+
 def revisar(slugs):
     R = json.loads((ROOT / "docs" / "fraseo.json").read_text(encoding="utf-8")); lo, hi = R["pausa_ms"]; mal = 0
     for s in slugs:
-        f = next(iter(sorted((ROOT / "posts").glob(f"{s}*/reel.mp4"))), None)
+        f = next((x for p in ("voz.wav", "reel.mp4") for x in sorted((ROOT / "posts").glob(f"{s}*/{p}"))), None)
         if not f: print(f"{s}: falta reel.mp4"); continue
         r = medir(f); L = r.get("frases", []); av = []
         for i, o in enumerate(L):
@@ -120,5 +138,6 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["corpus"]: corpus(int(a[1]) if len(a) > 1 else 24)
     elif a[:1] == ["medir"]: print(json.dumps({x: medir(x) for x in a[1:]}, ensure_ascii=False, indent=1))
+    elif a[:1] == ["guion"]: sys.exit(1 if guion(a[1:]) else 0)
     elif a[:1] == ["revisar"]: revisar(a[1:])
     else: sys.exit(__doc__)

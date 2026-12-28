@@ -131,6 +131,8 @@ jobs:
           /tmp/pron/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           /tmp/pron/bin/pip install -q "faster-whisper==1.*" "transformers==4.57.*" num2words numpy phonemizer
           /tmp/pron/bin/python tools/pronuncia.py "$SLUG" --salida "posts/$SLUG/pronuncia.txt" || true
+          # entonación frase a frase (28-12-2026, docs/fraseo.md): solo informa
+          /tmp/pron/bin/pip install -q praat-parselmouth && /tmp/pron/bin/python tools/fraseo.py revisar "$SLUG" > "posts/$SLUG/fraseo.txt" || rm -f "posts/$SLUG/fraseo.txt"
           rm -f "posts/$SLUG/voz.wav"
 
       - name: Detectar pantallas casi vacías (informe, no bloquea)
@@ -175,7 +177,7 @@ jobs:
           git config user.name "csf-render-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "posts/$SLUG/reel.mp4" "posts/$SLUG/cover.jpg"
-          for f in "posts/$SLUG/assets" "posts/$SLUG/sfx_cues.json" "posts/$SLUG/escucha.txt" "posts/$SLUG/pronuncia.txt" "posts/$SLUG/huecos.txt" "posts/$SLUG/personaje.txt" "posts/$SLUG/portada.jpg"; do [ -e "$f" ] && git add "$f"; done
+          for f in "posts/$SLUG/assets" "posts/$SLUG/sfx_cues.json" "posts/$SLUG/escucha.txt" "posts/$SLUG/pronuncia.txt" "posts/$SLUG/fraseo.txt" "posts/$SLUG/huecos.txt" "posts/$SLUG/personaje.txt" "posts/$SLUG/portada.jpg"; do [ -e "$f" ] && git add "$f"; done
           git commit -m "Reel $SLUG renderizado en GitHub Actions"
           # Render llançat des d'una branca (sessions de revisió del Studio): el resultat torna a la mateixa branca,
           # no a main. Pol aprova el vídeo abans que es publiqui i la branca es fusiona a part.
