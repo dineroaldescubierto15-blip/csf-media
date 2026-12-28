@@ -179,6 +179,11 @@ def cierre_reto(cfg, hoy=None):
 def saludo(user):
     return f"¡@{user}, aquí tienes" if user else "¡Aquí tienes"
 
+def con_edad(cfg, texto):
+    """«Comenta tu edad» (28-12-2026): si el comentario trae una edad (16-80), el enlace ya se abre con ella (?e=34)."""
+    n = next((int(x) for x in re.findall(r"(?<!\d)\d{2}(?!\d)", texto or "") if 16 <= int(x) <= 80), None) if cfg.get("edad_en_enlace") else None
+    return dict(cfg, web=f"{cfg['web']}?e={n}") if n else cfg
+
 def mensaje_web(cfg, user=""):
     # Las dos versiones en el MISMO mensaje (petición de Pol, 13-12-2026): solo se puede enviar uno por comentario.
     est = f"\n\n🖨️ Versión para imprimir o guardar en el móvil:\n{imagen(cfg)}" if cfg.get("recurso") else ""
@@ -294,7 +299,7 @@ def main():
                     continue
                 if probar:
                     continue
-                cfg_c = dict(cfg_c, _slug=claves["pruebas"][prueba] if prueba else slug)
+                cfg_c = con_edad(dict(cfg_c, _slug=claves["pruebas"][prueba] if prueba else slug), c.get("text"))
                 user = c.get("username") or (c.get("from") or {}).get("username") or ""
                 try:
                     if cfg_c.get("boton"):  # dos mensajes (27-12-2026, Pol): invitación con botones; la plantilla la envía tools/dm_boton.py al tocar

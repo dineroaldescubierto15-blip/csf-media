@@ -161,6 +161,7 @@ def plan(spec, audio, modelo):
             if p.get("evento") is not None: q["evento"] = cuando(i, p["evento"])
             for a, b in (("etiqueta", "etiqueta"), ("z", "z"), ("x", "x"), ("rotulo", "rotulo"), ("pila", "pila"), ("expresion", "expr"), ("objeto", "objeto"), ("letrero", "letrero"), ("a", "va"), ("b", "vb"), ("cifra", "cifra"), ("jugada", "jugada"), ("datos", "datos")):
                 if p.get(a) is not None: q[b] = p[a]
+            if (p.get("datos") or {}).get("en"): q["datos"] = {**p["datos"], "te": [round(cuando(i, w) - q["t"], 3) for w in p["datos"]["en"]]}   # varias palabras clave en un plano
             if p.get("expresion_en") is not None: q["exprEn"] = cuando(i, p["expresion_en"]) - q["t"]
             for a in CATALOGO:
                 x = p.get(a, s.get(a, P.get(a)))
@@ -337,6 +338,13 @@ def sonido(pl, voz, spec, out):
             D_ = p.get("datos") or {}; m = 12 if D_.get("todas") else max(1, len(D_.get("tacha") or [1])); [pon("scratch", a + max(.7, ev - a) * (i / (m - 1) if m > 1 else 1), .12 if m > 6 else .3, r.uniform(1.1, 1.5), .22) for i in range(m)]; pon("coin", ev + .1, .28) if D_.get("euros") else None
         elif n == "hora": pon("tick", ev - .5, .3, .9); pon("ding", ev, .26)
         elif n == "tarta": pon("swoosh", ev - .3, .12, 1.2); pon("pop", ev + .1, .26)
+        elif n == "escala_edad":
+            D_ = p.get("datos") or {}; L_ = D_.get("te") or ([] if D_.get("ya") else [.1]); [pon("coin", a + x, .28, 1 + .1 * i, .35) for i, x in enumerate(L_)]
+            if not D_.get("ya"): [pon("tick", a + (L_[-1] if L_ else 0) + .35 + (max(.7, ev - a) - (L_[-1] if L_ else 0) - .35) * i / 5, .2, 1 + .07 * i) for i in range(1, 6)]
+            if D_.get("pin"): [pon("pop", a + (k + 1) / 1.7, .14, 1.1) for k in range(int((z - a) * 1.7))]
+        elif n == "resta_edad":
+            D_ = p.get("datos") or {}; T_ = D_.get("te") or [.7, 1.4, 2.1]; [pon("tick", a + k / 6, .16, 1.1) for k in range(int(T_[0] * 6))] if D_.get("gira") else None
+            pon("pop", a + T_[0], .26); pon("pop", a + T_[1], .26, 1.1); pon("ding", a + T_[2], .24)
         elif n == "moneda2": pon("coin", ev + .34, .36)
         elif n in ("ventanas", "cajas", "muntanya", "anys", "tablero", "calendario_pared", "raya4", "etiquetas", "tele"):
             D_ = p.get("datos") or {}; m = 12 if D_.get("todas") or D_.get("hasta") else max(1, len(D_.get("tacha") or [1])); [pon("paper" if D_.get("sobre") and m == 1 else "scratch" if m < 7 else "tick", a + max(.7, ev - a) * (i / (m - 1) if m > 1 else 1), .13 if m > 6 else .28, r.uniform(1.0, 1.4), .22) for i in range(m)]; pon("coin", ev + .1, .28) if D_.get("euros") else None

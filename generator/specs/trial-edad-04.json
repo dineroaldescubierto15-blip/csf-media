@@ -1,0 +1,292 @@
+{
+ "slug": "trial-edad-04",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 524,
+ "portada": {
+  "kicker": "AHORRO POR EDAD",
+  "tema": "oro",
+  "titulo": "Tu edad menos 25",
+  "cifra": "= tu ahorro",
+  "icono": "hourglass",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "color": {
+    "shirt": "#3f5877",
+    "shirtS": "#2d4360",
+    "shirtL": "#16263a"
+   }
+  },
+  "analisis": {
+   "idea": "Cuánto deberías tener ahorrado a tu edad, de 5 en 5 años: (edad − 25) ÷ 5 = años de sueldo.",
+   "entornos": "La escalera y la cuenta a pantalla completa; el personaje, solo para el regalo, la reacción y el matiz.",
+   "nuevo": "Planos nuevos «escala_edad» y «resta_edad»"
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: mismo Reel, 5 ganchos",
+  "cambia": "ganxo: «Coge tu edad, réstale 25…» · la calculadora des del primer segon",
+  "gancho": "Coge tu edad y réstale 25. Así sabrás cuánto deberías tener ahorrado.",
+  "ganxo_tipus": "truco con tu edad",
+  "bucle": "la cifra propia se promete en la escena 2 y se paga al comentar la edad",
+  "visual": "escalera de edades"
+ },
+ "scenes": [
+  {
+   "voz": "Coge tu edad y réstale veinticinco. Así sabrás cuánto deberías tener ahorrado.",
+   "texto": "Coge tu edad y réstale 25. Así sabrás cuánto deberías tener ahorrado.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "resta_edad",
+     "por": "tu edad menos veinticinco, en grande",
+     "datos": {
+      "gira": 1,
+      "edad": 40,
+      "en": [
+       "25.",
+       "sabrás",
+       "ahorrado."
+      ],
+      "fin": "¿cuánto?"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "HAZ LA CUENTA",
+    "cifra": "tu edad − 25",
+    "sub": "y sabrás cuánto te toca",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Al final, tu cifra gratis.",
+   "texto": "Al final, tu cifra gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TU CIFRA GRATIS",
+    "frase": "Comenta tu edad",
+    "palabra": "TU EDAD",
+    "palabra_en": "gratis."
+   }
+  },
+  {
+   "voz": "La regla: resta veinticinco a tu edad y divide entre cinco. Son tus años de sueldo.",
+   "texto": "La regla: resta 25 a tu edad y divide entre 5. Son tus años de sueldo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "resta_edad",
+     "por": "la cuenta con cuarenta años",
+     "evento": "Son",
+     "datos": {
+      "edad": 40,
+      "en": [
+       "25",
+       "5.",
+       "años"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "FÓRMULA GREENE · CON 40 AÑOS",
+    "a": [
+     "40 − 25",
+     "15"
+    ],
+    "b": [
+     "15 ÷ 5",
+     "3 años"
+    ],
+    "en": "25",
+    "b_en": "años"
+   }
+  },
+  {
+   "voz": "A los treinta, uno. A los treintaicinco, dos. A los cuarenta, tres. Cada cinco años, un sueldo más, hasta ocho a los sesentaicinco.",
+   "texto": "A los 30, 1. A los 35, 2. A los 40, 3. Cada 5 años, 1 sueldo más, hasta 8 a los 65.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escala_edad",
+     "por": "un escalón cada cinco años, en su palabra",
+     "evento": "65.",
+     "datos": {
+      "en": [
+       "1.",
+       "2.",
+       "3."
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CADA 5 AÑOS",
+    "cifra": "+1 sueldo",
+    "sub": "brutos, de un año entero",
+    "en": "Cada",
+    "sub_en": "más,"
+   }
+  },
+  {
+   "voz": "Con un sueldo de veinticuatro mil, a los cuarenta son setentaidós mil euros.",
+   "texto": "Con un sueldo de 24.000, a los 40 son 72.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escala_edad",
+     "por": "un escalón son veinticuatro mil euros",
+     "evento": "24.000,",
+     "datos": {
+      "ya": 1,
+      "foco": 0,
+      "euros": "24.000 €"
+     }
+    },
+    {
+     "accion": "escala_edad",
+     "por": "a los cuarenta, tres escalones",
+     "en": "40",
+     "evento": "72.000",
+     "datos": {
+      "ya": 1,
+      "foco": 2,
+      "euros": "72.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CON 40 AÑOS",
+    "cifra": "72.000 €",
+    "sub": "24.000 € brutos × 3",
+    "en": "72.000",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "¿No llegas? La mitad de los hogares con ahorros no pasa de diecisiete mil seiscientos.",
+   "texto": "¿No llegas? La mitad de los hogares con ahorros no pasa de 17.600.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "no, no llego",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "hucha",
+     "por": "lo que hay de verdad en el hogar del medio",
+     "en": "La",
+     "evento": "17.600",
+     "datos": {
+      "n": 3,
+      "euros": "17.600 €",
+      "txt": "€"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "REGLA Y REALIDAD",
+    "a": [
+     "A los 40, la regla",
+     "72.000 €"
+    ],
+    "b": [
+     "El hogar mediano",
+     "17.600 €"
+    ],
+    "en": "La",
+    "b_en": "17.600"
+   }
+  },
+  {
+   "voz": "Ojo: la regla es de Estados Unidos y aquí la pensión cubre más.",
+   "texto": "Ojo: la regla es de Estados Unidos y aquí la pensión cubre más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "susurrar",
+     "por": "el matiz, en confianza",
+     "entorno": "salon"
+    },
+    {
+     "accion": "columnas",
+     "por": "lo que cubre la pensión en cada país",
+     "en": "aquí",
+     "evento": "más.",
+     "datos": {
+      "col": [
+       [
+        "EE. UU.",
+        40
+       ],
+       [
+        "ESPAÑA",
+        80
+       ]
+      ],
+      "esc": 10,
+      "sufix": " %"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA PENSIÓN CUBRE DEL SUELDO",
+    "a": [
+     "EE. UU.",
+     "40 %"
+    ],
+    "b": [
+     "España",
+     "80 %"
+    ],
+    "en": "Unidos",
+    "b_en": "aquí"
+   }
+  },
+  {
+   "voz": "Comenta tu edad y te llega tu cifra gratis. ¿Vas por delante o por detrás?",
+   "texto": "Comenta tu edad y te llega tu cifra gratis. ¿Vas por delante o por detrás?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escala_edad",
+     "por": "¿tú en qué escalón estás?",
+     "datos": {
+      "ya": 1,
+      "pin": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TU CIFRA GRATIS",
+    "frase": "Comenta tu edad",
+    "palabra": "TU EDAD",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

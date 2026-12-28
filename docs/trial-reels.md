@@ -27,6 +27,20 @@ Meta permite crear Reels de prueba con `trial_params` desde el 3-12-2025. `tools
 - **28-12-2026, con el visto bueno de Pol**: publicados trial-cinco-08 (12:34) y trial-calendario-07. Salen en la lista de la cuenta y la API deja leer sus comentarios y estadísticas (`publicar_trial.py estado todos`). Falta ver una respuesta automática con un comentario real.
 - El resto de la tanda, solo si los dos primeros pasan de 300 reproducciones a las 72 horas (31-12) y con el OK de Pol.
 
+## 4. Cinco ganchos para un vídeo nuevo: ahorro por edad (28-12-2026, petición de Pol)
+`generator/trials_edad.py` → `trial-edad-01…05`. El mismo Reel desde la escena 2; cambian el gancho, el color del polo y los sitios. Se comenta la edad y el enlace se abre ya con ella (`edad_en_enlace` en claves.json).
+| N.º | Gancho | Tipo |
+|---|---|---|
+| 1 | ¿Cuánto dinero deberías tener ahorrado a tu edad? | pregunta directa |
+| 2 | Con 30, un año de sueldo ahorrado. Con 40, tres. ¿Y con tu edad? | resultado primero |
+| 3 | Con 40 años deberías tener 72.000 euros. ¿Los tienes? | cifra que choca |
+| 4 | Coge tu edad y réstale 25. Así sabrás cuánto deberías tener ahorrado. | truco con tu edad |
+| 5 | ¿Vas tarde con tus ahorros? Lo sabes en 10 segundos, solo con tu edad. | reto personal |
+
+Datos (consultados el 28-12-2026 en buscador; bde.es, ine.es y oecd.org no se abren desde la sesión): fórmula Greene, 1 sueldo bruto anual a los 30, 2 a los 35, 3 a los 40, 4 a los 45, 5 a los 50, 6 a los 55, 7 a los 60 y 8 a los 65 (VidaCaixa y Bankinter).
+«(edad − 25) ÷ 5» es cálculo nuestro: da exactamente esos ocho valores. Mediana de activos financieros de los hogares que los tienen: 17.600 € (Banco de España, EFF 2024). Sueldo de ejemplo de 24.000 €; mediano, 24.497 € (INE, 2024). Pensión sobre el sueldo medio: España 80,4 %, EE. UU. 39,7 % (OCDE 2025).
+Comparar por `reels_skip_rate`, retención a 3 s y comentarios. El gancho que gane se usa para el Reel normal.
+
 ## Por comprobar en la primera
 - Si la respuesta automática con la plantilla llega en un Reel de prueba (Pol comenta la palabra desde otra cuenta).
 - Si dos versiones casi iguales se frenan entre ellas: por eso se empieza con una sola pareja.

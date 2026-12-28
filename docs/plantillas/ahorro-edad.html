@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Cuánto deberías tener ahorrado a tu edad</title>
+<meta name="description" content="Pon tu edad y tu sueldo: tu cifra según la fórmula Greene, la de cada 5 años y cuánto guardar al mes para llegar al siguiente escalón. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+td.n input{all:unset;width:92px;text-align:right;border:1px solid #3a3a3a;border-radius:8px;padding:6px 8px;background:#0f0f0f;color:#F5F5F2;font-weight:700;font-size:15px}
+.quick{display:flex;gap:8px;margin-top:12px}.quick .inp{flex:1}.quick .btn{width:auto;padding:0 18px}
+td.c{width:40px}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+select{all:unset;flex:1;font-size:18px;font-weight:700;color:#F5F5F2}
+.row2+.row2{margin-top:14px}
+.inp input{min-width:0}.btns button{color:#0A0A0A;border-color:#0A0A0A}tr.yo td{background:#F4C542;color:#0A0A0A}tr.yo td.a{color:#0A0A0A}tr.yo td:first-child{border-radius:8px 0 0 8px;font-weight:800}tr.yo td:last-child{border-radius:0 8px 8px 0}
+.plan{font-size:16px;line-height:1.55;margin-top:8px}.plan b{color:#F4C542}
+</style>
+</head>
+<body><main>
+<span class="tag">AHORRO POR EDAD</span>
+<h1>¿Cuánto deberías tener <span>a tu edad</span>?</h1>
+<p class="sub">Réstale 25 a tu edad y divide entre 5: son los años de sueldo que pide la fórmula Greene. Pon tus datos y compara.</p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para guardarla</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+<div class="card">
+ <div class="row2"><div><label for="edad">Tu edad</label><div class="inp"><input id="edad" inputmode="numeric" maxlength="2"><span>años</span></div></div>
+ <div><label for="sueldo">Sueldo bruto al año</label><div class="inp"><input id="sueldo" inputmode="numeric" maxlength="9"><span>€</span></div></div></div>
+ <div class="row2"><div><label for="tengo">Lo que tienes ahorrado o invertido (sin tu casa)</label><div class="inp"><input id="tengo" inputmode="numeric" maxlength="11" placeholder="0"><span>€</span></div></div></div>
+ <div class="res"><small>La regla pide a tu edad</small><div class="big" id="cifra">0 €</div><small id="veces"></small></div>
+ <div class="bar"><i id="barra"></i></div><div class="prog" id="prog"></div>
+</div>
+<div class="card"><b style="font-size:16px">Tu siguiente escalón</b><p class="plan" id="plan"></p></div>
+<div class="card"><b style="font-size:16px">Cada 5 años, un sueldo más</b><table id="tabla"></table></div>
+<div class="card"><b style="font-size:16px">¿Y lo que hay de verdad?</b><p class="plan">El hogar mediano con ahorros en España tiene <b>17.600 €</b> en activos financieros: cuentas, depósitos, fondos y demás (Banco de España, 2024). Son hogares enteros y de todas las edades: si no llegas a la regla, no eres la excepción.</p></div>
+<div class="truco"><b>Antes que la regla:</b> un colchón de 3 a 6 meses de gastos y fuera las deudas caras. La regla nació en Estados Unidos, pensada para la jubilación, y allí la pensión pública cubre en torno al 40 % del sueldo medio; en España, en torno al 80 % (OCDE, 2025). Úsala de guía, no de examen.</div>
+<div class="btns"><button id="copiar">Copiar mi enlace</button><button onclick="print()">Imprimir</button></div>
+<p id="copiado" hidden style="font-size:13px;margin-top:8px">Copiado. Lleva tu edad y tu sueldo dentro: compártelo solo si quieres.</p>
+<p class="src">Fuentes: fórmula Greene (VidaCaixa, Bankinter); Banco de España, Encuesta Financiera de las Familias 2024; OCDE, Pensions at a Glance 2025. El sueldo de ejemplo, 24.000 €, está cerca del salario mediano (24.497 €, INE, 2024). La cifra entre escalones es proporcional. El ahorro al mes no cuenta intereses ni inflación. Tus datos no salen de tu móvil.
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+const K="csf-ahorro-edad",$=i=>document.getElementById(i),num=v=>+String(v).replace(/\D/g,"")||0,pt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,"."),f=n=>pt(n)+" €";
+let st={e:40,s:24000,t:0};try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const q=new URLSearchParams(location.search);for(const k of["e","s","t"]){const n=num(q.get(k)||"");if(n)st[k]=n}
+const veces=e=>Math.max(0,Math.min(8,(e-25)/5)),tx=v=>v===1?"1 sueldo anual":String(Math.round(v*10)/10).replace(".",",")+" sueldos anuales";
+$("edad").value=st.e||"";$("sueldo").value=pt(st.s);$("tengo").value=st.t?pt(st.t):"";
+function pinta(){const v=veces(st.e),c=v*st.s,p=c?Math.min(100,st.t/c*100):100;
+ $("cifra").textContent=f(c);$("veces").textContent=st.e<=25?"Hasta los 25, la regla pide cero: aquí empiezas.":tx(v)+" · "+st.e+" − 25 = "+(st.e-25)+(st.e>65?" (el tope es 8)":", entre 5");
+ $("barra").style.width=p+"%";const d=st.t-c;$("prog").innerHTML=!c?"Todo lo que guardes ahora es ventaja.":Math.abs(d)<1?"Justo en la cifra.":d>=0?"Vas por delante: <b>"+f(d)+"</b> por encima.":"Llevas el <b>"+Math.round(p)+" %</b>. Te faltan <b>"+f(-d)+"</b>.";
+ const sig=[30,35,40,45,50,55,60,65].find(x=>x>=st.e+3)||(st.e<65?65:0);
+ if(!sig)$("plan").textContent="Ya estás en el último escalón: 8 sueldos anuales a los 65.";
+ else{const m=(sig-st.e)*12,o=veces(sig)*st.s,r=Math.max(0,o-st.t),x=r/m,pc=st.s?x*12/st.s*100:0;
+  $("plan").innerHTML=r?`A los ${sig} la regla pide <b>${f(o)}</b>. Para llegar, serían <b>${f(x)} al mes</b> durante ${m} meses (el ${Math.round(pc)} % de tu bruto), sin contar intereses.`+(pc>20?" Es mucho para casi cualquier sueldo: quédate con un paso real, por ejemplo <b>"+f(st.s*.1/12)+" al mes</b> (el 10 %).":""):`A los ${sig} la regla pide <b>${f(o)}</b>, y ya los tienes.`}
+ $("tabla").innerHTML=[30,35,40,45,50,55,60,65].map((x,i)=>`<tr class="${st.e>=x&&(st.e<x+5||x===65)?"yo":""}"><td>${x} años</td><td>${tx(i+1)}</td><td class="a">${f((i+1)*st.s)}</td></tr>`).join("");
+ try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+$("edad").oninput=e=>{st.e=num(e.target.value);pinta()};for(const[i,k]of[["sueldo","s"],["tengo","t"]])$(i).oninput=e=>{st[k]=num(e.target.value);e.target.value=st[k]?pt(st[k]):"";pinta()};
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=document.getElementById("iab"),a=document.getElementById("abrir");box.hidden=false;
+ const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else{a.href="x-safari-"+url();document.getElementById("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+$("copiar").onclick=async()=>{const u=location.origin+location.pathname+`?e=${st.e}&s=${st.s}`;try{await navigator.clipboard.writeText(u)}catch(e){prompt("Copia el enlace:",u)}$("copiado").hidden=false};
+pinta();
+</script>
+</body></html>
