@@ -209,54 +209,34 @@
    }
   },
   {
-   "voz": "Ojo: la regla es de Estados Unidos y aquí la pensión cubre más.",
-   "texto": "Ojo: la regla es de Estados Unidos y aquí la pensión cubre más.",
+   "voz": "Y ojo: es una regla de Estados Unidos.",
+   "texto": "Y ojo: es una regla de Estados Unidos.",
    "html": "<div></div>",
    "planos": [
     {
      "accion": "susurrar",
-     "por": "el matiz, en confianza",
+     "por": "el matiz, en confianza: allí la pensión cubre la mitad que aquí",
      "entorno": "oficina"
-    },
-    {
-     "accion": "columnas",
-     "por": "lo que cubre la pensión en cada país",
-     "en": "aquí",
-     "evento": "más.",
-     "datos": {
-      "col": [
-       [
-        "EE. UU.",
-        40
-       ],
-       [
-        "ESPAÑA",
-        80
-       ]
-      ],
-      "esc": 10,
-      "sufix": " %"
-     }
     }
    ],
    "tarjeta": {
     "tipo": "compara",
     "titulo": "LA PENSIÓN CUBRE DEL SUELDO",
     "a": [
-     "EE. UU.",
+     "En EE. UU.",
      "40 %"
     ],
     "b": [
-     "España",
+     "En España",
      "80 %"
     ],
-    "en": "Unidos",
-    "b_en": "aquí"
+    "en": "ojo:",
+    "b_en": "Estados"
    }
   },
   {
-   "voz": "Comenta tu edad y te llega tu cifra gratis. ¿Vas por delante o por detrás?",
-   "texto": "Comenta tu edad y te llega tu cifra gratis. ¿Vas por delante o por detrás?",
+   "voz": "Comenta tu edad y te llega tu cifra gratis.",
+   "texto": "Comenta tu edad y te llega tu cifra gratis.",
    "html": "<div></div>",
    "planos": [
     {
@@ -264,7 +244,8 @@
      "por": "¿tú en qué escalón estás?",
      "datos": {
       "ya": 1,
-      "pin": 1
+      "pin": 1,
+      "aviso": 1
      }
     }
    ],

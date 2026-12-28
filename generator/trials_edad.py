@@ -36,10 +36,10 @@ def cuerpo(n):
        [P("escala_edad", "un escalón son veinticuatro mil euros", evento="24.000,", datos={"ya": 1, "foco": 0, "euros": "24.000 €"}), P("escala_edad", "a los cuarenta, tres escalones", en="40", evento="72.000", datos={"ya": 1, "foco": 2, "euros": "72.000 €"})], dict(tipo="cifra", titulo="CON 40 AÑOS", cifra="72.000 €", sub="24.000 € brutos × 3", en="72.000", sub_en="euros.")),
      E("¿No llegas? La mitad de los hogares con ahorros no pasa de diecisiete mil seiscientos.", "¿No llegas? La mitad de los hogares con ahorros no pasa de 17.600.",
        [P("negar", "no, no llego", entorno=b), P("hucha", "lo que hay de verdad en el hogar del medio", en="La", evento="17.600", datos={"n": 3, "euros": "17.600 €", "txt": "€"})], dict(tipo="compara", titulo="REGLA Y REALIDAD", a=["A los 40, la regla", "72.000 €"], b=["El hogar mediano", "17.600 €"], en="La", b_en="17.600")),
-     E("Ojo: la regla es de Estados Unidos y aquí la pensión cubre más.", "Ojo: la regla es de Estados Unidos y aquí la pensión cubre más.",
-       [P("susurrar", "el matiz, en confianza", entorno=a), P("columnas", "lo que cubre la pensión en cada país", en="aquí", evento="más.", datos={"col": [["EE. UU.", 40], ["ESPAÑA", 80]], "esc": 10, "sufix": " %"})], dict(tipo="compara", titulo="LA PENSIÓN CUBRE DEL SUELDO", a=["EE. UU.", "40 %"], b=["España", "80 %"], en="Unidos", b_en="aquí")),
-     E("Comenta tu edad y te llega tu cifra gratis. ¿Vas por delante o por detrás?", "Comenta tu edad y te llega tu cifra gratis. ¿Vas por delante o por detrás?",
-       [P("escala_edad", "¿tú en qué escalón estás?", datos={"ya": 1, "pin": 1})], dict(tipo="regalo", titulo="TU CIFRA GRATIS", frase="Comenta tu edad", palabra="TU EDAD", palabra_en="Comenta")),
+     E("Y ojo: es una regla de Estados Unidos.", "Y ojo: es una regla de Estados Unidos.",
+       [P("susurrar", "el matiz, en confianza: allí la pensión cubre la mitad que aquí", entorno=a)], dict(tipo="compara", titulo="LA PENSIÓN CUBRE DEL SUELDO", a=["En EE. UU.", "40 %"], b=["En España", "80 %"], en="ojo:", b_en="Estados")),
+     E("Comenta tu edad y te llega tu cifra gratis.", "Comenta tu edad y te llega tu cifra gratis.",
+       [P("escala_edad", "¿tú en qué escalón estás?", datos={"ya": 1, "pin": 1, "aviso": 1})], dict(tipo="regalo", titulo="TU CIFRA GRATIS", frase="Comenta tu edad", palabra="TU EDAD", palabra_en="Comenta")),
     ]
 
 LINEA = {1: "Cuánto dinero deberías tener ahorrado a tu edad, de los 30 a los 65 📊", 2: "Con 30, un año de sueldo ahorrado. Con 40, tres. Mira tu edad 👇", 3: "72.000 € ahorrados a los 40: lo que pide la regla y lo que hay de verdad 👀",

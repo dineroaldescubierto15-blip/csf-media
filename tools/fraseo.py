@@ -30,7 +30,8 @@ def medir(f):
     from faster_whisper import WhisperModel
     if _W is None: _W = WhisperModel(os.environ.get("WHISPER", "small"), device="cpu", compute_type="int8")
     with tempfile.TemporaryDirectory() as td:
-        v = solo_voz(f, td); segs, info = _W.transcribe(v, language="es", word_timestamps=True, vad_filter=True)
+        v = solo_voz(f, td); raw = subprocess.run(["ffmpeg", "-v", "error", "-i", v, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout   # sin av: su versión cambia entre entornos
+        segs, info = _W.transcribe(np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768, language="es", word_timestamps=True, vad_filter=True)
         ws = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words if w.word.strip()]
         if len(ws) < 20: return {"error": "poca voz"}
         snd = parselmouth.Sound(v).convert_to_mono(); p0 = snd.to_pitch_ac(time_step=.01, pitch_floor=70, pitch_ceiling=450).selected_array["frequency"]; p0 = p0[p0 > 0]
