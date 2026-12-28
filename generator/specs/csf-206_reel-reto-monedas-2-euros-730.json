@@ -1,0 +1,306 @@
+{
+ "slug": "csf-206_reel-reto-monedas-2-euros-730",
+ "voice": "csf",
+ "music_seed": 406,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 57",
+  "tema": "oro",
+  "titulo": "Monedas de 2 €",
+  "cifra": "730 €",
+  "icono": "coins",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "cocina",
+  "analisis": {
+   "idea": "Cada moneda de 2 € que te llega, al bote: no se gasta nunca. Con una al día, 730 € al año.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (cocina y los de cada plano).",
+   "nuevo": "Plano nuevo «moneda2»: la moneda de 2 € que cae al bote"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-172_reel-historia-conserje-8-millones",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Plano nuevo «moneda2»: la moneda de 2 € que cae al bote",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Cada moneda de 2 € que te llega, al bote: no se gasta nunca. Con una al día, 730 € al año.",
+  "guion_analisis": "La moneda es la cifra; se da la versión sin efectivo y la fácil.",
+  "gancho": "Son setecientos treinta euros. Solo con monedas de dos.",
+  "ganchos": [
+   "Son setecientos treinta euros. Solo con monedas de dos. (5,5,4)",
+   "La moneda que no se gasta nunca. (5,5,4)",
+   "Mira tu cartera ahora. (4,4,5)"
+  ],
+  "palabra_reto": "MONEDA",
+  "fuentes": [
+   "Cálculo propio: 2 € × 365 días = 730 €; 60 días, 120 €."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son setecientos treinta euros. Solo con monedas de dos.",
+   "texto": "Son 730 euros. Solo con monedas de 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "moneda2",
+     "por": "la moneda cae al bote",
+     "evento": 1.6,
+     "datos": {
+      "n": 9
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 57",
+    "cifra": "730 €",
+    "sub": "solo con monedas de 2 €",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de la moneda prohibida. Al final, la plantilla gratis.",
+   "texto": "Es el reto de la moneda prohibida. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "moneda2",
+     "por": "otra más",
+     "evento": "prohibida",
+     "datos": {
+      "n": 4
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "la moneda que no se gasta",
+     "en": "Al",
+     "entorno": "lavanderia"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "MONEDA",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: si te dan una moneda de dos euros, ya no se gasta. Va al bote.",
+   "texto": "La regla: si te dan una moneda de 2 euros, ya no se gasta. Va al bote.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sacar_moneda",
+     "por": "la encuentra en el cambio",
+     "evento": "moneda",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "moneda2",
+     "por": "y al bote",
+     "en": "ya",
+     "evento": "bote",
+     "datos": {
+      "n": 5,
+      "euros": "+2 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SI ES DE 2 €",
+    "a": [
+     "Gastarla",
+     "no"
+    ],
+    "b": [
+     "Al bote",
+     "siempre"
+    ],
+    "en": "2",
+    "b_en": "bote"
+   }
+  },
+  {
+   "voz": "Con una al día, en dos meses llevas ciento veinte.",
+   "texto": "Con 1 al día, en 2 meses llevas 120.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "sesenta monedas",
+     "evento": "120",
+     "datos": {
+      "titol": "60 MONEDAS",
+      "n": 60,
+      "cols": 10,
+      "todas": 1,
+      "vals": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "euros": "120 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN 60 DÍAS",
+    "cifra": "120 €",
+    "sub": "sin mirar el bote",
+    "en": "meses",
+    "sub_en": "120"
+   }
+  },
+  {
+   "voz": "¿Pagas siempre con el móvil? Entonces, transfiere dos euros cada noche.",
+   "texto": "¿Pagas siempre con el móvil? Entonces, transfiere 2 euros cada noche.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "la versión sin efectivo",
+     "evento": "móvil?",
+     "entorno": "supermercado",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "CADA|NOCHE",
+      "cifra": "2 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO MISMO",
+    "a": [
+     "En efectivo",
+     "moneda"
+    ],
+    "b": [
+     "Con móvil",
+     "2 €"
+    ],
+    "en": "siempre",
+    "b_en": "2"
+   }
+  },
+  {
+   "voz": "¿Mucho? Una sí y una no: trescientos sesentaicinco.",
+   "texto": "¿Mucho? 1 sí y 1 no: 365.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "medio bote también pesa",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UNA SÍ Y UNA NO",
+    "cifra": "365 €",
+    "sub": "en todo el año",
+    "en": "no",
+    "sub_en": "365"
+   }
+  },
+  {
+   "voz": "Comenta moneda y te llega gratis. ¿Cuántas llevas ahora en la cartera?",
+   "texto": "Comenta «MONEDA» y te llega gratis. ¿Cuántas llevas ahora en la cartera?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "moneda2",
+     "por": "otra moneda al bote",
+     "evento": "llega",
+     "datos": {
+      "n": 9
+     }
+    },
+    {
+     "accion": "cartera",
+     "por": "mira la suya",
+     "en": "¿Cuántas",
+     "evento": "cartera",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "MONEDA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "slug": "csf-197_reel-reto-50-ventanas-1275",
+ "voice": "csf",
+ "music_seed": 397,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 48",
+  "tema": "oro",
+  "titulo": "50 ventanas",
+  "cifra": "1.275 €",
+  "icono": "building-2",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "piso_vacio",
+  "analisis": {
+   "idea": "Un edificio con 50 ventanas numeradas. Enciendes la que quieras y guardas su número: 1.275 €. Una por semana, 50 semanas.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (piso_vacio y los de cada plano).",
+   "nuevo": "Plano nuevo «ventanas»: un edificio que se enciende"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-153_reel-ab-piso-o-fondo-indexado",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Plano nuevo «ventanas»: un edificio que se enciende",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Un edificio con 50 ventanas numeradas. Enciendes la que quieras y guardas su número: 1.275 €. Una por semana, 50 semanas.",
+  "guion_analisis": "El número de la ventana son los euros y se elige según la semana.",
+  "gancho": "Son mil doscientos setentaicinco euros. Solo encendiendo ventanas.",
+  "ganchos": [
+   "Son mil doscientos setentaicinco euros. Solo encendiendo ventanas. (5,5,4)",
+   "Enciende tu edificio. (4,4,5)",
+   "Cincuenta ventanas, una por semana. (4,4,4)"
+  ],
+  "palabra_reto": "VENTANA",
+  "fuentes": [
+   "Cálculo propio: 1 + 2 + … + 50 = 1.275 €; a la mitad, 637,50 €."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil doscientos setentaicinco euros. Solo encendiendo ventanas.",
+   "texto": "Son 1.275 euros. Solo encendiendo ventanas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "ventanas",
+     "por": "el edificio se enciende entero",
+     "evento": 2.4,
+     "datos": {
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 48",
+    "cifra": "1.275 €",
+    "sub": "solo encendiendo ventanas",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto del edificio. Al final, te llevas el tuyo gratis.",
+   "texto": "Es el reto del edificio. Al final, te llevas el tuyo gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "ventanas",
+     "por": "el edificio, a oscuras y con tres luces",
+     "evento": "edificio",
+     "datos": {
+      "tacha": [
+       8,
+       23,
+       36
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "piso_vacio",
+     "letrero": "TU PISO"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "VENTANA",
+    "titulo": "TU EDIFICIO GRATIS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: eliges una ventana, guardas su número y la enciendes.",
+   "texto": "La regla: eliges una ventana, guardas su número y la enciendes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "ventanas",
+     "por": "se enciende la doce",
+     "evento": "número",
+     "datos": {
+      "ya": [
+       8,
+       23,
+       36
+      ],
+      "tacha": [
+       12
+      ],
+      "euros": "12 €"
+     }
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "y al bote",
+     "en": "enciendes",
+     "evento": "enciendes",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Ventana",
+     "12"
+    ],
+    "b": [
+     "Guardas",
+     "12 €"
+    ],
+    "en": "eliges",
+    "b_en": "número"
+   }
+  },
+  {
+   "voz": "¿Semana mala? Enciendes la dos. ¿Semana buena? La cuarenta y ocho.",
+   "texto": "¿Semana mala? Enciendes la 2. ¿Semana buena? La 48.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "semana mala o semana buena",
+     "evento": "buena",
+     "entorno": "gimnasio",
+     "a": [
+      "Mala",
+      "2 €"
+     ],
+     "b": [
+      "Buena",
+      "48 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TÚ ELIGES",
+    "a": [
+     "Semana mala",
+     "2 €"
+    ],
+    "b": [
+     "Semana buena",
+     "48 €"
+    ],
+    "en": "2",
+    "b_en": "48"
+   }
+  },
+  {
+   "voz": "Con una por semana, en cincuenta semanas no queda ninguna a oscuras.",
+   "texto": "Con 1 por semana, en 50 semanas no queda ninguna a oscuras.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "ventanas",
+     "por": "casi todas encendidas",
+     "evento": "oscuras",
+     "datos": {
+      "ya": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40
+      ],
+      "tacha": [
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50
+      ],
+      "euros": "1.275 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "50 SEMANAS",
+    "cifra": "1.275 €",
+    "sub": "25,50 € de media",
+    "en": "semanas",
+    "sub_en": "oscuras"
+   }
+  },
+  {
+   "voz": "¿Mucho? A la mitad son seiscientos treintaisiete.",
+   "texto": "¿Mucho? A la mitad son 637.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "aplaudir",
+     "por": "también vale",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "637,50 €",
+    "sub": "la 48, por 24 €",
+    "en": "mitad",
+    "sub_en": "637"
+   }
+  },
+  {
+   "voz": "Comenta ventana y te llega gratis. ¿Qué ventana enciendes primero?",
+   "texto": "Comenta «VENTANA» y te llega gratis. ¿Qué ventana enciendes primero?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "ventanas",
+     "por": "el edificio a oscuras: te toca",
+     "evento": "primero"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "VENTANA",
+    "palabra_en": "Comenta",
+    "titulo": "TU EDIFICIO GRATIS"
+   }
+  }
+ ]
+}

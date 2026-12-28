@@ -1,0 +1,262 @@
+{
+ "slug": "csf-203_reel-reto-jubilacion-1924",
+ "voice": "csf",
+ "music_seed": 403,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 54",
+  "tema": "oro",
+  "titulo": "Los años que te faltan",
+  "cifra": "1.924 €",
+  "icono": "hourglass",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "oficina",
+  "analisis": {
+   "idea": "Cada lunes, tantos euros como años te faltan para los 67. Con 30, 37 €: 1.924 € en 2027. Y cada cumpleaños baja uno.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (oficina y los de cada plano).",
+   "nuevo": "Plano nuevo «anys»: de tu edad a los 67"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-109_reel-mito-pension-la-mitad",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Plano nuevo «anys»: de tu edad a los 67",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Cada lunes, tantos euros como años te faltan para los 67. Con 30, 37 €: 1.924 € en 2027. Y cada cumpleaños baja uno.",
+  "guion_analisis": "Tu número es tuyo y baja con cada cumpleaños; no se promete pensión.",
+  "gancho": "Son mil novecientos veinticuatro euros. Solo con los años que te faltan.",
+  "ganchos": [
+   "Son mil novecientos veinticuatro euros. Solo con los años que te faltan. (5,5,4)",
+   "¿Cuántos años te faltan para jubilarte? (4,4,5)",
+   "Cada cumpleaños pagas un euro menos. (5,4,4)"
+  ],
+  "palabra_reto": "AÑOS",
+  "fuentes": [
+   "Cálculo propio: (67 − 30) × 52 lunes = 1.924 €; con 40, 1.404 €; con 50, 884 €. Fuente de la edad: Seguridad Social (Ley 27/2011)."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil novecientos veinticuatro euros. Solo con los años que te faltan.",
+   "texto": "Son 1.924 euros. Solo con los años que te faltan.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "anys",
+     "por": "de los 30 a los 67",
+     "evento": 2.6,
+     "datos": {
+      "edad": 30
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 54",
+    "cifra": "1.924 €",
+    "sub": "solo con los años que te faltan",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de la jubilación. Al final, tu cuenta hecha gratis.",
+   "texto": "Es el reto de la jubilación. Al final, tu cuenta hecha gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "anys",
+     "por": "la línea de tu vida laboral",
+     "evento": "jubilación",
+     "datos": {
+      "edad": 42
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "AÑOS",
+    "titulo": "TU CUENTA GRATIS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada lunes, tantos euros como años te faltan para los sesentaisiete.",
+   "texto": "La regla: cada lunes, tantos euros como años te faltan para los 67.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los lunes de enero",
+     "evento": "lunes,",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       4,
+       11,
+       18,
+       25
+      ]
+     }
+    },
+    {
+     "accion": "anys",
+     "por": "los que te faltan",
+     "en": "tantos",
+     "evento": "67",
+     "datos": {
+      "edad": 30,
+      "euros": "37 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CON 30 AÑOS",
+    "a": [
+     "Te faltan",
+     "37 años"
+    ],
+    "b": [
+     "Cada lunes",
+     "37 €"
+    ],
+    "en": "tantos",
+    "b_en": "67"
+   }
+  },
+  {
+   "voz": "¿Tienes cuarenta? Veintisiete euros. ¿Cincuenta? Solo diecisiete.",
+   "texto": "¿Tienes 40? 27 euros. ¿50? Solo 17.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "columnas",
+     "por": "cuanto mayor, menos",
+     "evento": "17.",
+     "datos": {
+      "col": [
+       [
+        "30",
+        37
+       ],
+       [
+        "40",
+        27
+       ],
+       [
+        "50",
+        17
+       ]
+      ],
+      "esc": 3,
+      "sufix": " €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CADA LUNES",
+    "a": [
+     "Con 40",
+     "27 €"
+    ],
+    "b": [
+     "Con 50",
+     "17 €"
+    ],
+    "en": "27",
+    "b_en": "17."
+   }
+  },
+  {
+   "voz": "Lo mejor: cada cumpleaños, pagas un euro menos.",
+   "texto": "Lo mejor: cada cumpleaños, pagas 1 euro menos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tarta",
+     "por": "cumples años y baja la cifra",
+     "evento": "cumpleaños,",
+     "datos": {
+      "num": 31,
+      "euros": "−1 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CUMPLES 31",
+    "a": [
+     "Antes",
+     "37 €"
+    ],
+    "b": [
+     "Ahora",
+     "36 €"
+    ],
+    "en": "mejor",
+    "b_en": "menos"
+   }
+  },
+  {
+   "voz": "¿Mucho? A la mitad son novecientos sesentaidós.",
+   "texto": "¿Mucho? A la mitad son 962.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "también es un buen bote",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CON 30, A LA MITAD",
+    "cifra": "962 €",
+    "sub": "18,50 € cada lunes",
+    "en": "mitad",
+    "sub_en": "962"
+   }
+  },
+  {
+   "voz": "Comenta años y te llega gratis. ¿Cuántos te faltan a ti?",
+   "texto": "Comenta «AÑOS» y te llega gratis. ¿Cuántos te faltan a ti?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "anys",
+     "por": "¿y a ti?",
+     "evento": "faltan",
+     "datos": {
+      "edad": 35
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "AÑOS",
+    "palabra_en": "Comenta",
+    "titulo": "TU CUENTA GRATIS"
+   }
+  }
+ ]
+}

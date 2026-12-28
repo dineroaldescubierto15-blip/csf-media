@@ -1,0 +1,374 @@
+{
+ "slug": "csf-199_reel-reto-solidario-250",
+ "voice": "csf",
+ "music_seed": 399,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 50",
+  "tema": "oro",
+  "titulo": "25 cosas buenas",
+  "cifra": "250 €",
+  "icono": "heart-handshake",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "cafeteria",
+  "analisis": {
+   "idea": "Cada vez que te pasa algo bueno, 10 € para una causa. Con 25 son 250 € y, si pagas IRPF, en la renta se descuentan 200.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (cafeteria y los de cada plano).",
+   "nuevo": "Tablero de 25 casillas y la caja del banco de alimentos"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-131_reel-hacienda-donar-250-cuesta-50",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Tablero de 25 casillas y la caja del banco de alimentos",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Cada vez que te pasa algo bueno, 10 € para una causa. Con 25 son 250 € y, si pagas IRPF, en la renta se descuentan 200.",
+  "guion_analisis": "Ahorrar y hacerlo bien van juntos; se dicen las tres condiciones y que primero lo adelantas tú.",
+  "gancho": "Son doscientos cincuenta euros. Solo con veinticinco cosas buenas.",
+  "ganchos": [
+   "Son doscientos cincuenta euros. Solo con veinticinco cosas buenas. (5,5,4)",
+   "Cada cosa buena, diez euros. (4,4,5)",
+   "Dona doscientos cincuenta y recupera doscientos. (5,4,4)"
+  ],
+  "palabra_reto": "BUENA",
+  "fuentes": [
+   "Cálculo propio: 25 × 10 € = 250 €; 80 % = 200 €. Fuente: Ley 49/2002, art. 19; AEAT, Manual práctico de Renta."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son doscientos cincuenta euros. Solo con veinticinco cosas buenas.",
+   "texto": "Son 250 euros. Solo con 25 cosas buenas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "veinticinco casillas de diez euros se tachan",
+     "evento": 2.4,
+     "datos": {
+      "titol": "25 COSAS BUENAS",
+      "n": 25,
+      "cols": 5,
+      "vals": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 50",
+    "cifra": "250 €",
+    "sub": "solo con 25 cosas buenas",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de las cosas buenas. Al final, el tablero gratis.",
+   "texto": "Es el reto de las cosas buenas. Al final, el tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "25 casillas de 10 euros",
+     "evento": "buenas",
+     "datos": {
+      "titol": "25 COSAS BUENAS",
+      "n": 25,
+      "cols": 5,
+      "vals": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "tacha": [
+       3,
+       9,
+       17
+      ]
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "hay regalo al final",
+     "en": "Al",
+     "entorno": "cafeteria",
+     "letrero": "CAFÉ"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "BUENA",
+    "titulo": "TABLERO GRATIS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: cada vez que te pasa algo bueno, guardas diez euros. Para donarlos.",
+   "texto": "La regla: cada vez que te pasa algo bueno, guardas 10 euros. Para donarlos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "algo bueno",
+     "evento": "bueno",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "hucha",
+     "por": "diez euros para otros",
+     "en": "guardas",
+     "evento": "10",
+     "datos": {
+      "n": 4,
+      "euros": "10 €",
+      "txt": "♥"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Algo bueno",
+     "1 vez"
+    ],
+    "b": [
+     "Guardas",
+     "10 €"
+    ],
+    "en": "bueno",
+    "b_en": "10"
+   }
+  },
+  {
+   "voz": "Con dos al mes, a final de año donas los doscientos cincuenta.",
+   "texto": "Con 2 al mes, a final de año donas los 250.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero lleno",
+     "evento": "250",
+     "datos": {
+      "titol": "25 COSAS BUENAS",
+      "n": 25,
+      "cols": 5,
+      "vals": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "todas": 1,
+      "euros": "250 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "25 VECES",
+    "cifra": "250 €",
+    "sub": "para la causa que elijas",
+    "en": "mes",
+    "sub_en": "250"
+   }
+  },
+  {
+   "voz": "Y ahora lo bueno: Hacienda te descuenta doscientos. A ti te cuesta cincuenta.",
+   "texto": "Y ahora lo bueno: Hacienda te descuenta 200. A ti te cuesta 50.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "donativo",
+     "por": "cuatro de los cinco billetes vuelven",
+     "evento": "descuenta",
+     "datos": {
+      "txt": "HACIENDA TE DESCUENTA 200 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN LA RENTA",
+    "a": [
+     "Te descuentan",
+     "200 €"
+    ],
+    "b": [
+     "Te cuesta",
+     "50 €"
+    ],
+    "en": "descuenta",
+    "b_en": "50"
+   }
+  },
+  {
+   "voz": "Con tres condiciones: que pagues i-erre-pe-efe, una entidad acogida a la ley y su certificado.",
+   "texto": "Con 3 condiciones: que pagues IRPF, una entidad acogida a la ley y su certificado.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "las tres condiciones",
+     "evento": "IRPF,",
+     "entorno": "biblioteca"
+    },
+    {
+     "accion": "carta",
+     "por": "el papel que lo demuestra",
+     "en": "una",
+     "evento": "certificado",
+     "datos": {
+      "titulo": "CERTIFICADO",
+      "sello": "VÁLIDO",
+      "lineas": [
+       "Tu nombre y NIF",
+       "Lo que has donado",
+       "Ley 49/2002"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PIDE SIEMPRE",
+    "cifra": "el certificado",
+    "sub": "sin él, no hay descuento",
+    "en": "ley",
+    "sub_en": "certificado"
+   }
+  },
+  {
+   "voz": "Comenta buena y te llega gratis. ¿Qué es lo último bueno que te ha pasado?",
+   "texto": "Comenta «BUENA» y te llega gratis. ¿Qué es lo último bueno que te ha pasado?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero vacío: ahora te toca a ti",
+     "evento": "último",
+     "datos": {
+      "titol": "25 COSAS BUENAS",
+      "n": 25,
+      "cols": 5,
+      "vals": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "BUENA",
+    "palabra_en": "Comenta",
+    "titulo": "TABLERO GRATIS"
+   }
+  }
+ ]
+}

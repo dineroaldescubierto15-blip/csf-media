@@ -1,0 +1,299 @@
+{
+ "slug": "csf-200_reel-reto-redondear-cuota-305",
+ "voice": "csf",
+ "music_seed": 400,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 51",
+  "tema": "oro",
+  "titulo": "Redondea tu cuota",
+  "cifra": "305 €",
+  "icono": "scissors",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "banco",
+  "analisis": {
+   "idea": "Redondear la cuota de 313 a 400 €: 28 meses en vez de 36 y 305 € menos de intereses (10.000 € al 8 %, 3 años, sin comisión).",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (banco y los de cada plano).",
+   "nuevo": "Tablero de 36 cuotas donde desaparecen las 8 últimas"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-93_reel-nunca-cuota-mas-baja-prestamo-3571",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Tablero de 36 cuotas donde desaparecen las 8 últimas",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Redondear la cuota de 313 a 400 €: 28 meses en vez de 36 y 305 € menos de intereses (10.000 € al 8 %, 3 años, sin comisión).",
+  "guion_analisis": "Pagar un poco más quita intereses de verdad; se avisa de la comisión y del plazo.",
+  "gancho": "Son trescientos cinco euros menos. Solo redondeando la cuota.",
+  "ganchos": [
+   "Son trescientos cinco euros menos. Solo redondeando la cuota. (5,5,4)",
+   "Tacha ocho cuotas de tu préstamo. (5,4,4)",
+   "De trescientos trece a cuatrocientos. (4,4,3)"
+  ],
+  "palabra_reto": "CUOTA",
+  "fuentes": [
+   "Cálculo propio: 10.000 € al 8 % TIN, 36 meses: 313,36 €/mes y 1.281 € de intereses; pagando 400 €, 28 meses y 976 €."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son trescientos cinco euros menos. Solo redondeando la cuota.",
+   "texto": "Son 305 euros menos. Solo redondeando la cuota.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las ocho últimas cuotas se tachan",
+     "evento": 2.4,
+     "datos": {
+      "titol": "36 CUOTAS",
+      "n": 36,
+      "cols": 6,
+      "tacha": [
+       36,
+       35,
+       34,
+       33,
+       32,
+       31,
+       30,
+       29
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 51",
+    "cifra": "305 €",
+    "sub": "menos de intereses",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de tachar cuotas. Al final, tu calculadora gratis.",
+   "texto": "Es el reto de tachar cuotas. Al final, tu calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "una cuota menos",
+     "evento": "tachar",
+     "datos": {
+      "titol": "36 CUOTAS",
+      "n": 36,
+      "cols": 6,
+      "tacha": [
+       36
+      ]
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "hay regalo al final",
+     "en": "Al",
+     "entorno": "banco",
+     "letrero": "BANCO"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "CUOTA",
+    "titulo": "CALCULADORA GRATIS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "De ejemplo, un préstamo a tres años de diez mil. La cuota es de trescientos trece.",
+   "texto": "De ejemplo, un préstamo a 3 años de 10.000. La cuota es de 313.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "el contrato del préstamo",
+     "evento": "313.",
+     "entorno": "restaurante",
+     "objeto": {
+      "tipo": "papel",
+      "titulo": "PRÉSTAMO",
+      "cifra": "313 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "36 CUOTAS",
+    "cifra": "313 €",
+    "sub": "al 8 % y sin comisiones",
+    "en": "cuota",
+    "sub_en": "313."
+   }
+  },
+  {
+   "voz": "La regla: redondeas hacia arriba. En vez de eso, cuatrocientos.",
+   "texto": "La regla: redondeas hacia arriba. En vez de eso, 400.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "sube la cifra",
+     "evento": "arriba",
+     "entorno": "salon"
+    },
+    {
+     "accion": "columnas",
+     "por": "la cuota de antes y la redondeada",
+     "en": "En",
+     "evento": "400",
+     "datos": {
+      "col": [
+       [
+        "HOY",
+        313
+       ],
+       [
+        "NUEVA",
+        400
+       ]
+      ],
+      "esc": 30,
+      "sufix": " €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "AL MES",
+    "a": [
+     "Cuota",
+     "313 €"
+    ],
+    "b": [
+     "Redondeada",
+     "400 €"
+    ],
+    "en": "redondeas",
+    "b_en": "400"
+   }
+  },
+  {
+   "voz": "Resultado: acabas en veintiocho meses. Te quitas ocho cuotas de encima.",
+   "texto": "Resultado: acabas en 28 meses. Te quitas 8 cuotas de encima.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "ocho cuotas que no pagas",
+     "evento": "8",
+     "datos": {
+      "titol": "36 CUOTAS",
+      "n": 36,
+      "cols": 6,
+      "tacha": [
+       36,
+       35,
+       34,
+       33,
+       32,
+       31,
+       30,
+       29
+      ],
+      "euros": "−8 cuotas"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TERMINAS EN",
+    "a": [
+     "Antes",
+     "36 meses"
+    ],
+    "b": [
+     "Ahora",
+     "28 meses"
+    ],
+    "en": "Resultado",
+    "b_en": "28"
+   }
+  },
+  {
+   "voz": "Antes, dos preguntas al banco: si cobra comisión, y que acorte el plazo.",
+   "texto": "Antes, 2 preguntas al banco: si cobra comisión, y que acorte el plazo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "ojo antes de hacerlo",
+     "entorno": "banco",
+     "letrero": "BANCO"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "PREGUNTA",
+    "a": [
+     "Comisión",
+     "¿cuánta?"
+    ],
+    "b": [
+     "Que baje",
+     "el plazo"
+    ],
+    "en": "comisión",
+    "b_en": "acorte"
+   }
+  },
+  {
+   "voz": "Comenta cuota y te llega gratis. ¿Cuántas cuotas te quedan a ti?",
+   "texto": "Comenta «CUOTA» y te llega gratis. ¿Cuántas cuotas te quedan a ti?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "¿cuántas te quedan?",
+     "evento": "quedan",
+     "datos": {
+      "titol": "TUS CUOTAS",
+      "n": 36,
+      "cols": 6,
+      "ya": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "CUOTA",
+    "palabra_en": "Comenta",
+    "titulo": "CALCULADORA GRATIS"
+   }
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "slug": "csf-196_reel-reto-doblar-diez-1023",
+ "voice": "csf",
+ "music_seed": 396,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 47",
+  "tema": "oro",
+  "titulo": "Dobla 10 veces",
+  "cifra": "1.023 €",
+  "icono": "trending-up",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "restaurante",
+  "analisis": {
+   "idea": "Empiezas con 1 € y cada casilla vale el doble que la anterior. Diez casillas, 1.023 €. Las eliges en el orden que quieras.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (restaurante y los de cada plano).",
+   "nuevo": "Tablero de 10 casillas con valores que se doblan"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-174_reel-ab-centimo-duplica-5-millones",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Tablero de 10 casillas con valores que se doblan",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Empiezas con 1 € y cada casilla vale el doble que la anterior. Diez casillas, 1.023 €. Las eliges en el orden que quieras.",
+  "guion_analisis": "El número de la casilla son los euros; se dice que las dos últimas son duras y cuándo hacerlas.",
+  "gancho": "Son mil veintitrés euros. Solo con diez casillas.",
+  "ganchos": [
+   "Son mil veintitrés euros. Solo con diez casillas. (5,5,4)",
+   "Empieza con un euro y dobla. (4,5,4)",
+   "La última vale más que todas juntas. (5,4,3)"
+  ],
+  "palabra_reto": "DOBLE",
+  "fuentes": [
+   "Cálculo propio: 1 + 2 + 4 + … + 512 = 1.023 €; las ocho primeras, 255 €; las nueve primeras, 511 €."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil veintitrés euros. Solo con diez casillas.",
+   "texto": "Son 1.023 euros. Solo con 10 casillas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "diez casillas que se doblan",
+     "evento": 2.2,
+     "datos": {
+      "titol": "10 CASILLAS",
+      "n": 10,
+      "cols": 4,
+      "vals": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       32,
+       64,
+       128,
+       256,
+       512
+      ],
+      "tacha": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 47",
+    "cifra": "1.023 €",
+    "sub": "solo con 10 casillas",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto del doble. Al final, el tablero gratis.",
+   "texto": "Es el reto del doble. Al final, el tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero vacío",
+     "evento": "doble",
+     "datos": {
+      "titol": "10 CASILLAS",
+      "n": 10,
+      "cols": 4,
+      "vals": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       32,
+       64,
+       128,
+       256,
+       512
+      ],
+      "tacha": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "hay regalo al final",
+     "en": "Al",
+     "entorno": "restaurante"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "DOBLE",
+    "titulo": "TABLERO GRATIS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: la primera vale un euro. Y cada una, el doble que la anterior.",
+   "texto": "La regla: la primera vale 1 euro. Y cada una, el doble que la anterior.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "uno, dos…",
+     "evento": "1",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "tablero",
+     "por": "1, 2, 4, 8, 16",
+     "en": "Y",
+     "evento": "anterior",
+     "datos": {
+      "titol": "10 CASILLAS",
+      "n": 10,
+      "cols": 4,
+      "vals": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       32,
+       64,
+       128,
+       256,
+       512
+      ],
+      "tacha": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "euros": "16 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Primera",
+     "1 €"
+    ],
+    "b": [
+     "Quinta",
+     "16 €"
+    ],
+    "en": "1",
+    "b_en": "anterior"
+   }
+  },
+  {
+   "voz": "Las ocho primeras parecen un juego: suman doscientos cincuentaicinco.",
+   "texto": "Las 8 primeras parecen un juego: suman 255.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las ocho pequeñas",
+     "evento": "255",
+     "datos": {
+      "titol": "10 CASILLAS",
+      "n": 10,
+      "cols": 4,
+      "vals": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       32,
+       64,
+       128,
+       256,
+       512
+      ],
+      "ya": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "tacha": [
+       6,
+       7,
+       8
+      ],
+      "euros": "255 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LAS 8 PRIMERAS",
+    "cifra": "255 €",
+    "sub": "un cuarto del total",
+    "en": "juego",
+    "sub_en": "255"
+   }
+  },
+  {
+   "voz": "La décima, quinientos doce. Esa, para la paga extra.",
+   "texto": "La décima, 512. Esa, para la paga extra.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "la grande",
+     "evento": "512",
+     "datos": {
+      "titol": "10 CASILLAS",
+      "n": 10,
+      "cols": 4,
+      "vals": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       32,
+       64,
+       128,
+       256,
+       512
+      ],
+      "gran": 10,
+      "yaFins": 9
+     }
+    },
+    {
+     "accion": "celebrar",
+     "por": "llega la paga extra",
+     "en": "Esa",
+     "evento": "extra",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LAS DOS GRANDES",
+    "a": [
+     "Verano",
+     "256 €"
+    ],
+    "b": [
+     "Navidad",
+     "512 €"
+    ],
+    "en": "décima",
+    "b_en": "extra"
+   }
+  },
+  {
+   "voz": "No tienes que ir en orden. ¿Un mes flojo? Tacha una pequeña.",
+   "texto": "No tienes que ir en orden. ¿Un mes flojo? Tacha una pequeña.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "no pasa nada",
+     "evento": "orden",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UN MES FLOJO",
+    "cifra": "4 €",
+    "sub": "y sigues en el reto",
+    "en": "flojo",
+    "sub_en": "pequeña"
+   }
+  },
+  {
+   "voz": "Comenta doble y te llega gratis. ¿Cuál tacharías primero?",
+   "texto": "Comenta «DOBLE» y te llega gratis. ¿Cuál tacharías primero?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "te toca elegir",
+     "evento": "primero",
+     "datos": {
+      "titol": "10 CASILLAS",
+      "n": 10,
+      "cols": 4,
+      "vals": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       32,
+       64,
+       128,
+       256,
+       512
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "DOBLE",
+    "palabra_en": "Comenta",
+    "titulo": "TABLERO GRATIS"
+   }
+  }
+ ]
+}

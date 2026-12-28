@@ -1,0 +1,382 @@
+{
+ "slug": "csf-202_reel-reto-12-sobres-futuro-780",
+ "voice": "csf",
+ "music_seed": 402,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 53",
+  "tema": "oro",
+  "titulo": "12 sobres",
+  "cifra": "780 €",
+  "icono": "mail",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "habitacion",
+  "analisis": {
+   "idea": "Doce sobres, uno por mes, para abrirlos en diciembre: enero 10 €, febrero 20 €… diciembre 120 €. 780 €.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (habitacion y los de cada plano).",
+   "nuevo": "Tablero de 12 sobres y la carta a tu yo de diciembre"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-166_reel-error-robo-yo-futuro-6000",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Tablero de 12 sobres y la carta a tu yo de diciembre",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Doce sobres, uno por mes, para abrirlos en diciembre: enero 10 €, febrero 20 €… diciembre 120 €. 780 €.",
+  "guion_analisis": "El sobre dice cuánto; se avisa de que el otoño pesa más y se ofrece al revés.",
+  "gancho": "Son setecientos ochenta euros. Solo con doce sobres.",
+  "ganchos": [
+   "Son setecientos ochenta euros. Solo con doce sobres. (5,5,4)",
+   "Una carta para tu yo de diciembre. (4,5,5)",
+   "Doce sobres que no se abren hasta Navidad. (4,5,4)"
+  ],
+  "palabra_reto": "FUTURO",
+  "fuentes": [
+   "Cálculo propio: 10 + 20 + … + 120 = 780 €; de enero a junio, 210 €."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son setecientos ochenta euros. Solo con doce sobres.",
+   "texto": "Son 780 euros. Solo con 12 sobres.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "los doce sobres se llenan",
+     "evento": 2.2,
+     "datos": {
+      "titol": "12 SOBRES",
+      "n": 12,
+      "cols": 4,
+      "sobre": 1,
+      "vals": [
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80,
+       90,
+       100,
+       110,
+       120
+      ],
+      "tacha": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 53",
+    "cifra": "780 €",
+    "sub": "solo con 12 sobres",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Son para ti, pero en diciembre. Al final, la plantilla gratis.",
+   "texto": "Son para ti, pero en diciembre. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "doce sobres cerrados",
+     "evento": "diciembre.",
+     "datos": {
+      "titol": "12 SOBRES",
+      "n": 12,
+      "cols": 4,
+      "sobre": 1,
+      "vals": [
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80,
+       90,
+       100,
+       110,
+       120
+      ],
+      "tacha": [
+       1
+      ]
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "un secreto con tu yo de diciembre",
+     "en": "Al",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "FUTURO",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: un sobre al mes. En enero, diez euros. En febrero, veinte. Y así, diez más.",
+   "texto": "La regla: 1 sobre al mes. En enero, 10 euros. En febrero, 20. Y así, 10 más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "enero, diez euros",
+     "evento": "10",
+     "datos": {
+      "titol": "12 SOBRES",
+      "n": 12,
+      "cols": 4,
+      "sobre": 1,
+      "vals": [
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80,
+       90,
+       100,
+       110,
+       120
+      ],
+      "gran": 1
+     }
+    },
+    {
+     "accion": "tablero",
+     "por": "febrero, veinte",
+     "en": "febrero,",
+     "evento": "20.",
+     "datos": {
+      "titol": "12 SOBRES",
+      "n": 12,
+      "cols": 4,
+      "sobre": 1,
+      "vals": [
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80,
+       90,
+       100,
+       110,
+       120
+      ],
+      "ya": [
+       1
+      ],
+      "tacha": [
+       2
+      ],
+      "euros": "20 €"
+     }
+    },
+    {
+     "accion": "contar_dedos",
+     "por": "diez más cada vez",
+     "en": "así,",
+     "entorno": "piso_vacio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Enero",
+     "10 €"
+    ],
+    "b": [
+     "Febrero",
+     "20 €"
+    ],
+    "en": "10",
+    "b_en": "20."
+   }
+  },
+  {
+   "voz": "En cada sobre, escribe para qué es. Y no se abre hasta Navidad.",
+   "texto": "En cada sobre, escribe para qué es. Y no se abre hasta Navidad.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "una nota para tu yo de diciembre",
+     "evento": "escribe",
+     "datos": {
+      "titulo": "PARA MÍ",
+      "sello": "EN DIC.",
+      "lineas": [
+       "Regalos",
+       "El viaje",
+       "Sin deudas en enero"
+      ]
+     }
+    },
+    {
+     "accion": "negar",
+     "por": "no se abre antes",
+     "en": "no",
+     "entorno": "lavanderia"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SE ABREN EN",
+    "cifra": "diciembre",
+    "sub": "todos a la vez",
+    "en": "escribe",
+    "sub_en": "Navidad"
+   }
+  },
+  {
+   "voz": "En junio ya hay doscientos diez. Lo fuerte llega con el otoño.",
+   "texto": "En junio ya hay 210. Lo fuerte llega con el otoño.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "los seis primeros",
+     "evento": "210",
+     "datos": {
+      "titol": "12 SOBRES",
+      "n": 12,
+      "cols": 4,
+      "sobre": 1,
+      "vals": [
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80,
+       90,
+       100,
+       110,
+       120
+      ],
+      "ya": [
+       1,
+       2,
+       3
+      ],
+      "tacha": [
+       4,
+       5,
+       6
+      ],
+      "euros": "210 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "MITAD Y MITAD",
+    "a": [
+     "Enero a junio",
+     "210 €"
+    ],
+    "b": [
+     "Julio a dic.",
+     "570 €"
+    ],
+    "en": "junio",
+    "b_en": "fuerte"
+   }
+  },
+  {
+   "voz": "¿Prefieres lo difícil ahora? Hazlo al revés.",
+   "texto": "¿Prefieres lo difícil ahora? Hazlo al revés.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "mejor empezar por el grande",
+     "evento": "revés",
+     "entorno": "biblioteca"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "AL REVÉS",
+    "a": [
+     "Enero",
+     "120 €"
+    ],
+    "b": [
+     "Diciembre",
+     "10 €"
+    ],
+    "en": "ahora",
+    "b_en": "revés"
+   }
+  },
+  {
+   "voz": "Comenta futuro y te llega gratis. ¿Qué le escribirías a tu yo de diciembre?",
+   "texto": "Comenta «FUTURO» y te llega gratis. ¿Qué le escribirías a tu yo de diciembre?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "te toca escribir",
+     "evento": "escribirías",
+     "datos": {
+      "titulo": "PARA MÍ",
+      "sello": "EN DIC.",
+      "lineas": [
+       "Querido yo:",
+       "…"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "FUTURO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "slug": "csf-193_reel-reto-sube-y-baja-2962",
+ "voice": "csf",
+ "music_seed": 393,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 44",
+  "tema": "oro",
+  "titulo": "Sube y baja",
+  "cifra": "2.962 €",
+  "icono": "mountain",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "restaurante",
+  "analisis": {
+   "idea": "Cada mes, un euro más al día hasta la mitad y un euro menos después. Nunca más de 16 €. 2.962 € en 2027.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (restaurante y los de cada plano).",
+   "nuevo": "Plano nuevo «muntanya»: un mes en monedas que sube y baja"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-164_reel-paradoja-cae-50-sube-50",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Plano nuevo «muntanya»: un mes en monedas que sube y baja",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Cada mes, un euro más al día hasta la mitad y un euro menos después. Nunca más de 16 €. 2.962 € en 2027.",
+  "guion_analisis": "Cifra que se ve (el día y su altura), máximo 16 € y final de mes barato; plantilla con cada día calculado.",
+  "gancho": "Son dos mil novecientos sesentaidós euros. Solo subiendo y bajando.",
+  "ganchos": [
+   "Son dos mil novecientos sesentaidós euros. Solo subiendo y bajando. (5,5,4)",
+   "El reto que baja justo cuando no te queda sueldo. (4,4,5)",
+   "Nunca más de dieciséis euros. (4,4,4)"
+  ],
+  "palabra_reto": "SUBE",
+  "fuentes": [
+   "Cálculo propio: 7 meses de 31 días × 256 € + 4 de 30 × 240 € + febrero 210 € = 2.962 €."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son dos mil novecientos sesentaidós euros. Solo subiendo y bajando.",
+   "texto": "Son 2.962 euros. Solo subiendo y bajando.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "muntanya",
+     "por": "un mes entero: sube y baja",
+     "evento": 2.4,
+     "datos": {
+      "n": 31
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 44",
+    "cifra": "2.962 €",
+    "sub": "solo subiendo y bajando",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de la montaña. Al final, la plantilla gratis.",
+   "texto": "Es el reto de la montaña. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "enero con lo que toca cada día",
+     "evento": "montaña",
+     "datos": {
+      "mes": 1,
+      "vals": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       15,
+       14,
+       13,
+       12,
+       11,
+       10,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4,
+       3,
+       2,
+       1
+      ],
+      "marca": [
+       16
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "restaurante"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SUBE",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: hasta mitad de mes, cada día un euro más. Después, un euro menos.",
+   "texto": "La regla: hasta mitad de mes, cada día 1 euro más. Después, 1 euro menos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "muntanya",
+     "por": "la subida, día a día",
+     "evento": "más",
+     "datos": {
+      "n": 31,
+      "fins": 16
+     }
+    },
+    {
+     "accion": "muntanya",
+     "por": "la bajada",
+     "en": "Después",
+     "evento": "menos",
+     "datos": {
+      "n": 31
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Del 1 al 16",
+     "+1 €"
+    ],
+    "b": [
+     "Después",
+     "−1 €"
+    ],
+    "en": "más",
+    "b_en": "menos"
+   }
+  },
+  {
+   "voz": "El día más caro son dieciséis euros. Y el último del mes, uno.",
+   "texto": "El día más caro son 16 euros. Y el último del mes, 1.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el día 16, el más caro; el 31, el más barato",
+     "evento": "16",
+     "datos": {
+      "mes": 1,
+      "vals": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       15,
+       14,
+       13,
+       12,
+       11,
+       10,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4,
+       3,
+       2,
+       1
+      ],
+      "tacha": [
+       16
+      ],
+      "euros": "16 €"
+     }
+    },
+    {
+     "accion": "soltar_moneda",
+     "por": "el último día, una sola moneda",
+     "en": "Y",
+     "evento": "1",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN ENERO",
+    "a": [
+     "Día 16",
+     "16 €"
+    ],
+    "b": [
+     "Día 31",
+     "1 €"
+    ],
+    "en": "16",
+    "b_en": "1"
+   }
+  },
+  {
+   "voz": "¿Por qué así? Porque a final de mes es cuando menos queda.",
+   "texto": "¿Por qué así? Porque a final de mes es cuando menos queda.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "cae en la cuenta: a fin de mes no queda",
+     "evento": "final",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LOS ÚLTIMOS 5 DÍAS",
+    "cifra": "15 €",
+    "sub": "en total, los cinco",
+    "en": "final",
+    "sub_en": "menos"
+   }
+  },
+  {
+   "voz": "¿Mucho? A la mitad son mil cuatrocientos ochentaiuno.",
+   "texto": "¿Mucho? A la mitad son 1.481.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "la mitad de cada día",
+     "entorno": "aeropuerto"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "1.481 €",
+    "sub": "nunca más de 8 € al día",
+    "en": "mitad",
+    "sub_en": "1.481"
+   }
+  },
+  {
+   "voz": "Comenta sube y te llega gratis. ¿Qué cuesta más, subir o bajar?",
+   "texto": "Comenta «SUBE» y te llega gratis. ¿Qué cuesta más, subir o bajar?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "muntanya",
+     "por": "la montaña entera otra vez",
+     "evento": "subir",
+     "datos": {
+      "n": 31
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "SUBE",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

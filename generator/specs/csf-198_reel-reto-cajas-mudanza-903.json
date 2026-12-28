@@ -1,0 +1,287 @@
+{
+ "slug": "csf-198_reel-reto-cajas-mudanza-903",
+ "voice": "csf",
+ "music_seed": 398,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 49",
+  "tema": "oro",
+  "titulo": "42 cajas",
+  "cifra": "903 €",
+  "icono": "package",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "piso_vacio",
+  "analisis": {
+   "idea": "La fianza de tu próximo piso en 42 cajas numeradas: 903 €. Un piso de 60 m² sale de media por 912 € al mes.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (piso_vacio y los de cada plano).",
+   "nuevo": "Plano nuevo «cajas»: 42 cajas de mudanza numeradas"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-133_reel-fianza-un-mes-intereses",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Plano nuevo «cajas»: 42 cajas de mudanza numeradas",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "La fianza de tu próximo piso en 42 cajas numeradas: 903 €. Un piso de 60 m² sale de media por 912 € al mes.",
+  "guion_analisis": "El número de la caja son los euros y el total es una meta real: la fianza.",
+  "gancho": "Son novecientos tres euros. Solo con cuarentaidós cajas.",
+  "ganchos": [
+   "Son novecientos tres euros. Solo con cuarentaidós cajas. (5,5,4)",
+   "Tu próxima fianza, en cajas. (4,4,5)",
+   "Llena la caja siete y ya llevas siete. (4,3,4)"
+  ],
+  "palabra_reto": "CAJA",
+  "fuentes": [
+   "Cálculo propio: 1 + 2 + … + 42 = 903 €. Fuentes: idealista (noviembre de 2026); Ley de Arrendamientos Urbanos, art. 36."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son novecientos tres euros. Solo con cuarentaidós cajas.",
+   "texto": "Son 903 euros. Solo con 42 cajas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cajas",
+     "por": "las 42 cajas se llenan",
+     "evento": 2.4,
+     "datos": {
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 49",
+    "cifra": "903 €",
+    "sub": "solo con 42 cajas",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de la mudanza. Al final, las cajas gratis.",
+   "texto": "Es el reto de la mudanza. Al final, las cajas gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cajas",
+     "por": "tres cajas cerradas",
+     "evento": "mudanza",
+     "datos": {
+      "tacha": [
+       3,
+       17,
+       31
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "lavanderia"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "CAJA",
+    "titulo": "TUS CAJAS GRATIS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: eliges una caja, guardas su número y la cierras.",
+   "texto": "La regla: eliges una caja, guardas su número y la cierras.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cajas",
+     "por": "la caja siete",
+     "evento": "número",
+     "datos": {
+      "gran": 7,
+      "euros": "7 €"
+     }
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "el dinero, al bote de la fianza",
+     "en": "cierras",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Caja",
+     "7"
+    ],
+    "b": [
+     "Guardas",
+     "7 €"
+    ],
+    "en": "eliges",
+    "b_en": "número"
+   }
+  },
+  {
+   "voz": "¿Y por qué novecientos? Porque es casi la fianza de un piso medio.",
+   "texto": "¿Y por qué 900? Porque es casi la fianza de un piso medio.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "las llaves del piso nuevo",
+     "evento": "fianza",
+     "entorno": "piso_vacio",
+     "letrero": "SE ALQUILA",
+     "objeto": "llaves"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PISO DE 60 M²",
+    "cifra": "912 €",
+    "sub": "al mes, de media (idealista)",
+    "en": "900",
+    "sub_en": "medio"
+   }
+  },
+  {
+   "voz": "Con una por semana, en diez meses tienes las llaves más cerca.",
+   "texto": "Con 1 por semana, en 10 meses tienes las llaves más cerca.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cajas",
+     "por": "casi todas cerradas",
+     "evento": "llaves",
+     "datos": {
+      "ya": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34
+      ],
+      "tacha": [
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42
+      ],
+      "euros": "903 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "42 SEMANAS",
+    "cifra": "903 €",
+    "sub": "unos diez meses",
+    "en": "semana",
+    "sub_en": "cerca"
+   }
+  },
+  {
+   "voz": "¿Os vais dos? Entonces, cada uno, cuatrocientos cincuentaidós.",
+   "texto": "¿Os vais 2? Entonces, cada uno, 452.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "la mitad cada uno",
+     "evento": "452",
+     "entorno": "aeropuerto",
+     "a": [
+      "Tú",
+      "452 €"
+     ],
+     "b": [
+      "Tu pareja",
+      "452 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A MEDIAS",
+    "a": [
+     "Tú",
+     "452 €"
+    ],
+    "b": [
+     "Tu pareja",
+     "452 €"
+    ],
+    "en": "2",
+    "b_en": "452"
+   }
+  },
+  {
+   "voz": "Comenta caja y te llega gratis. ¿Qué caja cierras primero?",
+   "texto": "Comenta «CAJA» y te llega gratis. ¿Qué caja cierras primero?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cajas",
+     "por": "las cajas abiertas: te toca",
+     "evento": "primero"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "CAJA",
+    "palabra_en": "Comenta",
+    "titulo": "TUS CAJAS GRATIS"
+   }
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "slug": "csf-201_reel-reto-pagate-la-cuota-600",
+ "voice": "csf",
+ "music_seed": 401,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 52",
+  "tema": "oro",
+  "titulo": "Págate la cuota a ti",
+  "cifra": "600 €",
+  "icono": "smartphone",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "tienda_ropa",
+  "analisis": {
+   "idea": "En vez de comprar a plazos, te pagas la cuota a ti antes: 12 de 50 € y compras al contado. A plazos al 20 % TAE serían 61 € más.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (tienda_ropa y los de cada plano).",
+   "nuevo": "Tablero de 12 cuotas y la compra de madrugada"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-136_reel-error-sin-intereses-tae-20",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Tablero de 12 cuotas y la compra de madrugada",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "En vez de comprar a plazos, te pagas la cuota a ti antes: 12 de 50 € y compras al contado. A plazos al 20 % TAE serían 61 € más.",
+  "guion_analisis": "La cuota es la cifra y va a tu bolsillo; se aclara que el 0 % TAE de verdad no cuesta más.",
+  "gancho": "Son seiscientos euros. Solo pagándote la cuota a ti.",
+  "ganchos": [
+   "Son seiscientos euros. Solo pagándote la cuota a ti. (5,5,4)",
+   "Compra a plazos, pero al revés. (5,5,4)",
+   "Doce cuotas y ni un interés. (4,4,4)"
+  ],
+  "palabra_reto": "PLAZOS",
+  "fuentes": [
+   "Cálculo propio: 12 × 50 € = 600 €; 600 € a 12 meses al 20 % TAE: 55,11 €/mes, 661 € en total."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son seiscientos euros. Solo pagándote la cuota a ti.",
+   "texto": "Son 600 euros. Solo pagándote la cuota a ti.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "doce cuotas para ti",
+     "evento": 2.2,
+     "datos": {
+      "titol": "12 CUOTAS PARA TI",
+      "n": 12,
+      "cols": 4,
+      "vals": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ],
+      "tacha": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 52",
+    "cifra": "600 €",
+    "sub": "solo pagándote la cuota a ti",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de los plazos al revés. Al final, la plantilla gratis.",
+   "texto": "Es el reto de los plazos al revés. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "compra",
+     "por": "la compra a plazos de siempre",
+     "evento": "plazos",
+     "datos": {
+      "cosa": "noche"
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "tienda_ropa",
+     "letrero": "OFERTAS"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "PLAZOS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: primero las cuotas, después el móvil. Cincuenta euros al mes, pero para ti.",
+   "texto": "La regla: primero las cuotas, después el móvil. 50 euros al mes, pero para ti.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "el móvil que quieres",
+     "evento": "móvil",
+     "entorno": "habitacion",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "MI PRÓXIMO|MÓVIL",
+      "cifra": "600 €"
+     }
+    },
+    {
+     "accion": "tablero",
+     "por": "la primera cuota",
+     "en": "50",
+     "evento": "mes",
+     "datos": {
+      "titol": "12 CUOTAS PARA TI",
+      "n": 12,
+      "cols": 4,
+      "vals": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ],
+      "tacha": [
+       1
+      ],
+      "euros": "50 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "PRIMERO",
+    "a": [
+     "Tus cuotas",
+     "50 €"
+    ],
+    "b": [
+     "Después",
+     "el móvil"
+    ],
+    "en": "cuotas",
+    "b_en": "móvil"
+   }
+  },
+  {
+   "voz": "A plazos, con un veinte por ciento de tae, pagarías sesentaiún euros más.",
+   "texto": "A plazos, con un 20 % de TAE, pagarías 61 euros más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "columnas",
+     "por": "lo que cuesta de cada manera",
+     "evento": "61",
+     "datos": {
+      "col": [
+       [
+        "YA",
+        600
+       ],
+       [
+        "PLAZOS",
+        661
+       ]
+      ],
+      "esc": 55,
+      "sufix": " €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL MISMO MÓVIL",
+    "a": [
+     "Al contado",
+     "600 €"
+    ],
+    "b": [
+     "A plazos",
+     "661 €"
+    ],
+    "en": "plazos",
+    "b_en": "61"
+   }
+  },
+  {
+   "voz": "Y a los seis meses tienes otra ventaja: puedes cambiar de idea.",
+   "texto": "Y a los 6 meses tienes otra ventaja: puedes cambiar de idea.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "ya no lo quiere, y el dinero es suyo",
+     "evento": "cambiar",
+     "entorno": "gimnasio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LOS 6 MESES",
+    "cifra": "300 €",
+    "sub": "y siguen siendo tuyos",
+    "en": "6",
+    "sub_en": "idea"
+   }
+  },
+  {
+   "voz": "¿Cincuenta es mucho? Con veinticinco, tardas dos años.",
+   "texto": "¿50 es mucho? Con 25, tardas 2 años.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "dos ritmos",
+     "evento": "25,",
+     "datos": {
+      "a": [
+       "50 € al mes",
+       "12 meses"
+      ],
+      "b": [
+       "25 € al mes",
+       "24 meses"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TU RITMO",
+    "a": [
+     "50 €",
+     "1 año"
+    ],
+    "b": [
+     "25 €",
+     "2 años"
+    ],
+    "en": "50",
+    "b_en": "25,"
+   }
+  },
+  {
+   "voz": "Comenta plazos y te llega gratis. ¿Qué te vas a comprar?",
+   "texto": "Comenta «PLAZOS» y te llega gratis. ¿Qué te vas a comprar?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "doce cuotas te esperan",
+     "evento": "comprar",
+     "datos": {
+      "titol": "12 CUOTAS PARA TI",
+      "n": 12,
+      "cols": 4,
+      "vals": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "PLAZOS",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "slug": "csf-195_reel-reto-las-11-11-572",
+ "voice": "csf",
+ "music_seed": 395,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 46",
+  "tema": "oro",
+  "titulo": "Las 11:11",
+  "cifra": "572 €",
+  "icono": "clock",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "supermercado",
+  "analisis": {
+   "idea": "Cada vez que miras el móvil y son las 11:11, guardas 11 €. Una vez por semana, 572 € al año.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (supermercado y los de cada plano).",
+   "nuevo": "Plano nuevo «hora»: el móvil pasa de las 11:10 a las 11:11"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-23_reel-fondos-indexados-parte-1",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Plano nuevo «hora»: el móvil pasa de las 11:10 a las 11:11",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Cada vez que miras el móvil y son las 11:11, guardas 11 €. Una vez por semana, 572 € al año.",
+  "guion_analisis": "La hora es la cifra; no se puede forzar y no castiga a nadie; contador que suma las veces.",
+  "gancho": "Son quinientos setentaidós euros. Solo mirando la hora.",
+  "ganchos": [
+   "Son quinientos setentaidós euros. Solo mirando la hora. (5,5,4)",
+   "Las once y once. Once euros. (5,4,4)",
+   "Un reto que empieza cuando miras el móvil. (4,4,4)"
+  ],
+  "palabra_reto": "HORA",
+  "fuentes": [
+   "Cálculo propio: 11 € × 52 semanas = 572 €; 26 semanas, 286 €. Lo tuyo depende de las veces que la pilles."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son quinientos setentaidós euros. Solo mirando la hora.",
+   "texto": "Son 572 euros. Solo mirando la hora.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hora",
+     "por": "de las 11:10 a las 11:11",
+     "evento": 2.0
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 46",
+    "cifra": "572 €",
+    "sub": "solo mirando la hora",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de las once y once. Al final, la plantilla gratis.",
+   "texto": "Es el reto de las 11:11. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hora",
+     "por": "la hora que buscas",
+     "evento": "11:11.",
+     "datos": {
+      "dia": "JUEVES"
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "supermercado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "HORA",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: si miras el móvil y son justo las once y once, guardas once euros.",
+   "texto": "La regla: si miras el móvil y son justo las 11:11, guardas 11 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "mira el móvil por casualidad",
+     "evento": "móvil",
+     "entorno": "cafeteria",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "SON LAS",
+      "cifra": "11:11"
+     }
+    },
+    {
+     "accion": "hora",
+     "por": "pillada: once euros",
+     "en": "justo",
+     "evento": "11:11,",
+     "datos": {
+      "euros": "11 €",
+      "dia": "SÁBADO"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Son las",
+     "11:11"
+    ],
+    "b": [
+     "Guardas",
+     "11 €"
+    ],
+    "en": "justo",
+    "b_en": "guardas"
+   }
+  },
+  {
+   "voz": "Con pillarla una vez por semana, ya está. No vale poner la alarma.",
+   "texto": "Con pillarla 1 vez por semana, ya está. No vale poner la alarma.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "nada de trampas",
+     "en": "No",
+     "entorno": "biblioteca"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UNA VEZ POR SEMANA",
+    "cifra": "44 €",
+    "sub": "cada cuatro semanas",
+    "en": "semana",
+    "sub_en": "está"
+   }
+  },
+  {
+   "voz": "En medio año llevas doscientos ochentaiséis. Y casi sin pensarlo.",
+   "texto": "En medio año llevas 286. Y casi sin pensarlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "veintiséis veces pillada",
+     "evento": "286",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "yaFins": 18,
+      "tacha": [
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26
+      ],
+      "euros": "286 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN 26 SEMANAS",
+    "cifra": "286 €",
+    "sub": "de 572 €",
+    "en": "medio",
+    "sub_en": "pensarlo"
+   }
+  },
+  {
+   "voz": "¿Mucho? Guarda la mitad cada vez.",
+   "texto": "¿Mucho? Guarda la mitad cada vez.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "entero o a la mitad",
+     "evento": "mitad",
+     "datos": {
+      "a": [
+       "Entero",
+       "572 €"
+      ],
+      "b": [
+       "A la mitad",
+       "286 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN UN AÑO",
+    "a": [
+     "11 €",
+     "572 €"
+    ],
+    "b": [
+     "5,50 €",
+     "286 €"
+    ],
+    "en": "Guarda",
+    "b_en": "mitad"
+   }
+  },
+  {
+   "voz": "Comenta hora y te llega gratis. ¿Qué hora es ahora mismo ahí?",
+   "texto": "Comenta «HORA» y te llega gratis. ¿Qué hora es ahora mismo ahí?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hora",
+     "por": "¿y si son las 11:11?",
+     "evento": "ahora",
+     "datos": {
+      "de": "11:09",
+      "a": "11:10",
+      "dia": "HOY"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "HORA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

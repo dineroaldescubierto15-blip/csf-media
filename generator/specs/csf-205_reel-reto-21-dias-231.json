@@ -1,0 +1,310 @@
+{
+ "slug": "csf-205_reel-reto-21-dias-231",
+ "voice": "csf",
+ "music_seed": 405,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 56",
+  "tema": "oro",
+  "titulo": "21 días",
+  "cifra": "231 €",
+  "icono": "calendar-check",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "gimnasio",
+  "analisis": {
+   "idea": "Un reto corto: 21 días. El primero, 1 €; el último, 21 €. 231 € en tres semanas y empieza cuando quieras.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (gimnasio y los de cada plano).",
+   "nuevo": "Tablero de tres semanas, una por fila"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-108_reel-bitcoin-satoshi-un-millon",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Tablero de tres semanas, una por fila",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Un reto corto: 21 días. El primero, 1 €; el último, 21 €. 231 € en tres semanas y empieza cuando quieras.",
+  "guion_analisis": "El día es la cifra; corto, con final, y dice qué semana aprieta.",
+  "gancho": "Son doscientos treintaiún euros. Solo en veintiún días.",
+  "ganchos": [
+   "Son doscientos treintaiún euros. Solo en veintiún días. (5,5,4)",
+   "Tres semanas y se acaba. (5,4,5)",
+   "El reto para quien nunca termina los retos. (4,4,5)"
+  ],
+  "palabra_reto": "21",
+  "fuentes": [
+   "Cálculo propio: 1 + 2 + … + 21 = 231 €; por semanas, 28, 77 y 126 €."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son doscientos treintaiún euros. Solo en veintiún días.",
+   "texto": "Son 231 euros. Solo en 21 días.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "los 21 días se tachan",
+     "evento": 2.2,
+     "datos": {
+      "titol": "21 DÍAS",
+      "n": 21,
+      "cols": 7,
+      "tacha": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 56",
+    "cifra": "231 €",
+    "sub": "solo en 21 días",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto corto. Al final, la plantilla gratis.",
+   "texto": "Es el reto corto. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "tres semanas en blanco",
+     "evento": "corto",
+     "datos": {
+      "titol": "21 DÍAS",
+      "n": 21,
+      "cols": 7,
+      "tacha": [
+       1
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "en": "Al",
+     "entorno": "gimnasio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "21",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: el primer día, un euro. El segundo, dos. El tercero, tres.",
+   "texto": "La regla: el primer día, 1 euro. El segundo, 2. El tercero, 3.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "uno, dos y tres",
+     "evento": "1",
+     "entorno": "aeropuerto"
+    },
+    {
+     "accion": "tablero",
+     "por": "los tres primeros",
+     "en": "segundo,",
+     "evento": "3.",
+     "datos": {
+      "titol": "21 DÍAS",
+      "n": 21,
+      "cols": 7,
+      "ya": [
+       1
+      ],
+      "tacha": [
+       2,
+       3
+      ],
+      "euros": "3 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Día 1",
+     "1 €"
+    ],
+    "b": [
+     "Día 3",
+     "3 €"
+    ],
+    "en": "1",
+    "b_en": "3."
+   }
+  },
+  {
+   "voz": "La primera semana entera son veintiocho euros. Cuatro al día.",
+   "texto": "La primera semana entera son 28 euros. 4 al día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "la primera fila",
+     "evento": "28",
+     "datos": {
+      "titol": "21 DÍAS",
+      "n": 21,
+      "cols": 7,
+      "tacha": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "euros": "28 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PRIMERA SEMANA",
+    "cifra": "28 €",
+    "sub": "4 € al día de media",
+    "en": "semana",
+    "sub_en": "4"
+   }
+  },
+  {
+   "voz": "La tercera es la que aprieta: ciento veintiséis. Pero es la última.",
+   "texto": "La tercera es la que aprieta: 126. Pero es la última.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "la última fila",
+     "evento": "126",
+     "datos": {
+      "titol": "21 DÍAS",
+      "n": 21,
+      "cols": 7,
+      "yaFins": 14,
+      "tacha": [
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21
+      ],
+      "euros": "126 €"
+     }
+    },
+    {
+     "accion": "celebrar",
+     "por": "se acabó",
+     "en": "Pero",
+     "evento": "última",
+     "entorno": "gimnasio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "POR SEMANAS",
+    "a": [
+     "Primera",
+     "28 €"
+    ],
+    "b": [
+     "Tercera",
+     "126 €"
+    ],
+    "en": "tercera",
+    "b_en": "126"
+   }
+  },
+  {
+   "voz": "¿Te ha gustado? Descansa un mes y repite.",
+   "texto": "¿Te ha gustado? Descansa un mes y repite.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "sin prisa",
+     "evento": "Descansa",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN 2027",
+    "a": [
+     "1 vez",
+     "231 €"
+    ],
+    "b": [
+     "4 veces",
+     "924 €"
+    ],
+    "en": "gustado?",
+    "b_en": "repite"
+   }
+  },
+  {
+   "voz": "Comenta veintiuno y te llega gratis. ¿Qué día empiezas?",
+   "texto": "Comenta «21» y te llega gratis. ¿Qué día empiezas?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "tres semanas te esperan",
+     "evento": "empiezas",
+     "datos": {
+      "titol": "21 DÍAS",
+      "n": 21,
+      "cols": 7
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "21",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

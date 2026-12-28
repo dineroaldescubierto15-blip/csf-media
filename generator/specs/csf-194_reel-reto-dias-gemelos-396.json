@@ -1,0 +1,284 @@
+{
+ "slug": "csf-194_reel-reto-dias-gemelos-396",
+ "voice": "csf",
+ "music_seed": 394,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 45",
+  "tema": "oro",
+  "titulo": "Los días gemelos",
+  "cifra": "396 €",
+  "icono": "copy",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "lavanderia",
+  "analisis": {
+   "idea": "Solo dos días al mes, los de cifras iguales: el 11, 11 €; el 22, 22 €. 33 € al mes, 396 € al año.",
+   "entornos": "El objeto del reto a pantalla completa; el personaje solo cuando explica o reacciona (lavanderia y los de cada plano).",
+   "nuevo": "Calendario casi vacío: solo dos días marcados"
+  }
+ },
+ "plan": {
+  "formato": "Reto con regla de una frase (docs/formula-exitos.md)",
+  "version_de": "csf-24_reel-fondos-indexados-parte-2-myinvestor",
+  "marc": "ganancia",
+  "ganxo_tipus": "cifra + solo",
+  "visual": "Calendario casi vacío: solo dos días marcados",
+  "bucle": "La regla se abre en la portada y el total se paga al final",
+  "retencion": "objeto en pantalla desde el fotograma 0; una pieza nueva por escena",
+  "experimentos": [
+   "E15",
+   "E17"
+  ],
+  "idea": "Solo dos días al mes, los de cifras iguales: el 11, 11 €; el 22, 22 €. 33 € al mes, 396 € al año.",
+  "guion_analisis": "La cifra es el día; olvidarse es difícil con dos alarmas; calendario con esos días ya puestos.",
+  "gancho": "Son trescientos noventaiséis euros. Solo dos días al mes.",
+  "ganchos": [
+   "Son trescientos noventaiséis euros. Solo dos días al mes. (5,5,4)",
+   "El reto con menos días que existe. (4,4,4)",
+   "El once y el veintidós. (4,4,3)"
+  ],
+  "palabra_reto": "GEMELOS",
+  "fuentes": [
+   "Cálculo propio: (11 + 22) × 12 meses = 396 €."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son trescientos noventaiséis euros. Solo dos días al mes.",
+   "texto": "Son 396 euros. Solo 2 días al mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "solo se marcan dos días",
+     "evento": 2.2,
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       11,
+       22
+      ],
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 45",
+    "cifra": "396 €",
+    "sub": "solo 2 días al mes",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de los días gemelos. Al final, la plantilla gratis.",
+   "texto": "Es el reto de los días gemelos. Al final, la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "febrero: los mismos dos",
+     "evento": "gemelos",
+     "datos": {
+      "mes": 2,
+      "marca": [
+       11,
+       22
+      ],
+      "gris": 1
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "te cuenta que hay regalo",
+     "en": "Al",
+     "entorno": "lavanderia"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "GEMELOS",
+    "en": "Al",
+    "palabra_en": "gratis"
+   }
+  },
+  {
+   "voz": "La regla: los días con dos cifras iguales, guardas el número.",
+   "texto": "La regla: los días con 2 cifras iguales, guardas el número.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "notas",
+     "por": "el 11 y el 22, los únicos",
+     "evento": "iguales",
+     "datos": {
+      "dias": [
+       11,
+       22
+      ]
+     }
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "y al bote",
+     "en": "guardas",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Día 11",
+     "11 €"
+    ],
+    "b": [
+     "Día 22",
+     "22 €"
+    ],
+    "en": "iguales",
+    "b_en": "guardas"
+   }
+  },
+  {
+   "voz": "El once, once euros. Y el veintidós, veintidós. Los demás días, nada.",
+   "texto": "El 11, 11 euros. Y el 22, 22. Los demás días, nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "once euros a la hucha",
+     "evento": "euros",
+     "datos": {
+      "n": 3,
+      "euros": "11 €",
+      "txt": "11"
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "veintidós euros",
+     "en": "Y",
+     "evento": "22#2",
+     "datos": {
+      "n": 6,
+      "euros": "22 €",
+      "txt": "22"
+     }
+    },
+    {
+     "accion": "encogerse",
+     "por": "los demás días no haces nada",
+     "en": "Los",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CADA MES",
+    "cifra": "33 €",
+    "sub": "y 29 días libres",
+    "en": "22#2",
+    "sub_en": "nada"
+   }
+  },
+  {
+   "voz": "Pon dos alarmas en el móvil. Y ya no tienes que acordarte.",
+   "texto": "Pon 2 alarmas en el móvil. Y ya no tienes que acordarte.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "pone las dos alarmas",
+     "evento": "móvil",
+     "entorno": "gimnasio",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "ALARMAS|DEL MES",
+      "cifra": "11 y 22"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TARDAS",
+    "cifra": "1 minuto",
+    "sub": "una vez, y listo",
+    "en": "alarmas",
+    "sub_en": "acordarte"
+   }
+  },
+  {
+   "voz": "¿Te sabe a poco? El doble son setecientos noventaidós.",
+   "texto": "¿Te sabe a poco? El doble son 792.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "un bote normal y otro del doble",
+     "evento": "792",
+     "datos": {
+      "a": [
+       "Normal",
+       "396 €"
+      ],
+      "b": [
+       "El doble",
+       "792 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN 2027",
+    "a": [
+     "Normal",
+     "396 €"
+    ],
+    "b": [
+     "El doble",
+     "792 €"
+    ],
+    "en": "poco",
+    "b_en": "792"
+   }
+  },
+  {
+   "voz": "Comenta gemelos y te llega gratis. ¿Qué día del mes se te hace más largo?",
+   "texto": "Comenta «GEMELOS» y te llega gratis. ¿Qué día del mes se te hace más largo?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "aplaudir",
+     "por": "te anima a empezar",
+     "entorno": "lavanderia"
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "los dos días te esperan",
+     "en": "Qué",
+     "evento": "día",
+     "datos": {
+      "mes": 3,
+      "marca": [
+       11,
+       22
+      ],
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "palabra": "GEMELOS",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
