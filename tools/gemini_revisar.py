@@ -15,7 +15,7 @@ import requests
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = "https://generativelanguage.googleapis.com"
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
-H = {"x-goog-api-key": "puesta-por-el-proxy"}
+H = {"x-goog-api-key": os.environ.get("GEMINI_API_KEY") or "puesta-por-el-proxy"}  # en GitHub Actions, el secreto
 
 PROMPT = """Eres el revisor de calidad de los Reels de @capital.sin.filtros (finanzas personales para jóvenes de España,
 español de España, voz en off sintética, sin caras). Mira el vídeo ENTERO con sonido y busca fallos concretos:

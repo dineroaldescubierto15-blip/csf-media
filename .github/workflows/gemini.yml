@@ -1,0 +1,49 @@
+name: Gemini (test de viralidad y revisión)
+
+# 28-12-2026: la sesión de la tarea diaria no siempre llega a generativelanguage.googleapis.com.
+# Este workflow hace lo mismo con el secreto GEMINI_API_KEY y sube el resultado al repo.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Slug del Reel"
+        required: true
+      modo:
+        description: "puntuar (guion, antes del render) o revisar (vídeo, después)"
+        required: true
+        default: "puntuar"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gemini
+  cancel-in-progress: false
+
+jobs:
+  gemini:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SLUG: ${{ inputs.slug }}
+          MODO: ${{ inputs.modo }}
+        run: |
+          python3 -m pip install -q requests 2>/dev/null || true
+          case "$SLUG" in *[!a-z0-9_-]*) echo "slug no válido"; exit 1;; esac
+          if [ "$MODO" = "revisar" ]; then
+            python3 tools/gemini_revisar.py "$SLUG" --out "posts/$SLUG/gemini.json" || true
+          else
+            python3 tools/viralidad_test.py puntuar "$SLUG"
+          fi
+      - name: Subir resultado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add viralidad/puntuaciones.json "posts/${{ inputs.slug }}/gemini.json" 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Gemini (${{ inputs.modo }}): ${{ inputs.slug }}"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 7; done; exit 1
