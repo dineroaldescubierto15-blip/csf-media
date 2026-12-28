@@ -1,21 +1,21 @@
-1. «Son setecientos treinta euros solo con monedas de dos.»
-   oído: son 730 euros solo con monedas de 2.
-   pausas: ninguna
-2. «Es el reto de la moneda prohibida y al final tienes la plantilla gratis.»
-   oído: es el reto de la moneda prohibida y al final tienes la plantilla gratis.
-   pausas: ninguna
-3. «Cada moneda de dos euros que te den se queda sin gastar y va directa al bote.»
-   oído: Cada moneda de 12 euros que te den se queda sin gastar y va directa al bote.
-   pausas: ninguna
-4. «Con una al día en dos meses ya llevas ciento veinte.»
-   oído: Con una al día en dos meses ya llevas 120.
-   pausas: ninguna
-5. «Y si pagas siempre con el móvil transfieres dos euros cada noche.»
-   oído: Y si pagas siempre con el móvil, transfieres 12 euros cada noche.
-   pausas: ninguna
-6. «¿Te parece mucho? Guarda una sí y una no y son trescientos sesentaicinco.»
-   oído: te parece mucho, guarda una sí y una no y son 365.
-   pausas: mucho,→guarda 260 ms
+1. «Son setecientos treinta euros. Solo con monedas de dos.»
+   oído: Son 730 euros, solo con monedas de 2.
+   pausas: euros,→solo 260 ms
+2. «Es el reto de la moneda prohibida. Al final, la plantilla gratis.»
+   oído: es el reto de la moneda prohibida. Al final, la plantilla gratis.
+   pausas: final,→la 360 ms
+3. «La regla: si te dan una moneda de dos euros, ya no se gasta. Va al bote.»
+   oído: La regla. Si te dan una moneda de 2 euros, ya no se gasta. Va al bote.
+   pausas: regla.→Si 240 ms, euros,→ya 280 ms, gasta.→Va 280 ms
+4. «Con una al día, en dos meses llevas ciento veinte.»
+   oído: Con una al día, en dos meses, llevas 120.
+   pausas: día,→en 260 ms, meses,→llevas 220 ms
+5. «¿Pagas siempre con el móvil? Entonces, transfiere dos euros cada noche.»
+   oído: Pagas siempre con el móvil, entonces transfiere 2 euros cada noche.
+   pausas: móvil,→entonces 180 ms
+6. «¿Mucho? Una sí y una no: trescientos sesentaicinco.»
+   oído: mucho, una así y una no, 365.
+   pausas: mucho,→una 260 ms, no,→365. 180 ms
 7. «Comenta moneda y te llega gratis. ¿Cuántas llevas ahora en la cartera?»
    oído: Comenta moneda y te llega gratis. ¿Cuántas llevas ahora en la cartera?
    pausas: ninguna
