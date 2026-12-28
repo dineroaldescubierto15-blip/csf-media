@@ -63,6 +63,8 @@ def cifras_compuestas(v):
             k += 1
     return out
 
+CIENTOS = re.compile(r"\b(ciento|(?:dos|tres|cuatro|seis|sete|ocho|nove)cientos|quinientos) (?=((?:treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)i\w+))", re.I)
+
 def revisar(spec):
     avisos = []
     for i, sc in enumerate(spec["scenes"], 1):
@@ -86,6 +88,9 @@ def revisar(spec):
                 continue
             if c[1] and c[1].lower() != "por":   # "… por ciento" se queda como está
                 avisos.append((i, f"cifra «{c[0]}» seguida de «{c[1]}»: acaba la frase con la cifra tras una palabra (\"Son {c[0]}.\") o junta la última parte (\"setentaidós euros\"): la tónica va a la última palabra", v))
+        # Micro pausa entre la centena y el resto (Pol, 28-12-2026: «entre 300 i 65 fa una mini pausa»): escrito junto sale de un tirón
+        for m in CIENTOS.finditer(v):
+            avisos.append((i, f"cifra «{m[1]} {m[2]}»: escríbela junta, «{m[1]}{m[2]}», o la voz hace una micro pausa (aplicar lo hace solo)", v))
         # Marcas al principio de frase: énfasis raro (prueba a ciegas de Pol, 16-12-2026: "Nvidia ha caído…")
         for fr in re.findall(r"(?:^|[.?!…]\s+)(\w+)", v):
             if fr.lower() in MARCAS:
@@ -95,7 +100,7 @@ def revisar(spec):
 def aplicar(path):
     p = pathlib.Path(path); spec = json.loads(p.read_text(encoding="utf-8")); n = 0
     for sc in spec["scenes"]:
-        v = sc.get("voz", ""); nv = v
+        v = sc.get("voz", ""); nv = CIENTOS.sub(lambda m: m[1], v)
         for k in sorted(FON, key=len, reverse=True):
             nv = re.sub(r"(?<![\w&])" + re.escape(k) + r"(?![\w&])", FON[k], nv)
         if nv != v:

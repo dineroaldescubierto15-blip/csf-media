@@ -48,4 +48,4 @@ Se aplica a todos los guiones nuevos. Los Reels ya renderizados no se rehacen po
 | La regla: si te dan una moneda de dos euros, ya no se gasta. Va al bote. | Cada moneda de dos euros que te den se queda sin gastar y va directa al bote. |
 | ¿Pagas siempre con el móvil? Entonces, transfiere dos euros cada noche. | Y si pagas siempre con el móvil transfieres dos euros cada noche. |
 
-**Micro pausa dentro de la cifra (28-12-2026, Pol: «entre 300 i 65 fa una mini pausa»)**: en «trescientos sesentaicinco» hay 55 ms de silencio total entre las dos partes. Se mide con `tools/junta.py <audio>`.
+**Micro pausa dentro de la cifra (28-12-2026, Pol: «entre 300 i 65 fa una mini pausa»)**: en «trescientos sesentaicinco» hay 55 ms de silencio total entre las dos partes. Se mide con `tools/junta.py <audio>`. Arreglo: la centena pegada al resto («trescientossesentaicinco euros»); ver `docs/pronunciacion.md`.

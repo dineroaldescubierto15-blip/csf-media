@@ -35,6 +35,8 @@ marca o nombre extranjero (Apple, Microsoft, Tesla…).
   (variante D de `prueba-pronunciacion-3`, elegida por Pol: así la "pe" no carga la tónica). Ejemplo: "Inviertes en el
   ese pe quinientos." Nunca a mitad de frase ("Un fondo del ese pe quinientos que…").
   Para otras siglas deletreadas, la misma forma con guiones ("i-pe-ce" si "i pe ce" se monta).
+- **CENTENA PEGADA AL RESTO (28-12-2026, Pol: «entre 300 i 65 fa una mini pausa»)**: "trescientos sesentaicinco" lleva 55 ms de silencio en medio. Escrito junto, **"trescientossesentaicinco euros"**, sale de un tirón
+  (probado con 9 variantes y `tools/junta.py`). Vale para las cifras con centena y decena compuesta: "ochocientosochentaicuatro", "dos mil novecientossesentaidós". `diccion.py aplicar` lo hace solo; en `"texto"`, la cifra normal.
 - **MISMA CIFRA DOS VECES SEGUIDAS (20-12-2026, Pol, csf-118)**: "Viernes veintinueve, veintinueve." no se entiende y suena igual.
   La segunda vez lleva una palabra distinta delante y "euros" detrás: "El viernes veintinueve, **guardas veintinueve euros**."
   (o "…, son veintinueve euros."). Vale para cualquier ejemplo "día N, N €" de los retos.
