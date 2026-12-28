@@ -87,6 +87,8 @@ def main():
     for r in last.get("reels", []):
         fr, d = franja(r["fecha"])
         slug = r.get("slug") or ""
+        if slug.startswith("trial-"):   # Reels de prueba: no se mezclan con las medias (docs/trial-reels.md)
+            continue
         m = re.match(r"csf-(\d+)_(?:reel-)?(.*)", slug)
         reels.append({"reel": f"csf-{m.group(1)}" if m else "—", "tema": (r.get("primera_linea") or "")[:90],
                       "serie": serie(slug, r.get("primera_linea")), "publicado": d.strftime("%Y-%m-%d %H:%M"),

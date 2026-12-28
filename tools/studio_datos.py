@@ -185,6 +185,23 @@ def main(raw, nicho_dir, out):
              **tira(sorted((ROOT / "posts" / x).glob("[0-9][0-9].jpg")), f"car/{num(x)}.webp", 520)} for x, c in sorted(est.items(), key=lambda t: -int(re.sub(r"\D", "", num(t[0])) or 0))]
     dest = [{"id": d.name, "nom": d.name[2:].replace("-", " ").capitalize().replace("aqui", "aquí"), "portada": mini(ROOT / "destacadas/portadas" / f"{d.name}.jpg", f"des/{d.name}.jpg", 200),
              **tira(sorted(d.glob("[0-9][0-9].jpg")), f"des/{d.name}.webp", 640)} for d in sorted((ROOT / "destacadas").glob("[0-9]-*"))]
+    # Reels de prova (posts/trial-<família>-NN): una sola imatge per família amb totes les portades en fila
+    tst, trials = {t["slug"]: t for t in J(raw / "trials.json", []) or []}, []
+    for fam in sorted({x.name.rsplit("-", 1)[0] for x in (ROOT / "posts").glob("trial-*-[0-9][0-9]") if (x / "reel.mp4").exists() and (x / "post.json").exists()}):
+        ds = [x for x in sorted((ROOT / "posts").glob(f"{fam}-[0-9][0-9]")) if (x / "reel.mp4").exists() and (x / "post.json").exists()]
+        fr = []
+        for x in ds:
+            t = out / f".{x.name}.jpg"
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "2.5", "-i", str(x / "reel.mp4"), "-frames:v", "1", "-vf", "scale=270:480", str(t)], check=True); fr.append(t)
+        from PIL import Image
+        im = Image.new("RGB", (270 * len(fr), 480))
+        for i, t in enumerate(fr): im.paste(Image.open(t), (270 * i, 0)); t.unlink()
+        rel = f"tri/{fam}.webp"; (out / "tri").mkdir(exist_ok=True); im.save(out / rel, quality=82, method=4)
+        for i, x in enumerate(ds):
+            sp = J(ROOT / "generator/specs" / f"{x.name}.json", {}); p = J(x / "post.json", {})
+            trials.append({"slug": x.name, "familia": fam[6:], "n": int(x.name[-2:]), "base": sp.get("trial"), "cambia": sp.get("plan", {}).get("cambia", ""),
+                           "gancho": sp.get("plan", {}).get("gancho", ""), "caption": p.get("caption", ""), "video_url": p.get("video_url", ""),
+                           "tira": rel, "pos": i, "de": len(ds), "stats": tst.get(x.name)})
     cuenta = J(raw / "cuenta.json", [])
     seguidores = J(raw / "seguidores.json", [])
     data = {
@@ -196,7 +213,7 @@ def main(raw, nicho_dir, out):
         "experimentos": (J(ROOT / "nicho" / "experimentos.json", {}) or {}).get("rows", []),
         "conclusiones": (J(ROOT / "nicho" / "conclusiones.json", {}) or {}).get("rows", []),
         "series": series, "episodios": eps, "retos": retos, "regalos": regalos, "ganchos": ganchos,
-        "viralidad": vir, "carruseles": carr, "destacadas": dest, "millores": J(ROOT / "panel" / "millores.json", {}),
+        "viralidad": vir, "carruseles": carr, "destacadas": dest, "trials": trials, "millores": J(ROOT / "panel" / "millores.json", {}),
         "nicho_fecha": (ni.get("meta") or {}).get("generado", "")[:10],
     }
     (out / "studio.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

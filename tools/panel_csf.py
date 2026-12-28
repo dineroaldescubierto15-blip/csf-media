@@ -78,9 +78,14 @@ def main(reels_f, hist_f, cola_f, out):
     for h in hist.get("fotos", []):
         if h.get("slug"):
             por_reel.setdefault(h["slug"], []).append(h)
-    filas, necesita = [], set()
+    filas, necesita, trials = [], set(), []
     for r in data.get("reels", []):
         slug = r.get("slug")
+        if (slug or "").startswith("trial-"):   # Reels de prueba: aparte, para no falsear medianas (docs/trial-reels.md)
+            trials.append({"slug": slug, "publicado": r["fecha"], "permalink": r.get("permalink"), "views": r.get("views"), "reach": r.get("reach"),
+                           "media_vista_s": r.get("media_vista_s"), "pct_visto": r.get("pct_visto"), "skip_rate": r.get("reels_skip_rate"),
+                           "comments": r.get("comments"), "shares": r.get("shares"), "saved": r.get("saved"), "follows": r.get("follows")})
+            continue
         ts = datetime.datetime.fromisoformat(r["fecha"].replace("+0000", "+00:00"))
         loc = ts.astimezone(MAD)
         reach = r.get("reach") or 0
@@ -122,6 +127,7 @@ def main(reels_f, hist_f, cola_f, out):
         })
     filas.sort(key=lambda f: f["publicado"], reverse=True)
     (out / "reels.json").write_text(json.dumps(filas, ensure_ascii=False), encoding="utf-8")
+    (out / "trials.json").write_text(json.dumps(trials, ensure_ascii=False), encoding="utf-8")
 
     hrows = [{"foto": h["foto"], "id": num(h.get("slug")) or "", "views": h.get("views"), "reach": h.get("reach"),
               "likes": h.get("likes"), "comments": h.get("comments"), "shares": h.get("shares"), "saved": h.get("saved")}
