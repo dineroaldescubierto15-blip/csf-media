@@ -97,9 +97,17 @@
  ],
  "accions": [
   {
+   "id": "tres-segons",
+   "t": "Que menys del 45 % passi de llarg",
+   "d": "És el que més lliga amb l’abast en 94 Reels: per sota del 45 %, uns 1.300 comptes de mediana; per sobre del 65 %, uns 85. Es mira abans que el % vist.",
+   "qui": "Claude",
+   "impacte": "Molt alt",
+   "estat": "en marxa"
+  },
+  {
    "id": "seguir-dm",
    "t": "Plantilla en dos missatges, amb botó",
-   "d": "Primer missatge que convida a seguir i, en tocar el botó, la plantilla. Provat el 27-12; actiu al csf-175 per mesurar-ho.",
+   "d": "Primer missatge que convida a seguir i, en tocar el botó, la plantilla. Provat i funciona. El csf-175 no rep comentaris per l’API; toca activar-lo en un altre Reel per mesurar-ho.",
    "qui": "Claude",
    "impacte": "Molt alt",
    "estat": "en marxa"
@@ -179,9 +187,9 @@
   {
    "id": "trial",
    "t": "Trial Reels",
-   "d": "Activats (27-12): Perfil professional → Tipo de perfil y herramientas → Reels de prueba. Falta fer la primera prova: el mateix repte amb dues portades, en mode manual.",
+   "d": "20 versions a punt a la pestanya «Reels de prova»: 10 del cinc i 10 del calendari. Puja’n 2, un de cada, i mira’ls a les 72 hores.",
    "qui": "Pol",
-   "impacte": "Mitjà",
+   "impacte": "Alt",
    "estat": "en marxa"
   },
   {
@@ -214,6 +222,22 @@
    "d": "Aturat del 28-12 al 10-1: prova de dues setmanes només amb reptes i taulers.",
    "qui": "Pol",
    "impacte": "Baix",
+   "estat": "en marxa"
+  },
+  {
+   "id": "comentaris-perduts",
+   "t": "Comentaris que Instagram no entrega",
+   "d": "Passa sobretot al csf-175. Prova gratuïta: l’automatització «Comentari a missatge» de Meta Business Suite, només en un Reel que no tingui el nostre bot.",
+   "qui": "Pol",
+   "impacte": "Alt",
+   "estat": "pendent"
+  },
+  {
+   "id": "al-reves",
+   "t": "Repte de les 52 setmanes al revés",
+   "d": "De 103 vídeos de reptes mirats al nínxol, els 6 que van «al revés» tenen 261.000 visualitzacions de mediana; el conjunt, 9.300. El nostre és el csf-191.",
+   "qui": "Claude",
+   "impacte": "Alt",
    "estat": "en marxa"
   }
  ]

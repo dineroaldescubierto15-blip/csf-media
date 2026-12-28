@@ -202,6 +202,7 @@ def main(raw, nicho_dir, out):
             trials.append({"slug": x.name, "familia": fam[6:], "n": int(x.name[-2:]), "base": sp.get("trial"), "cambia": sp.get("plan", {}).get("cambia", ""),
                            "gancho": sp.get("plan", {}).get("gancho", ""), "caption": p.get("caption", ""), "video_url": p.get("video_url", ""),
                            "tira": rel, "pos": i, "de": len(ds), "stats": tst.get(x.name)})
+            od = (J(ROOT / "generator" / "trials_orden.json", {}) or {}).get(fam[6:], []); t = trials[-1]; t["ordre"] = od.index(t["n"]) + 1 if t["n"] in od else 50 + t["n"]   # de més a menys diferent de l'original
     cuenta = J(raw / "cuenta.json", [])
     seguidores = J(raw / "seguidores.json", [])
     data = {

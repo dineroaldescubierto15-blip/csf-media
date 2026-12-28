@@ -16,7 +16,8 @@ Sirven para comparar ganchos con gente que no sigue la cuenta. No sustituyen a l
 - Están en la pestaña «Reels de prova» del Studio (vídeo, texto para copiar y «Ja l’he pujat», que se guarda en `perfil/trials`). **No tienen registro en Make y no se publican solas ni van a TikTok.**
 - Cada una empieza por una primera línea de caption distinta: la respuesta automática y las estadísticas reconocen el vídeo por ella. No se cambia al subirla.
 - Las estadísticas de `trial-*` van aparte (`trials.json`): no entran en medianas, experimentos ni tableros.
-- Ritmo propuesto: 2 al día (una de cada) y revisar a los 3 días. No sabemos si Instagram frena los vídeos casi iguales; si las últimas caen de golpe frente a las primeras, se para.
+- **Aviso oficial** (ayuda de Instagram, «About trial reels», consultada el 28-12-2026): un Reel de prueba puede tener alcance limitado si Instagram detecta que ya has compartido el mismo contenido. No explica cómo lo detecta ni cuánto baja.
+- Por eso el orden de subida (`generator/trials_orden.json`) va de la versión más distinta del original a la más parecida. Primero 2 (una de cada); a las 72 horas, si pasan de 300 reproducciones, 2 al día. Si se quedan paradas, se cambian más (escenas, no solo colores) antes de seguir.
 - Vídeo nuevo que funcione → otra tanda: añade una función a `trials.py`.
 
 ## Por comprobar en la primera
