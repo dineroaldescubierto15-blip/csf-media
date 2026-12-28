@@ -20,6 +20,12 @@ Sirven para comparar ganchos con gente que no sigue la cuenta. No sustituyen a l
 - Por eso el orden de subida (`generator/trials_orden.json`) va de la versión más distinta del original a la más parecida. Primero 2 (una de cada); a las 72 horas, si pasan de 300 reproducciones, 2 al día. Si se quedan paradas, se cambian más (escenas, no solo colores) antes de seguir.
 - Vídeo nuevo que funcione → otra tanda: añade una función a `trials.py`.
 
+## 3. Subirlos por API (28-12-2026, petición de Pol; pendiente de su visto bueno para publicar)
+Meta permite crear Reels de prueba con `trial_params` desde el 3-12-2025. `tools/publicar_trial.py` + workflow `publicar-trial.yml` (solo a mano): `probar` crea el contenedor sin publicarlo; `publicar` lo sube.
+- Comprobado el 28-12-2026 con trial-cinco-08: el token `IG_TOKEN` tiene `instagram_content_publish` y Instagram acepta el vídeo como prueba con portada propia. No se publicó.
+- Modo `MANUAL`: Instagram no lo pasa solo a los seguidores. No hay API para compartirlo con todos: eso lo hace Pol en la app.
+- **No lances `publicar` ni pongas horario sin el visto bueno de Pol.** Sin comprobar hasta la primera: que los comentarios y las estadísticas de un Reel de prueba lleguen por la API (por eso se guarda el `media_id` en `trials/publicados.json`).
+
 ## Por comprobar en la primera
 - Si la respuesta automática con la plantilla llega en un Reel de prueba (Pol comenta la palabra desde otra cuenta).
 - Si dos versiones casi iguales se frenan entre ellas: por eso se empieza con una sola pareja.
