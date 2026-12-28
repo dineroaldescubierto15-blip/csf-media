@@ -1,0 +1,41 @@
+# Reels de prueba por la API de Meta (tools/publicar_trial.py). Solo a mano y solo slugs trial-*. "probar" no publica nada.
+name: Reel de prueba
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Slug (trial-…)"
+        required: true
+      modo:
+        description: "probar (no publica) o publicar (solo con el visto bueno de Pol)"
+        required: false
+        default: "probar"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trial
+  cancel-in-progress: false
+
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reel de prueba
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          SLUG: ${{ inputs.slug }}
+          MODO: ${{ inputs.modo }}
+        run: python3 tools/publicar_trial.py "$MODO" "$SLUG"
+      - name: Guardar el registro
+        if: ${{ inputs.modo == 'publicar' }}
+        run: |
+          git config user.name "csf-render-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trials/publicados.json && git commit -m "Reel de prueba publicado"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 8; done; exit 1
