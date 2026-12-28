@@ -94,10 +94,11 @@ p.sub,.src{color:#4A4A47}
 <p class="src">Cálculo propio: suma de los días de cada mes de 2027 (febrero, 28 días). Es ahorro, no inversión: no da rentabilidad.
 Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
 </main>
+<script src="sync.js"></script>
 <script>
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const DS=["dom","lun","mar","mié","jue","vie","sáb"];
-const K="csf-calendario-2027";
+const K0="csf-calendario-2027";let K=window.CSFSync?CSFSync.clave(K0,"calendario"):K0;
 let st={mitad:false,hechos:{}};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
 // Copia en el enlace (#p=...): 1 bit por día del año + modo. Si el enlace trae progreso, se une al del móvil.
@@ -106,8 +107,9 @@ function codificar(){const by=new Uint8Array(Math.ceil((DIAS.length+1)/8));const
  bits.forEach((b,i)=>{if(b)by[i>>3]|=1<<(i&7)});return btoa(String.fromCharCode(...by)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function decodificar(s){try{const bin=atob(s.replace(/-/g,"+").replace(/_/g,"/"));const bit=i=>(bin.charCodeAt(i>>3)>>(i&7))&1;
  if(bit(0))st.mitad=true;DIAS.forEach((k,i)=>{if(bit(i+1))st.hechos[k]=1})}catch(e){}}
-const mh=location.hash.match(/p=([\w-]+)/);if(mh)decodificar(mh[1]);
+const mh=location.hash.match(/p=([\w-]+)/),enlace=()=>window.CSFSync&&CSFSync.activo();if(mh&&!enlace())decodificar(mh[1]);
 const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+ if(window.CSFSync)CSFSync.cambio();if(enlace())return;
  try{history.replaceState(null,"",location.pathname+location.search+"#p="+codificar())}catch(e){}};
 guardar();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -154,6 +156,8 @@ document.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;
 document.getElementById("bC").onclick=()=>{st.mitad=false;guardar();pintar()};
 document.getElementById("bM").onclick=()=>{st.mitad=true;guardar();pintar()};
 pintar();
+if(window.CSFSync)CSFSync.conecta({leer:()=>st,clave:k=>{K=k;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}},poner:n=>{st=Object.assign({mitad:false,hechos:{}},n);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+ const op=[...document.querySelectorAll("details")].map(x=>x.open);pintar();document.querySelectorAll("details").forEach((x,i)=>x.open=op[i])}});
 </script>
 <script src="seguir.js" defer></script>
 </body></html>

@@ -17,7 +17,7 @@ Para cada Reel de respuestas/claves.json (slug → palabra, reto y plantilla):
 Permisos del token (Instagram API con inicio de sesión de Instagram): instagram_business_basic,
 instagram_business_manage_comments e instagram_business_manage_messages. Ver docs/respuestas.md.
 """
-import json, os, re, sys, pathlib, unicodedata, datetime, urllib.request, urllib.parse, urllib.error
+import base64, hashlib, hmac, json, os, re, sys, pathlib, unicodedata, datetime, urllib.request, urllib.parse, urllib.error
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VER = "v22.0"
@@ -179,6 +179,16 @@ def cierre_reto(cfg, hoy=None):
 def saludo(user):
     return f"¡@{user}, aquí tienes" if user else "¡Aquí tienes"
 
+def con_tablero(cfg, quien, tok):
+    """Enlace personal (28-12-2026, docs/progreso.md): si la plantilla guarda el progreso en internet, añade ?t=<código>. Es siempre el mismo para la misma persona y plantilla
+    (firma con el token, que no se puede deshacer): si comenta dos veces, recupera su tablero. No se guarda quién es."""
+    m = re.search(r"/plantillas/([\w-]+\.html)(\?[^#]*)?$", cfg.get("web") or ""); P = ROOT / "docs" / "plantillas"
+    try: vale = m and re.search(r'var API="https://', (P / "sync.js").read_text(encoding="utf-8")) and 'src="sync.js"' in (P / m[1]).read_text(encoding="utf-8")
+    except OSError: vale = False
+    if not vale or not quien: return cfg
+    t = base64.urlsafe_b64encode(hmac.new(tok.encode(), f"{quien}|{m[1]}{m[2] or ''}".encode(), hashlib.sha256).digest()[:18]).decode()
+    return dict(cfg, web=f"{cfg['web']}{'&' if m[2] else '?'}t={t}", web_desc=cfg.get("web_desc") or "Tu tablero personal: se guarda solo y ves lo mismo desde cualquier móvil u ordenador. Guarda este mensaje, es tu enlace")
+
 def con_edad(cfg, texto):
     """«Comenta tu edad» (28-12-2026): si el comentario trae una edad (16-80), el enlace ya se abre con ella (?e=34)."""
     n = next((int(x) for x in re.findall(r"(?<!\d)\d{2}(?!\d)", texto or "") if 16 <= int(x) <= 80), None) if cfg.get("edad_en_enlace") else None
@@ -301,6 +311,7 @@ def main():
                     continue
                 cfg_c = con_edad(dict(cfg_c, _slug=claves["pruebas"][prueba] if prueba else slug), c.get("text"))
                 user = c.get("username") or (c.get("from") or {}).get("username") or ""
+                cfg_c = con_tablero(cfg_c, (c.get("from") or {}).get("id") or user, tok)
                 try:
                     if cfg_c.get("boton"):  # dos mensajes (27-12-2026, Pol): invitación con botones; la plantilla la envía tools/dm_boton.py al tocar
                         import dm_boton

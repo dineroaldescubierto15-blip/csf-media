@@ -13,7 +13,8 @@
   var c=[].slice.call(m.querySelectorAll(".card")).filter(function(x){return x.id!=="iab"&&x.querySelector(".big,.bar,.res")})[0];
   if(c&&c.parentNode===m)m.insertBefore(d,c.nextSibling);else{var f=m.querySelector(".src,footer");f&&f.parentNode===m?m.insertBefore(d,f):m.appendChild(d)}
   d.querySelector("button").onclick=function(){
-   var u=location.origin+location.pathname+location.search,t=document.title.replace(/ · Capital Sin Filtros.*/,"")+": plantilla gratis",ok=d.querySelector(".ok");
+   var q=new URLSearchParams(location.search);["t","j","s"].forEach(function(k){q.delete(k)});   // el tablero personal no se comparte por aquí
+   var u=location.origin+location.pathname+(String(q)?"?"+q:""),t=document.title.replace(/ · Capital Sin Filtros.*/,"")+": plantilla gratis",ok=d.querySelector(".ok");
    function copia(){try{navigator.clipboard.writeText(u).then(function(){ok.textContent="Enlace copiado. Pégalo donde quieras.";ok.hidden=false},wa)}catch(e){wa()}}
    function wa(){location.href="https://wa.me/?text="+encodeURIComponent(t+" "+u)}
    if(navigator.share)navigator.share({title:document.title,text:t,url:u}).catch(function(e){if(e&&e.name!=="AbortError")copia()});else copia()};

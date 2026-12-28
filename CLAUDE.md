@@ -144,6 +144,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   Si uno no se aprueba a tiempo, pásalo al primer día libre tras el 5-1 y avisa a Pol. Nunca pongas una `fecha` futura a lo que deba salir ya.
 - **«SON 1.000 EUROS», NUNCA «SON 1.000» (27-12-2026, Pol)**: la primera frase dice siempre la moneda, en voz y subtítulo («Son mil euros. Solo con cien casillas.»); también los totales del final. Las compuestas, con la última parte junta («ochocientos veintinueve euros»).
 - **PRUEBA DEL SENTIDO (27-12-2026, Pol, al rechazar el reto de la batería; `docs/retos.md`)**: en cada reto, la cifra se entiende sola, guardar y hacerlo bien van en la misma dirección (nunca pagar más por portarte bien) y el regalo es útil de verdad. Si falla una, otra idea.
+- **PROGRESO EN EL ENLACE PERSONAL (28-12-2026, Pol; `docs/progreso.md`, en prueba con `calendario.html` y `calendario-versiones.html`)**: el tablero se guarda en internet y se abre igual desde cualquier sitio. No quites `sync.js` de esas dos páginas ni conectes calculadoras con sueldos o deudas.
 - **REGALOS SOLO SI VALEN LA PENA (17-12-2026, Pol)**: elaborados y muy útiles (herramienta que calcula su caso,
   plantilla que guarda el progreso); si un Reel del día no tiene un regalo así, va sin regalo. `docs/regalos.md`.
 - **UN REGALO (útil) EN LOS REELS (14-12-2026, petición de Pol; `docs/regalos.md`)**: el calendario (csf-94) prometió una plantilla
