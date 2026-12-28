@@ -122,6 +122,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   al «¿cómo?» antes del 40 % y un pago mayor al final. En el spec, `plan.ganxo_tipus` y `plan.marc`.
   Experimentos: con 5 Reels por grupo es lectura preliminar; para adoptar, ≥ 10 por grupo.
 - **«COMENTA 5», NUNCA «COMENTA CINCO» (27-12-2026, Pol)**: si la palabra del Reel es un número, va en cifra en pantalla, subtítulo y caption; en letras, Instagram no entrega esos comentarios y se quedan sin respuesta (`docs/respuestas.md`).
+- **E3 ADOPTADO (28-12-2026)**: los Reels de fin de semana, mediana de 513 reproducciones frente a 173 (12 contra 28). Sábado y domingo, el reto con más potencial en la 13:30 y el mejor del día (`docs/viralidad.md` §12); dentro de E17, al programar las franjas libres.
 - **E2 ADOPTADO (19-12-2026)**: todos los Reels cierran con una palabra para comentar (146 vs 80 reproducciones de mediana fuera de los retos); con regalo útil si lo hay, si no, pregunta de una palabra o A/B (`docs/viralidad.md` §12).
 - **TEST DE VIRALIDAD (24-12-2026, Pol; `docs/test-viralidad.md`)**: antes de enviar cada Reel, `python3 tools/viralidad_test.py puntuar <slug>` y anota el índice en el mensaje a Pol. Menos de 72 en un Reel que
   busca alcance → cambia la mecánica (regla de una frase + objeto cotidiano + cifra). Los lunes, `validar` con las estadísticas; se adopta o se descarta con los criterios del documento. Es una ordenación, no una promesa.

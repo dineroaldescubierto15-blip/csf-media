@@ -261,6 +261,8 @@ Reglas que salen de aquí (hasta tener estadísticas que digan otra cosa):
 ## 12. Experimentos adoptados
 - **E2 (19-12-2026)**: fuera de los retos, los Reels que cierran con una palabra para comentar tuvieron una mediana de 146 reproducciones frente a 80 sin ella (5 contra 5, +82 %). Regla fija: **todos los Reels cierran con «Comenta PALABRA…»** (palabra única en `respuestas/claves.json`); con regalo útil cuando lo haya (`docs/regalos.md`) y, si no, con una pregunta de una palabra o una decisión A/B.
 
+- **E3 (28-12-2026)**: desde el 13-12, los 12 Reels de sábado y domingo tuvieron una mediana de 513 reproducciones frente a 173 entre semana (28 Reels, +197 %). Regla fija: **el sábado y el domingo salen el reto con más potencial de la cola (13:30) y el mejor Reel del día**; al programar, guarda para el finde los de índice más alto. Ojo: en parte ya se hacía así (los mejores retos iban al finde), así que la cifra exagera el efecto del día.
+
 ## 13. Los primeros segundos mandan (28-12-2026, 94 Reels propios)
 El porcentaje de gente que pasa de largo al principio (`reels_skip_rate`) es lo que más se relaciona con el alcance: correlación de rangos −0,62 (tiempo medio visto, +0,53; % visto, +0,48; duración, +0,11).
 Alcance mediano: menos del 45 % pasa de largo, ~1.300 (7 Reels); 45-55 %, ~210 (24); 55-65 %, ~120 (23); más del 65 %, ~85 (40).
