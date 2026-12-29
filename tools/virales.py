@@ -12,8 +12,9 @@ CORTOS = ["retos de ahorro", "reto 52 semanas ahorro", "cómo ahorrar dinero", "
 LARGOS = ["cómo ahorrar dinero", "finanzas personales para principiantes", "cómo invertir desde cero España", "presupuesto mensual paso a paso", "interés compuesto", "independencia financiera España", "sobres de ahorro mensual", "alquilar o comprar vivienda España", "cómo organizar tu dinero", "economía explicada animación", "declaración de la renta explicada", "fondos indexados explicado"]
 TT = ["ahorro 2027", "sobres de ahorro", "ahorrar para un piso", "regla del dinero", "organizar sueldo", "reto ahorro pareja", "cuanto ahorrar cada mes"]
 
-def ytd(url, n, extra=()):
-    try: r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", str(n), "--extractor-args", "youtube:lang=es", *extra, url], capture_output=True, text=True, timeout=120)
+# lang=None: con la página en español, yt-dlp no lee las visualizaciones de los Shorts ni los suscriptores
+def ytd(url, n, lang="es"):
+    try: r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", str(n), *(["--extractor-args", f"youtube:lang={lang}"] if lang else []), url], capture_output=True, text=True, timeout=120)
     except subprocess.TimeoutExpired: return {}
     try: return json.loads(r.stdout) or {}
     except ValueError: return {}
@@ -37,7 +38,7 @@ def buscar(cred):
                 for e in d.get("entries") or []:
                     if e and e.get("id") and e["id"] not in vis and e.get("view_count"): vis.add(e["id"]); V.append(fila(e, q, tipo))
             if tipo == "corto":
-                for e in ytd(f"https://www.youtube.com/hashtag/{re.sub(r'[^a-z0-9ñ]', '', q.lower().translate(str.maketrans('áéíóú', 'aeiou')))}/shorts", 40).get("entries") or []:
+                for e in ytd(f"https://www.youtube.com/hashtag/{re.sub(r'[^a-z0-9ñ]', '', q.lower().translate(str.maketrans('áéíóú', 'aeiou')))}/shorts", 60, None).get("entries") or []:
                     if e and e.get("id") and e["id"] not in vis: vis.add(e["id"]); V.append(fila(e, q, "short"))
             print(f"YT {tipo} «{q}»: +{len(V) - n0}", flush=True)
     mejores = {}
@@ -47,7 +48,7 @@ def buscar(cred):
         cid, v = x
         o = {"canal_id": cid, "cuenta": v["cuenta"]}
         for p in ("shorts", "videos"):
-            d = ytd(f"https://www.youtube.com/channel/{cid}/{p}", 30); E = [e for e in d.get("entries") or [] if e]
+            d = ytd(f"https://www.youtube.com/channel/{cid}/{p}", 30, None); E = [e for e in d.get("entries") or [] if e]
             o["seguidores"] = o.get("seguidores") or d.get("channel_follower_count"); vs = [e["view_count"] for e in E if e.get("view_count") is not None]
             o[p] = {"n": len(vs), "mediana": st.median(vs) if vs else None, "max": max(vs) if vs else None, "top": [{"id": e["id"], "titulo": e.get("title"), "vistas": e.get("view_count"), "duracion": e.get("duration")} for e in sorted(E, key=lambda e: -(e.get("view_count") or 0))[:6]]}
         return o
