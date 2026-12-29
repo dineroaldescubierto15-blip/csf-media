@@ -101,8 +101,8 @@ def num(t):
 def lockups(d):
     out = {}
     for l in busca(d, "shortsLockupViewModel"):
-        i = (re.search(r"[\w-]{11}$", l.get("entityId") or "") or [None])[0]; o = l.get("overlayMetadata") or {}; t = (o.get("primaryText") or {}).get("content"); v = num((o.get("secondaryText") or {}).get("content"))
-        if i and v is not None: out[i] = {"id": i, "titulo": t, "vistas": v}
+        t = json.dumps(l, ensure_ascii=False); i = re.search(r'"videoId": "([\w-]{11})"', t) or re.search(r"/vi/([\w-]{11})/", t); v = num((re.search(r'"([\d.,]+[KMB]?) views"', t) or [None, None])[1])
+        if i and v is not None: out[i[1]] = {"id": i[1], "titulo": (l.get("accessibilityText") or ((l.get("overlayMetadata") or {}).get("primaryText") or {}).get("content") or "")[:140], "vistas": v}
     return list(out.values())
 
 def shorts():
