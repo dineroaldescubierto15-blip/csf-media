@@ -102,6 +102,22 @@ def toques(minutos, cada=3):
         time.sleep(max(.5, cada - (time.time() - t0)))
     print("FIN toques", n, "segundos:", seg[-20:])
 
+def formas():
+    """Diagnóstico (solo lee, sin textos ni nombres): cómo devuelve la API nuestros mensajes con botones."""
+    import collections
+    tok = os.environ["IG_TOKEN"].strip(); me, pag, ids, tokc = entrar(tok); c = collections.Counter(); after = None; nc = 0
+    for _ in range(12):
+        d = R.call("GET", f"{pag}/conversations", {"platform": "instagram", "limit": 20, "fields": "id,updated_time,messages.limit(6){created_time,from,message,attachments,is_unsupported}", **({"after": after} if after else {})}, tokc)
+        for conv in d.get("data", []):
+            nc += 1; ms = (conv.get("messages") or {}).get("data", []); toca = any(not propio(m, ids) and (m.get("message") or "").strip().lower() == BOTON.lower() for m in ms)
+            for m in ms:
+                a = (m.get("attachments") or {}).get("data", []); x = m.get("message") or ""
+                c[("nuestro" if propio(m, ids) else "suyo", "texto vacío" if not x else "ya está lista" if "ya está lista" in x else "segundo" if MARCA in x else "toque" if x.strip().lower() == BOTON.lower() else "otro texto", "adjuntos:" + "/".join(sorted({k for y in a for k in y}) or ["-"]), "claves:" + "/".join(sorted({k for y in a for k in (y.get("generic_template") or {})})), "hay toque" if toca else "")] += 1
+        after = d.get("paging", {}).get("cursors", {}).get("after")
+        if not after or not d.get("data"): break
+    print("CONVERSACIONES", nc)
+    for k, v in c.most_common(): print("FORMA", v, k)
+
 def balance(dias=3):
     """¿Sirve el botón para ganar seguidores? (29-12-2026, prueba E19). Solo recuentos: invitaciones, toques, quién ya seguía al tocar y quién NO seguía entonces y ahora sí."""
     tok = os.environ["IG_TOKEN"].strip(); me, pag, ids, tokc = entrar(tok); desde = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)
@@ -150,5 +166,5 @@ def prueba(minutos, palabra="BOTON"):
 
 if __name__ == "__main__":
     minutos = float(sys.argv[sys.argv.index("--minutos") + 1]) if "--minutos" in sys.argv else 60
-    try: balance() if "--balance" in sys.argv else toques(minutos) if "--toques" in sys.argv else prueba(minutos) if "--prueba" in sys.argv else sys.exit(__doc__)
+    try: formas() if "--formas" in sys.argv else balance() if "--balance" in sys.argv else toques(minutos) if "--toques" in sys.argv else prueba(minutos) if "--prueba" in sys.argv else sys.exit(__doc__)
     except KeyboardInterrupt: print("Toques: fin de la pasada")
