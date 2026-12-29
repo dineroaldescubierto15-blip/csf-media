@@ -4,7 +4,7 @@ la plantilla del Reel y el enlace a todas. Sin webhook: se leen las conversacion
 
   IG_TOKEN=... python3 tools/dm_boton.py --prueba [--minutos 60]   solo contesta a comentarios con la palabra de prueba (BOTON)
   IG_TOKEN=... python3 tools/dm_boton.py --toques [--minutos 58]   segundo mensaje a quien toca el botón (de fondo en responder-comentarios.yml)
-  IG_TOKEN=... python3 tools/dm_boton.py --balance                solo lee: cuántos tocan y cuántos empiezan a seguir (prueba E18)
+  IG_TOKEN=... python3 tools/dm_boton.py --balance                solo lee: cuántos tocan y cuántos empiezan a seguir (prueba E19)
 El primer mensaje lo envía responder_comentarios.py en los Reels con "boton": true en respuestas/claves.json.
 
 El segundo mensaje llega a quien toca el botón, siga o no la cuenta (las normas de spam prohíben condicionar un regalo a seguir).
@@ -103,7 +103,7 @@ def toques(minutos, cada=3):
     print("FIN toques", n, "segundos:", seg[-20:])
 
 def balance(dias=3):
-    """¿Sirve el botón para ganar seguidores? (29-12-2026, prueba E18). Solo recuentos: invitaciones, toques, quién ya seguía al tocar y quién NO seguía entonces y ahora sí."""
+    """¿Sirve el botón para ganar seguidores? (29-12-2026, prueba E19). Solo recuentos: invitaciones, toques, quién ya seguía al tocar y quién NO seguía entonces y ahora sí."""
     tok = os.environ["IG_TOKEN"].strip(); me, pag, ids, tokc = entrar(tok); desde = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)
     n = {"invitados": 0, "tocan": 0, "no_seguian_al_tocar": 0, "ahora_siguen": 0, "ya_no_se_sabe": 0}; after = None; TS = lambda s: datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
     for _ in range(30):
