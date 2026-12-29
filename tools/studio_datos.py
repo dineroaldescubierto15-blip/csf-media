@@ -204,7 +204,16 @@ def main(raw, nicho_dir, out):
                            "tira": rel, "pos": i, "de": len(ds), "stats": tst.get(x.name)})
             oj = J(ROOT / "generator" / "trials_orden.json", {}) or {}; od = oj.get(fam[6:], []); trials[-1]["cambia"] = oj.get("canvia", {}).get(x.name) or trials[-1]["cambia"]; t = trials[-1]; t["ordre"] = od.index(t["n"]) + 1 if t["n"] in od else 50 + t["n"]   # de més a menys diferent de l'original
     pub = (J(ROOT / "trials/publicados.json", {}) or {}).get("publicados", {}); plan = J(ROOT / "trials/plan.json", {}) or {}   # planning dels Reels de prova (tools/plan_trials.py)
+    # Vídeo lleuger de cada Reel de prova, per mirar-lo dins del Studio (prv/<slug>.mp4: publica'ls sempre amb la pàgina)
+    (out / "prv").mkdir(exist_ok=True)
+    def prv(s):
+        a, b = ROOT / "posts" / s / "reel.mp4", out / "prv" / f"{s}.mp4"
+        if not b.exists() or b.stat().st_mtime < a.stat().st_mtime:
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(a), "-vf", "scale=432:768", "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-movflags", "+faststart", str(b)], check=True)
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(3) as ex: list(ex.map(prv, [t["slug"] for t in trials]))
     for t in trials:
+        t["prv"] = f"prv/{t['slug']}.mp4"
         if t["slug"] in pub: t["pub"] = {k: pub[t["slug"]].get(k) for k in ("fecha", "permalink", "franja")}
     cuenta = J(raw / "cuenta.json", [])
     seguidores = J(raw / "seguidores.json", [])
