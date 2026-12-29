@@ -33,6 +33,9 @@ def main():
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import comprobar_regalo
     errores, avisos = comprobar_regalo.comprueba(slug)
     for x in avisos: print("aviso (regalo):", x)
+    import caption_check   # lo que se lee antes de «… más» y texto de robot (29-12-2026)
+    vista, e2, a2 = caption_check.revisa(post["caption"]); print("se lee primero:", vista); [print("aviso (caption):", x) for x in a2]
+    if e2: sys.exit(f"NO ENVIADO: arregla el caption de {slug}:\n- " + "\n- ".join(e2))
     if errores: sys.exit(f"NO ENVIADO: {slug} no enviaría bien su regalo:\n- " + "\n- ".join(errores))
     buttons = {"inline_keyboard": [[
         {"text": "✅ Aprobar", "callback_data": f"ok:{slug}"},

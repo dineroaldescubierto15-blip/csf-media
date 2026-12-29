@@ -93,3 +93,7 @@ Desde el 25-11-2026 (decisión de Pol) toda skill nueva se escanea **antes** de 
   Corre en local sin red ni claves; solo escribe el .glb en una carpeta temporal.
 - 15-12-2026: **bonedry** (wrong-nebula/bonedry, commit d9e34746, MIT): `tools/scan_skills.py` 15 SAFE. Solo el SKILL.md
   en el repo; el binario se compila desde el commit fijado en `render-3d.yml`. Sin red ni claves al ejecutarse.
+
+## 29-12-2026: `postzen-dev/instagram-agent-skill` (vídeo que envió Pol): NO instalada
+14 skills de Instagram (guiones, viral, caption, carrusel, perfil, plan, comentarios, mensajes, publicar…) que necesitan conectar la cuenta a PostZen, un servicio externo de pago con versión gratuita limitada. No se pudo leer el código (acceso al repositorio denegado en la sesión), así que no está revisada. Casi todo ya lo hacemos con nuestras estadísticas y con la API oficial.
+Se han hecho propias las dos ideas que faltaban: vista previa del caption antes de «… más» y filtro de texto de robot (`tools/caption_check.py`). Nunca dos robots contestando los mismos comentarios.
