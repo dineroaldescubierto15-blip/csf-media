@@ -287,7 +287,7 @@ def main():
     TAIL = 0.25 if spec.get("ritmo") else 0.5   # silencio tras la voz de cada escena ("ritmo": cortes más rápidos; la voz no cambia)
     durs = [max(float(sc.get("dur", 0)), (v + LEAD + TAIL) if v else 0) for sc, v in zip(scenes, vdur)]
     durs = [round(d * FPS) / FPS for d in durs]; total = sum(durs)
-    if not 3 <= total <= 90:
+    if not 3 <= total <= (1500 if (spec.get("personaje") or {}).get("llarg") else 90):   # los vídeos horizontales de YouTube pueden ser largos (docs/youtube.md)
         sys.exit("Un Reel debe durar entre 3 y 90 s (recomendado 15-30 s).")
     gen = ROOT / "generator"; html = gen / ".reel.html"; html.write_text(build_html(spec, fx.subs_timing(scenes, vdur, LEAD) if spec.get("subtitulos") else None), encoding="utf-8")
     frames_only = None

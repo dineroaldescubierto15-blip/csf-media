@@ -67,7 +67,7 @@ jobs:
           key: hf-qwen3-tts-1.7b-base-v1
 
       - name: Caché de la voz por escena
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: generator/.voice_cache
           key: voice-${{ inputs.slug }}-${{ github.run_id }}
@@ -97,6 +97,14 @@ jobs:
         env:
           CSF_VOZ_LIMPIA: "1"
         run: python generator/reel.py "generator/specs/$SLUG.json"
+
+      - name: Guardar la voz por escena (también si falla el dibujo, para no repetirla)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: generator/.voice_cache
+          key: voice-${{ inputs.slug }}-${{ github.run_id }}
 
       # Reels con el personaje (docs/personaje.md): reel.py genera la voz oficial tal cual y aquí se dibuja el vídeo encima
       - name: Dibujar el personaje (solo si el spec tiene "personaje")
