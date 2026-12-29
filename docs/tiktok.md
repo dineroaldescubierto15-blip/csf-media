@@ -46,3 +46,9 @@ el mismo día, se levantó la restricción y envió la apelación (respuesta en 
 ## Medir TikTok (27-12-2026)
 `tiktok-stats.yml` (diario, 03:25 UTC) lee el perfil público `@capitalsinfiltros` y guarda las cifras cifradas en `stats/tiktok.*.enc` (`CSF_CRYPTO_NOMBRE=tiktok`, archivo `nicho.json`). Si yt-dlp falla, prueba la analítica de Zernio.
 Un vídeo que está en `tiktok/publicados.json` y no sale en el perfil puede estar retirado o limitado: revísalo en la app.
+
+## Qué dicen los datos (29-12-2026, 31 vídeos propios y 1.202 del nicho en TikTok)
+- **Distribución baja desde la restricción del 22-12**: la mediana por vídeo era de 787 visualizaciones del 17 al 19-12 y es de 252 desde el 23-12, incluso en los que triunfan en Instagram. Encaja con un límite de alcance, pero no está demostrado: se confirma en la app (estado de la cuenta).
+- Los retos no tienen más visualizaciones que el resto, pero sí 2,5 veces más me gusta por visualización y casi todos los comentarios.
+- **Nicho: «pareja» es lo que más sobresale** (19 vídeos: mediana 6 veces la normal de su cuenta; el 63 % la triplica, frente al 20 % general). El mayor es el de las 52 semanas en pareja. Muestra pequeña: es una hipótesis para probar.
+- La duración casi no separa: no hace falta alargar los vídeos para TikTok.
