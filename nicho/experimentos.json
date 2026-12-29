@@ -271,6 +271,21 @@
    "inicio": "2026-12-28",
    "estado": "en prova",
    "evidencia": "csf-165 obre amb el personatge i csf-118 i csf-94 amb el tauler: els tres han funcionat, i no sabem quina portada ajuda més."
+  },
+  {
+   "id": "E18",
+   "nom": "Missatge amb botó de seguir als Reels de prova",
+   "hipotesi": "Enviar primer una invitació amb «Seguir la cuenta» i «Quiero mi plantilla» porta més seguidors que enviar la plantilla directament.",
+   "canvi": "Reels de prova del calendari i del 5, alternats: la meitat amb botó (\"boton\": true a respuestas/claves.json) i la meitat amb el missatge de sempre. Els de l’edat, sense botó.",
+   "campo": "",
+   "valores": "",
+   "metrica": "seguidors",
+   "metrica_nom": "seguidors nous per 1.000 comptes (dada de l’app de cada Reel) i toc del botó",
+   "inicio": "",
+   "estado": "en prova",
+   "evidencia": "",
+   "inici": "2026-12-29",
+   "nota": "Es decideix amb ≥ 5 vídeos publicats per grup. Suport: tools/dm_boton.py --balance."
   }
  ]
 }

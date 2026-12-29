@@ -1,6 +1,6 @@
 # Progreso guardado en el enlace personal (28-12-2026, petición de Pol)
 
-Pol: que los regalos queden guardados siempre, se puedan compartir y todo el mundo vea lo mismo sin depender del navegador. **En prueba con dos plantillas: `calendario.html` y `calendario-versiones.html` (el reto del 5 y sus variantes).**
+Pol: que los regalos queden guardados siempre, se puedan compartir y todo el mundo vea lo mismo sin depender del navegador. **ACTIVO desde el 29-12-2026 (probado con las páginas publicadas en Chromium y WebKit de iPhone: `probar-progreso.yml`). En dos plantillas: `calendario.html` y `calendario-versiones.html` (el reto del 5 y sus variantes).**
 
 ## Cómo va
 - Cada tablero vive en `…/plantillas/<plantilla>?t=<código>`. Quien abre ese enlace, desde donde sea, ve y marca lo mismo.

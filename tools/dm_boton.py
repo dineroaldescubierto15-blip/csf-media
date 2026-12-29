@@ -4,6 +4,7 @@ la plantilla del Reel y el enlace a todas. Sin webhook: se leen las conversacion
 
   IG_TOKEN=... python3 tools/dm_boton.py --prueba [--minutos 60]   solo contesta a comentarios con la palabra de prueba (BOTON)
   IG_TOKEN=... python3 tools/dm_boton.py --toques [--minutos 58]   segundo mensaje a quien toca el botón (de fondo en responder-comentarios.yml)
+  IG_TOKEN=... python3 tools/dm_boton.py --balance                solo lee: cuántos tocan y cuántos empiezan a seguir (prueba E18)
 El primer mensaje lo envía responder_comentarios.py en los Reels con "boton": true en respuestas/claves.json.
 
 El segundo mensaje llega a quien toca el botón, siga o no la cuenta (las normas de spam prohíben condicionar un regalo a seguir).
@@ -87,7 +88,7 @@ def toques(minutos, cada=3):
                 if i is None or ms[i]["id"] in hecho or any(MARCA in (m.get("message") or "") for m in ms[:i]): continue
                 hace = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.strptime(ms[i]["created_time"], "%Y-%m-%dT%H:%M:%S%z")).total_seconds()
                 if hace > 23 * 3600: continue  # fuera de la ventana de 24 h
-                quien = ms[i]["from"]["id"]; cfg = next((c for c in (cfg_de(m.get("message"), claves) for m in ms[i + 1:]) if c), None) or todas
+                quien = ms[i]["from"]["id"]; cfg = next((c for c in (cfg_de(m.get("message"), claves) for m in ms[i + 1:]) if c), None) or todas; cfg = R.con_tablero(cfg, quien, tok)  # su tablero personal, como en el mensaje único
                 try: sigue = R.call("GET", quien, {"fields": "is_user_follow_business"}, tok).get("is_user_follow_business")
                 except RuntimeError: sigue = None
                 try: R.call("POST", f"{me}/messages", {"recipient": {"id": quien}, "message": {"text": segundo(cfg, sigue)}}, tok)
@@ -100,6 +101,27 @@ def toques(minutos, cada=3):
             n["errores"] += 1; print("ERROR en los toques:", type(e).__name__, str(e)[:160] if isinstance(e, RuntimeError) else "", flush=True); time.sleep(min(60, 5 * n["errores"]))
         time.sleep(max(.5, cada - (time.time() - t0)))
     print("FIN toques", n, "segundos:", seg[-20:])
+
+def balance(dias=3):
+    """¿Sirve el botón para ganar seguidores? (29-12-2026, prueba E18). Solo recuentos: invitaciones, toques, quién ya seguía al tocar y quién NO seguía entonces y ahora sí."""
+    tok = os.environ["IG_TOKEN"].strip(); me, pag, ids, tokc = entrar(tok); desde = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)
+    n = {"invitados": 0, "tocan": 0, "no_seguian_al_tocar": 0, "ahora_siguen": 0, "ya_no_se_sabe": 0}; after = None; TS = lambda s: datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
+    for _ in range(30):
+        d = R.call("GET", f"{pag}/conversations", {"platform": "instagram", "limit": 25, "fields": "id,updated_time,messages.limit(10){created_time,from,message}", **({"after": after} if after else {})}, tokc)
+        for conv in d.get("data", []):
+            ms = (conv.get("messages") or {}).get("data", [])
+            if not any(propio(m, ids) and f"«{BOTON}»" in (m.get("message") or "") and TS(m["created_time"]) >= desde for m in ms): continue
+            n["invitados"] += 1; toque = next((m for m in ms if not propio(m, ids) and (m.get("message") or "").strip().lower() == BOTON.lower()), None)
+            if not toque: continue
+            n["tocan"] += 1
+            if not any("Todavía no nos sigues" in (m.get("message") or "") for m in ms): continue
+            n["no_seguian_al_tocar"] += 1
+            try: s = R.call("GET", toque["from"]["id"], {"fields": "is_user_follow_business"}, tok).get("is_user_follow_business")
+            except RuntimeError: s = None
+            n["ahora_siguen" if s else "ya_no_se_sabe"] += s is not False
+        after = d.get("paging", {}).get("cursors", {}).get("after")
+        if not after or not d.get("data") or TS(d["data"][-1]["updated_time"]) < desde: break
+    print("BALANCE", dias, "días:", n)
 
 def prueba(minutos, palabra="BOTON"):
     tok = os.environ["IG_TOKEN"].strip(); me, pag, ids, tokc = entrar(tok)
@@ -128,5 +150,5 @@ def prueba(minutos, palabra="BOTON"):
 
 if __name__ == "__main__":
     minutos = float(sys.argv[sys.argv.index("--minutos") + 1]) if "--minutos" in sys.argv else 60
-    try: toques(minutos) if "--toques" in sys.argv else prueba(minutos) if "--prueba" in sys.argv else sys.exit(__doc__)
+    try: balance() if "--balance" in sys.argv else toques(minutos) if "--toques" in sys.argv else prueba(minutos) if "--prueba" in sys.argv else sys.exit(__doc__)
     except KeyboardInterrupt: print("Toques: fin de la pasada")

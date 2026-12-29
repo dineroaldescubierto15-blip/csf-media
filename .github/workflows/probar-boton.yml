@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       minutos: {description: "Minutos de escucha", required: false, default: "60"}
-      modo: {description: "--prueba o --toques", required: false, default: "--toques"}
+      modo: {description: "--prueba, --toques o --balance (solo lee)", required: false, default: "--toques"}
 permissions:
   contents: read
 concurrency: {group: probar-boton, cancel-in-progress: true}
