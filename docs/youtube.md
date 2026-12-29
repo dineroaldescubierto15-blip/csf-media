@@ -1,0 +1,36 @@
+# YouTube de Capital Sin Filtros (29-12-2026, petición de Pol) · preparado, APAGADO
+
+Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Nada sale hasta que Pol cree el canal y lo apruebe (`youtube/config.json` → `"activo": false`).
+
+## 1. Requisitos para ganar dinero (páginas oficiales de YouTube, consultadas el 29-12-2026)
+| | Hasta el 31-1-2027 | Desde el 1-2-2027 (canales nuevos) |
+|---|---|---|
+| Anuncios | 1.000 suscriptores + 4.000 h en 12 meses, o 10 M de Shorts en 90 días | 1.000 suscriptores + **8.000 h** en 12 meses, o **20 M** de Shorts en 90 días |
+| Apoyo de los seguidores y tienda | 500 suscriptores + 3.000 h o 3 M de Shorts, y 3 vídeos en 90 días | igual (España está en la lista) |
+
+- Las visualizaciones del feed de Shorts no cuentan como horas: con Shorts solos no se llega. Los anuncios se plantean con vídeos largos.
+- 8.000 h son 120.000 visualizaciones si se ven 4 minutos de media.
+- Fuentes: support.google.com/youtube/answer/72851, /12843009 y /13429240.
+
+## 2. Reglas del canal que manda la política de YouTube
+- **«Contenido no auténtico»**: no monetizan los canales con vídeos de plantilla que casi no cambian ni los que usan un personaje de IA que **se presenta como un experto humano** y da consejos de finanzas (answer/1311392). Por eso:
+  1. La descripción del canal dice que el chico es un **personaje animado** y la voz, **sintética**, y que detrás hay una persona que elige y revisa los temas.
+  2. En YouTube, **nada en primera persona** («he hecho los números»): la prueba E9 no se aplica aquí. Ni consejos personalizados.
+  3. Cada vídeo aporta algo propio: una cuenta nueva, un caso, una comparación. Nunca el mismo guion con otra cifra.
+- Contenido alterado: la animación no exige aviso; las páginas oficiales no son del todo claras con una voz sintética realista, así que se marca (`containsSyntheticMedia`). YouTube dice que marcarlo no baja el alcance.
+- Azar y lotería, tampoco aquí.
+
+## 3. Shorts
+- Los enlaces de la descripción y los comentarios de un Short **no se pueden pulsar**, y no existe la respuesta por privado. Nunca «Comenta PALABRA»: el cierre es una pregunta o «guárdatelo», y el regalo va en el enlace del perfil del canal.
+- Versiones `yt-*` con otro cierre; `tools/youtube_publicar.py` no publica un vídeo cuya voz diga «Comenta».
+
+## 4. Vídeo largo (formato horizontal)
+- Spec con `"personaje": {"llarg": {"capitols": [["Título", índice de escena], …]}}`: `generator/personaje/llarg.js` lo dibuja en 1920×1080 con la escena a la derecha y, a la izquierda, capítulo, tarjeta de datos e **índice con todas las partes a la vista**. Misma voz y mismo workflow (`render-reel.yml`).
+- Piloto: `generator/llargs.py` → `yt-llarg-01` («Cómo ahorrar en 2027 según tu sueldo»). Las cuentas se comprueban en el propio script.
+- Descripción con capítulos (0:00 …), las plantillas y el aviso legal. Los enlaces se pueden pulsar cuando el canal tiene las funciones avanzadas activadas.
+
+## 5. Cómo se publica
+1. Pol crea el canal y lo verifica con el teléfono (miniaturas propias y vídeos de más de 15 minutos).
+2. **A mano al principio** (gratis): vídeo, título, descripción y miniatura listos en `posts/<slug>/youtube.json`.
+3. **Automático (Zernio)**: `youtube-publicar.yml`. El plan gratuito tiene 2 cuentas y ya están ocupadas (comprobado el 29-12-2026); una más costaba 6 $ al mes según su web. La API propia de Google deja los vídeos en privado hasta pasar una auditoría.
+4. Orden: `youtube/cola.json`, solo con vídeos aprobados por Pol.
