@@ -61,8 +61,9 @@ def comprueba(slug, claves=None, caption=None):
         otros = [s for s, o in K.items() if s != slug and (o.get("regalo") or o.get("reto")) and R.titulo(o) == nombre and o.get("web") and c.get("web") and o["web"] != c["web"]]
         if otros: (e if c.get("boton") else a).append(f"el regalo se llama igual que el de {otros[0]} y es otro")
         if c.get("boton"):
-            g = B.cfg_de(B.primero(dict(c, _slug=slug), "x")["attachment"]["payload"]["text"], claves)
-            if not g or g.get("web") != c.get("web"): e.append("con el mensaje de botón se enviaría otra plantilla")
+            g = B.por_boton(claves).get(B.texto(c).lower())   # el texto del botón dice qué plantilla es
+            if not g or g.get("web") != c.get("web"): e.append(f"otro regalo usa el mismo botón «{B.texto(c)}»: pon un «boton_texto» propio en claves.json")
+            if len(B.texto(c)) > 20: e.append("el texto del botón pasa de 20 caracteres")
     return e, a
 
 if __name__ == "__main__":

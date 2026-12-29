@@ -24,14 +24,25 @@ def entrar(tok):
     R.BASE = f"https://graph.facebook.com/{R.VER}"; R.call("GET", uid, {"fields": "id"}, tok)  # comprobado el 27-12-2026: <ig>/conversations funciona con este token
     return uid, uid, {uid}, tok
 
+def texto(cfg):
+    """Texto del botón. Cada regal té el seu (29-12-2026): al tocar-lo, el mateix text diu quina plantilla és, sense rellegir res."""
+    return cfg.get("boton_texto") or BOTON
+
+def por_boton(claves):
+    """texto del botón (minúsculas) → configuración del regalo. El genérico solo cuenta si lo usa un único regalo."""
+    m = {}
+    for s, c in claves["reels"].items():
+        if c.get("boton"): m.setdefault(texto(c).lower(), []).append(dict(c, _slug=s))
+    return {k: L[-1] if len({x.get("web") for x in L}) == 1 else None for k, L in m.items()} | ({} if BOTON.lower() in m else {BOTON.lower(): None})
+
 def primero(cfg, user=""):
     hola = f"¡@{user}, " if user else "¡"
     t = (f"{hola}{R.titulo(cfg)} ya está lista! 📩\n\n"
          "Cada día sale un reto de ahorro nuevo, con su plantilla gratis. Si no nos sigues, lo normal es que Instagram no te los enseñe.\n\n"
-         f"👉 Sigue la cuenta y no te pierdas ninguno.\n📥 Toca «{BOTON}» y te llega enseguida, con todas las demás.")
+         f"👉 Sigue la cuenta y no te pierdas ninguno.\n📥 Toca «{texto(cfg)}» y te llega enseguida, con todas las demás.")
     return {"attachment": {"type": "template", "payload": {"template_type": "button", "text": t[:640], "buttons": [
         {"type": "web_url", "url": PERFIL, "title": "Seguir la cuenta"},
-        {"type": "postback", "title": BOTON, "payload": "PLANTILLA|" + cfg.get("_slug", "")}]}}}
+        {"type": "postback", "title": texto(cfg), "payload": "PLANTILLA|" + cfg.get("_slug", "")}]}}}
 
 def segundo(cfg, sigue=None):
     enlace = cfg.get("web") or R.imagen(cfg)
@@ -72,6 +83,7 @@ def pulsados(me, pag, ids, tok, claves, n, detalle=False):
 def toques(minutos, cada=3):
     """Bucle rápido: cada ~3 s mira qué conversaciones han cambiado y solo lee esas. Corre de fondo en responder-comentarios.yml."""
     tok = os.environ["IG_TOKEN"].strip(); me, pag, ids, tokc = entrar(tok); claves = json.loads((R.ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))
+    botones = por_boton(claves); es_toque = lambda m: not propio(m, ids) and (m.get("message") or "").strip().lower() in botones
     todas = {"regalo": "todas las plantillas", "web": R.HUB}; fin = time.time() + minutos * 60; visto, hecho, falla = {}, set(), {}; n = {"toques": 0, "siguen": 0, "no_siguen": 0, "sin_dato": 0, "errores": 0}; seg = []; uso = 0
     while time.time() < fin:
         t0 = time.time()
@@ -84,11 +96,11 @@ def toques(minutos, cada=3):
                 if visto.get(conv["id"]) == conv["updated_time"]: continue
                 ms = R.call("GET", conv["id"], {"fields": "messages.limit(8){id,created_time,from,message}"}, tokc).get("messages", {}).get("data", [])
                 visto[conv["id"]] = conv["updated_time"]
-                i = next((k for k, m in enumerate(ms) if not propio(m, ids) and (m.get("message") or "").strip().lower() == BOTON.lower()), None)
+                i = next((k for k, m in enumerate(ms) if es_toque(m)), None)
                 if i is None or ms[i]["id"] in hecho or any(MARCA in (m.get("message") or "") for m in ms[:i]): continue
                 hace = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.strptime(ms[i]["created_time"], "%Y-%m-%dT%H:%M:%S%z")).total_seconds()
                 if hace > 23 * 3600: continue  # fuera de la ventana de 24 h
-                quien = ms[i]["from"]["id"]; cfg = next((c for c in (cfg_de(m.get("message"), claves) for m in ms[i + 1:]) if c), None) or todas; cfg = R.con_tablero(cfg, quien, tok)  # su tablero personal, como en el mensaje único
+                quien = ms[i]["from"]["id"]; cfg = botones[ms[i]["message"].strip().lower()] or next((c for c in (cfg_de(m.get("message"), claves) for m in ms[i + 1:]) if c), None) or todas; cfg = R.con_tablero(cfg, quien, tok)  # su tablero personal, como en el mensaje único
                 try: sigue = R.call("GET", quien, {"fields": "is_user_follow_business"}, tok).get("is_user_follow_business")
                 except RuntimeError: sigue = None
                 try: R.call("POST", f"{me}/messages", {"recipient": {"id": quien}, "message": {"text": segundo(cfg, sigue)}}, tok)
@@ -122,12 +134,13 @@ def balance(dias=3):
     """¿Sirve el botón para ganar seguidores? (29-12-2026, prueba E19). Solo recuentos: invitaciones, toques, quién ya seguía al tocar y quién NO seguía entonces y ahora sí."""
     tok = os.environ["IG_TOKEN"].strip(); me, pag, ids, tokc = entrar(tok); desde = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)
     n = {"invitados": 0, "tocan": 0, "no_seguian_al_tocar": 0, "ahora_siguen": 0, "ya_no_se_sabe": 0}; after = None; TS = lambda s: datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
+    botones = por_boton(json.loads((R.ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))); es_toque = lambda m: not propio(m, ids) and (m.get("message") or "").strip().lower() in botones
     for _ in range(30):
         d = R.call("GET", f"{pag}/conversations", {"platform": "instagram", "limit": 25, "fields": "id,updated_time,messages.limit(10){created_time,from,message}", **({"after": after} if after else {})}, tokc)
         for conv in d.get("data", []):
             ms = (conv.get("messages") or {}).get("data", [])
             if not any(propio(m, ids) and f"«{BOTON}»" in (m.get("message") or "") and TS(m["created_time"]) >= desde for m in ms): continue
-            n["invitados"] += 1; toque = next((m for m in ms if not propio(m, ids) and (m.get("message") or "").strip().lower() == BOTON.lower()), None)
+            n["invitados"] += 1; toque = next((m for m in ms if es_toque(m)), None)
             if not toque: continue
             n["tocan"] += 1
             if not any("Todavía no nos sigues" in (m.get("message") or "") for m in ms): continue
