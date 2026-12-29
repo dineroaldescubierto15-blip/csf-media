@@ -85,32 +85,21 @@
      }
     },
     {
-     "accion": "columnas",
+     "accion": "torres",
      "por": "cada semana, un poco más alto",
      "en": "así",
      "evento": "52.",
      "datos": {
-      "col": [
-       [
-        "1",
-        1
-       ],
-       [
-        "10",
-        10
-       ],
-       [
-        "25",
-        25
-       ],
-       [
-        "40",
-        40
-       ],
-       [
-        "52",
-        52
-       ]
+      "titulo": "CADA UNO",
+      "a": [
+       "Semana 1",
+       "1 €",
+       1
+      ],
+      "b": [
+       "Semana 52",
+       "52 €",
+       52
       ]
      }
     }
@@ -170,31 +159,20 @@
    "html": "<div></div>",
    "planos": [
     {
-     "accion": "columnas",
+     "accion": "torres",
      "por": "del revés: baja",
      "evento": "52",
      "datos": {
-      "col": [
-       [
-        "52",
-        52
-       ],
-       [
-        "40",
-        40
-       ],
-       [
-        "25",
-        25
-       ],
-       [
-        "10",
-        10
-       ],
-       [
-        "1",
-        1
-       ]
+      "titulo": "CADA UNO",
+      "a": [
+       "Enero",
+       "52 €",
+       52
+      ],
+      "b": [
+       "Diciembre",
+       "1 €",
+       1
       ]
      }
     },
