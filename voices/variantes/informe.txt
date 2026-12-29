@@ -1,27 +1,18 @@
-1. «¿Te parece mucho? Guarda una sí y una no y son trescientossesentaicinco euros.»
-   oído: ¿Te parece mucho? Guarda una sí y una no y son 365 euros.
-   pausas: mucho?→Guarda 400 ms
-2. «¿Te parece mucho? Guarda una sí y una no y son trescientosesentaicinco.»
-   oído: te parece mucho, guarda una si y una no y son 365.
-   pausas: mucho,→guarda 300 ms
-3. «¿Te parece mucho? Guarda una sí y una no y son trescientos sesentaicinco euros.»
-   oído: te parece mucho, guarda un así y una no y son 365 euros.
-   pausas: mucho,→guarda 260 ms
-4. «¿Te parece mucho? Guarda una sí y una no y son trescientos sesenta y cinco euros.»
-   oído: te parece mucho, guarda un así y una no y son 365 euros.
-   pausas: mucho,→guarda 320 ms
-5. «¿Te parece mucho? Guarda una sí y una no y ahorras trescientos sesentaicinco euros.»
-   oído: ¿Te parece mucho? Guarda una sí y una no, y ahorras 365 euros.
-   pausas: mucho?→Guarda 300 ms, no,→y 240 ms
-6. «Son ochocientos ochentaicuatro euros solo con tu cumpleaños.»
-   oído: Son 884 euros, solo con tu cumpleaños.
-   pausas: euros,→solo 240 ms
-7. «Son ochocientosochentaicuatro euros solo con tu cumpleaños.»
-   oído: Son 884 euros, solo con tu cumpleaños.
-   pausas: euros,→solo 220 ms
-8. «Son dos mil novecientos sesentaidós euros solo subiendo y bajando.»
-   oído: Son 2 .962 euros solo subiendo y bajando.
+1. «Comenta calendario y te llega la plantilla gratis.»
+   oído: Comenta calendario y te llega la plantilla gratis.
    pausas: ninguna
-9. «Son dos mil novecientosesentaidós euros solo subiendo y bajando.»
-   oído: Son 2 .962 euros, solo subiendo y bajando.
-   pausas: euros,→solo 180 ms
+2. «Y si comentas calendario te llega la plantilla gratis.»
+   oído: y si comentas calendario, te llega la plantilla gratis.
+   pausas: calendario,→te 180 ms
+3. «¿Mucho? Hazlo a la mitad y son seiscientosquince euros.»
+   oído: Mucho, hazlo a la mitad y son 615 euros.
+   pausas: ninguna
+4. «¿Te parece mucho? Hazlo a la mitad y son seiscientosquince euros.»
+   oído: ¿Te parece mucho? Hazlo a la mitad y son 615 euros.
+   pausas: mucho?→Hazlo 280 ms
+5. «El día cinco guardas cinco euros.»
+   oído: El día 5 guardas, 5 euros.
+   pausas: guardas,→5 180 ms
+6. «Cuando llega el cinco guardas cinco euros.»
+   oído: cuando llega el cinco guardas, cinco euros.
+   pausas: guardas,→cinco 220 ms
