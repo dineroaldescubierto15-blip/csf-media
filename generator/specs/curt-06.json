@@ -1,0 +1,318 @@
+{
+ "slug": "curt-06",
+ "voice": "csf",
+ "music_seed": 706,
+ "portada": {
+  "kicker": "EN PAREJA",
+  "tema": "claro",
+  "titulo": "¿A medias es justo?",
+  "cifra": "30 %",
+  "icono": "house",
+  "pose": "duda"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "look": {
+   "viu": 1
+  },
+  "entorno": "piso_vacio",
+  "analisis": {
+   "idea": "Pagar el alquiler a medias no pesa lo mismo si no se cobra lo mismo: la cuenta en tres pasos.",
+   "entornos": "El piso, el supermercado (lo que queda) y la cocina (la cuenta juntos).",
+   "nuevo": "Fondos de color por bloque (look.viu)"
+  }
+ },
+ "plan": {
+  "gancho": "Pagáis el alquiler a medias y a uno le quedan 1.350 euros. Al otro le quedan 750.",
+  "visual": "TikTok y Shorts",
+  "ganxo_tipus": "curiosidad"
+ },
+ "scenes": [
+  {
+   "voz": "Pagáis el alquiler a medias y a uno le quedan mil trescientoscincuenta euros. Al otro le quedan setecientoscincuenta.",
+   "texto": "Pagáis el alquiler a medias y a uno le quedan 1.350 euros. Al otro le quedan 750.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "lo que le queda a cada uno",
+     "evento": "750.",
+     "datos": {
+      "a": [
+       "A uno",
+       "1.350 €"
+      ],
+      "b": [
+       "Al otro",
+       "750 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ALQUILER A MEDIAS",
+    "a": [
+     "A uno le quedan",
+     "1.350 €"
+    ],
+    "b": [
+     "Al otro",
+     "750 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.3
+   }
+  },
+  {
+   "voz": "Uno cobra mil ochocientos y el otro mil doscientos. El piso son novecientos y ponéis cuatrocientoscincuenta cada uno.",
+   "texto": "Uno cobra 1.800 y el otro 1.200. El piso son 900 y ponéis 450 cada uno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "los dos sueldos",
+     "evento": "1.200.",
+     "datos": {
+      "titulo": "LO QUE COBRÁIS",
+      "a": [
+       "El otro",
+       "1.200 €",
+       1200
+      ],
+      "b": [
+       "Uno",
+       "1.800 €",
+       1800
+      ],
+      "dif": "+600 €"
+     }
+    },
+    {
+     "accion": "abrir_brazos",
+     "por": "el piso que pagan los dos",
+     "en": "piso",
+     "entorno": "piso_vacio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "A MEDIAS",
+    "nombres": [
+     "Cobra 1.800 €",
+     "Cobra 1.200 €"
+    ],
+    "lineas": [
+     [
+      "¿?",
+      "¿?",
+      "cobra"
+     ],
+     [
+      "450 €",
+      "450 €",
+      "450"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "La cifra es la misma pero el esfuerzo no. Y de ahí salen la compra, el transporte y las discusiones.",
+   "texto": "La cifra es la misma pero el esfuerzo no. Y de ahí salen la compra, el transporte y las discusiones.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "misma cifra, distinto esfuerzo",
+     "entorno": "supermercado",
+     "evento": "esfuerzo"
+    },
+    {
+     "accion": "negar",
+     "por": "y de ahí, la discusión",
+     "en": "ahí",
+     "entorno": "supermercado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿CUÁNTO PESA EL PISO?",
+    "a": [
+     "Al que cobra más",
+     "25 %"
+    ],
+    "b": [
+     "Al que cobra menos",
+     "38 %"
+    ],
+    "en": "misma",
+    "b_en": "esfuerzo"
+   }
+  },
+  {
+   "voz": "Se arregla con una cuenta de tres pasos. Uno es sumar los sueldos que son tres mil euros.",
+   "texto": "Se arregla con una cuenta de 3 pasos. Uno es sumar los sueldos, que son 3.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "tres pasos",
+     "entorno": "cocina",
+     "evento": "3"
+    },
+    {
+     "accion": "hucha",
+     "por": "los dos sueldos, juntos",
+     "en": "sumar",
+     "evento": "3.000",
+     "datos": {
+      "n": 6,
+      "euros": "1.800 + 1.200 = 3.000 €",
+      "txt": "1"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PASO 1 · SUMAD",
+    "cifra": "3.000 €",
+    "sub": "1.800 € + 1.200 €",
+    "en": "3.000",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "El dos es dividir el alquiler entre esa suma. Novecientos entre tres mil es un treinta por ciento.",
+   "texto": "El dos es dividir el alquiler entre esa suma. 900 entre 3.000 es un 30 por ciento.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "la división",
+     "entorno": "oficina",
+     "evento": "30"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PASO 2 · DIVIDID",
+    "cifra": "30 %",
+    "sub": "900 € ÷ 3.000 €",
+    "en": "30",
+    "sub_en": "ciento."
+   }
+  },
+  {
+   "voz": "Y en el tres cada uno pone el treinta por ciento de lo suyo. Son quinientoscuarenta y trescientossesenta euros.",
+   "texto": "Y en el tres cada uno pone el 30 por ciento de lo suyo. Son 540 y 360 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "ahora pesa igual",
+     "evento": "360",
+     "a": [
+      "De 1.800 €",
+      "540 €"
+     ],
+     "b": [
+      "De 1.200 €",
+      "360 €"
+     ],
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "PASO 3 · CADA UNO, SU 30 %",
+    "nombres": [
+     "Cobra 1.800 €",
+     "Cobra 1.200 €"
+    ],
+    "lineas": [
+     [
+      "450 €",
+      "450 €",
+      "tres"
+     ],
+     [
+      "540 €",
+      "360 €",
+      "360"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "El piso se paga igual. Y al que cobra menos le quedan noventa euros más cada mes.",
+   "texto": "El piso se paga igual. Y al que cobra menos le quedan 90 euros más cada mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "lo que queda ahora",
+     "evento": "90",
+     "datos": {
+      "a": [
+       "A uno",
+       "1.260 €"
+      ],
+      "b": [
+       "Al otro",
+       "840 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO QUE OS QUEDA AHORA",
+    "a": [
+     "A uno",
+     "1.260 €"
+    ],
+    "b": [
+     "Al otro",
+     "840 €"
+    ],
+    "en": "piso",
+    "b_en": "90"
+   }
+  },
+  {
+   "voz": "¿Vosotros cómo lo hacéis, a medias o según el sueldo? Envíaselo y haced la cuenta juntos.",
+   "texto": "¿Vosotros cómo lo hacéis, a medias o según el sueldo? Envíaselo y haced la cuenta juntos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "¿y vosotros?",
+     "entorno": "salon",
+     "expresion": "complice"
+    },
+    {
+     "accion": "saludar",
+     "por": "haced la cuenta",
+     "en": "Envíaselo",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿Y VOSOTROS?",
+    "a": [
+     "A medias",
+     "50 / 50"
+    ],
+    "b": [
+     "Según sueldo",
+     "60 / 40"
+    ],
+    "en": "medias",
+    "b_en": "sueldo?"
+   }
+  }
+ ]
+}

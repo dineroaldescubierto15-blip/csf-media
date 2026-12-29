@@ -1,0 +1,212 @@
+{
+ "slug": "curt-01",
+ "voice": "csf",
+ "music_seed": 701,
+ "portada": {
+  "kicker": "EL TRUCO DEL 99",
+  "tema": "negro",
+  "titulo": "Tu cabeza lee 10",
+  "cifra": "19,99 €",
+  "icono": "tag",
+  "pose": "duda"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "look": {
+   "viu": 1
+  },
+  "entorno": "tienda_ropa",
+  "analisis": {
+   "idea": "Por qué 19,99 parece mucho menos que 20.",
+   "entornos": "Tienda y supermercado: donde se ven los precios.",
+   "nuevo": "nada: etiquetas y datáfono ya existen"
+  }
+ },
+ "plan": {
+  "gancho": "Esto cuesta 19,99 euros. ¿En qué número te has fijado?",
+  "visual": "TikTok y Shorts",
+  "ganxo_tipus": "curiosidad"
+ },
+ "scenes": [
+  {
+   "voz": "Esto cuesta diecinueve euros con noventainueve. ¿En qué número te has fijado?",
+   "texto": "Esto cuesta 19,99 euros. ¿En qué número te has fijado?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "la etiqueta, en grande",
+     "evento": "19,99",
+     "datos": {
+      "gran": 1,
+      "precio": "19,99 €"
+     }
+    },
+    {
+     "accion": "pensar",
+     "por": "¿qué número has mirado?",
+     "en": "qué",
+     "entorno": "tienda_ropa"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿QUÉ NÚMERO MIRAS?",
+    "cifra": "19,99 €",
+    "sub": "solo un céntimo",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "En el uno. Y por un céntimo tu cabeza lo ve más barato de lo que es.",
+   "texto": "En el 1. Y por un céntimo tu cabeza lo ve más barato de lo que es.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "susurrar",
+     "por": "la trampa, en voz baja",
+     "entorno": "tienda_ropa",
+     "evento": "céntimo"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO QUE CUESTA Y LO QUE VES",
+    "a": [
+     "Cuesta",
+     "20 €"
+    ],
+    "b": [
+     "Parece",
+     "10 y pico"
+    ],
+    "en": "1.",
+    "b_en": "barato"
+   }
+  },
+  {
+   "voz": "Lo midieron dos investigadores en dos mil cinco y tiene nombre. Es el efecto del primer dígito.",
+   "texto": "Lo midieron dos investigadores en 2005 y tiene nombre. Es el efecto del primer dígito.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "el estudio",
+     "entorno": "biblioteca",
+     "evento": "2005"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TIENE NOMBRE",
+    "cifra": "1.er dígito",
+    "sub": "Thomas y Morwitz, 2005",
+    "en": "efecto",
+    "sub_en": "dígito."
+   }
+  },
+  {
+   "voz": "Pero solo funciona si cambia el primer número. De tres sesenta a tres cincuentainueve casi ni lo notas.",
+   "texto": "Pero solo funciona si cambia el primer número. De 3,60 a 3,59 casi ni lo notas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "aquí no funciona",
+     "entorno": "supermercado",
+     "evento": "solo"
+    },
+    {
+     "accion": "compra",
+     "por": "un producto de tres euros y pico",
+     "en": "3,60",
+     "evento": "3,59",
+     "datos": {
+      "cosa": "cafe",
+      "precio": "3,59 €",
+      "mas": ""
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿FUNCIONA?",
+    "a": [
+     "20 → 19,99",
+     "Sí"
+    ],
+    "b": [
+     "3,60 → 3,59",
+     "Casi no"
+    ],
+    "en": "cambia",
+    "b_en": "3,59"
+   }
+  },
+  {
+   "voz": "El arreglo es redondear hacia arriba antes de decidir. Cinco cosas así no son noventa y pico. Son cien euros.",
+   "texto": "El arreglo es redondear hacia arriba antes de decidir. Cinco cosas así no son noventa y pico. Son 100 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "cinco cosas",
+     "entorno": "tienda_ropa",
+     "evento": "Cinco"
+    },
+    {
+     "accion": "datafono",
+     "por": "la cuenta de verdad",
+     "en": "Son",
+     "evento": "100",
+     "datos": {
+      "cifra": "99,95 €",
+      "txt": "BIP"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CINCO COSAS DE 19,99 €",
+    "a": [
+     "Parecen",
+     "90 y pico"
+    ],
+    "b": [
+     "Pagas",
+     "100 €"
+    ],
+    "en": "noventa",
+    "b_en": "100"
+   }
+  },
+  {
+   "voz": "¿Cuál es el último precio que te la ha colado?",
+   "texto": "¿Cuál es el último precio que te la ha colado?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "vuelve la etiqueta: el bucle",
+     "evento": "colado?",
+     "datos": {
+      "gran": 1,
+      "precio": "19,99 €",
+      "real": "20 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "AHORA MÍRALO OTRA VEZ",
+    "cifra": "19,99 €",
+    "sub": "¿sigue pareciendo barato?",
+    "en": "Cuál",
+    "sub_en": "precio"
+   }
+  }
+ ]
+}

@@ -202,7 +202,7 @@ def plan(spec, audio, modelo):
     while t < dur - 1.8:
         c = [p["t"] + .3 for p in planos if abs(p["t"] + .3 - t) < .5]; parp.append(round(c[0] if c else t, 2)); t = parp[-1] + r.uniform(2, 3.6)
     return {"dur": dur, "finvoz": round(fin, 3), "palabras": pal, "subs": frases(txt), "env": env, "planos": planos, "tarjetas": sorted(tarj, key=lambda c: c["t"]), "parpadeos": parp,
-            "barra": [round(x, 3) for x in [*ini, fin]] if P.get("barra") else None, "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "entorno": P.get("entorno", "habitacion"), "bote": P.get("bote"), "look": P.get("look") or {}, "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True),
+            "barra": [round(x, 3) for x in [*ini, fin]] if P.get("barra") else None, "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "entorno": P.get("entorno", "habitacion"), "bote": P.get("bote"), "look": P.get("look") or {}, "inicis": [round(x, 3) for x in ini], "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True),
             "llarg": {"capitols": [[c, ini[i]] for c, i in P["llarg"]["capitols"]]} if P.get("llarg") else None}
 
 

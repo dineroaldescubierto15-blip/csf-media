@@ -1,0 +1,270 @@
+{
+ "slug": "curt-03",
+ "voice": "csf",
+ "music_seed": 703,
+ "portada": {
+  "kicker": "RETO EN PAREJA",
+  "tema": "claro",
+  "titulo": "5 € al día cada uno",
+  "cifra": "3.650 €",
+  "icono": "heart",
+  "pose": "alegria"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "look": {
+   "viu": 1
+  },
+  "entorno": "salon",
+  "bote": "JUNTOS",
+  "analisis": {
+   "idea": "Una tabla para guardar: lo que junta una pareja según lo que aparta al día.",
+   "entornos": "El salón de casa y el bote de los dos.",
+   "nuevo": "nada: tabla, botes y tablero ya existen"
+  }
+ },
+ "plan": {
+  "gancho": "5 euros al día cada uno son 3.650 euros en un año.",
+  "visual": "TikTok y Shorts",
+  "ganxo_tipus": "curiosidad"
+ },
+ "scenes": [
+  {
+   "voz": "Cinco euros al día cada uno son tres mil seiscientoscincuenta euros en un año.",
+   "texto": "5 euros al día cada uno son 3.650 euros en un año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote de los dos, lleno",
+     "evento": "3.650",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN PAREJA, EN UN AÑO",
+    "cifra": "3.650 €",
+    "sub": "5 € al día cada uno",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Y si os parece mucho mirad la tabla entera.",
+   "texto": "Y si os parece mucho, mirad la tabla entera.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la tabla, para guardar",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LOS DOS, EN UN AÑO",
+    "lineas": [
+     [
+      "1 € al día cada uno",
+      "¿?",
+      "mucho,"
+     ],
+     [
+      "3 €",
+      "¿?",
+      "mirad"
+     ],
+     [
+      "5 €",
+      "3.650 €",
+      "tabla"
+     ],
+     [
+      "10 €",
+      "¿?",
+      "entera."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Con un euro al día cada uno son setecientostreinta. Ya es un fin de semana fuera.",
+   "texto": "Con 1 euro al día cada uno son 730. Ya es un fin de semana fuera.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "un euro cada uno",
+     "evento": "730.",
+     "datos": {
+      "n": 2,
+      "euros": "1 € + 1 € al día",
+      "txt": "1"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LOS DOS, EN UN AÑO",
+    "lineas": [
+     [
+      "1 € al día cada uno",
+      "730 €",
+      "730."
+     ],
+     [
+      "3 €",
+      "¿?"
+     ],
+     [
+      "5 €",
+      "3.650 €"
+     ],
+     [
+      "10 €",
+      "¿?"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Con tres euros son dos mil cientonoventa. Es un café y una tostada que hacéis en casa.",
+   "texto": "Con 3 euros son 2.190. Es un café y una tostada que hacéis en casa.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "compra",
+     "por": "el café de fuera",
+     "evento": "2.190.",
+     "datos": {
+      "cosa": "cafe",
+      "precio": "3 €",
+      "mas": ""
+     }
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "en casa sale más barato",
+     "en": "hacéis",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LOS DOS, EN UN AÑO",
+    "lineas": [
+     [
+      "1 € al día cada uno",
+      "730 €"
+     ],
+     [
+      "3 €",
+      "2.190 €",
+      "2.190."
+     ],
+     [
+      "5 €",
+      "3.650 €"
+     ],
+     [
+      "10 €",
+      "¿?"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y con diez euros cada uno son siete mil trescientos euros.",
+   "texto": "Y con 10 euros cada uno son 7.300 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "de cinco a diez: el doble",
+     "evento": "7.300",
+     "datos": {
+      "titulo": "EN UN AÑO",
+      "a": [
+       "5 €",
+       "3.650 €",
+       3650
+      ],
+      "b": [
+       "10 €",
+       "7.300 €",
+       7300
+      ],
+      "dif": "+3.650 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LOS DOS, EN UN AÑO",
+    "lineas": [
+     [
+      "1 € al día cada uno",
+      "730 €"
+     ],
+     [
+      "3 €",
+      "2.190 €"
+     ],
+     [
+      "5 €",
+      "3.650 €"
+     ],
+     [
+      "10 €",
+      "7.300 €",
+      "7.300"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Guárdatelo y envíaselo a quien tiene que poner la otra mitad.",
+   "texto": "Guárdatelo y envíaselo a quien tiene que poner la otra mitad.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "guárdatelo",
+     "entorno": "cocina",
+     "evento": "Guárdatelo"
+    },
+    {
+     "accion": "saludar",
+     "por": "y envíaselo",
+     "en": "quien",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LOS DOS, EN UN AÑO",
+    "lineas": [
+     [
+      "1 € al día cada uno",
+      "730 €"
+     ],
+     [
+      "3 €",
+      "2.190 €"
+     ],
+     [
+      "5 €",
+      "3.650 €"
+     ],
+     [
+      "10 €",
+      "7.300 €"
+     ]
+    ]
+   }
+  }
+ ]
+}

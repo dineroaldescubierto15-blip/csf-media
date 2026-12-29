@@ -1,0 +1,379 @@
+{
+ "slug": "curt-05",
+ "voice": "csf",
+ "music_seed": 705,
+ "portada": {
+  "kicker": "RETO EN PAREJA",
+  "tema": "claro",
+  "titulo": "52 semanas, sin romperlo",
+  "cifra": "2.756 €",
+  "icono": "heart",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "look": {
+   "viu": 1
+  },
+  "entorno": "salon",
+  "bote": "JUNTOS",
+  "analisis": {
+   "idea": "El reto de las 52 semanas en pareja, con sus tres problemas resueltos.",
+   "entornos": "El salón (los dos), el supermercado en Navidad y la cocina (el domingo).",
+   "nuevo": "Fondos de color por bloque (look.viu)"
+  }
+ },
+ "plan": {
+  "gancho": "¿Empezáis el 1 de enero? Llegáis a Navidad con más de 2.700 euros. Pero hay 3 cosas que lo rompen.",
+  "visual": "TikTok y Shorts",
+  "ganxo_tipus": "curiosidad"
+ },
+ "scenes": [
+  {
+   "voz": "¿Empezáis el uno de enero? Llegáis a Navidad con más de dos mil setecientos euros. Pero hay tres cosas que lo rompen.",
+   "texto": "¿Empezáis el 1 de enero? Llegáis a Navidad con más de 2.700 euros. Pero hay 3 cosas que lo rompen.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero de los dos, llenándose",
+     "evento": "2.700",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "todas": 1
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "y tres problemas",
+     "en": "Pero",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TU PAREJA Y TÚ, EN 2027",
+    "cifra": "2.756 €",
+    "sub": "pero 3 cosas lo rompen",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de las cincuentaidós semanas. La primera ponéis un euro cada uno y la segunda dos euros. Y así hasta cincuentaidós.",
+   "texto": "Es el reto de las 52 semanas. La primera ponéis 1 euro cada uno y la segunda 2 euros. Y así hasta 52.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "semana a semana",
+     "evento": "segunda",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "tacha": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "accion": "columnas",
+     "por": "cada semana, un poco más alto",
+     "en": "así",
+     "evento": "52.",
+     "datos": {
+      "col": [
+       [
+        "1",
+        1
+       ],
+       [
+        "10",
+        10
+       ],
+       [
+        "25",
+        25
+       ],
+       [
+        "40",
+        40
+       ],
+       [
+        "52",
+        52
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "CADA SEMANA",
+    "nombres": [
+     "Tú",
+     "Tu pareja"
+    ],
+    "lineas": [
+     [
+      "1 €",
+      "1 €",
+      "1"
+     ],
+     [
+      "2 €",
+      "2 €",
+      "2"
+     ],
+     [
+      "52 €",
+      "52 €",
+      "52."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "El primer problema es diciembre. Las cuatro últimas semanas son doscientosdós euros cada uno en plena Navidad.",
+   "texto": "El primer problema es diciembre. Las 4 últimas semanas son 202 euros cada uno en plena Navidad.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "arbol",
+     "por": "diciembre y lo más caro del reto",
+     "evento": "202",
+     "datos": {
+      "cartel": "202 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PROBLEMA 1 · DICIEMBRE",
+    "cifra": "202 €",
+    "sub": "cada uno, en 4 semanas",
+    "en": "202",
+    "sub_en": "Navidad."
+   }
+  },
+  {
+   "voz": "Así que hacedlo al revés. En enero empezáis por cincuentaidós y en Navidad ponéis cuatro, tres, dos y uno.",
+   "texto": "Así que hacedlo al revés. En enero empezáis por 52 y en Navidad ponéis 4, 3, 2 y 1.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "columnas",
+     "por": "del revés: baja",
+     "evento": "52",
+     "datos": {
+      "col": [
+       [
+        "52",
+        52
+       ],
+       [
+        "40",
+        40
+       ],
+       [
+        "25",
+        25
+       ],
+       [
+        "10",
+        10
+       ],
+       [
+        "1",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "accion": "aplaudir",
+     "por": "mucho mejor",
+     "en": "Navidad",
+     "entorno": "salon_navidad"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LAS 4 ÚLTIMAS SEMANAS",
+    "a": [
+     "Normal",
+     "202 €"
+    ],
+    "b": [
+     "Al revés",
+     "10 €"
+    ],
+    "en": "revés.",
+    "b_en": "Navidad"
+   }
+  },
+  {
+   "voz": "El segundo problema es que uno cobre menos. Entonces no vais a medias. Si cobráis mil ochocientos y mil doscientos cambia el reparto. Uno pone sesenta de cada cien y el otro cuarenta.",
+   "texto": "El segundo problema es que uno cobre menos. Entonces no vais a medias. Si cobráis 1.800 y 1.200 cambia el reparto. Uno pone 60 de cada 100 y el otro 40.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "¿y si uno cobra menos?",
+     "entorno": "oficina",
+     "evento": "menos."
+    },
+    {
+     "accion": "balanza",
+     "por": "repartido según lo que cobra cada uno",
+     "en": "Si",
+     "evento": "40.",
+     "a": [
+      "1.800 €",
+      "60 €"
+     ],
+     "b": [
+      "1.200 €",
+      "40 €"
+     ],
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "PROBLEMA 2 · UNO COBRA MENOS",
+    "nombres": [
+     "Cobra 1.800 €",
+     "Cobra 1.200 €"
+    ],
+    "lineas": [
+     [
+      "50 €",
+      "50 €",
+      "segundo"
+     ],
+     [
+      "60 €",
+      "40 €",
+      "60"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y el tercero es olvidarse. Poned un día fijo y quien se olvide paga el desayuno del domingo.",
+   "texto": "Y el tercero es olvidarse. Poned un día fijo y quien se olvide paga el desayuno del domingo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "xat",
+     "por": "el aviso de cada domingo",
+     "evento": "fijo",
+     "datos": {
+      "nom": "Reto 2027 💛",
+      "m": [
+       [
+        "jo",
+        "Es domingo 👀"
+       ],
+       [
+        "ell",
+        "Uy, se me ha olvidado"
+       ],
+       [
+        "jo",
+        "Te toca desayuno 🥐"
+       ]
+      ]
+     }
+    },
+    {
+     "accion": "pagar",
+     "por": "quien falla, invita",
+     "en": "paga",
+     "evento": "desayuno",
+     "entorno": "cafeteria",
+     "cifra": "8,40 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PROBLEMA 3 · OLVIDARSE",
+    "cifra": "Domingo",
+    "sub": "quien se olvida, paga",
+    "en": "fijo",
+    "sub_en": "paga"
+   }
+  },
+  {
+   "voz": "¿Y si no tienes pareja? Con tu hermana o con tu mejor amigo suma lo mismo.",
+   "texto": "¿Y si no tienes pareja? Con tu hermana o con tu mejor amigo suma lo mismo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "tu parte y la suya",
+     "evento": "mismo.",
+     "datos": {
+      "a": [
+       "Tú",
+       "1.378 €"
+      ],
+      "b": [
+       "Quien quieras",
+       "1.378 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SIN PAREJA TAMBIÉN",
+    "a": [
+     "Tú",
+     "1.378 €"
+    ],
+    "b": [
+     "Quien quieras",
+     "1.378 €"
+    ],
+    "en": "pareja?",
+    "b_en": "hermana"
+   }
+  },
+  {
+   "voz": "Guárdatelo para el uno de enero y envíaselo a quien lo haría contigo.",
+   "texto": "Guárdatelo para el 1 de enero y envíaselo a quien lo haría contigo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero vacío: os toca",
+     "evento": "contigo.",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EMPEZÁIS EL 1 DE ENERO",
+    "cifra": "2.756 €",
+    "sub": "guárdatelo y envíaselo",
+    "en": "Guárdatelo",
+    "sub_en": "envíaselo"
+   }
+  }
+ ]
+}

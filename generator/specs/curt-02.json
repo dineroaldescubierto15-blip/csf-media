@@ -1,0 +1,248 @@
+{
+ "slug": "curt-02",
+ "voice": "csf",
+ "music_seed": 702,
+ "portada": {
+  "kicker": "MISMO SUELDO",
+  "tema": "negro",
+  "titulo": "Uno ahorra. El otro, 0",
+  "cifra": "1.200 €",
+  "icono": "wallet",
+  "pose": "serio"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "look": {
+   "viu": 1
+  },
+  "entorno": "oficina",
+  "analisis": {
+   "idea": "Con el mismo sueldo, ahorrar primero o ahorrar lo que sobra cambia el final del año.",
+   "entornos": "Oficina (el sueldo), restaurante (el gasto) y cocina (la cuenta).",
+   "nuevo": "nada: torres, botes y calendario ya existen"
+  }
+ },
+ "plan": {
+  "gancho": "Ana y Luis cobran lo mismo. En diciembre ella tiene 1.200 euros y él cero.",
+  "visual": "TikTok y Shorts",
+  "ganxo_tipus": "curiosidad"
+ },
+ "scenes": [
+  {
+   "voz": "Ana y Luis cobran lo mismo. En diciembre ella tiene mil doscientos euros y él cero.",
+   "texto": "Ana y Luis cobran lo mismo. En diciembre ella tiene 1.200 euros y él cero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "dos montones, el mismo sueldo",
+     "evento": "cero.",
+     "datos": {
+      "titulo": "EN DICIEMBRE",
+      "a": [
+       "Luis",
+       "0 €",
+       0
+      ],
+      "b": [
+       "Ana",
+       "1.200 €",
+       1200
+      ],
+      "dif": "+1.200 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL MISMO SUELDO",
+    "a": [
+     "Ana",
+     "1.200 €"
+    ],
+    "b": [
+     "Luis",
+     "0 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.3
+   }
+  },
+  {
+   "voz": "Y ella no gana más ni ha hecho nada raro. Solo cambió el orden.",
+   "texto": "Y ella no gana más ni ha hecho nada raro. Solo cambió el orden.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "nada raro",
+     "entorno": "oficina",
+     "evento": "raro."
+    },
+    {
+     "accion": "susurrar",
+     "por": "la clave",
+     "en": "Solo",
+     "entorno": "oficina",
+     "evento": "orden."
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿QUÉ HA CAMBIADO?",
+    "cifra": "¿?",
+    "sub": "una sola cosa",
+    "en": "Solo",
+    "sub_en": "orden."
+   }
+  },
+  {
+   "voz": "Luis paga todo y guarda lo que sobra. A final de mes casi nunca sobra.",
+   "texto": "Luis paga todo y guarda lo que sobra. A final de mes casi nunca sobra.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pagar",
+     "por": "Luis paga primero",
+     "entorno": "restaurante",
+     "evento": "paga",
+     "cifra": "24 €"
+    },
+    {
+     "accion": "saldo",
+     "por": "y no queda nada",
+     "en": "A",
+     "evento": "nunca",
+     "datos": {
+      "de": 1500,
+      "a": 0,
+      "base": 1500,
+      "txt": "sobra 0 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LUIS",
+    "lineas": [
+     [
+      "1 · Gasta",
+      "todo el mes",
+      "paga"
+     ],
+     [
+      "2 · Guarda",
+      "lo que sobra",
+      "guarda"
+     ],
+     [
+      "Queda",
+      "0 €",
+      "nunca"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Ana cobra y ese mismo día aparta cien euros. Luego vive con el resto.",
+   "texto": "Ana cobra y ese mismo día aparta 100 euros. Luego vive con el resto.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "cien, el primer día",
+     "evento": "100",
+     "datos": {
+      "n": 5,
+      "euros": "100 € el día 1",
+      "txt": "100"
+     }
+    },
+    {
+     "accion": "caminar",
+     "por": "y sigue con su vida",
+     "en": "Luego"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "ANA",
+    "lineas": [
+     [
+      "1 · Guarda",
+      "100 €",
+      "100"
+     ],
+     [
+      "2 · Vive",
+      "con el resto",
+      "vive"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Cien al mes por doce meses son mil doscientos euros.",
+   "texto": "100 al mes por 12 meses son 1.200 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "doce casillas, doce meses",
+     "evento": "1.200",
+     "datos": {
+      "titol": "12 MESES",
+      "n": 12,
+      "cols": 4,
+      "todas": 1,
+      "euros": "1.200 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "100 € × 12",
+    "cifra": "1.200 €",
+    "sub": "en un año",
+    "en": "1.200",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Hazlo con una transferencia automática el día que cobras y se te olvida. ¿Tú eres Ana o Luis?",
+   "texto": "Hazlo con una transferencia automática el día que cobras y se te olvida. ¿Tú eres Ana o Luis?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "la transferencia automática",
+     "entorno": "cocina",
+     "evento": "automática"
+    },
+    {
+     "accion": "cara",
+     "por": "¿cuál eres tú?",
+     "en": "Tú",
+     "entorno": "cocina",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿CUÁL ERES TÚ?",
+    "a": [
+     "Ana",
+     "guarda 1.º"
+    ],
+    "b": [
+     "Luis",
+     "gasta 1.º"
+    ],
+    "en": "Ana",
+    "b_en": "Luis?"
+   }
+  }
+ ]
+}

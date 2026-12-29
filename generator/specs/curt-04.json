@@ -1,0 +1,250 @@
+{
+ "slug": "curt-04",
+ "voice": "csf",
+ "music_seed": 704,
+ "portada": {
+  "kicker": "TU PRIMER PISO",
+  "tema": "negro",
+  "titulo": "Antes de la hipoteca",
+  "cifra": "45.000 €",
+  "icono": "house",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "look": {
+   "viu": 1
+  },
+  "entorno": "piso_vacio",
+  "analisis": {
+   "idea": "Lo que hay que tener ahorrado para un piso de 150.000 €.",
+   "entornos": "El piso vacío, el banco y la cocina de casa.",
+   "nuevo": "nada: torres, botes y sitios ya existen"
+  }
+ },
+ "plan": {
+  "gancho": "¿Un piso de 150.000 euros? Te hacen falta unos 45.000 ahorrados.",
+  "visual": "TikTok y Shorts",
+  "ganxo_tipus": "curiosidad"
+ },
+ "scenes": [
+  {
+   "voz": "¿Un piso de cientocincuentamil euros? Te hacen falta unos cuarentaicincomil ahorrados.",
+   "texto": "¿Un piso de 150.000 euros? Te hacen falta unos 45.000 ahorrados.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "el piso vacío",
+     "entorno": "piso_vacio",
+     "letrero": "SE VENDE"
+    },
+    {
+     "accion": "dos_botes",
+     "por": "lo que cuesta y lo que pones tú",
+     "en": "Te",
+     "evento": "45.000",
+     "datos": {
+      "a": [
+       "El piso",
+       "150.000 €"
+      ],
+      "b": [
+       "Tú pones",
+       "45.000 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TU PRIMER PISO",
+    "a": [
+     "Cuesta",
+     "150.000 €"
+    ],
+    "b": [
+     "Tú pones",
+     "45.000 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.3
+   }
+  },
+  {
+   "voz": "Y no es solo la entrada. Falta una parte que casi nadie cuenta.",
+   "texto": "Y no es solo la entrada. Falta una parte que mucha gente se deja.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "susurrar",
+     "por": "falta algo",
+     "entorno": "banco",
+     "evento": "Falta"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LOS 45.000 €",
+    "cifra": "¿?",
+    "sub": "no es solo la entrada",
+    "en": "Falta",
+    "sub_en": "parte"
+   }
+  },
+  {
+   "voz": "El banco suele prestar hasta el ochenta por ciento. El veinte lo pones tú y son treintamil euros.",
+   "texto": "El banco suele prestar hasta el 80 por ciento. El 20 lo pones tú y son 30.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "el reparto del banco",
+     "entorno": "banco"
+    },
+    {
+     "accion": "saldo",
+     "por": "tu parte",
+     "en": "20",
+     "evento": "30.000",
+     "datos": {
+      "de": 45000,
+      "a": 15000,
+      "base": 45000,
+      "txt": "−30.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "PISO DE 150.000 €",
+    "lineas": [
+     [
+      "Entrada (20 %)",
+      "30.000 €",
+      "30.000"
+     ],
+     [
+      "¿?",
+      "¿?"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y luego vienen los impuestos y los gastos. Son unos quincemil más y dependen de tu comunidad.",
+   "texto": "Y luego vienen los impuestos y los gastos. Son unos 15.000 más y dependen de tu comunidad.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "impuestos, notaría y registro",
+     "evento": "15.000",
+     "datos": {
+      "titulo": "GASTOS",
+      "lineas": [
+       "Impuesto",
+       "Notaría",
+       "Registro",
+       "Gestoría"
+      ],
+      "sello": "15.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "PISO DE 150.000 €",
+    "lineas": [
+     [
+      "Entrada (20 %)",
+      "30.000 €"
+     ],
+     [
+      "Impuestos y gastos",
+      "15.000 €",
+      "15.000"
+     ],
+     [
+      "Total",
+      "45.000 €",
+      "comunidad."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "En cinco años son setecientoscincuenta euros al mes. En pareja la mitad cada uno.",
+   "texto": "En 5 años son 750 euros al mes. En pareja, la mitad cada uno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "lo que toca cada mes",
+     "entorno": "cocina",
+     "evento": "750"
+    },
+    {
+     "accion": "dos_botes",
+     "por": "a medias",
+     "en": "pareja,",
+     "evento": "mitad",
+     "datos": {
+      "a": [
+       "Tú",
+       "375 €"
+      ],
+      "b": [
+       "Tu pareja",
+       "375 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN 5 AÑOS",
+    "a": [
+     "Tú solo",
+     "750 €/mes"
+    ],
+    "b": [
+     "En pareja",
+     "375 €/mes"
+    ],
+    "en": "750",
+    "b_en": "mitad"
+   }
+  },
+  {
+   "voz": "Y pregunta por los avales y las rebajas para jóvenes de tu comunidad. ¿Cuánto cuesta un piso donde vives?",
+   "texto": "Y pregunta por los avales y las rebajas para jóvenes de tu comunidad. ¿Cuánto cuesta un piso donde vives?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "la ayuda que existe",
+     "entorno": "banco",
+     "evento": "avales"
+    },
+    {
+     "accion": "pensar",
+     "por": "¿y en tu ciudad?",
+     "en": "Cuánto",
+     "entorno": "piso_vacio",
+     "letrero": "SE VENDE"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿Y DONDE VIVES TÚ?",
+    "cifra": "¿? €",
+    "sub": "pregunta por los avales",
+    "en": "Cuánto",
+    "sub_en": "vives?"
+   }
+  }
+ ]
+}
