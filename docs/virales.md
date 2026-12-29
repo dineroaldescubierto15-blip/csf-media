@@ -41,4 +41,4 @@ La mediana por Short de esos canales es de unas 1.200 visualizaciones; la de los
 
 ## Voz (24 vídeos medidos, medianas)
 6,7 sílabas por segundo, 9,5 sílabas de un tirón, pausas de 320 ms y final de frase −2,7 semitonos. La nuestra: 6-6,5, 11-20, 320-360 ms y **−6 a −7**. Lo que nos separa es cuánto baja al acabar cada frase. Pruebas para escuchar en `voices/laboratorio/` (`tools/veu_laboratori.py`):
-generar la escena de una vez quita pausas pero no sube el final; el guion escrito como una conversación (preguntas, «pues», «y ojo») lo deja en −4,2.
+generar la escena de una vez quita pausas pero no sube el final; el guion escrito como una conversación (preguntas, «pues», «y ojo») lo deja en −4,2 en un texto y −6,5 en el otro. La mejor media de los dos textos: `mixta` (conversación + frases del medio acabadas en coma), −1,4 y −5,0. Es una sola toma por versión; decide Pol de oído.
