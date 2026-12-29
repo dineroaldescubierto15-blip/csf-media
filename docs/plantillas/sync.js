@@ -2,7 +2,7 @@
 // ?t=<código> = tablero de una persona (llega por mensaje privado) · &j=1 = tablero compartido por otra persona
 // Sin servicio (API vacía, sin conexión o caído), la plantilla funciona como siempre: en el móvil. Los cambios sin enviar se mandan al volver.
 window.CSFSync=(function(){
- var API="",Q=new URLSearchParams(location.search),RE=/^[A-Za-z0-9_-]{16,40}$/,T=RE.test(Q.get("t")||"")?Q.get("t"):"",J=Q.get("j")==="1",K0="",KP="",con=null,base={},v=0,enviando=false,otra=false,toque=Date.now(),caja,est,seme=null;
+ var API="https://csf-progreso.capitalsinfiltros.workers.dev",Q=new URLSearchParams(location.search),RE=/^[A-Za-z0-9_-]{16,40}$/,T=RE.test(Q.get("t")||"")?Q.get("t"):"",J=Q.get("j")==="1",K0="",KP="",con=null,base={},v=0,enviando=false,otra=false,toque=Date.now(),caja,est,seme=null;
  var ls=function(k,x){try{if(x===undefined)return localStorage.getItem(k);if(x===null)localStorage.removeItem(k);else localStorage.setItem(k,x)}catch(e){}return null};
  var leeJ=function(k){try{return JSON.parse(ls(k)||"null")}catch(e){return null}},copia=function(o){return JSON.parse(JSON.stringify(o))},pl=function(o){return o&&typeof o==="object"&&!Array.isArray(o)};
  function dif(a,b){var p={},k;for(k in b)if(pl(b[k])){var s=dif(pl(a[k])?a[k]:{},b[k]);if(Object.keys(s).length||!(k in a))p[k]=s}else if(JSON.stringify(a[k])!==JSON.stringify(b[k]))p[k]=b[k];for(k in a)if(!(k in b))p[k]=null;return p}
