@@ -1,0 +1,48 @@
+# Vídeos virales de cuentas pequeñas y panorama de YouTube (29-12-2026, petición de Pol; tools/virales.py). Solo lectura.
+# Los vídeos se bajan a una carpeta temporal, se miden y se borran; los datos se guardan CIFRADOS (el repo es público).
+name: Virales de cuentas pequeñas
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo: {description: "buscar o analizar", default: "buscar"}
+      arg: {description: "buscar: créditos de ScrapeCreators que puede gastar; analizar: enlaces separados por espacios", default: "0"}
+      nombre: {description: "nombre del archivo cifrado", default: "virales"}
+
+permissions:
+  contents: write
+
+jobs:
+  virales:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Herramientas
+        env: {MODO: "${{ inputs.modo }}"}
+        run: |
+          pip install -q -U yt-dlp cryptography
+          [ "$MODO" = analizar ] || exit 0
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-spa
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs==4.0.1 soundfile praat-parselmouth faster-whisper "av<14" "numpy<2" "opencv-python-headless<4.12"
+      - name: Ejecutar
+        env:
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+          NICHO_DIR: ${{ runner.temp }}/v
+          REF_DIR: ${{ runner.temp }}/v
+          HF_HUB_DISABLE_XET: "1"
+          MODO: ${{ inputs.modo }}
+          ARG: ${{ inputs.arg }}
+          CSF_CRYPTO_NOMBRE: ${{ inputs.nombre }}
+        run: |
+          case "$MODO" in buscar|analizar) ;; *) exit 1;; esac
+          case "$CSF_CRYPTO_NOMBRE" in virales*) case "$CSF_CRYPTO_NOMBRE" in *[!a-z0-9]*) exit 1;; esac;; *) exit 1;; esac
+          set -f; python3 tools/virales.py "$MODO" $ARG
+          [ -d "$REF_DIR/hojas" ] && (cd "$REF_DIR" && tar cf hojas.tar hojas)
+          python3 tools/stats_crypto.py cifrar "$REF_DIR"; rm -rf "$REF_DIR"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/virales*.enc; git commit -m "Virales: datos cifrados ($(date -u +%F))"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1

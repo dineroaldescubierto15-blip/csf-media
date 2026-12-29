@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Vídeos virales de cuentas pequeñas y panorama de YouTube (29-12-2026, petición de Pol). Solo lectura: no comenta, no sigue, no copia vídeos.
+
+  NICHO_DIR=<temporal> python3 tools/virales.py buscar [créditos]     YouTube (yt-dlp, páginas públicas) y, si hay créditos de ScrapeCreators, TikTok -> nicho.json
+  REF_DIR=<temporal> python3 tools/virales.py analizar <url> [...]     baja cada vídeo a una carpeta temporal, mide forma, voz y transcripción y lo borra -> referencias.json, voces.json, hojas/
+Lo ejecuta .github/workflows/virales.yml. Los datos de terceros se guardan CIFRADOS (stats/virales*.enc). Conclusiones (agregadas): docs/virales.md"""
+import base64, json, os, pathlib, re, statistics as st, subprocess, sys, tempfile, urllib.parse
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+
+CORTOS = ["retos de ahorro", "reto 52 semanas ahorro", "cómo ahorrar dinero", "sobres de ahorro", "ahorrar en pareja", "método kakebo", "regla 50 30 20", "interés compuesto explicado", "finanzas personales España",
+          "cuánto dinero deberías tener ahorrado", "ahorrar 1000 euros", "cómo invertir 100 euros al mes", "sueldo neto España", "dividir gastos pareja", "ahorrar para la entrada de un piso", "errores con el dinero", "gastos hormiga", "alquilar o comprar casa", "fondo de emergencia", "trucos para ahorrar en casa"]
+LARGOS = ["cómo ahorrar dinero", "finanzas personales para principiantes", "cómo invertir desde cero España", "presupuesto mensual paso a paso", "interés compuesto", "independencia financiera España", "sobres de ahorro mensual", "alquilar o comprar vivienda España", "cómo organizar tu dinero", "economía explicada animación", "declaración de la renta explicada", "fondos indexados explicado"]
+TT = ["ahorro 2027", "sobres de ahorro", "ahorrar para un piso", "regla del dinero", "organizar sueldo", "reto ahorro pareja", "cuanto ahorrar cada mes"]
+
+def ytd(url, n, extra=()):
+    r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", str(n), "--extractor-args", "youtube:lang=es", *extra, url], capture_output=True, text=True, timeout=180)
+    try: return json.loads(r.stdout)
+    except ValueError: print("  yt-dlp:", r.stderr[-200:]); return {}
+
+def sp(corto, orden=0):
+    """Filtro de búsqueda de YouTube: este año, tipo vídeo, < 4 min (corto) o > 20 min no: 4-20 min (largo); orden 3 = visualizaciones."""
+    f = bytes([8, 5, 16, 1, 24, 1 if corto else 3]); b = (bytes([8, orden]) if orden else b"") + bytes([18, len(f)]) + f
+    return urllib.parse.quote(base64.b64encode(b).decode())
+
+def fila(e, q, tipo):
+    return {"plataforma": "youtube", "fuente": f"{tipo}: {q}", "cuenta": e.get("channel") or e.get("uploader"), "canal_id": e.get("channel_id") or e.get("uploader_id"), "id": e.get("id"), "url": e.get("url"), "titulo": e.get("title"),
+            "duracion": e.get("duration"), "vistas": e.get("view_count"), "ts": e.get("timestamp"), "seguidores": e.get("channel_follower_count")}
+
+def buscar(cred):
+    OUT = pathlib.Path(os.environ["NICHO_DIR"]); OUT.mkdir(parents=True, exist_ok=True); V, vis = [], set()
+    for tipo, qs in (("corto", CORTOS), ("largo", LARGOS)):
+        for q in qs:
+            n0 = len(V)
+            for orden in (0, 3):
+                d = ytd(f"https://www.youtube.com/results?search_query={urllib.parse.quote_plus(q)}&sp={sp(tipo == 'corto', orden)}", 40)
+                for e in d.get("entries") or []:
+                    if e and e.get("id") and e["id"] not in vis and e.get("view_count"): vis.add(e["id"]); V.append(fila(e, q, tipo))
+            if tipo == "corto":
+                for e in ytd(f"https://www.youtube.com/hashtag/{re.sub(r'[^a-z0-9ñ]', '', q.lower().translate(str.maketrans('áéíóú', 'aeiou')))}/shorts", 40).get("entries") or []:
+                    if e and e.get("id") and e["id"] not in vis: vis.add(e["id"]); V.append(fila(e, q, "short"))
+            print(f"YT {tipo} «{q}»: +{len(V) - n0}", flush=True)
+    mejores = {}
+    for v in sorted(V, key=lambda v: -(v["vistas"] or 0)):
+        if v["canal_id"] and str(v["canal_id"]).startswith("UC"): mejores.setdefault(v["canal_id"], v)
+    C = []
+    for cid, v in list(mejores.items())[:140]:
+        o = {"canal_id": cid, "cuenta": v["cuenta"]}
+        for p in ("shorts", "videos"):
+            d = ytd(f"https://www.youtube.com/channel/{cid}/{p}", 30); E = [e for e in d.get("entries") or [] if e]
+            o["seguidores"] = o.get("seguidores") or d.get("channel_follower_count"); vs = [e["view_count"] for e in E if e.get("view_count") is not None]
+            o[p] = {"n": len(vs), "mediana": st.median(vs) if vs else None, "max": max(vs) if vs else None, "top": [{"id": e["id"], "titulo": e.get("title"), "vistas": e.get("view_count"), "duracion": e.get("duration")} for e in sorted(E, key=lambda e: -(e.get("view_count") or 0))[:6]]}
+        C.append(o)
+    print("canales", len(C), "con seguidores", sum(bool(c.get("seguidores")) for c in C), flush=True)
+    seg = {c["canal_id"]: c for c in C}
+    for v in V: v["seguidores"] = v["seguidores"] or seg.get(v["canal_id"], {}).get("seguidores")
+    T = []
+    if cred and os.environ.get("SCRAPECREATORS_API_KEY"):
+        import nicho as N
+        for q in TT[:cred]:
+            try: d = N.sc_get("/v1/tiktok/search/keyword", {"query": q, "region": "ES", "sort_by": "most-liked", "date_posted": "last-6-months"})
+            except Exception as e: print("SC", str(e)[:120]); break
+            for it in d.get("search_item_list") or []:
+                a = it.get("aweme_info", it); s = a.get("statistics", {}); u = a.get("author") or {}
+                if a.get("is_ads"): continue
+                T.append({"plataforma": "tiktok", "fuente": q, "cuenta": u.get("unique_id"), "seguidores": u.get("follower_count"), "id": a.get("aweme_id"), "url": f"https://www.tiktok.com/@{u.get('unique_id')}/{'photo' if a.get('image_post_info') else 'video'}/{a.get('aweme_id')}",
+                          "fecha": N.fecha_iso(a.get("create_time")), "duracion": ((a.get("video") or {}).get("duration") or 0) / 1000, "vistas": s.get("play_count"), "likes": s.get("digg_count"), "comentarios": s.get("comment_count"), "compartidos": s.get("share_count"), "guardados": s.get("collect_count"), "caption": a.get("desc") or "", "region": a.get("region")})
+            print(f"SC TT «{q}»: quedan {d.get('credits_remaining')}", flush=True)
+            if (d.get("credits_remaining") or 0) < 4: break
+    (OUT / "nicho.json").write_text(json.dumps({"youtube": V, "canales": C, "tiktok": T}, ensure_ascii=False), encoding="utf-8"); print("YT", len(V), "TT", len(T))
+
+def analizar(urls):
+    import formato, fraseo, referencia as R
+    R.OUT = OUT = pathlib.Path(os.environ["REF_DIR"]); (OUT / "hojas").mkdir(parents=True, exist_ok=True); res, voz = [], []
+    for i, u in enumerate(urls, 1):
+        if not re.match(r"https://(www\.)?(tiktok\.com|youtube\.com|instagram\.com)/", u): continue
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                f = R.bajar(u, td)
+                if not f: res.append({"n": i, "url": u, "error": "no se pudo bajar"}); print(i, "no se pudo bajar", flush=True); continue
+                m = formato.medir(f); R.hoja(f, m["duracion"], str(OUT / "hojas" / f"{i}.jpg")); c = formato.cortes(f)
+                R.detalle(f, c, str(OUT / "hojas" / f"{i}_animacion.jpg"))
+                try: z = fraseo.medir(f)
+                except Exception as e: z = {"error": str(e)[:100]}
+                voz.append({"n": i, "url": u, **z}); res.append({"n": i, "url": u, **m, "cortes_t": [round(x, 1) for x in c], "paleta": R.paleta(f, m["duracion"]), "transcripcion": R.transcripcion(f)})
+                print(i, m["duracion"], "s", m["cortes"], "cortes", m.get("palabras_s"), "pal/s", z.get("error") or "voz medida", flush=True)
+        except Exception as e: res.append({"n": i, "url": u, "error": str(e)[:150]}); print(i, "error", str(e)[:150], flush=True)
+    (OUT / "referencias.json").write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8"); (OUT / "voces.json").write_text(json.dumps(voz, ensure_ascii=False), encoding="utf-8")
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["buscar"]: buscar(int(a[1]) if len(a) > 1 else 0)
+    elif a[:1] == ["analizar"]: analizar(a[1:])
+    else: sys.exit(__doc__)
