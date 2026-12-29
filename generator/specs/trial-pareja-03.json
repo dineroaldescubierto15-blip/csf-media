@@ -1,0 +1,268 @@
+{
+ "slug": "trial-pareja-03",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 563,
+ "portada": {
+  "kicker": "RETO EN PAREJA",
+  "tema": "claro",
+  "titulo": "Vuestro viaje",
+  "cifra": "5.000 €",
+  "icono": "heart",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "JUNTOS",
+  "entorno": "aeropuerto",
+  "analisis": {
+   "idea": "Cada lunes, 50 € cada uno y una casilla pintada: 50 lunes, 5.000 € entre los dos.",
+   "entornos": "El tablero de los dos a pantalla completa; el personaje, para el regalo, la duda y la meta.",
+   "nuevo": "nada, porque «tablero» ya admite dos fichas por casilla"
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo, 2 ganchos",
+  "cambia": "ganxo: «Son 5.000 euros para vuestro viaje solo con 50 lunes» · el pot del viatge a l’aeroport",
+  "gancho": "Son 5.000 euros para vuestro viaje solo con 50 lunes.",
+  "ganxo_tipus": "resultado con meta",
+  "bucle": "la cifra se promete en la portada y se paga en diciembre",
+  "visual": "tablero de pareja"
+ },
+ "scenes": [
+  {
+   "voz": "Son cinco mil euros para vuestro viaje solo con cincuenta lunes.",
+   "texto": "Son 5.000 euros para vuestro viaje solo con 50 lunes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote del viaje, lleno",
+     "evento": "5.000",
+     "entorno": "aeropuerto"
+    },
+    {
+     "accion": "tablero",
+     "por": "así: una casilla cada lunes",
+     "en": "solo",
+     "evento": "lunes.",
+     "datos": {
+      "titol": "50 LUNES",
+      "n": 50,
+      "cols": 10,
+      "doble": 1,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "VUESTRO VIAJE",
+    "cifra": "5.000 €",
+    "sub": "solo con 50 lunes",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de los lunes y al final tenéis el tablero gratis.",
+   "texto": "Es el reto de los lunes y al final tenéis el tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "un lunes, una casilla",
+     "evento": "lunes",
+     "datos": {
+      "titol": "50 LUNES",
+      "n": 50,
+      "cols": 10,
+      "doble": 1,
+      "tacha": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quedaos, hay regalo",
+     "en": "final",
+     "entorno": "aeropuerto"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "LUNES",
+    "en": "final",
+    "palabra_en": "gratis."
+   }
+  },
+  {
+   "voz": "Cada lunes los dos guardáis cincuenta euros y pintáis una casilla.",
+   "texto": "Cada lunes los dos guardáis 50 euros y pintáis una casilla.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "cincuenta de cada uno en la misma casilla",
+     "evento": "50",
+     "datos": {
+      "titol": "50 LUNES",
+      "n": 50,
+      "cols": 10,
+      "doble": 1,
+      "ya": [
+       1,
+       2,
+       3
+      ],
+      "tacha": [
+       4
+      ],
+      "euros": "50 € + 50 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "titulo": "CADA LUNES",
+    "nombres": [
+     "Tú",
+     "Tu pareja"
+    ],
+    "lineas": [
+     [
+      "0 €",
+      "0 €",
+      "lunes"
+     ],
+     [
+      "50 €",
+      "50 €",
+      "50"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "A mitad de año ya tenéis dos mil seiscientos euros.",
+   "texto": "A mitad de año ya tenéis 2.600 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "medio tablero pintado en junio",
+     "evento": "2.600",
+     "datos": {
+      "titol": "50 LUNES",
+      "n": 50,
+      "cols": 10,
+      "doble": 1,
+      "todas": 1,
+      "fins": 26,
+      "euros": "2.600 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A FINALES DE JUNIO",
+    "cifra": "2.600 €",
+    "sub": "26 lunes, entre los dos",
+    "en": "2.600",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "¿Es mucho? Con veinticinco euros cada uno son dos mil quinientos.",
+   "texto": "¿Es mucho? Con 25 euros cada uno son 2.500.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "si aprieta, a la mitad",
+     "entorno": "cafeteria"
+    },
+    {
+     "accion": "dos_botes",
+     "por": "entero o a la mitad",
+     "en": "25",
+     "evento": "2.500.",
+     "datos": {
+      "a": [
+       "50 € cada uno",
+       "5.000 €"
+      ],
+      "b": [
+       "25 € cada uno",
+       "2.500 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A VUESTRO RITMO",
+    "a": [
+     "50 € cada uno",
+     "5.000 €"
+    ],
+    "b": [
+     "25 € cada uno",
+     "2.500 €"
+    ],
+    "en": "Es",
+    "b_en": "2.500."
+   }
+  },
+  {
+   "voz": "Y el trece de diciembre llegáis a los cinco mil euros.",
+   "texto": "Y el 13 de diciembre llegáis a los 5.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "el último lunes: tablero completo",
+     "evento": "5.000",
+     "entorno": "aeropuerto"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LUNES 13 DE DICIEMBRE",
+    "cifra": "5.000 €",
+    "sub": "2.500 € cada uno",
+    "en": "13",
+    "sub_en": "5.000"
+   }
+  },
+  {
+   "voz": "Comenta lunes y te llega gratis. ¿Quién se va a olvidar primero?",
+   "texto": "Comenta «LUNES» y te llega gratis. ¿Quién se va a olvidar primero?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero vacío: os toca",
+     "evento": "olvidar",
+     "datos": {
+      "titol": "50 LUNES",
+      "n": 50,
+      "cols": 10,
+      "doble": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "LUNES",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

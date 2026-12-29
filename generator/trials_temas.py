@@ -18,6 +18,16 @@ PAREJA = {
  2: dict(canvia="ganxo: «Tu pareja y tú podéis tener 5.000 euros antes de Navidad» · el pot dels dos", tipo="resultado con fecha", sitio=("salon", "cafeteria"),
          esc=E("Tu pareja y tú podéis tener cinco mil euros antes de Navidad.", "Tu pareja y tú podéis tener 5.000 euros antes de Navidad.", [P("abrazar_pot", "el bote de los dos, lleno", evento="5.000", entorno="salon"), P("tablero", "así: una casilla cada lunes", en="antes", evento="Navidad", datos=TAB(todas=1))], C("TU PAREJA Y TÚ", "5.000 €", "antes de Navidad", **GO)),
          portada=("Antes de Navidad", "5.000 €"), linea="Ahorrar en pareja: 5.000 € antes de Navidad si empezáis este enero 🎄"),
+ # 29-12-2026 (tarea diaria): pareja y lista solo tenían 2 vídeos y el planning se quedaba sin ellos el 30-12; tres ganchos más de cada una.
+ 3: dict(canvia="ganxo: «Son 5.000 euros para vuestro viaje solo con 50 lunes» · el pot del viatge a l’aeroport", tipo="resultado con meta", sitio=("aeropuerto", "cafeteria"),
+         esc=E("Son cinco mil euros para vuestro viaje solo con cincuenta lunes.", "Son 5.000 euros para vuestro viaje solo con 50 lunes.", [P("abrazar_pot", "el bote del viaje, lleno", evento="5.000", entorno="aeropuerto"), P("tablero", "así: una casilla cada lunes", en="solo", evento="lunes.", datos=TAB(todas=1))], C("VUESTRO VIAJE", "5.000 €", "solo con 50 lunes", **GO)),
+         portada=("Vuestro viaje", "5.000 €"), linea="Ahorrar en pareja para un viaje: 5.000 € con solo 50 lunes ✈️"),
+ 4: dict(canvia="ganxo: «50 euros cada uno parece poco y en un año son 5.000 euros» · contrast poc/molt", tipo="contraste de dos datos", sitio=("habitacion", "supermercado"),
+         esc=E("Cincuenta euros cada uno parece poco y en un año son cinco mil euros.", "50 euros cada uno parece poco y en un año son 5.000 euros.", [P("tablero", "una casilla parece poco; cincuenta, no", evento=2.4, datos=TAB(todas=1))], C("50 € CADA UNO", "5.000 €", "en un año, entre los dos", **GO)),
+         portada=("50 € cada uno", "5.000 €"), linea="Ahorro en pareja: 50 € cada uno parece poco y en un año son 5.000 € 💛"),
+ 5: dict(canvia="ganxo: «¿Quién de los dos aguanta 50 lunes? Son 5.000 euros» · pregunta que assenyala la parella", tipo="pregunta que señala", sitio=("gimnasio", "salon"),
+         esc=E("¿Quién de los dos aguanta cincuenta lunes? Son cinco mil euros.", "¿Quién de los dos aguanta 50 lunes? Son 5.000 euros.", [P("tablero", "cincuenta lunes, dos fichas por casilla", evento="5.000", datos=TAB(todas=1))], C("¿QUIÉN AGUANTA MÁS?", "5.000 €", "50 lunes en pareja", **GO)),
+         portada=("¿Quién aguanta?", "5.000 €"), linea="Reto en pareja: ¿quién de los dos aguanta 50 lunes? Son 5.000 € 💪"),
 }
 def cuerpo_pareja(a, b):
     return [
@@ -57,6 +67,15 @@ LISTA = {
  2: dict(canvia="ganxo: «Uno de estos retos te da más de 1.600 euros y otro más de 8.000» · les xifres primer", tipo="contraste de cifras",
          esc=E("Uno de estos retos te da mil seiscientos euros y otro más de ocho mil. ¿Cuál harías tú?", "Uno de estos retos te da 1.600 euros y otro más de 8.000. ¿Cuál harías tú?", [Q("uno de los cuatro da poco", 1.0, foco=0), Q("y otro, cinco veces más", "8.000.", foco=3)], dict(tipo="compara", titulo="4 RETOS PARA 2027", a=["El más suave", "1.661 €"], b=["El más duro", "8.120 €"], en=-.5, b_en="otro")),
          portada=("De 1.661 € a 8.120 €", "4 retos"), linea="De 1.661 € a 8.120 €: 4 retos de ahorro para 2027, del más suave al más duro 📈"),
+ 3: dict(canvia="ganxo: «Son 8.120 euros solo con la fecha y hay 3 retos más fáciles» · el més dur primer", tipo="resultado primero",
+         esc=E("Son ocho mil cientoveinte euros solo con la fecha y hay tres retos más fáciles.", "Son 8.120 euros solo con la fecha y hay 3 retos más fáciles.", [Q("la más dura primero", 1.0, foco=3), Q("y tres más suaves", "fáciles.", todas=1)], C("SOLO CON LA FECHA", "8.120 €", "y 3 retos más fáciles", **GO)),
+         portada=("Y 3 más fáciles", "8.120 €"), linea="8.120 € solo con la fecha: 4 retos de ahorro para 2027 y 3 son más fáciles 📅"),
+ 4: dict(canvia="ganxo: «Con la misma regla puedes juntar 1.600 euros o más de 8.000 euros» · una regla, quatre xifres", tipo="contraste de dos datos",
+         esc=E("Con la misma regla puedes juntar mil seiscientos euros o más de ocho mil euros.", "Con la misma regla puedes juntar 1.600 euros o más de 8.000 euros.", [Q("la misma regla, cuatro cifras", 1.0, foco=0), Q("de la más suave a la más dura", "8.000", foco=3)], dict(tipo="compara", titulo="LA MISMA REGLA", a=["Solo el finde", "1.661 €"], b=["Cada día + mes", "8.120 €"], en=-.5, b_en="8.000")),
+         portada=("La misma regla", "4 retos"), linea="4 retos de ahorro con la misma regla: de 1.661 € a 8.120 € en 2027 📌"),
+ 5: dict(canvia="ganxo: «Elige uno de estos 4 retos y tendrás al menos 1.600 euros» · tria i guanya", tipo="elección con resultado",
+         esc=E("Elige uno de estos cuatro retos y tendrás al menos mil seiscientos euros.", "Elige uno de estos 4 retos y tendrás al menos 1.600 euros.", [Q("las cuatro fichas: elige una", 1.0, todas=1)], C("ELIGE UNO", "4 retos", "desde 1.661 € hasta 8.120 €", **GO)),
+         portada=("Elige uno", "4 retos"), linea="Elige tu reto de ahorro para 2027: 4 opciones, de 1.661 € a 8.120 € 🎯"),
 }
 CUERPO_LISTA = [
      E("En el del finde guardas el número del día solo sábado y domingo. Son mil seiscientossesentaiún euros.", "En el del finde guardas el número del día solo sábado y domingo. Son 1.661 euros.",
