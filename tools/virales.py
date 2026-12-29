@@ -110,7 +110,7 @@ def shorts():
     import urllib.request
     from concurrent.futures import ThreadPoolExecutor as TP
     OUT = pathlib.Path(os.environ["NICHO_DIR"]); OUT.mkdir(parents=True, exist_ok=True); X = {}
-    us = [(q, f"https://www.youtube.com/results?search_query={urllib.parse.quote_plus(q + e)}&hl=en&gl=ES") for q in CORTOS + TT for e in ("", " shorts")] + [(q, f"https://www.youtube.com/hashtag/{re.sub(r'[^a-z0-9]', '', q.lower().translate(str.maketrans('áéíóúñ', 'aeioun')))}/shorts?hl=en&gl=ES") for q in CORTOS + ["ahorro", "finanzaspersonales", "retodeahorro", "ahorrodinero", "educacionfinanciera"]]
+    us = [(q, f"https://www.youtube.com/results?search_query={urllib.parse.quote_plus(q)}{e}&hl=en&gl=ES") for q in CORTOS + TT + ["trucos psicológicos dinero", "curiosidades del dinero", "timos y estafas dinero", "billete de 50 euros", "pobre vs rico hábitos", "mismo sueldo distinto ahorro", "cuánto cuesta en realidad", "por qué gastas más", "supermercado te hace gastar", "cuánto gana un", "qué pasa si guardas 1 euro cada día", "precio 9,99"] for e in ("", "&sp=EgIQCQ%3D%3D")] + [(q, f"https://www.youtube.com/hashtag/{re.sub(r'[^a-z0-9]', '', q.lower().translate(str.maketrans('áéíóúñ', 'aeioun')))}/shorts?hl=en&gl=ES") for q in CORTOS + ["ahorro", "dinero", "finanzas", "economia", "educacionfinancieraparatodos", "dineroinfo", "psicologiadeldinero", "habitosfinancieros", "ahorrar", "presupuesto", "sabiasque", "finanzaspersonales", "retodeahorro", "ahorrodinero", "educacionfinanciera"]]
     with TP(6) as ex: R0 = list(ex.map(lambda z: pagina(z[1]), us))
     for (q, u), d in zip(us, R0):
         L = lockups(d)
@@ -126,7 +126,7 @@ def shorts():
     with TP(8) as ex: V = list(ex.map(autor, [v for v in V if v["vistas"] >= 20000][:500]))
     cs = list(dict.fromkeys(v["canal"] for v in V if v.get("canal")))
     def canal(u):
-        d = pagina(u + "/shorts?hl=en"); L = lockups(d); t = json.dumps(d.get("header") or {}); m = re.search(r"([\d.,]+[KMB]?) subscribers", t); vs = [x["vistas"] for x in L]
+        d = pagina(u + "/shorts?hl=en"); L = lockups(d); t = json.dumps(d.get("header") or {}); m = re.search(r"([\d.,]+\s?(?:K|M|B|thousand|million)?) subscribers", t); vs = [x["vistas"] for x in L]
         return u, {"seguidores": num(m[1]) if m else None, "n": len(vs), "mediana": st.median(vs) if vs else None, "top": sorted(L, key=lambda x: -x["vistas"])[:8]}
     with TP(8) as ex: C = dict(ex.map(canal, cs))
     print("canales", len(C), "con subs", sum(bool(c["seguidores"]) for c in C.values()))
