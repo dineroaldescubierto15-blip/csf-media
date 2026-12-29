@@ -1,0 +1,17 @@
+# Prueba real del progreso en el enlace en las plantillas publicadas (tools/probar_progreso.py). Solo a mano. Guía: docs/progreso.md
+name: Probar progreso
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "tools\n"}
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium webkit > /dev/null
+      - run: python3 tools/probar_progreso.py
