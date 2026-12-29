@@ -33,8 +33,10 @@ def planifica(dias=7, ahora=None):
     for k in franjas(ahora.date(), dias):
         if k in P["pla"] or k < f"{ahora:%Y-%m-%dT%H:%M}" or not colas: continue
         dia = [FAM(s) for q, s in P["pla"].items() if q[:10] == k[:10]]; antes = [FAM(P["pla"][q]) for q in sorted(P["pla"]) if q < k][-1:]
-        # nunca dos seguidos de la misma familia si hay otra; el resto, la familia menos vista ese día y con más vídeos
-        f = min(colas, key=lambda f: (f in antes, dia.count(f), -len(colas[f]))); P["pla"][k] = colas[f].pop(0)
+        # 29-12-2026 (Pol): en un mismo día no se repite tipo; si no hay cinco tipos con vídeos, la franja queda vacía hasta que haya versiones nuevas
+        cand = [f for f in colas if f not in dia]
+        if not cand: continue
+        f = min(cand, key=lambda f: (f in antes, -len(colas[f]))); P["pla"][k] = colas[f].pop(0)
         if not colas[f]: del colas[f]
     guarda(P); return P
 

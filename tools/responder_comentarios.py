@@ -189,6 +189,11 @@ def con_tablero(cfg, quien, tok):
     t = base64.urlsafe_b64encode(hmac.new(tok.encode(), f"{quien}|{m[1]}{m[2] or ''}".encode(), hashlib.sha256).digest()[:18]).decode()
     return dict(cfg, web=f"{cfg['web']}{'&' if m[2] else '?'}t={t}", web_desc=cfg.get("web_desc") or "Tu tablero personal: se guarda solo y ves lo mismo desde cualquier móvil u ordenador. Guarda este mensaje, es tu enlace")
 
+def con_opcion(cfg, texto, claves):
+    """Reel con varios regalos para elegir (29-12-2026, trial-lista): "opciones": {"FINDE": "<slug>", …}. Quien escribe un nombre recibe esa plantilla; si pone otra cosa, el regalo general del Reel."""
+    s = next((s for w, s in (cfg.get("opciones") or {}).items() if contiene(texto, w)), None)
+    return {k: v for k, v in claves["reels"][s].items() if k not in ("boton", "boton_texto")} if s in claves["reels"] else cfg
+
 def con_edad(cfg, texto):
     """«Comenta tu edad» (28-12-2026): si el comentario trae una edad (16-80), el enlace ya se abre con ella (?e=34)."""
     n = next((int(x) for x in re.findall(r"(?<!\d)\d{2}(?!\d)", texto or "") if 16 <= int(x) <= 80), None) if cfg.get("edad_en_enlace") else None
@@ -303,6 +308,7 @@ def main():
                     if probar:
                         print(f"  sin palabra ({slug[:6]}): {(c.get('text') or '')[:60]!r}")
                     continue
+                if not prueba: cfg_c = con_opcion(cfg_c, c.get("text"), claves)
                 total["con_palabra"] += 1; n["con_palabra"] += 1
                 if any((r.get("from") or {}).get("id") == me_id for r in (c.get("replies") or {}).get("data", [])):
                     total["ya_respondidos"] += 1

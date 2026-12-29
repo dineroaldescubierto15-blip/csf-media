@@ -1,0 +1,225 @@
+{
+ "slug": "trial-lista-02",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 582,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027",
+  "tema": "oro",
+  "titulo": "De 1.661 € a 8.120 €",
+  "cifra": "4 retos",
+  "icono": "list-checks",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "cafeteria",
+  "analisis": {
+   "idea": "Cuatro retos con la misma idea (el número del día), de menos a más; quien mira elige uno y recibe su plantilla.",
+   "entornos": "Las cuatro fichas a pantalla completa; sin personaje: manda la comparación.",
+   "nuevo": "Plano nuevo «cuatro_retos» (cuatro fichas con su mes y su cifra)"
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo, 2 ganchos",
+  "cambia": "ganxo: «Uno de estos retos te da más de 1.600 euros y otro más de 8.000» · les xifres primer",
+  "gancho": "Uno de estos retos te da 1.600 euros y otro más de 8.000. ¿Cuál harías tú?",
+  "ganxo_tipus": "contraste de cifras",
+  "bucle": "las cifras se destapan una a una y la mayor es la última",
+  "visual": "cuatro fichas"
+ },
+ "scenes": [
+  {
+   "voz": "Uno de estos retos te da mil seiscientos euros y otro más de ocho mil. ¿Cuál harías tú?",
+   "texto": "Uno de estos retos te da 1.600 euros y otro más de 8.000. ¿Cuál harías tú?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "uno de los cuatro da poco",
+     "evento": 1.0,
+     "datos": {
+      "foco": 0
+     }
+    },
+    {
+     "accion": "cuatro_retos",
+     "por": "y otro, cinco veces más",
+     "evento": "8.000.",
+     "datos": {
+      "foco": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "4 RETOS PARA 2027",
+    "a": [
+     "El más suave",
+     "1.661 €"
+    ],
+    "b": [
+     "El más duro",
+     "8.120 €"
+    ],
+    "en": -0.5,
+    "b_en": "otro"
+   }
+  },
+  {
+   "voz": "En el del finde guardas el número del día solo sábado y domingo. Son mil seiscientossesentaiún euros.",
+   "texto": "En el del finde guardas el número del día solo sábado y domingo. Son 1.661 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "los fines de semana del mes, uno a uno",
+     "evento": "1.661",
+     "datos": {
+      "foco": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "1 · FINDE",
+    "cifra": "1.661 €",
+    "sub": "solo sábados y domingos",
+    "en": "1.661",
+    "sub_en": "sábado"
+   }
+  },
+  {
+   "voz": "El de lunes a viernes es al revés y el finde descansas. Son cuatro mil setentaisiete euros.",
+   "texto": "El de lunes a viernes es al revés y el finde descansas. Son 4.077 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "de lunes a viernes; el finde, libre",
+     "evento": "4.077",
+     "datos": {
+      "foco": 1,
+      "vistos": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "2 · LUNES A VIERNES",
+    "cifra": "4.077 €",
+    "sub": "el finde descansas",
+    "en": "4.077",
+    "sub_en": "descansas."
+   }
+  },
+  {
+   "voz": "En el del calendario no paras ningún día. Son cinco mil setecientostreintaiocho euros.",
+   "texto": "En el del calendario no paras ningún día. Son 5.738 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "el mes entero",
+     "evento": "5.738",
+     "datos": {
+      "foco": 2,
+      "vistos": 2
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "3 · CALENDARIO",
+    "cifra": "5.738 €",
+    "sub": "el número del día, cada día",
+    "en": "5.738",
+    "sub_en": "día."
+   }
+  },
+  {
+   "voz": "Y el más duro es el de la fecha porque sumas el día y el mes. Son ocho mil cientoveinte euros.",
+   "texto": "Y el más duro es el de la fecha porque sumas el día y el mes. Son 8.120 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "quince de marzo: quince más tres",
+     "evento": "8.120",
+     "datos": {
+      "foco": 3,
+      "vistos": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "4 · FECHA",
+    "cifra": "8.120 €",
+    "sub": "15 de marzo: 15 + 3 = 18 €",
+    "en": "8.120",
+    "sub_en": "sumas"
+   }
+  },
+  {
+   "voz": "Todos se pueden hacer a la mitad.",
+   "texto": "Todos se pueden hacer a la mitad.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "entero o a la mitad",
+     "evento": "mitad.",
+     "datos": {
+      "a": [
+       "Entero",
+       "5.738 €"
+      ],
+      "b": [
+       "A la mitad",
+       "2.869 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿MUCHO? A LA MITAD",
+    "a": [
+     "Calendario",
+     "5.738 €"
+    ],
+    "b": [
+     "A la mitad",
+     "2.869 €"
+    ],
+    "en": "Todos",
+    "b_en": "mitad."
+   }
+  },
+  {
+   "voz": "Comenta el nombre del tuyo y te llega su plantilla gratis.",
+   "texto": "Comenta el nombre del tuyo y te llega su plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "elige: las cuatro a la vista",
+     "evento": "plantilla",
+     "datos": {
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PLANTILLA GRATIS",
+    "frase": "Comenta el tuyo",
+    "palabra": "EL TUYO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

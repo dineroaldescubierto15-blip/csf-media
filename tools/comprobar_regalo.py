@@ -44,7 +44,11 @@ def comprueba(slug, claves=None, caption=None):
         for i, s in enumerate(J(sp).get("scenes", [])):
             T = s.get("tarjeta") or []
             for t in (T if isinstance(T, list) else [T]):
-                if t.get("tipo") == "regalo" and t.get("palabra") and mayus(t["palabra"]) != p: e.append(f"en el vídeo (escena {i + 1}) pide «{t['palabra']}» y en claves.json es «{c['palabra']}»")
+                if t.get("tipo") == "regalo" and t.get("palabra") and not c.get("opciones") and mayus(t["palabra"]) != p: e.append(f"en el vídeo (escena {i + 1}) pide «{t['palabra']}» y en claves.json es «{c['palabra']}»")
+    for w, s in (c.get("opciones") or {}).items():   # varios regalos para elegir: cada nombre, en el caption y con su Reel
+        if s not in K or not K[s].get("web"): e.append(f"la opción «{w}» no tiene plantilla")
+        if mayus(w) not in mayus(cap.split("📩")[-1]): e.append(f"la opción «{w}» no está en el caption")
+        if re.search(r"\d", w) or mayus(w) in NUM or mayus(w) in FALLAN: e.append(f"la opción «{w}» es una palabra que no nos llega")
     # 3. el regalo existe, con su versión
     if not c.get("web") and not c.get("recurso"): e.append("no tiene regalo asignado (web o recurso)")
     m = re.search(r"/plantillas/([\w-]+\.html)(?:\?v=([\w-]+))?", c.get("web") or "")
