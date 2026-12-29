@@ -22,8 +22,14 @@ def planifica(dias=7, ahora=None):
     P, ya, ahora = carga(), publicados(), ahora or datetime.datetime.now(MAD); O = lee(R / "generator/trials_orden.json", {})
     P["pla"] = {k: s for k, s in P["pla"].items() if s not in P["rechazados"] and (s not in ya or k < f"{ahora:%Y-%m-%dT%H:%M}")}
     orden = lambda s: (O.get(FAM(s), []).index(int(s[-2:])) if s[-2:].isdigit() and int(s[-2:]) in O.get(FAM(s), []) else 99)
+    malos = set()
+    if (R / "docs/plantillas").exists() and (R / "respuestas/claves.json").exists():   # en los workflows con copia parcial no se puede comprobar
+        import comprobar_regalo
+        for s in listos():
+            if s not in ya and (e := comprobar_regalo.comprueba(s)[0]): malos.add(s); print(f"FUERA DEL PLANNING {s}: " + "; ".join(e))
+        P["pla"] = {k: s for k, s in P["pla"].items() if s not in malos}
     puestos = set(P["pla"].values()); colas = {}
-    for s in sorted((x for x in listos() if x not in ya and x not in P["rechazados"] and x not in puestos), key=orden): colas.setdefault(FAM(s), []).append(s)
+    for s in sorted((x for x in listos() if x not in ya and x not in malos and x not in P["rechazados"] and x not in puestos), key=orden): colas.setdefault(FAM(s), []).append(s)
     for k in franjas(ahora.date(), dias):
         if k in P["pla"] or k < f"{ahora:%Y-%m-%dT%H:%M}" or not colas: continue
         dia = [FAM(s) for q, s in P["pla"].items() if q[:10] == k[:10]]; antes = [FAM(P["pla"][q]) for q in sorted(P["pla"]) if q < k][-1:]

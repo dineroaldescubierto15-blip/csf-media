@@ -29,6 +29,11 @@ def main():
     if not token or not chat:
         sys.exit("Faltan CSF_TG_TOKEN / CSF_TG_CHAT")
     post = json.loads((pathlib.Path(__file__).resolve().parent.parent / "posts" / slug / "post.json").read_text())
+    # 29-12-2026 (Pol): antes de llegar a pendientes, comprobar que el Reel enviará SU regalo y no el de otro con la misma palabra (docs/respuestas.md)
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import comprobar_regalo
+    errores, avisos = comprobar_regalo.comprueba(slug)
+    for x in avisos: print("aviso (regalo):", x)
+    if errores: sys.exit(f"NO ENVIADO: {slug} no enviaría bien su regalo:\n- " + "\n- ".join(errores))
     buttons = {"inline_keyboard": [[
         {"text": "✅ Aprobar", "callback_data": f"ok:{slug}"},
         {"text": "❌ Rechazar", "callback_data": f"no:{slug}"}]]}
