@@ -2,7 +2,7 @@
 """LABORATORIO de la voz (29-12-2026, petición de Pol: propuestas de fonética, ritmo y dicción para ESCUCHAR y elegir).
 NO cambia la voz de los Reels (VOZ BLOQUEADA): usa el mismo perfil aprobado y solo deja muestras en voices/laboratorio/. Nada de esto se usa en un Reel sin que Pol lo confirme dos veces.
 
-  python3 tools/veu_laboratori.py <metodo> <texto>     metodo: ara | lligada | conversada | blocs | estable     texto: repte | explica
+  python3 tools/veu_laboratori.py <metodo> <texto>     metodo: ara | lligada | conversada | blocs | estable | oberta | mixta     texto: repte | explica
 
 Qué se prueba (docs/fraseo.md): hoy cada frase se genera por separado y se elige la toma que MÁS baja al final (reel.py: ending_ok pide ≤ −2,5 st);
 en los vídeos del nicho las frases bajan solo −1,7 st y se encadenan. `lligada` genera la escena entera de una vez y elige la toma que acaba suave."""
@@ -52,7 +52,7 @@ def guarda(nombre, a, sr):
 
 def main(met, tx):
     import torch, reel as R
-    OUT.mkdir(parents=True, exist_ok=True); T = (CONV if met == "conversada" else TEXTOS)[tx]; hueco = lambda s, sr: np.zeros(int(s * sr), dtype=np.float32)
+    OUT.mkdir(parents=True, exist_ok=True); T = (CONV if met in ("conversada", "mixta") else TEXTOS)[tx]; hueco = lambda s, sr: np.zeros(int(s * sr), dtype=np.float32)
     if met == "ara":
         C = R.qwen_clone_synth(T); return guarda(f"{tx}_ara", np.concatenate([x for c in C for x in (c, hueco(.30, R.SR))][:-1]), R.SR)
     from qwen_tts import Qwen3TTSModel
@@ -62,6 +62,7 @@ def main(met, tx):
     G = dict(R.QWEN_GEN); 
     if met == "estable": G.update(temperature=.65, subtalker_temperature=.65)
     if met == "blocs": T = [" ".join(T[:2]), " ".join(T[2:4]), T[4]]
+    if met in ("oberta", "mixta"): T = [x[:-1] + "," if x.endswith(".") and i < len(T) - 1 else x for i, x in enumerate(T)]   # la coma final deja la frase abierta: solo la última cierra
     piezas = []
     for n, frase in enumerate(T):
         cands = []
@@ -69,15 +70,15 @@ def main(met, tx):
             torch.manual_seed(5000 + n * 10 + k); wavs, sr = m.generate_voice_clone(text=frase, language="Spanish", voice_clone_prompt=P, **G)
             a = R.compress_pauses(np.asarray(wavs[0], dtype=np.float32), sr, max_gap=.18); rng, dur, end = R.take_metrics(a, sr); cands.append(dict(a=a, rng=rng, dur=dur, end=end, sps=R.syllables(frase) / dur))
         med = float(np.median([c["dur"] for c in cands])); pool = [c for c in cands if .75 * med <= c["dur"] <= 1.25 * med] or cands
-        obj = 2.5 if frase.endswith("?") else -4.0 if n == len(T) - 1 else -1.7      # el nicho acaba en -1,7 st; solo la última frase cierra del todo
+        obj = 1.0 if frase.endswith(",") else 2.5 if frase.endswith("?") else -4.0 if n == len(T) - 1 else -1.7      # el nicho acaba en -1,7 st; solo la última frase cierra del todo
         b = min(pool, key=lambda c: abs(c["end"] - obj) / 2 + abs(c["rng"] - 11) / 4 + max(0, 5.6 - c["sps"])); print(f"  {n + 1}: {b['sps']:.1f} sil/s, final {b['end']:+.1f} st, rango {b['rng']:.0f}", flush=True)
         piezas += [b["a"], hueco(.16, sr)]
-    a = np.concatenate(piezas[:-1]); sps = sum(R.syllables(x) for x in T) / (len(a) / sr); t = float(np.clip(5.9 / sps, 1.0, 1.12)); base = filtro(a, sr, f"atempo={t:.3f}") if t > 1.005 else a
+    a = np.concatenate(piezas[:-1]); sps = sum(R.syllables(x) for x in T) / (len(a) / sr); t = float(np.clip((6.4 if met == "mixta" else 5.9) / sps, 1.0, 1.15)); base = filtro(a, sr, f"atempo={t:.3f}") if t > 1.005 else a
     guarda(f"{tx}_{met}", base, sr)
     if met == "lligada":
         t = float(np.clip(6.7 / sps, 1.0, 1.25)); guarda(f"{tx}_agil", filtro(a, sr, f"atempo={t:.3f}"), sr)
         guarda(f"{tx}_presencia", filtro(base, sr, "highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=2.5,deesser=i=0.3,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2"), sr)
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[2] not in TEXTOS or sys.argv[1] not in ("ara", "lligada", "conversada", "blocs", "estable"): sys.exit(__doc__)
+    if len(sys.argv) != 3 or sys.argv[2] not in TEXTOS or sys.argv[1] not in ("ara", "lligada", "conversada", "blocs", "estable", "oberta", "mixta"): sys.exit(__doc__)
     main(*sys.argv[1:])
