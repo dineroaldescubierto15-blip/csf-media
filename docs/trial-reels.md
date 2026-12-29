@@ -48,6 +48,12 @@ Comparar por `reels_skip_rate`, retención a 3 s y comentarios. El gancho que ga
 - **Qué se hace con cada uno** (a las 24-72 h): ≥ 5.000 reproducciones o ≥ 3× la mediana → Pol lo comparte con todos desde la app (la API no lo permite; conserva reproducciones y comentarios) y se preparan versiones nuevas; ≥ 1.000 → otra versión; menos → se deja.
 - `generator/trials_calendario.py`: `trial-calendario-11…20`, diez ganchos nuevos del calendario con escenas distintas. Van antes que las versiones casi iguales (01-10).
 
+## 6. Cinco tipos distintos al día (29-12-2026, petición de Pol)
+`plan_trials.py` no pone dos vídeos de la misma familia el mismo día: si faltan tipos, la franja queda vacía. Temas nuevos en `generator/trials_temas.py`, elegidos con los datos del nicho del 28-12:
+- **pareja** (`trial-pareja-*`): 5.000 € en 50 lunes, 50 € cada uno. Los 42 vídeos de pareja del nicho hacen de mediana 4,3 veces lo normal de su cuenta y el 55 % la triplica. Palabra LUNES; regalo `casillas.html?v=lunes50`.
+- **lista** (`trial-lista-*`): 4 retos para elegir, de 1.661 € a 8.120 €. Dos vídeos iguales de una cuenta pequeña llegaron a unas 250.000 visualizaciones (67 y 66 veces su mediana). Cada nombre envía su plantilla (`"opciones"` en `claves.json`). Plano nuevo `cuatro_retos`.
+Con los datos de 24-72 h, versiones de los que funcionen (≥ 5.000 reproducciones o ≥ 3 veces la mediana).
+
 ## Por comprobar en la primera
 - Si la respuesta automática con la plantilla llega en un Reel de prueba (Pol comenta la palabra desde otra cuenta).
 - Si dos versiones casi iguales se frenan entre ellas: por eso se empieza con una sola pareja.
