@@ -1,0 +1,31 @@
+# Publica un Short en YouTube (Zernio) de youtube/cola.json. APAGADO hasta que Pol conecte el canal (youtube/config.json, docs/youtube.md). Sin horario mientras esté apagado.
+name: Publicar en YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo: {description: "probar, cuentas o publicar", default: "probar"}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube
+  cancel-in-progress: false
+
+jobs:
+  youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ejecutar
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          MODO: ${{ inputs.modo }}
+        run: |
+          pip install -q requests
+          case "$MODO" in probar) python3 tools/youtube_publicar.py --probar;; cuentas) python3 tools/youtube_publicar.py --cuentas;; publicar) python3 tools/youtube_publicar.py;; *) exit 1;; esac
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youtube/publicados.json; git diff --cached --quiet && exit 0; git commit -m "YouTube: publicado ($(date -u +%F))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
