@@ -75,7 +75,7 @@ jobs:
             # tiktok-publicar.yml; ese workflow no publica dos en la misma franja.
             hm=$(TZ=Europe/Madrid date +%H%M)
             # Reels de prueba a su hora (29-12-2026): lanza trials-dia.yml, que solo publica lo aprobado y uno por franja.
-            if { [ "$hm" -ge 0900 ] && [ "$hm" -le 0915 ]; } || { [ "$hm" -ge 1200 ] && [ "$hm" -le 1215 ]; } || { [ "$hm" -ge 1530 ] && [ "$hm" -le 1545 ]; } || { [ "$hm" -ge 1730 ] && [ "$hm" -le 1745 ]; } || { [ "$hm" -ge 2130 ] && [ "$hm" -le 2145 ]; }; then
+            if { [ "$hm" -ge 0900 ] && [ "$hm" -le 0915 ]; } || { [ "$hm" -ge 1000 ] && [ "$hm" -le 1015 ]; } || { [ "$hm" -ge 1115 ] && [ "$hm" -le 1130 ]; } || { [ "$hm" -ge 1230 ] && [ "$hm" -le 1245 ]; } || { [ "$hm" -ge 1400 ] && [ "$hm" -le 1415 ]; }; then
               if [ "${prova:-}" != "${hm:0:2}" ]; then gh api -X POST "repos/${{ github.repository }}/actions/workflows/trials-dia.yml/dispatches" -f ref=main && prova=${hm:0:2} && echo "Reel de prueba: franja lanzada ($hm)"; fi
             fi
             if { [ "$hm" -ge 1355 ] && [ "$hm" -le 1430 ]; } || { [ "$hm" -ge 1755 ] && [ "$hm" -le 1830 ]; } || { [ "$hm" -ge 2025 ] && [ "$hm" -le 2100 ]; }; then

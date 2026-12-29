@@ -27,7 +27,7 @@ def cuerpo(n):
     a, b = SITIOS[n]
     return [
      E("Al final tienes tu cifra gratis.", "Al final tienes tu cifra gratis.",
-       [P("saludar", "quédate, hay regalo", entorno=a)], dict(tipo="regalo", titulo="TU CIFRA GRATIS", frase="Comenta tu edad", palabra="TU EDAD", palabra_en="gratis.")),
+       [P("saludar", "quédate, hay regalo", entorno=a)], dict(tipo="regalo", titulo="TU CIFRA GRATIS", frase="Comenta EDAD", palabra="EDAD", palabra_en="gratis.")),
      E("Resta veinticinco a tu edad y divide entre cinco. Son los años de sueldo que te tocan.", "Resta 25 a tu edad y divide entre 5. Son los años de sueldo que te tocan.",
        [P("resta_edad", "la cuenta con cuarenta años", evento="años", datos={"edad": 40, "en": ["25", "5.", "años"]})], dict(tipo="compara", titulo="FÓRMULA GREENE · CON 40 AÑOS", a=["40 − 25", "15"], b=["15 ÷ 5", "3 años"], en="25", b_en="años")),
      E("A los treinta es uno y a los treintaicinco son dos. Cada cinco años sumas otro año de sueldo, hasta ocho a los sesentaicinco.", "A los 30 es 1 y a los 35 son 2. Cada 5 años sumas otro año de sueldo, hasta 8 a los 65.",
@@ -38,8 +38,8 @@ def cuerpo(n):
        [P("negar", "no, no llego", entorno=b), P("hucha", "lo que hay de verdad en el hogar del medio", en="La", evento="17.600", datos={"n": 3, "euros": "17.600 €", "txt": "€"})], dict(tipo="compara", titulo="REGLA Y REALIDAD", a=["A los 40, la regla", "72.000 €"], b=["El hogar mediano", "17.600 €"], en="La", b_en="17.600")),
      E("Y ojo que es una regla de Estados Unidos.", "Y ojo que es una regla de Estados Unidos.",
        [P("susurrar", "el matiz, en confianza: allí la pensión cubre la mitad que aquí", entorno=a)], dict(tipo="compara", titulo="LA PENSIÓN CUBRE DEL SUELDO", a=["En EE. UU.", "40 %"], b=["En España", "80 %"], en="ojo", b_en="Estados")),
-     E("Comenta tu edad y te llega tu cifra gratis.", "Comenta tu edad y te llega tu cifra gratis.",
-       [P("escala_edad", "¿tú en qué escalón estás?", datos={"ya": 1, "pin": 1, "aviso": 1})], dict(tipo="regalo", titulo="TU CIFRA GRATIS", frase="Comenta tu edad", palabra="TU EDAD", palabra_en="Comenta")),
+     E("Comenta edad y te llega tu cifra gratis.", "Comenta «EDAD» y te llega tu cifra gratis.",
+       [P("escala_edad", "¿tú en qué escalón estás?", datos={"ya": 1, "pin": 1, "aviso": 1})], dict(tipo="regalo", titulo="TU CIFRA GRATIS", frase="Comenta EDAD", palabra="EDAD", palabra_en="Comenta")),
     ]
 
 LINEA = {1: "Cuánto dinero deberías tener ahorrado a tu edad, de los 30 a los 65 📊", 2: "Con 30, un año de sueldo ahorrado. Con 40, tres. Mira tu edad 👇", 3: "72.000 € ahorrados a los 40: lo que pide la regla y lo que hay de verdad 👀",
@@ -59,7 +59,7 @@ Con un sueldo de 24.000 € brutos, a los 40 son 72.000 €. ¿No llegas? El hog
 
 El matiz: es una regla de Estados Unidos, pensada para la jubilación. Aquí la pensión pública cubre más parte del sueldo (en torno al 80 %, frente al 40 % de allí), así que úsala de guía, no de examen. Primero, tu colchón de emergencia.
 
-📩 Comenta tu edad y te llega gratis la calculadora con tu cifra por mensaje privado.
+📩 Comenta EDAD y te llega gratis la calculadora con tu cifra por mensaje privado.
 
 ¿Vas por delante o por detrás? 👇
 

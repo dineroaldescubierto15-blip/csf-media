@@ -1,10 +1,10 @@
-# Publica el Reel de prueba que toca en cada franja (09:00, 12:00, 15:30, 17:30 y 21:30 de Madrid). Solo los aprobados por Pol en el Studio.
+# Publica el Reel de prueba que toca en cada franja (09:00, 10:00, 11:15, 12:30 y 14:00 de Madrid). Solo los aprobados por Pol en el Studio.
 # Lo lanza responder-comentarios.yml a la hora exacta; el cron es la red de seguridad. Reglas: tools/plan_trials.py · docs/trial-reels.md §5
 name: Reels de prueba del día
 
 on:
   schedule:
-    - cron: "12,42 7-9,11-12,14-17,20-21 * * *"
+    - cron: "12,42 7-13 * * *"
   workflow_dispatch:
 
 permissions:

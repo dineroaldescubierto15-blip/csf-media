@@ -663,7 +663,7 @@ after.carrusels=()=>wireDec();
 
 /* ---------- REELS DE PROVA ---------- */
 let TR={},TP=null,TPS='';// TP = {a:aprovats, r:rebutjats, pausa, pla:{franja:slug}} · es desa a perfil/planning i s'envia a trials/plan.json
-const TH=['09:00','12:00','15:30','17:30','21:30'],trRaw=t=>`https://raw.githubusercontent.com/dineroaldescubierto15-blip/csf-media/main/posts/${t.slug}/reel.mp4`;
+const TH=['09:00','10:00','11:15','12:30','14:00'],trRaw=t=>`https://raw.githubusercontent.com/dineroaldescubierto15-blip/csf-media/main/posts/${t.slug}/reel.mp4`;
 const tpInit=()=>{if(!TP){const p=D.trials_pla||{};TP={a:[...(p.aprobados||[])],r:[...(p.rechazados||[])],pausa:!!p.pausa,pla:{...(p.pla||{})},at:''}}return TP};
 const trNow=()=>new Date().toLocaleString('sv-SE',{timeZone:TZ}).slice(0,16).replace(' ','T');
 const trFet=t=>!!(t.pub||TR[t.slug]||(t.stats&&t.stats.publicado));

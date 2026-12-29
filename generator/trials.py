@@ -13,8 +13,8 @@ DIAS = [5, 10, 15, 20, 25, 30]
 
 def cinco():
     b = copy.deepcopy(base5); b.pop("portada", None); sc = b["scenes"]
-    for i in (1, 6): sc[i]["tarjeta"]["palabra"] = "5"      # «Comenta 5», nunca «CINCO» (docs/respuestas.md)
-    sc[6]["texto"] = "Comenta «5» y te llega la plantilla gratis."
+    for i in (1, 6): sc[i]["tarjeta"]["palabra"] = "CALENDARIO"      # nunca un número (29-12-2026, docs/respuestas.md)
+    sc[6]["texto"] = "Comenta «CALENDARIO» y te llega la plantilla gratis."; sc[6]["voz"] = "Comenta calendario y te llega la plantilla gratis."
     def v(n, dif, polo=None, tarjeta=None, fons=None, seed=0, **c):
         d = copy.deepcopy(b); d["slug"] = f"trial-cinco-{n:02d}"; d["trial"] = "csf-165"; d["music_seed"] = 165 + seed; look = {}
         if polo: look["color"] = POLO[polo]
@@ -77,12 +77,12 @@ def main():
     q = R / "respuestas/claves.json"; J = json.loads(q.read_text(encoding="utf-8")); K = J["reels"]; o5 = next(k for k in K if k.startswith("csf-165")); o94 = next(k for k in K if k.startswith("csf-94"))
     for lista, caps, orig in ((cinco(), CAP5, o5), (calendario(), CAP94, o94)):
         cuerpo = json.loads((R / "posts" / orig / "post.json").read_text(encoding="utf-8"))["caption"].split("\n\n", 1)[1]
-        cuerpo = cuerpo.replace("Comenta CINCO y", "Comenta 5 (el número) y").replace("Guárdalo para empezar el 1 de enero y sigue", "Guárdalo y sigue")
+        cuerpo = cuerpo.replace("Comenta CINCO y", "Comenta CALENDARIO y").replace("Guárdalo para empezar el 1 de enero y sigue", "Guárdalo y sigue")
         for (d, dif), cap in zip(lista, caps):
             (S / f"{d['slug']}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8"); c = R / "posts" / d["slug"]; c.mkdir(parents=True, exist_ok=True)
             (c / "caption.txt").write_text(cap + "\n\n" + cuerpo + "\n", encoding="utf-8")
             x = {**K[orig]}; x.pop("boton", None); x["todos"] = True
-            if orig == o5: x["palabra"] = "5"; x["alias"] = sorted({*x.get("alias", []), "CINCO"})
+            if orig == o5: x["palabra"] = "CALENDARIO"; x["alias"] = sorted({*x.get("alias", []), "CINCO", "5"})
             K[d["slug"]] = x; print(d["slug"], "·", dif)
     q.write_text(json.dumps(J, ensure_ascii=False, indent=1), encoding="utf-8")
 

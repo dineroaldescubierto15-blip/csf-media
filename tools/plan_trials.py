@@ -7,8 +7,8 @@ Solo se publica lo aprobado. Si el de la franja no está aprobado, sale el sigui
 import datetime, json, pathlib, re, sys
 from zoneinfo import ZoneInfo
 R = pathlib.Path(__file__).resolve().parent.parent; F = R / "trials/plan.json"; MAD = ZoneInfo("Europe/Madrid")
-HORAS = ["09:00", "12:00", "15:30", "17:30", "21:30"]   # a 1 h 30 como mínimo de los del feed (10:30, 13:30 y 19:30)
-MARGEN = 80   # minutos: si GitHub llega tarde, aún sale en su franja
+HORAS = ["09:00", "10:00", "11:15", "12:30", "14:00"]   # por la mañana, cada 1 h - 1 h 30 (Pol, 29-12-2026); los del feed salen a las 10:30, 13:30 y 19:30
+MARGEN = 55   # minutos: si GitHub llega tarde, aún sale en su franja
 FAM = lambda s: re.sub(r"^trial-|-\d+$", "", s); OK = re.compile(r"trial-[a-z0-9-]{3,50}")
 
 def lee(p, d): return json.loads(p.read_text(encoding="utf-8")) if p.exists() else d
@@ -51,7 +51,7 @@ def toca(ahora=None):
     k = next((f"{ahora:%Y-%m-%d}T{h}" for h in HORAS if 0 <= (ahora - ahora.replace(hour=int(h[:2]), minute=int(h[3:]), second=0, microsecond=0)).total_seconds() < MARGEN * 60), None)
     if not k or any(x.get("franja") == k for x in ya.values()): return ""
     hechas = [datetime.datetime.fromisoformat(x["fecha"]) for x in ya.values()]
-    if any((ahora - h).total_seconds() < 75 * 60 for h in hechas): return ""   # nunca dos seguidos
+    if any((ahora - h).total_seconds() < 45 * 60 for h in hechas): return ""   # nunca dos seguidos
     bien = lambda s: s in P["aprobados"] and s not in ya and s not in P["rechazados"]
     if bien(P["pla"].get(k)): return f"{P['pla'][k]} {k}"
     s = next((P["pla"][q] for q in sorted(P["pla"]) if q > k and bien(P["pla"][q])), None) or next((s for s in P["aprobados"] if bien(s)), None)

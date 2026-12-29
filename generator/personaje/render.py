@@ -104,12 +104,12 @@ def frases(txt):
 def analisis(spec):
     """El guion se analiza antes de animar (petición de Pol, 23-12-2026): sin análisis no hay vídeo. Ver docs/personaje.md §1."""
     P, sc, err = spec["personaje"], spec["scenes"], []; A = P.get("analisis") or {}
-    # Palabra para comentar: nunca un número en letras (27-12-2026, Pol: en csf-165 «Cinco» no llegaba a la API y «5» sí; docs/respuestas.md)
+    # Palabra para comentar: nunca un número, ni en letras ni en cifras (29-12-2026, Pol: la gente escribe «Cinco» y ese comentario no llega a la API; docs/respuestas.md)
     NUM = "CERO UNO UN DOS TRES CUATRO CINCO SEIS SIETE OCHO NUEVE DIEZ ONCE DOCE TRECE CATORCE QUINCE VEINTE TREINTA CIEN MIL".split()
     for i, s in enumerate(sc):
         T = s.get("tarjeta") or []
         for t in (T if isinstance(T, list) else [T]):
-            if str(t.get("palabra", "")).strip("«».").upper() in NUM: err.append(f"escena {i + 1}: «Comenta {t['palabra']}» es un número en letras y esos comentarios no llegan; pon la cifra («5») en pantalla, en el texto y en el caption")
+            if str(t.get("palabra", "")).strip("«».").upper() in NUM or (t.get("tipo") == "regalo" and re.search(r"\d", str(t.get("palabra", "")))): err.append(f"escena {i + 1}: «Comenta {t['palabra']}» es un número y muchos comentarios no llegan; usa una palabra probada (CALENDARIO, FECHA, LUNES, EDAD…)")
     for k in ("idea", "entornos", "nuevo"):
         if len(str(A.get(k, ""))) < 12: err.append(f"falta personaje.analisis.{k}")
     for i, s in enumerate(sc):

@@ -112,7 +112,7 @@
    ],
    "tarjeta": {
     "tipo": "regalo",
-    "palabra": "10",
+    "palabra": "FECHA",
     "en": "Al",
     "palabra_en": "gratis"
    }
@@ -308,8 +308,8 @@
    }
   },
   {
-   "voz": "Comenta diez y te llega gratis. ¿Qué día cobras tú?",
-   "texto": "Comenta «10» y te llega gratis. ¿Qué día cobras tú?",
+   "voz": "Comenta fecha y te llega gratis. ¿Qué día cobras tú?",
+   "texto": "Comenta «FECHA» y te llega gratis. ¿Qué día cobras tú?",
    "html": "<div></div>",
    "planos": [
     {
@@ -324,7 +324,7 @@
    ],
    "tarjeta": {
     "tipo": "regalo",
-    "palabra": "10",
+    "palabra": "FECHA",
     "palabra_en": "Comenta"
    }
   }
