@@ -2,6 +2,7 @@
 """Vídeos virales de cuentas pequeñas y panorama de YouTube (29-12-2026, petición de Pol). Solo lectura: no comenta, no sigue, no copia vídeos.
 
   NICHO_DIR=<temporal> python3 tools/virales.py buscar [créditos]     YouTube (yt-dlp, páginas públicas) y, si hay créditos de ScrapeCreators, TikTok -> nicho.json
+  NICHO_DIR=<temporal> python3 tools/virales.py shorts                Shorts en español con más visualizaciones, con los suscriptores y la mediana de su canal
   REF_DIR=<temporal> python3 tools/virales.py analizar <url> [...]     baja cada vídeo a una carpeta temporal, mide forma, voz y transcripción y lo borra -> referencias.json, voces.json, hojas/
 Lo ejecuta .github/workflows/virales.yml. Los datos de terceros se guardan CIFRADOS (stats/virales*.enc). Conclusiones (agregadas): docs/virales.md"""
 import base64, json, os, pathlib, re, statistics as st, subprocess, sys, tempfile, urllib.parse
@@ -72,6 +73,62 @@ def buscar(cred):
             if (d.get("credits_remaining") or 0) < 4: break
     (OUT / "nicho.json").write_text(json.dumps({"youtube": V, "canales": C, "tiktok": T}, ensure_ascii=False), encoding="utf-8"); print("YT", len(V), "TT", len(T))
 
+def pagina(url):
+    """ytInitialData de una página pública (yt-dlp ya no lee las visualizaciones de los Shorts en las listas)."""
+    import urllib.request
+    rq = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36", "Accept-Language": "en-US,en;q=0.9", "Cookie": "SOCS=CAI"})
+    try: h = urllib.request.urlopen(rq, timeout=40).read().decode("utf-8", "ignore")
+    except Exception as e: return {"_e": str(e)[:80]}
+    m = re.search(r"ytInitialData\s*=\s*(\{.*?\});\s*</script>", h, re.S)
+    try: return json.loads(m[1]) if m else {"_e": "sin datos"}
+    except ValueError: return {"_e": "json"}
+
+def busca(o, k):
+    if isinstance(o, dict):
+        for a, b in o.items():
+            if a == k: yield b
+            else: yield from busca(b, k)
+    elif isinstance(o, list):
+        for b in o: yield from busca(b, k)
+
+def num(t):
+    m = re.search(r"([\d.,]+)\s*(K|M|B|thousand|million|billion)?", t or ""); 
+    if not m: return None
+    u = {"K": 1e3, "thousand": 1e3, "M": 1e6, "million": 1e6, "B": 1e9, "billion": 1e9}.get(m[2] or "", 1); x = m[1].replace(",", "")
+    try: return round(float(x) * u)
+    except ValueError: return None
+
+def lockups(d):
+    out = {}
+    for l in busca(d, "shortsLockupViewModel"):
+        i = (re.search(r"[\w-]{11}$", l.get("entityId") or "") or [None])[0]; o = l.get("overlayMetadata") or {}; t = (o.get("primaryText") or {}).get("content"); v = num((o.get("secondaryText") or {}).get("content"))
+        if i and v is not None: out[i] = {"id": i, "titulo": t, "vistas": v}
+    return list(out.values())
+
+def shorts():
+    """Shorts en español con más visualizaciones y el tamaño real de su canal."""
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor as TP
+    OUT = pathlib.Path(os.environ["NICHO_DIR"]); OUT.mkdir(parents=True, exist_ok=True); X = {}
+    us = [(q, f"https://www.youtube.com/results?search_query={urllib.parse.quote_plus(q + e)}&hl=en&gl=ES") for q in CORTOS + TT for e in ("", " shorts")] + [(q, f"https://www.youtube.com/hashtag/{re.sub(r'[^a-z0-9]', '', q.lower().translate(str.maketrans('áéíóúñ', 'aeioun')))}/shorts?hl=en&gl=ES") for q in CORTOS + ["ahorro", "finanzaspersonales", "retodeahorro", "ahorrodinero", "educacionfinanciera"]]
+    with TP(6) as ex: R0 = list(ex.map(lambda z: pagina(z[1]), us))
+    for (q, u), d in zip(us, R0):
+        L = lockups(d)
+        for v in L: X.setdefault(v["id"], {**v, "fuente": q})
+        if d.get("_e"): print(q, d["_e"])
+    V = sorted(X.values(), key=lambda v: -v["vistas"]); print("shorts", len(V), flush=True)
+    def autor(v):
+        try: a = json.load(urllib.request.urlopen(f"https://www.youtube.com/oembed?url=https://www.youtube.com/shorts/{v['id']}&format=json", timeout=20)); return {**v, "cuenta": a.get("author_name"), "canal": a.get("author_url"), "titulo": a.get("title") or v["titulo"]}
+        except Exception: return v
+    with TP(8) as ex: V = list(ex.map(autor, [v for v in V if v["vistas"] >= 20000][:500]))
+    cs = list(dict.fromkeys(v["canal"] for v in V if v.get("canal")))
+    def canal(u):
+        d = pagina(u + "/shorts?hl=en"); L = lockups(d); t = json.dumps(d.get("header") or {}); m = re.search(r"([\d.,]+[KMB]?) subscribers", t); vs = [x["vistas"] for x in L]
+        return u, {"seguidores": num(m[1]) if m else None, "n": len(vs), "mediana": st.median(vs) if vs else None, "top": sorted(L, key=lambda x: -x["vistas"])[:8]}
+    with TP(8) as ex: C = dict(ex.map(canal, cs))
+    print("canales", len(C), "con subs", sum(bool(c["seguidores"]) for c in C.values()))
+    (OUT / "nicho.json").write_text(json.dumps({"shorts": V, "canales": C}, ensure_ascii=False), encoding="utf-8")
+
 def analizar(urls):
     import formato, fraseo, referencia as R
     R.OUT = OUT = pathlib.Path(os.environ["REF_DIR"]); (OUT / "hojas").mkdir(parents=True, exist_ok=True); res, voz = [], []
@@ -93,5 +150,6 @@ def analizar(urls):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["buscar"]: buscar(int(a[1]) if len(a) > 1 else 0)
+    elif a[:1] == ["shorts"]: shorts()
     elif a[:1] == ["analizar"]: analizar(a[1:])
     else: sys.exit(__doc__)

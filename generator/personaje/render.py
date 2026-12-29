@@ -202,7 +202,8 @@ def plan(spec, audio, modelo):
     while t < dur - 1.8:
         c = [p["t"] + .3 for p in planos if abs(p["t"] + .3 - t) < .5]; parp.append(round(c[0] if c else t, 2)); t = parp[-1] + r.uniform(2, 3.6)
     return {"dur": dur, "finvoz": round(fin, 3), "palabras": pal, "subs": frases(txt), "env": env, "planos": planos, "tarjetas": sorted(tarj, key=lambda c: c["t"]), "parpadeos": parp,
-            "barra": [round(x, 3) for x in [*ini, fin]] if P.get("barra") else None, "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "entorno": P.get("entorno", "habitacion"), "bote": P.get("bote"), "look": P.get("look") or {}, "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True)}
+            "barra": [round(x, 3) for x in [*ini, fin]] if P.get("barra") else None, "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "entorno": P.get("entorno", "habitacion"), "bote": P.get("bote"), "look": P.get("look") or {}, "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True),
+            "llarg": {"capitols": [[c, ini[i]] for c, i in P["llarg"]["capitols"]]} if P.get("llarg") else None}
 
 
 # ------------------------------------------------------------------ dibujo
@@ -216,12 +217,14 @@ def abre(pl, p):
     pg.on("pageerror", lambda e: err.append(str(e))); pg.add_init_script("window.PLAN=" + json.dumps(pl)); pg.goto(f"http://127.0.0.1:{srv.server_port}/escena.html")
     try: pg.wait_for_function("window.ok", timeout=30000)
     except Exception: sys.exit("La escena no carga: " + "; ".join(err))
+    if pl.get("llarg"): pg.add_script_tag(url="llarg.js"); pg.wait_for_function("window.drawLL", timeout=8000)   # formato horizontal para YouTube
     if err: sys.exit("Error en la escena: " + "; ".join(err))
     return b, pg
 
 
 def cuadro(pg, t):
     import base64
+    if pg.evaluate("!!PLAN.llarg"): return base64.b64decode(pg.evaluate("t=>drawLL(t)", t))
     return base64.b64decode(pg.evaluate("t=>{draw(t);return document.getElementById('c').toDataURL('image/jpeg',.95).split(',')[1]}", t))
 
 

@@ -1,0 +1,1157 @@
+{
+ "slug": "yt-llarg-01",
+ "voice": "csf",
+ "music_seed": 901,
+ "portada": {
+  "kicker": "AHORRAR EN 2027",
+  "tema": "oro",
+  "titulo": "Según tu sueldo",
+  "cifra": "4 retos",
+  "icono": "wallet",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "llarg": {
+   "capitols": [
+    [
+     "¿Qué reto te toca?",
+     0
+    ],
+    [
+     "Primero, la regla",
+     4
+    ],
+    [
+     "1 · El finde",
+     8
+    ],
+    [
+     "2 · De lunes a viernes",
+     12
+    ],
+    [
+     "3 · El calendario",
+     15
+    ],
+    [
+     "4 · La fecha",
+     20
+    ],
+    [
+     "Según tu sueldo",
+     23
+    ],
+    [
+     "Para llegar a diciembre",
+     28
+    ]
+   ]
+  },
+  "analisis": {
+   "idea": "Elegir un reto de ahorro por lo que pesa en el sueldo, no por lo que suma.",
+   "entornos": "Fichas y calendarios a pantalla completa; el chico, en los sitios donde se nota el dinero (súper, banco, cocina).",
+   "nuevo": "Formato horizontal con índice de capítulos"
+  }
+ },
+ "plan": {
+  "gancho": "El reto del calendario suma 5.738 euros. Pero si cobras 1.500 te pide casi un tercio del sueldo.",
+  "ganxo_tipus": "contraste",
+  "visual": "horizontal con índice",
+  "bucle": "la trampa anunciada en la intro se paga en el capítulo 3"
+ },
+ "scenes": [
+  {
+   "voz": "El reto del calendario suma cinco mil setecientostreintaiocho euros. Pero si cobras mil quinientos te pide casi un tercio del sueldo.",
+   "texto": "El reto del calendario suma 5.738 euros. Pero si cobras 1.500 te pide casi un tercio del sueldo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "los cuatro retos, a la vista",
+     "evento": 1.0,
+     "datos": {}
+    },
+    {
+     "accion": "cuatro_retos",
+     "por": "el famoso, en grande",
+     "evento": "tercio",
+     "datos": {
+      "foco": 2
+     },
+     "en": "Pero"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL RETO DEL CALENDARIO",
+    "a": [
+     "En un año",
+     "5.738 €"
+    ],
+    "b": [
+     "De 1.500 € al mes",
+     "32 %"
+    ],
+    "en": -0.5,
+    "b_en": "tercio"
+   }
+  },
+  {
+   "voz": "Y si no te cabe en el sueldo da igual lo bonito que sea el número.",
+   "texto": "Y si no te cabe en el sueldo da igual lo bonito que sea el número.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "no cabe: da igual la cifra",
+     "entorno": "salon",
+     "evento": "igual"
+    },
+    {
+     "accion": "cara",
+     "por": "la verdad incómoda",
+     "en": "bonito",
+     "entorno": "salon"
+    }
+   ]
+  },
+  {
+   "voz": "Hoy tienes cuatro retos con la cuenta hecha. Al final sabrás cuál te toca según lo que cobras.",
+   "texto": "Hoy tienes 4 retos con la cuenta hecha. Al final sabrás cuál te toca según lo que cobras.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "los cuatro, cerrados: el índice",
+     "evento": "cuenta",
+     "datos": {}
+    },
+    {
+     "accion": "portatil",
+     "por": "la cuenta de lo que cobras",
+     "en": "sabrás",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "4 RETOS PARA 2027",
+    "cifra": "¿Cuál?",
+    "sub": "según lo que cobras",
+    "en": 0.1,
+    "sub_en": "cobras."
+   }
+  },
+  {
+   "voz": "Y uno de ellos tiene una trampa que no se ve hasta final de mes.",
+   "texto": "Y uno de ellos tiene una trampa que no se ve hasta final de mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "susurrar",
+     "por": "el aviso, en voz baja",
+     "entorno": "cafeteria",
+     "evento": "trampa"
+    },
+    {
+     "accion": "tres_caminos",
+     "por": "tres versiones cerradas y un final en rojo",
+     "evento": "mes.",
+     "datos": {
+      "foco": 0,
+      "final": 1,
+      "pega": "¿?"
+     },
+     "en": "no"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UNO TIENE TRAMPA",
+    "cifra": "¿?",
+    "sub": "lo vemos en el número 3",
+    "en": "trampa",
+    "sub_en": "final"
+   }
+  },
+  {
+   "voz": "Primero la regla. Coge lo que te entra limpio cada mes y sácale el diez por ciento.",
+   "texto": "Primero la regla. Coge lo que te entra limpio cada mes y sácale el 10 por ciento.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "la regla, en la tarjeta",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "saldo",
+     "por": "tu sueldo, y el pellizco",
+     "en": "limpio",
+     "evento": "10",
+     "datos": {
+      "de": 1500,
+      "a": 1350,
+      "base": 1500,
+      "txt": "−10 %"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NIVEL TRANQUILO",
+    "cifra": "10 %",
+    "sub": "de lo que te entra limpio",
+    "en": "10",
+    "sub_en": "ciento."
+   }
+  },
+  {
+   "voz": "Con mil quinientos euros son cientocincuenta al mes. Es el nivel tranquilo.",
+   "texto": "Con 1.500 euros son 150 al mes. Es el nivel tranquilo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "ciento cincuenta al mes",
+     "evento": "150",
+     "datos": {
+      "n": 6,
+      "euros": "150 € al mes",
+      "txt": "150"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CON 1.500 € AL MES",
+    "cifra": "150 €",
+    "sub": "nivel tranquilo",
+    "en": "150",
+    "sub_en": "tranquilo."
+   }
+  },
+  {
+   "voz": "El veinte por ciento son trescientos y ya es exigente. Es lo que propone la regla del cincuenta treinta veinte.",
+   "texto": "El 20 por ciento son 300 y ya es exigente. Es lo que propone la regla del 50/30/20.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "trescientos ya se notan",
+     "entorno": "supermercado",
+     "evento": "300"
+    },
+    {
+     "accion": "sobres4",
+     "por": "necesidades, caprichos y ahorro",
+     "en": "propone",
+     "evento": "50/30/20.",
+     "datos": {
+      "s": [
+       [
+        "NECESARIO",
+        "750 €"
+       ],
+       [
+        "CAPRICHOS",
+        "450 €"
+       ],
+       [
+        "AHORRO",
+        "300 €"
+       ],
+       [
+        "TÚ",
+        "1.500 €"
+       ]
+      ],
+      "abre": 2
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NIVEL EXIGENTE",
+    "cifra": "20 %",
+    "sub": "300 € de 1.500 €",
+    "en": "20",
+    "sub_en": "300"
+   }
+  },
+  {
+   "voz": "Por encima de ahí cualquier imprevisto te lo puede tumbar.",
+   "texto": "Por encima de ahí cualquier imprevisto te lo puede tumbar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "lavadora",
+     "por": "el imprevisto: se rompe la lavadora",
+     "evento": "imprevisto"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "MÁS DEL 20 %",
+    "cifra": "Riesgo",
+    "sub": "un imprevisto lo tumba",
+    "en": "encima",
+    "sub_en": "imprevisto"
+   }
+  },
+  {
+   "voz": "El primer reto es el del finde. Guardas el número del día solo los sábados y los domingos.",
+   "texto": "El primer reto es el del finde. Guardas el número del día solo los sábados y los domingos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "se abre el primero",
+     "datos": {
+      "foco": 0
+     }
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "enero, solo sábados y domingos",
+     "en": "Guardas",
+     "evento": "domingos.",
+     "datos": {
+      "mes": 1,
+      "anio": 2027,
+      "tacha": [
+       2,
+       3,
+       9,
+       10,
+       16,
+       17,
+       23,
+       24,
+       30,
+       31
+      ],
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "dias",
+    "titulo": "SOLO DOS DÍAS A LA SEMANA",
+    "dias": "SD",
+    "en": "sábados"
+   }
+  },
+  {
+   "voz": "Si es sábado nueve son nueve euros y si es domingo diez son diez.",
+   "texto": "Si es sábado 9 son 9 euros y si es domingo 10 son 10.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "nueve euros el sábado",
+     "evento": "euros",
+     "datos": {
+      "n": 4,
+      "euros": "Sábado 9 · 9 €",
+      "txt": "9"
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "y diez el domingo",
+     "en": "domingo",
+     "evento": "10",
+     "datos": {
+      "n": 5,
+      "euros": "Domingo 10 · 10 €",
+      "txt": "10",
+      "color": "#a9c3cf"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ENERO DE 2027",
+    "a": [
+     "Sábado 9",
+     "9 €"
+    ],
+    "b": [
+     "Domingo 10",
+     "10 €"
+    ],
+    "en": "9",
+    "b_en": "10"
+   }
+  },
+  {
+   "voz": "En todo el año salen mil seiscientossesentaiún euros. Son cientotreintaiocho al mes de media.",
+   "texto": "En todo el año salen 1.661 euros. Son 138 al mes de media.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "la cifra del finde",
+     "evento": "1.661",
+     "datos": {
+      "foco": 0
+     }
+    },
+    {
+     "accion": "aplaudir",
+     "por": "este cabe",
+     "en": "media.",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL FINDE",
+    "a": [
+     "En un año",
+     "1.661 €"
+    ],
+    "b": [
+     "Al mes, de media",
+     "138 €"
+    ],
+    "en": "1.661",
+    "b_en": "138"
+   }
+  },
+  {
+   "voz": "De un sueldo de mil quinientos es el nueve por ciento. Entra en el nivel tranquilo.",
+   "texto": "De un sueldo de 1.500 es el 9 por ciento. Entra en el nivel tranquilo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "este entra: pulgar arriba",
+     "entorno": "cocina",
+     "evento": "Entra"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DE 1.500 € AL MES",
+    "cifra": "9 %",
+    "sub": "nivel tranquilo",
+    "en": "9",
+    "sub_en": "tranquilo."
+   }
+  },
+  {
+   "voz": "El segundo es justo al revés. Guardas de lunes a viernes y el finde descansas.",
+   "texto": "El segundo es justo al revés. Guardas de lunes a viernes y el finde descansas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "se abre el segundo",
+     "datos": {
+      "foco": 1,
+      "vistos": 1
+     }
+    },
+    {
+     "accion": "mes_laborables",
+     "por": "enero, de lunes a viernes",
+     "en": "Guardas",
+     "evento": "descansas.",
+     "datos": {
+      "total": "el finde, libre",
+      "euro": "✓"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "dias",
+    "titulo": "CINCO DÍAS A LA SEMANA",
+    "dias": "LMXJV",
+    "en": "lunes"
+   }
+  },
+  {
+   "voz": "Parece casi lo mismo pero son muchos más días. Salen cuatro mil setentaisiete euros al año y trescientoscuarenta al mes.",
+   "texto": "Parece casi lo mismo pero son muchos más días. Salen 4.077 euros al año y 340 al mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "muchos más días",
+     "entorno": "oficina",
+     "evento": "más"
+    },
+    {
+     "accion": "cuatro_retos",
+     "por": "la cifra del segundo",
+     "evento": "4.077",
+     "datos": {
+      "foco": 1,
+      "vistos": 1
+     },
+     "en": "Salen"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DE LUNES A VIERNES",
+    "a": [
+     "En un año",
+     "4.077 €"
+    ],
+    "b": [
+     "Al mes, de media",
+     "340 €"
+    ],
+    "en": "4.077",
+    "b_en": "340"
+   }
+  },
+  {
+   "voz": "Es un veintitrés por ciento de mil quinientos y te pasas. Con dos mil de sueldo baja al diecisiete y ya entra.",
+   "texto": "Es un 23 por ciento de 1.500 y te pasas. Con 2.000 de sueldo baja al 17 y ya entra.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "con mil quinientos, te pasas",
+     "entorno": "banco",
+     "evento": "pasas."
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "con dos mil, entra",
+     "en": "Con",
+     "entorno": "banco",
+     "evento": "17"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿CUÁNTO PESA?",
+    "a": [
+     "Con 1.500 €",
+     "23 %"
+    ],
+    "b": [
+     "Con 2.000 €",
+     "17 %"
+    ],
+    "en": "23",
+    "b_en": "17"
+   }
+  },
+  {
+   "voz": "El tercero es el del calendario. Cada día guardas su número y no paras nunca.",
+   "texto": "El tercero es el del calendario. Cada día guardas su número y no paras nunca.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "se abre el tercero",
+     "datos": {
+      "foco": 2,
+      "vistos": 2
+     }
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "todos los días, sin parar",
+     "en": "Cada",
+     "evento": "nunca.",
+     "datos": {
+      "mes": 1,
+      "anio": 2027,
+      "hasta": 31
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CADA DÍA",
+    "cifra": "Su número",
+    "sub": "el 1, 1 €; el 31, 31 €",
+    "en": "Cada",
+    "sub_en": "número"
+   }
+  },
+  {
+   "voz": "Ahí tienes los cinco mil setecientostreintaiocho euros. Y aquí está la trampa.",
+   "texto": "Ahí tienes los 5.738 euros. Y aquí está la trampa.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "la cifra grande",
+     "evento": "5.738",
+     "datos": {
+      "foco": 2,
+      "vistos": 2
+     }
+    },
+    {
+     "accion": "pensar",
+     "por": "¿dónde está la trampa?",
+     "en": "aquí",
+     "entorno": "habitacion",
+     "evento": "trampa."
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL CALENDARIO",
+    "cifra": "5.738 €",
+    "sub": "478 € al mes de media",
+    "en": "5.738",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Los siete primeros días de enero guardas veintiocho euros. Los siete últimos cientonoventaiséis.",
+   "texto": "Los 7 primeros días de enero guardas 28 euros. Los 7 últimos, 196.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "la primera semana: poco",
+     "evento": "28",
+     "datos": {
+      "mes": 1,
+      "anio": 2027,
+      "hasta": 7,
+      "euros": "28 €",
+      "gris": 1
+     }
+    },
+    {
+     "accion": "tres_caminos",
+     "por": "y la última, siete veces más",
+     "evento": "196.",
+     "datos": {
+      "foco": 0,
+      "final": 1,
+      "pega": "196 €"
+     },
+     "en": "últimos,"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA TRAMPA",
+    "a": [
+     "Días 1 a 7",
+     "28 €"
+    ],
+    "b": [
+     "Días 25 a 31",
+     "196 €"
+    ],
+    "en": "28",
+    "b_en": "196."
+   }
+  },
+  {
+   "voz": "Lo caro te llega justo cuando menos queda en la cuenta. Así que dale la vuelta y empieza por treintaiuno el día que cobras.",
+   "texto": "Lo caro te llega justo cuando menos queda en la cuenta. Así que dale la vuelta y empieza por 31 el día que cobras.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "la cuenta a final de mes",
+     "entorno": "supermercado",
+     "evento": "cuenta."
+    },
+    {
+     "accion": "tres_caminos",
+     "por": "del revés: baja cada día",
+     "evento": "31",
+     "datos": {
+      "foco": 1,
+      "vistos": 1
+     },
+     "en": "Así"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DALE LA VUELTA",
+    "a": [
+     "Normal",
+     "1 → 31"
+    ],
+    "b": [
+     "Al revés",
+     "31 → 1"
+    ],
+    "en": "caro",
+    "b_en": "vuelta"
+   }
+  },
+  {
+   "voz": "Suma lo mismo. Pero la última semana baja de cientonoventaiséis euros a veintiocho.",
+   "texto": "Suma lo mismo. Pero la última semana baja de 196 euros a 28.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "el mismo total, mejor repartido",
+     "evento": "28.",
+     "a": [
+      "Normal",
+      "196 €"
+     ],
+     "b": [
+      "Al revés",
+      "28 €"
+     ],
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA ÚLTIMA SEMANA",
+    "a": [
+     "Normal",
+     "196 €"
+    ],
+    "b": [
+     "Al revés",
+     "28 €"
+    ],
+    "en": "196",
+    "b_en": "28."
+   }
+  },
+  {
+   "voz": "El cuarto es el más duro. Sumas el día y el mes así que el quince de marzo son dieciocho euros.",
+   "texto": "El cuarto es el más duro. Sumas el día y el mes así que el 15 de marzo son 18 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "se abre el cuarto",
+     "evento": "18",
+     "datos": {
+      "foco": 3,
+      "vistos": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DÍA + MES",
+    "cifra": "15 + 3",
+    "sub": "15 de marzo: 18 €",
+    "en": "15",
+    "sub_en": "18"
+   }
+  },
+  {
+   "voz": "En enero son quinientosveintisiete euros. En diciembre son ochocientossesentaiocho y es el mes de los regalos.",
+   "texto": "En enero son 527 euros. En diciembre son 868 y es el mes de los regalos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "arbol",
+     "por": "diciembre: regalos y 868 euros",
+     "evento": "regalos.",
+     "datos": {
+      "cartel": "868 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CADA VEZ PIDE MÁS",
+    "a": [
+     "Enero",
+     "527 €"
+    ],
+    "b": [
+     "Diciembre",
+     "868 €"
+    ],
+    "en": "527",
+    "b_en": "868"
+   }
+  },
+  {
+   "voz": "Al año son ocho mil cientoveinte. Con mil quinientos de sueldo es casi la mitad así que mejor entre dos.",
+   "texto": "Al año son 8.120. Con 1.500 de sueldo es casi la mitad así que mejor entre dos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "la cifra más alta",
+     "evento": "8.120.",
+     "datos": {
+      "foco": 3,
+      "vistos": 3
+     }
+    },
+    {
+     "accion": "dos_botes",
+     "por": "entre dos, la mitad cada uno",
+     "en": "mitad",
+     "evento": "dos.",
+     "datos": {
+      "a": [
+       "Una persona",
+       "8.120 €"
+      ],
+      "b": [
+       "Entre dos",
+       "4.060 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA FECHA",
+    "a": [
+     "En un año",
+     "8.120 €"
+    ],
+    "b": [
+     "De 1.500 € al mes",
+     "45 %"
+    ],
+    "en": "8.120.",
+    "b_en": "mitad"
+   }
+  },
+  {
+   "voz": "Entonces ¿cuál te toca? Si ganas unos mil quinientos euros limpios, el del finde.",
+   "texto": "Entonces, ¿cuál te toca? Si ganas unos 1.500 euros limpios, el del finde.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "llega la respuesta",
+     "entorno": "salon"
+    },
+    {
+     "accion": "cuatro_retos",
+     "por": "mil quinientos: el finde",
+     "evento": "finde.",
+     "datos": {
+      "foco": 0,
+      "todas": 1
+     },
+     "en": "ganas"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "SEGÚN LO QUE COBRAS",
+    "lineas": [
+     [
+      "1.500 € limpios",
+      "Finde",
+      "finde."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Con dos mil el de lunes a viernes ya cabe en el veinte por ciento.",
+   "texto": "Con 2.000 el de lunes a viernes ya cabe en el 20 por ciento.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "dos mil: de lunes a viernes",
+     "evento": "viernes",
+     "datos": {
+      "foco": 1,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "SEGÚN LO QUE COBRAS",
+    "lineas": [
+     [
+      "1.500 € limpios",
+      "Finde"
+     ],
+     [
+      "2.000 €",
+      "Lunes a viernes",
+      "viernes"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Para el calendario entero hacen falta unos dos mil cuatrocientos.",
+   "texto": "Para el calendario entero hacen falta unos 2.400.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "dos mil cuatrocientos: el calendario",
+     "evento": "2.400.",
+     "datos": {
+      "foco": 2,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "SEGÚN LO QUE COBRAS",
+    "lineas": [
+     [
+      "1.500 € limpios",
+      "Finde"
+     ],
+     [
+      "2.000 €",
+      "Lunes a viernes"
+     ],
+     [
+      "2.400 €",
+      "Calendario",
+      "2.400."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y para el de la fecha casi tres mil cuatrocientos.",
+   "texto": "Y para el de la fecha, casi 3.400.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "tres mil cuatrocientos: la fecha",
+     "evento": "3.400.",
+     "datos": {
+      "foco": 3,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "SEGÚN LO QUE COBRAS",
+    "lineas": [
+     [
+      "1.500 € limpios",
+      "Finde"
+     ],
+     [
+      "2.000 €",
+      "Lunes a viernes"
+     ],
+     [
+      "2.400 €",
+      "Calendario"
+     ],
+     [
+      "3.400 €",
+      "Fecha",
+      "3.400."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿No llegas? Todos funcionan a la mitad. El calendario a medias son dos mil ochocientossesentainueve euros.",
+   "texto": "¿No llegas? Todos funcionan a la mitad. El calendario a medias son 2.869 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "entero o a la mitad",
+     "evento": "2.869",
+     "datos": {
+      "a": [
+       "Entero",
+       "5.738 €"
+      ],
+      "b": [
+       "A la mitad",
+       "2.869 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "2.869 €",
+    "sub": "y pesa la mitad cada mes",
+    "en": "2.869",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Y ahora tres cosas para llegar a diciembre. Una, el dinero va a una cuenta aparte el mismo día.",
+   "texto": "Y ahora 3 cosas para llegar a diciembre. Una, el dinero va a una cuenta aparte el mismo día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "tres cosas",
+     "entorno": "habitacion",
+     "evento": "3"
+    },
+    {
+     "accion": "dos_botes",
+     "por": "la cuenta de gastar y la aparte",
+     "en": "dinero",
+     "evento": "aparte",
+     "datos": {
+      "a": [
+       "Para gastar",
+       "tu cuenta"
+      ],
+      "b": [
+       "El reto",
+       "aparte"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "PARA LLEGAR A DICIEMBRE",
+    "lineas": [
+     [
+      "Una cuenta aparte",
+      "1",
+      "aparte"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Dos, si fallas un día sigues por el siguiente. No intentes recuperarlo todo de golpe.",
+   "texto": "Dos, si fallas un día sigues por el siguiente. No intentes recuperarlo todo de golpe.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "un hueco no rompe el mes",
+     "evento": "siguiente",
+     "datos": {
+      "mes": 1,
+      "anio": 2027,
+      "marca": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "tacha": [
+       13,
+       14,
+       15
+      ]
+     }
+    },
+    {
+     "accion": "negar",
+     "por": "no lo recuperes de golpe",
+     "en": "intentes",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "PARA LLEGAR A DICIEMBRE",
+    "lineas": [
+     [
+      "Una cuenta aparte",
+      "1"
+     ],
+     [
+      "Si fallas, sigue",
+      "2",
+      "sigues"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y tres, si tienes una deuda cara como la de una tarjeta eso va primero.",
+   "texto": "Y tres, si tienes una deuda cara como la de una tarjeta, eso va primero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "datafono",
+     "por": "la tarjeta",
+     "evento": "tarjeta,",
+     "datos": {
+      "txt": "DEUDA"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "PARA LLEGAR A DICIEMBRE",
+    "lineas": [
+     [
+      "Una cuenta aparte",
+      "1"
+     ],
+     [
+      "Si fallas, sigue",
+      "2"
+     ],
+     [
+      "Primero, la deuda cara",
+      "3",
+      "primero."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Tienes las cuatro plantillas gratis en la descripción. ¿Con cuál empiezas tú?",
+   "texto": "Tienes las 4 plantillas gratis en la descripción. ¿Con cuál empiezas tú?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cuatro_retos",
+     "por": "los cuatro, con su cifra",
+     "evento": "descripción.",
+     "datos": {
+      "todas": 1
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "nos vemos en el siguiente",
+     "en": "empiezas",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "4 PLANTILLAS GRATIS",
+    "cifra": "Gratis",
+    "sub": "en la descripción del vídeo",
+    "en": "4",
+    "sub_en": "descripción."
+   }
+  }
+ ]
+}

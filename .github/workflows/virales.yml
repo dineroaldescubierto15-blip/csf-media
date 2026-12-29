@@ -5,7 +5,7 @@ name: Virales de cuentas pequeñas
 on:
   workflow_dispatch:
     inputs:
-      modo: {description: "buscar o analizar", default: "buscar"}
+      modo: {description: "buscar, shorts o analizar", default: "buscar"}
       arg: {description: "buscar: créditos de ScrapeCreators que puede gastar; analizar: enlaces separados por espacios", default: "0"}
       nombre: {description: "nombre del archivo cifrado", default: "virales"}
 
@@ -38,9 +38,9 @@ jobs:
           ARG: ${{ inputs.arg }}
           CSF_CRYPTO_NOMBRE: ${{ inputs.nombre }}
         run: |
-          case "$MODO" in buscar|analizar) ;; *) exit 1;; esac
+          case "$MODO" in buscar|shorts|analizar) ;; *) exit 1;; esac
           case "$CSF_CRYPTO_NOMBRE" in virales*) case "$CSF_CRYPTO_NOMBRE" in *[!a-z0-9]*) exit 1;; esac;; *) exit 1;; esac
-          set -f; python3 tools/virales.py "$MODO" $ARG
+          set -f; [ "$MODO" = shorts ] && ARG=""; python3 tools/virales.py "$MODO" $ARG
           [ -d "$REF_DIR/hojas" ] && (cd "$REF_DIR" && tar cf hojas.tar hojas)
           python3 tools/stats_crypto.py cifrar "$REF_DIR"; rm -rf "$REF_DIR"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
