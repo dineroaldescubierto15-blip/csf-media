@@ -1,0 +1,238 @@
+{
+ "slug": "trial-calendario-12",
+ "trial": "csf-94",
+ "voice": "csf",
+ "music_seed": 612,
+ "portada": {
+  "kicker": "RETO DEL CALENDARIO",
+  "tema": "oro",
+  "titulo": "Tu calendario vale",
+  "cifra": "5.738 €",
+  "icono": "calendar-days",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "biblioteca",
+  "look": {
+   "color": {
+    "shirt": "#dfe9dc",
+    "shirtS": "#b9cbb5",
+    "shirtL": "#54694f"
+   }
+  },
+  "analisis": {
+   "idea": "Cada día guardas el número del día: 5.738 € en 2027.",
+   "entornos": "El calendario, la hucha y las notas a pantalla completa; el personaje, solo cuando reacciona.",
+   "nuevo": "Gancho nuevo y cuerpo A: otro guion y otros dibujos que csf-94"
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: el reto del calendario con otro gancho",
+  "cambia": "ganxo: «Tu calendario de 2027 vale 5.738 euros»",
+  "gancho": "Tu calendario de 2027 vale 5.738 euros.",
+  "bucle": "plantilla prometida al principio y pagada al final",
+  "visual": "calendario"
+ },
+ "scenes": [
+  {
+   "voz": "Tu calendario de dos mil veintisiete vale cinco mil setecientostreintaiocho euros.",
+   "texto": "Tu calendario de 2027 vale 5.738 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el calendario entero vale dinero",
+     "evento": "5.738",
+     "datos": {
+      "mes": 1,
+      "hasta": 31,
+      "euros": "5.738 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "RETO DEL CALENDARIO 2027",
+    "cifra": "5.738 €",
+    "modo": "todos",
+    "sub": "lo que vale tu calendario"
+   }
+  },
+  {
+   "voz": "Es el reto del calendario y al final tienes la plantilla gratis.",
+   "texto": "Es el reto del calendario y al final tienes la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el calendario del reto",
+     "datos": {
+      "mes": 2,
+      "hasta": 28
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "quédate, hay plantilla",
+     "en": "final",
+     "entorno": "biblioteca"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PLANTILLA GRATIS",
+    "palabra": "CALENDARIO",
+    "en": "final",
+    "palabra_en": "gratis."
+   }
+  },
+  {
+   "voz": "Cada día guardas el número que marca el calendario. El día trece son trece euros.",
+   "texto": "Cada día guardas el número que marca el calendario. El día 13 son 13 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los números del mes, uno a uno",
+     "evento": "calendario.",
+     "datos": {
+      "mes": 3,
+      "hasta": 13
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "día 13, trece monedas",
+     "en": "día#2",
+     "evento": "euros.",
+     "datos": {
+      "n": 7,
+      "euros": "13 €",
+      "txt": "13"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Día 1",
+     "1 €"
+    ],
+    "b": [
+     "Día 13",
+     "13 €"
+    ],
+    "en": "número",
+    "b_en": "13"
+   }
+  },
+  {
+   "voz": "Un mes de treintaiún días son cuatrocientosnoventaiséis euros. El año entero son cinco mil setecientostreintaiocho.",
+   "texto": "Un mes de 31 días son 496 euros. El año entero son 5.738.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "agenda",
+     "por": "el mes apuntado",
+     "evento": "496",
+     "datos": {
+      "titulo": "ENERO",
+      "dias": [
+       1,
+       7,
+       13,
+       19,
+       25,
+       31
+      ],
+      "euros": "496 €"
+     }
+    },
+    {
+     "accion": "contar_dedos",
+     "por": "y el año entero",
+     "en": "año",
+     "entorno": "gimnasio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO QUE SUMA",
+    "a": [
+     "Un mes",
+     "496 €"
+    ],
+    "b": [
+     "2027 entero",
+     "5.738 €"
+    ],
+    "en": "496",
+    "b_en": "5.738."
+   }
+  },
+  {
+   "voz": "¿Te parece mucho? Hazlo a la mitad y son dos mil ochocientossesentainueve euros.",
+   "texto": "¿Te parece mucho? Hazlo a la mitad y son 2.869 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "¿mucho? hay versión fácil",
+     "entorno": "biblioteca"
+    },
+    {
+     "accion": "dos_botes",
+     "por": "entero o a la mitad",
+     "en": "Hazlo",
+     "evento": "2.869",
+     "datos": {
+      "a": [
+       "Entero",
+       "5.738 €"
+      ],
+      "b": [
+       "A la mitad",
+       "2.869 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "2.869 €",
+    "sub": "el día 13, 6,50 €",
+    "en": "mitad",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Comenta calendario y te llega la plantilla gratis.",
+   "texto": "Comenta «CALENDARIO» y te llega la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "la plantilla vacía: te toca",
+     "datos": {
+      "mes": 1,
+      "gris": 1,
+      "tacha": [
+       1
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PLANTILLA GRATIS",
+    "palabra": "CALENDARIO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

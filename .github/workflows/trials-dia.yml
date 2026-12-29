@@ -1,0 +1,41 @@
+# Publica el Reel de prueba que toca en cada franja (09:00, 12:00, 15:30, 17:30 y 21:30 de Madrid). Solo los aprobados por Pol en el Studio.
+# Lo lanza responder-comentarios.yml a la hora exacta; el cron es la red de seguridad. Reglas: tools/plan_trials.py · docs/trial-reels.md §5
+name: Reels de prueba del día
+
+on:
+  schedule:
+    - cron: "12,42 7-9,11-12,14-17,20-21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trial
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /trials/
+            /generator/trials_orden.json
+            /posts/trial-*/post.json
+      - name: Publicar si toca
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          read -r SLUG FRANJA <<< "$(python3 tools/plan_trials.py toca)"
+          if [ -z "$SLUG" ]; then echo "No toca nada ahora (o no hay ninguno aprobado)"; exit 0; fi
+          FRANJA="$FRANJA" python3 tools/publicar_trial.py publicar "$SLUG"
+          git config user.name "csf-render-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trials/publicados.json; git commit -m "Reel de prueba publicado: $SLUG"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 8; done; exit 1

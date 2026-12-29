@@ -46,7 +46,7 @@ def cifras_compuestas(v):
     """[(cifra, palabra que la sigue o "")] para cifras de 2 o más palabras ("setenta y dos", "dos mil")."""
     toks = re.findall(r"[\wáéíóúüñÁÉÍÓÚÜÑ]+|[.?!…,;:]", v)
     # "setentaidós", "treintaiocho"…: la última parte ya va junta (forma correcta); cuenta como cifra
-    juntas = lambda t: bool(re.fullmatch(r"(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)i\w+", t.lower()))
+    juntas = lambda t: bool(re.fullmatch(r"(?:ciento|(?:dos|tres|cuatro|seis|sete|ocho|nove)cientos|quinientos)?(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)i\w+", t.lower()))
     NUMX = NUM | {t.lower() for t in toks if juntas(t)}
     out, k = [], 0
     while k < len(toks):
@@ -83,7 +83,7 @@ def revisar(spec):
         # la tónica va siempre a la ÚLTIMA palabra ("setenta y DOS", "trescientos sesenta y SIETE", "treinta y dos MIL").
         # La voz solo lo hace bien si la cifra acaba la frase: nada detrás ("euros", "menos"…), solo el punto.
         for c in cifras_compuestas(v):
-            junta = re.fullmatch(r"(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)i\w+", c[0].split()[-1].lower())
+            junta = re.fullmatch(r"(?:ciento|(?:dos|tres|cuatro|seis|sete|ocho|nove)cientos|quinientos)?(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)i\w+", c[0].split()[-1].lower())
             if junta and c[1].lower() == "euros":   # "mil doscientos setentaiocho euros": forma correcta
                 continue
             if c[1] and c[1].lower() != "por":   # "… por ciento" se queda como está

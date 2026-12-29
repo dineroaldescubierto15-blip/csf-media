@@ -203,6 +203,9 @@ def main(raw, nicho_dir, out):
                            "gancho": sp.get("plan", {}).get("gancho", ""), "caption": p.get("caption", ""), "video_url": p.get("video_url", ""),
                            "tira": rel, "pos": i, "de": len(ds), "stats": tst.get(x.name)})
             oj = J(ROOT / "generator" / "trials_orden.json", {}) or {}; od = oj.get(fam[6:], []); trials[-1]["cambia"] = oj.get("canvia", {}).get(x.name) or trials[-1]["cambia"]; t = trials[-1]; t["ordre"] = od.index(t["n"]) + 1 if t["n"] in od else 50 + t["n"]   # de més a menys diferent de l'original
+    pub = (J(ROOT / "trials/publicados.json", {}) or {}).get("publicados", {}); plan = J(ROOT / "trials/plan.json", {}) or {}   # planning dels Reels de prova (tools/plan_trials.py)
+    for t in trials:
+        if t["slug"] in pub: t["pub"] = {k: pub[t["slug"]].get(k) for k in ("fecha", "permalink", "franja")}
     cuenta = J(raw / "cuenta.json", [])
     seguidores = J(raw / "seguidores.json", [])
     data = {
@@ -214,7 +217,7 @@ def main(raw, nicho_dir, out):
         "experimentos": (J(ROOT / "nicho" / "experimentos.json", {}) or {}).get("rows", []),
         "conclusiones": (J(ROOT / "nicho" / "conclusiones.json", {}) or {}).get("rows", []),
         "series": series, "episodios": eps, "retos": retos, "regalos": regalos, "ganchos": ganchos,
-        "viralidad": vir, "carruseles": carr, "destacadas": dest, "trials": trials, "millores": J(ROOT / "panel" / "millores.json", {}),
+        "viralidad": vir, "carruseles": carr, "destacadas": dest, "trials": trials, "trials_pla": plan, "millores": J(ROOT / "panel" / "millores.json", {}),
         "nicho_fecha": (ni.get("meta") or {}).get("generado", "")[:10],
     }
     (out / "studio.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

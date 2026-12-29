@@ -1,0 +1,255 @@
+{
+ "slug": "trial-calendario-13",
+ "trial": "csf-94",
+ "voice": "csf",
+ "music_seed": 613,
+ "portada": {
+  "kicker": "RETO DEL CALENDARIO",
+  "tema": "oro",
+  "titulo": "Empieza con 1 €",
+  "cifra": "5.738 €",
+  "icono": "calendar-days",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "cocina",
+  "look": {
+   "color": {
+    "shirt": "#f6ecd6",
+    "shirtS": "#dccba6",
+    "shirtL": "#7b6a45"
+   }
+  },
+  "analisis": {
+   "idea": "Cada día guardas el número del día: 5.738 € en 2027.",
+   "entornos": "El calendario, la hucha y las notas a pantalla completa; el personaje, solo cuando reacciona.",
+   "nuevo": "Gancho nuevo y cuerpo C: otro guion y otros dibujos que csf-94"
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: el reto del calendario con otro gancho",
+  "cambia": "ganxo: «Empiezas con 1 euro y acabas el año con 5.738»",
+  "gancho": "Empiezas con 1 euro y acabas el año con 5.738.",
+  "bucle": "plantilla prometida al principio y pagada al final",
+  "visual": "calendario"
+ },
+ "scenes": [
+  {
+   "voz": "Empiezas con un euro y acabas el año con cinco mil setecientostreintaiocho.",
+   "texto": "Empiezas con 1 euro y acabas el año con 5.738.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "el primer euro",
+     "evento": "euro",
+     "datos": {
+      "n": 1,
+      "euros": "1 €",
+      "txt": "1"
+     }
+    },
+    {
+     "accion": "pilas",
+     "por": "y al final del año, montones",
+     "en": "acabas",
+     "evento": "5.738.",
+     "datos": {
+      "dias": [
+       5,
+       9,
+       14,
+       20,
+       26,
+       31
+      ],
+      "euros": "5.738 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DE 1 € A",
+    "cifra": "5.738 €",
+    "sub": "mirando el calendario",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Cada mañana miras la fecha y guardas ese número en euros. Hay plantilla gratis al final.",
+   "texto": "Cada mañana miras la fecha y guardas ese número en euros. Hay plantilla gratis al final.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "miras la fecha en el móvil",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "ese número, en euros",
+     "en": "guardas",
+     "evento": "número",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       8
+      ],
+      "gris": 1,
+      "euros": "8 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PLANTILLA GRATIS",
+    "palabra": "CALENDARIO",
+    "en": "Hay",
+    "palabra_en": "final."
+   }
+  },
+  {
+   "voz": "El día cinco son cinco euros y el día veinte son veinte.",
+   "texto": "El día 5 son 5 euros y el día 20 son 20.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "día 5, cinco monedas",
+     "evento": "euros",
+     "datos": {
+      "n": 5,
+      "euros": "5 €",
+      "txt": "5"
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "día 20, muchas más",
+     "en": "día#2",
+     "evento": "20.",
+     "datos": {
+      "n": 9,
+      "euros": "20 €",
+      "txt": "20",
+      "color": "#bfd3c1",
+      "sombra": "#9db8a1"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Día 5",
+     "5 €"
+    ],
+    "b": [
+     "Día 20",
+     "20 €"
+    ],
+    "en": "5#2",
+    "b_en": "20."
+   }
+  },
+  {
+   "voz": "Al acabar el mes tienes más de cuatrocientos euros. Al acabar el año tienes cinco mil setecientostreintaiocho.",
+   "texto": "Al acabar el mes tienes más de 400 euros. Al acabar el año tienes 5.738.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el mes completo",
+     "evento": "400",
+     "datos": {
+      "mes": 4,
+      "hasta": 30,
+      "euros": "465 €"
+     }
+    },
+    {
+     "accion": "aplaudir",
+     "por": "y el año entero: lo has hecho",
+     "en": "año",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "AL ACABAR 2027",
+    "cifra": "5.738 €",
+    "sub": "de 406 € a 496 € cada mes",
+    "en": "año",
+    "sub_en": "5.738."
+   }
+  },
+  {
+   "voz": "¿Demasiado para ti? Con la mitad juntas dos mil ochocientossesentainueve euros.",
+   "texto": "¿Demasiado para ti? Con la mitad juntas 2.869 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "¿demasiado?",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "dos_botes",
+     "por": "entero o a la mitad",
+     "en": "Con",
+     "evento": "2.869",
+     "datos": {
+      "a": [
+       "Entero",
+       "5.738 €"
+      ],
+      "b": [
+       "A la mitad",
+       "2.869 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LA MITAD",
+    "cifra": "2.869 €",
+    "sub": "el día 20, 10 €",
+    "en": "mitad",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Comenta calendario y te llega la plantilla para marcar cada día.",
+   "texto": "Comenta «CALENDARIO» y te llega la plantilla para marcar cada día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "agenda",
+     "por": "tu plantilla, día a día",
+     "datos": {
+      "titulo": "TU 2027",
+      "dias": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PLANTILLA GRATIS",
+    "palabra": "CALENDARIO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+# Guarda en trials/plan.json lo que Pol aprueba, rechaza o mueve en el Studio («Reels de prova»). No publica nada. Reglas: tools/plan_trials.py
+name: Planning de Reels de prueba
+
+on:
+  workflow_dispatch:
+    inputs:
+      estado:
+        description: 'JSON: {"a":[aprobados],"r":[rechazados],"pausa":false,"pla":{"2026-12-30T09:00":"trial-…"}}'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trials-plan
+  cancel-in-progress: false
+
+jobs:
+  guardar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /trials/
+            /generator/trials_orden.json
+            /posts/trial-*/post.json
+      - env:
+          ESTADO: ${{ inputs.estado }}
+        run: |
+          python3 tools/plan_trials.py estado "$ESTADO"
+          git config user.name "csf-render-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trials/plan.json; git diff --cached --quiet && exit 0; git commit -m "Planning de Reels de prueba"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1

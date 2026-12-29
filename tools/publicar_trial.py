@@ -59,7 +59,7 @@ def main():
         print(f"PRUEBA OK: Instagram acepta {slug} como Reel de prueba. No se ha publicado."); return
     mid = call("POST", f"{base}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})["id"]
     link = call("GET", f"{base}/{mid}", {"fields": "permalink", "access_token": tok}).get("permalink")
-    reg["publicados"][slug] = {"media_id": mid, "permalink": link, "fecha": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
+    reg["publicados"][slug] = {"media_id": mid, "permalink": link, "fecha": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), **({"franja": os.environ["FRANJA"]} if os.environ.get("FRANJA") else {})}
     REG.parent.mkdir(exist_ok=True); REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"PUBLICADO COMO PRUEBA: {slug} · {link}")
 
