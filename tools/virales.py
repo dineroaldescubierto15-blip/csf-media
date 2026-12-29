@@ -13,9 +13,10 @@ LARGOS = ["cómo ahorrar dinero", "finanzas personales para principiantes", "có
 TT = ["ahorro 2027", "sobres de ahorro", "ahorrar para un piso", "regla del dinero", "organizar sueldo", "reto ahorro pareja", "cuanto ahorrar cada mes"]
 
 def ytd(url, n, extra=()):
-    r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", str(n), "--extractor-args", "youtube:lang=es", *extra, url], capture_output=True, text=True, timeout=180)
-    try: return json.loads(r.stdout)
-    except ValueError: print("  yt-dlp:", r.stderr[-200:]); return {}
+    try: r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", str(n), "--extractor-args", "youtube:lang=es", *extra, url], capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired: return {}
+    try: return json.loads(r.stdout) or {}
+    except ValueError: return {}
 
 def sp(corto, orden=0):
     """Filtro de búsqueda de YouTube: este año, tipo vídeo, < 4 min (corto) o > 20 min no: 4-20 min (largo); orden 3 = visualizaciones."""
@@ -42,14 +43,16 @@ def buscar(cred):
     mejores = {}
     for v in sorted(V, key=lambda v: -(v["vistas"] or 0)):
         if v["canal_id"] and str(v["canal_id"]).startswith("UC"): mejores.setdefault(v["canal_id"], v)
-    C = []
-    for cid, v in list(mejores.items())[:140]:
+    def canal(x):
+        cid, v = x
         o = {"canal_id": cid, "cuenta": v["cuenta"]}
         for p in ("shorts", "videos"):
             d = ytd(f"https://www.youtube.com/channel/{cid}/{p}", 30); E = [e for e in d.get("entries") or [] if e]
             o["seguidores"] = o.get("seguidores") or d.get("channel_follower_count"); vs = [e["view_count"] for e in E if e.get("view_count") is not None]
             o[p] = {"n": len(vs), "mediana": st.median(vs) if vs else None, "max": max(vs) if vs else None, "top": [{"id": e["id"], "titulo": e.get("title"), "vistas": e.get("view_count"), "duracion": e.get("duration")} for e in sorted(E, key=lambda e: -(e.get("view_count") or 0))[:6]]}
-        C.append(o)
+        return o
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as ex: C = list(ex.map(canal, list(mejores.items())[:260]))
     print("canales", len(C), "con seguidores", sum(bool(c.get("seguidores")) for c in C), flush=True)
     seg = {c["canal_id"]: c for c in C}
     for v in V: v["seguidores"] = v["seguidores"] or seg.get(v["canal_id"], {}).get("seguidores")
