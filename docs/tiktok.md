@@ -52,3 +52,9 @@ Un vídeo que está en `tiktok/publicados.json` y no sale en el perfil puede est
 - Los retos no tienen más visualizaciones que el resto, pero sí 2,5 veces más me gusta por visualización y casi todos los comentarios.
 - **Nicho: «pareja» es lo que más sobresale** (19 vídeos: mediana 6 veces la normal de su cuenta; el 63 % la triplica, frente al 20 % general). El mayor es el de las 52 semanas en pareja. Muestra pequeña: es una hipótesis para probar.
 - La duración casi no separa: no hace falta alargar los vídeos para TikTok.
+
+## Por qué no va como Instagram (29-12-2026, noche; informe de Pol y `docs/virales.md`)
+- La animación y la voz sintética no son el problema: en diciembre de 2026 explotan cuentas pequeñas que hacen justo eso.
+- Compartidos por 1.000 visualizaciones: 31-54 en los que explotan; nuestra mediana, 0. Me gusta: 13 frente a 37 del nicho. Solo 3 de nuestros 31 vídeos eran de pareja o amigos.
+- «Comenta PALABRA» no sirve en TikTok (no hay privados). El cierre allí es «envíaselo» o «guárdatelo».
+- `tiktok/cola.json`: vídeos propios de TikTok aprobados por Pol; salen antes que los Reels copiados, uno por franja.

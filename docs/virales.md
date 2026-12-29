@@ -30,7 +30,7 @@ La mediana de «en pareja» está inflada: parte sale de búsquedas ordenadas po
 - También funciona, sin voz, una mano que rellena una tabla de 12 meses (18 s, casi un millón).
 
 ## YouTube Shorts (canales de menos de 1.000 suscriptores que se han disparado)
-Curiosidad con un objeto cotidiano: el truco de los precios en 99, el timo del cambio, cuánto dura un billete, el mismo sueldo con dos finales, parecer rico o serlo. Y **series por días** («guardo 10 € al día: día 9», 30.000 con 28 suscriptores).
+Solo hemos visto título, visualizaciones y tamaño del canal: YouTube no deja bajar los vídeos desde el servidor. Curiosidad con un objeto cotidiano: el truco de los precios en 99, el timo del cambio, cuánto dura un billete, el mismo sueldo con dos finales, parecer rico o serlo. Y **series por días** («guardo 10 € al día: día 9», 30.000 con 28 suscriptores).
 La mediana por Short de esos canales es de unas 1.200 visualizaciones; la de los de 1.000 a 10.000 suscriptores, 3.200.
 
 ## YouTube largo (canales con menos de 8.000 visualizaciones de mediana)
@@ -38,3 +38,7 @@ La mediana por Short de esos canales es de unas 1.200 visualizaciones; la de los
 
 ## Lo que aplicamos (prueba E21)
 `generator/curts.py` → `curt-01` a `curt-06`: guion propio para TikTok y Shorts, sin «Comenta», con problemas resueltos por bloques y fondos de color (`personaje.look.viu`). Salen por `tiktok/cola.json` y `youtube/cola.json` cuando Pol los apruebe.
+
+## Voz (24 vídeos medidos, medianas)
+6,7 sílabas por segundo, 9,5 sílabas de un tirón, pausas de 320 ms y final de frase −2,7 semitonos. La nuestra: 6-6,5, 11-20, 320-360 ms y **−6 a −7**. Lo que nos separa es cuánto baja al acabar cada frase. Pruebas para escuchar en `voices/laboratorio/` (`tools/veu_laboratori.py`):
+generar la escena de una vez quita pausas pero no sube el final; el guion escrito como una conversación (preguntas, «pues», «y ojo») lo deja en −4,2.
