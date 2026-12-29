@@ -1,0 +1,239 @@
+{
+ "slug": "trial-calendario-21",
+ "trial": "bucles",
+ "voice": "csf",
+ "music_seed": 621,
+ "portada": {
+  "kicker": "RETO DEL CALENDARIO",
+  "tema": "oro",
+  "titulo": "3 maneras",
+  "cifra": "5.738 €",
+  "icono": "calendar-days",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "barra": 1,
+  "analisis": {
+   "idea": "Tres maneras de hacer el reto del calendario; cada una se abre después de una duda.",
+   "entornos": "El mapa de las tres maneras a pantalla completa; el salón, solo para la promesa.",
+   "nuevo": "Plano «tres_caminos» (mapa cerrado que se destapa) y barra de progreso"
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: estructura con bucles",
+  "cambia": "estructura amb 2 bucles i mapa · ganxo: «Son 5.738 euros solo con un calendario. Hay 3 maneras de hacerlo»",
+  "gancho": "Son 5.738 euros solo con un calendario. Hay 3 maneras de hacerlo.",
+  "ganxo_tipus": "mapa cerrado",
+  "bucle": "dos bucles hablados («tiene una trampa», «aún falta la más fácil») y fichas cerradas a la vista",
+  "visual": "mapa que se destapa",
+  "experimentos": [
+   "E20"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son cinco mil setecientostreintaiocho euros solo con un calendario. Hay tres maneras de hacerlo.",
+   "texto": "Son 5.738 euros solo con un calendario. Hay 3 maneras de hacerlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_caminos",
+     "por": "las tres maneras, cerradas",
+     "evento": 1.0,
+     "datos": {}
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL RETO DEL CALENDARIO",
+    "cifra": "5.738 €",
+    "sub": "hay 3 maneras de hacerlo",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Te llevas las tres y la plantilla gratis.",
+   "texto": "Te llevas las 3 y la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saludar",
+     "por": "la promesa: tres maneras y un regalo",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "3 MANERAS + PLANTILLA",
+    "palabra": "CALENDARIO",
+    "palabra_en": "gratis."
+   }
+  },
+  {
+   "voz": "La normal es guardar cada día su número. El uno un euro y el treintaiuno treintaiún euros.",
+   "texto": "La normal es guardar cada día su número. El 1, 1 euro y el 31, 31 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_caminos",
+     "por": "se abre la primera: sube cada día",
+     "evento": "31",
+     "datos": {
+      "foco": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "1 · NORMAL",
+    "a": [
+     "Día 1",
+     "1 €"
+    ],
+    "b": [
+     "Día 31",
+     "31 €"
+    ],
+    "en": "El",
+    "b_en": "31,"
+   }
+  },
+  {
+   "voz": "Pero tiene una trampa y llega a final de mes.",
+   "texto": "Pero tiene una trampa y llega a final de mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_caminos",
+     "por": "los siete últimos días, en rojo",
+     "evento": "final",
+     "datos": {
+      "foco": 0,
+      "final": 1,
+      "pega": "¿?"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA TRAMPA",
+    "cifra": "¿?",
+    "sub": "del día 25 al 31",
+    "sub_en": "final"
+   }
+  },
+  {
+   "voz": "La última semana son cientonoventaiséis euros. Así que dale la vuelta y empieza por treintaiuno el día que cobras.",
+   "texto": "La última semana son 196 euros. Así que dale la vuelta y empieza por 31 el día que cobras.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_caminos",
+     "por": "lo que pesa la última semana",
+     "evento": "196",
+     "datos": {
+      "foco": 0,
+      "final": 1,
+      "pega": "196 €"
+     }
+    },
+    {
+     "accion": "tres_caminos",
+     "por": "se abre la segunda: baja cada día",
+     "evento": "31",
+     "en": "Así",
+     "datos": {
+      "foco": 1,
+      "vistos": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA ÚLTIMA SEMANA",
+    "a": [
+     "Normal",
+     "196 €"
+    ],
+    "b": [
+     "Al revés",
+     "28 €"
+    ],
+    "en": "196",
+    "b_en": "vuelta"
+   }
+  },
+  {
+   "voz": "Y aún falta la más fácil de acabar.",
+   "texto": "Y aún falta la más fácil de acabar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_caminos",
+     "por": "queda una cerrada",
+     "evento": "falta",
+     "datos": {
+      "vistos": 2
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "FALTA UNA",
+    "cifra": "¿?",
+    "sub": "la más fácil de acabar",
+    "sub_en": "fácil"
+   }
+  },
+  {
+   "voz": "Es la mitad de cada día y nunca pasas de dieciséis euros. Son dos mil ochocientossesentainueve.",
+   "texto": "Es la mitad de cada día y nunca pasas de 16 euros. Son 2.869.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_caminos",
+     "por": "se abre la tercera: la mitad de alta",
+     "evento": "2.869.",
+     "datos": {
+      "foco": 2,
+      "vistos": 2
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "3 · A LA MITAD",
+    "cifra": "2.869 €",
+    "sub": "nunca más de 16 € al día",
+    "en": "2.869.",
+    "sub_en": "pasas"
+   }
+  },
+  {
+   "voz": "Guárdate el vídeo y comenta calendario para tener la plantilla.",
+   "texto": "Guárdate el vídeo y comenta «CALENDARIO» para tener la plantilla.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_caminos",
+     "por": "las tres abiertas: el mapa completo",
+     "evento": "vídeo",
+     "datos": {
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PLANTILLA GRATIS",
+    "palabra": "CALENDARIO",
+    "palabra_en": "comenta"
+   }
+  }
+ ]
+}

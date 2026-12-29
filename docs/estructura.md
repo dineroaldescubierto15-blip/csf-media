@@ -26,3 +26,14 @@ Herramienta: `tools/estructura.py <guiones.json> [<antiguos.json>]` (tipo de com
 
 ## Primera tanda (E14)
 csf-24, 93, 108, 128, 131, 133, 134 y 164, rehechos sobre el mismo registro. Se compara a los 7 días: segundos vistos de media frente a 5,9 s (mediana de los que no son reto). **Funciona si la mediana de los 8 pasa de 7,5 s**; no funciona si baja de 6.
+
+## Bucles y mapa que se destapa (29-12-2026, dos vídeos que envió Pol; en prueba E20)
+Los dos explican lo mismo: **gancho → promesa (qué te llevas) → valor 1 → bucle → valor 2 → bucle → valor 3 → acción**. Un bucle es una frase que deja algo pendiente justo cuando se iría la gente («pero tiene una trampa», «y aún falta la más fácil»), y se paga en la escena siguiente. Nunca un bucle que no se paga.
+Lo que hacen ellos y no dicen:
+- **El mapa entero desde el fotograma 0** (8 bloques, una rueda), cerrado, y se destapa pieza a pieza: se ve lo que falta.
+- **Barra de progreso** por bloques y un color por bloque.
+- Sin cortes secos: la cámara entra en una pieza y vuelve al mapa; el final enlaza con el principio.
+- La acción es **guardar**: el de los 8 bloques llevaba 25.500 guardados frente a 11.400 me gusta.
+Qué dicen nuestros datos: en 95 Reels propios, los que tenían una frase de tensión en medio se ven algo más (25,5 % de mediana frente a 20 %), pero dos no mejoran (23 %) y no es un experimento. Los de más retención son retos con una regla y un objeto. Por eso se prueba, no se da por bueno.
+Cómo se hace: plano `tres_caminos` (o `cuatro_retos`), `personaje.barra: 1` y un bucle hablado al 35 % y otro al 65 %. Ejemplo: `generator/trials_bucles.py`.
+

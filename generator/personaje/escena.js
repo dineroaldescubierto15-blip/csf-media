@@ -214,6 +214,8 @@ function draw(t){
  // pluja de monedes, només als costats
  const burst=(a,n,sd)=>{for(let i=0;i<n;i++){const v=t-a-((i*37+sd)%n)/n*.9;if(v<0||v>1.5)continue;const f=((i*61+sd)%100)/100,x=i%2?30+f*190:860+f*190;coin(x+Math.sin(v*3+i)*8,600+260*v+820*v*v,26+(i%3)*5,Math.abs(Math.cos(v*7+i)),v*2+i)}};if(si===13)burst(pl.a+Math.max(0,.12-pl.off),22,5);
  rotulos(t)}
-function rotulos(t){cards(t);if(!LOOP||t<PLAN.finvoz+.7)subs(t);else if(t>DUR-.4){c.save();c.globalAlpha=mj((t-DUR+.38)/.34);subs(-.01);c.restore()}
+// barra de progreso por escenas (29-12-2026): se ve cuánto falta y dan ganas de acabarla. spec: personaje.barra = 1
+function barra(t){const B=PLAN.barra;if(!B||!B.length)return;const n=B.length-1,g=12,w=(820-g*(n-1))/n;for(let i=0;i<n;i++){const x=130+i*(w+g),q=clamp((t-B[i])/(B[i+1]-B[i]));fillP(c,rr(x,166,w,14,7),'rgba(10,10,10,.16)');if(q>0)fillP(c,rr(x,166,Math.max(14,w*q),14,7),q<1?C.gold:'#0A0A0A')}}
+function rotulos(t){barra(t);cards(t);if(!LOOP||t<PLAN.finvoz+.7)subs(t);else if(t>DUR-.4){c.save();c.globalAlpha=mj((t-DUR+.38)/.34);subs(-.01);c.restore()}
  if(PLAN.aviso&&t>PLAN.finvoz-2.6&&(!LOOP||t<DUR-.9)){c.save();c.globalAlpha=mj((t-PLAN.finvoz+2.6)/.3)*(LOOP?1-mj((t-DUR+1.3)/.35):1);const q=rr(170,1588,740,46,14);fillP(c,q,'rgba(10,10,10,.82)');T('Contenido informativo, no es asesoramiento financiero.',540,1612,25,'#F5F5F2');c.restore()}
 }

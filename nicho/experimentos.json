@@ -287,6 +287,22 @@
    "estado": "en prova",
    "evidencia": "",
    "nota": "Es decideix amb ≥ 5 vídeos publicats per grup. Suport: tools/dm_boton.py --balance."
+  },
+  {
+   "id": "E20",
+   "nom": "Estructura amb bucles i mapa que es destapa",
+   "hipotesi": "Ganxo → promesa → valor → bucle → valor → bucle → valor → acció, amb el mapa sencer a la vista i barra de progrés, reté més que el mateix tema explicat de seguit.",
+   "canvi": "trial-calendario-21 i 22 (generator/trials_bucles.py) davant de trial-calendario-11 a 20.",
+   "campo": "bucles",
+   "valores": [
+    "si"
+   ],
+   "metrica": "pct_visto",
+   "metrica_nom": "% vist i qui passa de llarg (trials.json)",
+   "inicio": "2026-12-30",
+   "estado": "en prova",
+   "evidencia": "",
+   "nota": "Amb 2 vídeos és una primera pista; per adoptar-ho, ≥ 5 per grup. Als Reels propis, els que tenien 1 frase de tensió al mig: 25,5 % vist; cap, 20 %; 2, 23 % (95 Reels, no és un experiment)."
   }
  ]
 }
