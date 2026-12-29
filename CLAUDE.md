@@ -136,8 +136,9 @@ Lo esencial está resumido abajo; si dudas, léelo.
   conjunto numerado (como los 4 sobres). Nada de bitcoin, mitos, errores, historias, actualidad ni carruseles; excepción: **1 noticia de verdad por semana**, y si se puede, convertida en regla de ahorro (modelo: csf-183). La tarea diaria no crea Reels de otros temas esos días.
   Las franjas hasta el 5-1 ya están llenas: siete de las del 6 al 10-1 ya tienen spec (csf-185 a csf-191, `docs/formula-exitos.md` §5: no los repitas; csf-184 es solo para Reels de prueba, sin registro); la tarea prepara las que faltan (con `fecha` y `prioridad` 2; tableros nuevos, sin repetir regla) y rehace lo que rechace Pol. Si hay ≥ 6 en reserva, mejor 1 Reel muy bueno que 3. El 11-1, compara con los 14 días anteriores (13 al 26-12): alcance total, mediana por Reel y
   seguidores nuevos. Si la mediana por Reel no se dobla, vuelve la mezcla; díselo a Pol con las cifras.
-- **REELS DE PRUEBA EN TANDAS (28-12-2026, Pol; `docs/trial-reels.md` §2)**: `posts/trial-*` son versiones casi iguales de los éxitos (`generator/trials.py`) que Pol sube a mano desde la pestaña «Reels de prova» del Studio.
-  No tienen registro en Make, no se publican solas ni van a TikTok, y sus estadísticas van aparte (`trials.json`). Al publicar el Studio, sube también `tri/*.webp`.
+- **5 REELS DE PRUEBA AL DÍA (29-12-2026, Pol; `docs/trial-reels.md` §5; además de los 3 del feed)**: `posts/trial-*` (`generator/trials*.py`), repartidos a las 9:00, 12:00, 15:30, 17:30 y 21:30, nunca juntos. **Solo salen los que Pol aprueba** en el Studio («Reels de prova»):
+  `trials/plan.json` → `trials-dia.yml` los publica. No tienen registro en Make ni van a TikTok, y sus estadísticas van aparte (`trials.json`). Cada día, la tarea diaria: 1) lee `perfil/planning` de la base de datos del Studio y, si `trials/plan.json` no coincide, lanza `trials-plan.yml` con ese estado (nunca añadas aprobaciones tuyas);
+  2) `tools/plan_trials.py planifica` y commit; 3) si quedan menos de 7 días de vídeos (35), haz versiones nuevas de los que hayan explotado (≥ 5.000 reproducciones o ≥ 3× la mediana a las 24-72 h): otro gancho y otras escenas, no solo el color; 4) si uno ha explotado, dile a Pol que lo comparta con todos desde la app (conserva reproducciones y comentarios). Al publicar el Studio, sube también `tri/*.webp`.
 - **MENOS DEL 45 % QUE PASA DE LARGO (28-12-2026, `docs/viralidad.md` §13)**: es lo que más se relaciona con el alcance en 94 Reels. Mira `reels_skip_rate` antes que el % visto y ajusta primero la primera frase y el fotograma 0.
 - **PLAN DE LAS 13:30 HASTA EL 5-1-2027 (27-12-2026, Pol: «Programa el pla»; `docs/formula-exitos.md` §5)**: esas franjas ya están asignadas (csf-187, 140, 170, 152, 169, 149, 141, 144, 139, 150). **Programar = `prioridad` 2 + `fecha`
   futura** (11:05Z del día para las 13:30, hora de invierno): Make no publica nada cuya `fecha` no haya llegado. Para las 10:30, 08:05Z del día; para las 19:30, 17:05Z. Desde el 27-12 también están asignadas las 10:30 y 19:30 hasta el 5-1: no cambies esas fechas ni crees otros registros con `prioridad` 2 o 3 que las adelanten.
@@ -311,8 +312,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
 2c. Estadísticas: si existe `stats/estadisticas.tar.enc` (workflow `stats-reels.yml`), descífralo FUERA del repo con la
    clave del registro `config-stats` (`docs/estadisticas.md`), lee `resum.md` y ajusta
    formatos, ganchos y temas según el % visto y los envíos; anota 1-2 conclusiones en el resumen.
-   **Trial Reels ya activados (27-12-2026)**: Instagram → Tipo de perfil y herramientas → «Reels de prueba»;
-   los sube Pol a mano, en modo manual, para probar 2 ganchos del mismo Reel con no seguidores (`docs/trial-reels.md`).
+   **Trial Reels**: 5 al día con aprobación en el Studio; ver la regla «5 REELS DE PRUEBA AL DÍA» y `docs/trial-reels.md` §5.
 2d. **Panell CSF (17-12-2026, petició de Pol)**: https://claude.ai/artifact/A2eTxURH6V4eBKvp1Xyr8c (artefacte de tipus Data:
    miniatures, totes les mètriques per vídeo, comparativa, què funciona, pendents, audiència i "Anàlisi i propostes").
    Cada dia, després de 2c: `tools/historial_stats.py <fora del repo>/historial.json` → guarda la cua del data store

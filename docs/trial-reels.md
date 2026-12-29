@@ -41,6 +41,13 @@ Datos (consultados el 28-12-2026 en buscador; bde.es, ine.es y oecd.org no se ab
 «(edad − 25) ÷ 5» es cálculo nuestro: da exactamente esos ocho valores. Mediana de activos financieros de los hogares que los tienen: 17.600 € (Banco de España, EFF 2024). Sueldo de ejemplo de 24.000 €; mediano, 24.497 € (INE, 2024). Pensión sobre el sueldo medio: España 80,4 %, EE. UU. 39,7 % (OCDE 2025).
 Comparar por `reels_skip_rate`, retención a 3 s y comentarios. El gancho que gane se usa para el Reel normal.
 
+## 5. Cinco al día con planning y aprobación (29-12-2026, petición de Pol)
+- **Repartidos, no de golpe**: 9:00, 12:00, 15:30, 17:30 y 21:30 (los del feed salen a las 10:30, 13:30 y 19:30). Así dos vídeos parecidos no compiten a la vez y se puede leer cada resultado. Instagram no publica un máximo oficial; avisa de que un contenido repetido puede tener alcance limitado, así que los 5 del día alternan familia y las versiones nuevas cambian gancho y escenas.
+- **Camino**: el Studio guarda en su base de datos (`perfil/planning`) y avisa a la rutina «CSF – revisions des del Studio» con una línea `ESTAT:{json}` (id en `config/trials`) → `trials-plan.yml` → `trials/plan.json` → `trials-dia.yml` publica por API a su hora. Si el aviso falla, lo aplica la tarea diaria.
+- **Nada sale sin aprobar.** Si el vídeo de una franja no está aprobado, sale el siguiente aprobado; si no hay ninguno, no sale nada. «Pausa-ho tot» lo para todo. Reglas en `tools/plan_trials.py`.
+- **Qué se hace con cada uno** (a las 24-72 h): ≥ 5.000 reproducciones o ≥ 3× la mediana → Pol lo comparte con todos desde la app (la API no lo permite; conserva reproducciones y comentarios) y se preparan versiones nuevas; ≥ 1.000 → otra versión; menos → se deja.
+- `generator/trials_calendario.py`: `trial-calendario-11…20`, diez ganchos nuevos del calendario con escenas distintas. Van antes que las versiones casi iguales (01-10).
+
 ## Por comprobar en la primera
 - Si la respuesta automática con la plantilla llega en un Reel de prueba (Pol comenta la palabra desde otra cuenta).
 - Si dos versiones casi iguales se frenan entre ellas: por eso se empieza con una sola pareja.
