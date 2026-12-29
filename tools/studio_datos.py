@@ -217,7 +217,7 @@ def main(raw, nicho_dir, out):
         "experimentos": (J(ROOT / "nicho" / "experimentos.json", {}) or {}).get("rows", []),
         "conclusiones": (J(ROOT / "nicho" / "conclusiones.json", {}) or {}).get("rows", []),
         "series": series, "episodios": eps, "retos": retos, "regalos": regalos, "ganchos": ganchos,
-        "viralidad": vir, "carruseles": carr, "destacadas": dest, "trials": trials, "trials_pla": plan, "millores": J(ROOT / "panel" / "millores.json", {}),
+        "viralidad": vir, "carruseles": carr, "destacadas": dest, "trials": trials, "trials_pla": plan, "recom": (J(ROOT / "panel" / "recomanacions.json", {}) or {}).get("reels", {}), "millores": J(ROOT / "panel" / "millores.json", {}),
         "nicho_fecha": (ni.get("meta") or {}).get("generado", "")[:10],
     }
     (out / "studio.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

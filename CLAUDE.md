@@ -75,7 +75,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   cada 7-8 Reels; tabla de familias en `docs/skills-video.md` §6. Anota `plan.visual` en el spec.
 - **Qué funciona (07-12-2026, confirmado con estadísticas el 09-12-2026, `docs/viralidad.md` §11)**: los retos (csf-65,
   csf-75) hicieron el 52 % del alcance y traen los seguidores. **Desde el 09-12-2026 (decisión de Pol): 1 Reel de la serie
-  "Retos de ahorro 2027" CADA DÍA hasta enero, con prioridad 1 (sale el primero)**: portada de serie con número, 3D del
+  "Retos de ahorro 2027" CADA DÍA hasta enero**: portada de serie con número, 3D del
   objeto, bucle y **plantilla gratis al final**: se promete en la escena 2 y en el cierre "Comenta PALABRA y te llega la
   plantilla gratis" (idea de Pol, 09-12-2026), con **una palabra distinta por reto** en `respuestas/claves.json`: la
   respuesta por privado es automática (`docs/respuestas.md`, workflow `responder-comentarios.yml`). Reglas y registro en
@@ -124,7 +124,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   al «¿cómo?» antes del 40 % y un pago mayor al final. En el spec, `plan.ganxo_tipus` y `plan.marc`.
   Experimentos: con 5 Reels por grupo es lectura preliminar; para adoptar, ≥ 10 por grupo.
 - **«COMENTA 5», NUNCA «COMENTA CINCO» (27-12-2026, Pol)**: si la palabra del Reel es un número, va en cifra en pantalla, subtítulo y caption; en letras, Instagram no entrega esos comentarios y se quedan sin respuesta (`docs/respuestas.md`).
-- **E3 ADOPTADO (28-12-2026)**: los Reels de fin de semana, mediana de 513 reproducciones frente a 173 (12 contra 28). Sábado y domingo, el reto con más potencial en la 13:30 y el mejor del día (`docs/viralidad.md` §12); dentro de E17, al programar las franjas libres.
+- **E3 ADOPTADO (28-12-2026)**: los Reels de fin de semana, mediana de 513 reproducciones frente a 173 (12 contra 28). Sábado y domingo, el reto con más potencial en la 13:30 y el mejor del día (`docs/viralidad.md` §12); se aplica en las recomendaciones del Studio, no programando.
 - **E2 ADOPTADO (19-12-2026)**: todos los Reels cierran con una palabra para comentar (146 vs 80 reproducciones de mediana fuera de los retos); con regalo útil si lo hay, si no, pregunta de una palabra o A/B (`docs/viralidad.md` §12).
 - **TEST DE VIRALIDAD (24-12-2026, Pol; `docs/test-viralidad.md`)**: antes de enviar cada Reel, `python3 tools/viralidad_test.py puntuar <slug>` y anota el índice en el mensaje a Pol. Menos de 72 en un Reel que
   busca alcance → cambia la mecánica (regla de una frase + objeto cotidiano + cifra). Los lunes, `validar` con las estadísticas; se adopta o se descarta con los criterios del documento. Es una ordenación, no una promesa.
@@ -134,15 +134,15 @@ Lo esencial está resumido abajo; si dudas, léelo.
   «Son X euros. Solo…»; plantilla y palabra. Uno cada dos días a las 13:30, alternando con otro tipo de reto.
 - **SOLO RETOS Y SERIES CON TABLERO, DEL 28-12-2026 AL 10-1-2027 (27-12-2026, Pol: «si»; prueba E17; MANDA sobre los pilares, las series, los lunes y jueves de bitcoin y los carruseles)**: los tres Reels del día son retos (`docs/retos.md`), «Tu meta en 12 meses», «Reto en pareja o con amigos» o un método con un
   conjunto numerado (como los 4 sobres). Nada de bitcoin, mitos, errores, historias, actualidad ni carruseles; excepción: **1 noticia de verdad por semana**, y si se puede, convertida en regla de ahorro (modelo: csf-183). La tarea diaria no crea Reels de otros temas esos días.
-  Las franjas hasta el 5-1 ya están llenas: siete de las del 6 al 10-1 ya tienen spec (csf-185 a csf-191, `docs/formula-exitos.md` §5: no los repitas; csf-184 es solo para Reels de prueba, sin registro); la tarea prepara las que faltan (con `fecha` y `prioridad` 2; tableros nuevos, sin repetir regla) y rehace lo que rechace Pol. Si hay ≥ 6 en reserva, mejor 1 Reel muy bueno que 3. El 11-1, compara con los 14 días anteriores (13 al 26-12): alcance total, mediana por Reel y
+  Hay más de 40 Reels pendientes (no repitas sus reglas; csf-184 es solo para Reels de prueba, sin registro); la tarea rehace lo que rechace Pol y solo añade tableros nuevos si la reserva baja. Si hay ≥ 6 en reserva, mejor 1 Reel muy bueno que 3. El 11-1, compara con los 14 días anteriores (13 al 26-12): alcance total, mediana por Reel y
   seguidores nuevos. Si la mediana por Reel no se dobla, vuelve la mezcla; díselo a Pol con las cifras.
 - **5 REELS DE PRUEBA AL DÍA (29-12-2026, Pol; `docs/trial-reels.md` §5; además de los 3 del feed)**: `posts/trial-*` (`generator/trials*.py`), repartidos a las 9:00, 12:00, 15:30, 17:30 y 21:30, nunca juntos. **Solo salen los que Pol aprueba** en el Studio («Reels de prova»):
   `trials/plan.json` → `trials-dia.yml` los publica. No tienen registro en Make ni van a TikTok, y sus estadísticas van aparte (`trials.json`). Cada día, la tarea diaria: 1) lee `perfil/planning` de la base de datos del Studio y, si `trials/plan.json` no coincide, lanza `trials-plan.yml` con ese estado (nunca añadas aprobaciones tuyas);
   2) `tools/plan_trials.py planifica` y commit; 3) si quedan menos de 7 días de vídeos (35), haz versiones nuevas de los que hayan explotado (≥ 5.000 reproducciones o ≥ 3× la mediana a las 24-72 h): otro gancho y otras escenas, no solo el color; 4) si uno ha explotado, dile a Pol que lo comparta con todos desde la app (conserva reproducciones y comentarios). Al publicar el Studio, sube también `tri/*.webp`.
 - **MENOS DEL 45 % QUE PASA DE LARGO (28-12-2026, `docs/viralidad.md` §13)**: es lo que más se relaciona con el alcance en 94 Reels. Mira `reels_skip_rate` antes que el % visto y ajusta primero la primera frase y el fotograma 0.
-- **PLAN DE LAS 13:30 HASTA EL 5-1-2027 (27-12-2026, Pol: «Programa el pla»; `docs/formula-exitos.md` §5)**: esas franjas ya están asignadas (csf-187, 140, 170, 152, 169, 149, 141, 144, 139, 150). **Programar = `prioridad` 2 + `fecha`
-  futura** (11:05Z del día para las 13:30, hora de invierno): Make no publica nada cuya `fecha` no haya llegado. Para las 10:30, 08:05Z del día; para las 19:30, 17:05Z. Desde el 27-12 también están asignadas las 10:30 y 19:30 hasta el 5-1: no cambies esas fechas ni crees otros registros con `prioridad` 2 o 3 que las adelanten.
-  Si uno no se aprueba a tiempo, pásalo al primer día libre tras el 5-1 y avisa a Pol. Nunca pongas una `fecha` futura a lo que deba salir ya.
+- **SIN PROGRAMACIÓN EN LA COLA DEL FEED: SOLO RECOMENDACIONES (29-12-2026, Pol: «treu la programació dels reels a la cua, però fes-me recomanacions»; MANDA sobre cualquier reparto por franjas anterior)**: todos los registros van con `prioridad` 0 y `fecha` = ahora, **nunca una `fecha` futura ni `prioridad` 1 o 2**
+  (3 = «publica'l ja», solo si Pol lo pide). Al aprobar en el Studio, el Reel va al final de «Aprovats»; Pol cambia el orden allí y tú no lo toques. Qué pondrías en cada franja se ve en la pestaña «Recomanacions»: la calcula la página con el índice de viralidad y `panel/recomanacions.json`.
+  Por cada Reel nuevo, añade su `csf-NN` a ese JSON: `g` (mecánica), `de`/`fins`/`millor` si el texto solo encaja en unas fechas y `per` (motivo en una frase, en catalán). Si un aprobado va a salir fuera de sus fechas, avisa a Pol.
 - **«SON 1.000 EUROS», NUNCA «SON 1.000» (27-12-2026, Pol)**: la primera frase dice siempre la moneda, en voz y subtítulo («Son mil euros. Solo con cien casillas.»); también los totales del final. Las compuestas, con la última parte junta («ochocientos veintinueve euros»).
 - **PRUEBA DEL SENTIDO (27-12-2026, Pol, al rechazar el reto de la batería; `docs/retos.md`)**: en cada reto, la cifra se entiende sola, guardar y hacerlo bien van en la misma dirección (nunca pagar más por portarte bien) y el regalo es útil de verdad. Si falla una, otra idea.
 - **PROGRESO EN EL ENLACE PERSONAL (28-12-2026, Pol; `docs/progreso.md`, en prueba con `calendario.html` y `calendario-versiones.html`)**: el tablero se guarda en internet y se abre igual desde cualquier sitio. No quites `sync.js` de esas dos páginas ni conectes calculadoras con sueldos o deudas.
@@ -352,16 +352,13 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    col·lecció `revisions`; la pàgina engega la tasca «CSF – revisions des del Studio» (sense horari) i la pestanya
    «Revisions en directe» mostra els `passos`. Procediment a `docs/revisions.md`; la tasca diària processa les `nova` que trobi.
 3. Revisa la cola de reels (`pendiente` + `aprobado`). Objetivo: ≥ 6 reels en cola. Cada día: 3 reels (4 si hay menos
-   de 3 en cola): **1 reto de ahorro** (`docs/retos.md`, prioridad 1), **los lunes y jueves 1 de bitcoin**
+   de 3 en cola): **1 reto de ahorro** (`docs/retos.md`), **los lunes y jueves 1 de bitcoin**
    (`docs/bitcoin.md`, prioridad 0) y los demás de otros pilares, con temas distintos entre sí (se publican 3 al día: 10:30, 13:30 y 19:30; la tarea debe dejarlos enviados a Pol temprano para que pueda aprobar antes de las 10:30). Primero adapta a Reel los carruseles de la cola que nunca se publicaron
    (guion propio, datos revisados hoy) y después temas nuevos. Lanza los workflows de render en paralelo.
 4. Actualidad: busca noticias financieras de las últimas 24 h relevantes para el público (BCE, Euríbor, IPC,
    fiscalidad, grandes movimientos de mercado o de Bitcoin, cambios en productos de ahorro populares en España).
-   Solo si hay algo **realmente relevante**, crea además un Reel de actualidad con `prioridad` = 1.
-   Orden del día (20-12-2026, decisión de Pol: la franja de las 13:30 es la que mejor funciona): el **reto** sale el
-   **segundo** (13:30). El primero (franja de la mañana) es la noticia **muy importante** si la hay o, si no, el mejor
-   de los otros. Cómo: los dos con `prioridad` 1 y el de la mañana registrado antes (`fecha` más antigua); el resto
-   (bitcoin incluido), `prioridad` 0. Si quedan aprobados de días anteriores, ajusta prioridad y fecha para que el reto caiga a las 13:30. Tras crear los registros, envía a Pol la lista de la cola
+   Solo si hay algo **realmente relevante**, crea además un Reel de actualidad (`prioridad` 0) y dile a Pol que conviene ponerlo primero.
+   Orden del día: lo decide Pol en «Aprovats» (29-12-2026); tú solo recomiendas, con el reto de más potencial a las 13:30. Tras crear los registros, envía a Pol la lista de la cola
    (aprobados en orden de publicación con número y tema, y pendientes) con `tools/send_msg.py`.
 5. Elige temas sin repetir los publicados/pendientes recientes (mira los slugs de la cola). Varía pilares.
 6. Para cada carrusel o reel: lee `docs/skills-video.md` y prepara las skills útiles (3D con Blender/Poly Haven si hay un objeto); investiga y verifica datos (WebSearch), calcula cifras con Python, escribe el spec con

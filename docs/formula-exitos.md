@@ -39,6 +39,8 @@ Cifra enorme, cifra dorada sobre negro, 13:30, duración, ritmo de voz, volumen,
 - Para repetirla: workflow `radar-retos.yml` (2 créditos de ScrapeCreators por búsqueda; quedan pocos).
 
 ## 5. Reparto
+**Desde el 29-12-2026 no se programa nada (Pol)**: lo de abajo es historial. El orden lo decide Pol en «Aprovats»; el Studio solo recomienda (`panel/recomanacions.json`).
+
 Un reto con tablero **cada dos días a las 13:30**, con otro tipo de reto entremedias: no quemarlos seguidos y poder comparar. En la cola cumplen la receta: csf-140, 144, 149, 150 y 152 (y csf-148, el mismo guion que csf-94: dejar pasar al menos 3 semanas).
 
 **Programado (27-12-2026, Pol)**, 13:30: 27-12 csf-187 (csf-168 rechazado por Pol) · 28-12 csf-140 (tablero) · 29-12 csf-170 · 30-12 csf-152 (tablero) · 31-12 csf-169 · 1-1 csf-149 (tablero) · 2-1 csf-141 · 3-1 csf-144 (tablero) · 4-1 csf-139 · 5-1 csf-150 (tablero).
