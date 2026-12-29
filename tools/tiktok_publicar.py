@@ -124,6 +124,21 @@ def main():
     if not probar and ult and not os.environ.get("FORZAR") and \
             (datetime.datetime.now(datetime.timezone.utc) - ult).total_seconds() < 100 * 60:
         print("Ya se publicó uno en TikTok hace menos de 100 min:", ult.isoformat()); return
+    # Vídeos hechos para TikTok (29-12-2026, docs/virales.md): tiktok/cola.json, solo los que Pol ha aprobado y en ese orden. Pasan delante de los Reels de Instagram.
+    f = ROOT / "tiktok" / "cola.json"
+    for slug in (json.loads(f.read_text()).get("cola", []) if f.exists() else []):
+        c = ROOT / "posts" / slug
+        if slug in hechos or not re.fullmatch(r"[a-z0-9_-]+", slug): continue
+        if not (c / "reel.mp4").exists() or not (c / "tiktok.txt").exists() or AZAR.search(slug + " " + (c / "tiktok.txt").read_text()):
+            print("No se puede publicar (falta vídeo o texto, o es azar):", slug); continue
+        print("→ propio de TikTok:", slug)
+        if probar: break
+        try:
+            hechos[slug] = {"propio": True, "zernio_id": publicar(c, texto_tiktok(c, ""), cuenta_tiktok()), "fecha": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+            print("Publicado en TikTok:", slug)
+        except Exception as e:
+            print("ERROR:", slug, e); continue
+        ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1) + "\n"); return
     idx = posts_por_caption()
     ahora = datetime.datetime.now(datetime.timezone.utc)
     cuenta = None
