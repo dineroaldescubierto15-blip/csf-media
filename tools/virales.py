@@ -117,6 +117,9 @@ def shorts():
         for v in L: X.setdefault(v["id"], {**v, "fuente": q})
         if d.get("_e"): print(q, d["_e"])
     V = sorted(X.values(), key=lambda v: -v["vistas"]); print("shorts", len(V), flush=True)
+    if not V:   # la página ha cambiado de forma: enseña dónde están las visualizaciones para ajustar lockups()
+        for d in (R0[0], R0[-1]): t = json.dumps(d); print(len(t), sorted({k for k in re.findall(r'"(\w*(?:hort|ockup|reel)\w*)":', t)})[:40]); [print("  ", t[max(0, m.start() - 700):m.end() + 150]) for m in list(re.finditer(r"[\d.]+[KM] views", t))[:2]]
+        return
     def autor(v):
         try: a = json.load(urllib.request.urlopen(f"https://www.youtube.com/oembed?url=https://www.youtube.com/shorts/{v['id']}&format=json", timeout=20)); return {**v, "cuenta": a.get("author_name"), "canal": a.get("author_url"), "titulo": a.get("title") or v["titulo"]}
         except Exception: return v
