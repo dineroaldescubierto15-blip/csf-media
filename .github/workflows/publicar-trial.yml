@@ -11,6 +11,10 @@ on:
         description: "probar (no publica) o publicar (solo con el visto bueno de Pol)"
         required: false
         default: "probar"
+      enlace:
+        description: "Solo para modo recuperar: enlace del Reel ya publicado"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -25,15 +29,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }  # siempre el registro más nuevo, no el de cuando se lanzó (dos seguidos chocaban, 29-12-2026)
       - name: Reel de prueba
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           SLUG: ${{ inputs.slug }}
           MODO: ${{ inputs.modo }}
-        run: python3 tools/publicar_trial.py "$MODO" "$SLUG"
+          ENLACE: ${{ inputs.enlace }}
+        run: python3 tools/publicar_trial.py "$MODO" "$SLUG" "$ENLACE"
       - name: Guardar el registro
-        if: ${{ inputs.modo == 'publicar' }}
+        if: ${{ inputs.modo == 'publicar' || inputs.modo == 'recuperar' }}
         run: |
           git config user.name "csf-render-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

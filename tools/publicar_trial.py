@@ -35,9 +35,22 @@ def estado():
         c = leer(f"{base}/{i}/comments", {"fields": "id", "limit": 50, **a}); n = leer(f"{base}/{i}/insights", {"metric": "views,reach,shares,ig_reels_avg_watch_time,reels_skip_rate", **a})
         print(f"{s} · en la lista: {'sí' if i in L else 'no'} · {m} · comentarios leídos: {c.get('_error') or len(c.get('data', []))} · datos: {n.get('_error') or {k['name']: (k.get('values') or [{}])[0].get('value') for k in n.get('data', [])}}")
 
+def recuperar(slug, enlace):
+    """Anota un Reel ya publicado cuyo registro se perdió: busca su id por el enlace. No publica nada."""
+    tok = os.environ["IG_TOKEN"].strip(); uid = os.environ.get("IG_USER_ID", "").strip() or "17841428832055293"
+    url = f"https://graph.{'instagram' if tok.startswith('IG') else 'facebook'}.com/{VER}/{uid}/media"
+    cod = re.search(r"/reel/([\w-]+)", enlace)[1]
+    for m in call("GET", url, {"fields": "id,permalink,timestamp", "limit": 25, "access_token": tok}).get("data", []):
+        if f"/{cod}/" in m.get("permalink", ""):
+            reg = json.loads(REG.read_text(encoding="utf-8"))
+            reg["publicados"].setdefault(slug, {"media_id": m["id"], "permalink": m["permalink"], "fecha": m["timestamp"]})
+            REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print(f"RECUPERADO: {slug} · {m['id']}"); return
+    sys.exit("No sale en la lista de vídeos de la cuenta")
+
 def main():
     modo, slug = sys.argv[1], sys.argv[2]
     if modo == "estado": return estado()
+    if modo == "recuperar": return recuperar(slug, sys.argv[3])
     if modo not in ("probar", "publicar") or not re.fullmatch(r"trial-[a-z0-9-]+", slug):
         sys.exit("Uso: publicar_trial.py probar|publicar trial-…")
     reg = json.loads(REG.read_text(encoding="utf-8")) if REG.exists() else {"publicados": {}}
