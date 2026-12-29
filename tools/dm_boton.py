@@ -136,10 +136,11 @@ def balance(dias=3):
     n = {"invitados": 0, "tocan": 0, "no_seguian_al_tocar": 0, "ahora_siguen": 0, "ya_no_se_sabe": 0}; after = None; TS = lambda s: datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
     botones = por_boton(json.loads((R.ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))); es_toque = lambda m: not propio(m, ids) and (m.get("message") or "").strip().lower() in botones
     for _ in range(30):
-        d = R.call("GET", f"{pag}/conversations", {"platform": "instagram", "limit": 25, "fields": "id,updated_time,messages.limit(10){created_time,from,message}", **({"after": after} if after else {})}, tokc)
+        d = R.call("GET", f"{pag}/conversations", {"platform": "instagram", "limit": 25, "fields": "id,updated_time,messages.limit(10){created_time,from,message,attachments}", **({"after": after} if after else {})}, tokc)
         for conv in d.get("data", []):
             ms = (conv.get("messages") or {}).get("data", [])
-            if not any(propio(m, ids) and f"«{BOTON}»" in (m.get("message") or "") and TS(m["created_time"]) >= desde for m in ms): continue
+            # la API devuelve vacío el texto de los mensajes con botones: se reconocen por el adjunto (comprobado el 29-12-2026 con --formas)
+            if not any(propio(m, ids) and TS(m["created_time"]) >= desde and any(y.get("generic_template") for y in (m.get("attachments") or {}).get("data", [])) for m in ms): continue
             n["invitados"] += 1; toque = next((m for m in ms if es_toque(m)), None)
             if not toque: continue
             n["tocan"] += 1
