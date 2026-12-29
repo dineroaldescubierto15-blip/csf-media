@@ -6,7 +6,7 @@ const kt=(s,x,y,z,col,al='left',max=9999)=>{K.textAlign=al;K.textBaseline='middl
 const kr=(x,y,w,h,r,col)=>{K.beginPath();K.roundRect(x,y,w,h,r);K.fillStyle=col;K.fill()};
 function parte(s,z,max){K.font=`700 ${z}px I`;const o=[''];for(const w of s.split(' ')){const p=(o[o.length-1]+' '+w).trim();if(K.measureText(p).width>max&&o[o.length-1])o.push(w);else o[o.length-1]=p}return o}
 window.drawLL=function(t){
- draw(t);K.drawImage(CV,0,640,1080,1080,840,0,1080,1080);
+ draw(t);K.drawImage(CV,0,725,1080,1080,840,0,1080,1080);
  K.fillStyle='#0A0A0A';K.fillRect(0,0,840,1080);
  const Q=PLAN.llarg.capitols;let i=0;while(i+1<Q.length&&t>=Q[i+1][1])i++;const a=Q[i][1],b=i+1<Q.length?Q[i+1][1]:PLAN.dur,e=t-a,p=Math.min(1,Math.max(0,e/.45)),q=1-(1-p)**3;
  kt('CAPITAL SIN FILTROS',60,70,24,'#8d8d88');
@@ -18,6 +18,6 @@ window.drawLL=function(t){
  Q.forEach(([,s],j)=>{const z=j+1<n?Q[j+1][1]:PLAN.dur,x=1920*s/PLAN.dur,w=1920*(z-s)/PLAN.dur-4;K.fillStyle='rgba(10,10,10,.55)';K.fillRect(x,1070,w,10);K.fillStyle='#F4C542';K.fillRect(x,1070,w*Math.min(1,Math.max(0,(t-s)/(z-s))),10)});
  // subtítulo de una línea sobre la escena
  let S=null;for(let j=0;j<SUB.length;j++){const u=SUB[j][0][0],v=j+1<SUB.length?SUB[j+1][0][0]:1e9;if(t>=u-.02&&t<v)S=SUB[j]}
- if(S&&t<PLAN.finvoz+.5){const s=S.map(w=>w[1]).join(' ');K.font='700 44px I';const w=Math.min(1000,K.measureText(s).width+56);kr(1380-w/2,962,w,76,22,'rgba(10,10,10,.84)');kt(s,1380,1001,44,'#F5F5F2','center',960)}
+ if(S&&t<PLAN.finvoz+.5){const s=S.map(w=>w[1]).join(' ');K.font='700 44px I';const w=Math.min(1000,K.measureText(s).width+56);kr(1380-w/2,986,w,72,22,'rgba(10,10,10,.84)');kt(s,1380,1023,44,'#F5F5F2','center',960)}
  if(t>PLAN.finvoz-4)kt('Contenido informativo, no es asesoramiento financiero.',60,1036,22,'#8d8d88');
  return LL.toDataURL('image/jpeg',.94).split(',')[1]}})();
