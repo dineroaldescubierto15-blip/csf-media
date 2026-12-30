@@ -308,13 +308,29 @@
    "id": "E21",
    "nom": "Vídeos propis per a TikTok",
    "hipotesi": "A TikTok un vídeo de 45-80 s que resol per què la gent abandona, amb fons de color i «envia-l’hi», rendeix més que el Reel d’Instagram copiat amb «Comenta PARAULA».",
-   "canvi": "1 vídeo curt-* al dia a TikTok durant 2 setmanes, alternat amb els Reels copiats d’Instagram.",
+   "canvi": "3 vídeos curt-* al dia a TikTok des del 30-12 (petició de Pol), amb la cua ordenada cada dia segons els resultats (tools/tiktok_aprende.py). Es compara amb les 30 còpies d'Instagram anteriors.",
    "campo": "plan.experimentos",
    "valores": [],
    "metrica": "views_tiktok",
    "metrica_nom": "Visualitzacions a TikTok a les 72 h",
-   "inicio": null,
-   "estado": "pendent",
+   "inicio": "2026-12-30",
+   "estado": "en prova",
+   "evidencia": "docs/virales.md: a finals de desembre exploten comptes petits amb personatge animat i repte en parella; els nostres Reels copiats fan 252 de mediana i 13 m’agrada per 1.000 visualitzacions (nínxol, 37).",
+   "nota": "Comença quan Pol aprovi els vídeos i confirmi l’estat del compte de TikTok: amb l’abast limitat, la prova no diu res."
+  },
+  {
+   "id": "E22",
+   "nom": "Reels del perfil prop del minut",
+   "hipotesi": "Un repte de 50-60 s que resol per què la gent l'abandona aconsegueix més abast i més enviaments que el mateix repte en 30 s.",
+   "canvi": "Els Reels nous del perfil, 50-60 s amb blocs de problema i arreglament (csf-207 a 209). Control: els reptes de 30 s del mateix tema i els Reels de prova. Es miren segons vistos, abast i enviaments, no el % vist. Si l'abast medià baixa més d'un 20 % amb 5 publicats, es torna a 30-40 s.",
+   "campo": "experimentos",
+   "valores": [
+    "E22"
+   ],
+   "metrica": "reach",
+   "metrica_nom": "Abast",
+   "inicio": "2026-12-30",
+   "estado": "en prova",
    "evidencia": "docs/virales.md: a finals de desembre exploten comptes petits amb personatge animat i repte en parella; els nostres Reels copiats fan 252 de mediana i 13 m’agrada per 1.000 visualitzacions (nínxol, 37).",
    "nota": "Comença quan Pol aprovi els vídeos i confirmi l’estat del compte de TikTok: amb l’abast limitat, la prova no diu res."
   }

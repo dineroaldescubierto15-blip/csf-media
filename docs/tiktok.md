@@ -58,3 +58,11 @@ Un vídeo que está en `tiktok/publicados.json` y no sale en el perfil puede est
 - Compartidos por 1.000 visualizaciones: 31-54 en los que explotan; nuestra mediana, 0. Me gusta: 13 frente a 37 del nicho. Solo 3 de nuestros 31 vídeos eran de pareja o amigos.
 - «Comenta PALABRA» no sirve en TikTok (no hay privados). El cierre allí es «envíaselo» o «guárdatelo».
 - `tiktok/cola.json`: vídeos propios de TikTok aprobados por Pol; salen antes que los Reels copiados, uno por franja.
+
+## Adaptación: 3 propios al día (30-12-2026, petición de Pol)
+- **Punto de partida** (30 copias de Instagram con ≥ 40 h): mediana de unas 270 visualizaciones, 0 compartidos y 12 «me gusta» por 1.000. En los vídeos que explotan en cuentas pequeñas, los compartidos son de 30 a 75 por 1.000. Eso es lo primero que hay que mover.
+- **Qué se comparte y qué se guarda en cuentas de menos de 80.000 seguidores** (medianas por 1.000 visualizaciones, 28 y 29-12): compartidos → rico o pobre 10, pareja 9, reglas 8; guardados → reglas 15, sueldo 14, retos y pareja 10; comentarios → sobres 1,4, inversión 0,9, preguntas 0,8.
+- **Primera tanda** (`tiktok/cola.json`): 13 vídeos, sin repetir tema seguido. Cada uno acaba con algo distinto: «envíaselo», una pregunta de elegir o «guárdatelo».
+- **Cada día**: `tools/tiktok_aprende.py <tiktok descifrado>/nicho.json --ordena`. La cifra que manda es «× lo normal» (visualizaciones ÷ mediana de los 10 anteriores), con ≥ 40 h de vida.
+- **Decisiones**: un tema con ≥ 3 vídeos y ≥ 1,5× pasa a uno de cada tres; con ≥ 3 y ≤ 0,7×, se deja. Un vídeo con ≥ 5× → segunda parte en 24 h con otro problema del mismo tema. Si a los 14 días (12-1) los propios no superan en un 30 % a las copias, se cambia el formato, no solo el tema.
+- **Cuidado**: con menos de 5 por grupo es una pista. Si tres seguidos se quedan por debajo de 100, puede ser la cuenta (restricción) y no el vídeo: avisa a Pol para que lo mire en la app.
