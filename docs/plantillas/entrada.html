@@ -126,7 +126,7 @@ Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es ases
 </main>
 <script>
 const K="csf-entrada-piso";
-let st={precio:150000,fin:80,gas:10,anos:5,p:1,llevo:0};
+const PQ=+new URLSearchParams(location.search).get("p");let st={precio:PQ>=20000&&PQ<=3000000?PQ:150000,fin:80,gas:10,anos:5,p:1,llevo:0};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
 const mh=location.hash.match(/p=([\d.]+)-([\d.]+)-([\d.]+)-(\d+)-(\d)-([\d.]+)/);
 if(mh){st={precio:+mh[1],fin:+mh[2],gas:+mh[3],anos:+mh[4],p:+mh[5],llevo:+mh[6]}}

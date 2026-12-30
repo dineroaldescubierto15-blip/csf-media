@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>Calculadora · Capital Sin Filtros</title>
+<meta name="description" content="Calculadoras de ahorro sencillas: tu sueldo en 8 sobres, gastos en pareja, tu nivel de ahorro y más. Gratis. Capital Sin Filtros.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--fg:#F5F5F2;--gold:#F4C542;--muted:#B9B9B4;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:520px}
+.tag{display:inline-block;background:var(--gold);color:#0A0A0A;font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+p.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#0f0f0f}
+.inp input{all:unset;flex:1;font-size:24px;font-weight:800;color:var(--fg);width:100%;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;border:1px solid #3a3a3a;background:#0f0f0f;color:var(--fg);font:800 18px Inter,sans-serif;padding:12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.res{margin-top:18px;text-align:left}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);color:var(--gold);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--muted);margin-top:8px}
+.prog b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.a{text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+td input{width:22px;height:22px;accent-color:var(--gold)}
+tr.done td{color:#7c7c78}
+.truco{margin-top:18px;font-size:15px;line-height:1.5}
+.truco b{color:var(--gold)}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{flex:1;border:1px solid #3a3a3a;background:transparent;color:var(--fg);font:600 14px Inter,sans-serif;padding:11px;border-radius:10px;cursor:pointer}
+footer{color:#6f6f6f;font-size:12px;margin-top:26px;line-height:1.5}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.btns{display:none}.big,td.a,.truco b{color:#000}.inp,.seg button{background:#fff;color:#000}}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .m{flex:1;text-transform:capitalize}
+summary .t{color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+summary .t b{color:var(--gold)}
+details table{margin:0 0 6px}
+details td{padding:9px 12px}
+td.d{color:var(--muted);width:92px;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:0}
+.src{margin-top:22px;font-size:12px;color:#7c7c78;line-height:1.5}
+
+/* Tema claro v3-A (Pol, 13-12-2026): fondo gris claro, tarjetas negras, dorado solo en cifras */
+body{background:#E7E7E3;color:#0A0A0A}
+.tag{background:#0A0A0A;color:#F4C542}
+h1 span{background:#0A0A0A;color:#F4C542!important;padding:0 10px 3px;border-radius:10px}
+p.sub,.src{color:#4A4A47}
+.card,details{background:#111110;border-color:#0A0A0A;color:#F5F5F2;box-shadow:0 14px 34px rgba(10,10,10,.22)}
+.truco{color:#0A0A0A}.truco b{background:#F4C542;color:#0A0A0A;padding:0 5px;border-radius:4px}
+.btn{display:block;width:100%;text-align:center;background:#F4C542;color:#0A0A0A;font:800 16px Inter,sans-serif;padding:13px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+
+.tab{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.tab button{aspect-ratio:1.35;border:0;border-radius:10px;background:#2b2b29;color:#F5F5F2;font:800 19px Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.tab button[aria-pressed=true]{background:#F4C542;color:#6d5210;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#d2553f}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}svg .c{cursor:pointer}.hoyt{text-align:center;color:#B9B9B4;font-size:14px;margin-top:12px;line-height:1.5}.hoyt b{color:#F4C542}
+.hab{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.hab button{border:1px solid #3a3a3a;background:#0f0f0f;color:#F5F5F2;font:700 14px Inter,sans-serif;padding:9px 12px;border-radius:999px;cursor:pointer}.hab button[aria-pressed=true]{background:#F4C542;color:#0A0A0A;border-color:#F4C542}
+.t10{grid-template-columns:repeat(8,1fr);gap:6px}.t10 button{font-size:16px;aspect-ratio:1.1;border-radius:7px}
+.tt{grid-template-columns:repeat(10,1fr);gap:4px}.tt button{font-size:14px;aspect-ratio:1;border-radius:6px;padding:0}.tt button.off{opacity:.25;pointer-events:none}
+.tm{grid-template-columns:repeat(4,1fr)}.tm button{font-size:15px;line-height:1.25;aspect-ratio:1.2}
+.fila{display:flex;gap:10px;margin-top:12px}.fila .btn{flex:1}.sec{background:#2b2b29;color:#F5F5F2}
+@media print{#iab,.fila,.hab,.seg,.copia,.hoyt{display:none!important}body{padding:0}.card{box-shadow:none;break-inside:avoid}.tab button{background:#fff;color:#000;border:2px solid #000}}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}.fl:last-child{border-bottom:0}.fl b{color:var(--gold);font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}.fl small{display:block;color:#B9B9B4;font-size:13px;margin-top:2px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dos label{min-height:34px;display:flex;align-items:flex-end}.sl{padding:10px 0;border-bottom:1px solid var(--line)}.sl>div{display:flex;justify-content:space-between;font-size:15px}.sl b{color:var(--gold);font-variant-numeric:tabular-nums}.sl input{width:100%;accent-color:#F4C542;height:32px}.av{color:#f2a08f;font-size:14px;margin-top:10px;line-height:1.5}
+.pap{width:190px;margin:6px auto 16px;background:#fbfaf6;color:#0A0A0A;border-radius:10px;font-weight:900;font-size:64px;text-align:center;padding:34px 0;transform:rotate(-3deg)}.it{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.it span{flex:1;font-size:15px}.it small{display:block;color:#B9B9B4;font-size:13px}.it button{border:0;border-radius:8px;font:700 13px Inter,sans-serif;padding:10px;cursor:pointer;background:#2b2b29;color:#F5F5F2}.it button.ok{background:#F4C542;color:#0A0A0A}
+.ck{color:#F5F5F2;margin:0;display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4;cursor:pointer}.ck input{width:22px;height:22px;flex:none;accent-color:#F4C542}.ck small{display:block;color:#B9B9B4;font-size:14px}
+</style>
+</head>
+<body><main>
+<span class="tag" id="tag">CALCULADORA GRATIS</span>
+<h1 id="tit"></h1>
+<p class="sub" id="sub"></p>
+<div class="card" id="iab" hidden style="border:2px solid #F4C542">
+ <b style="font-size:16px">Ábrela en tu navegador para no perder tu progreso</b>
+ <p style="color:#B9B9B4;font-size:14px;line-height:1.5;margin:6px 0 12px">Dentro de Instagram la página puede borrarse. Ábrela en Safari o Chrome y, si quieres, añádela a tu pantalla de inicio.</p>
+ <a id="abrir" class="btn">Abrir en el navegador</a>
+ <p id="iabios" hidden style="color:#B9B9B4;font-size:13px;margin-top:8px">Si no se abre: toca ··· arriba a la derecha → «Abrir en el navegador externo».</p>
+</div>
+<div class="card" id="ent"></div>
+<div class="card" id="res"></div>
+<div class="truco" id="truco"></div>
+<p class="src"><span id="nota"></span> Lo que escribes se queda en tu móvil: no se envía a ningún sitio.
+Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),f=(n,d)=>{n=Math.round(n*100)/100;const x=d==null?(n%1?2:0):d,[e,c]=Math.abs(n).toFixed(x).split(".");return(n<0?"−":"")+e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(c?","+c:"")+" €"};
+const esc=t=>String(t).replace(/[&<>"']/g,m=>"&#"+m.charCodeAt(0)+";"),fl=(a,b,s)=>`<div class="fl"><span>${a}${s?`<small>${s}</small>`:""}</span><b>${b}</b></div>`,big=(a,b)=>`<div class="res" style="margin-top:0"><div class="big">${a}</div><small>${b}</small></div>`;
+const inp=(k,l,u="€")=>`<div><label for="i_${k}">${l}</label><div class="inp"><input id="i_${k}" data-k="${k}" type="number" inputmode="decimal" min="0" step="any" value="${+st[k]||0}"><span>${u}</span></div></div>`;
+const MM="Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre".split(" "),G='<span style="color:var(--gold);white-space:nowrap">';
+let st={};
+const V={
+sobres8:{t:"Tu sueldo en "+G+"8 sobres</span>",x:"Pon lo que cobras limpio al mes y mueve cada sobre. Los dos últimos, ahorro y sustos, son los que no se tocan.",ini:{s:1500,p:[30,17,7,7,10,12,10,7]},
+ tr:"<b>¿No llega?</b> Baja primero «salir» y «ropa y salud». Si el piso se lleva más de un tercio, empieza con un 3 % de ahorro y súbelo cuando puedas.",no:"El reparto de partida es un ejemplo, no una recomendación para tu caso.",
+ ent(){const N=["Piso","Comida","Luz y móvil","Moverte","Salir","Ropa y salud","Ahorro","Sustos"];return inp("s","Lo que cobras limpio al mes")+'<div style="margin-top:12px">'+N.map((n,i)=>`<div class="sl"><div><span>${i+1}. ${n}</span><b id="v${i}"></b></div><input type="range" min="0" max="70" step="1" data-p="${i}" value="${st.p[i]}" aria-label="${n}"></div>`).join("")+"</div>"},
+ res(){const T=st.p.reduce((a,b)=>a+b,0),q=st.s*(100-T)/100;st.p.forEach((x,i)=>$("v"+i).textContent=f(st.s*x/100,0)+" · "+x+" %");return big(f(st.s*(st.p[6]+st.p[7])/100*12,0),"al año, si no abres los sobres de ahorro y sustos")+(T===100?fl("Sin repartir","0 €"):T<100?fl("Te queda por repartir",f(q,0)):'<p class="av">Te has pasado: los sobres suman '+f(-q,0)+" más de lo que cobras.</p>")}},
+nivel:{t:"¿Cuál es "+G+"tu nivel</span>?",x:"Pon cuánto guardas al día y mira lo que suma.",ini:{d:3},tr:"<b>Truco:</b> empieza por el que aguantes un mes entero y programa una transferencia el día de cobro. Cuando ya no lo notes, sube uno.",no:"Cálculo propio: euros al día × 365. Es ahorro, no inversión: no da rentabilidad.",
+ ent(){return inp("d","Al día guardas")+'<div class="seg">'+[1,3,5,10].map((x,i)=>`<button data-set="d:${x}" aria-pressed="${+st.d===x}">${x} €</button>`).join("")+"</div>"},
+ res(){const d=st.d;return big(f(d*365),"en un año")+fl("A la semana",f(d*7))+fl("Al mes",f(d*365/12),"para programar la transferencia")+fl("En dos años",f(d*730))}},
+porciento:{t:"El reto del "+G+"1 %</span>",x:"Cada mes guardas un 1 % más de tu sueldo: enero el 1 %, diciembre el 12 %. Marca los meses hechos.",ini:{s:1500,r:0,h:Array(12).fill(0)},tr:"<b>¿Diciembre te aprieta?</b> Hazlo al revés: empiezas por el 12 % y acabas el año con el 1 %. Suma lo mismo.",no:"Cálculo propio: 1 + 2 + … + 12 = 78 % de un sueldo mensual. Es ahorro, no inversión.",
+ ent(){return inp("s","Lo que cobras limpio al mes")+`<div class="seg"><button data-set="r:0" aria-pressed="${!+st.r}">Normal</button><button data-set="r:1" aria-pressed="${!!+st.r}">Al revés</button></div>`},
+ res(){const v=i=>st.s*(+st.r?12-i:i+1)/100,l=st.h.reduce((a,x,i)=>a+(x?v(i):0),0);return big(f(l),"guardado de "+f(st.s*.78))+MM.map((m,i)=>`<label class="ck"><input type="checkbox" data-h="${i}" ${st.h[i]?"checked":""}><span>${m} · <b style="color:var(--gold)">${f(v(i))}</b><small>${+st.r?12-i:i+1} % de tu sueldo</small></span></label>`).join("")}},
+diezmil:{t:"Tu meta, "+G+"al día</span>",x:"Pon cuánto quieres tener y para cuándo. Te dice si cabe en tu mes.",ini:{m:10000,l:0,p:1,f:"2027-12-31"},tr:"<b>¿No cabe?</b> Cambia la fecha o la cifra. Una meta que se cumple vale más que una bonita que dejas en febrero.",no:"Cálculo propio: lo que falta ÷ días que quedan. Es ahorro, no inversión: no da rentabilidad.",
+ ent(){return'<div class="dos">'+inp("m","Mi meta")+inp("l","Ya tengo")+'</div><label for="fe" style="margin-top:14px">Para el día</label><div class="inp"><input id="fe" data-f="f" type="date" value="'+esc(st.f)+'" style="font-size:19px"></div>'+`<div class="seg"><button data-set="p:1" aria-pressed="${+st.p===1}">Solo yo</button><button data-set="p:2" aria-pressed="${+st.p===2}">Somos 2</button></div>`},
+ res(){const h=new Date();h.setHours(0,0,0,0);const a=st.f.split("-"),D=Math.round((new Date(+a[0],a[1]-1,+a[2])-h)/864e5),q=Math.max(0,st.m-st.l)/st.p;if(!(D>0))return'<p class="av">Elige una fecha que no haya pasado.</p>';const c=+st.p>1?" cada uno":"";return big(f(q/D),"al día"+c+", durante "+D+" días")+(D>=7?fl("A la semana"+c,f(q/D*7)):"")+(D>=30?fl("Al mes"+c,f(q/D*30.4)):"")+fl("Te falta en total",f(Math.max(0,st.m-st.l)))}},
+medias:{t:"Gastos en pareja, "+G+"sin líos</span>",x:"Poned los dos sueldos y lo que cuesta la casa. Compara pagar a medias con poner los dos el mismo porcentaje.",ini:{a:2000,b:1200,g:1600},tr:"<b>No hay una única forma justa.</b> A medias es simple si ganáis parecido; en proporción, los dos hacéis el mismo esfuerzo. Lo importante es hablarlo con las cifras delante.",no:"Cálculo propio: en proporción, cada uno pone gastos ÷ (suma de sueldos) de su sueldo.",
+ ent(){return'<div class="dos">'+inp("a","Uno gana")+inp("b","El otro gana")+'</div><div style="margin-top:14px">'+inp("g","Gastos de los dos al mes")+"</div>"},
+ res(){const S=+st.a+ +st.b,g=+st.g;if(!(S>0))return'<p class="av">Pon los sueldos.</p>';const q=g/S,c=x=>x>0?Math.round(g/2/x*100)+" % de su sueldo":"";return(g>S?'<p class="av">Los gastos superan lo que ganáis entre los dos.</p>':"")+'<b style="font-size:17px">En proporción: '+Math.round(q*100)+" % cada uno</b>"+fl("Uno pone",f(st.a*q),"le quedan "+f(st.a*(1-q)))+fl("El otro pone",f(st.b*q),"le quedan "+f(st.b*(1-q)))+'<b style="font-size:17px;display:block;margin-top:18px">A medias</b>'+fl("Uno pone",f(g/2),"le quedan "+f(st.a-g/2)+(c(st.a)?" · "+c(st.a):""))+fl("El otro pone",f(g/2),"le quedan "+f(st.b-g/2)+(c(st.b)?" · "+c(st.b):""))}},
+tres:{t:"Vuestras "+G+"3 cuentas</span>",x:"La tuya, la suya y la de los dos. Poned sueldos, gastos y lo que queréis guardar: sale lo que pasa cada uno a la común el día de cobro.",ini:{a:1700,b:1500,g:1400,h:200,m:1},tr:"<b>Antes de abrir la común:</b> mirad que no tenga comisiones y recordad que en una cuenta conjunta los dos podéis disponer del dinero. Habladlo antes.",no:"Cálculo propio. El ahorro se queda en la cuenta común sin tocar.",
+ ent(){return'<div class="dos">'+inp("a","Tú ganas")+inp("b","Tu pareja gana")+inp("g","Gastos comunes al mes")+inp("h","A guardar entre los dos")+`</div><div class="seg"><button data-set="m:1" aria-pressed="${+st.m===1}">En proporción</button><button data-set="m:0" aria-pressed="${+st.m===0}">A medias</button></div>`},
+ res(){const T=+st.g+ +st.h,S=+st.a+ +st.b;if(!(S>0))return'<p class="av">Pon los sueldos.</p>';const x=+st.m?T*st.a/S:T/2,y=T-x;return big(f(st.h*12,0),"guardados en un año")+fl("Tú pasas a la común",f(x),"en la tuya quedan "+f(st.a-x))+fl("Tu pareja pasa",f(y),"en la suya quedan "+f(st.b-y))+fl("Entra en la común",f(T),f(st.g)+" de gastos y "+f(st.h)+" de ahorro")+(x>st.a||y>st.b?'<p class="av">A uno de los dos no le llega: bajad los gastos o el ahorro, o probad en proporción.</p>':"")}},
+reglas:{t:"5 reglas con "+G+"tu sueldo</span>",x:"Pon lo que cobras limpio y marca las que ya cumples.",ini:{s:1500,g:1100,h:Array(5).fill(0)},tr:"<b>Son guías, no leyes.</b> En muchas ciudades el alquiler se lleva más de un tercio. Si es tu caso, empieza guardando un 3 % o un 5 %.",no:"Cálculo propio con las cifras que pones.",
+ ent(){return'<div class="dos">'+inp("s","Cobro al mes")+inp("g","Gasto al mes")+"</div>"},
+ res(){const L=[["El día de cobro aparto "+f(st.s*.1),"El 10 %: "+f(st.s*1.2)+" al año"],["Mi alquiler no pasa de "+f(st.s/3,0),"Un tercio de lo que cobro"],["Tengo guardados "+f(st.g*3,0),"Tres meses de gastos, antes de invertir"],["He repasado mis suscripciones","Cada enero, solo las que uso"],["Si no puedo pagarlo dos veces, espero","Un capricho de 60 €: ¿tengo 120 €?"]],n=st.h.filter(Boolean).length;return big(n+" de 5","reglas cumplidas")+L.map((l,i)=>`<label class="ck"><input type="checkbox" data-h="${i}" ${st.h[i]?"checked":""}><span>${l[0]}<small>${l[1]}</small></span></label>`).join("")}},
+siete:{t:"Espera "+G+"7 días</span>",x:"Apunta lo que quieres comprar. A la semana decides: lo compras tranquilo o ese dinero va al bote.",ini:{q:"",e:0,l:[],b:0},tr:"<b>No vale para todo:</b> medicinas, averías y lo que hace falta de verdad no esperan.",no:"Suma los precios de lo que has decidido no comprar.",
+ ent(){return`<label for="iq">¿Qué has visto?</label><div class="inp"><input id="iq" data-f="q" maxlength="40" value="${esc(st.q)}" placeholder="Auriculares"></div><div style="margin-top:14px">`+inp("e","¿Cuánto cuesta?")+'</div><button class="btn" id="apu" style="margin-top:16px">Apuntarlo hoy</button>'},
+ res(){const h=Date.now();return big(f(st.b),"que no has gastado")+(st.l.length?st.l.map((x,i)=>{const d=Math.ceil((x.t+6048e5-h)/864e5);return`<div class="it"><span>${esc(x.q)} · <b style="color:var(--gold)">${f(x.e)}</b><small>${d>0?"Decides en "+d+(d===1?" día":" días"):"Ya puedes decidir"}</small></span><button data-no="${i}" class="${d>0?"":"ok"}">No lo quiero</button><button data-si="${i}">Comprado</button></div>`}).join(""):'<p class="prog">Tu lista está vacía.</p>')}},
+papelitos:{t:"El juego de los "+G+"7 papelitos</span>",x:"Cada mañana sacas un papel: es lo máximo que puedes gastar en caprichos ese día. Los siete suman 50 €. Lo que sobre, al bote.",ini:{d:[],hoy:"",v:null,b:0,g:0},tr:"<b>Solo para caprichos:</b> cafés, comida a domicilio, compras tontas. La compra y los recibos van aparte. Cuando salen los siete, vuelven todos al bote.",no:"Papeles: 0, 0, 5, 5, 10, 10 y 20 €. Es un juego de presupuesto: no hay apuestas ni premios.",
+ dia(){const h=new Date();return h.getFullYear()+"-"+(h.getMonth()+1)+"-"+h.getDate()},
+ ent(){const o=st.hoy===this.dia();return`<div class="pap">${o?st.v+" €":"?"}</div>`+(o?(st.g?'<p class="hoyt" style="margin-top:0">Hoy ya está cerrado. Mañana, otro papel.</p>':'<label for="i_c">¿Cuánto has gastado hoy en caprichos?</label><div class="inp"><input id="i_c" type="number" inputmode="decimal" min="0" value="0"><span>€</span></div><button class="btn" id="cer" style="margin-top:14px">Cerrar el día</button>'):'<button class="btn" id="sac">Sacar el papel de hoy</button>')},
+ res(){return big(f(st.b),"en el bote: lo que te ha sobrado")+fl("Papeles que quedan",7-st.d.length+" de 7",st.d.length===7?"mañana vuelven todos":"cuando salgan todos, vuelven al bote")}}
+};
+const v=Object.keys(V).includes(new URLSearchParams(location.search).get("v"))?new URLSearchParams(location.search).get("v"):"nivel",U=V[v],K="csf-util-"+v;
+st=JSON.parse(JSON.stringify(U.ini));try{const g=JSON.parse(localStorage.getItem(K)||"null");if(g&&typeof g==="object")for(const k in st)if(k in g&&Array.isArray(g[k])===Array.isArray(st[k])&&(!Array.isArray(st[k])||!st[k].length||g[k].length===st[k].length))st[k]=g[k]}catch(e){}
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+$("tit").innerHTML=U.t;$("sub").textContent=U.x;$("truco").innerHTML=U.tr;$("nota").textContent=U.no;document.title=$("tit").textContent+" · Capital Sin Filtros";
+const res=()=>{$("res").innerHTML=U.res();guarda()},todo=()=>{$("ent").innerHTML=U.ent();res()};todo();
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.k){st[d.k]=Math.min(1e7,Math.max(0,+t.value||0));res();document.querySelectorAll("[data-set]").forEach(b=>{const[a,x]=b.dataset.set.split(":");b.setAttribute("aria-pressed",+st[a]===+x)})}else if(d.p!=null){st.p[+d.p]=+t.value;res()}else if(d.f&&t.value!=null){st[d.f]=t.value;res()}});
+document.addEventListener("change",e=>{const d=e.target.dataset;if(d.h!=null){st.h[+d.h]=e.target.checked?1:0;const y=scrollY;res();scrollTo(0,y)}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.set){const[a,x]=d.set.split(":");st[a]=+x;todo()}
+ else if(b.id==="apu"){if(!(st.e>0))return $("i_e").focus();st.l.push({q:(st.q||"Un capricho").slice(0,40),e:st.e,t:Date.now()});st.q="";st.e=0;todo()}
+ else if(d.no!=null){st.b+=st.l[+d.no].e;st.l.splice(+d.no,1);res()}else if(d.si!=null){st.l.splice(+d.si,1);res()}
+ else if(b.id==="sac"){if(st.d.length>=7)st.d=[];const P=[0,0,5,5,10,10,20],q=P.map((_,i)=>i).filter(i=>!st.d.includes(i)),i=q[Math.random()*q.length|0];st.d.push(i);st.v=P[i];st.hoy=U.dia();st.g=0;todo()}
+ else if(b.id==="cer"){st.b+=Math.max(0,st.v-(+$("i_c").value||0));st.g=1;todo()}});
+(function(){const ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua))return;
+ const box=document.getElementById("iab"),a=document.getElementById("abrir");box.hidden=false;
+ const url=()=>location.href;
+ if(/Android/i.test(ua)){a.href="intent://"+url().replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}
+ else{a.href="x-safari-"+url();document.getElementById("iabios").hidden=false}
+ a.addEventListener("click",()=>{setTimeout(()=>{a.href=url()},50)});})();
+</script>
+<script src="seguir.js" defer></script>
+</body></html>
