@@ -116,7 +116,7 @@ function pose(t,si){const[ts,z0,fx,kind,AD]=SH[si],te=SH[si+1][0],u=t-ts,walkS=k
  const gest=AD?(AD.gesto??.3):trk(t,[[0,0],[2.2,.55,.3],[3.36,0,cut],[8.6,.4,.4],[9.9,.25,cut],[11.2,0,cut],[18.3,.45,.3],[18.68,0,cut]])+(TALKG[si]||0)*mj((RT-PLS[PI].a-1)/.6);
  const G=(k,q)=>{const g=talkAt(tk,k),n=talkAt(10.1,k);return V((g[2]-n[2]*.35)*q*430,-Math.max(0,.93-g[3])*q*430)};
  const Rf=v=>AD?path(cl(v)-ts,AD.R):path(cl(v),RK),Lf=v=>AD?path(cl(v)-ts,AD.L):path(cl(v),LK),lagW=(f,S,v)=>{const a=f(v),b=f(v-.07),d=Math.hypot(a.x-S.x,a.y-S.y)||1;return clamp(-((a.x-S.x)*(a.y-b.y)-(a.y-S.y)*(a.x-b.x))/.07/d*.00019,-.55,.55)};
- let R=Rf(t),L=Lf(t);const free=AD?.8:trk(t,[[0,0],[2.08,1,cut],[5.62,.3,cut],[8.28,1,cut],[11.2,.4,cut],[15.95,1,cut],[18.68,0,cut]]),g1=G('R',gest),g2=G('L',gest*(kind==='cuina'&&t>8&&t<11?0:1));
+ let R=Rf(t),L=Lf(t);const free=AD?.8:trk(t,[[0,0],[2.08,1,cut],[5.62,.3,cut],[8.28,1,cut],[11.2,.4,cut],[15.95,1,cut],[18.68,0,cut]]),g1=G('R',gest),g2=G('L',gest*(kind==='cuina'&&t>8&&t<11.2?0:1));
  R=V(R.x+g1.x+nz(RT*1.3,1)*7*free,R.y+g1.y+nz(RT*1.5,4)*9*free);L=V(L.x+g2.x+nz(RT*1.2,7)*7*free,L.y+g2.y+nz(RT*1.4,9)*9*free);
  if(AD&&AD.teclea&&t-ts<.98){R.y+=Math.sin(RT*31)*7;L.y+=Math.sin(RT*27+1)*7}if(t>14.78&&t<15.95)R.y+=Math.sin(t*24)*9*Math.min(1,(t-14.78)*6,(15.95-t)*6);
  const tapR=(on,d)=>{if(!on)return 0;const q=RT-PLS[PI].a-d;return q>0?Math.max(0,Math.sin(q*8.5))*Math.min(1,q*4)*clamp(mouthAt(EV,RT).h/6,.25,1):0};L.y-=tapR(si===6,.47)*24;R.y-=tapR(si===7,.4)*26;
