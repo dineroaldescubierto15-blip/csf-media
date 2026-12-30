@@ -1,0 +1,382 @@
+{
+ "slug": "curt-10",
+ "voice": "csf",
+ "music_seed": 733,
+ "portada": {
+  "kicker": "100 SOBRES",
+  "tema": "oro",
+  "titulo": "Cómo abrirlos",
+  "cifra": "5.050 €",
+  "icono": "mail-open",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "El reto de los 100 sobres con dos montones para que nunca toquen dos caros juntos.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "Cerca de un minuto: un problema y su arreglo por bloque, con barra de progreso."
+  }
+ },
+ "plan": {
+  "gancho": "100 sobres y 5.050 euros. Lo difícil no es llenarlos. Es saber cuál abrir.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "los problemas se anuncian al principio y se resuelven uno a uno"
+ },
+ "scenes": [
+  {
+   "voz": "Cien sobres y cinco mil cincuenta euros. Lo difícil no es llenarlos. Es saber cuál abrir.",
+   "texto": "100 sobres y 5.050 euros. Lo difícil no es llenarlos. Es saber cuál abrir.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "los cien sobres",
+     "evento": 2.2,
+     "datos": {
+      "titol": "100 SOBRES",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETO DE LOS 100 SOBRES",
+    "cifra": "5.050 €",
+    "sub": "y un truco para acabarlo",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Los numeras del uno al cien. Abres uno y metes dentro su número en euros.",
+   "texto": "Los numeras del 1 al 100. Abres uno y metes dentro su número en euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el sobre 37",
+     "evento": "número",
+     "datos": {
+      "titol": "100 SOBRES",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1,
+      "tacha": [
+       37
+      ],
+      "gran": 37
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA REGLA",
+    "cifra": "N.º = €",
+    "sub": "el 37 son 37 €",
+    "en": "número",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Si abres siempre los fáciles te quedan todos los caros para el final. Los veinte últimos son mil ochocientosdiez euros.",
+   "texto": "Si abres siempre los fáciles te quedan todos los caros para el final. Los 20 últimos son 1.810 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "los fáciles ya están",
+     "evento": "fáciles",
+     "datos": {
+      "titol": "100 SOBRES",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1,
+      "tacha": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80
+      ]
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "y aquí se deja",
+     "en": "Los",
+     "entorno": "cocina",
+     "expresion": "preocupado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LOS 20 MÁS CAROS",
+    "cifra": "1.810 €",
+    "sub": "todos seguidos",
+    "en": "1.810",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "El truco es hacer dos montones. En uno los altos y en el otro los bajos.",
+   "texto": "El truco es hacer 2 montones. En uno los altos y en el otro los bajos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "dos montones",
+     "evento": "bajos.",
+     "entorno": "salon",
+     "a": [
+      "Altos",
+      "51-100"
+     ],
+     "b": [
+      "Bajos",
+      "1-50"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DOS MONTONES",
+    "a": [
+     "Altos",
+     "51 a 100"
+    ],
+    "b": [
+     "Bajos",
+     "1 a 50"
+    ],
+    "en": "altos",
+    "b_en": "bajos."
+   }
+  },
+  {
+   "voz": "Cada semana abres uno de cada montón. De media son cien euros y nunca te tocan dos caros juntos.",
+   "texto": "Cada semana abres uno de cada montón. De media son 100 euros y nunca te tocan 2 caros juntos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "uno alto y uno bajo",
+     "evento": "montón.",
+     "datos": {
+      "titol": "100 SOBRES",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1,
+      "tacha": [
+       73,
+       22
+      ],
+      "euros": "95 €"
+     }
+    },
+    {
+     "accion": "aplaudir",
+     "por": "mucho más llevadero",
+     "en": "nunca",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CADA SEMANA",
+    "cifra": "± 100 €",
+    "sub": "uno alto y uno bajo",
+    "en": "100",
+    "sub_en": "juntos."
+   }
+  },
+  {
+   "voz": "En cincuenta semanas no queda ninguno cerrado.",
+   "texto": "En 50 semanas no queda ninguno cerrado.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "todos abiertos",
+     "evento": "ninguno",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN 50 SEMANAS",
+    "cifra": "5.050 €",
+    "sub": "los 100 abiertos",
+    "en": "50",
+    "sub_en": "cerrado."
+   }
+  },
+  {
+   "voz": "¿Es mucho? En pareja son cincuenta por semana cada uno. Y a la mitad son dos mil quinientosveinticinco.",
+   "texto": "¿Es mucho? En pareja son 50 por semana cada uno. Y a la mitad son 2.525.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "a medias",
+     "evento": "50",
+     "datos": {
+      "titulo": "POR SEMANA",
+      "a": [
+       "Tú",
+       "50 €",
+       10
+      ],
+      "b": [
+       "Tu pareja",
+       "50 €",
+       10
+      ]
+     }
+    },
+    {
+     "accion": "dos_botes",
+     "por": "o a la mitad",
+     "evento": "2.525.",
+     "en": "Y",
+     "datos": {
+      "a": [
+       "Entero",
+       "5.050 €"
+      ],
+      "b": [
+       "A la mitad",
+       "2.525 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿ES MUCHO?",
+    "a": [
+     "En pareja",
+     "50 € cada uno"
+    ],
+    "b": [
+     "A la mitad",
+     "2.525 €"
+    ],
+    "en": "50",
+    "b_en": "2.525."
+   }
+  },
+  {
+   "voz": "Envíaselo a quien te va a ayudar a escribir los cien números.",
+   "texto": "Envíaselo a quien te va a ayudar a escribir los 100 números.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "los cien por estrenar",
+     "evento": "100",
+     "datos": {
+      "titol": "100 SOBRES",
+      "n": 100,
+      "cols": 10,
+      "sobre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EMPIEZA EL 1 DE ENERO",
+    "cifra": "100 sobres",
+    "sub": "¿quién los escribe?",
+    "en": "100",
+    "sub_en": "números."
+   }
+  }
+ ]
+}

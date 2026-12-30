@@ -1,0 +1,357 @@
+{
+ "slug": "curt-09",
+ "voice": "csf",
+ "music_seed": 732,
+ "portada": {
+  "kicker": "52 SEMANAS",
+  "tema": "oro",
+  "titulo": "Así no se rompe",
+  "cifra": "1.378 €",
+  "icono": "calendar-check",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Tres arreglos para el reto de las 52 semanas: al revés, sin orden y a la mitad.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "Cerca de un minuto: un problema y su arreglo por bloque, con barra de progreso."
+  }
+ },
+ "plan": {
+  "gancho": "El reto de las 52 semanas se rompe en diciembre y tiene 3 arreglos.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "los problemas se anuncian al principio y se resuelven uno a uno"
+ },
+ "scenes": [
+  {
+   "voz": "El reto de las cincuentaidós semanas se rompe en diciembre y tiene tres arreglos.",
+   "texto": "El reto de las 52 semanas se rompe en diciembre y tiene 3 arreglos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero lleno",
+     "evento": 2.2,
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "todas": 1
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "tiene arreglo",
+     "en": "tiene",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETO DE 52 SEMANAS",
+    "cifra": "1.378 €",
+    "sub": "y 3 arreglos",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Cada semana guardas un euro más. La primera uno y la última cincuentaidós. Son mil trescientossetentaiocho euros.",
+   "texto": "Cada semana guardas un euro más. La primera 1 y la última 52. Son 1.378 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "la primera, un euro",
+     "evento": "1",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "tacha": [
+       1
+      ],
+      "gran": 1
+     }
+    },
+    {
+     "accion": "tablero",
+     "por": "la última, cincuenta y dos",
+     "evento": "52.",
+     "en": "última",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "yaFins": 51,
+      "tacha": [
+       52
+      ],
+      "gran": 52
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN UN AÑO",
+    "cifra": "1.378 €",
+    "sub": "de 1 € a 52 €",
+    "en": "1.378",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "El problema es cuándo te toca lo caro. En diciembre son doscientosdós euros justo con los regalos y las cenas.",
+   "texto": "El problema es cuándo te toca lo caro. En diciembre son 202 euros justo con los regalos y las cenas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿cuándo toca lo caro?",
+     "evento": "caro.",
+     "entorno": "supermercado"
+    },
+    {
+     "accion": "arbol",
+     "por": "en plena Navidad",
+     "evento": "202",
+     "en": "En",
+     "datos": {
+      "cartel": "202 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOLO EN DICIEMBRE",
+    "cifra": "202 €",
+    "sub": "las 4 últimas semanas",
+    "en": "202",
+    "sub_en": "cenas."
+   }
+  },
+  {
+   "voz": "Primer arreglo. Dale la vuelta y empieza por cincuentaidós. Las cuatro últimas semanas serán diez euros.",
+   "texto": "Primer arreglo. Dale la vuelta y empieza por 52. Las 4 últimas semanas serán 10 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "de cincuenta y dos hacia abajo",
+     "evento": "52.",
+     "datos": {
+      "titulo": "AL REVÉS",
+      "a": [
+       "Enero",
+       "52 €",
+       52
+      ],
+      "b": [
+       "Diciembre",
+       "1 €",
+       1
+      ]
+     }
+    },
+    {
+     "accion": "aplaudir",
+     "por": "Navidad, casi gratis",
+     "en": "10",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LAS 4 ÚLTIMAS SEMANAS",
+    "a": [
+     "Normal",
+     "202 €"
+    ],
+    "b": [
+     "Al revés",
+     "10 €"
+    ],
+    "en": "vuelta",
+    "b_en": "10"
+   }
+  },
+  {
+   "voz": "Y a mitad de año ya llevas más de mil euros. Eso ayuda a seguir.",
+   "texto": "Y a mitad de año ya llevas más de 1.000 euros. Eso ayuda a seguir.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "medio tablero, los caros hechos",
+     "evento": "1.000",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "tacha": [
+       52,
+       51,
+       50,
+       49,
+       48,
+       47,
+       46,
+       45,
+       44,
+       43,
+       42,
+       41,
+       40,
+       39,
+       38,
+       37,
+       36,
+       35,
+       34,
+       33,
+       32,
+       31,
+       30,
+       29,
+       28,
+       27
+      ],
+      "euros": "1.027 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A MITAD DE AÑO",
+    "cifra": "1.027 €",
+    "sub": "si vas al revés",
+    "en": "1.000",
+    "sub_en": "seguir."
+   }
+  },
+  {
+   "voz": "Segundo arreglo. Si enero te aprieta olvida el orden y tacha cada semana el número que puedas.",
+   "texto": "Segundo arreglo. Si enero te aprieta olvida el orden y tacha cada semana el número que puedas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "cualquier casilla vale",
+     "evento": "número",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "tacha": [
+       7,
+       31,
+       3,
+       44,
+       18
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SIN ORDEN",
+    "cifra": "El que puedas",
+    "sub": "cada semana, uno",
+    "en": "tacha",
+    "sub_en": "número"
+   }
+  },
+  {
+   "voz": "Y el tercero es hacerlo a la mitad. Son seiscientosochentainueve euros y siguen siendo un viaje.",
+   "texto": "Y el tercero es hacerlo a la mitad. Son 689 euros y siguen siendo un viaje.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "entero o a la mitad",
+     "evento": "689",
+     "datos": {
+      "a": [
+       "Entero",
+       "1.378 €"
+      ],
+      "b": [
+       "A la mitad",
+       "689 €"
+      ]
+     }
+    },
+    {
+     "accion": "bote_playa",
+     "por": "un viaje",
+     "en": "viaje.",
+     "datos": {
+      "cartel": "689 €",
+      "bote": "VIAJE"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A TU RITMO",
+    "a": [
+     "Entero",
+     "1.378 €"
+    ],
+    "b": [
+     "A la mitad",
+     "689 €"
+    ],
+    "en": "mitad.",
+    "b_en": "689"
+   }
+  },
+  {
+   "voz": "Guárdatelo para el uno de enero. ¿Tú cómo lo harías? ¿Normal, al revés o sin orden?",
+   "texto": "Guárdatelo para el 1 de enero. ¿Tú cómo lo harías? ¿Normal, al revés o sin orden?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "vacío: te toca",
+     "evento": "Normal,",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "¿CÓMO LO HARÍAS?",
+    "lineas": [
+     [
+      "Normal",
+      "de 1 a 52",
+      "Normal,"
+     ],
+     [
+      "Al revés",
+      "de 52 a 1",
+      "revés"
+     ],
+     [
+      "Sin orden",
+      "el que puedas",
+      "orden?"
+     ]
+    ]
+   }
+  }
+ ]
+}

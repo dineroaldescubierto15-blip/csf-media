@@ -1,0 +1,281 @@
+{
+ "slug": "curt-12",
+ "voice": "csf",
+ "music_seed": 735,
+ "portada": {
+  "kicker": "¿A MEDIAS?",
+  "tema": "claro",
+  "titulo": "La cena de tu amigo",
+  "cifra": "572 €",
+  "icono": "utensils",
+  "pose": "duda"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Pagar la cena a medias cuando no se pide lo mismo: cuánto suma y cómo decirlo.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "Cerca de un minuto: un problema y su arreglo por bloque, con barra de progreso."
+  }
+ },
+ "plan": {
+  "gancho": "Tu amigo pide entrante, vino y postre. Tú un plato y agua. ¿Pagáis a medias?",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "los problemas se anuncian al principio y se resuelven uno a uno"
+ },
+ "scenes": [
+  {
+   "voz": "Tu amigo pide entrante vino y postre. Tú un plato y agua. ¿Pagáis a medias?",
+   "texto": "Tu amigo pide entrante, vino y postre. Tú un plato y agua. ¿Pagáis a medias?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "dos cenas distintas",
+     "evento": "agua.",
+     "entorno": "cafeteria",
+     "a": [
+      "Tu amigo",
+      "38 €"
+     ],
+     "b": [
+      "Tú",
+      "16 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿PAGÁIS A MEDIAS?",
+    "a": [
+     "Tu amigo",
+     "38 €"
+    ],
+    "b": [
+     "Tú",
+     "16 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Lo suyo son treintaiocho euros y lo tuyo dieciséis. La cuenta sube a cincuentaicuatro.",
+   "texto": "Lo suyo son 38 euros y lo tuyo 16. La cuenta sube a 54.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "la cuenta",
+     "evento": "54.",
+     "datos": {
+      "titulo": "LA CUENTA",
+      "lineas": [
+       "Tu amigo · 38 €",
+       "Tú · 16 €"
+      ],
+      "sello": "54 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA CUENTA",
+    "cifra": "54 €",
+    "sub": "38 € + 16 €",
+    "en": "54.",
+    "sub_en": "54."
+   }
+  },
+  {
+   "voz": "A medias son veintisiete cada uno. Le acabas de pagar once euros de su cena.",
+   "texto": "A medias son 27 cada uno. Le acabas de pagar 11 euros de su cena.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pagar",
+     "por": "pagas la mitad",
+     "evento": "27",
+     "entorno": "cafeteria",
+     "cifra": "27 €"
+    },
+    {
+     "accion": "encogerse",
+     "por": "y once no eran tuyos",
+     "en": "Le",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A MEDIAS",
+    "a": [
+     "Pagas",
+     "27 €"
+    ],
+    "b": [
+     "De más",
+     "11 €"
+    ],
+    "en": "27",
+    "b_en": "11"
+   }
+  },
+  {
+   "voz": "Una vez no pasa nada. Para eso están los amigos.",
+   "texto": "Una vez no pasa nada. Para eso están los amigos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saludar",
+     "por": "sin problema",
+     "evento": "nada.",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UNA VEZ",
+    "cifra": "11 €",
+    "sub": "y no pasa nada",
+    "en": "vez",
+    "sub_en": "nada."
+   }
+  },
+  {
+   "voz": "Pero si es cada semana son quinientos setentaidós euros al año.",
+   "texto": "Pero si es cada semana son 572 euros al año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "semana a semana",
+     "evento": "572",
+     "datos": {
+      "de": 11,
+      "a": 572,
+      "txt": "572 €",
+      "base": 572,
+      "lento": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CADA SEMANA, UN AÑO",
+    "cifra": "572 €",
+    "sub": "11 € × 52",
+    "en": "572",
+    "sub_en": "año."
+   }
+  },
+  {
+   "voz": "Y aquí viene lo difícil. Nadie quiere ser quien saca la calculadora en la mesa.",
+   "texto": "Y aquí viene lo difícil. Nadie quiere ser quien saca la calculadora en la mesa.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "qué vergüenza",
+     "entorno": "cafeteria",
+     "expresion": "preocupado"
+    },
+    {
+     "accion": "mirar_movil",
+     "por": "la calculadora",
+     "evento": "calculadora",
+     "en": "Nadie",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LO DIFÍCIL",
+    "cifra": "Decirlo",
+    "sub": "sin quedar mal",
+    "en": "difícil.",
+    "sub_en": "mesa."
+   }
+  },
+  {
+   "voz": "Se arregla antes de pedir. Dices que hoy vas justo y que pagas lo tuyo. Y ya está.",
+   "texto": "Se arregla antes de pedir. Dices que hoy vas justo y que pagas lo tuyo. Y ya está.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "xat",
+     "por": "se dice antes",
+     "evento": "tuyo.",
+     "datos": {
+      "nom": "Cena viernes 🍝",
+      "m": [
+       [
+        "jo",
+        "Hoy voy justo, pago lo mío 😅"
+       ],
+       [
+        "ell",
+        "Claro, sin problema"
+       ],
+       [
+        "jo",
+        "¡Nos vemos a las 9!"
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ANTES DE PEDIR",
+    "cifra": "«Pago lo mío»",
+    "sub": "y ya está",
+    "en": "tuyo.",
+    "sub_en": "está."
+   }
+  },
+  {
+   "voz": "¿Tú qué haces? ¿A medias o cada uno lo suyo?",
+   "texto": "¿Tú qué haces? ¿A medias o cada uno lo suyo?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "elige una de las dos",
+     "evento": "suyo?",
+     "entorno": "cafeteria",
+     "a": [
+      "A medias",
+      "27 €"
+     ],
+     "b": [
+      "Lo suyo",
+      "16 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿TÚ QUÉ HACES?",
+    "a": [
+     "A medias",
+     "27 €"
+    ],
+    "b": [
+     "Cada uno lo suyo",
+     "16 €"
+    ],
+    "en": "medias",
+    "b_en": "suyo?"
+   }
+  }
+ ]
+}

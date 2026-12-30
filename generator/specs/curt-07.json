@@ -1,0 +1,494 @@
+{
+ "slug": "curt-07",
+ "voice": "csf",
+ "music_seed": 730,
+ "portada": {
+  "kicker": "REGLAS DEL DINERO",
+  "tema": "negro",
+  "titulo": "7 reglas",
+  "cifra": "fin de mes",
+  "icono": "list-checks",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Siete reglas cortas para que el sueldo llegue a fin de mes, una por escena.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "Cerca de un minuto: un problema y su arreglo por bloque, con barra de progreso."
+  }
+ },
+ "plan": {
+  "gancho": "7 reglas para que el sueldo llegue a fin de mes. La última vale para toda la vida.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "los problemas se anuncian al principio y se resuelven uno a uno"
+ },
+ "scenes": [
+  {
+   "voz": "Siete reglas para que el sueldo llegue a fin de mes. La última vale para toda la vida.",
+   "texto": "7 reglas para que el sueldo llegue a fin de mes. La última vale para toda la vida.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "siete reglas tapadas; la última, señalada",
+     "evento": "última",
+     "datos": {
+      "f": [
+       [
+        "Guarda el día 1",
+        "10 %"
+       ],
+       [
+        "Por semanas",
+        ""
+       ],
+       [
+        "Espera 7 días",
+        ""
+       ],
+       [
+        "La tarjeta, primero",
+        ""
+       ],
+       [
+        "Bote de sustos",
+        ""
+       ],
+       [
+        "Suscripciones",
+        ""
+       ],
+       [
+        "La mitad de la subida",
+        ""
+       ]
+      ],
+      "vistos": 0,
+      "foco": 6
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PARA LLEGAR A FIN DE MES",
+    "cifra": "7 reglas",
+    "sub": "la última, para siempre",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "La primera es guardar el día que cobras y no lo que sobra. Con mil quinientos euros el diez por ciento son cientocincuenta.",
+   "texto": "La primera es guardar el día que cobras y no lo que sobra. Con 1.500 euros el 10 por ciento son 150.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la primera",
+     "evento": "cobras",
+     "datos": {
+      "f": [
+       [
+        "Guarda el día 1",
+        "10 %"
+       ],
+       [
+        "Por semanas",
+        ""
+       ],
+       [
+        "Espera 7 días",
+        ""
+       ],
+       [
+        "La tarjeta, primero",
+        ""
+       ],
+       [
+        "Bote de sustos",
+        ""
+       ],
+       [
+        "Suscripciones",
+        ""
+       ],
+       [
+        "La mitad de la subida",
+        ""
+       ]
+      ],
+      "vistos": 0,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "ciento cincuenta, el día de cobro",
+     "evento": "150.",
+     "en": "Con",
+     "datos": {
+      "n": 5,
+      "euros": "150 €",
+      "txt": "150"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "1 · EL DÍA DE COBRO",
+    "cifra": "150 €",
+    "sub": "el 10 % de 1.500 €",
+    "en": "150.",
+    "sub_en": "150."
+   }
+  },
+  {
+   "voz": "La segunda es repartir por semanas y no por meses. Un mes es muy largo para llevarlo en la cabeza.",
+   "texto": "La segunda es repartir por semanas y no por meses. Un mes es muy largo para llevarlo en la cabeza.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la segunda",
+     "evento": "semanas",
+     "datos": {
+      "f": [
+       [
+        "Guarda el día 1",
+        "10 %"
+       ],
+       [
+        "Por semanas",
+        ""
+       ],
+       [
+        "Espera 7 días",
+        ""
+       ],
+       [
+        "La tarjeta, primero",
+        ""
+       ],
+       [
+        "Bote de sustos",
+        ""
+       ],
+       [
+        "Suscripciones",
+        ""
+       ],
+       [
+        "La mitad de la subida",
+        ""
+       ]
+      ],
+      "vistos": 1,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "pensar",
+     "por": "demasiado largo",
+     "evento": "largo",
+     "en": "Un",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "2 · POR SEMANAS",
+    "cifra": "4 partes",
+    "sub": "no un mes entero",
+    "en": "semanas",
+    "sub_en": "mes"
+   }
+  },
+  {
+   "voz": "Tres. Si no hace falta hoy espera siete días. Muchas veces se te pasan las ganas.",
+   "texto": "Tres. Si no hace falta hoy espera 7 días. Muchas veces se te pasan las ganas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "siete días",
+     "evento": "7",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "accion": "encogerse",
+     "por": "se te ha pasado",
+     "en": "Muchas",
+     "entorno": "tienda_ropa"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "3 · ANTES DE COMPRAR",
+    "cifra": "7 días",
+    "sub": "y decides",
+    "en": "7",
+    "sub_en": "ganas."
+   }
+  },
+  {
+   "voz": "Cuatro. La deuda de la tarjeta va primero. Si te cobra un veinte por ciento no hay cuenta que lo compense.",
+   "texto": "Cuatro. La deuda de la tarjeta va primero. Si te cobra un 20 por ciento no hay cuenta que lo compense.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la cuarta",
+     "evento": "tarjeta",
+     "datos": {
+      "f": [
+       [
+        "Guarda el día 1",
+        "10 %"
+       ],
+       [
+        "Por semanas",
+        ""
+       ],
+       [
+        "Espera 7 días",
+        ""
+       ],
+       [
+        "La tarjeta, primero",
+        ""
+       ],
+       [
+        "Bote de sustos",
+        ""
+       ],
+       [
+        "Suscripciones",
+        ""
+       ],
+       [
+        "La mitad de la subida",
+        ""
+       ]
+      ],
+      "vistos": 3,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "negar",
+     "por": "no compensa",
+     "evento": "compense.",
+     "en": "no",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "4 · LO QUE PESA MÁS",
+    "a": [
+     "La tarjeta cobra",
+     "20 %"
+    ],
+    "b": [
+     "Una cuenta da",
+     "2 %"
+    ],
+    "en": "20",
+    "b_en": "cuenta"
+   }
+  },
+  {
+   "voz": "Cinco. Ten un bote para los sustos porque la lavadora no avisa.",
+   "texto": "Cinco. Ten un bote para los sustos porque la lavadora no avisa.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "lavadora",
+     "por": "la lavadora no avisa",
+     "evento": "avisa.",
+     "datos": {
+      "sello": "PAGADA"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "5 · BOTE DE SUSTOS",
+    "cifra": "Aparte",
+    "sub": "antes de que pase",
+    "en": "bote",
+    "sub_en": "avisa."
+   }
+  },
+  {
+   "voz": "La sexta es mirar las suscripciones cada enero y quedarte con las que usas de verdad.",
+   "texto": "La sexta es mirar las suscripciones cada enero y quedarte con las que usas de verdad.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la sexta",
+     "evento": "suscripciones",
+     "datos": {
+      "f": [
+       [
+        "Guarda el día 1",
+        "10 %"
+       ],
+       [
+        "Por semanas",
+        ""
+       ],
+       [
+        "Espera 7 días",
+        ""
+       ],
+       [
+        "La tarjeta, primero",
+        ""
+       ],
+       [
+        "Bote de sustos",
+        ""
+       ],
+       [
+        "Suscripciones",
+        ""
+       ],
+       [
+        "La mitad de la subida",
+        ""
+       ]
+      ],
+      "vistos": 5,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "mirar_movil",
+     "por": "fuera las que no usas",
+     "evento": "usas",
+     "en": "quedarte",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "6 · CADA ENERO",
+    "cifra": "Suscripciones",
+    "sub": "solo las que usas",
+    "en": "suscripciones",
+    "sub_en": "usas"
+   }
+  },
+  {
+   "voz": "Y siete. Cuando te suban el sueldo guarda la mitad de la subida antes de acostumbrarte.",
+   "texto": "Y siete. Cuando te suban el sueldo guarda la mitad de la subida antes de acostumbrarte.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "la mitad de la subida",
+     "evento": "mitad",
+     "datos": {
+      "a": [
+       "La subida",
+       "100 €"
+      ],
+      "b": [
+       "Al bote",
+       "50 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "7 · TE SUBEN EL SUELDO",
+    "a": [
+     "La subida",
+     "100 €"
+    ],
+    "b": [
+     "Guardas",
+     "50 €"
+    ],
+    "en": "suban",
+    "b_en": "mitad"
+   }
+  },
+  {
+   "voz": "Guárdatelo y envíaselo a quien ya se ha gastado la próxima nómina.",
+   "texto": "Guárdatelo y envíaselo a quien ya se ha gastado la próxima nómina.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "las siete, para la captura",
+     "evento": "Guárdatelo",
+     "datos": {
+      "f": [
+       [
+        "Guarda el día 1",
+        "10 %"
+       ],
+       [
+        "Por semanas",
+        ""
+       ],
+       [
+        "Espera 7 días",
+        ""
+       ],
+       [
+        "La tarjeta, primero",
+        ""
+       ],
+       [
+        "Bote de sustos",
+        ""
+       ],
+       [
+        "Suscripciones",
+        ""
+       ],
+       [
+        "La mitad de la subida",
+        ""
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LAS 7",
+    "cifra": "Guárdalas",
+    "sub": "y envíaselo",
+    "en": "Guárdatelo",
+    "sub_en": "envíaselo"
+   }
+  }
+ ]
+}

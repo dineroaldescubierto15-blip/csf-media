@@ -1,0 +1,343 @@
+{
+ "slug": "curt-08",
+ "voice": "csf",
+ "music_seed": 731,
+ "portada": {
+  "kicker": "MISMO SUELDO",
+  "tema": "negro",
+  "titulo": "Parecer rico o tener dinero",
+  "cifra": "19.200 €",
+  "icono": "car",
+  "pose": "duda"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Dos personas con el mismo sueldo: una paga cuotas y la otra guarda esa misma cantidad.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "Cerca de un minuto: un problema y su arreglo por bloque, con barra de progreso."
+  }
+ },
+ "plan": {
+  "gancho": "Los dos ganan 2.000 euros. Uno parece rico y la otra tiene dinero.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "los problemas se anuncian al principio y se resuelven uno a uno"
+ },
+ "scenes": [
+  {
+   "voz": "Los dos ganan dos mil euros. Uno parece rico y la otra tiene dinero.",
+   "texto": "Los dos ganan 2.000 euros. Uno parece rico y la otra tiene dinero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "el mismo sueldo, dos finales",
+     "evento": "dinero.",
+     "datos": {
+      "titulo": "A LOS 5 AÑOS",
+      "a": [
+       "Él",
+       "0 €",
+       0
+      ],
+      "b": [
+       "Ella",
+       "19.200 €",
+       19200
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LOS DOS GANAN 2.000 €",
+    "a": [
+     "Uno",
+     "Parece rico"
+    ],
+    "b": [
+     "La otra",
+     "Tiene dinero"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Él estrena coche y móvil y paga trescientosveinte euros al mes en cuotas.",
+   "texto": "Él estrena coche y móvil y paga 320 euros al mes en cuotas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "lo que estrena él",
+     "evento": "móvil",
+     "datos": {
+      "titulo": "LO DE ÉL",
+      "lineas": [
+       "Coche nuevo",
+       "Móvil nuevo"
+      ],
+      "sello": "A PLAZOS"
+     }
+    },
+    {
+     "accion": "datafono",
+     "por": "la cuota de cada mes",
+     "evento": "320",
+     "en": "paga",
+     "datos": {
+      "cifra": "320 €",
+      "txt": "CUOTA"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ÉL · CADA MES",
+    "cifra": "320 €",
+    "sub": "en cuotas",
+    "en": "320",
+    "sub_en": "cuotas."
+   }
+  },
+  {
+   "voz": "Ella va con uno de segunda mano y ya está pagado. Guarda esos mismos trescientosveinte.",
+   "texto": "Ella va con uno de segunda mano y ya está pagado. Guarda esos mismos 320.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "el coche, pagado",
+     "evento": "pagado.",
+     "datos": {
+      "titulo": "COCHE DE ELLA",
+      "lineas": [
+       "Segunda mano",
+       "Sin cuotas"
+      ],
+      "sello": "PAGADO"
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "los mismos trescientos veinte",
+     "evento": "320.",
+     "en": "Guarda",
+     "datos": {
+      "n": 5,
+      "euros": "320 €",
+      "txt": "320"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ELLA · CADA MES",
+    "cifra": "320 €",
+    "sub": "al bote",
+    "en": "320.",
+    "sub_en": "320."
+   }
+  },
+  {
+   "voz": "El primer año nadie nota nada. De hecho él sale mejor en las fotos.",
+   "texto": "El primer año nadie nota nada. De hecho él sale mejor en las fotos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "no se nota nada",
+     "evento": "nada.",
+     "entorno": "cafeteria"
+    },
+    {
+     "accion": "susurrar",
+     "por": "él sale mejor",
+     "evento": "fotos.",
+     "en": "De",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL PRIMER AÑO",
+    "a": [
+     "Él",
+     "Mejor foto"
+    ],
+    "b": [
+     "Ella",
+     "3.840 €"
+    ],
+    "en": "mejor",
+    "b_en": "fotos."
+   }
+  },
+  {
+   "voz": "A los cinco años él ha pagado diecinueve mil doscientos euros. Y su coche ya vale mucho menos.",
+   "texto": "A los 5 años él ha pagado 19.200 euros. Y su coche ya vale mucho menos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "lo que vale su coche, bajando",
+     "evento": "menos.",
+     "datos": {
+      "de": 19200,
+      "a": 8000,
+      "txt": "vale menos",
+      "base": 19200,
+      "lento": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "5 AÑOS DE CUOTAS",
+    "cifra": "19.200 €",
+    "sub": "ya no están",
+    "en": "19.200",
+    "sub_en": "menos."
+   }
+  },
+  {
+   "voz": "Ella tiene esos diecinueve mil doscientos euros en su cuenta y sin invertir nada.",
+   "texto": "Ella tiene esos 19.200 euros en su cuenta y sin invertir nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "los dos, cinco años después",
+     "evento": "19.200",
+     "datos": {
+      "titulo": "EN LA CUENTA",
+      "a": [
+       "Él",
+       "0 €",
+       0
+      ],
+      "b": [
+       "Ella",
+       "19.200 €",
+       19200
+      ],
+      "dif": "+19.200 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA CUENTA DE ELLA",
+    "cifra": "19.200 €",
+    "sub": "320 € × 60 meses",
+    "en": "19.200",
+    "sub_en": "cuenta"
+   }
+  },
+  {
+   "voz": "Y si a los dos se les rompe la lavadora ella la paga y él pide otro préstamo.",
+   "texto": "Y si a los dos se les rompe la lavadora ella la paga y él pide otro préstamo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "lavadora",
+     "por": "se rompe algo en casa",
+     "evento": "ella",
+     "datos": {
+      "sello": "ELLA PAGA"
+     }
+    },
+    {
+     "accion": "balanza",
+     "por": "uno paga y el otro pide",
+     "evento": "préstamo.",
+     "en": "paga",
+     "entorno": "cocina",
+     "a": [
+      "Ella",
+      "paga"
+     ],
+     "b": [
+      "Él",
+      "pide"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SE ROMPE LA LAVADORA",
+    "a": [
+     "Ella",
+     "La paga"
+    ],
+    "b": [
+     "Él",
+     "Otro préstamo"
+    ],
+    "en": "paga",
+    "b_en": "préstamo."
+   }
+  },
+  {
+   "voz": "No va de no comprarse nada. Va de que la cuota no llegue antes que el ahorro.",
+   "texto": "No va de no comprarse nada. Va de que la cuota no llegue antes que el ahorro.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "no va de eso",
+     "evento": "nada.",
+     "entorno": "salon"
+    },
+    {
+     "accion": "dedo_arriba",
+     "por": "la idea del vídeo",
+     "evento": "ahorro.",
+     "en": "Va",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA IDEA",
+    "cifra": "Primero",
+    "sub": "el ahorro, luego la cuota",
+    "en": "cuota",
+    "sub_en": "ahorro."
+   }
+  },
+  {
+   "voz": "¿Tú qué cuota te quitarías mañana mismo?",
+   "texto": "¿Tú qué cuota te quitarías mañana mismo?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "¿cuál es la tuya?",
+     "evento": "mañana",
+     "datos": {
+      "gran": 1,
+      "precio": "¿? €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿Y TÚ?",
+    "cifra": "¿Qué cuota?",
+    "sub": "te quitarías mañana",
+    "en": "cuota",
+    "sub_en": "mañana"
+   }
+  }
+ ]
+}

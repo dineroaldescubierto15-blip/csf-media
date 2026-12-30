@@ -1,0 +1,445 @@
+{
+ "slug": "csf-209_reel-reto-por-niveles-916",
+ "voice": "csf",
+ "music_seed": 739,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 65",
+  "tema": "oro",
+  "titulo": "Por niveles",
+  "cifra": "916 €",
+  "icono": "gamepad-2",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Un reto por niveles, como un videojuego: cada trimestre sube un euro al día.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "Cerca de un minuto: un problema y su arreglo por bloque, con barra de progreso."
+  }
+ },
+ "plan": {
+  "gancho": "Son 916 euros con un reto por niveles como un videojuego.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "los problemas se anuncian al principio y se resuelven uno a uno",
+  "experimentos": [
+   "E17",
+   "E22"
+  ],
+  "palabra_reto": "FECHA",
+  "marc": "ganancia"
+ },
+ "scenes": [
+  {
+   "voz": "Son novecientosdieciséis euros con un reto por niveles como un videojuego.",
+   "texto": "Son 916 euros con un reto por niveles como un videojuego.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "cuatro niveles y el último tapado",
+     "evento": 1.8,
+     "datos": {
+      "f": [
+       [
+        "Ene-mar · 1 € al día",
+        "90 €"
+       ],
+       [
+        "Abr-jun · 2 € al día",
+        "182 €"
+       ],
+       [
+        "Jul-sep · 3 € al día",
+        "276 €"
+       ],
+       [
+        "Oct-dic · 4 € al día",
+        "368 €"
+       ]
+      ],
+      "vistos": 1,
+      "foco": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETO POR NIVELES",
+    "cifra": "916 €",
+    "sub": "4 niveles en 2027",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Hay cuatro y empiezas por el más fácil. Al final tienes el tablero gratis.",
+   "texto": "Hay 4 y empiezas por el más fácil. Al final tienes el tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "uno, dos, tres…",
+     "evento": "4",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Nivel uno. De enero a marzo guardas un euro al día. Son noventa euros y sirve para coger la costumbre.",
+   "texto": "Nivel uno. De enero a marzo guardas 1 euro al día. Son 90 euros y sirve para coger la costumbre.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "nivel uno",
+     "evento": "1",
+     "datos": {
+      "f": [
+       [
+        "Ene-mar · 1 € al día",
+        "90 €"
+       ],
+       [
+        "Abr-jun · 2 € al día",
+        "182 €"
+       ],
+       [
+        "Jul-sep · 3 € al día",
+        "276 €"
+       ],
+       [
+        "Oct-dic · 4 € al día",
+        "368 €"
+       ]
+      ],
+      "vistos": 0,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "un euro al día",
+     "evento": "90",
+     "en": "Son",
+     "datos": {
+      "n": 3,
+      "euros": "90 €",
+      "txt": "1"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NIVEL 1 · 1 € AL DÍA",
+    "cifra": "90 €",
+    "sub": "de enero a marzo",
+    "en": "90",
+    "sub_en": "costumbre."
+   }
+  },
+  {
+   "voz": "Nivel dos. De abril a junio son dos euros al día y ya llevas doscientossetentaidós.",
+   "texto": "Nivel dos. De abril a junio son 2 euros al día y ya llevas 272.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "nivel dos",
+     "evento": "2",
+     "datos": {
+      "f": [
+       [
+        "Ene-mar · 1 € al día",
+        "90 €"
+       ],
+       [
+        "Abr-jun · 2 € al día",
+        "182 €"
+       ],
+       [
+        "Jul-sep · 3 € al día",
+        "276 €"
+       ],
+       [
+        "Oct-dic · 4 € al día",
+        "368 €"
+       ]
+      ],
+      "vistos": 1,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "aplaudir",
+     "por": "vas bien",
+     "en": "llevas",
+     "entorno": "piso_vacio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NIVEL 2 · 2 € AL DÍA",
+    "cifra": "272 €",
+    "sub": "llevas ya",
+    "en": "272.",
+    "sub_en": "272."
+   }
+  },
+  {
+   "voz": "Nivel tres. De julio a septiembre son tres euros. Aquí se complica por las vacaciones.",
+   "texto": "Nivel tres. De julio a septiembre son 3 euros. Aquí se complica por las vacaciones.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "nivel tres",
+     "evento": "3",
+     "datos": {
+      "f": [
+       [
+        "Ene-mar · 1 € al día",
+        "90 €"
+       ],
+       [
+        "Abr-jun · 2 € al día",
+        "182 €"
+       ],
+       [
+        "Jul-sep · 3 € al día",
+        "276 €"
+       ],
+       [
+        "Oct-dic · 4 € al día",
+        "368 €"
+       ]
+      ],
+      "vistos": 2,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "bote_playa",
+     "por": "el verano, la trampa",
+     "evento": "vacaciones.",
+     "en": "Aquí",
+     "datos": {
+      "cartel": "¿Y hoy?",
+      "bote": "NIVEL 3"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NIVEL 3 · 3 € AL DÍA",
+    "cifra": "276 €",
+    "sub": "de julio a septiembre",
+    "en": "3",
+    "sub_en": "complica"
+   }
+  },
+  {
+   "voz": "Por eso tienes tres comodines. Son tres días que puedes saltarte y recuperar en septiembre.",
+   "texto": "Por eso tienes 3 comodines. Son 3 días que puedes saltarte y recuperar en septiembre.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "tres comodines",
+     "evento": "3",
+     "datos": {
+      "f": [
+       [
+        "Comodín",
+        "1 día"
+       ],
+       [
+        "Comodín",
+        "1 día"
+       ],
+       [
+        "Comodín",
+        "1 día"
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "COMODINES",
+    "cifra": "3 días",
+    "sub": "te los saltas y los recuperas",
+    "en": "3",
+    "sub_en": "recuperar"
+   }
+  },
+  {
+   "voz": "Si pasas el tres ya tienes quinientoscuarentaiocho euros.",
+   "texto": "Si pasas el 3 ya tienes 548 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "tres niveles superados",
+     "evento": "548",
+     "datos": {
+      "titulo": "LO QUE LLEVAS",
+      "a": [
+       "Nivel 2",
+       "272 €",
+       272
+      ],
+      "b": [
+       "Nivel 3",
+       "548 €",
+       548
+      ],
+      "dif": "+276 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TRES NIVELES",
+    "cifra": "548 €",
+    "sub": "a finales de septiembre",
+    "en": "548",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Y el cuatro es el jefe final. De octubre a diciembre son cuatro euros al día con la Navidad en medio.",
+   "texto": "Y el 4 es el jefe final. De octubre a diciembre son 4 euros al día con la Navidad en medio.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "el jefe final",
+     "evento": "final.",
+     "datos": {
+      "f": [
+       [
+        "Ene-mar · 1 € al día",
+        "90 €"
+       ],
+       [
+        "Abr-jun · 2 € al día",
+        "182 €"
+       ],
+       [
+        "Jul-sep · 3 € al día",
+        "276 €"
+       ],
+       [
+        "Oct-dic · 4 € al día",
+        "368 €"
+       ]
+      ],
+      "vistos": 3,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "arbol",
+     "por": "con la Navidad en medio",
+     "evento": "Navidad",
+     "en": "De",
+     "datos": {
+      "cartel": "4 € al día"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NIVEL 4 · 4 € AL DÍA",
+    "cifra": "368 €",
+    "sub": "con la Navidad en medio",
+    "en": "4#2",
+    "sub_en": "Navidad"
+   }
+  },
+  {
+   "voz": "Si lo superas son novecientosdieciséis euros. Y si te quedas en el tres también has ganado.",
+   "texto": "Si lo superas son 916 euros. Y si te quedas en el 3 también has ganado.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "partida completa",
+     "evento": "916",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿HASTA DÓNDE LLEGAS?",
+    "a": [
+     "Nivel 3",
+     "548 €"
+    ],
+    "b": [
+     "Nivel 4",
+     "916 €"
+    ],
+    "en": "superas",
+    "b_en": "916"
+   }
+  },
+  {
+   "voz": "Comenta fecha y te llega gratis. ¿Hasta qué nivel llegarías tú?",
+   "texto": "Comenta «FECHA» y te llega gratis. ¿Hasta qué nivel llegarías tú?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "los cuatro niveles",
+     "evento": "nivel",
+     "datos": {
+      "f": [
+       [
+        "Ene-mar · 1 € al día",
+        "90 €"
+       ],
+       [
+        "Abr-jun · 2 € al día",
+        "182 €"
+       ],
+       [
+        "Jul-sep · 3 € al día",
+        "276 €"
+       ],
+       [
+        "Oct-dic · 4 € al día",
+        "368 €"
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

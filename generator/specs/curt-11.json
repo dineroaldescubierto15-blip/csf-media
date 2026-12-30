@@ -1,0 +1,534 @@
+{
+ "slug": "curt-11",
+ "voice": "csf",
+ "music_seed": 734,
+ "portada": {
+  "kicker": "TU SUELDO",
+  "tema": "oro",
+  "titulo": "En 8 sobres",
+  "cifra": "1.500 €",
+  "icono": "wallet",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Un sueldo repartido en ocho sobres y qué hacer cuando uno se queda corto.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "Cerca de un minuto: un problema y su arreglo por bloque, con barra de progreso."
+  }
+ },
+ "plan": {
+  "gancho": "Mete tu sueldo en 8 sobres y sabrás por qué nunca te llega.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "los problemas se anuncian al principio y se resuelven uno a uno"
+ },
+ "scenes": [
+  {
+   "voz": "Mete tu sueldo en ocho sobres y sabrás por qué nunca te llega.",
+   "texto": "Mete tu sueldo en 8 sobres y sabrás por qué nunca te llega.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres8",
+     "por": "ocho sobres por llenar",
+     "evento": "llega.",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 0,
+      "hasta": 8,
+      "buit": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TU SUELDO EN 8 SOBRES",
+    "cifra": "1.500 €",
+    "sub": "¿por qué no te llega?",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Vamos con mil quinientos euros. Para el piso cuatrocientoscincuenta. Para comer doscientoscincuenta.",
+   "texto": "Vamos con 1.500 euros. Para el piso 450. Para comer 250.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres8",
+     "por": "piso y comida",
+     "evento": "250.",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 0,
+      "hasta": 2
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO QUE NO SE MUEVE",
+    "a": [
+     "Piso",
+     "450 €"
+    ],
+    "b": [
+     "Comida",
+     "250 €"
+    ],
+    "en": "450.",
+    "b_en": "250."
+   }
+  },
+  {
+   "voz": "Cien para luz y móvil y otros cien para moverte. Doscientos para ropa y salud y cientocincuenta para salir.",
+   "texto": "100 para luz y móvil y otros 100 para moverte. 200 para ropa y salud y 150 para salir.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres8",
+     "por": "luz, móvil y transporte",
+     "evento": "moverte.",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 2,
+      "hasta": 4
+     }
+    },
+    {
+     "accion": "sobres8",
+     "por": "salir, ropa y salud",
+     "evento": "salir.",
+     "en": "200",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 4,
+      "hasta": 6
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TU DÍA A DÍA",
+    "a": [
+     "Recibos y moverte",
+     "200 €"
+    ],
+    "b": [
+     "Ropa, salud y salir",
+     "350 €"
+    ],
+    "en": "100#2",
+    "b_en": "150"
+   }
+  },
+  {
+   "voz": "Y faltan los dos que se olvidan. Cientocincuenta de ahorro y cien para los sustos.",
+   "texto": "Y faltan los 2 que se olvidan. 150 de ahorro y 100 para los sustos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "faltan dos",
+     "evento": "olvidan.",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "sobres8",
+     "por": "ahorro y sustos",
+     "evento": "sustos.",
+     "en": "150",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 6,
+      "hasta": 8,
+      "foco": [
+       7,
+       8
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LOS QUE SE OLVIDAN",
+    "a": [
+     "Ahorro",
+     "150 €"
+    ],
+    "b": [
+     "Sustos",
+     "100 €"
+    ],
+    "en": "150",
+    "b_en": "100"
+   }
+  },
+  {
+   "voz": "El de los sustos protege al de ahorro. Si se rompe la lavadora no tocas nada más.",
+   "texto": "El de los sustos protege al de ahorro. Si se rompe la lavadora no tocas nada más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "lavadora",
+     "por": "la avería, pagada",
+     "evento": "más.",
+     "datos": {
+      "sello": "PAGADA"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL SOBRE 8",
+    "cifra": "Protege",
+    "sub": "a todos los demás",
+    "en": "protege",
+    "sub_en": "lavadora"
+   }
+  },
+  {
+   "voz": "¿Te has pasado en uno? Coges de otro pero nunca de esos dos.",
+   "texto": "¿Te has pasado en uno? Coges de otro pero nunca de esos 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "me he pasado",
+     "entorno": "tienda_ropa"
+    },
+    {
+     "accion": "sobres8",
+     "por": "estos dos, ni tocarlos",
+     "evento": "nunca",
+     "en": "Coges",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 8,
+      "foco": [
+       7,
+       8
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SI TE PASAS EN UNO",
+    "a": [
+     "Coge de",
+     "Salir o ropa"
+    ],
+    "b": [
+     "Nunca de",
+     "Ahorro"
+    ],
+    "en": "Coges",
+    "b_en": "nunca"
+   }
+  },
+  {
+   "voz": "En un año son mil ochocientos euros guardados. Y mil doscientos más si no ha habido sustos.",
+   "texto": "En un año son 1.800 euros guardados. Y 1.200 más si no ha habido sustos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "ahorro y sustos",
+     "evento": "1.200",
+     "datos": {
+      "titulo": "EN UN AÑO",
+      "a": [
+       "Ahorro",
+       "1.800 €",
+       1800
+      ],
+      "b": [
+       "Sustos",
+       "1.200 €",
+       1200
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN UN AÑO",
+    "a": [
+     "Ahorro",
+     "1.800 €"
+    ],
+    "b": [
+     "Sustos",
+     "1.200 €"
+    ],
+    "en": "1.800",
+    "b_en": "1.200"
+   }
+  },
+  {
+   "voz": "¿Cuál es el sobre que siempre se te queda corto?",
+   "texto": "¿Cuál es el sobre que siempre se te queda corto?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres8",
+     "por": "¿cuál es el tuyo?",
+     "evento": "corto?",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 8
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿Y EL TUYO?",
+    "cifra": "¿Cuál?",
+    "sub": "se queda siempre corto",
+    "en": "Cuál",
+    "sub_en": "corto?"
+   }
+  }
+ ]
+}

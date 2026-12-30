@@ -1,0 +1,294 @@
+{
+ "slug": "curt-13",
+ "voice": "csf",
+ "music_seed": 736,
+ "portada": {
+  "kicker": "PRECIO REAL",
+  "tema": "negro",
+  "titulo": "En horas de trabajo",
+  "cifra": "13 horas",
+  "icono": "clock",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "El precio de las cosas en horas de trabajo: una cuenta que cambia cómo se mira una etiqueta.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "Cerca de un minuto: un problema y su arreglo por bloque, con barra de progreso."
+  }
+ },
+ "plan": {
+  "gancho": "Estas zapatillas no cuestan 120 euros. Cuestan 13 horas de tu vida.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "los problemas se anuncian al principio y se resuelven uno a uno"
+ },
+ "scenes": [
+  {
+   "voz": "Estas zapatillas no cuestan cientoveinte euros. Cuestan trece horas de tu vida.",
+   "texto": "Estas zapatillas no cuestan 120 euros. Cuestan 13 horas de tu vida.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "la etiqueta se gira",
+     "evento": "13",
+     "datos": {
+      "gran": 1,
+      "precio": "120 €",
+      "real": "13 h"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ESTAS ZAPATILLAS",
+    "a": [
+     "En euros",
+     "120 €"
+    ],
+    "b": [
+     "En horas",
+     "13 h"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "La cuenta es fácil. Divide lo que cobras limpio entre las horas que trabajas al mes.",
+   "texto": "La cuenta es fácil. Divide lo que cobras limpio entre las horas que trabajas al mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "la división",
+     "evento": "Divide",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA CUENTA",
+    "cifra": "€ ÷ horas",
+    "sub": "lo que cobras al mes",
+    "en": "Divide",
+    "sub_en": "horas"
+   }
+  },
+  {
+   "voz": "Con mil quinientos euros y cientosesenta horas sale a unos nueve euros la hora.",
+   "texto": "Con 1.500 euros y 160 horas sale a unos 9 euros la hora.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "sueldo y horas",
+     "evento": "9",
+     "datos": {
+      "a": [
+       "Al mes",
+       "1.500 €"
+      ],
+      "b": [
+       "Cada hora",
+       "9,38 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "UN EJEMPLO",
+    "a": [
+     "1.500 € ÷ 160 h",
+     "9,38 €"
+    ],
+    "b": [
+     "Cada hora",
+     "± 9 €"
+    ],
+    "en": "160",
+    "b_en": "9"
+   }
+  },
+  {
+   "voz": "Ahora mira las cosas otra vez. Una cena de veintiocho son tres horas.",
+   "texto": "Ahora mira las cosas otra vez. Una cena de 28 son 3 horas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pagar",
+     "por": "la cena, en horas",
+     "evento": "28",
+     "entorno": "cafeteria",
+     "cifra": "28 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "UNA CENA",
+    "a": [
+     "En euros",
+     "28 €"
+    ],
+    "b": [
+     "En horas",
+     "3 h"
+    ],
+    "en": "28",
+    "b_en": "3"
+   }
+  },
+  {
+   "voz": "Un móvil de novecientos son noventaiséis horas. Más de dos semanas enteras de trabajo.",
+   "texto": "Un móvil de 900 son 96 horas. Más de 2 semanas enteras de trabajo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "el móvil",
+     "evento": "96",
+     "datos": {
+      "gran": 1,
+      "precio": "900 €",
+      "real": "96 h"
+     }
+    },
+    {
+     "accion": "calendario_pared",
+     "por": "dos semanas y pico",
+     "evento": "semanas",
+     "en": "Más",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       11,
+       12,
+       13,
+       14,
+       15,
+       18,
+       19
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "UN MÓVIL",
+    "a": [
+     "En euros",
+     "900 €"
+    ],
+    "b": [
+     "En horas",
+     "96 h"
+    ],
+    "en": "900",
+    "b_en": "96"
+   }
+  },
+  {
+   "voz": "Y al revés también funciona. Quitar una suscripción de quince euros te devuelve diecinueve horas al año.",
+   "texto": "Y al revés también funciona. Quitar una suscripción de 15 euros te devuelve 19 horas al año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "una suscripción menos",
+     "evento": "suscripción",
+     "entorno": "salon"
+    },
+    {
+     "accion": "aplaudir",
+     "por": "diecinueve horas",
+     "en": "19",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UNA SUSCRIPCIÓN MENOS",
+    "cifra": "+19 h",
+    "sub": "al año, de 15 € al mes",
+    "en": "19",
+    "sub_en": "año."
+   }
+  },
+  {
+   "voz": "No es para no comprar nada. Hay cosas que valen trece horas y cosas que no.",
+   "texto": "No es para no comprar nada. Hay cosas que valen 13 horas y cosas que no.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "no es eso",
+     "evento": "nada.",
+     "entorno": "tienda_ropa"
+    },
+    {
+     "accion": "balanza",
+     "por": "tú decides",
+     "evento": "no.",
+     "en": "Hay",
+     "entorno": "tienda_ropa",
+     "a": [
+      "Sí",
+      "13 h"
+     ],
+     "b": [
+      "No",
+      "13 h"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TÚ DECIDES",
+    "cifra": "¿Vale 13 h?",
+    "sub": "a veces sí",
+    "en": "13",
+    "sub_en": "no."
+   }
+  },
+  {
+   "voz": "Haz la cuenta con lo último que has comprado. ¿Cuántas horas han sido?",
+   "texto": "Haz la cuenta con lo último que has comprado. ¿Cuántas horas han sido?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "¿y lo tuyo?",
+     "evento": "horas",
+     "datos": {
+      "gran": 1,
+      "precio": "¿? €",
+      "real": "¿? h"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LO ÚLTIMO QUE COMPRASTE",
+    "cifra": "¿Cuántas?",
+    "sub": "horas de trabajo",
+    "en": "Cuántas",
+    "sub_en": "horas"
+   }
+  }
+ ]
+}
