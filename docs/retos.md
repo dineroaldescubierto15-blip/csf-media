@@ -125,6 +125,9 @@ Antes de escribir un reto, las tres respuestas deben ser sí:
 2. **¿Guardar y hacerlo bien van en la misma dirección?** Si portarte bien te cuesta más (cargar el móvil, dormir más), el reto choca y se descarta.
 3. **¿El regalo sirve de verdad?** Un tablero que se llena, un juego o una calculadora con su caso; un contador suelto no basta.
 
+## Números usados en plantillas de Reels de prueba (30-12-2026)
+58 = 50 lunes en pareja (`casillas.html?v=lunes50`) · 59 = 60 días (`sesenta`) · 60 = cartón de 25 (`carton`) · 61 = 52 semanas sin orden (`semanas52`) · 62 = 2027 en pareja, 6.000 € (`tabla6000`) · 63 = botella (`contador.html?v=botella`). El siguiente libre es el 64.
+
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
 - **HECHO en csf-100 (15-12-2026). (Pedido por una seguidora, 14-12-2026: "¿alguna para guardar todos los meses 600 €?")**: reto de ahorro
   mensual a tu medida: "600 € al mes son 7.200 € en 2027" (a la mitad, 300 € → 3.600 €). Plantilla ya hecha:

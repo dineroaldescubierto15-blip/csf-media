@@ -54,6 +54,27 @@ Comparar por `reels_skip_rate`, retención a 3 s y comentarios. El gancho que ga
 - **lista** (`trial-lista-*`): 4 retos para elegir, de 1.661 € a 8.120 €. Dos vídeos iguales de una cuenta pequeña llegaron a unas 250.000 visualizaciones (67 y 66 veces su mediana). Cada nombre envía su plantilla (`"opciones"` en `claves.json`). Plano nuevo `cuatro_retos`.
 Con los datos de 24-72 h, versiones de los que funcionen (≥ 5.000 reproducciones o ≥ 3 veces la mediana).
 
+## 7. Quince temas distintos (30-12-2026, petición de Pol)
+Pol: «tants dies seguits fent els mateixos potser no anirà tan bé, esperem uns dies a repetir». **Un tema no se repite hasta pasados 4 días** (`SEP` en `plan_trials.py`) y los lotes nuevos son de temas nuevos, no versiones. Generador: `generator/trials_nous.py`; planos nuevos `botella`, `sobres8`, `taula12`, `fichas` y `papelitos`; fondos vivos (`look.viu`). Regalos: `util.html?v=…`, `casillas.html`, `contador.html?v=botella` y `entrada.html?p=200000`.
+De dónde sale cada tema (vistos el 28 y 29-12; se copia la mecánica, no el guion):
+| Vídeo | Tema | Referencia |
+|---|---|---|
+| semanas | 52 semanas sin orden | 27.000 seguidores → 1,46 M |
+| sobres | Sueldo en 8 sobres | 40.000 → 1,97 M |
+| sesenta | 60 días, 1.830 € | Instagram, 849.000 |
+| medias | A medias con sueldos distintos | 1,8 M |
+| nivel | 1, 3, 5 o 10 € al día | 40.000 → 563.000 |
+| tabla | 6.000 € en pareja, 12 meses | 41.000 → 1,45 M y 980.000 |
+| botella | Botella de monedas de 2 € | Shorts de botellas con monedas, 186.000-414.000 |
+| carton | 25 casillas con premio por línea | tableros de una cuenta de 7.700 → 499.000 |
+| cuentas | 3 cuentas en pareja | 362.000 |
+| diezmil | 10.000 € en un año, al día | Short, 1,4 M |
+| porciento | 1 % más cada mes | 63.000 → 235.000 |
+| papelitos | ¿Cuánto me toca gastar hoy? | 365 seguidores → 310.000 |
+| reglas | 5 reglas con cifras | 6.400 → 745.000 |
+| siete | Esperar 7 días | 1,2 M (vídeo largo) |
+| piso | Cuánto hace falta para un piso | 1.082 → 909.000 |
+
 ## Por comprobar en la primera
 - Si la respuesta automática con la plantilla llega en un Reel de prueba (Pol comenta la palabra desde otra cuenta).
 - Si dos versiones casi iguales se frenan entre ellas: por eso se empieza con una sola pareja.
