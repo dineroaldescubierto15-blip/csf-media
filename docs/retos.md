@@ -126,7 +126,7 @@ Antes de escribir un reto, las tres respuestas deben ser sí:
 3. **¿El regalo sirve de verdad?** Un tablero que se llena, un juego o una calculadora con su caso; un contador suelto no basta.
 
 ## Números usados en plantillas de Reels de prueba (30-12-2026)
-58 = 50 lunes en pareja (`casillas.html?v=lunes50`) · 59 = 60 días (`sesenta`) · 60 = cartón de 25 (`carton`) · 61 = 52 semanas sin orden (`semanas52`) · 62 = 2027 en pareja, 6.000 € (`tabla6000`) · 63 = botella (`contador.html?v=botella`). El siguiente libre es el 64. · 64 = 12 retos en un año (csf-208, `casillas.html?v=doce`) · 65 = reto por niveles (csf-209, `casillas.html?v=niveles`). **Siguiente número libre: 66.**
+58 = 50 lunes en pareja (`casillas.html?v=lunes50`) · 59 = 60 días (`sesenta`) · 60 = cartón de 25 (`carton`) · 61 = 52 semanas sin orden (`semanas52`) · 62 = 2027 en pareja, 6.000 € (`tabla6000`) · 63 = botella (`contador.html?v=botella`). · 64 = 12 retos en un año (csf-208, `casillas.html?v=doce`) · 65 = reto por niveles (csf-209, `casillas.html?v=niveles`). **Siguiente número libre: 66.**
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
 - **HECHO en csf-100 (15-12-2026). (Pedido por una seguidora, 14-12-2026: "¿alguna para guardar todos los meses 600 €?")**: reto de ahorro
