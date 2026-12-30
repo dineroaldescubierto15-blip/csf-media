@@ -100,3 +100,6 @@ Nunca dos robots contestando el mismo Reel.
 
 **Patrón confirmado en csf-175 (28-12-2026)**: Instagram contaba 27 y entregaba 3: «Sobres... Gracias», «Sobres !!!» y «Sobres, gracias 😊». «Sobres» a secas, ninguno (unos 21). Igual que «Cinco», «Meses» y «Boton»; «Calendario», «Lunes», «Fecha» y «5» a secas sí llegan.
 Salida: un comentario nuestro que pida «Sobres, gracias» (`avisar-comentarios.yml`, con el visto bueno de Pol) y, con los nombres que Pol vea en la app, una respuesta que los mencione.
+
+## Freno cuando Instagram limita los envíos (31-12-2026)
+El 30-12, con csf-167 disparado, Instagram empezó a rechazar los envíos con «(#4) Application request limit reached» (las lecturas seguían bien) y el contestador reintentaba cientos de comentarios por pasada. Ahora, al primer rechazo por límite se para y prueba con **un** comentario al cabo de 10, 20, 40 y 60 min. Al recuperarse envía como mucho 15 por pasada, con 4 s entre envíos, y nadie se pierde mientras el comentario tenga menos de 7 días. El registro dice `FRENO`, `pendientes de enviar` y qué envío falla (`rechazado messages` = privado, `rechazado replies` = respuesta pública).

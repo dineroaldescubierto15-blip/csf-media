@@ -17,7 +17,7 @@ Para cada Reel de respuestas/claves.json (slug → palabra, reto y plantilla):
 Permisos del token (Instagram API con inicio de sesión de Instagram): instagram_business_basic,
 instagram_business_manage_comments e instagram_business_manage_messages. Ver docs/respuestas.md.
 """
-import base64, hashlib, hmac, json, os, re, sys, pathlib, unicodedata, datetime, urllib.request, urllib.parse, urllib.error
+import base64, hashlib, hmac, json, os, re, sys, pathlib, tempfile, time, unicodedata, datetime, urllib.request, urllib.parse, urllib.error
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VER = "v22.0"
@@ -66,6 +66,33 @@ def cierre(cfg):
     return "\n\n" + cfg["cierre"] + "\n🎁 Todas las plantillas gratis: " + HUB + "\nContenido informativo, no es asesoramiento financiero." if cfg.get("cierre") else \
         (CIERRE if cfg.get("reto") else CIERRE_GEN)
 
+# Freno (31-12-2026): el 30-12, con csf-167 disparado, Instagram empezó a rechazar los envíos con «(#4) Application request limit
+# reached» y cada pasada reintentaba cientos de comentarios, sin que saliera ninguno en horas. Ahora, al primer rechazo por límite
+# se paran los envíos y se vuelve a probar con UNO al cabo de 10, 20, 40 y 60 min; al recuperarse, como mucho TOPE por pasada y espaciados.
+FRENO = pathlib.Path(tempfile.gettempdir()) / "csf_freno.json"
+TOPE, PAUSA = 15, 4
+
+def es_limite(e):
+    return bool(re.search(r"code (4|17|32|613|80002|80006)[,)]", str(e)))
+
+def freno():
+    try: return json.loads(FRENO.read_text())
+    except Exception: return {"hasta": 0, "espera": 0}
+
+def frena():
+    esp = min(60, max(10, 2 * freno()["espera"]))
+    FRENO.write_text(json.dumps({"hasta": time.time() + esp * 60, "espera": esp}))
+    return esp
+
+def uso_api(h):
+    """Porcentajes de uso que manda Meta en las cabeceras, sin identificadores (el registro es público)."""
+    out = {}
+    for k in ("x-app-usage", "x-business-use-case-usage"):
+        try: v = json.loads(h.get(k) or "null")
+        except ValueError: continue
+        if v: out[k] = [x for l in v.values() for x in l] if k.startswith("x-b") else v
+    return out
+
 def call(method, path, params, tok):
     params = dict(params, access_token=tok)
     data = None
@@ -83,6 +110,8 @@ def call(method, path, params, tok):
             err = json.loads(e.read().decode("utf-8", "replace")).get("error", {})
         except Exception:
             err = {}
+        if method == "POST":  # qué envío falla: el privado (messages) o la respuesta pública (replies)
+            print(f"rechazado {path.split('/')[-1]}: code {err.get('code')}, subcode {err.get('error_subcode')}, uso {uso_api(e.headers)}")
         raise RuntimeError(f"HTTP {e.code}: {err.get('message', '')[:160]} (code {err.get('code')}, subcode {err.get('error_subcode')})")
 
 def norm(s):
@@ -275,6 +304,8 @@ def main():
             except RuntimeError as e: print(f"{slug}: no se puede leer: {e}"); continue
             media.append((slug, x["media_id"]))
     faltan = {}
+    fr = freno(); frenado = time.time() < fr["hasta"]; tope = 1 if fr["espera"] else TOPE; pend = 0
+    if frenado: print(f"FRENO: límite de Instagram, no se envía nada durante {round((fr['hasta'] - time.time()) / 60)} min más")
     total = {"vistos": 0, "con_palabra": 0, "ya_respondidos": 0, "enviados": 0, "errores": 0}
     errores = []
     for slug, mid in media:
@@ -315,6 +346,10 @@ def main():
                     continue
                 if probar:
                     continue
+                if frenado or total["enviados"] >= tope:
+                    pend += 1
+                    continue
+                if total["enviados"]: time.sleep(PAUSA)
                 cfg_c = con_edad(dict(cfg_c, _slug=claves["pruebas"][prueba] if prueba else slug), c.get("text"))
                 user = c.get("username") or (c.get("from") or {}).get("username") or ""
                 cfg_c = con_tablero(cfg_c, (c.get("from") or {}).get("id") or user, tok)
@@ -323,7 +358,7 @@ def main():
                         import dm_boton
                         try: call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": dm_boton.primero(cfg_c, user)}, tok)
                         except RuntimeError as e:  # si Instagram rechaza los botones, el mensaje de siempre
-                            if "2534025" in str(e): raise
+                            if "2534025" in str(e) or es_limite(e): raise
                             print(f"{slug}: botones rechazados, va el texto: {e}")
                             call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": (mensaje_web if cfg_c.get("web") else mensaje)(cfg_c, user)}}, tok)
                         call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
@@ -340,6 +375,9 @@ def main():
                     call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
                     total["enviados"] += 1; n["enviados"] += 1
                 except RuntimeError as e:
+                    if es_limite(e):
+                        frenado = True; pend += 1; total["errores"] += 1
+                        errores.append(f"{slug}: límite de Instagram, se para {frena()} min: {e}"); continue
                     if "2534025" in str(e):   # ya no admite privado: se contesta en público para no reintentarlo cada pasada
                         try:
                             call("POST", f"{c['id']}/replies", {"message": "📩 Te la enviamos por privado: mira en «Solicitudes» de mensajes. Si no te ha llegado, escríbenos por privado y te la pasamos."}, tok)
@@ -355,6 +393,8 @@ def main():
         print(f"{slug}: palabra {cfg['palabra']}: {n['con_palabra']} comentarios con palabra, {n['enviados']} plantillas enviadas"
               f" (Instagram cuenta {ncom.get(mid)}; la API devuelve {n['api']} de primer nivel: {n['propios']} propios, {n['antiguos']} antiguos)")
     print(("PRUEBA (no se envía nada): " if probar else "") + ", ".join(f"{k} {v}" for k, v in total.items()))
+    if total["enviados"] and not frenado and FRENO.exists(): FRENO.unlink(); print("FRENO quitado: Instagram vuelve a aceptar envíos")
+    if pend: print(f"pendientes de enviar: {pend}")
     for e in errores[:10]:
         print("ERROR:", e)
     if not probar:

@@ -91,7 +91,7 @@ def toques(minutos, cada=3):
             url = f"{R.BASE}/{pag}/conversations?" + urllib.parse.urlencode({"platform": "instagram", "limit": 50 if not visto else 20, "fields": "id,updated_time", "access_token": tokc})
             with urllib.request.urlopen(url, timeout=30) as r:
                 d = json.load(r)
-                if time.time() > uso: print("uso de la API:", r.headers.get("x-app-usage"), flush=True); uso = time.time() + 600
+                if time.time() > uso: print("uso de la API:", R.uso_api(r.headers), flush=True); uso = time.time() + 600
             for conv in d.get("data", []):
                 if visto.get(conv["id"]) == conv["updated_time"]: continue
                 ms = R.call("GET", conv["id"], {"fields": "messages.limit(8){id,created_time,from,message}"}, tokc).get("messages", {}).get("data", [])
@@ -111,7 +111,8 @@ def toques(minutos, cada=3):
                 hecho.add(ms[i]["id"]); n["toques"] += 1; n["siguen" if sigue else "no_siguen" if sigue is False else "sin_dato"] += 1; seg.append(round(hace)); print("segundo mensaje enviado", round(hace), "s después del toque ·", n, flush=True)
         except (RuntimeError, OSError, ValueError, KeyError) as e:
             n["errores"] += 1; print("ERROR en los toques:", type(e).__name__, str(e)[:160] if isinstance(e, RuntimeError) else "", flush=True); time.sleep(min(60, 5 * n["errores"]))
-        time.sleep(max(.5, cada - (time.time() - t0)))
+        lento = 30 if R.freno()["espera"] else cada  # con el límite de Instagram alcanzado, menos lecturas (31-12-2026)
+        time.sleep(max(.5, lento - (time.time() - t0)))
     print("FIN toques", n, "segundos:", seg[-20:])
 
 def formas():
