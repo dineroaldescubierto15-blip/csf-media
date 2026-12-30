@@ -58,9 +58,9 @@ def slugs_by_caption():
     return m
 
 def duration(slug):
+    if not slug: return None   # 30-12-2026: un vídeo sin slug paraba toda la lectura
     f = ROOT / "posts" / slug / "reel.mp4"
-    if not slug or not f.exists():
-        return None
+    if not f.exists(): return None
     try:
         out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
                              capture_output=True, text=True, timeout=30).stdout.strip()
@@ -206,6 +206,8 @@ def main():
         "fields": "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count,thumbnail_url",
         "limit": 50, "access_token": tok}
     vistos, tf = set(), ROOT / "trials" / "publicados.json"  # Reels de prueba: puede que no salgan en la lista de la cuenta; se leen por su id
+    PT = json.loads(tf.read_text(encoding="utf-8"))["publicados"] if tf.exists() else {}; por_id = {x["media_id"]: s for s, x in PT.items()}
+    primera = {norm(json.loads(q.read_text(encoding="utf-8")).get("caption", "").split("\n")[0]): q.parent.name for q in ROOT.glob("posts/*/post.json")}   # si el texto se corrigió después de publicar, vale la primera línea
     trials = [x["media_id"] for x in (json.loads(tf.read_text(encoding="utf-8"))["publicados"] if tf.exists() else {}).values()]
     while url:
         if url == "trials":
@@ -225,7 +227,7 @@ def main():
                 stop = True; break
             if m.get("media_product_type") != "REELS" and m.get("media_type") != "VIDEO":
                 continue
-            slug = caps.get(norm(m.get("caption")))
+            slug = por_id.get(m["id"]) or caps.get(norm(m.get("caption"))) or primera.get(norm((m.get("caption") or "").split("\n")[0]) or "-")
             ins = insights(base, m["id"], tok)
             dur = duration(slug)
             avg = (ins.get("ig_reels_avg_watch_time") or 0) / 1000
