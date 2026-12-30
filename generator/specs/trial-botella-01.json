@@ -1,0 +1,225 @@
+{
+ "slug": "trial-botella-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 616,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027",
+  "tema": "oro",
+  "titulo": "En una botella",
+  "cifra": "+1.000 €",
+  "icono": "milk",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Una botella de agua como hucha: cuánto cabe de verdad con monedas de 2 € y cuánto tardas en llenarla.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: ampolla plena de monedes de 2 €",
+  "gancho": "En una botella de agua caben más de 1.000 euros solo con monedas de 2.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "botella"
+ },
+ "scenes": [
+  {
+   "voz": "En una botella de agua caben más de mil euros solo con monedas de dos.",
+   "texto": "En una botella de agua caben más de 1.000 euros solo con monedas de 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "botella",
+     "por": "la botella llenándose de monedas",
+     "evento": 2.4,
+     "datos": {
+      "de": 0.12,
+      "a": 0.95
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UNA BOTELLA DE AGUA",
+    "cifra": "+1.000 €",
+    "sub": "con monedas de 2 €",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Tiene que ser de litro y medio y al final tienes el contador gratis.",
+   "texto": "Tiene que ser de litro y medio y al final tienes el contador gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "el contador, en el móvil",
+     "entorno": "cocina",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "MI|BOTELLA",
+      "cifra": "1.460 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CONTADOR GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Haz una ranura arriba porque la moneda no entra por la boca.",
+   "texto": "Haz una ranura arriba porque la moneda no entra por la boca.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "botella",
+     "por": "la ranura, marcada",
+     "evento": "ranura",
+     "datos": {
+      "de": 0,
+      "a": 0,
+      "ranura": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "NO ENTRA POR LA BOCA",
+    "a": [
+     "Moneda de 2 €",
+     "25,75 mm"
+    ],
+    "b": [
+     "Boca",
+     "22 mm"
+    ],
+    "en": "ranura",
+    "b_en": "boca."
+   }
+  },
+  {
+   "voz": "Echa dos monedas cada día. En un año son mil cuatrocientossesenta euros.",
+   "texto": "Echa 2 monedas cada día. En un año son 1.460 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "moneda2",
+     "por": "dos monedas al día",
+     "evento": "monedas",
+     "datos": {
+      "n": 7,
+      "euros": "+4 €"
+     }
+    },
+    {
+     "accion": "botella",
+     "por": "un año después",
+     "evento": "1.460",
+     "en": "En",
+     "datos": {
+      "de": 0.3,
+      "a": 0.97,
+      "euros": "1.460 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "2 MONEDAS AL DÍA",
+    "cifra": "1.460 €",
+    "sub": "en un año",
+    "en": "1.460",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Y pesa unos seis kilos. Tampoco es fácil sacarla de casa para gastarla.",
+   "texto": "Y pesa unos 6 kilos. Tampoco es fácil sacarla de casa para gastarla.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "botella",
+     "por": "llena y pesada",
+     "evento": "6",
+     "datos": {
+      "de": 0.97,
+      "a": 0.97,
+      "pes": "6 kg"
+     }
+    },
+    {
+     "accion": "encogerse",
+     "por": "a ver quién la mueve",
+     "en": "tampoco",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "730 MONEDAS",
+    "cifra": "6 kg",
+    "sub": "8,5 g cada una",
+    "en": "6",
+    "sub_en": "casa"
+   }
+  },
+  {
+   "voz": "¿Pagas con el móvil? Cada noche pasas cuatro euros a una cuenta aparte.",
+   "texto": "¿Pagas con el móvil? Cada noche pasas 4 euros a una cuenta aparte.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "la botella digital",
+     "evento": "4",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SIN EFECTIVO",
+    "cifra": "4 €",
+    "sub": "cada noche, a otra cuenta",
+    "en": "4",
+    "sub_en": "cuenta"
+   }
+  },
+  {
+   "voz": "Comenta colchón y te llega gratis. ¿Qué harías el día que la abras?",
+   "texto": "Comenta «COLCHÓN» y te llega gratis. ¿Qué harías el día que la abras?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "botella",
+     "por": "la botella vacía: te toca",
+     "evento": "abras?",
+     "datos": {
+      "de": 0,
+      "a": 0.08
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CONTADOR GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

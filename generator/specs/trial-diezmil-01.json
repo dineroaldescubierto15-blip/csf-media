@@ -1,0 +1,306 @@
+{
+ "slug": "trial-diezmil-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 619,
+ "portada": {
+  "kicker": "TU META",
+  "tema": "oro",
+  "titulo": "10.000 € en un año",
+  "cifra": "27 € al día",
+  "icono": "target",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Una meta enorme dividida hasta que cabe en un día: 10.000 € son 27,40 € al día.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: 10.000 € dividits per dia",
+  "gancho": "10.000 euros en un año son 27 euros al día.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "diezmil"
+ },
+ "scenes": [
+  {
+   "voz": "Diez mil euros en un año son veintisiete euros al día.",
+   "texto": "10.000 euros en un año son 27 euros al día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "de diez mil a veintisiete",
+     "evento": "27",
+     "datos": {
+      "f": [
+       [
+        "En un año",
+        "10.000 €"
+       ],
+       [
+        "Al mes",
+        "833 €"
+       ],
+       [
+        "A la semana",
+        "192 €"
+       ],
+       [
+        "Al día",
+        "27,40 €"
+       ]
+      ],
+      "vistos": 1,
+      "foco": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "10.000 € EN UN AÑO",
+    "a": [
+     "La meta",
+     "10.000 €"
+    ],
+    "b": [
+     "Cada día",
+     "27 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Así ya se puede pensar y al final tienes la calculadora gratis con tu meta.",
+   "texto": "Así ya se puede pensar y al final tienes la calculadora gratis con tu meta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "así ya se puede pensar",
+     "evento": "pensar",
+     "entorno": "biblioteca"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "gratis",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Al mes son ochocientostreintaitrés euros y a la semana cientonoventaidós.",
+   "texto": "Al mes son 833 euros y a la semana 192.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "lo que toca al mes",
+     "evento": "833",
+     "datos": {
+      "f": [
+       [
+        "En un año",
+        "10.000 €"
+       ],
+       [
+        "Al mes",
+        "833 €"
+       ],
+       [
+        "A la semana",
+        "192 €"
+       ],
+       [
+        "Al día",
+        "27,40 €"
+       ]
+      ],
+      "vistos": 1,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "fichas",
+     "por": "la semana",
+     "evento": "192.",
+     "en": "semana",
+     "datos": {
+      "f": [
+       [
+        "En un año",
+        "10.000 €"
+       ],
+       [
+        "Al mes",
+        "833 €"
+       ],
+       [
+        "A la semana",
+        "192 €"
+       ],
+       [
+        "Al día",
+        "27,40 €"
+       ]
+      ],
+      "vistos": 2,
+      "abre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO MISMO, MÁS PEQUEÑO",
+    "a": [
+     "Al mes",
+     "833 €"
+    ],
+    "b": [
+     "A la semana",
+     "192 €"
+    ],
+    "en": "833",
+    "b_en": "192."
+   }
+  },
+  {
+   "voz": "Con un sueldo solo para mucha gente es imposible.",
+   "texto": "Con un sueldo solo para mucha gente es imposible.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "una sola persona no llega",
+     "evento": "imposible.",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CON UN SUELDO DE 1.500 €",
+    "cifra": "55 %",
+    "sub": "de lo que cobras",
+    "en": "sueldo",
+    "sub_en": "gente"
+   }
+  },
+  {
+   "voz": "Pero en pareja son menos de catorce euros al día cada uno.",
+   "texto": "Pero en pareja son menos de 14 euros al día cada uno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "lo mismo cada uno",
+     "evento": "14",
+     "datos": {
+      "titulo": "CADA DÍA",
+      "a": [
+       "Tú",
+       "13,70 €",
+       10
+      ],
+      "b": [
+       "Tu pareja",
+       "13,70 €",
+       10
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN PAREJA, AL DÍA",
+    "a": [
+     "Tú",
+     "13,70 €"
+    ],
+    "b": [
+     "Tu pareja",
+     "13,70 €"
+    ],
+    "en": "14",
+    "b_en": "cada"
+   }
+  },
+  {
+   "voz": "Y si vais a por cinco mil son menos de siete.",
+   "texto": "Y si vais a por 5.000 son menos de 7.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "la meta, a la mitad",
+     "evento": "7.",
+     "datos": {
+      "de": 10000,
+      "a": 5000,
+      "txt": "5.000 €",
+      "base": 10000
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "5.000 € ENTRE LOS DOS",
+    "cifra": "6,85 €",
+    "sub": "al día cada uno",
+    "en": "7.",
+    "sub_en": "7."
+   }
+  },
+  {
+   "voz": "Comenta fecha y te llega gratis. ¿Para qué es tu meta?",
+   "texto": "Comenta «FECHA» y te llega gratis. ¿Para qué es tu meta?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la escalera de la meta",
+     "evento": "meta?",
+     "datos": {
+      "f": [
+       [
+        "En un año",
+        "10.000 €"
+       ],
+       [
+        "Al mes",
+        "833 €"
+       ],
+       [
+        "A la semana",
+        "192 €"
+       ],
+       [
+        "Al día",
+        "27,40 €"
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

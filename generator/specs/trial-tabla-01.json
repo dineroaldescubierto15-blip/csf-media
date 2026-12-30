@@ -1,0 +1,342 @@
+{
+ "slug": "trial-tabla-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 615,
+ "portada": {
+  "kicker": "EN PAREJA 2027",
+  "tema": "claro",
+  "titulo": "Tabla en pareja",
+  "cifra": "6.000 €",
+  "icono": "table-2",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "JUNTOS",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Una tabla de 12 meses para dos: cada mes tiene su cifra según lo que cuesta ese mes.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: taula de 12 mesos en parella",
+  "gancho": "Son 6.000 euros en pareja con una tabla de 12 meses.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "tabla"
+ },
+ "scenes": [
+  {
+   "voz": "Son seis mil euros en pareja con una tabla de doce meses.",
+   "texto": "Son 6.000 euros en pareja con una tabla de 12 meses.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "la tabla llenándose mes a mes",
+     "evento": 2.2,
+     "datos": {
+      "titol": "2027 EN PAREJA",
+      "v": [
+       "300 €",
+       "400 €",
+       "400 €",
+       "500 €",
+       "500 €",
+       "800 €",
+       "500 €",
+       "300 €",
+       "400 €",
+       "500 €",
+       "600 €",
+       "800 €"
+      ],
+      "fins": 12
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN PAREJA 2027",
+    "cifra": "6.000 €",
+    "sub": "una tabla, 12 meses",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Cada mes tiene su cifra y al final la tenéis gratis.",
+   "texto": "Cada mes tiene su cifra y al final la tenéis gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "enero y febrero",
+     "evento": "cifra",
+     "datos": {
+      "titol": "2027 EN PAREJA",
+      "v": [
+       "300 €",
+       "400 €",
+       "400 €",
+       "500 €",
+       "500 €",
+       "800 €",
+       "500 €",
+       "300 €",
+       "400 €",
+       "500 €",
+       "600 €",
+       "800 €"
+      ],
+      "fins": 2
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "os la lleváis",
+     "en": "final",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLA GRATIS",
+    "palabra": "CALENDARIO",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Enero empieza suave con trescientos euros entre los dos.",
+   "texto": "Enero empieza suave con 300 euros entre los 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "enero, trescientos",
+     "evento": "300",
+     "datos": {
+      "titol": "2027 EN PAREJA",
+      "v": [
+       "300 €",
+       "400 €",
+       "400 €",
+       "500 €",
+       "500 €",
+       "800 €",
+       "500 €",
+       "300 €",
+       "400 €",
+       "500 €",
+       "600 €",
+       "800 €"
+      ],
+      "ya": 1,
+      "foco": [
+       1
+      ],
+      "euros": "150 € cada uno"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ENERO",
+    "cifra": "300 €",
+    "sub": "150 € cada uno",
+    "en": "300",
+    "sub_en": "entre"
+   }
+  },
+  {
+   "voz": "Junio y diciembre son ochocientos porque hay quien cobra paga extra.",
+   "texto": "Junio y diciembre son 800 porque hay quien cobra paga extra.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "los dos meses de paga",
+     "evento": "800",
+     "datos": {
+      "titol": "2027 EN PAREJA",
+      "v": [
+       "300 €",
+       "400 €",
+       "400 €",
+       "500 €",
+       "500 €",
+       "800 €",
+       "500 €",
+       "300 €",
+       "400 €",
+       "500 €",
+       "600 €",
+       "800 €"
+      ],
+      "ya": 5,
+      "foco": [
+       6,
+       12
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "JUNIO Y DICIEMBRE",
+    "cifra": "800 €",
+    "sub": "con la paga extra",
+    "en": "800",
+    "sub_en": "paga"
+   }
+  },
+  {
+   "voz": "Y en agosto bajáis a trescientos que también hay que ir a la playa.",
+   "texto": "Y en agosto bajáis a 300 que también hay que ir a la playa.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "bote_playa",
+     "por": "agosto, vacaciones",
+     "evento": "300",
+     "datos": {
+      "cartel": "300 €",
+      "bote": "AGOSTO"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "AGOSTO",
+    "cifra": "300 €",
+    "sub": "mes de vacaciones",
+    "en": "300",
+    "sub_en": "playa."
+   }
+  },
+  {
+   "voz": "A mitad de año ya tenéis dos mil novecientos euros.",
+   "texto": "A mitad de año ya tenéis 2.900 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "seis meses hechos",
+     "evento": "2.900",
+     "datos": {
+      "titol": "2027 EN PAREJA",
+      "v": [
+       "300 €",
+       "400 €",
+       "400 €",
+       "500 €",
+       "500 €",
+       "800 €",
+       "500 €",
+       "300 €",
+       "400 €",
+       "500 €",
+       "600 €",
+       "800 €"
+      ],
+      "fins": 6,
+      "euros": "2.900 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A FINALES DE JUNIO",
+    "cifra": "2.900 €",
+    "sub": "entre los dos",
+    "en": "2.900",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "¿Es mucho? Con la mitad cada mes son tres mil euros.",
+   "texto": "¿Es mucho? Con la mitad cada mes son 3.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "si aprieta, a la mitad",
+     "entorno": "supermercado"
+    },
+    {
+     "accion": "dos_botes",
+     "por": "entera o a la mitad",
+     "evento": "3.000",
+     "en": "Con",
+     "datos": {
+      "a": [
+       "Entera",
+       "6.000 €"
+      ],
+      "b": [
+       "A la mitad",
+       "3.000 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A VUESTRO RITMO",
+    "a": [
+     "Entera",
+     "6.000 €"
+    ],
+    "b": [
+     "A la mitad",
+     "3.000 €"
+    ],
+    "en": "Es",
+    "b_en": "3.000"
+   }
+  },
+  {
+   "voz": "Comenta calendario y te llega gratis. ¿En qué os gastaríais los seis mil?",
+   "texto": "Comenta «CALENDARIO» y te llega gratis. ¿En qué os gastaríais los 6.000?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "la tabla vacía: os toca",
+     "evento": "gastaríais",
+     "datos": {
+      "titol": "2027 EN PAREJA",
+      "v": [
+       "300 €",
+       "400 €",
+       "400 €",
+       "500 €",
+       "500 €",
+       "800 €",
+       "500 €",
+       "300 €",
+       "400 €",
+       "500 €",
+       "600 €",
+       "800 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLA GRATIS",
+    "palabra": "CALENDARIO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

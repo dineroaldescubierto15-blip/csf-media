@@ -1,0 +1,271 @@
+{
+ "slug": "trial-cuentas-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 618,
+ "portada": {
+  "kicker": "EN PAREJA",
+  "tema": "claro",
+  "titulo": "3 cuentas",
+  "cifra": "2.400 €",
+  "icono": "credit-card",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "JUNTOS",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Tres cuentas en pareja: la tuya, la suya y la común, con 100 € de cada uno que no se tocan.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: el sistema de 3 comptes en parella",
+  "gancho": "Con 3 cuentas en pareja podéis guardar 2.400 euros al año.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "cuentas"
+ },
+ "scenes": [
+  {
+   "voz": "Con tres cuentas en pareja podéis guardar dos mil cuatrocientos euros al año.",
+   "texto": "Con 3 cuentas en pareja podéis guardar 2.400 euros al año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "tres cuentas y una importante",
+     "evento": "2.400",
+     "datos": {
+      "f": [
+       [
+        "La tuya",
+        ""
+       ],
+       [
+        "La de los dos",
+        ""
+       ],
+       [
+        "La suya",
+        ""
+       ]
+      ],
+      "todas": 1,
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "3 CUENTAS EN PAREJA",
+    "cifra": "2.400 €",
+    "sub": "guardados al año",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "La tuya la suya y la de los dos. Al final tenéis la calculadora gratis.",
+   "texto": "La tuya la suya y la de los 2. Al final tenéis la calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "una, dos y tres",
+     "evento": "tuya",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FINDE",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "El día que cobráis cada uno pasa su parte a la común.",
+   "texto": "El día que cobráis cada uno pasa su parte a la común.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "la transferencia del día de cobro",
+     "evento": "pasa",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "fichas",
+     "por": "todo va a la del medio",
+     "evento": "común.",
+     "en": "parte",
+     "datos": {
+      "f": [
+       [
+        "La tuya",
+        ""
+       ],
+       [
+        "La de los dos",
+        ""
+       ],
+       [
+        "La suya",
+        ""
+       ]
+      ],
+      "todas": 1,
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DÍA DE COBRO",
+    "cifra": "A la común",
+    "sub": "cada uno, su parte",
+    "en": "pasa",
+    "sub_en": "parte"
+   }
+  },
+  {
+   "voz": "De ahí salen el alquiler la luz y las cenas y nadie pregunta quién paga.",
+   "texto": "De ahí salen el alquiler la luz y las cenas y nadie pregunta quién paga.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pagar",
+     "por": "la cena, con la tarjeta común",
+     "evento": "cenas",
+     "entorno": "cafeteria",
+     "cifra": "42 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO PAGA LA COMÚN",
+    "lineas": [
+     [
+      "Alquiler",
+      "✓",
+      "alquiler"
+     ],
+     [
+      "Luz",
+      "✓",
+      "luz"
+     ],
+     [
+      "Cenas",
+      "✓",
+      "cenas"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y cada mes cien euros de cada uno se quedan ahí sin tocar.",
+   "texto": "Y cada mes 100 euros de cada uno se quedan ahí sin tocar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "cien y cien",
+     "evento": "100",
+     "datos": {
+      "n": 5,
+      "euros": "100 € + 100 €",
+      "txt": "200"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CADA MES",
+    "cifra": "200 €",
+    "sub": "100 € de cada uno",
+    "en": "100",
+    "sub_en": "uno"
+   }
+  },
+  {
+   "voz": "Lo que queda en la tuya es tuyo y no se dan explicaciones.",
+   "texto": "Lo que queda en la tuya es tuyo y no se dan explicaciones.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la tuya es tuya",
+     "evento": "tuyo",
+     "datos": {
+      "f": [
+       [
+        "La tuya",
+        ""
+       ],
+       [
+        "La de los dos",
+        ""
+       ],
+       [
+        "La suya",
+        ""
+       ]
+      ],
+      "todas": 1,
+      "foco": 0
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "sin explicaciones",
+     "en": "explicaciones.",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA TUYA",
+    "cifra": "Es tuya",
+    "sub": "sin dar explicaciones",
+    "en": "tuyo",
+    "sub_en": "explicaciones."
+   }
+  },
+  {
+   "voz": "Comenta finde y te llega gratis. ¿Lo tenéis todo junto o separado?",
+   "texto": "Comenta «FINDE» y te llega gratis. ¿Lo tenéis todo junto o separado?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "junto o separado",
+     "evento": "separado?",
+     "entorno": "habitacion",
+     "a": [
+      "Todo",
+      "junto"
+     ],
+     "b": [
+      "Todo",
+      "separado"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FINDE",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,363 @@
+{
+ "slug": "trial-nivel-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 614,
+ "portada": {
+  "kicker": "AHORRO AL DÍA",
+  "tema": "oro",
+  "titulo": "¿Cuál es tu nivel?",
+  "cifra": "de 365 € a 3.650 €",
+  "icono": "chart-no-axes-column-increasing",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Cuatro niveles de ahorro diario y lo que suma cada uno en un año.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: 4 nivells, d’1 a 10 € al dia",
+  "gancho": "Hay 4 niveles de ahorro y el último pasa de 3.600 euros.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "nivel"
+ },
+ "scenes": [
+  {
+   "voz": "Hay cuatro niveles de ahorro y el último pasa de tres mil seiscientos euros.",
+   "texto": "Hay 4 niveles de ahorro y el último pasa de 3.600 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "cuatro niveles; el último, tapado",
+     "evento": 2.0,
+     "datos": {
+      "f": [
+       [
+        "1 € al día",
+        "365 €"
+       ],
+       [
+        "3 € al día",
+        "1.095 €"
+       ],
+       [
+        "5 € al día",
+        "1.825 €"
+       ],
+       [
+        "10 € al día",
+        "3.650 €"
+       ]
+      ],
+      "vistos": 1,
+      "foco": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "4 NIVELES",
+    "cifra": "+3.600 €",
+    "sub": "el último, en un año",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Busca el tuyo y al final tienes la calculadora gratis.",
+   "texto": "Busca el tuyo y al final tienes la calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saludar",
+     "por": "quédate, hay regalo",
+     "entorno": "biblioteca"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "CALENDARIO",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Con un euro al día tienes trescientossesentaicinco euros.",
+   "texto": "Con 1 euro al día tienes 365 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "nivel uno",
+     "evento": "365",
+     "datos": {
+      "f": [
+       [
+        "1 € al día",
+        "365 €"
+       ],
+       [
+        "3 € al día",
+        "1.095 €"
+       ],
+       [
+        "5 € al día",
+        "1.825 €"
+       ],
+       [
+        "10 € al día",
+        "3.650 €"
+       ]
+      ],
+      "vistos": 0,
+      "abre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NIVEL 1 · 1 € AL DÍA",
+    "cifra": "365 €",
+    "sub": "al año",
+    "en": "365",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Con tres euros al día ya pasas de mil.",
+   "texto": "Con 3 euros al día ya pasas de 1.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "nivel dos",
+     "evento": "1.000.",
+     "datos": {
+      "f": [
+       [
+        "1 € al día",
+        "365 €"
+       ],
+       [
+        "3 € al día",
+        "1.095 €"
+       ],
+       [
+        "5 € al día",
+        "1.825 €"
+       ],
+       [
+        "10 € al día",
+        "3.650 €"
+       ]
+      ],
+      "vistos": 1,
+      "abre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NIVEL 2 · 3 € AL DÍA",
+    "cifra": "1.095 €",
+    "sub": "al año",
+    "en": "1.000.",
+    "sub_en": "1.000."
+   }
+  },
+  {
+   "voz": "Con cinco euros son mil ochocientosveinticinco euros.",
+   "texto": "Con 5 euros son 1.825 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "nivel tres",
+     "evento": "1.825",
+     "datos": {
+      "f": [
+       [
+        "1 € al día",
+        "365 €"
+       ],
+       [
+        "3 € al día",
+        "1.095 €"
+       ],
+       [
+        "5 € al día",
+        "1.825 €"
+       ],
+       [
+        "10 € al día",
+        "3.650 €"
+       ]
+      ],
+      "vistos": 2,
+      "abre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NIVEL 3 · 5 € AL DÍA",
+    "cifra": "1.825 €",
+    "sub": "al año",
+    "en": "1.825",
+    "sub_en": "euros.#2"
+   }
+  },
+  {
+   "voz": "Y con diez euros al día son tres mil seiscientoscincuenta euros.",
+   "texto": "Y con 10 euros al día son 3.650 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "nivel cuatro",
+     "evento": "3.650",
+     "datos": {
+      "f": [
+       [
+        "1 € al día",
+        "365 €"
+       ],
+       [
+        "3 € al día",
+        "1.095 €"
+       ],
+       [
+        "5 € al día",
+        "1.825 €"
+       ],
+       [
+        "10 € al día",
+        "3.650 €"
+       ]
+      ],
+      "vistos": 3,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "celebrar",
+     "por": "el nivel máximo",
+     "en": "euros.#2",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NIVEL 4 · 10 € AL DÍA",
+    "cifra": "3.650 €",
+    "sub": "al año",
+    "en": "3.650",
+    "sub_en": "euros.#2"
+   }
+  },
+  {
+   "voz": "Empieza por el que aguantes un mes entero y sube cuando ya ni lo notes.",
+   "texto": "Empieza por el que aguantes un mes entero y sube cuando ya ni lo notes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "un mes entero al mismo nivel",
+     "evento": "entero",
+     "datos": {
+      "mes": 1,
+      "hasta": 31
+     }
+    },
+    {
+     "accion": "fichas",
+     "por": "y subes un nivel",
+     "evento": "notes.",
+     "en": "sube",
+     "datos": {
+      "f": [
+       [
+        "1 € al día",
+        "365 €"
+       ],
+       [
+        "3 € al día",
+        "1.095 €"
+       ],
+       [
+        "5 € al día",
+        "1.825 €"
+       ],
+       [
+        "10 € al día",
+        "3.650 €"
+       ]
+      ],
+      "todas": 1,
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL TRUCO",
+    "cifra": "Un mes",
+    "sub": "y subes de nivel",
+    "en": "mes",
+    "sub_en": "sube"
+   }
+  },
+  {
+   "voz": "Comenta calendario y te llega gratis. ¿En qué nivel empiezas tú?",
+   "texto": "Comenta «CALENDARIO» y te llega gratis. ¿En qué nivel empiezas tú?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "los cuatro, para elegir",
+     "evento": "nivel",
+     "datos": {
+      "f": [
+       [
+        "1 € al día",
+        "365 €"
+       ],
+       [
+        "3 € al día",
+        "1.095 €"
+       ],
+       [
+        "5 € al día",
+        "1.825 €"
+       ],
+       [
+        "10 € al día",
+        "3.650 €"
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "CALENDARIO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

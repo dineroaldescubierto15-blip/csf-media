@@ -1,0 +1,229 @@
+{
+ "slug": "trial-piso-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 624,
+ "portada": {
+  "kicker": "VIVIENDA",
+  "tema": "negro",
+  "titulo": "Piso de 200.000 €",
+  "cifra": "60.000 €",
+  "icono": "key-round",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Cuánto hay que tener ahorrado para un piso de 200.000 €: entrada más impuestos y gastos.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: quant cal per a un pis de 200.000 €",
+  "gancho": "Para un piso de 200.000 euros necesitas unos 60.000 ahorrados.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "piso"
+ },
+ "scenes": [
+  {
+   "voz": "Para un piso de doscientos mil euros necesitas unos sesenta mil ahorrados.",
+   "texto": "Para un piso de 200.000 euros necesitas unos 60.000 ahorrados.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "puerta",
+     "por": "la puerta del piso y lo que pide",
+     "evento": "60.000",
+     "datos": {
+      "cartel": "60.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ANTES DE LA HIPOTECA",
+    "a": [
+     "El piso",
+     "200.000 €"
+    ],
+    "b": [
+     "Tus ahorros",
+     "60.000 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Mira de dónde sale y al final tienes la calculadora gratis.",
+   "texto": "Mira de dónde sale y al final tienes la calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "la cuenta del piso",
+     "evento": "sale",
+     "entorno": "piso_vacio",
+     "letrero": "SE VENDE"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "El banco suele prestarte el ochenta por ciento así que faltan cuarenta mil euros.",
+   "texto": "El banco suele prestarte el 80 por ciento así que faltan 40.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "del precio, el banco pone una parte",
+     "evento": "80",
+     "datos": {
+      "de": 200000,
+      "a": 160000,
+      "txt": "80 %",
+      "base": 200000
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "el veinte por ciento lo pones tú",
+     "evento": "40.000",
+     "en": "así",
+     "datos": {
+      "n": 6,
+      "euros": "40.000 €",
+      "txt": "20 %"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA ENTRADA · 20 %",
+    "cifra": "40.000 €",
+    "sub": "el banco suele poner el 80 %",
+    "en": "40.000",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Y luego están los impuestos y los gastos. Cuenta con otros veinte mil.",
+   "texto": "Y luego están los impuestos y los gastos. Cuenta con otros 20.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "impuestos, notaría, registro",
+     "evento": "20.000.",
+     "datos": {
+      "titulo": "IMPUESTOS Y GASTOS",
+      "lineas": [
+       "Impuesto de compra",
+       "Notaría y registro",
+       "Gestoría y tasación"
+      ],
+      "sello": "≈ 20.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "IMPUESTOS Y GASTOS",
+    "cifra": "20.000 €",
+    "sub": "en torno al 10 %",
+    "en": "20.000.",
+    "sub_en": "20.000."
+   }
+  },
+  {
+   "voz": "En pareja son quinientos euros al mes cada uno durante cinco años.",
+   "texto": "En pareja son 500 euros al mes cada uno durante 5 años.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "lo mismo cada uno",
+     "evento": "500",
+     "datos": {
+      "titulo": "CADA MES",
+      "a": [
+       "Tú",
+       "500 €",
+       10
+      ],
+      "b": [
+       "Tu pareja",
+       "500 €",
+       10
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN PAREJA, 5 AÑOS",
+    "cifra": "500 €",
+    "sub": "al mes cada uno",
+    "en": "500",
+    "sub_en": "cada"
+   }
+  },
+  {
+   "voz": "Y si eres joven mira antes si tu comunidad rebaja el impuesto.",
+   "texto": "Y si eres joven mira antes si tu comunidad rebaja el impuesto.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "esto puede cambiar la cuenta",
+     "evento": "joven",
+     "entorno": "biblioteca"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI ERES JOVEN",
+    "cifra": "Pregunta",
+    "sub": "por el impuesto y los avales",
+    "en": "joven",
+    "sub_en": "impuesto."
+   }
+  },
+  {
+   "voz": "Comenta colchón y te llega gratis. ¿En qué ciudad buscarías?",
+   "texto": "Comenta «COLCHÓN» y te llega gratis. ¿En qué ciudad buscarías?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "plano_piso",
+     "por": "tu piso, por pintar",
+     "evento": "ciudad",
+     "datos": {
+      "de": 0,
+      "a": 120
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

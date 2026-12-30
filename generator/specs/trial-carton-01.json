@@ -1,0 +1,438 @@
+{
+ "slug": "trial-carton-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 617,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027",
+  "tema": "oro",
+  "titulo": "25 casillas",
+  "cifra": "1.000 €",
+  "icono": "grid-3x3",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Un cartón de 25 casillas: cada línea completa son 200 € y un premio pequeño.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: cartró de 25 caselles amb premi per línia",
+  "gancho": "Son 1.000 euros solo con un cartón de 25 casillas.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "carton"
+ },
+ "scenes": [
+  {
+   "voz": "Son mil euros solo con un cartón de veinticinco casillas.",
+   "texto": "Son 1.000 euros solo con un cartón de 25 casillas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el cartón entero llenándose",
+     "evento": 2.2,
+     "datos": {
+      "titol": "TU CARTÓN",
+      "n": 25,
+      "cols": 5,
+      "vals": [
+       20,
+       30,
+       40,
+       50,
+       60,
+       40,
+       60,
+       20,
+       30,
+       50,
+       50,
+       20,
+       60,
+       40,
+       30,
+       30,
+       50,
+       40,
+       60,
+       20,
+       60,
+       40,
+       30,
+       20,
+       50
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOLO 25 CASILLAS",
+    "cifra": "1.000 €",
+    "sub": "y cada línea tiene premio",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Cada línea que cierras tiene premio y al final tienes el cartón gratis.",
+   "texto": "Cada línea que cierras tiene premio y al final tienes el cartón gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "aplaudir",
+     "por": "premio por línea",
+     "evento": "premio",
+     "entorno": "biblioteca"
+    },
+    {
+     "accion": "tablero",
+     "por": "el cartón que te llevas",
+     "en": "final",
+     "datos": {
+      "titol": "TU CARTÓN",
+      "n": 25,
+      "cols": 5,
+      "vals": [
+       20,
+       30,
+       40,
+       50,
+       60,
+       40,
+       60,
+       20,
+       30,
+       50,
+       50,
+       20,
+       60,
+       40,
+       30,
+       30,
+       50,
+       40,
+       60,
+       20,
+       60,
+       40,
+       30,
+       20,
+       50
+      ],
+      "tacha": [
+       3,
+       7
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CARTÓN GRATIS",
+    "palabra": "LUNES",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Las casillas van de veinte a sesenta euros y tachas la que puedas.",
+   "texto": "Las casillas van de 20 a 60 euros y tachas la que puedas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "una de veinte",
+     "evento": "20",
+     "datos": {
+      "titol": "TU CARTÓN",
+      "n": 25,
+      "cols": 5,
+      "vals": [
+       20,
+       30,
+       40,
+       50,
+       60,
+       40,
+       60,
+       20,
+       30,
+       50,
+       50,
+       20,
+       60,
+       40,
+       30,
+       30,
+       50,
+       40,
+       60,
+       20,
+       60,
+       40,
+       30,
+       20,
+       50
+      ],
+      "tacha": [
+       1
+      ],
+      "gran": 1
+     }
+    },
+    {
+     "accion": "tablero",
+     "por": "y una de sesenta",
+     "evento": "60",
+     "en": "a",
+     "datos": {
+      "titol": "TU CARTÓN",
+      "n": 25,
+      "cols": 5,
+      "vals": [
+       20,
+       30,
+       40,
+       50,
+       60,
+       40,
+       60,
+       20,
+       30,
+       50,
+       50,
+       20,
+       60,
+       40,
+       30,
+       30,
+       50,
+       40,
+       60,
+       20,
+       60,
+       40,
+       30,
+       20,
+       50
+      ],
+      "ya": [
+       1
+      ],
+      "tacha": [
+       5
+      ],
+      "gran": 5
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ELIGES TÚ",
+    "a": [
+     "La más suave",
+     "20 €"
+    ],
+    "b": [
+     "La más alta",
+     "60 €"
+    ],
+    "en": "20",
+    "b_en": "60"
+   }
+  },
+  {
+   "voz": "Con una cada dos semanas lo acabas a principios de diciembre.",
+   "texto": "Con 1 cada 2 semanas lo acabas a principios de diciembre.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "una cada dos semanas",
+     "evento": "semanas",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       1,
+       15,
+       29
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UNA CADA DOS SEMANAS",
+    "cifra": "3 dic.",
+    "sub": "última casilla",
+    "en": "semanas",
+    "sub_en": "diciembre."
+   }
+  },
+  {
+   "voz": "Cada línea son doscientos euros y ahí te das un premio pequeño.",
+   "texto": "Cada línea son 200 euros y ahí te das un premio pequeño.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "primera línea completa",
+     "evento": "200",
+     "datos": {
+      "titol": "TU CARTÓN",
+      "n": 25,
+      "cols": 5,
+      "vals": [
+       20,
+       30,
+       40,
+       50,
+       60,
+       40,
+       60,
+       20,
+       30,
+       50,
+       50,
+       20,
+       60,
+       40,
+       30,
+       30,
+       50,
+       40,
+       60,
+       20,
+       60,
+       40,
+       30,
+       20,
+       50
+      ],
+      "tacha": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "euros": "200 €"
+     }
+    },
+    {
+     "accion": "cartera",
+     "por": "un premio pequeño",
+     "en": "premio",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LÍNEA COMPLETA",
+    "cifra": "200 €",
+    "sub": "y un premio pequeño",
+    "en": "200",
+    "sub_en": "premio"
+   }
+  },
+  {
+   "voz": "¿Mil es mucho? A la mitad son quinientos.",
+   "texto": "¿1.000 es mucho? A la mitad son 500.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "entero o a la mitad",
+     "evento": "500.",
+     "datos": {
+      "a": [
+       "Entero",
+       "1.000 €"
+      ],
+      "b": [
+       "A la mitad",
+       "500 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A TU RITMO",
+    "a": [
+     "Entero",
+     "1.000 €"
+    ],
+    "b": [
+     "A la mitad",
+     "500 €"
+    ],
+    "en": "1.000",
+    "b_en": "500."
+   }
+  },
+  {
+   "voz": "Comenta lunes y te llega gratis. ¿Qué premio te darías?",
+   "texto": "Comenta «LUNES» y te llega gratis. ¿Qué premio te darías?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el cartón vacío: te toca",
+     "evento": "premio",
+     "datos": {
+      "titol": "TU CARTÓN",
+      "n": 25,
+      "cols": 5,
+      "vals": [
+       20,
+       30,
+       40,
+       50,
+       60,
+       40,
+       60,
+       20,
+       30,
+       50,
+       50,
+       20,
+       60,
+       40,
+       30,
+       30,
+       50,
+       40,
+       60,
+       20,
+       60,
+       40,
+       30,
+       20,
+       50
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CARTÓN GRATIS",
+    "palabra": "LUNES",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

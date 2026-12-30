@@ -1,0 +1,316 @@
+{
+ "slug": "trial-porciento-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 620,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027",
+  "tema": "oro",
+  "titulo": "El reto del 1 %",
+  "cifra": "1.170 €",
+  "icono": "percent",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "El reto del 1 %: cada mes guardas un 1 % más de tu sueldo, del 1 % en enero al 12 % en diciembre.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: un 1 % més cada mes",
+  "gancho": "Empiezas guardando 15 euros y acabas el año con más de 1.100.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "porciento"
+ },
+ "scenes": [
+  {
+   "voz": "Empiezas guardando quince euros y acabas el año con más de mil cien.",
+   "texto": "Empiezas guardando 15 euros y acabas el año con más de 1.100.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "de quince euros a la tabla llena",
+     "evento": "1.100.",
+     "datos": {
+      "titol": "EL RETO DEL 1 %",
+      "v": [
+       "15 €",
+       "30 €",
+       "45 €",
+       "60 €",
+       "75 €",
+       "90 €",
+       "105 €",
+       "120 €",
+       "135 €",
+       "150 €",
+       "165 €",
+       "180 €"
+      ],
+      "fins": 12
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL RETO DEL 1 %",
+    "a": [
+     "En enero",
+     "15 €"
+    ],
+    "b": [
+     "Al acabar el año",
+     "1.170 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto del uno por ciento y al final tienes tu tabla gratis.",
+   "texto": "Es el reto del 1 por ciento y al final tienes tu tabla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "la tabla con tu sueldo",
+     "evento": "ciento",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLA GRATIS",
+    "palabra": "CALENDARIO",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "En enero guardas el uno por ciento de tu sueldo. Con mil quinientos son quince euros.",
+   "texto": "En enero guardas el 1 por ciento de tu sueldo. Con 1.500 son 15 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "de mil quinientos, casi nada",
+     "evento": "ciento",
+     "datos": {
+      "de": 1500,
+      "a": 1485,
+      "txt": "−1 %",
+      "base": 1500
+     }
+    },
+    {
+     "accion": "taula12",
+     "por": "enero, quince",
+     "evento": "15",
+     "en": "Con",
+     "datos": {
+      "titol": "EL RETO DEL 1 %",
+      "v": [
+       "15 €",
+       "30 €",
+       "45 €",
+       "60 €",
+       "75 €",
+       "90 €",
+       "105 €",
+       "120 €",
+       "135 €",
+       "150 €",
+       "165 €",
+       "180 €"
+      ],
+      "fins": 1,
+      "foco": [
+       1
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ENERO · 1 %",
+    "cifra": "15 €",
+    "sub": "de 1.500 €",
+    "en": "15",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "En febrero guardas el dos y cada mes subes un uno más.",
+   "texto": "En febrero guardas el 2 y cada mes subes un 1 más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "sube quince euros cada mes",
+     "evento": "más.",
+     "datos": {
+      "titol": "EL RETO DEL 1 %",
+      "v": [
+       "15 €",
+       "30 €",
+       "45 €",
+       "60 €",
+       "75 €",
+       "90 €",
+       "105 €",
+       "120 €",
+       "135 €",
+       "150 €",
+       "165 €",
+       "180 €"
+      ],
+      "ya": 1,
+      "fins": 6
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CADA MES, 15 € MÁS",
+    "a": [
+     "Febrero · 2 %",
+     "30 €"
+    ],
+    "b": [
+     "Marzo · 3 %",
+     "45 €"
+    ],
+    "en": "2",
+    "b_en": "mes"
+   }
+  },
+  {
+   "voz": "En diciembre ya guardas el doce por ciento y son cientoochenta euros.",
+   "texto": "En diciembre ya guardas el 12 por ciento y son 180 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "diciembre, ciento ochenta",
+     "evento": "180",
+     "datos": {
+      "titol": "EL RETO DEL 1 %",
+      "v": [
+       "15 €",
+       "30 €",
+       "45 €",
+       "60 €",
+       "75 €",
+       "90 €",
+       "105 €",
+       "120 €",
+       "135 €",
+       "150 €",
+       "165 €",
+       "180 €"
+      ],
+      "ya": 11,
+      "fins": 12,
+      "foco": [
+       12
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DICIEMBRE · 12 %",
+    "cifra": "180 €",
+    "sub": "1.170 € en total",
+    "en": "180",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Si te aprieta en Navidad lo haces al revés y acabas con quince.",
+   "texto": "Si te aprieta en Navidad lo haces al revés y acabas con 15.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "arbol",
+     "por": "diciembre, con regalos",
+     "evento": "Navidad",
+     "datos": {
+      "cartel": "180 €"
+     }
+    },
+    {
+     "accion": "taula12",
+     "por": "al revés: diciembre, quince",
+     "evento": "15.",
+     "en": "revés",
+     "datos": {
+      "titol": "AL REVÉS",
+      "v": [
+       "180 €",
+       "165 €",
+       "150 €",
+       "135 €",
+       "120 €",
+       "105 €",
+       "90 €",
+       "75 €",
+       "60 €",
+       "45 €",
+       "30 €",
+       "15 €"
+      ],
+      "ya": 11,
+      "fins": 12,
+      "foco": [
+       12
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN DICIEMBRE",
+    "a": [
+     "Normal",
+     "180 €"
+    ],
+    "b": [
+     "Al revés",
+     "15 €"
+    ],
+    "en": "Navidad",
+    "b_en": "15."
+   }
+  },
+  {
+   "voz": "Comenta calendario y te llega gratis. ¿Llegarías al doce por ciento?",
+   "texto": "Comenta «CALENDARIO» y te llega gratis. ¿Llegarías al 12 por ciento?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "¿tú llegarías?",
+     "entorno": "lavanderia"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLA GRATIS",
+    "palabra": "CALENDARIO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "slug": "trial-siete-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 623,
+ "portada": {
+  "kicker": "TRUCO DE AHORRO",
+  "tema": "negro",
+  "titulo": "Espera 7 días",
+  "cifra": "1.820 €",
+  "icono": "hourglass",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "La regla de los siete días: apuntas el capricho con su fecha y decides a la semana.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: esperar 7 dies abans de comprar",
+  "gancho": "Esperar 7 días antes de comprar puede dejarte 1.800 euros al año.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "siete"
+ },
+ "scenes": [
+  {
+   "voz": "Esperar siete días antes de comprar puede dejarte mil ochocientos euros al año.",
+   "texto": "Esperar 7 días antes de comprar puede dejarte 1.800 euros al año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "siete días tachados",
+     "evento": "1.800",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "gris": 1,
+      "euros": "1.820 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ESPERA 7 DÍAS",
+    "cifra": "1.820 €",
+    "sub": "al año",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es la regla de los siete días y al final tienes la lista gratis.",
+   "texto": "Es la regla de los 7 días y al final tienes la lista gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "la lista, en el móvil",
+     "entorno": "tienda_ropa",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "ESPERA|7 DÍAS",
+      "cifra": "35 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "LISTA GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Ves algo de treintaicinco euros. No lo compras y apuntas la fecha.",
+   "texto": "Ves algo de 35 euros. No lo compras y apuntas la fecha.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "algo de treinta y cinco euros",
+     "evento": "35",
+     "datos": {
+      "gran": 1,
+      "precio": "35 €"
+     }
+    },
+    {
+     "accion": "carta",
+     "por": "se apunta con su fecha",
+     "evento": "fecha.",
+     "en": "No",
+     "datos": {
+      "titulo": "TU LISTA",
+      "lineas": [
+       "Auriculares",
+       "35 €",
+       "4 de enero"
+      ],
+      "sello": "ESPERA"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LO QUE HAS VISTO",
+    "cifra": "35 €",
+    "sub": "apuntado, no comprado",
+    "en": "35",
+    "sub_en": "apuntas"
+   }
+  },
+  {
+   "voz": "A la semana lo miras otra vez y si aún lo quieres lo compras tranquilo.",
+   "texto": "A la semana lo miras otra vez y si aún lo quieres lo compras tranquilo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "pasa la semana",
+     "evento": "semana",
+     "datos": {
+      "mes": 1,
+      "marca": [
+       4
+      ],
+      "tacha": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "accion": "pagar",
+     "por": "si aún lo quieres, adelante",
+     "evento": "compras",
+     "en": "quieres",
+     "entorno": "supermercado",
+     "cifra": "35 €"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SIETE DÍAS DESPUÉS",
+    "a": [
+     "¿Aún lo quieres?",
+     "Cómpralo"
+    ],
+    "b": [
+     "¿Ya no?",
+     "Al bote"
+    ],
+    "en": "miras",
+    "b_en": "tranquilo."
+   }
+  },
+  {
+   "voz": "¿Ya ni te acordabas? Pues esos treintaicinco euros van al bote.",
+   "texto": "¿Ya ni te acordabas? Pues esos 35 euros van al bote.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "ni me acordaba",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "hucha",
+     "por": "los treinta y cinco, al bote",
+     "evento": "35",
+     "en": "Pues",
+     "datos": {
+      "n": 4,
+      "euros": "35 €",
+      "txt": "35"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NO LO HAS COMPRADO",
+    "cifra": "+35 €",
+    "sub": "al bote",
+    "en": "35",
+    "sub_en": "bote."
+   }
+  },
+  {
+   "voz": "Si te pasa una vez por semana son mil ochocientosveinte euros al año.",
+   "texto": "Si te pasa una vez por semana son 1.820 euros al año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "de una semana a un año",
+     "evento": "1.820",
+     "datos": {
+      "de": 35,
+      "a": 1820,
+      "txt": "1.820 €",
+      "base": 1820,
+      "lento": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "35 € × 52 SEMANAS",
+    "cifra": "1.820 €",
+    "sub": "al año",
+    "en": "1.820",
+    "sub_en": "año."
+   }
+  },
+  {
+   "voz": "Comenta fecha y te llega gratis. ¿Qué tienes ahora en el carrito?",
+   "texto": "Comenta «FECHA» y te llega gratis. ¿Qué tienes ahora en el carrito?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "¿y lo tuyo?",
+     "evento": "carrito?",
+     "datos": {
+      "gran": 1,
+      "precio": "¿? €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "LISTA GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

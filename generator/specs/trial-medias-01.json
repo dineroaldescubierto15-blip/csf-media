@@ -1,0 +1,287 @@
+{
+ "slug": "trial-medias-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 613,
+ "portada": {
+  "kicker": "EN PAREJA",
+  "tema": "claro",
+  "titulo": "¿A medias?",
+  "cifra": "1.200 € o 400 €",
+  "icono": "scale",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "JUNTOS",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Pagar a medias con sueldos distintos no cuesta lo mismo a los dos: cada uno pone la mitad de lo que gana.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: pagar a mitges amb sous diferents",
+  "gancho": "Pagáis a medias y a uno le quedan 1.200 euros y al otro 400.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "medias"
+ },
+ "scenes": [
+  {
+   "voz": "Pagáis a medias y a uno le quedan mil doscientos euros y al otro cuatrocientos.",
+   "texto": "Pagáis a medias y a uno le quedan 1.200 euros y al otro 400.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "lo que le queda a cada uno",
+     "evento": "400.",
+     "datos": {
+      "titulo": "LO QUE OS QUEDA",
+      "a": [
+       "Uno",
+       "1.200 €",
+       1200
+      ],
+      "b": [
+       "El otro",
+       "400 €",
+       400
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A MEDIAS",
+    "a": [
+     "A uno le quedan",
+     "1.200 €"
+    ],
+    "b": [
+     "Y al otro",
+     "400 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Parece justo hasta que miras los sueldos. Al final tenéis la calculadora gratis.",
+   "texto": "Parece justo hasta que miras los sueldos. Al final tenéis la calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "parece equilibrado",
+     "evento": "justo",
+     "entorno": "salon",
+     "a": [
+      "Uno",
+      "800 €"
+     ],
+     "b": [
+      "El otro",
+      "800 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FINDE",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Uno gana dos mil y el otro mil doscientos. La casa cuesta mil seiscientos.",
+   "texto": "Uno gana 2.000 y el otro 1.200. La casa cuesta 1.600.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "dos sueldos distintos",
+     "evento": "1.200.",
+     "datos": {
+      "titulo": "LO QUE GANÁIS",
+      "a": [
+       "Uno",
+       "2.000 €",
+       2000
+      ],
+      "b": [
+       "El otro",
+       "1.200 €",
+       1200
+      ]
+     }
+    },
+    {
+     "accion": "lavadora",
+     "por": "los gastos de la casa",
+     "evento": "1.600.",
+     "en": "La",
+     "datos": {
+      "sello": "1.600 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DOS SUELDOS",
+    "a": [
+     "Uno gana",
+     "2.000 €"
+    ],
+    "b": [
+     "El otro",
+     "1.200 €"
+    ],
+    "en": "2.000",
+    "b_en": "1.200."
+   }
+  },
+  {
+   "voz": "A uno se le va el cuarenta por ciento del sueldo y al otro el sesentaisiete.",
+   "texto": "A uno se le va el 40 por ciento del sueldo y al otro el 67.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "el mismo recibo pesa distinto",
+     "evento": "67.",
+     "datos": {
+      "titulo": "PARTE DEL SUELDO QUE SE VA",
+      "a": [
+       "Uno",
+       "40 %",
+       40
+      ],
+      "b": [
+       "El otro",
+       "67 %",
+       67
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LOS MISMOS 800 €",
+    "a": [
+     "Son el",
+     "40 %"
+    ],
+    "b": [
+     "Y para el otro, el",
+     "67 %"
+    ],
+    "en": "40",
+    "b_en": "67."
+   }
+  },
+  {
+   "voz": "Hay otra manera. Cada uno pone la mitad de lo que gana.",
+   "texto": "Hay otra manera. Cada uno pone la mitad de lo que gana.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "cada uno, la mitad de lo suyo",
+     "evento": "mitad",
+     "datos": {
+      "titulo": "LA MITAD DE CADA SUELDO",
+      "a": [
+       "De 2.000 €",
+       "1.000 €",
+       1000
+      ],
+      "b": [
+       "De 1.200 €",
+       "600 €",
+       600
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA MITAD DE CADA SUELDO",
+    "a": [
+     "Uno pone",
+     "1.000 €"
+    ],
+    "b": [
+     "El otro",
+     "600 €"
+    ],
+    "en": "mitad",
+    "b_en": "gana."
+   }
+  },
+  {
+   "voz": "La casa se paga igual. Ahora a uno le quedan mil euros y al otro seiscientos.",
+   "texto": "La casa se paga igual. Ahora a uno le quedan 1.000 euros y al otro 600.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "ahora la diferencia es la de los sueldos",
+     "evento": "600.",
+     "datos": {
+      "titulo": "LO QUE OS QUEDA AHORA",
+      "a": [
+       "Uno",
+       "1.000 €",
+       1000
+      ],
+      "b": [
+       "El otro",
+       "600 €",
+       600
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "AHORA OS QUEDA",
+    "a": [
+     "A uno",
+     "1.000 €"
+    ],
+    "b": [
+     "Al otro",
+     "600 €"
+    ],
+    "en": "1.000",
+    "b_en": "600."
+   }
+  },
+  {
+   "voz": "Comenta finde y te llega gratis. ¿Vosotros cómo lo hacéis?",
+   "texto": "Comenta «FINDE» y te llega gratis. ¿Vosotros cómo lo hacéis?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "¿y vosotros?",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FINDE",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

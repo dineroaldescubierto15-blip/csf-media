@@ -1,0 +1,228 @@
+{
+ "slug": "trial-papelitos-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 621,
+ "portada": {
+  "kicker": "JUEGO DE AHORRO",
+  "tema": "negro",
+  "titulo": "¿Cuánto gastas hoy?",
+  "cifra": "7 papelitos",
+  "icono": "dices",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Un juego para los caprichos: siete papelitos con lo que puedes gastar cada día, 50 € a la semana como mucho.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: el joc dels 7 paperets",
+  "gancho": "7 papelitos deciden cuánto gastas hoy y nunca pasas de 50 euros.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "papelitos"
+ },
+ "scenes": [
+  {
+   "voz": "Siete papelitos deciden cuánto gastas hoy y nunca pasas de cincuenta euros.",
+   "texto": "7 papelitos deciden cuánto gastas hoy y nunca pasas de 50 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "papelitos",
+     "por": "sale un papel con la cifra de hoy",
+     "evento": 1.0,
+     "datos": {
+      "surt": "10 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿CUÁNTO GASTAS HOY?",
+    "cifra": "50 €",
+    "sub": "como mucho en una semana",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es un juego para los caprichos y al final lo tienes gratis en el móvil.",
+   "texto": "Es un juego para los caprichos y al final lo tienes gratis en el móvil.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_objeto",
+     "por": "el juego, en el móvil",
+     "entorno": "cafeteria",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "HOY|TOCA",
+      "cifra": "10 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "JUEGO GRATIS",
+    "palabra": "FINDE",
+    "palabra_en": "gratis",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Dos papeles llevan un cero y dos llevan un cinco. Dos llevan un diez y el último un veinte.",
+   "texto": "2 papeles llevan un 0 y 2 llevan un 5. 2 llevan un 10 y el último un 20.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "papelitos",
+     "por": "los siete papeles, uno a uno",
+     "evento": "20.",
+     "datos": {
+      "dins": [
+       "0",
+       "0",
+       "5",
+       "5",
+       "10",
+       "10",
+       "20"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LOS SIETE SUMAN",
+    "cifra": "50 €",
+    "sub": "0 · 0 · 5 · 5 · 10 · 10 · 20",
+    "en": "20.",
+    "sub_en": "20."
+   }
+  },
+  {
+   "voz": "Cada mañana sacas uno y eso es lo máximo para caprichos.",
+   "texto": "Cada mañana sacas uno y eso es lo máximo para caprichos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "papelitos",
+     "por": "el papel de hoy",
+     "evento": "uno",
+     "datos": {
+      "surt": "5 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CADA MAÑANA",
+    "cifra": "Uno",
+    "sub": "y es tu máximo del día",
+    "en": "uno",
+    "sub_en": "máximo"
+   }
+  },
+  {
+   "voz": "¿Ha salido un cero? Hoy café en casa. ¿Un veinte? Guárdalo para la cena.",
+   "texto": "¿Ha salido un 0? Hoy café en casa. ¿Un 20? Guárdalo para la cena.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "papelitos",
+     "por": "sale cero",
+     "evento": "0?",
+     "datos": {
+      "surt": "0 €"
+     }
+    },
+    {
+     "accion": "papelitos",
+     "por": "sale veinte",
+     "evento": "20?",
+     "en": "Un",
+     "datos": {
+      "surt": "20 €"
+     }
+    },
+    {
+     "accion": "aplaudir",
+     "por": "hoy hay cena",
+     "en": "cena.",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DEPENDE DEL DÍA",
+    "a": [
+     "Café en casa",
+     "0 €"
+    ],
+    "b": [
+     "Cena fuera",
+     "20 €"
+    ],
+    "en": "0?",
+    "b_en": "20?"
+   }
+  },
+  {
+   "voz": "Lo que no gastas va al bote y el lunes vuelves a empezar.",
+   "texto": "Lo que no gastas va al bote y el lunes vuelves a empezar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "lo que sobra",
+     "evento": "bote",
+     "datos": {
+      "n": 4,
+      "euros": "Lo que sobra",
+      "txt": "€"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LO QUE SOBRA",
+    "cifra": "Al bote",
+    "sub": "y el lunes, otra vez",
+    "en": "bote",
+    "sub_en": "lunes"
+   }
+  },
+  {
+   "voz": "Comenta finde y te llega gratis. ¿Qué harías el día del cero?",
+   "texto": "Comenta «FINDE» y te llega gratis. ¿Qué harías el día del 0?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "papelitos",
+     "por": "el bote que te espera",
+     "evento": "0?",
+     "datos": {
+      "surt": "0 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "JUEGO GRATIS",
+    "palabra": "FINDE",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

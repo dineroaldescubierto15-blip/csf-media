@@ -1,0 +1,266 @@
+{
+ "slug": "trial-semanas-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 610,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027",
+  "tema": "oro",
+  "titulo": "Eliges tú",
+  "cifra": "1.378 €",
+  "icono": "calendar-check",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "El reto de las 52 semanas sin orden fijo: cada semana tachas el número que puedas pagar.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: 52 setmanes, tu tries el número",
+  "gancho": "Son 1.378 euros y cada semana eliges tú cuánto guardas.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "semanas"
+ },
+ "scenes": [
+  {
+   "voz": "Son mil trescientossetentaiocho euros y cada semana eliges tú cuánto guardas.",
+   "texto": "Son 1.378 euros y cada semana eliges tú cuánto guardas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las 52 casillas llenándose sin orden",
+     "evento": 2.4,
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "52 SEMANAS SIN ORDEN",
+    "cifra": "1.378 €",
+    "sub": "cada semana eliges tú",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "El reto de siempre tiene una trampa y al final tienes este tablero gratis.",
+   "texto": "El reto de siempre tiene una trampa y al final tienes este tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "susurrar",
+     "por": "tiene trampa, te la cuento",
+     "evento": "trampa",
+     "entorno": "lavanderia"
+    },
+    {
+     "accion": "tablero",
+     "por": "el tablero que te llevas",
+     "en": "final",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "tacha": [
+       5,
+       12,
+       30
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "LUNES",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "En el de siempre empiezas por un euro y lo más caro te cae en diciembre.",
+   "texto": "En el de siempre empiezas por un euro y lo más caro te cae en diciembre.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las cuatro últimas, las más caras",
+     "evento": "diciembre.",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "yaFins": 48,
+      "tacha": [
+       49,
+       50,
+       51,
+       52
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LAS 4 PRIMERAS Y LAS 4 ÚLTIMAS",
+    "a": [
+     "En enero",
+     "10 €"
+    ],
+    "b": [
+     "En diciembre",
+     "202 €"
+    ],
+    "en": "euro",
+    "b_en": "diciembre."
+   }
+  },
+  {
+   "voz": "Son más de doscientos euros justo el mes de los regalos.",
+   "texto": "Son más de 200 euros justo el mes de los regalos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "arbol",
+     "por": "diciembre ya tiene sus gastos",
+     "evento": "200",
+     "datos": {
+      "cartel": "202 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOLO EN DICIEMBRE",
+    "cifra": "202 €",
+    "sub": "semanas 49 a 52",
+    "en": "200",
+    "sub_en": "mes"
+   }
+  },
+  {
+   "voz": "Aquí tachas el que puedas. Si vas justo guardas tres euros y si acabas de cobrar cuarentaisiete.",
+   "texto": "Aquí tachas el que puedas. Si vas justo guardas 3 euros y si acabas de cobrar 47.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "semana justa: el tres",
+     "evento": "3",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "ya": [
+       5,
+       12,
+       30,
+       41
+      ],
+      "tacha": [
+       3
+      ],
+      "gran": 3
+     }
+    },
+    {
+     "accion": "tablero",
+     "por": "semana de cobro: el cuarenta y siete",
+     "evento": "47.",
+     "en": "acabas",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "ya": [
+       5,
+       12,
+       30,
+       41,
+       3
+      ],
+      "tacha": [
+       47
+      ],
+      "gran": 47
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ESTA SEMANA",
+    "a": [
+     "Vas justo",
+     "3 €"
+    ],
+    "b": [
+     "Has cobrado",
+     "47 €"
+    ],
+    "en": "3",
+    "b_en": "47."
+   }
+  },
+  {
+   "voz": "Cuando no quede ninguna has guardado lo mismo pero sin ahogarte en Navidad.",
+   "texto": "Cuando no quede ninguna has guardado lo mismo pero sin ahogarte en Navidad.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "tablero completo sin ahogos",
+     "evento": "mismo",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "MISMO TOTAL",
+    "cifra": "1.378 €",
+    "sub": "a la mitad: 689 €",
+    "en": "mismo",
+    "sub_en": "Navidad."
+   }
+  },
+  {
+   "voz": "Comenta lunes y te llega gratis. ¿Esta vez lo acabas?",
+   "texto": "Comenta «LUNES» y te llega gratis. ¿Esta vez lo acabas?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero vacío: te toca",
+     "evento": "acabas?",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "LUNES",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

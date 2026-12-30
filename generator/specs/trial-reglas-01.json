@@ -1,0 +1,363 @@
+{
+ "slug": "trial-reglas-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 622,
+ "portada": {
+  "kicker": "REGLAS DEL DINERO",
+  "tema": "negro",
+  "titulo": "5 reglas",
+  "cifra": "sueldo de 1.500 €",
+  "icono": "list-checks",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Cinco reglas del dinero con la cifra que les toca a un sueldo de 1.500 €.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: 5 regles amb la xifra d’un sou normal",
+  "gancho": "Con 5 reglas y un sueldo de 1.500 guardas 1.800 euros al año.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "reglas"
+ },
+ "scenes": [
+  {
+   "voz": "Con cinco reglas y un sueldo de mil quinientos guardas mil ochocientos euros al año.",
+   "texto": "Con 5 reglas y un sueldo de 1.500 guardas 1.800 euros al año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "cinco reglas tapadas",
+     "evento": "1.800",
+     "datos": {
+      "f": [
+       [
+        "10 % el día de cobro",
+        "150 €"
+       ],
+       [
+        "Alquiler, un tercio",
+        "500 €"
+       ],
+       [
+        "Fondo: 3 meses",
+        ""
+       ],
+       [
+        "Suscripciones en enero",
+        ""
+       ],
+       [
+        "¿Puedes pagarlo 2 veces?",
+        ""
+       ]
+      ],
+      "vistos": 0,
+      "foco": 4
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "5 REGLAS",
+    "a": [
+     "Sueldo",
+     "1.500 €"
+    ],
+    "b": [
+     "Guardas al año",
+     "1.800 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "La quinta es la que más duele y al final las tienes gratis con tu sueldo.",
+   "texto": "La quinta es la que más duele y al final las tienes gratis con tu sueldo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "susurrar",
+     "por": "la quinta duele",
+     "evento": "duele",
+     "entorno": "tienda_ropa"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TUS REGLAS GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "gratis",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "El día que cobras apartas el diez por ciento. Son cientocincuenta euros.",
+   "texto": "El día que cobras apartas el 10 por ciento. Son 150 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "regla uno",
+     "evento": "10",
+     "datos": {
+      "f": [
+       [
+        "10 % el día de cobro",
+        "150 €"
+       ],
+       [
+        "Alquiler, un tercio",
+        "500 €"
+       ],
+       [
+        "Fondo: 3 meses",
+        ""
+       ],
+       [
+        "Suscripciones en enero",
+        ""
+       ],
+       [
+        "¿Puedes pagarlo 2 veces?",
+        ""
+       ]
+      ],
+      "vistos": 0,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "ciento cincuenta el día de cobro",
+     "evento": "150",
+     "en": "Son",
+     "datos": {
+      "n": 5,
+      "euros": "150 €",
+      "txt": "150"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "REGLA 1 · DÍA DE COBRO",
+    "cifra": "150 €",
+    "sub": "el 10 %",
+    "en": "150",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "El alquiler que no pase de un tercio y son quinientos euros.",
+   "texto": "El alquiler que no pase de un tercio y son 500 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "puerta",
+     "por": "el alquiler, un tercio",
+     "evento": "500",
+     "datos": {
+      "cartel": "500 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "REGLA 2 · ALQUILER",
+    "cifra": "500 €",
+    "sub": "un tercio del sueldo",
+    "en": "500",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Antes de invertir guarda tres meses de gastos.",
+   "texto": "Antes de invertir guarda 3 meses de gastos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "regla tres",
+     "evento": "3",
+     "datos": {
+      "f": [
+       [
+        "10 % el día de cobro",
+        "150 €"
+       ],
+       [
+        "Alquiler, un tercio",
+        "500 €"
+       ],
+       [
+        "Fondo: 3 meses",
+        ""
+       ],
+       [
+        "Suscripciones en enero",
+        ""
+       ],
+       [
+        "¿Puedes pagarlo 2 veces?",
+        ""
+       ]
+      ],
+      "vistos": 2,
+      "abre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "REGLA 3 · COLCHÓN",
+    "cifra": "3 meses",
+    "sub": "de gastos, antes de invertir",
+    "en": "3",
+    "sub_en": "gastos."
+   }
+  },
+  {
+   "voz": "Cada enero repasa las suscripciones y deja solo las que usas.",
+   "texto": "Cada enero repasa las suscripciones y deja solo las que usas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "regla cuatro",
+     "evento": "suscripciones",
+     "datos": {
+      "f": [
+       [
+        "10 % el día de cobro",
+        "150 €"
+       ],
+       [
+        "Alquiler, un tercio",
+        "500 €"
+       ],
+       [
+        "Fondo: 3 meses",
+        ""
+       ],
+       [
+        "Suscripciones en enero",
+        ""
+       ],
+       [
+        "¿Puedes pagarlo 2 veces?",
+        ""
+       ]
+      ],
+      "vistos": 3,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "mirar_movil",
+     "por": "fuera las que no usas",
+     "evento": "usas.",
+     "en": "deja",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "REGLA 4 · CADA ENERO",
+    "cifra": "Suscripciones",
+    "sub": "solo las que usas",
+    "en": "suscripciones",
+    "sub_en": "usas."
+   }
+  },
+  {
+   "voz": "Y la quinta. Si no puedes pagarlo dos veces todavía no lo compres.",
+   "texto": "Y la quinta. Si no puedes pagarlo 2 veces todavía no lo compres.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "un capricho de sesenta: ¿tienes ciento veinte?",
+     "evento": "2",
+     "datos": {
+      "gran": 1,
+      "precio": "60 €",
+      "real": "¿120 €?"
+     }
+    },
+    {
+     "accion": "negar",
+     "por": "todavía no",
+     "evento": "compres.",
+     "en": "todavía",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "REGLA 5 · CAPRICHOS",
+    "cifra": "× 2",
+    "sub": "¿puedes pagarlo dos veces?",
+    "en": "2",
+    "sub_en": "veces"
+   }
+  },
+  {
+   "voz": "Comenta colchón y te llega gratis. ¿Qué regla añadirías?",
+   "texto": "Comenta «COLCHÓN» y te llega gratis. ¿Qué regla añadirías?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "las cinco, para guardar",
+     "evento": "regla",
+     "datos": {
+      "f": [
+       [
+        "10 % el día de cobro",
+        "150 €"
+       ],
+       [
+        "Alquiler, un tercio",
+        "500 €"
+       ],
+       [
+        "Fondo: 3 meses",
+        ""
+       ],
+       [
+        "Suscripciones en enero",
+        ""
+       ],
+       [
+        "¿Puedes pagarlo 2 veces?",
+        ""
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TUS REGLAS GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

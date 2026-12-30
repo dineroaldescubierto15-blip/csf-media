@@ -1,0 +1,469 @@
+{
+ "slug": "trial-sobres-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 611,
+ "portada": {
+  "kicker": "TU SUELDO",
+  "tema": "oro",
+  "titulo": "8 sobres",
+  "cifra": "1.500 €",
+  "icono": "mail-open",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Un sueldo de 1.500 € repartido en ocho sobres: los dos últimos, ahorro y sustos, son 3.000 € al año.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: el sou en 8 sobres",
+  "gancho": "Con tu sueldo en 8 sobres puedes acabar el año con 3.000 euros.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "sobres"
+ },
+ "scenes": [
+  {
+   "voz": "Con tu sueldo en ocho sobres puedes acabar el año con tres mil euros.",
+   "texto": "Con tu sueldo en 8 sobres puedes acabar el año con 3.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres8",
+     "por": "ocho sobres cerrados que se van llenando",
+     "evento": "3.000",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 0,
+      "hasta": 8,
+      "buit": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TU SUELDO EN 8 SOBRES",
+    "a": [
+     "Un ejemplo",
+     "1.500 €"
+    ],
+    "b": [
+     "Al acabar el año",
+     "3.000 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Vamos con mil quinientos euros. Al final tienes la calculadora gratis con el tuyo.",
+   "texto": "Vamos con 1.500 euros. Al final tienes la calculadora gratis con el tuyo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "la calculadora con tu sueldo",
+     "evento": "calculadora",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "gratis",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Para el piso cuatrocientoscincuenta. Para comer doscientoscincuenta.",
+   "texto": "Para el piso 450. Para comer 250.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres8",
+     "por": "piso y comida",
+     "evento": "250.",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 0,
+      "hasta": 2
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO QUE NO SE MUEVE",
+    "a": [
+     "Piso",
+     "450 €"
+    ],
+    "b": [
+     "Comida",
+     "250 €"
+    ],
+    "en": "450.",
+    "b_en": "250."
+   }
+  },
+  {
+   "voz": "Cien para luz y móvil y otros cien para moverte.",
+   "texto": "100 para luz y móvil y otros 100 para moverte.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres8",
+     "por": "luz, móvil y transporte",
+     "evento": "moverte.",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 2,
+      "hasta": 4
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LOS RECIBOS",
+    "a": [
+     "Luz y móvil",
+     "100 €"
+    ],
+    "b": [
+     "Moverte",
+     "100 €"
+    ],
+    "en": "100",
+    "b_en": "100#2"
+   }
+  },
+  {
+   "voz": "Cientocincuenta para salir y doscientos para ropa y salud.",
+   "texto": "150 para salir y 200 para ropa y salud.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres8",
+     "por": "lo que te gusta y lo que toca",
+     "evento": "salud.",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 4,
+      "hasta": 6
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TU VIDA",
+    "a": [
+     "Salir",
+     "150 €"
+    ],
+    "b": [
+     "Ropa y salud",
+     "200 €"
+    ],
+    "en": "150",
+    "b_en": "200"
+   }
+  },
+  {
+   "voz": "Y ahora los dos importantes. Cientocincuenta para ahorrar y cien para los sustos.",
+   "texto": "Y ahora los 2 importantes. 150 para ahorrar y 100 para los sustos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "atención: estos dos",
+     "evento": "importantes.",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "sobres8",
+     "por": "ahorro y sustos, en grande",
+     "evento": "sustos.",
+     "en": "150",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 6,
+      "hasta": 8,
+      "foco": [
+       7,
+       8
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LOS DOS QUE NO SE TOCAN",
+    "a": [
+     "Ahorro",
+     "150 €"
+    ],
+    "b": [
+     "Sustos",
+     "100 €"
+    ],
+    "en": "150",
+    "b_en": "100"
+   }
+  },
+  {
+   "voz": "Si no abres esos dos en todo el año son tres mil euros.",
+   "texto": "Si no abres esos 2 en todo el año son 3.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "doce meses de esos dos sobres",
+     "evento": "3.000",
+     "datos": {
+      "n": 8,
+      "euros": "3.000 €",
+      "txt": "250"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "250 € × 12 MESES",
+    "cifra": "3.000 €",
+    "sub": "si no abres esos dos",
+    "en": "3.000",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Comenta colchón y te llega gratis. ¿Qué sobre te costaría más?",
+   "texto": "Comenta «COLCHÓN» y te llega gratis. ¿Qué sobre te costaría más?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres8",
+     "por": "los ocho a la vista: ¿cuál es el tuyo?",
+     "evento": "sobre",
+     "datos": {
+      "s": [
+       [
+        "PISO",
+        "450 €"
+       ],
+       [
+        "COMIDA",
+        "250 €"
+       ],
+       [
+        "LUZ Y MÓVIL",
+        "100 €"
+       ],
+       [
+        "MOVERTE",
+        "100 €"
+       ],
+       [
+        "SALIR",
+        "150 €"
+       ],
+       [
+        "ROPA Y SALUD",
+        "200 €"
+       ],
+       [
+        "AHORRO",
+        "150 €"
+       ],
+       [
+        "SUSTOS",
+        "100 €"
+       ]
+      ],
+      "abre": 8
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "slug": "trial-sesenta-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 612,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027",
+  "tema": "oro",
+  "titulo": "60 días y listo",
+  "cifra": "1.830 €",
+  "icono": "timer",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Un reto corto: 60 días, del 1 al 60, y se acaba. 1.830 €.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: 60 dies i s’acaba",
+  "gancho": "Son 1.830 euros y este reto se acaba en 60 días.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "sesenta"
+ },
+ "scenes": [
+  {
+   "voz": "Son mil ochocientostreinta euros y este reto se acaba en sesenta días.",
+   "texto": "Son 1.830 euros y este reto se acaba en 60 días.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "sesenta casillas y se acabó",
+     "evento": 2.4,
+     "datos": {
+      "titol": "60 DÍAS",
+      "n": 60,
+      "cols": 10,
+      "todas": 1,
+      "orden": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "RETO DE 60 DÍAS",
+    "cifra": "1.830 €",
+    "sub": "y se acaba",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "No tienes que aguantar todo el año y al final tienes el tablero gratis.",
+   "texto": "No tienes que aguantar todo el año y al final tienes el tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "nada de doce meses",
+     "evento": "año",
+     "entorno": "gimnasio"
+    },
+    {
+     "accion": "tablero",
+     "por": "el tablero que te llevas",
+     "en": "final",
+     "datos": {
+      "titol": "60 DÍAS",
+      "n": 60,
+      "cols": 10,
+      "tacha": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "El primer día guardas un euro. El segundo dos y el último sesenta.",
+   "texto": "El primer día guardas 1 euro. El segundo 2 y el último 60.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el uno y el dos",
+     "evento": "2",
+     "datos": {
+      "titol": "60 DÍAS",
+      "n": 60,
+      "cols": 10,
+      "tacha": [
+       1,
+       2
+      ],
+      "gran": 2
+     }
+    },
+    {
+     "accion": "tablero",
+     "por": "y el sesenta",
+     "evento": "60.",
+     "en": "último",
+     "datos": {
+      "titol": "60 DÍAS",
+      "n": 60,
+      "cols": 10,
+      "yaFins": 59,
+      "tacha": [
+       60
+      ],
+      "gran": 60
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CADA DÍA, SU NÚMERO",
+    "a": [
+     "Día 1",
+     "1 €"
+    ],
+    "b": [
+     "Día 60",
+     "60 €"
+    ],
+    "en": "1",
+    "b_en": "60."
+   }
+  },
+  {
+   "voz": "Al acabar el primer mes ya llevas cuatrocientossesentaicinco euros.",
+   "texto": "Al acabar el primer mes ya llevas 465 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "medio tablero",
+     "evento": "465",
+     "datos": {
+      "titol": "60 DÍAS",
+      "n": 60,
+      "cols": 10,
+      "todas": 1,
+      "fins": 30,
+      "euros": "465 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DÍA 30",
+    "cifra": "465 €",
+    "sub": "la mitad de los días",
+    "en": "465",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "El segundo mes cuesta más. Por eso hay quien empieza por el sesenta el día que cobra y va bajando.",
+   "texto": "El segundo mes cuesta más. Por eso hay quien empieza por el 60 el día que cobra y va bajando.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "ojo con el segundo mes",
+     "entorno": "supermercado",
+     "expresion": "preocupado"
+    },
+    {
+     "accion": "tablero",
+     "por": "al revés: del sesenta hacia abajo",
+     "evento": "bajando.",
+     "en": "Por",
+     "datos": {
+      "titol": "60 DÍAS",
+      "n": 60,
+      "cols": 10,
+      "tacha": [
+       60,
+       59,
+       58,
+       57,
+       56,
+       55
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA ÚLTIMA SEMANA",
+    "a": [
+     "Normal",
+     "399 €"
+    ],
+    "b": [
+     "Al revés",
+     "28 €"
+    ],
+    "en": "cuesta",
+    "b_en": "bajando."
+   }
+  },
+  {
+   "voz": "Si es mucho lo haces a la mitad y son novecientosquince euros.",
+   "texto": "Si es mucho lo haces a la mitad y son 915 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "entero o a la mitad",
+     "evento": "915",
+     "datos": {
+      "a": [
+       "Entero",
+       "1.830 €"
+      ],
+      "b": [
+       "A la mitad",
+       "915 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A TU RITMO",
+    "a": [
+     "Entero",
+     "1.830 €"
+    ],
+    "b": [
+     "A la mitad",
+     "915 €"
+    ],
+    "en": "Si",
+    "b_en": "915"
+   }
+  },
+  {
+   "voz": "Comenta fecha y te llega gratis. ¿Qué día empiezas?",
+   "texto": "Comenta «FECHA» y te llega gratis. ¿Qué día empiezas?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "vacío: ¿cuándo empiezas?",
+     "evento": "día",
+     "datos": {
+      "titol": "60 DÍAS",
+      "n": 60,
+      "cols": 10
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
