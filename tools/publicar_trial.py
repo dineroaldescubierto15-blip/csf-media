@@ -47,6 +47,13 @@ def recuperar(slug, enlace):
             REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print(f"RECUPERADO: {slug} · {m['id']}"); return
     sys.exit("No sale en la lista de vídeos de la cuenta")
 
+def calienta(url):
+    """Descarga el archivo una vez para que la CDN lo tenga listo cuando lo pida Instagram."""
+    if not url: return
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r: print(f"CDN {r.status} · {r.headers.get('Content-Type')} · {len(r.read()) / 1e6:.1f} MB")
+    except Exception as e: print(f"CDN: {type(e).__name__} {getattr(e, 'code', '')} {url[-60:]}")
+
 def main():
     modo, slug = sys.argv[1], sys.argv[2]
     if modo == "estado": return estado()
@@ -61,13 +68,18 @@ def main():
     post = json.loads((ROOT / "posts" / slug / "post.json").read_text(encoding="utf-8"))
     p = {"media_type": "REELS", "video_url": post["video_url"], "caption": post["caption"], "trial_params": json.dumps({"graduation_strategy": "MANUAL"}), "access_token": tok}
     p.update({"cover_url": post["cover_url"]} if str(post.get("cover_url", "")).endswith("portada.jpg") else {"thumb_offset": 2500})
-    cid = call("POST", f"{base}/{uid}/media", p)["id"]
-    for _ in range(60):
-        st = call("GET", f"{base}/{cid}", {"fields": "status_code,status", "access_token": tok})
-        if st.get("status_code") == "FINISHED": break
-        if st.get("status_code") in ("ERROR", "EXPIRED"): sys.exit(f"Instagram no ha procesado el vídeo: {st.get('status')}")
-        time.sleep(8)
-    else: sys.exit("El vídeo tarda demasiado en procesarse")
+    # 30-12-2026: a veces Instagram no puede bajar el vídeo a la primera (error 2207052, la CDN aún no lo tiene). Se calienta la CDN y se reintenta; hasta media_publish no hay nada publicado
+    calienta(post["video_url"]); calienta(p.get("cover_url")); fin = ""
+    for intento in range(4):
+        if intento: print(f"Intento {intento + 1}: {fin}"); time.sleep(25); calienta(post["video_url"])
+        cid = call("POST", f"{base}/{uid}/media", p)["id"]; fin = "El vídeo tarda demasiado en procesarse"
+        for _ in range(45):
+            st = call("GET", f"{base}/{cid}", {"fields": "status_code,status", "access_token": tok})
+            if st.get("status_code") == "FINISHED": fin = ""; break
+            if st.get("status_code") in ("ERROR", "EXPIRED"): fin = f"Instagram no ha procesado el vídeo: {st.get('status')}"; break
+            time.sleep(4)
+        if not fin or "2207052" not in fin: break
+    if fin: sys.exit(fin)
     if modo == "probar":
         print(f"PRUEBA OK: Instagram acepta {slug} como Reel de prueba. No se ha publicado."); return
     mid = call("POST", f"{base}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})["id"]
