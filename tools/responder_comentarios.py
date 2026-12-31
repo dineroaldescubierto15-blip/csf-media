@@ -305,13 +305,44 @@ def avisa_no_entregados(faltan):
     urllib.request.urlopen(f"https://api.telegram.org/bot{tg}/sendMessage", d, timeout=30).read()
     ya.update(nuevos); f.write_text(json.dumps(ya, indent=1), encoding="utf-8"); print("Aviso enviado: comentarios no entregados en", len(nuevos), "Reels")
 
-def enviar(cola, tok, me_id, total, errores, informe, frenado, fr):
+# Aviso público de retraso (31-12-2026, texto aprobado por Pol): "retraso" en claves.json. Va a quien aún espera la plantilla de ESE Reel, una vez por
+# comentario y despacio. No cuenta como respuesta: cuando le toca, recibe igualmente su privado (y el «¡Enviada!» de siempre).
+TOPE_RETRASO, PAUSA_RETRASO, ESPERA_MIN = 8, 6, 30
+RETRASO_STOP = pathlib.Path(tempfile.gettempdir()) / "csf_retraso_stop"   # un rechazo lo para hasta la ejecución siguiente
+
+def es_retraso(texto, claves):
+    t = norm(texto)
+    return any(norm(c["retraso"])[:40] in t for c in claves["reels"].values() if c.get("retraso"))
+
+def atendido(c, me_id, claves):
+    """Ya tiene su regalo: hay una respuesta de la cuenta que no es el aviso de retraso."""
+    return any((r.get("from") or {}).get("id") == me_id and not es_retraso(r.get("text"), claves) for r in (c.get("replies") or {}).get("data", []))
+
+def avisa_retraso(espera, tok, me_id, claves):
+    """espera = comentarios que siguen sin privado; empieza por los que más tardarán."""
+    if RETRASO_STOP.exists() or len(espera) <= TOPE: return
+    lim = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=ESPERA_MIN)
+    lista = [x for x in reversed(espera) if x[4].get("retraso") and datetime.datetime.strptime(x[0], "%Y-%m-%dT%H:%M:%S%z") < lim
+             and not any((r.get("from") or {}).get("id") == me_id for r in (x[3].get("replies") or {}).get("data", []))]
+    if not lista: return
+    try:
+        web = call("GET", me_id, {"fields": "website"}, tok).get("website") or ""; print("enlace del perfil:", "correcto" if HUB.rstrip("/").lower() in web.lower() else "NO es la página de plantillas")
+        if HUB.rstrip("/").lower() not in web.lower(): return
+    except RuntimeError as e: print("enlace del perfil: no se puede leer", str(e)[:80])
+    n = 0
+    for _, slug, mid, c, cfg in lista[:TOPE_RETRASO]:
+        if n: time.sleep(PAUSA_RETRASO)
+        try: call("POST", f"{c['id']}/replies", {"message": cfg["retraso"]}, tok); n += 1
+        except RuntimeError as e: RETRASO_STOP.touch(); print(f"avisos de retraso parados: {e}"); break
+    print(f"avisos de retraso: {n} ahora, quedan {len(lista) - n}")
+
+def enviar(cola, tok, me_id, total, errores, informe, frenado, fr, claves):
     """Segunda fase (31-12-2026). cola = [(fecha, slug, media, comentario, config)]. Con más gente esperando que TOPE entra el modo pico:
     hasta el doble por pasada. Las respuestas públicas van por otro límite (comprobado el 31-12: 1 % de uso), así que se hacen siempre;
     si una falla, queda marcada y se repite después sin volver a enviar el privado."""
     marcas = lee_marcas(); H = lambda c: huella(c["id"], tok); n_de = {mid: n for _, mid, _, n in informe}
     publicas = [x for x in cola if H(x[3]) in marcas]; faltan = sorted((x for x in cola if H(x[3]) not in marcas), key=lambda x: x[0])
-    total["ya_respondidos"] += len(publicas); pico = len(faltan) > TOPE; tope = 1 if fr["espera"] else TOPE * (2 if pico else 1); hechos = 0
+    total["ya_respondidos"] += len(publicas); salidos = set(); pico = len(faltan) > TOPE; tope = 1 if fr["espera"] else TOPE * (2 if pico else 1); hechos = 0
     # Alterna el más nuevo (aún está mirando el móvil) y el más antiguo (se le acaban los 7 días)
     orden = [faltan[-1 - k // 2] if k % 2 == 0 else faltan[k // 2] for k in range(len(faltan))]
     lleno = lambda: hechos and (USO["pct"] or 0) >= USO_MAX
@@ -335,7 +366,7 @@ def enviar(cola, tok, me_id, total, errores, informe, frenado, fr):
                     print(f"{slug}: botones rechazados, va el texto: {e}"); manda(c, texto)
                 total["con_boton"] = total.get("con_boton", 0) + 1
             else: manda(c, texto)
-            hechos += 1; total["enviados"] += 1; n_de[mid]["enviados"] += 1; marcas[H(c)] = datetime.date.today().isoformat()
+            hechos += 1; salidos.add(c["id"]); total["enviados"] += 1; n_de[mid]["enviados"] += 1; marcas[H(c)] = datetime.date.today().isoformat()
             call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg)}, tok); marcas.pop(H(c), None)
         except RuntimeError as e:
             if es_limite(e):
@@ -343,7 +374,7 @@ def enviar(cola, tok, me_id, total, errores, informe, frenado, fr):
             if "2534025" in str(e):   # ya no admite privado: se contesta en público para no reintentarlo cada pasada
                 try:
                     call("POST", f"{c['id']}/replies", {"message": "📩 Te la enviamos por privado: mira en «Solicitudes» de mensajes. Si no te ha llegado, escríbenos por privado y te la pasamos."}, tok)
-                    print(f"{slug}: sin privado posible (2534025), contestado en público"); continue
+                    print(f"{slug}: sin privado posible (2534025), contestado en público"); salidos.add(c["id"]); continue
                 except RuntimeError: pass
             errores.append(f"{slug}: responder: {e}"); total["errores"] += 1
     if total["enviados"] and not frenado and FRENO.exists(): FRENO.unlink(); print("FRENO quitado: Instagram vuelve a aceptar envíos")
@@ -360,6 +391,9 @@ def enviar(cola, tok, me_id, total, errores, informe, frenado, fr):
     quedan = len(faltan) - total["enviados"]
     if quedan > 0: print(f"pendientes de enviar: {quedan}")
     if publicas: print(f"respuestas públicas atrasadas: {len(publicas) - npub} (hechas ahora: {npub})")
+    marcas2 = lee_marcas()
+    try: avisa_retraso([x for x in orden if x[3]["id"] not in salidos and H(x[3]) not in marcas2], tok, me_id, claves)
+    except Exception as e: print("avisos de retraso:", type(e).__name__)
     if frenado:
         try: avisa_bloqueo(quedan, sorted({x[1] for x in faltan}))
         except Exception as e: print("aviso de bloqueo:", type(e).__name__)
@@ -422,7 +456,7 @@ def main():
         n = {"con_palabra": 0, "enviados": 0, "api": 0, "propios": 0, "antiguos": 0, "hilo": 0}
         after, completo = None, True
         while True:
-            p = {"fields": "id,text,timestamp,username,from{id,username},replies{from{id}}", "limit": 50}
+            p = {"fields": "id,text,timestamp,username,from{id,username},replies{from{id},text}", "limit": 50}
             if after: p["after"] = after
             try:
                 d = call("GET", f"{mid}/comments", p, tok)
@@ -450,7 +484,7 @@ def main():
                     continue
                 if not prueba: cfg_c = con_opcion(cfg_c, c.get("text"), claves)
                 total["con_palabra"] += 1; n["con_palabra"] += 1
-                if any((r.get("from") or {}).get("id") == me_id for r in (c.get("replies") or {}).get("data", [])):
+                if atendido(c, me_id, claves):
                     total["ya_respondidos"] += 1
                     continue
                 if probar:
@@ -462,7 +496,7 @@ def main():
         if completo and ncom.get(mid) and mid in recientes:
             faltan[slug] = ncom[mid] - n["api"] - n["hilo"]
         informe.append((slug, mid, cfg, n))
-    usoleer = USO["pct"]; enviar(cola, tok, me_id, total, errores, informe, frenado, fr)
+    usoleer = USO["pct"]; enviar(cola, tok, me_id, total, errores, informe, frenado, fr, claves)
     for slug, mid, cfg, n in informe:
         print(f"{slug}: palabra {cfg['palabra']}: {n['con_palabra']} comentarios con palabra, {n['enviados']} plantillas enviadas"
               f" (Instagram cuenta {ncom.get(mid)}; la API devuelve {n['api']} de primer nivel: {n['propios']} propios, {n['antiguos']} antiguos)")
