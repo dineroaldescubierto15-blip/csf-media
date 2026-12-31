@@ -13,6 +13,13 @@ CORTOS = ["retos de ahorro", "reto 52 semanas ahorro", "cómo ahorrar dinero", "
 LARGOS = ["cómo ahorrar dinero", "finanzas personales para principiantes", "cómo invertir desde cero España", "presupuesto mensual paso a paso", "interés compuesto", "independencia financiera España", "sobres de ahorro mensual", "alquilar o comprar vivienda España", "cómo organizar tu dinero", "economía explicada animación", "declaración de la renta explicada", "fondos indexados explicado"]
 TT = ["ahorro 2027", "sobres de ahorro", "ahorrar para un piso", "regla del dinero", "organizar sueldo", "reto ahorro pareja", "cuanto ahorrar cada mes"]
 
+# Segunda búsqueda (31-12-2026, Pol: «explora més la competència»): CSF_LOTE=2. Retos con objeto, rutinas de dinero y formatos largos que podríamos hacer con el personaje.
+if os.environ.get("CSF_LOTE") == "2":
+    CORTOS = ["reto ahorro calendario", "reto ahorro enero 2027", "ahorrar monedas reto", "reto ahorro niños hucha", "reto ahorro amigas", "ahorrar sin darte cuenta", "cómo ahorrar 5000 euros en un año", "cómo ahorrar con sueldo de 1200 euros", "trucos para gastar menos en el supermercado", "cuánto dinero gastamos sin darnos cuenta",
+              "reglas del dinero que nadie te enseña", "hábitos de gente que ahorra", "dinero en pareja consejos", "cuánto cobra un", "gastos fijos mensuales", "propósitos dinero 2027", "saving challenge 2027", "100 envelope challenge", "money saving challenge no spend", "penny saving challenge"]
+    LARGOS = ["cómo ahorrar 10000 euros en un año", "reto ahorro 2027", "plan de ahorro 2027", "presupuesto 2027", "cómo salir de deudas", "cuánto ahorrar según tu sueldo", "errores con el dinero a los 30", "vivir con el salario mínimo España", "qué hago con mi nómina", "finanzas en pareja", "comprar o alquilar 2027", "animated finance explained", "how to save money animated", "psicología del dinero resumen", "por qué no llegas a fin de mes"]
+    TT = ["reto ahorro calendario", "ahorrar sueldo bajo", "ahorro niños hucha", "gastos en pareja", "saving challenge 2027"]
+
 # lang=None: con la página en español, yt-dlp no lee las visualizaciones de los Shorts ni los suscriptores
 def ytd(url, n, lang="es"):
     try: r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", str(n), *(["--extractor-args", f"youtube:lang={lang}"] if lang else []), url], capture_output=True, text=True, timeout=120)

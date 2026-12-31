@@ -8,6 +8,7 @@ on:
       modo: {description: "buscar, shorts o analizar", default: "buscar"}
       arg: {description: "buscar: créditos de ScrapeCreators que puede gastar; analizar: enlaces separados por espacios", default: "0"}
       nombre: {description: "nombre del archivo cifrado", default: "virales"}
+      lote: {description: "lista de búsquedas: 1 o 2", default: "1"}
 
 permissions:
   contents: write
@@ -36,6 +37,7 @@ jobs:
           HF_HUB_DISABLE_XET: "1"
           MODO: ${{ inputs.modo }}
           ARG: ${{ inputs.arg }}
+          CSF_LOTE: ${{ inputs.lote }}
           CSF_CRYPTO_NOMBRE: ${{ inputs.nombre }}
         run: |
           case "$MODO" in buscar|shorts|analizar) ;; *) exit 1;; esac
