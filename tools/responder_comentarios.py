@@ -74,7 +74,7 @@ TOPE, PAUSA = int(os.environ.get("CSF_TOPE") or 15), 4
 
 # Diagnóstico (31-12-2026): el uso de la app estaba al 2.388 % de su límite por hora, casi todo por esos reintentos. Meta manda el
 # porcentaje en la cabecera x-app-usage: al pasar de USO_MAX se dejan los envíos para la pasada siguiente, antes de que los corte.
-USO = {"pct": None}; USO_MAX = 75
+USO = {"pct": None}; USO_MAX = 90
 
 def mira_uso(h):
     v = uso_api(h).get("x-app-usage")
@@ -115,9 +115,8 @@ def es_limite(e):
 def pagina(tok, ig):
     """(id de la página, token de la página) de la cuenta de Instagram, o None. Nunca se imprime."""
     if tok.startswith("IG"): return None
-    for ruta in ("me/accounts", None):
-        try:
-            d = call("GET", ruta, {"fields": "id,access_token,instagram_business_account{id}", "limit": 50}, tok).get("data", []) if ruta else [call("GET", "me", {"fields": "id,instagram_business_account{id}"}, tok)]
+    for ruta in ("me/accounts", "me/assigned_pages"):
+        try: d = call("GET", ruta, {"fields": "id,access_token,instagram_business_account{id}", "limit": 50}, tok).get("data", []); print(f"{ruta}: {len(d)} páginas")
         except RuntimeError as e: print("vía de la página:", str(e)[:120]); continue
         for p in d:
             if str((p.get("instagram_business_account") or {}).get("id")) == str(ig): return p["id"], p.get("access_token") or tok
@@ -149,11 +148,11 @@ def call(method, path, params, tok):
         url += "?" + urllib.parse.urlencode(params)
     else:
         data = json.dumps(params).encode()
-    req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type": "application/json"})
+    req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type": "application/json"}); t0 = time.time()
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             mira_uso(r.headers)
-            if method == "POST" and os.environ.get("CSF_TOPE"): print(f"aceptado {path.split('/')[-1]}: uso {uso_api(r.headers)}")
+            if method == "POST" and path.endswith("/messages"): u = uso_api(r.headers).get("x-app-usage") or {}; print(f"aceptado: {len(json.dumps(params.get('message')))} caracteres, {time.time() - t0:.1f} s, uso {u.get('call_count')} llamadas y {u.get('total_time')} % de tiempo")
             return json.load(r)
     except urllib.error.HTTPError as e:
         mira_uso(e.headers)
@@ -308,14 +307,15 @@ def avisa_no_entregados(faltan):
 
 def enviar(cola, tok, me_id, total, errores, informe, frenado, fr):
     """Segunda fase (31-12-2026). cola = [(fecha, slug, media, comentario, config)]. Con más gente esperando que TOPE entra el modo pico:
-    solo el privado (una llamada por persona en vez de dos) y la respuesta pública queda marcada para cuando baje la cola."""
+    hasta el doble por pasada. Las respuestas públicas van por otro límite (comprobado el 31-12: 1 % de uso), así que se hacen siempre;
+    si una falla, queda marcada y se repite después sin volver a enviar el privado."""
     marcas = lee_marcas(); H = lambda c: huella(c["id"], tok); n_de = {mid: n for _, mid, _, n in informe}
     publicas = [x for x in cola if H(x[3]) in marcas]; faltan = sorted((x for x in cola if H(x[3]) not in marcas), key=lambda x: x[0])
     total["ya_respondidos"] += len(publicas); pico = len(faltan) > TOPE; tope = 1 if fr["espera"] else TOPE * (2 if pico else 1); hechos = 0
     # Alterna el más nuevo (aún está mirando el móvil) y el más antiguo (se le acaban los 7 días)
     orden = [faltan[-1 - k // 2] if k % 2 == 0 else faltan[k // 2] for k in range(len(faltan))]
     lleno = lambda: hechos and (USO["pct"] or 0) >= USO_MAX
-    if pico: print(f"MODO PICO: {len(faltan)} esperando, solo el privado")
+    if pico: print(f"MODO PICO: {len(faltan)} esperando")
     via = pagina(tok, me_id) if cola and not frenado and os.environ.get("CSF_VIA") != "cuenta" else None
     if cola and not frenado: print("vía de envío:", "página" if via else "cuenta")
     manda = lambda c, m: call("POST", f"{via[0] if via else me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": m}, via[1] if via else tok)
@@ -336,7 +336,7 @@ def enviar(cola, tok, me_id, total, errores, informe, frenado, fr):
                 total["con_boton"] = total.get("con_boton", 0) + 1
             else: manda(c, texto)
             hechos += 1; total["enviados"] += 1; n_de[mid]["enviados"] += 1; marcas[H(c)] = datetime.date.today().isoformat()
-            if not pico: call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg)}, tok); marcas.pop(H(c), None)
+            call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg)}, tok); marcas.pop(H(c), None)
         except RuntimeError as e:
             if es_limite(e):
                 frenado = True; total["errores"] += 1; errores.append(f"{slug}: límite de Instagram, se para {frena()} min: {e}"); break
@@ -348,14 +348,14 @@ def enviar(cola, tok, me_id, total, errores, informe, frenado, fr):
             errores.append(f"{slug}: responder: {e}"); total["errores"] += 1
     if total["enviados"] and not frenado and FRENO.exists(): FRENO.unlink(); print("FRENO quitado: Instagram vuelve a aceptar envíos")
     npub = 0
-    if not pico and not frenado:   # las respuestas públicas que quedaron pendientes en el pico
+    if publicas:   # respuestas públicas que quedaron pendientes
         for _, slug, mid, c, cfg in publicas[:TOPE]:
             if (USO["pct"] or 0) >= USO_MAX: break
             time.sleep(PAUSA)
             try: call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg)}, tok); marcas.pop(H(c), None); npub += 1
             except RuntimeError as e:
                 errores.append(f"{slug}: respuesta pública: {e}"); total["errores"] += 1
-                if es_limite(e): frena(); break
+                if es_limite(e): break
     if marcas or MARCAS.exists(): MARCAS.write_text(json.dumps(dict(sorted(marcas.items())), indent=0), encoding="utf-8")
     quedan = len(faltan) - total["enviados"]
     if quedan > 0: print(f"pendientes de enviar: {quedan}")
