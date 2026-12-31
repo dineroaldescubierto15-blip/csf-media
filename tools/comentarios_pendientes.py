@@ -29,14 +29,15 @@ def main():
     if not yo: sys.exit("El token no funciona")
     mio = lambda c: (c.get("from") or {}).get("id") == yo["id"] or c.get("username") == yo.get("username")
     hoy = datetime.datetime.now(datetime.timezone.utc); caps = R.slug_por_caption(); pend, det, tot, falta, todos = [], [], [], [], op("--todos", "").split(",")  # --todos csf-94_,csf-118: además, todos los comentarios de esos Reels (análisis)
+    claves = json.loads((R.ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))   # el aviso de retraso no cuenta como respuesta
     for m in todo(f"{yo['id']}/media", {"fields": "id,caption,timestamp,permalink,comments_count", "limit": 50}, tok, 6):
         if not m.get("comments_count"): continue
-        slug = caps.get(R.caption_key(m.get("caption")), "?")[:7]; n = {"primer": 0, "hilo": 0, "pend1": 0, "pend2": 0, "busca": 0}
+        slug = caps.get(R.caption_key(m.get("caption")), "?")[:7]; n = {"primer": 0, "hilo": 0, "pend1": 0, "pend2": 0, "busca": 0, "retraso": 0, "doble": 0}
         try: C = todo(f"{m['id']}/comments", {"fields": "id,text,timestamp,username,from{id},replies.limit(50){id,text,timestamp,username,from{id}}", "limit": 50}, tok)
         except RuntimeError as e: print(slug, "error:", str(e)[:120]); continue
         if slug in todos: tot.append({"reel": slug, "c": [{"u": c.get("username"), "t": c.get("text"), "f": c["timestamp"], "r": [{"yo": mio(r), "t": r.get("text"), "f": r["timestamp"]} for r in (c.get("replies") or {}).get("data", [])]} for c in C if not mio(c)]})
         for c in C:
-            n["primer"] += 1; H = sorted((c.get("replies") or {}).get("data", []), key=lambda r: r["timestamp"]); n["hilo"] += len(H); ult = max([TS(r["timestamp"]) for r in H if mio(r)], default=None)
+            n["primer"] += 1; H = sorted((c.get("replies") or {}).get("data", []), key=lambda r: r["timestamp"]); n["hilo"] += len(H); rt = [r for r in H if mio(r) and R.es_retraso(r.get("text"), claves)]; n["retraso"] += bool(rt); n["doble"] += len(rt) > 1; ult = max([TS(r["timestamp"]) for r in H if mio(r) and r not in rt], default=None)
             for nivel, x in [(1, c)] + [(2, r) for r in H]:
                 if mio(x): continue
                 if busca and busca in R.norm(x.get("text")): n["busca"] += 1
@@ -45,7 +46,7 @@ def main():
         # Comentarios que Instagram cuenta y la API no entrega (27-12-2026: «Cinco» a secas en csf-165; docs/respuestas.md)
         nl = m["comments_count"] - n["primer"] - n["hilo"]
         if nl >= 5 and (hoy - TS(m["timestamp"])).days < dias: falta.append((slug, nl, m.get("permalink", "")))
-        print(f"{slug}: Instagram cuenta {m['comments_count']} · leídos {n['primer']} + {n['hilo']} en hilos · sin contestar {n['pend1']} + {n['pend2']} en hilos" + (f" · con la palabra buscada {n['busca']}" if busca else ""))
+        print(f"{slug}: Instagram cuenta {m['comments_count']} · leídos {n['primer']} + {n['hilo']} en hilos · sin contestar {n['pend1']} + {n['pend2']} en hilos" + (f" · con la palabra buscada {n['busca']}" if busca else "") + (f" · con aviso de retraso {n['retraso']} (repetidos {n['doble']})" if n["retraso"] else ""))
     print(f"TOTAL sin contestar ({dias} días): {len(pend)}")
     if "--json" in A: json.dump({"pend": det, "todos": tot} if tot else det, open(op("--json", ""), "w"), ensure_ascii=False)  # con textos: solo sale cifrado (stats_crypto.py)
     print("No entregados por la API:", ", ".join(f"{s} {n}" for s, n, _ in falta) or "ninguno")
