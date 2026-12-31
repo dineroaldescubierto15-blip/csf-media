@@ -100,7 +100,7 @@
        "Leche, pan, fruta",
        "Total: 23 €"
       ],
-      "sello": "+3 € AL BOTE"
+      "sello": "+3 €"
      }
     }
    ],
@@ -183,14 +183,14 @@
    }
   },
   {
-   "voz": "De media son cuatro euros y medio por ticket y nunca más de nueve.",
-   "texto": "De media son 4 euros y medio por ticket y nunca más de 9.",
+   "voz": "Nunca son más de nueve euros por ticket y de media se queda en la mitad.",
+   "texto": "Nunca son más de 9 euros por ticket y de media se queda en la mitad.",
    "html": "<div></div>",
    "planos": [
     {
      "accion": "hucha",
      "por": "lo máximo de un ticket",
-     "evento": "9.",
+     "evento": "9",
      "datos": {
       "n": 8,
       "euros": "9 €",
@@ -204,15 +204,15 @@
     "tipo": "compara",
     "titulo": "POR TICKET",
     "a": [
-     "De media",
-     "4,50 €"
-    ],
-    "b": [
      "Máximo",
      "9 €"
     ],
-    "en": "4",
-    "b_en": "9."
+    "b": [
+     "De media",
+     "4,50 €"
+    ],
+    "en": "9",
+    "b_en": "mitad."
    }
   },
   {
