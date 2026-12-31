@@ -1,0 +1,240 @@
+{
+ "slug": "trial-horas-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 615,
+ "portada": {
+  "kicker": "PRECIO REAL",
+  "tema": "negro",
+  "titulo": "Cuestan 13 horas",
+  "cifra": "120 €",
+  "icono": "clock",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "El precio de las cosas en horas de trabajo: unas zapatillas de 120 € son 13 horas.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: el preu de les coses en hores de feina",
+  "gancho": "Estas zapatillas no cuestan 120 euros. Cuestan 13 horas de tu trabajo.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "horas"
+ },
+ "scenes": [
+  {
+   "voz": "Estas zapatillas no cuestan cientoveinte euros. Cuestan trece horas de tu trabajo.",
+   "texto": "Estas zapatillas no cuestan 120 euros. Cuestan 13 horas de tu trabajo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "la etiqueta se gira",
+     "evento": "13",
+     "datos": {
+      "gran": 1,
+      "precio": "120 €",
+      "real": "13 h"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ESTAS ZAPATILLAS",
+    "a": [
+     "En euros",
+     "120 €"
+    ],
+    "b": [
+     "En horas",
+     "13 h"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Mira cómo se calcula y al final tienes la calculadora gratis.",
+   "texto": "Mira cómo se calcula y al final tienes la calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "la división",
+     "evento": "calcula",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Divide lo que cobras limpio entre las horas que trabajas al mes.",
+   "texto": "Divide lo que cobras limpio entre las horas que trabajas al mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "sueldo y horas",
+     "evento": "horas",
+     "datos": {
+      "a": [
+       "Cobras",
+       "1.500 €"
+      ],
+      "b": [
+       "Trabajas",
+       "160 h"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA CUENTA",
+    "a": [
+     "Cobras",
+     "1.500 €"
+    ],
+    "b": [
+     "Trabajas",
+     "160 h"
+    ],
+    "en": "cobras",
+    "b_en": "horas"
+   }
+  },
+  {
+   "voz": "Con mil quinientos euros y cientosesenta horas salen unos nueve euros por hora.",
+   "texto": "Con 1.500 euros y 160 horas salen unos 9 euros por hora.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "nueve euros la hora",
+     "evento": "9",
+     "datos": {
+      "n": 5,
+      "euros": "± 9 €",
+      "txt": "1 h"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UNA HORA TUYA",
+    "cifra": "± 9 €",
+    "sub": "1.500 € ÷ 160 h = 9,38 €",
+    "en": "9",
+    "sub_en": "hora."
+   }
+  },
+  {
+   "voz": "Una cena de veintiocho son tres horas. Un móvil de novecientos son noventaiséis.",
+   "texto": "Una cena de 28 son 3 horas. Un móvil de 900 son 96.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pagar",
+     "por": "la cena, pagada en horas",
+     "evento": "28",
+     "entorno": "cafeteria",
+     "cifra": "28 €"
+    },
+    {
+     "accion": "etiquetas",
+     "por": "el móvil",
+     "evento": "96.",
+     "en": "Un",
+     "datos": {
+      "gran": 1,
+      "precio": "900 €",
+      "real": "96 h"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN HORAS",
+    "a": [
+     "La cena",
+     "3 h"
+    ],
+    "b": [
+     "El móvil",
+     "96 h"
+    ],
+    "en": "3",
+    "b_en": "96."
+   }
+  },
+  {
+   "voz": "No es para no comprar nada. Es para saber si vale esas horas.",
+   "texto": "No es para no comprar nada. Es para saber si vale esas horas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "tú decides",
+     "evento": "horas.",
+     "entorno": "tienda_ropa",
+     "a": [
+      "Sí",
+      "13 h"
+     ],
+     "b": [
+      "No",
+      "13 h"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TÚ DECIDES",
+    "cifra": "¿Vale 13 h?",
+    "sub": "a veces sí",
+    "en": "vale",
+    "sub_en": "horas."
+   }
+  },
+  {
+   "voz": "Comenta fecha y te llega gratis. ¿Cuántas horas costó lo último que compraste?",
+   "texto": "Comenta «FECHA» y te llega gratis. ¿Cuántas horas costó lo último que compraste?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "¿y lo tuyo?",
+     "evento": "horas",
+     "datos": {
+      "gran": 1,
+      "precio": "¿? €",
+      "real": "¿? h"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

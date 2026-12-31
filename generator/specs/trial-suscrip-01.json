@@ -1,0 +1,259 @@
+{
+ "slug": "trial-suscrip-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 612,
+ "portada": {
+  "kicker": "ENERO, REPASO",
+  "tema": "negro",
+  "titulo": "Tus suscripciones",
+  "cifra": "600 €",
+  "icono": "repeat",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Cinco suscripciones de ejemplo son 50 € al mes y 600 € al año: quitar la que no usas devuelve 180 €.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: les subscripcions, sumades a l'any",
+  "gancho": "600 euros al año en cosas que se cobran solas.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "suscrip"
+ },
+ "scenes": [
+  {
+   "voz": "Seiscientos euros al año en cosas que se cobran solas.",
+   "texto": "600 euros al año en cosas que se cobran solas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "datafono",
+     "por": "se cobra solo",
+     "evento": 1.0,
+     "datos": {
+      "cifra": "14 €",
+      "txt": "COBRADO"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SE COBRAN SOLAS",
+    "cifra": "600 €",
+    "sub": "al año",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Haz la cuenta de tus suscripciones. Al final tienes la calculadora gratis.",
+   "texto": "Haz la cuenta de tus suscripciones. Al final tienes la calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "las tuyas, en el banco",
+     "evento": "suscripciones.",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "gratis.",
+    "en": "Al"
+   }
+  },
+  {
+   "voz": "Una de series son catorce euros. Música once y juegos siete.",
+   "texto": "Una de series son 14 euros. Música 11 y juegos 7.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tele",
+     "por": "otro capítulo, otra cuota",
+     "evento": "14",
+     "datos": {
+      "ep": 3,
+      "euros": "14 €"
+     }
+    },
+    {
+     "accion": "notas",
+     "por": "una nota por cuota",
+     "evento": "7.",
+     "en": "Música",
+     "datos": {
+      "dias": [
+       14,
+       11,
+       7
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "CADA MES",
+    "lineas": [
+     [
+      "Series",
+      "14 €",
+      "14"
+     ],
+     [
+      "Música",
+      "11 €",
+      "11"
+     ],
+     [
+      "Juegos",
+      "7 €",
+      "7."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "La nube tres. Y el gimnasio al que fuiste en enero quince.",
+   "texto": "La nube 3. Y el gimnasio al que fuiste en enero 15.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "fui en enero",
+     "evento": "enero",
+     "entorno": "gimnasio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "CADA MES",
+    "lineas": [
+     [
+      "Nube",
+      "3 €",
+      "3."
+     ],
+     [
+      "Gimnasio",
+      "15 €",
+      "15."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Son cincuenta al mes. Parece poco hasta que lo multiplicas por doce.",
+   "texto": "Son 50 al mes. Parece poco hasta que lo multiplicas por 12.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "de cincuenta a seiscientos",
+     "evento": "12.",
+     "datos": {
+      "de": 50,
+      "a": 600,
+      "base": 600
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA MISMA CUENTA",
+    "a": [
+     "Al mes",
+     "50 €"
+    ],
+    "b": [
+     "Al año",
+     "600 €"
+    ],
+    "en": "50",
+    "b_en": "12."
+   }
+  },
+  {
+   "voz": "Quita solo la que no usas. Son cientoochenta euros que vuelven a tu bote.",
+   "texto": "Quita solo la que no usas. Son 180 euros que vuelven a tu bote.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "ciento ochenta, de vuelta",
+     "evento": "180",
+     "datos": {
+      "n": 8,
+      "euros": "+180 €",
+      "txt": "180"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SIN LA QUE NO USAS",
+    "cifra": "+180 €",
+    "sub": "15 € × 12 meses",
+    "en": "180",
+    "sub_en": "bote."
+   }
+  },
+  {
+   "voz": "Comenta colchón y te llega gratis. ¿Cuál quitarías hoy?",
+   "texto": "Comenta «COLCHÓN» y te llega gratis. ¿Cuál quitarías hoy?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "¿cuál quitas?",
+     "evento": "quitarías",
+     "datos": {
+      "f": [
+       [
+        "Gimnasio que no pisas",
+        "15 €"
+       ],
+       [
+        "Series",
+        "14 €"
+       ],
+       [
+        "Música",
+        "11 €"
+       ],
+       [
+        "Juegos",
+        "7 €"
+       ],
+       [
+        "Nube",
+        "3 €"
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

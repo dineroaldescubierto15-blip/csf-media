@@ -1,0 +1,285 @@
+{
+ "slug": "trial-reyes-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 611,
+ "portada": {
+  "kicker": "REGALO DE REYES",
+  "tema": "claro",
+  "titulo": "Un regalo de 10 €",
+  "cifra": "780 €",
+  "icono": "gift",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "JUNTOS",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Un regalo de Reyes que cuesta diez euros: doce sobres, uno por mes, y el primero ya lleno.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: regal de Reis amb 12 sobres (només fins al 5 de gener)",
+  "gancho": "Un regalo de Reyes de 10 euros que acaba el año con 780.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "reyes"
+ },
+ "scenes": [
+  {
+   "voz": "Un regalo de Reyes de diez euros que acaba el año con setecientosochenta.",
+   "texto": "Un regalo de Reyes de 10 euros que acaba el año con 780.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "arbol",
+     "por": "el regalo bajo el árbol",
+     "evento": "780.",
+     "datos": {
+      "cartel": "780 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "REGALO DE REYES",
+    "a": [
+     "Hoy pones",
+     "10 €"
+    ],
+    "b": [
+     "En diciembre",
+     "780 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Son doce sobres y al final tienes el tablero gratis para imprimir.",
+   "texto": "Son 12 sobres y al final tienes el tablero gratis para imprimir.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "doce sobres por llenar",
+     "evento": "12",
+     "datos": {
+      "titol": "12 SOBRES",
+      "n": 12,
+      "cols": 4,
+      "sobre": 1,
+      "vals": [
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80,
+       90,
+       100,
+       110,
+       120
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "imprimir.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Escribes un mes en cada sobre y su cantidad. Enero diez euros y diciembre cientoveinte.",
+   "texto": "Escribes un mes en cada sobre y su cantidad. Enero 10 euros y diciembre 120.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "cada mes, su cantidad",
+     "evento": "120.",
+     "datos": {
+      "titol": "12 SOBRES",
+      "v": [
+       "10 €",
+       "20 €",
+       "30 €",
+       "40 €",
+       "50 €",
+       "60 €",
+       "70 €",
+       "80 €",
+       "90 €",
+       "100 €",
+       "110 €",
+       "120 €"
+      ],
+      "ya": 0,
+      "fins": 12
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CADA MES, 10 € MÁS",
+    "a": [
+     "Enero",
+     "10 €"
+    ],
+    "b": [
+     "Diciembre",
+     "120 €"
+    ],
+    "en": "10",
+    "b_en": "120."
+   }
+  },
+  {
+   "voz": "El de enero lo llenas tú. Ese es el regalo.",
+   "texto": "El de enero lo llenas tú. Ese es el regalo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "los diez primeros los pones tú",
+     "evento": "tú.",
+     "datos": {
+      "n": 4,
+      "euros": "10 €",
+      "txt": "ENE"
+     }
+    },
+    {
+     "accion": "aplaudir",
+     "por": "y ya está empezado",
+     "en": "Ese",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL SOBRE DE ENERO",
+    "cifra": "10 €",
+    "sub": "ya va lleno",
+    "en": "enero",
+    "sub_en": "regalo."
+   }
+  },
+  {
+   "voz": "Los otros once los llena quien lo recibe. O lo hacéis a medias.",
+   "texto": "Los otros 11 los llena quien lo recibe. O lo hacéis a medias.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "o a medias",
+     "evento": "medias.",
+     "datos": {
+      "a": [
+       "Tú",
+       "390 €"
+      ],
+      "b": [
+       "Quien lo recibe",
+       "390 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SI LO HACÉIS A MEDIAS",
+    "a": [
+     "Tú",
+     "390 €"
+    ],
+    "b": [
+     "La otra persona",
+     "390 €"
+    ],
+    "en": "11",
+    "b_en": "medias."
+   }
+  },
+  {
+   "voz": "En diciembre se abren todos el mismo día. Setecientosochenta euros en billetes.",
+   "texto": "En diciembre se abren todos el mismo día. 780 euros en billetes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "los doce llenos",
+     "evento": "780",
+     "datos": {
+      "titol": "12 SOBRES",
+      "n": 12,
+      "cols": 4,
+      "sobre": 1,
+      "todas": 1,
+      "vals": [
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80,
+       90,
+       100,
+       110,
+       120
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN DICIEMBRE",
+    "cifra": "780 €",
+    "sub": "los 12 a la vez",
+    "en": "780",
+    "sub_en": "billetes."
+   }
+  },
+  {
+   "voz": "Comenta fecha y te llega gratis. ¿A quién se lo regalarías?",
+   "texto": "Comenta «FECHA» y te llega gratis. ¿A quién se lo regalarías?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "¿a quién?",
+     "entorno": "cafeteria"
+    },
+    {
+     "accion": "arbol",
+     "por": "llegan los Reyes",
+     "evento": "regalarías?",
+     "en": "quién",
+     "datos": {
+      "cartel": "¿PARA QUIÉN?"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

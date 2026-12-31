@@ -126,7 +126,7 @@ csf-178 (serie en pareja, sin número): 52 semanas en pareja con tablero (cada d
 csf-188 (serie en pareja, sin número): 4 en raya (cada domingo, una ficha cada uno y 10 € por ficha; 42 fichas, 21 domingos, 420 € entre los dos; quien pierde, invita) · RAYA · web `raya.html`; plano nuevo `raya4`.
 csf-148 repite el N.º 9 (mismo guion que csf-94, con el personaje) para comparar solo la imagen.
 
-Siguiente número libre: **76** (ver también «Números usados en plantillas de Reels de prueba»). Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **77** (ver también «Números usados en plantillas de Reels de prueba»). Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Prueba del sentido (27-12-2026, Pol, al rechazar csf-168: «no li acabo de trobar el sentit… te interessos que xoquen, i no te un regal que aporti gaire»)
@@ -136,7 +136,7 @@ Antes de escribir un reto, las tres respuestas deben ser sí:
 3. **¿El regalo sirve de verdad?** Un tablero que se llena, un juego o una calculadora con su caso; un contador suelto no basta.
 
 ## Números usados en plantillas de Reels de prueba (30-12-2026)
-58 = 50 lunes en pareja (`casillas.html?v=lunes50`) · 59 = 60 días (`sesenta`) · 60 = cartón de 25 (`carton`) · 61 = 52 semanas sin orden (`semanas52`) · 62 = 2027 en pareja, 6.000 € (`tabla6000`) · 63 = botella (`contador.html?v=botella`). · 64 = 12 retos en un año (csf-208, `casillas.html?v=doce`) · 65 = reto por niveles (csf-209, `casillas.html?v=niveles`). 66-75 = csf-210 a 219 (31-12-2026, misma tipología que csf-167; `generator/cifra10.py`). **Siguiente número libre: 76.**
+58 = 50 lunes en pareja (`casillas.html?v=lunes50`) · 59 = 60 días (`sesenta`) · 60 = cartón de 25 (`carton`) · 61 = 52 semanas sin orden (`semanas52`) · 62 = 2027 en pareja, 6.000 € (`tabla6000`) · 63 = botella (`contador.html?v=botella`). · 64 = 12 retos en un año (csf-208, `casillas.html?v=doce`) · 65 = reto por niveles (csf-209, `casillas.html?v=niveles`). 66-75 = csf-210 a 219 (31-12-2026, misma tipología que csf-167; `generator/cifra10.py`). 76 = 100 días (`casillas.html?v=cien`, trial-cien-01). **Siguiente número libre: 77.**
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
 - **HECHO en csf-100 (15-12-2026). (Pedido por una seguidora, 14-12-2026: "¿alguna para guardar todos los meses 600 €?")**: reto de ahorro

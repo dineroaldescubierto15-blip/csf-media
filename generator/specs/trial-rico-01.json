@@ -1,0 +1,235 @@
+{
+ "slug": "trial-rico-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 614,
+ "portada": {
+  "kicker": "MISMO SUELDO",
+  "tema": "negro",
+  "titulo": "Parecer rico",
+  "cifra": "19.200 €",
+  "icono": "car",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Mismo sueldo, dos finales: uno paga 320 € al mes en cuotas; la otra los guarda y a los cinco años tiene 19.200 €.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: semblar ric o tenir diners",
+  "gancho": "Uno parece rico y la otra tiene 19.200 euros. Ganan lo mismo.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "rico"
+ },
+ "scenes": [
+  {
+   "voz": "Uno parece rico y la otra tiene diecinueve mil doscientos euros. Ganan lo mismo.",
+   "texto": "Uno parece rico y la otra tiene 19.200 euros. Ganan lo mismo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "el mismo sueldo, dos finales",
+     "evento": "19.200",
+     "datos": {
+      "titulo": "A LOS 5 AÑOS",
+      "a": [
+       "Él",
+       "0 €",
+       0
+      ],
+      "b": [
+       "Ella",
+       "19.200 €",
+       19200
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "GANAN LO MISMO",
+    "a": [
+     "Uno",
+     "Parece rico"
+    ],
+    "b": [
+     "La otra",
+     "19.200 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "La diferencia es una cuota y al final tienes la calculadora gratis.",
+   "texto": "La diferencia es una cuota y al final tienes la calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "susurrar",
+     "por": "la diferencia",
+     "evento": "cuota",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Él estrena coche y móvil. Son trescientosveinte euros al mes.",
+   "texto": "Él estrena coche y móvil. Son 320 euros al mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "lo que estrena él",
+     "evento": "móvil.",
+     "datos": {
+      "titulo": "LO DE ÉL",
+      "lineas": [
+       "Coche nuevo",
+       "Móvil nuevo"
+      ],
+      "sello": "A PLAZOS"
+     }
+    },
+    {
+     "accion": "datafono",
+     "por": "la cuota",
+     "evento": "320",
+     "en": "Son",
+     "datos": {
+      "cifra": "320 €",
+      "txt": "CUOTA"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ÉL · CADA MES",
+    "cifra": "320 €",
+    "sub": "en cuotas",
+    "en": "320",
+    "sub_en": "mes."
+   }
+  },
+  {
+   "voz": "Ella va con uno de segunda mano y guarda esos mismos trescientosveinte.",
+   "texto": "Ella va con uno de segunda mano y guarda esos mismos 320.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "los mismos trescientos veinte",
+     "evento": "320.",
+     "datos": {
+      "n": 7,
+      "euros": "320 €",
+      "txt": "320",
+      "color": "#bfd3c1",
+      "sombra": "#9db8a1"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ELLA · CADA MES",
+    "cifra": "320 €",
+    "sub": "al bote",
+    "en": "320.",
+    "sub_en": "320."
+   }
+  },
+  {
+   "voz": "El primer año él sale mejor en las fotos.",
+   "texto": "El primer año él sale mejor en las fotos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "él sale mejor",
+     "evento": "fotos.",
+     "entorno": "tienda_ropa"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL PRIMER AÑO",
+    "a": [
+     "Él",
+     "Mejor foto"
+    ],
+    "b": [
+     "Ella",
+     "3.840 €"
+    ],
+    "en": "primer",
+    "b_en": "fotos."
+   }
+  },
+  {
+   "voz": "Al quinto él ha pagado las cuotas y ella tiene el dinero. Diecinueve mil doscientos euros sin invertir nada.",
+   "texto": "Al quinto él ha pagado las cuotas y ella tiene el dinero. 19.200 euros sin invertir nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "cinco años guardando",
+     "evento": "19.200",
+     "datos": {
+      "de": 3840,
+      "a": 19200,
+      "base": 19200
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA CUENTA DE ELLA",
+    "cifra": "19.200 €",
+    "sub": "320 € × 60 meses",
+    "en": "19.200",
+    "sub_en": "nada."
+   }
+  },
+  {
+   "voz": "Comenta colchón y te llega gratis. ¿Qué cuota te quitarías mañana?",
+   "texto": "Comenta «COLCHÓN» y te llega gratis. ¿Qué cuota te quitarías mañana?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "¿cuál es la tuya?",
+     "evento": "cuota",
+     "datos": {
+      "gran": 1,
+      "precio": "¿? €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

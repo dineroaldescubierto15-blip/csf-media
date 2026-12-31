@@ -1,0 +1,257 @@
+{
+ "slug": "trial-cuatro-01",
+ "trial": "nuevo",
+ "voice": "csf",
+ "music_seed": 613,
+ "portada": {
+  "kicker": "POR QUÉ NO LLEGAS",
+  "tema": "negro",
+  "titulo": "Un mes no son 4 semanas",
+  "cifra": "135 €",
+  "icono": "calendar-x-2",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Un mes no tiene cuatro semanas: con 600 € para gastar son 135 € por semana, no 150 €.",
+   "entornos": "El objeto del tema a pantalla completa sobre colores vivos; el personaje, para el regalo, la reacción y el remate.",
+   "nuevo": "Tema nuevo para Reels de prueba; planos de objeto propios donde no había (planos.js)."
+  }
+ },
+ "plan": {
+  "trial": "Reel de prueba: tema nuevo",
+  "cambia": "tema nou: per què no arribes a final de mes (el mes no té 4 setmanes)",
+  "gancho": "Un mes no tiene 4 semanas y por eso no llegas al final.",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "cuatro"
+ },
+ "scenes": [
+  {
+   "voz": "Un mes no tiene cuatro semanas y por eso no llegas al final.",
+   "texto": "Un mes no tiene 4 semanas y por eso no llegas al final.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "cuatro semanas… y tres días más",
+     "evento": "final.",
+     "datos": {
+      "mes": 3,
+      "tacha": [
+       29,
+       30,
+       31
+      ],
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LOS DÍAS QUE SE OLVIDAN",
+    "cifra": "+3 días",
+    "sub": "cada mes de 31",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Mira la cuenta y al final tienes tu calculadora gratis.",
+   "texto": "Mira la cuenta y al final tienes tu calculadora gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "la cuenta del mes",
+     "evento": "cuenta",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "LUNES",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Te quedan seiscientos euros para gastar. Divides entre cuatro y salen cientocincuenta por semana.",
+   "texto": "Te quedan 600 euros para gastar. Divides entre 4 y salen 150 por semana.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "sobres4",
+     "por": "cuatro sobres iguales",
+     "evento": "150",
+     "datos": {
+      "s": [
+       [
+        "SEMANA 1",
+        "150 €"
+       ],
+       [
+        "SEMANA 2",
+        "150 €"
+       ],
+       [
+        "SEMANA 3",
+        "150 €"
+       ],
+       [
+        "SEMANA 4",
+        "150 €"
+       ]
+      ],
+      "abre": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "600 € ENTRE 4",
+    "cifra": "150 €",
+    "sub": "por semana",
+    "en": "150",
+    "sub_en": "semana."
+   }
+  },
+  {
+   "voz": "Pero cuatro semanas son veintiocho días. Y al mes le quedan tres con la cuenta a cero.",
+   "texto": "Pero 4 semanas son 28 días. Y al mes le quedan 3 con la cuenta a 0.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "28 días gastados",
+     "evento": "28",
+     "datos": {
+      "mes": 3,
+      "hasta": 28,
+      "gris": 1
+     }
+    },
+    {
+     "accion": "pensar",
+     "por": "¿y estos tres?",
+     "evento": "3",
+     "en": "Y",
+     "entorno": "supermercado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "UN MES DE 31 DÍAS",
+    "a": [
+     "Cuatro semanas",
+     "28 días"
+    ],
+    "b": [
+     "Te faltan",
+     "3 días"
+    ],
+    "en": "28",
+    "b_en": "3"
+   }
+  },
+  {
+   "voz": "El arreglo es dividir por días. Son cientotreintaicinco por semana y te guardas cincuentaiocho para el final.",
+   "texto": "El arreglo es dividir por días. Son 135 por semana y te guardas 58 para el final.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "lo que de verdad puedes gastar",
+     "evento": "135",
+     "datos": {
+      "titulo": "POR SEMANA",
+      "a": [
+       "Entre 4",
+       "150 €",
+       150
+      ],
+      "b": [
+       "Por días",
+       "135 €",
+       135
+      ]
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "los últimos tres días, cubiertos",
+     "evento": "58",
+     "en": "guardas",
+     "datos": {
+      "n": 4,
+      "euros": "58 €",
+      "txt": "29-31"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DIVIDE POR DÍAS",
+    "a": [
+     "Cada semana",
+     "135 €"
+    ],
+    "b": [
+     "Los 3 últimos días",
+     "58 €"
+    ],
+    "en": "135",
+    "b_en": "58"
+   }
+  },
+  {
+   "voz": "Son quince euros menos a la semana. Y llegas al treintaiuno sin pedir nada.",
+   "texto": "Son 15 euros menos a la semana. Y llegas al 31 sin pedir nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "llegas al final",
+     "evento": "31",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA DIFERENCIA",
+    "cifra": "15 €",
+    "sub": "menos cada semana",
+    "en": "15",
+    "sub_en": "semana."
+   }
+  },
+  {
+   "voz": "Comenta lunes y te llega gratis. ¿Qué día se te acaba a ti?",
+   "texto": "Comenta «LUNES» y te llega gratis. ¿Qué día se te acaba a ti?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "¿qué día es el tuyo?",
+     "evento": "día",
+     "datos": {
+      "mes": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "LUNES",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

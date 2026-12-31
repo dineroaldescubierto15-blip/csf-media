@@ -90,3 +90,6 @@ De dónde sale cada tema (vistos el 28 y 29-12; se copia la mecánica, no el gui
 - **Uno cada 2 días** (`SEPF` en `plan_trials.py`), no los 4 de los demás temas: es una prueba de ganchos, y a 4 días duraría dos meses. Orden: de más distinto del original a más parecido.
 - Riesgo: Instagram avisa de que un Reel de prueba puede tener menos alcance si se parece a uno ya publicado. En nuestra cuenta, copias casi iguales han hecho desde 1.600 hasta 15.000 reproducciones: puede salir, pero no es seguro. Si tres seguidas quedan por debajo de 500, se para y se cambian también las escenas.
 - Se compara `reels_skip_rate` entre ellas y con csf-167. Menos de 300 reproducciones: no se decide nada.
+
+## 9. Seis temas para los días 3 a 5 de enero (31-12-2026)
+Esos días faltaban temas distintos. `generator/trials_gener.py`: `cien` (1.000 € en 100 días), `reyes` (regalo de 12 sobres; **solo hasta el 5-1**), `suscrip` (600 € en suscripciones), `cuatro` (un mes no tiene cuatro semanas), `rico` (parecer rico o tener dinero) y `horas` (el precio en horas de trabajo). Elegidos con `docs/nicho.md` §«segunda vuelta». Regalos nuevos: `casillas.html?v=cien` y `util.html?v=semanas|horas|suscrip`.
