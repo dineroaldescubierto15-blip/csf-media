@@ -1,7 +1,7 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 Análisis: Comprar o alquilar se decide por los años que te quedas: dos líneas que se cruzan en el quinto.
 Entornos: banco, biblioteca, cafeteria, calle, oficina, piso_vacio, salon · nuevo: Plano «cursa»: comprar contra alquilar, año a año, con el cruce marcado.
-AVISO: plano «cursa» de 4.7 s: la acción dura 2.6 s y después solo habla; mejor partirlo
+AVISO: plano «cursa» de 4.6 s: la acción dura 2.6 s y después solo habla; mejor partirlo
 AVISO: plano «pensar» de 3.9 s: la acción dura 1.7 s y después solo habla; mejor partirlo
 AVISO: 4.1 s caminando es mucho
 AVISO: plano «saldo» de 3.5 s: la acción dura 1.8 s y después solo habla; mejor partirlo
@@ -15,36 +15,36 @@ AVISO: plano «senalar_tarjeta» de 5.7 s: la acción dura 1.62 s y después sol
 AVISO: plano «cursa» de 5.3 s: la acción dura 2.6 s y después solo habla; mejor partirlo
 AVISO: plano «cursa» de 5.7 s: la acción dura 2.6 s y después solo habla; mejor partirlo
 AVISO: plano «saldo» de 4.1 s: la acción dura 1.8 s y después solo habla; mejor partirlo
-AVISO: plano «balanza» de 8.5 s: la acción dura 2.0 s y después solo habla; mejor partirlo
+AVISO: plano «balanza» de 8.6 s: la acción dura 2.0 s y después solo habla; mejor partirlo
 AVISO: plano «torres» de 5.4 s: la acción dura 2.2 s y después solo habla; mejor partirlo
 AVISO: plano «portatil» de 5.6 s: la acción dura 1.8 s y después solo habla; mejor partirlo
 AVISO: plano «dos_botes» de 6.7 s: la acción dura 2.2 s y después solo habla; mejor partirlo
 AVISO: plano «dos_botes» de 6.5 s: la acción dura 2.2 s y después solo habla; mejor partirlo
 AVISO: plano «fichas» de 5.0 s: la acción dura 2.2 s y después solo habla; mejor partirlo
 AVISO: plano «fichas» de 4.8 s: la acción dura 2.2 s y después solo habla; mejor partirlo
-AVISO: plano «fichas» de 4.0 s: la acción dura 2.2 s y después solo habla; mejor partirlo
+AVISO: plano «fichas» de 3.9 s: la acción dura 2.2 s y después solo habla; mejor partirlo
 AVISO: plano «saludar» de 3.3 s: la acción dura 1.5 s y después solo habla; mejor partirlo
 Plan: 196.0 s, 50 planos, bucle no
     0.00  cursa (clave 4.10)
-    4.66  cursa (clave 4.94)
+    4.64  cursa (clave 4.92)
     6.66  puerta (clave 9.16)
     7.84  pensar (clave 10.34)
    11.76  portatil (clave 12.58)
    14.46  fichas (clave 15.40)
-   18.08  dedo_arriba (clave 18.48)
+   18.06  dedo_arriba (clave 18.48)
    20.04  caminar
    24.16  saldo (clave 26.88)
    27.66  hucha (clave 28.56)
-   31.08  cara
-   33.70  carta (clave 36.54)
+   31.18  cara
+   33.70  carta (clave 36.52)
    37.60  dos_botes (clave 43.02)
    44.08  negar (clave 47.82)
-   49.64  carta (clave 56.70)
-   58.52  torres (clave 60.34)
-   64.80  lavadora (clave 67.52)
+   49.64  carta (clave 56.68)
+   58.50  torres (clave 60.34)
+   64.82  lavadora (clave 67.50)
    65.94  torres (clave 69.38)
-   72.22  encogerse
-   73.66  susurrar (clave 75.72)
+   72.24  encogerse
+   73.66  susurrar (clave 75.70)
    76.32  dedo_arriba (clave 77.88)
    79.08  torres (clave 82.48)
    85.02  cara
@@ -54,26 +54,26 @@ Plan: 196.0 s, 50 planos, bucle no
    93.62  senalar_tarjeta
    99.30  cursa (clave 100.95)
   104.62  cursa (clave 106.31)
-  107.78  cursa (clave 110.30)
+  107.90  cursa (clave 110.28)
   111.94  negar (clave 113.98)
   114.46  pensar (clave 115.06)
   117.02  cursa (clave 121.86)
-  122.74  saldo (clave 123.10)
+  122.76  saldo (clave 123.10)
   126.84  saludar
   129.04  balanza (clave 135.56)
-  137.58  torres (clave 141.42)
+  137.60  torres (clave 141.42)
   142.98  mirar_movil
-  146.00  mirar_movil (clave 148.54)
+  146.02  mirar_movil (clave 148.54)
   149.52  puerta (clave 150.86)
-  152.70  portatil (clave 152.80)
+  152.74  portatil (clave 152.84)
   158.34  dos_botes (clave 162.40)
   165.00  dos_botes (clave 170.62)
   171.52  dedo_arriba
-  173.42  fichas (clave 175.30)
+  173.40  fichas (clave 175.30)
   178.44  fichas (clave 180.00)
   183.26  fichas (clave 184.86)
   184.68  lavadora (clave 192.26)
-  188.62  fichas (clave 190.82)
+  188.76  fichas (clave 190.82)
   192.62  saludar
 Física: 5879 fotogramas · brazo que atraviesa el bote: 0 [] · saltos de brazo: 0 []
 OK /home/runner/work/csf-media/csf-media/posts/yt-llarg-02/reel.mp4 (196.0 s)
