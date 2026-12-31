@@ -1,0 +1,328 @@
+{
+ "slug": "csf-213_reel-reto-ultima-cifra-pareja-3236",
+ "voice": "csf",
+ "music_seed": 903,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 69",
+  "tema": "claro",
+  "titulo": "La última cifra, entre dos",
+  "cifra": "3.236 €",
+  "icono": "users",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "JUNTOS",
+  "entorno": "piso_vacio",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Los dos guardáis cada día la última cifra del día: nunca más de 9 € cada uno y 3.236 € entre los dos en un año.",
+   "entornos": "El calendario, la hucha o el ticket a pantalla completa; el personaje, para la pregunta, la reacción y el regalo.",
+   "nuevo": "El calendario resalta la cifra que se guarda y apaga la otra (xifra)."
+  }
+ },
+ "plan": {
+  "formato": "Misma tipología que csf-167 con otra regla (prueba E23)",
+  "version_de": "csf-167_reel-reto-ultima-cifra-1000",
+  "idea": "Los dos guardáis cada día la última cifra del día: nunca más de 9 € cada uno y 3.236 € entre los dos en un año.",
+  "gancho": "Entre los 2 son 3.236 euros con la última cifra del día.",
+  "ganchos": [
+   "Entre los 2 son 3.236 euros con la última cifra del día."
+  ],
+  "ganxo_tipus": "cifra + regla de una frase",
+  "marc": "ganancia",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "calendario y objetos",
+  "palabra_reto": "CIFRA",
+  "experimentos": [
+   "E17",
+   "E23"
+  ],
+  "fuentes": [
+   "Cálculo propio comprobado en generator/cifra10.py"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Entre los dos son tres mil doscientostreintaiséis euros con la última cifra del día.",
+   "texto": "Entre los 2 son 3.236 euros con la última cifra del día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "la última cifra, por dos",
+     "evento": "última",
+     "datos": {
+      "mes": 1,
+      "xifra": "ultima",
+      "gris": 1,
+      "tacha": [
+       4,
+       13,
+       27
+      ]
+     }
+    },
+    {
+     "accion": "abrazar_pot",
+     "por": "el bote de los dos",
+     "en": "última",
+     "entorno": "piso_vacio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 69",
+    "cifra": "3.236 €",
+    "modo": "ultima",
+    "sub": "los dos, la última cifra del día",
+    "subz": 36
+   }
+  },
+  {
+   "voz": "Es el reto de la cifra en pareja y al final tenéis el tablero gratis.",
+   "texto": "Es el reto de la cifra en pareja y al final tenéis el tablero gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "lo mismo cada uno",
+     "evento": "pareja",
+     "datos": {
+      "titulo": "LO MÁXIMO EN UN DÍA",
+      "a": [
+       "Tú",
+       "9 €",
+       9
+      ],
+      "b": [
+       "Tu pareja",
+       "9 €",
+       9
+      ]
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "hay tablero",
+     "en": "final",
+     "entorno": "piso_vacio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "CIFRA",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Miráis qué día es. El trece ponéis tres euros cada uno y el veintisiete ponéis siete.",
+   "texto": "Miráis qué día es. El 13 ponéis 3 euros cada uno y el 27 ponéis 7.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "tres y tres",
+     "evento": "3",
+     "datos": {
+      "a": [
+       "Tú",
+       "3 €"
+      ],
+      "b": [
+       "Tu pareja",
+       "3 €"
+      ]
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "siete y siete, a la misma hucha",
+     "evento": "7.",
+     "en": "27",
+     "datos": {
+      "n": 9,
+      "euros": "7 + 7 €",
+      "txt": "27"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "ultima",
+    "titulo": "CADA UNO, LA ÚLTIMA CIFRA",
+    "lineas": [
+     [
+      "13",
+      "3 €"
+     ],
+     [
+      "27",
+      "7 €",
+      "27"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Y si uno se olvida? Ese día paga los dos.",
+   "texto": "¿Y si uno se olvida? Ese día paga los 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "xat",
+     "por": "te toca a ti",
+     "evento": "olvida?",
+     "datos": {
+      "nom": "Mi amor 💛",
+      "m": [
+       [
+        "ell",
+        "¿Has puesto los 7 € de hoy?"
+       ],
+       [
+        "jo",
+        "Ups… 😅"
+       ],
+       [
+        "ell",
+        "¡Pues pones los dos!"
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿UNO SE OLVIDA?",
+    "cifra": "Paga los dos",
+    "sub": "la norma del juego",
+    "en": "olvida?",
+    "sub_en": "2."
+   }
+  },
+  {
+   "voz": "En un mes juntáis doscientossetentaidós euros casi sin hablar del tema.",
+   "texto": "En un mes juntáis 272 euros casi sin hablar del tema.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "un mes entero de los dos",
+     "evento": "272",
+     "datos": {
+      "mes": 1,
+      "xifra": "ultima",
+      "hasta": 31,
+      "euros": "272 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UN MES DE 31 DÍAS",
+    "cifra": "272 €",
+    "sub": "136 € cada uno",
+    "en": "272",
+    "sub_en": "tema."
+   }
+  },
+  {
+   "voz": "A los siete meses y medio ya son dos mil euros. Un viaje sin tocar la cuenta.",
+   "texto": "A los 7 meses y medio ya son 2.000 euros. Un viaje sin tocar la cuenta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "bote_playa",
+     "por": "el viaje de los dos",
+     "evento": "viaje",
+     "datos": {
+      "cartel": "2.000 €",
+      "bote": "VIAJE"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN 7 MESES Y MEDIO",
+    "cifra": "2.000 €",
+    "sub": "entre los dos",
+    "en": "2.000",
+    "sub_en": "cuenta."
+   }
+  },
+  {
+   "voz": "Y al año son mil seiscientosdieciocho euros cada uno.",
+   "texto": "Y al año son 1.618 euros cada uno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "los dos botes llenos",
+     "evento": "1.618",
+     "datos": {
+      "a": [
+       "Tú",
+       "1.618 €"
+      ],
+      "b": [
+       "Tu pareja",
+       "1.618 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN UN AÑO",
+    "a": [
+     "Tú",
+     "1.618 €"
+    ],
+    "b": [
+     "Tu pareja",
+     "1.618 €"
+    ],
+    "en": "1.618",
+    "b_en": "uno."
+   }
+  },
+  {
+   "voz": "Comenta cifra y te llega gratis. ¿Quién de los dos se olvidaría antes?",
+   "texto": "Comenta «CIFRA» y te llega gratis. ¿Quién de los 2 se olvidaría antes?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "dilo abajo",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "balanza",
+     "por": "¿tú o tu pareja?",
+     "evento": "olvidaría",
+     "en": "Quién",
+     "entorno": "cocina",
+     "a": [
+      "Tú",
+      "¿?"
+     ],
+     "b": [
+      "Tu pareja",
+      "¿?"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "TABLERO GRATIS",
+    "palabra": "CIFRA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

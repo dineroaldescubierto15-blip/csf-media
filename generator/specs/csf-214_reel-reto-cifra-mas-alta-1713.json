@@ -1,0 +1,300 @@
+{
+ "slug": "csf-214_reel-reto-cifra-mas-alta-1713",
+ "voice": "csf",
+ "music_seed": 904,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 70",
+  "tema": "oro",
+  "titulo": "La cifra más alta",
+  "cifra": "1.713 €",
+  "icono": "arrow-up-1-0",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "VIAJE",
+  "entorno": "aeropuerto",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Cada día guardas la cifra más alta del día: el 13, 3 €; el 27, 7 €; el 20, 2 €. Mil euros en siete meses.",
+   "entornos": "El calendario, la hucha o el ticket a pantalla completa; el personaje, para la pregunta, la reacción y el regalo.",
+   "nuevo": "El calendario resalta la cifra que se guarda y apaga la otra (xifra)."
+  }
+ },
+ "plan": {
+  "formato": "Misma tipología que csf-167 con otra regla (prueba E23)",
+  "version_de": "csf-167_reel-reto-ultima-cifra-1000",
+  "idea": "Cada día guardas la cifra más alta del día: el 13, 3 €; el 27, 7 €; el 20, 2 €. Mil euros en siete meses.",
+  "gancho": "Son 1.000 euros para el verano mirando la cifra más alta del día.",
+  "ganchos": [
+   "Son 1.000 euros para el verano mirando la cifra más alta del día."
+  ],
+  "ganxo_tipus": "cifra + regla de una frase",
+  "marc": "ganancia",
+  "bucle": "la cifra de la portada se paga hacia el final",
+  "visual": "calendario y objetos",
+  "palabra_reto": "CIFRA",
+  "experimentos": [
+   "E17",
+   "E23"
+  ],
+  "fuentes": [
+   "Cálculo propio comprobado en generator/cifra10.py"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil euros para el verano mirando la cifra más alta del día.",
+   "texto": "Son 1.000 euros para el verano mirando la cifra más alta del día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "la más alta de cada día",
+     "evento": "alta",
+     "datos": {
+      "mes": 1,
+      "xifra": "max",
+      "gris": 1,
+      "tacha": [
+       9,
+       13,
+       27,
+       20
+      ]
+     }
+    },
+    {
+     "accion": "celebrar",
+     "por": "mil para el verano",
+     "en": "alta",
+     "entorno": "aeropuerto"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "mes",
+    "titulo": "RETOS DE AHORRO 2027 · N.º 70",
+    "cifra": "1.000 €",
+    "modo": "max",
+    "sub": "la cifra más alta de cada día",
+    "subz": 36
+   }
+  },
+  {
+   "voz": "Es el reto de la cifra más alta y al final tienes la plantilla gratis.",
+   "texto": "Es el reto de la cifra más alta y al final tienes la plantilla gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "nueve, lo máximo",
+     "evento": "alta",
+     "datos": {
+      "n": 8,
+      "euros": "9 €",
+      "txt": "29"
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "hay regalo",
+     "en": "final",
+     "entorno": "aeropuerto"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PLANTILLA GRATIS",
+    "palabra": "CIFRA",
+    "palabra_en": "gratis.",
+    "en": "final"
+   }
+  },
+  {
+   "voz": "Miras los dos números del día y guardas el mayor. El trece son tres euros y el treintaiuno también.",
+   "texto": "Miras los 2 números del día y guardas el mayor. El 13 son 3 euros y el 31 también.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "trece y treinta y uno: gana el tres",
+     "evento": "mayor.",
+     "datos": {
+      "mes": 1,
+      "xifra": "max",
+      "gris": 1,
+      "tacha": [
+       13,
+       31
+      ]
+     }
+    },
+    {
+     "accion": "sacar_moneda",
+     "por": "tres euros",
+     "evento": "3",
+     "en": "13",
+     "entorno": "tienda_ropa"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "ultima",
+    "titulo": "GUARDAS LA MÁS ALTA",
+    "lineas": [
+     [
+      "13",
+      "3 €"
+     ],
+     [
+      "31",
+      "3 €",
+      "31"
+     ]
+    ],
+    "qual": "max"
+   }
+  },
+  {
+   "voz": "¿Y el veinte? Dos euros. Aquí no hay ningún día gratis.",
+   "texto": "¿Y el 20? 2 euros. Aquí no hay ningún día gratis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿y el veinte?",
+     "evento": "20?",
+     "entorno": "tienda_ropa"
+    },
+    {
+     "accion": "negar",
+     "por": "ninguno gratis",
+     "evento": "ningún",
+     "en": "Aquí",
+     "entorno": "tienda_ropa"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "ultima",
+    "titulo": "¿Y EL DÍA 20?",
+    "lineas": [
+     [
+      "20",
+      "¿?"
+     ],
+     [
+      "20",
+      "2 €",
+      "2"
+     ]
+    ],
+    "qual": "max"
+   }
+  },
+  {
+   "voz": "Por eso va más rápido. Un mes son cientocuarentaicinco euros.",
+   "texto": "Por eso va más rápido. Un mes son 145 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "un mes entero",
+     "evento": "145",
+     "datos": {
+      "mes": 1,
+      "xifra": "max",
+      "hasta": 31,
+      "euros": "145 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UN MES DE 31 DÍAS",
+    "cifra": "145 €",
+    "sub": "menos de 5 € al día",
+    "en": "145",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "En siete meses llegas a mil euros y las vacaciones ya no van a la tarjeta.",
+   "texto": "En 7 meses llegas a 1.000 euros y las vacaciones ya no van a la tarjeta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "bote_playa",
+     "por": "el bote del viaje",
+     "evento": "vacaciones",
+     "datos": {
+      "cartel": "1.000 €",
+      "bote": "VIAJE"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN 7 MESES",
+    "cifra": "1.000 €",
+    "sub": "empieces cuando empieces",
+    "en": "1.000",
+    "sub_en": "tarjeta."
+   }
+  },
+  {
+   "voz": "¿Y si sigues el año entero? Son mil setecientostrece euros.",
+   "texto": "¿Y si sigues el año entero? Son 1.713 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "del verano a fin de año",
+     "evento": "1.713",
+     "datos": {
+      "de": 1000,
+      "a": 1713,
+      "base": 1713
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN UN AÑO",
+    "cifra": "1.713 €",
+    "sub": "a la mitad, 856,50 €",
+    "en": "1.713",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Comenta cifra y te llega gratis. ¿Adónde irías con mil euros?",
+   "texto": "Comenta «CIFRA» y te llega gratis. ¿Adónde irías con 1.000 euros?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "aplaudir",
+     "por": "¡a por ello!",
+     "entorno": "aeropuerto"
+    },
+    {
+     "accion": "bote_playa",
+     "por": "¿adónde irías?",
+     "evento": "irías",
+     "en": "Adónde",
+     "datos": {
+      "cartel": "¿ADÓNDE?",
+      "bote": "VIAJE"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PLANTILLA GRATIS",
+    "palabra": "CIFRA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

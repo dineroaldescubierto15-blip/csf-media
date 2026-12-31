@@ -112,11 +112,21 @@ más que cualquier otro). Qué tenía, para repetirlo en los próximos retos:
 | 55 | csf-204 | Cada domingo guardas el día en que naciste: el 17, 17 €. 52 domingos, 884 €. Del 1 (52 €) al 31 (1.612 €). Sustituye a csf-128 · CUMPLE | web `plantillas/edad.html?v=cumple` |
 | 56 | csf-205 | Un reto corto: 21 días. El primero, 1 €; el último, 21 €. 231 € en tres semanas y empieza cuando quieras. Sustituye a csf-108 · 21 | web `plantillas/casillas.html?v=dias21` |
 | 57 | csf-206 | Cada moneda de 2 € que te llega, al bote: no se gasta nunca. Con una al día, 730 € al año. Sustituye a csf-172 · MONEDA | web `plantillas/contador.html?v=moneda` |
+| 66 | csf-210 | Cada día guardas la primera cifra del día: el 13, 1 €; el 27, 2 €. Pasado el día 9, nunca más de 3 €. · CIFRA | web `calendario-versiones.html?v=primera` |
+| 67 | csf-211 | Solo los días pares, el número del día: el 2, 2 €; el 28, 28 €. Los impares, libres. · CALENDARIO | web `calendario-versiones.html?v=pares` |
+| 68 | csf-212 | Cada noche miras el saldo y apartas la última cifra: 847 € → 7 €. La cuenta acaba siempre en cero. · CIFRA | web `contador.html?v=saldo` |
+| 69 | csf-213 | Los dos guardáis cada día la última cifra del día: nunca más de 9 € cada uno y 3.236 € entre los dos en un año. · CIFRA | web `calendario-versiones.html?v=ultima2` |
+| 70 | csf-214 | Cada día guardas la cifra más alta del día: el 13, 3 €; el 27, 7 €; el 20, 2 €. Mil euros en siete meses. · CIFRA | web `calendario-versiones.html?v=alta` |
+| 71 | csf-215 | La última cifra del día, solo de lunes a viernes: 1.167 € en 2027 y los fines de semana, libres. · LUNES | web `calendario-versiones.html?v=ultimalv` |
+| 72 | csf-216 | Solo tres días al mes, los que acaban en cinco: 5, 15 y 25 €. 45 € al mes y 540 € al año. · CALENDARIO | web `calendario-versiones.html?v=acaba5` |
+| 73 | csf-217 | La última cifra del día en monedas de 10 céntimos: el 27, siete monedas. 1.618 monedas, 161,80 € y unos 6,6 kilos. · CIFRA | web `calendario-versiones.html?v=peques` |
+| 74 | csf-218 | Cada vez que pagas, guardas la última cifra de los euros del ticket: 23 € → 3 €. Con cuatro compras por semana, unos 936 € al año. · CIFRA | web `contador.html?v=ticket` |
+| 75 | csf-219 | Solo febrero, 28 días: el número del día. 406 €; la primera mitad, 105 €; la última semana, 175 €. · CALENDARIO | web `calendario-versiones.html?v=febrero` |
 csf-178 (serie en pareja, sin número): 52 semanas en pareja con tablero (cada domingo, el número de la semana: 1.378 € cada uno, 2.756 € entre dos; al revés para que diciembre sea 1 €) · PAREJA · web `casillas.html?v=semanas`.
 csf-188 (serie en pareja, sin número): 4 en raya (cada domingo, una ficha cada uno y 10 € por ficha; 42 fichas, 21 domingos, 420 € entre los dos; quien pierde, invita) · RAYA · web `raya.html`; plano nuevo `raya4`.
 csf-148 repite el N.º 9 (mismo guion que csf-94, con el personaje) para comparar solo la imagen.
 
-Siguiente número libre: **58**. Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
+Siguiente número libre: **76** (ver también «Números usados en plantillas de Reels de prueba»). Los números no tienen que salir en orden estricto (dependen de cuándo apruebe Pol),
 pero cada reto conserva el suyo.
 
 ## Prueba del sentido (27-12-2026, Pol, al rechazar csf-168: «no li acabo de trobar el sentit… te interessos que xoquen, i no te un regal que aporti gaire»)
@@ -126,7 +136,7 @@ Antes de escribir un reto, las tres respuestas deben ser sí:
 3. **¿El regalo sirve de verdad?** Un tablero que se llena, un juego o una calculadora con su caso; un contador suelto no basta.
 
 ## Números usados en plantillas de Reels de prueba (30-12-2026)
-58 = 50 lunes en pareja (`casillas.html?v=lunes50`) · 59 = 60 días (`sesenta`) · 60 = cartón de 25 (`carton`) · 61 = 52 semanas sin orden (`semanas52`) · 62 = 2027 en pareja, 6.000 € (`tabla6000`) · 63 = botella (`contador.html?v=botella`). · 64 = 12 retos en un año (csf-208, `casillas.html?v=doce`) · 65 = reto por niveles (csf-209, `casillas.html?v=niveles`). **Siguiente número libre: 66.**
+58 = 50 lunes en pareja (`casillas.html?v=lunes50`) · 59 = 60 días (`sesenta`) · 60 = cartón de 25 (`carton`) · 61 = 52 semanas sin orden (`semanas52`) · 62 = 2027 en pareja, 6.000 € (`tabla6000`) · 63 = botella (`contador.html?v=botella`). · 64 = 12 retos en un año (csf-208, `casillas.html?v=doce`) · 65 = reto por niveles (csf-209, `casillas.html?v=niveles`). 66-75 = csf-210 a 219 (31-12-2026, misma tipología que csf-167; `generator/cifra10.py`). **Siguiente número libre: 76.**
 
 ## Ideas para los próximos (verifica cada cifra el día que lo uses)
 - **HECHO en csf-100 (15-12-2026). (Pedido por una seguidora, 14-12-2026: "¿alguna para guardar todos los meses 600 €?")**: reto de ahorro

@@ -60,7 +60,7 @@ def rasgos(t):
     """Rasgos objetivos del guion, sin opinión."""
     port, g = t.lower().split("guion: "); port = port.replace("portada: ", "")
     reto = bool(re.search(r"es el reto|reto de|del reto|el reto|es el duelo|las reglas\. ", g)); regla = "la regla: " in g
-    cal = bool(re.search(r"mirando el (calendario|mes)|número del (día|mes)|lunes a viernes|los (findes|domingos)|sumando la fecha|mirando la fecha|días pares|medio calendario|calendario al revés|última cifra del día", g))
+    cal = bool(re.search(r"mirando el (calendario|mes)|número del (día|mes)|lunes a viernes|los (findes|domingos)|sumando la fecha|mirando la fecha|días pares|medio calendario|calendario al revés|(primera|última) cifra del día|cifra más alta del día|días (que )?acaban? en|mes más corto|un día sí y otro no", g))
     tab = bool(re.search(r"número del día|sobres numerados|casillas|del uno al (cien|cuarenta|cincuenta)", g)) and not re.search(r"día más el mes|sumas? las cifras", g)  # tablero numerado: el número que ves son los euros (docs/formula-exitos.md, 27-12-2026)
     n = [float(x.replace(".", "").replace(",", ".")) for x in re.findall(r"(\d{1,3}(?:\.\d{3})+|\d+(?:,\d+)?) ?€", port)]
     return {"reto": reto, "regla": regla, "calendario": cal and (reto or regla), "tablero": tab and (reto or regla), "cifra": max(n) if n else 0}
