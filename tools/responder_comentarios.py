@@ -70,7 +70,7 @@ def cierre(cfg):
 # reached» y cada pasada reintentaba cientos de comentarios, sin que saliera ninguno en horas. Ahora, al primer rechazo por límite
 # se paran los envíos y se vuelve a probar con UNO al cabo de 10, 20, 40 y 60 min; al recuperarse, como mucho TOPE por pasada y espaciados.
 FRENO = pathlib.Path(tempfile.gettempdir()) / "csf_freno.json"
-TOPE, PAUSA = 15, 4
+TOPE, PAUSA = int(os.environ.get("CSF_TOPE") or 15), 4
 
 def es_limite(e):
     return bool(re.search(r"code (4|17|32|613|80002|80006)[,)]", str(e)))
@@ -111,7 +111,7 @@ def call(method, path, params, tok):
         except Exception:
             err = {}
         if method == "POST":  # qué envío falla: el privado (messages) o la respuesta pública (replies)
-            print(f"rechazado {path.split('/')[-1]}: code {err.get('code')}, subcode {err.get('error_subcode')}, uso {uso_api(e.headers)}")
+            print(f"rechazado {path.split('/')[-1]}: code {err.get('code')}, subcode {err.get('error_subcode')}, uso {uso_api(e.headers)}, tipo {err.get('type')}, transitorio {err.get('is_transient')}, aviso {err.get('error_user_title')!r}: {(err.get('error_user_msg') or '')[:200]!r}")
         raise RuntimeError(f"HTTP {e.code}: {err.get('message', '')[:160]} (code {err.get('code')}, subcode {err.get('error_subcode')})")
 
 def norm(s):
