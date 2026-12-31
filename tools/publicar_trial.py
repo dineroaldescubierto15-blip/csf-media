@@ -8,7 +8,7 @@ Guarda en trials/publicados.json el id del vídeo: así se leen sus estadística
 import datetime, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent; REG = ROOT / "trials" / "publicados.json"; VER = "v25.0"
 
-def call(method, url, params):
+def call(method, url, params, intentos=6):
     q = urllib.parse.urlencode(params)
     req = urllib.request.Request(url if method == "POST" else url + "?" + q, data=q.encode() if method == "POST" else None, method=method)
     try:
@@ -17,6 +17,8 @@ def call(method, url, params):
     except urllib.error.HTTPError as e:
         try: x = json.loads(e.read()).get("error", {})
         except ValueError: x = {}
+        if x.get("code") in (4, 17, 32, 613) and intentos > 1:   # límite de uso de la app: no se ha hecho nada; se espera y se repite (31-12-2026)
+            print("Límite de uso de Instagram: espero 90 s"); time.sleep(90); return call(method, url, params, intentos - 1)
         sys.exit(f"Instagram dice que no: HTTP {e.code} · código {x.get('code')}/{x.get('error_subcode')} · {x.get('message')} · {x.get('error_user_title') or ''} {x.get('error_user_msg') or ''}")
 
 def leer(url, params):
@@ -83,7 +85,7 @@ def main():
     if modo == "probar":
         print(f"PRUEBA OK: Instagram acepta {slug} como Reel de prueba. No se ha publicado."); return
     mid = call("POST", f"{base}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})["id"]
-    link = call("GET", f"{base}/{mid}", {"fields": "permalink", "access_token": tok}).get("permalink")
+    link = leer(f"{base}/{mid}", {"fields": "permalink", "access_token": tok}).get("permalink")
     reg["publicados"][slug] = {"media_id": mid, "permalink": link, "fecha": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), **({"franja": os.environ["FRANJA"]} if os.environ.get("FRANJA") else {})}
     REG.parent.mkdir(exist_ok=True); REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"PUBLICADO COMO PRUEBA: {slug} · {link}")

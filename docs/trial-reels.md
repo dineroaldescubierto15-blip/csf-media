@@ -93,3 +93,7 @@ De dónde sale cada tema (vistos el 28 y 29-12; se copia la mecánica, no el gui
 
 ## 9. Seis temas para los días 3 a 5 de enero (31-12-2026)
 Esos días faltaban temas distintos. `generator/trials_gener.py`: `cien` (1.000 € en 100 días), `reyes` (regalo de 12 sobres; **solo hasta el 5-1**), `suscrip` (600 € en suscripciones), `cuatro` (un mes no tiene cuatro semanas), `rico` (parecer rico o tener dinero) y `horas` (el precio en horas de trabajo). Elegidos con `docs/nicho.md` §«segunda vuelta». Regalos nuevos: `casillas.html?v=cien` y `util.html?v=semanas|horas|suscrip`.
+
+### Franjas perdidas y límite de Instagram (31-12-2026)
+El 31-12 no salieron las tres primeras: los regalos de csf-167 mantenían el uso de la app al 90-99 % e Instagram rechazó la publicación (código 4). Desde entonces: 1) mientras queden aprobados de hoy por
+salir (8:00-18:00), el contestador solo usa hasta el 50 % del límite; 2) si Instagram rechaza por límite, `publicar_trial.py` espera y repite; 3) `plan_trials.py toca` recupera las franjas perdidas del día hasta las 18:00, con 45 min entre vídeos.

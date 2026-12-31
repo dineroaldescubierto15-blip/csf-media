@@ -76,6 +76,14 @@ TOPE, PAUSA = int(os.environ.get("CSF_TOPE") or 15), 4
 # porcentaje en la cabecera x-app-usage: al pasar de USO_MAX se dejan los envíos para la pasada siguiente, antes de que los corte.
 USO = {"pct": None}; USO_MAX = 90
 
+def reserva():
+    """Con Reels de prueba aprobados pendientes hoy, los regalos solo usan una parte del límite: publicar gasta del mismo (31-12-2026: no salieron tres)."""
+    global USO_MAX
+    try:
+        import plan_trials; n = plan_trials.quedan_hoy()
+    except Exception as e: print("reserva:", type(e).__name__); return
+    if n: USO_MAX = 50; print(f"reserva para {n} Reels de prueba: tope de uso {USO_MAX} %")
+
 def mira_uso(h):
     v = uso_api(h).get("x-app-usage")
     if v: USO["pct"] = max([x for x in v.values() if isinstance(x, (int, float))], default=None)
@@ -404,6 +412,7 @@ def main():
         sys.exit("Falta IG_TOKEN.")
     probar = "--probar" in sys.argv
     dias = int(sys.argv[sys.argv.index("--dias") + 1]) if "--dias" in sys.argv else 7
+    reserva()
     claves = json.loads((ROOT / "respuestas" / "claves.json").read_text(encoding="utf-8"))
     comodin = claves.get("comodin", "RETO")
     global BASE

@@ -59,6 +59,7 @@ jobs:
           (python3 -u tools/dm_boton.py --toques --minutos 84 2>&1 || true) & toques=$!  # salida en directo: si la pasada se corta, el registro no se pierde
           for i in $(seq 1 18); do
             echo "== Pasada $i ($(date -u +%H:%M) UTC)"
+            git fetch -q origin main && git checkout origin/main -- trials 2>/dev/null || true  # Reels de prueba: qué queda por salir hoy
             python3 tools/responder_comentarios.py > pasada.log 2>&1 && rc=0 || rc=$?
             cat pasada.log
             if [ "$rc" -ne 0 ] || grep -q "^ERROR:" pasada.log; then nerr=$((nerr+1)); echo "pasada $i con errores"; fi
@@ -75,8 +76,9 @@ jobs:
             # tiktok-publicar.yml; ese workflow no publica dos en la misma franja.
             hm=$(TZ=Europe/Madrid date +%H%M)
             # Reels de prueba a su hora (29-12-2026): lanza trials-dia.yml, que solo publica lo aprobado y uno por franja.
-            if { [ "$hm" -ge 0900 ] && [ "$hm" -le 0915 ]; } || { [ "$hm" -ge 1000 ] && [ "$hm" -le 1015 ]; } || { [ "$hm" -ge 1115 ] && [ "$hm" -le 1130 ]; } || { [ "$hm" -ge 1230 ] && [ "$hm" -le 1245 ]; } || { [ "$hm" -ge 1400 ] && [ "$hm" -le 1415 ]; }; then
-              if [ "${prova:-}" != "${hm:0:2}" ]; then gh api -X POST "repos/${{ github.repository }}/actions/workflows/trials-dia.yml/dispatches" -f ref=main && prova=${hm:0:2} && echo "Reel de prueba: franja lanzada ($hm)"; fi
+            # 31-12-2026: se mira en cada pasada; una franja que falla se repite y las perdidas del día se recuperan (plan_trials.py toca).
+            if [ -n "$(python3 tools/plan_trials.py toca)" ] && [ $(( $(date +%s) - ${prova:-0} )) -gt 900 ]; then
+              gh api -X POST "repos/${{ github.repository }}/actions/workflows/trials-dia.yml/dispatches" -f ref=main && prova=$(date +%s) && echo "Reel de prueba: lanzado ($hm)"
             fi
             if { [ "$hm" -ge 1355 ] && [ "$hm" -le 1430 ]; } || { [ "$hm" -ge 1755 ] && [ "$hm" -le 1830 ]; } || { [ "$hm" -ge 2025 ] && [ "$hm" -le 2100 ]; }; then
               if [ "${lanzada:-}" != "${hm:0:2}" ]; then
@@ -92,6 +94,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q HEAD -- trials tiktok/publicados.json respuestas/claves.json 2>/dev/null || true  # copias de lectura: no se suben
           for f in tiktok/comentarios.json nicho/comentados.json respuestas/avisos.json respuestas/enviados.json; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && exit 0
           git commit -m "TikTok: comentarios contestados"
