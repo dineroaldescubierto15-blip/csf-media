@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 R = pathlib.Path(__file__).resolve().parent.parent; F = R / "trials/plan.json"; MAD = ZoneInfo("Europe/Madrid")
 HORAS = ["09:00", "10:00", "11:15", "12:30", "14:00"]   # por la mañana, cada 1 h - 1 h 30 (Pol, 29-12-2026); los del feed salen a las 10:30, 13:30 y 19:30
 SEP = 4   # días mínimos entre dos vídeos del mismo tema (30-12-2026, Pol: «tants dies seguits fent els mateixos… esperem uns dies a repetir»)
+SEPF = {"ultima": 2}   # 31-12-2026: los 15 ganchos de csf-167 son una prueba de ganchos que pidió Pol; a uno cada 2 días se acaban en enero
 MARGEN = 55   # minutos: si GitHub llega tarde, aún sale en su franja
 FAM = lambda s: re.sub(r"^trial-|-\d+$", "", s); OK = re.compile(r"trial-[a-z0-9-]{3,50}")
 
@@ -36,7 +37,7 @@ def planifica(dias=7, ahora=None):
         dia = [FAM(s) for q, s in P["pla"].items() if q[:10] == k[:10]]; antes = [FAM(P["pla"][q]) for q in sorted(P["pla"]) if q < k][-1:]
         # 29-12-2026 (Pol): en un mismo día no se repite tipo; si no hay cinco tipos con vídeos, la franja queda vacía hasta que haya versiones nuevas
         d = datetime.date.fromisoformat(k[:10]); usos = [(FAM(x), q[:10]) for q, x in P["pla"].items() if q >= f"{ahora:%Y-%m-%dT%H:%M}"] + [(FAM(x), v["fecha"][:10]) for x, v in ya.items()]
-        cand = [f for f in colas if f not in dia and all(g != f or abs((d - datetime.date.fromisoformat(z)).days) >= SEP for g, z in usos)]
+        cand = [f for f in colas if f not in dia and all(g != f or abs((d - datetime.date.fromisoformat(z)).days) >= SEPF.get(f, SEP) for g, z in usos)]
         if not cand: continue
         f = min(cand, key=lambda f: (f in antes, -len(colas[f]))); P["pla"][k] = colas[f].pop(0)
         if not colas[f]: del colas[f]

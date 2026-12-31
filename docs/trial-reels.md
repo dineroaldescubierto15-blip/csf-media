@@ -83,3 +83,10 @@ De dónde sale cada tema (vistos el 28 y 29-12; se copia la mecánica, no el gui
 | Pareja | A | B | Qué cambia | Resultado |
 |---|---|---|---|---|
 | 1 | csf-177 (calendario) | csf-184 (personaje y cifra) | escena 1 | pendiente de que Pol las suba |
+
+## 8. Quince ganchos de un mismo Reel: la última cifra (31-12-2026, petición de Pol)
+`generator/trials_ultima.py` → `trial-ultima-01…15`. Es csf-167 desde la escena 2: solo cambian la primera frase, su dibujo, el color del polo y tres frases con fecha fija, para que sirvan se publiquen el día que se publiquen.
+- Familias de gancho: cifra primero (01, 11, 12, 14), instrucción que se hace al momento (02, 03), consecuencia o reto personal (04, 05, 07), contraste (06, 09, 13, 15), objeto de casa (08) y compartir (10).
+- **Uno cada 2 días** (`SEPF` en `plan_trials.py`), no los 4 de los demás temas: es una prueba de ganchos, y a 4 días duraría dos meses. Orden: de más distinto del original a más parecido.
+- Riesgo: Instagram avisa de que un Reel de prueba puede tener menos alcance si se parece a uno ya publicado. En nuestra cuenta, copias casi iguales han hecho desde 1.600 hasta 15.000 reproducciones: puede salir, pero no es seguro. Si tres seguidas quedan por debajo de 500, se para y se cambian también las escenas.
+- Se compara `reels_skip_rate` entre ellas y con csf-167. Menos de 300 reproducciones: no se decide nada.
