@@ -34,3 +34,9 @@ Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Nada sale h
 2. **A mano al principio** (gratis): vídeo, título, descripción y miniatura listos en `posts/<slug>/youtube.json`.
 3. **Automático (Zernio)**: `youtube-publicar.yml`. El plan gratuito tiene 2 cuentas y ya están ocupadas (comprobado el 29-12-2026); una más costaba 6 $ al mes según su web. La API propia de Google deja los vídeos en privado hasta pasar una auditoría.
 4. Orden: `youtube/cola.json`, solo con vídeos aprobados por Pol.
+
+## 6. Estado (31-12-2026)
+- Pol da el visto bueno al formato. Falta que cree el canal: pasos, textos, banner y orden de salida en `youtube/canal/LLEGEIX-ME.md`.
+- **Zernio**: las dos plazas gratuitas están ocupadas por dos cuentas de TikTok. Si una no se usa y Pol la desconecta, YouTube entra gratis en su sitio.
+- Segundo largo: `yt-llarg-02`, ¿alquilar o comprar? (`generator/llargs2.py`, con la simulación dentro). Es el tema que más se dispara en canales pequeños de vídeo largo (docs/nicho.md, segunda vuelta).
+- Siguientes temas largos por demanda: cambios de 2027 que afectan a tu casa (BOE), reset de enero paso a paso. «Finanzas en pareja» y «qué hago con mi nómina» casi no se buscan en vídeo largo.
