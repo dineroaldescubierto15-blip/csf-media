@@ -68,9 +68,17 @@ def cierre(cfg):
 
 # Freno (31-12-2026): el 30-12, con csf-167 disparado, Instagram empezó a rechazar los envíos con «(#4) Application request limit
 # reached» y cada pasada reintentaba cientos de comentarios, sin que saliera ninguno en horas. Ahora, al primer rechazo por límite
-# se paran los envíos y se vuelve a probar con UNO al cabo de 10, 20, 40 y 60 min; al recuperarse, como mucho TOPE por pasada y espaciados.
+# se paran los envíos y se vuelve a probar con UNO al cabo de 10 min y luego cada 20; al recuperarse, como mucho TOPE por pasada y espaciados.
 FRENO = pathlib.Path(tempfile.gettempdir()) / "csf_freno.json"
 TOPE, PAUSA = int(os.environ.get("CSF_TOPE") or 15), 4
+
+# Diagnóstico (31-12-2026): el uso de la app estaba al 2.388 % de su límite por hora, casi todo por esos reintentos. Meta manda el
+# porcentaje en la cabecera x-app-usage: al pasar de USO_MAX se dejan los envíos para la pasada siguiente, antes de que los corte.
+USO = {"pct": None}; USO_MAX = 75
+
+def mira_uso(h):
+    v = uso_api(h).get("x-app-usage")
+    if v: USO["pct"] = max([x for x in v.values() if isinstance(x, (int, float))], default=None)
 
 def es_limite(e):
     return bool(re.search(r"code (4|17|32|613|80002|80006)[,)]", str(e)))
@@ -80,7 +88,7 @@ def freno():
     except Exception: return {"hasta": 0, "espera": 0}
 
 def frena():
-    esp = min(60, max(10, 2 * freno()["espera"]))
+    esp = min(20, max(10, 2 * freno()["espera"]))
     FRENO.write_text(json.dumps({"hasta": time.time() + esp * 60, "espera": esp}))
     return esp
 
@@ -104,8 +112,9 @@ def call(method, path, params, tok):
     req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            return json.load(r)
+            mira_uso(r.headers); return json.load(r)
     except urllib.error.HTTPError as e:
+        mira_uso(e.headers)
         try:
             err = json.loads(e.read().decode("utf-8", "replace")).get("error", {})
         except Exception:
@@ -346,7 +355,7 @@ def main():
                     continue
                 if probar:
                     continue
-                if frenado or total["enviados"] >= tope:
+                if frenado or total["enviados"] >= tope or (total["enviados"] and (USO["pct"] or 0) >= USO_MAX):
                     pend += 1
                     continue
                 if total["enviados"]: time.sleep(PAUSA)
@@ -394,6 +403,7 @@ def main():
               f" (Instagram cuenta {ncom.get(mid)}; la API devuelve {n['api']} de primer nivel: {n['propios']} propios, {n['antiguos']} antiguos)")
     print(("PRUEBA (no se envía nada): " if probar else "") + ", ".join(f"{k} {v}" for k, v in total.items()))
     if total["enviados"] and not frenado and FRENO.exists(): FRENO.unlink(); print("FRENO quitado: Instagram vuelve a aceptar envíos")
+    print(f"uso de la app: {USO['pct']} % del límite por hora")
     if pend: print(f"pendientes de enviar: {pend}")
     for e in errores[:10]:
         print("ERROR:", e)
