@@ -67,3 +67,22 @@ TikTok) para aplicar lo que se repite a @capital.sin.filtros.
   apruebe) y E7 (decisión A/B en los comentarios). La velocidad de la voz no se toca (VOZ BLOQUEADA).
 - Referencias de Pol: workflow `referencia.yml` + `tools/referencia.py` (hoja de fotogramas, animación a 10 fps,
   paleta y transcripción, CIFRADO en `stats/referencias.*.enc`).
+
+## Competencia, segunda vuelta (31-12-2026, Pol: «explora més la competència»)
+1.613 vídeos desde el 15-10 de 68 cuentas (Instagram y TikTok, datos del 28-12) y búsqueda nueva del 31-12: 1.919 vídeos y 260 canales de YouTube, 192 Shorts y 10 de TikTok. «Se sale» = triplica la mediana de su propia cuenta. Agregados; los datos, cifrados.
+| Tema | Vídeos | Se salen |
+|---|---|---|
+| En pareja | 39 | 41 % |
+| Retos con una regla | 111 | 33 % |
+| Sueldo y trabajo | 121 | 30 % |
+| Rico y pobre, mentalidad | 83 | 30 % |
+| Impuestos · deuda | 147 · 108 | 23 % |
+| Vivienda | 261 | 21 % |
+| Inversión | 357 | 15 % |
+- **Una cifra de dinero en la primera línea**: se sale el 29 %, frente al 16-20 % de las afirmaciones y las preguntas.
+- **Sábado y domingo**, 20 % y 26 %; entre semana, 15-19 %. Encaja con E3.
+- Pedir comentario, envío, guardado o seguir cambia poco (23-27 %). En nuestra cuenta la palabra sí ayuda (E2).
+- **Lo que corre ahora en TikTok (última semana)**: las 52 semanas, sobre todo en pareja, y calendarios para colorear, en cuentas de menos de 600 seguidores con 90.000-145.000 visualizaciones y miles de envíos.
+- **YouTube largo**: planes y presupuestos de 2027, listas de cambios del año nuevo, «reset» de enero y alquilar o comprar (varios canales pequeños a más de 100 veces su mediana). «Finanzas en pareja», «qué hago con mi nómina» y «cómo ahorrar 10.000 €» apenas se ven en la búsqueda.
+- **Shorts**: curiosidad con una cifra (precios, cine, sueldos) y abrir una hucha después de un año.
+- Límite: solo vemos lo que la búsqueda enseña, y casi todo lo que se sale es de cuentas de América Latina o en inglés.
