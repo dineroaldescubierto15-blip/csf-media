@@ -82,7 +82,7 @@ def main():
         sc[0].update(voz=voz, texto=texto, planos=copy.deepcopy(planos), tarjeta=tarj)
         sc[4].update(voz="Un mes de treintaiún días suma cientotreintaiséis euros.", texto="Un mes de 31 días suma 136 euros.")
         s = sc[5]; s.update(voz="En siete meses y medio ya tienes mil euros. Se rompe la lavadora, y no pasa nada.", texto="En 7 meses y medio ya tienes 1.000 euros. Se rompe la lavadora, y no pasa nada.")
-        s["planos"] = [P("sacar_moneda", "día a día, pocos euros", evento="meses"), *s["planos"][1:]]; s["planos"][1]["en"] = "ya"
+        s["planos"] = [P("sacar_moneda", "día a día, pocos euros", "medio" if n == 10 else "meses"), *s["planos"][1:]]; s["planos"][1]["en"] = "ya"
         s["tarjeta"] = dict(tipo="cifra", titulo="EN 7 MESES Y MEDIO", cifra="1.000 €", sub="empieces el día que empieces", en="1.000", sub_en="euros.")
         sc[6].update(voz="¿Y si sigues un año entero? Son mil seiscientosdieciocho euros.", texto="¿Y si sigues 1 año entero? Son 1.618 euros."); sc[6]["tarjeta"].update(titulo="EN UN AÑO")
         P0 = d["personaje"]; P0["look"] = {"color": POLO[polo]} if polo else {}; P0["bucle"] = planos[0]["accion"] == "abocar_pot"
