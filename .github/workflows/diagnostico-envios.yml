@@ -1,7 +1,10 @@
 # Diagnóstico del contestador (31-12-2026): intenta UN envío pendiente y dice qué rechaza Instagram, sin esperar a que acabe la
 # pasada de una hora de responder-comentarios.yml. Es el mismo contestador de siempre con tope 1. Solo a mano.
 name: Diagnóstico de envíos
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      tope: {description: "cuántos envíos", default: "1"}
 permissions:
   contents: read
 jobs:
@@ -13,5 +16,5 @@ jobs:
       - env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          CSF_TOPE: "1"
+          CSF_TOPE: ${{ inputs.tope }}
         run: python3 tools/responder_comentarios.py

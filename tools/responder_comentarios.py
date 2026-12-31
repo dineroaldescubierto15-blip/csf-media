@@ -110,6 +110,19 @@ def avisa_bloqueo(pend, slugs):
 def es_limite(e):
     return bool(re.search(r"code (4|17|32|613|80002|80006)[,)]", str(e)))
 
+# Vía de la página (31-12-2026): con el token general, cada privado gastaba un 5-6 % del tiempo de proceso de la app (total_time) y solo salían
+# unos 18 por hora. Meta documenta el mismo envío como POST /{página}/messages con el token de la página, que tiene su propio límite.
+def pagina(tok, ig):
+    """(id de la página, token de la página) de la cuenta de Instagram, o None. Nunca se imprime."""
+    if tok.startswith("IG"): return None
+    for ruta in ("me/accounts", None):
+        try:
+            d = call("GET", ruta, {"fields": "id,access_token,instagram_business_account{id}", "limit": 50}, tok).get("data", []) if ruta else [call("GET", "me", {"fields": "id,instagram_business_account{id}"}, tok)]
+        except RuntimeError as e: print("vía de la página:", str(e)[:120]); continue
+        for p in d:
+            if str((p.get("instagram_business_account") or {}).get("id")) == str(ig): return p["id"], p.get("access_token") or tok
+    return None
+
 def freno():
     try: return json.loads(FRENO.read_text())
     except Exception: return {"hasta": 0, "espera": 0}
@@ -122,7 +135,7 @@ def frena():
 def uso_api(h):
     """Porcentajes de uso que manda Meta en las cabeceras, sin identificadores (el registro es público)."""
     out = {}
-    for k in ("x-app-usage", "x-business-use-case-usage"):
+    for k in ("x-app-usage", "x-page-usage", "x-business-use-case-usage"):
         try: v = json.loads(h.get(k) or "null")
         except ValueError: continue
         if v: out[k] = [x for l in v.values() for x in l] if k.startswith("x-b") else v
@@ -139,7 +152,9 @@ def call(method, path, params, tok):
     req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            mira_uso(r.headers); return json.load(r)
+            mira_uso(r.headers)
+            if method == "POST" and os.environ.get("CSF_TOPE"): print(f"aceptado {path.split('/')[-1]}: uso {uso_api(r.headers)}")
+            return json.load(r)
     except urllib.error.HTTPError as e:
         mira_uso(e.headers)
         try:
@@ -301,7 +316,9 @@ def enviar(cola, tok, me_id, total, errores, informe, frenado, fr):
     orden = [faltan[-1 - k // 2] if k % 2 == 0 else faltan[k // 2] for k in range(len(faltan))]
     lleno = lambda: hechos and (USO["pct"] or 0) >= USO_MAX
     if pico: print(f"MODO PICO: {len(faltan)} esperando, solo el privado")
-    manda = lambda c, m: call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": m}, tok)
+    via = pagina(tok, me_id) if cola and not frenado and os.environ.get("CSF_VIA") != "cuenta" else None
+    if cola and not frenado: print("vía de envío:", "página" if via else "cuenta")
+    manda = lambda c, m: call("POST", f"{via[0] if via else me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": m}, via[1] if via else tok)
     for _, slug, mid, c, cfg in orden:
         if frenado or hechos >= tope or lleno(): break
         if hechos: time.sleep(PAUSA)
