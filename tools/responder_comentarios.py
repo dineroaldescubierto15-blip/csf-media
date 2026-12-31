@@ -17,7 +17,7 @@ Para cada Reel de respuestas/claves.json (slug → palabra, reto y plantilla):
 Permisos del token (Instagram API con inicio de sesión de Instagram): instagram_business_basic,
 instagram_business_manage_comments e instagram_business_manage_messages. Ver docs/respuestas.md.
 """
-import base64, hashlib, hmac, json, os, re, sys, pathlib, tempfile, time, unicodedata, datetime, urllib.request, urllib.parse, urllib.error
+import base64, hashlib, hmac, json, os, re, sys, pathlib, tempfile, time, zoneinfo, unicodedata, datetime, urllib.request, urllib.parse, urllib.error
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VER = "v22.0"
@@ -80,6 +80,33 @@ def mira_uso(h):
     v = uso_api(h).get("x-app-usage")
     if v: USO["pct"] = max([x for x in v.values() if isinstance(x, (int, float))], default=None)
 
+# Marcas de privados ya enviados cuya respuesta pública queda para después (modo pico, 31-12-2026). El repositorio es público:
+# solo se guarda una huella firmada con el token (no se puede deshacer) y la fecha; se borran a los 8 días.
+MARCAS = ROOT / "respuestas" / "enviados.json"
+
+def huella(cid, tok):
+    return base64.urlsafe_b64encode(hmac.new(tok.encode(), b"c|" + cid.encode(), hashlib.sha256).digest()[:9]).decode()
+
+def lee_marcas():
+    try: d = json.loads(MARCAS.read_text(encoding="utf-8"))
+    except Exception: d = {}
+    lim = (datetime.date.today() - datetime.timedelta(days=8)).isoformat()
+    return {k: v for k, v in d.items() if v >= lim}
+
+def avisa_bloqueo(pend, slugs):
+    """Regalos parados más de 15 min (31-12-2026: el 30-12 pasaron horas sin que Pol lo supiera). De 8 a 24 h y como mucho uno cada 6 h."""
+    fr = freno(); ahora = time.time(); h = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Madrid")).hour
+    if not pend or not fr.get("desde") or ahora - fr["desde"] < 900 or h < 8: return
+    f = ROOT / "respuestas" / "avisos.json"
+    try: ya = json.loads(f.read_text(encoding="utf-8"))
+    except Exception: ya = {}
+    tg, chat = os.environ.get("CSF_TG_TOKEN", "").strip(), os.environ.get("CSF_TG_CHAT", "").strip()
+    if ahora - ya.get("_bloqueo", 0) < 6 * 3600 or not tg or not chat: return
+    txt = (f"⚠️ Instagram ha limitat els enviaments: hi ha {pend} regals esperant ({', '.join(s[:7].rstrip('_') for s in slugs)}). S'enviaran sols quan es desbloquegi.\n\n"
+           "Mentrestant, fixa aquest comentari al vídeo:\n«¿No te ha llegado la plantilla? La tienes gratis en el enlace del perfil 📅»")
+    urllib.request.urlopen(f"https://api.telegram.org/bot{tg}/sendMessage", urllib.parse.urlencode({"chat_id": chat, "text": txt}).encode(), timeout=30).read()
+    ya["_bloqueo"] = int(ahora); f.write_text(json.dumps(ya, indent=1), encoding="utf-8"); print("Aviso enviado: regalos bloqueados")
+
 def es_limite(e):
     return bool(re.search(r"code (4|17|32|613|80002|80006)[,)]", str(e)))
 
@@ -88,8 +115,8 @@ def freno():
     except Exception: return {"hasta": 0, "espera": 0}
 
 def frena():
-    esp = min(20, max(10, 2 * freno()["espera"]))
-    FRENO.write_text(json.dumps({"hasta": time.time() + esp * 60, "espera": esp}))
+    fr = freno(); esp = min(20, max(10, 2 * fr["espera"]))
+    FRENO.write_text(json.dumps({"hasta": time.time() + esp * 60, "espera": esp, "desde": fr.get("desde") or time.time()}))
     return esp
 
 def uso_api(h):
@@ -264,6 +291,62 @@ def avisa_no_entregados(faltan):
     urllib.request.urlopen(f"https://api.telegram.org/bot{tg}/sendMessage", d, timeout=30).read()
     ya.update(nuevos); f.write_text(json.dumps(ya, indent=1), encoding="utf-8"); print("Aviso enviado: comentarios no entregados en", len(nuevos), "Reels")
 
+def enviar(cola, tok, me_id, total, errores, informe, frenado, fr):
+    """Segunda fase (31-12-2026). cola = [(fecha, slug, media, comentario, config)]. Con más gente esperando que TOPE entra el modo pico:
+    solo el privado (una llamada por persona en vez de dos) y la respuesta pública queda marcada para cuando baje la cola."""
+    marcas = lee_marcas(); H = lambda c: huella(c["id"], tok); n_de = {mid: n for _, mid, _, n in informe}
+    publicas = [x for x in cola if H(x[3]) in marcas]; faltan = sorted((x for x in cola if H(x[3]) not in marcas), key=lambda x: x[0])
+    total["ya_respondidos"] += len(publicas); pico = len(faltan) > TOPE; tope = 1 if fr["espera"] else TOPE * (2 if pico else 1); hechos = 0
+    # Alterna el más nuevo (aún está mirando el móvil) y el más antiguo (se le acaban los 7 días)
+    orden = [faltan[-1 - k // 2] if k % 2 == 0 else faltan[k // 2] for k in range(len(faltan))]
+    lleno = lambda: hechos and (USO["pct"] or 0) >= USO_MAX
+    if pico: print(f"MODO PICO: {len(faltan)} esperando, solo el privado")
+    manda = lambda c, m: call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": m}, tok)
+    for _, slug, mid, c, cfg in orden:
+        if frenado or hechos >= tope or lleno(): break
+        if hechos: time.sleep(PAUSA)
+        cfg = con_edad(cfg, c.get("text")); user = c.get("username") or (c.get("from") or {}).get("username") or ""
+        cfg = con_tablero(cfg, (c.get("from") or {}).get("id") or user, tok); texto = {"text": (mensaje_web if cfg.get("web") else mensaje)(cfg, user)}
+        try:
+            # Texto con el enlace. NO se intenta la imagen: la respuesta privada solo admite UN mensaje por comentario y una imagen rechazada
+            # (13-12-2026, subcode 1545121) lo gasta sin entregar nada.
+            if cfg.get("boton"):  # dos mensajes (27-12-2026, Pol): invitación con botones; la plantilla la envía tools/dm_boton.py al tocar
+                import dm_boton
+                try: manda(c, dm_boton.primero(cfg, user))
+                except RuntimeError as e:  # si Instagram rechaza los botones, el mensaje de siempre
+                    if "2534025" in str(e) or es_limite(e): raise
+                    print(f"{slug}: botones rechazados, va el texto: {e}"); manda(c, texto)
+                total["con_boton"] = total.get("con_boton", 0) + 1
+            else: manda(c, texto)
+            hechos += 1; total["enviados"] += 1; n_de[mid]["enviados"] += 1; marcas[H(c)] = datetime.date.today().isoformat()
+            if not pico: call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg)}, tok); marcas.pop(H(c), None)
+        except RuntimeError as e:
+            if es_limite(e):
+                frenado = True; total["errores"] += 1; errores.append(f"{slug}: límite de Instagram, se para {frena()} min: {e}"); break
+            if "2534025" in str(e):   # ya no admite privado: se contesta en público para no reintentarlo cada pasada
+                try:
+                    call("POST", f"{c['id']}/replies", {"message": "📩 Te la enviamos por privado: mira en «Solicitudes» de mensajes. Si no te ha llegado, escríbenos por privado y te la pasamos."}, tok)
+                    print(f"{slug}: sin privado posible (2534025), contestado en público"); continue
+                except RuntimeError: pass
+            errores.append(f"{slug}: responder: {e}"); total["errores"] += 1
+    if total["enviados"] and not frenado and FRENO.exists(): FRENO.unlink(); print("FRENO quitado: Instagram vuelve a aceptar envíos")
+    npub = 0
+    if not pico and not frenado:   # las respuestas públicas que quedaron pendientes en el pico
+        for _, slug, mid, c, cfg in publicas[:TOPE]:
+            if (USO["pct"] or 0) >= USO_MAX: break
+            time.sleep(PAUSA)
+            try: call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg)}, tok); marcas.pop(H(c), None); npub += 1
+            except RuntimeError as e:
+                errores.append(f"{slug}: respuesta pública: {e}"); total["errores"] += 1
+                if es_limite(e): frena(); break
+    if marcas or MARCAS.exists(): MARCAS.write_text(json.dumps(dict(sorted(marcas.items())), indent=0), encoding="utf-8")
+    quedan = len(faltan) - total["enviados"]
+    if quedan > 0: print(f"pendientes de enviar: {quedan}")
+    if publicas: print(f"respuestas públicas atrasadas: {len(publicas) - npub} (hechas ahora: {npub})")
+    if frenado:
+        try: avisa_bloqueo(quedan, sorted({x[1] for x in faltan}))
+        except Exception as e: print("aviso de bloqueo:", type(e).__name__)
+
 def main():
     tok = os.environ.get("IG_TOKEN", "").strip()
     if not tok:
@@ -313,10 +396,10 @@ def main():
             except RuntimeError as e: print(f"{slug}: no se puede leer: {e}"); continue
             media.append((slug, x["media_id"]))
     faltan = {}
-    fr = freno(); frenado = time.time() < fr["hasta"]; tope = 1 if fr["espera"] else TOPE; pend = 0
+    fr = freno(); frenado = time.time() < fr["hasta"]
     if frenado: print(f"FRENO: límite de Instagram, no se envía nada durante {round((fr['hasta'] - time.time()) / 60)} min más")
     total = {"vistos": 0, "con_palabra": 0, "ya_respondidos": 0, "enviados": 0, "errores": 0}
-    errores = []
+    errores, cola, informe = [], [], []
     for slug, mid in media:
         cfg = claves["reels"][slug]
         n = {"con_palabra": 0, "enviados": 0, "api": 0, "propios": 0, "antiguos": 0, "hilo": 0}
@@ -355,56 +438,19 @@ def main():
                     continue
                 if probar:
                     continue
-                if frenado or total["enviados"] >= tope or (total["enviados"] and (USO["pct"] or 0) >= USO_MAX):
-                    pend += 1
-                    continue
-                if total["enviados"]: time.sleep(PAUSA)
-                cfg_c = con_edad(dict(cfg_c, _slug=claves["pruebas"][prueba] if prueba else slug), c.get("text"))
-                user = c.get("username") or (c.get("from") or {}).get("username") or ""
-                cfg_c = con_tablero(cfg_c, (c.get("from") or {}).get("id") or user, tok)
-                try:
-                    if cfg_c.get("boton"):  # dos mensajes (27-12-2026, Pol): invitación con botones; la plantilla la envía tools/dm_boton.py al tocar
-                        import dm_boton
-                        try: call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": dm_boton.primero(cfg_c, user)}, tok)
-                        except RuntimeError as e:  # si Instagram rechaza los botones, el mensaje de siempre
-                            if "2534025" in str(e) or es_limite(e): raise
-                            print(f"{slug}: botones rechazados, va el texto: {e}")
-                            call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": (mensaje_web if cfg_c.get("web") else mensaje)(cfg_c, user)}}, tok)
-                        call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
-                        total["enviados"] += 1; n["enviados"] += 1; total["con_boton"] = total.get("con_boton", 0) + 1
-                        continue
-                    if cfg_c.get("web"):  # plantilla interactiva (GitHub Pages): un texto con el enlace
-                        call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje_web(cfg_c, user)}}, tok)
-                        call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
-                        total["enviados"] += 1; n["enviados"] += 1
-                        continue
-                    # Texto con el enlace a la plantilla. NO se intenta la imagen: la respuesta privada solo admite UN
-                    # mensaje por comentario y una imagen rechazada (13-12-2026, subcode 1545121) lo gasta sin entregar nada.
-                    call("POST", f"{me_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensaje(cfg_c, user)}}, tok)
-                    call("POST", f"{c['id']}/replies", {"message": publica(c["id"], cfg_c)}, tok)
-                    total["enviados"] += 1; n["enviados"] += 1
-                except RuntimeError as e:
-                    if es_limite(e):
-                        frenado = True; pend += 1; total["errores"] += 1
-                        errores.append(f"{slug}: límite de Instagram, se para {frena()} min: {e}"); continue
-                    if "2534025" in str(e):   # ya no admite privado: se contesta en público para no reintentarlo cada pasada
-                        try:
-                            call("POST", f"{c['id']}/replies", {"message": "📩 Te la enviamos por privado: mira en «Solicitudes» de mensajes. Si no te ha llegado, escríbenos por privado y te la pasamos."}, tok)
-                            print(f"{slug}: sin privado posible (2534025), contestado en público"); continue
-                        except RuntimeError:
-                            pass
-                    errores.append(f"{slug}: responder: {e}"); total["errores"] += 1
+                cola.append((c["timestamp"], slug, mid, c, dict(cfg_c, _slug=claves["pruebas"][prueba] if prueba else slug)))
             after = d.get("paging", {}).get("cursors", {}).get("after")
             if not after or not d.get("paging", {}).get("next"):
                 break
         if completo and ncom.get(mid) and mid in recientes:
-            faltan[slug] = ncom[mid] - n["api"] - n["hilo"] - n["enviados"]
+            faltan[slug] = ncom[mid] - n["api"] - n["hilo"]
+        informe.append((slug, mid, cfg, n))
+    usoleer = USO["pct"]; enviar(cola, tok, me_id, total, errores, informe, frenado, fr)
+    for slug, mid, cfg, n in informe:
         print(f"{slug}: palabra {cfg['palabra']}: {n['con_palabra']} comentarios con palabra, {n['enviados']} plantillas enviadas"
               f" (Instagram cuenta {ncom.get(mid)}; la API devuelve {n['api']} de primer nivel: {n['propios']} propios, {n['antiguos']} antiguos)")
     print(("PRUEBA (no se envía nada): " if probar else "") + ", ".join(f"{k} {v}" for k, v in total.items()))
-    if total["enviados"] and not frenado and FRENO.exists(): FRENO.unlink(); print("FRENO quitado: Instagram vuelve a aceptar envíos")
-    print(f"uso de la app: {USO['pct']} % del límite por hora")
-    if pend: print(f"pendientes de enviar: {pend}")
+    print(f"uso de la app: {usoleer} % tras leer, {USO['pct']} % al acabar (del límite por hora)")
     for e in errores[:10]:
         print("ERROR:", e)
     if not probar:
