@@ -36,7 +36,7 @@ Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Nada sale h
 4. Orden: `youtube/cola.json`, solo con vídeos aprobados por Pol.
 
 ## 6. Estado (31-12-2026)
-- Pol da el visto bueno al formato. Falta que cree el canal: pasos, textos, banner y orden de salida en `youtube/canal/LLEGEIX-ME.md`.
+- **Canal creado el 1-1-2027**: youtube.com/channel/UCRbsBEmr2f03Or5bigagQ5w. Primeros vídeos, a mano: yt-llarg-01 y curt-08. Materiales: pasos, textos, banner y orden de salida en `youtube/canal/LLEGEIX-ME.md`.
 - **Zernio**: las dos plazas gratuitas están ocupadas por dos cuentas de TikTok. Si una no se usa y Pol la desconecta, YouTube entra gratis en su sitio.
 - Segundo largo: `yt-llarg-02`, ¿alquilar o comprar? (`generator/llargs2.py`, con la simulación dentro). Es el tema que más se dispara en canales pequeños de vídeo largo (docs/nicho.md, segunda vuelta).
 - Siguientes temas largos por demanda: cambios de 2027 que afectan a tu casa (BOE), reset de enero paso a paso. «Finanzas en pareja» y «qué hago con mi nómina» casi no se buscan en vídeo largo.
