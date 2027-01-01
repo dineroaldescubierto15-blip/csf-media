@@ -28,6 +28,8 @@ def calendario():
 def laborables():
     d = L(C118); sc = d["scenes"]; sc[0].update(voz="Son cuatro mil setentaisiete euros. Solo de lunes a viernes.", texto="Son 4.077 euros. Solo de lunes a viernes.")
     quita(sc, 1); assert "EN EUROS, A LA HUCHA" in sc[1]["html"]; sc[1]["html"] = sc[1]["html"].replace("EN EUROS, A LA HUCHA", AVISO)
+    for a, b in (('data-in="0.2" data-a="up"', 'data-in="0" data-a="up"'), ('data-in="0.8" data-a="pop"', 'data-in="0.1" data-a="pop"'), ('data-in="1.2" data-a="pop"', 'data-in="0.15" data-a="pop"')):   # la regla, a la vista desde el corte: justo ahí se va la gente
+        assert a in sc[1]["html"], a; sc[1]["html"] = sc[1]["html"].replace(a, b)
     d["portada"] = {"kicker": "RETOS DE AHORRO 2027 · N.º 17", "titulo": "De lunes a viernes", "cifra": "4.077 €", "icono": "briefcase", "pose": "senala", "tema": "oro"}; return d
 def lista():
     d = L("trial-lista-01"); e = d["scenes"][0]; e.update(voz="Son cuatro retos. ¿Con cuál te quedas?", texto="Son 4 retos. ¿Con cuál te quedas?"); e["tarjeta"]["sub"] = "uno llega a más de 8.000 €"; e["planos"][0]["evento"] = 0.6; return d
