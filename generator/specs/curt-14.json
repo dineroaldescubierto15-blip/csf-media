@@ -1,0 +1,392 @@
+{
+ "slug": "curt-14",
+ "voice": "csf",
+ "music_seed": 740,
+ "portada": {
+  "kicker": "ALQUILAR UN PISO",
+  "tema": "negro",
+  "titulo": "Lo que hay que cobrar",
+  "cifra": "3.040 €",
+  "icono": "house",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "AHORRO",
+  "entorno": "piso_vacio",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Cuánto hay que cobrar para alquilar un piso medio sin pasar del 30 % del sueldo, y tres arreglos para entrar a vivir.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "nada: todas las acciones, objetos y sitios ya existen."
+  }
+ },
+ "plan": {
+  "gancho": "Un piso medio cuesta 912 euros. Y para alquilarlo tienes que cobrar 3.040.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "el resultado se enseña al principio y se explica bloque a bloque"
+ },
+ "scenes": [
+  {
+   "voz": "Un piso medio cuesta novecientosdoce euros. Y para alquilarlo tienes que cobrar tres mil cuarenta.",
+   "texto": "Un piso medio cuesta 912 euros. Y para alquilarlo tienes que cobrar 3.040.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "el alquiler y el sueldo que pide",
+     "evento": 2.0,
+     "datos": {
+      "a": [
+       "Alquiler",
+       "912 €"
+      ],
+      "b": [
+       "Tienes que cobrar",
+       "3.040 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "UN PISO MEDIO",
+    "a": [
+     "Alquiler",
+     "912 €"
+    ],
+    "b": [
+     "Tienes que cobrar",
+     "3.040 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Es la regla de no pasar del treinta por ciento. Pero a los veintitantos pocos cobran eso. Así que aquí van tres arreglos.",
+   "texto": "Es la regla de no pasar del 30 por ciento. Pero a los veintitantos pocos cobran eso. Así que aquí van 3 arreglos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "pocos cobran eso",
+     "evento": "eso",
+     "entorno": "oficina",
+     "expresion": "preocupado"
+    },
+    {
+     "accion": "fichas",
+     "por": "tres arreglos tapados",
+     "evento": "arreglos.",
+     "en": "aquí",
+     "datos": {
+      "f": [
+       [
+        "Compartir",
+        ""
+       ],
+       [
+        "La entrada",
+        ""
+       ],
+       [
+        "La agencia",
+        ""
+       ]
+      ],
+      "vistos": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿Y SI NO COBRAS ESO?",
+    "cifra": "3 arreglos",
+    "sub": "sin pasar del 30 % del sueldo",
+    "en": "3",
+    "sub_en": "arreglos."
+   }
+  },
+  {
+   "voz": "Son sesenta metros a quince euros con veinte el metro. Es el dato de idealista de noviembre.",
+   "texto": "Son 60 metros a 15,20 euros el metro. Es el dato de idealista de noviembre.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "la cuenta del piso",
+     "evento": "metro.",
+     "datos": {
+      "titulo": "PISO DE 60 m²",
+      "lineas": [
+       "15,2 € el m²",
+       "× 60 m²"
+      ],
+      "sello": "912 €"
+     }
+    },
+    {
+     "accion": "portatil",
+     "por": "el dato de idealista",
+     "evento": "idealista",
+     "en": "dato",
+     "entorno": "biblioteca"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PISO DE 60 m²",
+    "cifra": "912 €/mes",
+    "sub": "idealista, noviembre de 2026",
+    "en": "60",
+    "sub_en": "idealista"
+   }
+  },
+  {
+   "voz": "El primero es compartir. Entre dos pagas cuatrocientoscincuentaiséis euros. Y te basta con cobrar mil quinientosveinte.",
+   "texto": "El primero es compartir. Entre dos pagas 456 euros. Y te basta con cobrar 1.520.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "el primero",
+     "evento": "compartir.",
+     "datos": {
+      "f": [
+       [
+        "Compartir",
+        ""
+       ],
+       [
+        "La entrada",
+        ""
+       ],
+       [
+        "La agencia",
+        ""
+       ]
+      ],
+      "vistos": 0,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "torres",
+     "por": "el sueldo que hace falta",
+     "evento": "1.520.",
+     "en": "Entre",
+     "datos": {
+      "titulo": "TIENES QUE COBRAR",
+      "a": [
+       "Solo",
+       "3.040 €",
+       3040
+      ],
+      "b": [
+       "Entre dos",
+       "1.520 €",
+       1520
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "COMPARTIENDO",
+    "a": [
+     "Pagas",
+     "456 €"
+    ],
+    "b": [
+     "Te basta con",
+     "1.520 €"
+    ],
+    "en": "456",
+    "b_en": "1.520."
+   }
+  },
+  {
+   "voz": "El segundo es preparar la entrada. La fianza es un mes. Y te pueden pedir hasta dos más de garantía.",
+   "texto": "El segundo es preparar la entrada. La fianza es un mes. Y te pueden pedir hasta 2 más de garantía.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "el segundo",
+     "evento": "entrada.",
+     "datos": {
+      "f": [
+       [
+        "Compartir",
+        ""
+       ],
+       [
+        "La entrada",
+        ""
+       ],
+       [
+        "La agencia",
+        ""
+       ]
+      ],
+      "vistos": 1,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "carta",
+     "por": "lo que piden al firmar",
+     "evento": "garantía.",
+     "en": "fianza",
+     "datos": {
+      "titulo": "PARA ENTRAR",
+      "lineas": [
+       "Primer mes · 912 €",
+       "Fianza · 912 €",
+       "Garantía · hasta 1.824 €"
+      ],
+      "sello": "FIRMA"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "PARA ENTRAR",
+    "lineas": [
+     [
+      "Fianza",
+      "1 mes",
+      "fianza"
+     ],
+     [
+      "Garantía",
+      "hasta 2 meses",
+      "garantía."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Con el primer mes son hasta tres mil seiscientoscuarentaiocho euros. Conviene tenerlos antes de buscar.",
+   "texto": "Con el primer mes son hasta 3.648 euros. Conviene tenerlos antes de buscar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "todo lo que hay que tener",
+     "evento": "3.648",
+     "datos": {
+      "de": 0,
+      "a": 3648,
+      "base": 3648,
+      "txt": "3.648 €"
+     }
+    },
+    {
+     "accion": "mirar_movil",
+     "por": "antes de buscar",
+     "evento": "buscar.",
+     "en": "conviene",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PARA ENTRAR A VIVIR",
+    "cifra": "3.648 €",
+    "sub": "hasta 4 meses de alquiler",
+    "en": "3.648",
+    "sub_en": "buscar."
+   }
+  },
+  {
+   "voz": "El tercero es la agencia. Desde la ley de vivienda la paga el propietario y no tú.",
+   "texto": "El tercero es la agencia. Desde la Ley de vivienda la paga el propietario y no tú.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "el tercero",
+     "evento": "agencia.",
+     "datos": {
+      "f": [
+       [
+        "Compartir",
+        ""
+       ],
+       [
+        "La entrada",
+        ""
+       ],
+       [
+        "La agencia",
+        ""
+       ]
+      ],
+      "vistos": 2,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "negar",
+     "por": "eso no lo pagas tú",
+     "evento": "tú.",
+     "en": "propietario",
+     "entorno": "piso_vacio",
+     "letrero": "SE ALQUILA"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA AGENCIA",
+    "cifra": "0 €",
+    "sub": "la paga el propietario · Ley 12/2023",
+    "en": "propietario",
+    "sub_en": "tú."
+   }
+  },
+  {
+   "voz": "Envíaselo a quien va a buscar piso contigo.",
+   "texto": "Envíaselo a quien va a buscar piso contigo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "los tres arreglos",
+     "evento": "contigo.",
+     "datos": {
+      "f": [
+       [
+        "Compartir",
+        ""
+       ],
+       [
+        "La entrada",
+        ""
+       ],
+       [
+        "La agencia",
+        ""
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿CON QUIÉN LO COMPARTES?",
+    "cifra": "1.520 €",
+    "sub": "cada uno, entre dos",
+    "en": "Envíaselo",
+    "sub_en": "contigo."
+   }
+  }
+ ]
+}

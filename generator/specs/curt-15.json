@@ -1,0 +1,342 @@
+{
+ "slug": "curt-15",
+ "voice": "csf",
+ "music_seed": 741,
+ "portada": {
+  "kicker": "PAREJA Y GASTOS",
+  "tema": "claro",
+  "titulo": "¿A medias?",
+  "cifra": "400 €",
+  "icono": "heart",
+  "pose": "duda"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "AHORRO",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Pagar los gastos de casa a medias o según lo que cobra cada uno, con un ejemplo de 2.000 € y 1.200 €.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "nada: todas las acciones, objetos y sitios ya existen."
+  }
+ },
+ "plan": {
+  "gancho": "Si pagan la casa a medias él se queda con 400 euros. Y ella con 1.200.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "el resultado se enseña al principio y se explica bloque a bloque"
+ },
+ "scenes": [
+  {
+   "voz": "Si pagan la casa a medias él se queda con cuatrocientos euros. Y ella con mil doscientos.",
+   "texto": "Si pagan la casa a medias él se queda con 400 euros. Y ella con 1.200.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "lo que les queda a cada uno",
+     "evento": 2.0,
+     "datos": {
+      "titulo": "LES QUEDA AL MES",
+      "a": [
+       "Él",
+       "400 €",
+       400
+      ],
+      "b": [
+       "Ella",
+       "1.200 €",
+       1200
+      ],
+      "dif": "× 3"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A MEDIAS, LES QUEDA",
+    "a": [
+     "Él",
+     "400 €"
+    ],
+    "b": [
+     "Ella",
+     "1.200 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Él cobra mil doscientos. Ella cobra dos mil. Y la casa les cuesta mil seiscientos.",
+   "texto": "Él cobra 1.200. Ella cobra 2.000. Y la casa les cuesta 1.600.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "los números de la casa",
+     "evento": "1.600.",
+     "datos": {
+      "titulo": "EN CASA",
+      "lineas": [
+       "Ella cobra · 2.000 €",
+       "Él cobra · 1.200 €",
+       "Gastos · 1.600 €"
+      ],
+      "sello": "1.600 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LOS GASTOS DE CASA",
+    "cifra": "1.600 €",
+    "sub": "ejemplo: alquiler, luz y comida",
+    "en": "1.600.",
+    "sub_en": "1.600."
+   }
+  },
+  {
+   "voz": "A medias son ochocientos euros cada uno. Y a él se le va casi todo el sueldo.",
+   "texto": "A medias son 800 euros cada uno. Y a él se le va casi todo el sueldo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "ochocientos y ochocientos",
+     "evento": "800",
+     "datos": {
+      "a": [
+       "Ella pone",
+       "800 €"
+      ],
+      "b": [
+       "Él pone",
+       "800 €"
+      ]
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "a él no le llega",
+     "evento": "sueldo.",
+     "en": "casi",
+     "entorno": "salon",
+     "expresion": "preocupado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A MEDIAS",
+    "a": [
+     "Ella pone",
+     "800 €"
+    ],
+    "b": [
+     "Él pone",
+     "800 €"
+    ],
+    "en": "800",
+    "b_en": "sueldo."
+   }
+  },
+  {
+   "voz": "La otra forma es que cada uno ponga según lo que cobra. Ella pone mil euros y él seiscientos.",
+   "texto": "La otra forma es que cada uno ponga según lo que cobra. Ella pone 1.000 euros y él 600.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "cada uno según su sueldo",
+     "evento": "600.",
+     "entorno": "salon",
+     "a": [
+      "Ella",
+      "1.000 €"
+     ],
+     "b": [
+      "Él",
+      "600 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SEGÚN LO QUE COBRA",
+    "a": [
+     "Ella pone",
+     "1.000 €"
+    ],
+    "b": [
+     "Él pone",
+     "600 €"
+    ],
+    "en": "1.000",
+    "b_en": "600."
+   }
+  },
+  {
+   "voz": "Así a los dos les queda justo la mitad de su sueldo.",
+   "texto": "Así a los dos les queda justo la mitad de su sueldo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "la mitad para cada uno",
+     "evento": "mitad",
+     "datos": {
+      "titulo": "LES QUEDA AL MES",
+      "a": [
+       "Él",
+       "600 €",
+       600
+      ],
+      "b": [
+       "Ella",
+       "1.000 €",
+       1000
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A LOS DOS LES QUEDA",
+    "cifra": "50 %",
+    "sub": "de su sueldo",
+    "en": "mitad",
+    "sub_en": "sueldo."
+   }
+  },
+  {
+   "voz": "Y se hace con tres cuentas. Una para la casa y otra para cada uno.",
+   "texto": "Y se hace con 3 cuentas. Una para la casa y otra para cada uno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "tres cuentas",
+     "evento": "cuentas.",
+     "datos": {
+      "f": [
+       [
+        "Cuenta de casa",
+        "1.600 €"
+       ],
+       [
+        "La de ella",
+        "1.000 €"
+       ],
+       [
+        "La de él",
+        "600 €"
+       ]
+      ],
+      "todas": 1
+     }
+    },
+    {
+     "accion": "mirar_movil",
+     "por": "la transferencia del día de cobro",
+     "evento": "uno.",
+     "en": "Una",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "3 CUENTAS",
+    "lineas": [
+     [
+      "Casa",
+      "1.600 €",
+      "casa"
+     ],
+     [
+      "Ella",
+      "1.000 €",
+      "cada"
+     ],
+     [
+      "Él",
+      "600 €",
+      "uno."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Cuál es más justa? Depende de cada pareja y se habla antes de firmar el piso.",
+   "texto": "¿Cuál es más justa? Depende de cada pareja y se habla antes de firmar el piso.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "xat",
+     "por": "se habla antes",
+     "evento": "piso.",
+     "datos": {
+      "nom": "Casa 🏠",
+      "m": [
+       [
+        "jo",
+        "¿Lo hablamos antes de firmar?"
+       ],
+       [
+        "ell",
+        "Sí, esta noche 😊"
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿CUÁL ES MÁS JUSTA?",
+    "cifra": "Depende",
+    "sub": "se habla antes de firmar",
+    "en": "Depende",
+    "sub_en": "piso."
+   }
+  },
+  {
+   "voz": "¿Vosotros a medias o según lo que cobra cada uno?",
+   "texto": "¿Vosotros a medias o según lo que cobra cada uno?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "elige una",
+     "evento": "uno?",
+     "entorno": "cafeteria",
+     "a": [
+      "A medias",
+      "800 + 800"
+     ],
+     "b": [
+      "Según sueldo",
+      "1.000 + 600"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿Y VOSOTROS?",
+    "a": [
+     "A medias",
+     "800 € + 800 €"
+    ],
+    "b": [
+     "Según sueldo",
+     "1.000 € + 600 €"
+    ],
+    "en": "medias",
+    "b_en": "uno?"
+   }
+  }
+ ]
+}

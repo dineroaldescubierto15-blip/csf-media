@@ -1,0 +1,337 @@
+{
+ "slug": "curt-16",
+ "voice": "csf",
+ "music_seed": 742,
+ "portada": {
+  "kicker": "LA REGLA 50/30/20",
+  "tema": "oro",
+  "titulo": "Con 1.300 €",
+  "cifra": "1.560 €",
+  "icono": "pie-chart",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "AHORRO",
+  "entorno": "habitacion",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Por qué la regla 50/30/20 no sale con 1.300 € y cómo empezar con un 10 % que sube con cada subida de sueldo.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "nada: todas las acciones, objetos y sitios ya existen."
+  }
+ },
+ "plan": {
+  "gancho": "No te sale la regla del 50/30/20. Y menos si cobras 1.300.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "el resultado se enseña al principio y se explica bloque a bloque"
+ },
+ "scenes": [
+  {
+   "voz": "No te sale la regla del cincuenta treinta veinte. Y menos si cobras mil trescientos.",
+   "texto": "No te sale la regla del 50/30/20. Y menos si cobras 1.300.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la regla en tres partes",
+     "evento": 2.0,
+     "datos": {
+      "f": [
+       [
+        "50 % · lo fijo",
+        "650 €"
+       ],
+       [
+        "30 % · lo que apetece",
+        "390 €"
+       ],
+       [
+        "20 % · ahorro",
+        "260 €"
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA REGLA 50/30/20",
+    "cifra": "1.300 €",
+    "sub": "¿a ti te sale?",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Dice que la mitad va a lo fijo y el treinta por ciento a lo que te apetece. Y el veinte al ahorro.",
+   "texto": "Dice que la mitad va a lo fijo y el 30 por ciento a lo que te apetece. Y el 20 al ahorro.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "las tres partes, una a una",
+     "evento": "ahorro.",
+     "datos": {
+      "f": [
+       [
+        "50 % · lo fijo",
+        "650 €"
+       ],
+       [
+        "30 % · lo que apetece",
+        "390 €"
+       ],
+       [
+        "20 % · ahorro",
+        "260 €"
+       ]
+      ],
+      "vistos": 0,
+      "abre": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "CON 1.300 €",
+    "lineas": [
+     [
+      "Lo fijo · 50 %",
+      "650 €",
+      "mitad"
+     ],
+     [
+      "Lo que apetece · 30 %",
+      "390 €",
+      "apetece."
+     ],
+     [
+      "Ahorro · 20 %",
+      "260 €",
+      "ahorro."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Pero una habitación ya son cuatrocientoscincuenta euros. Y con la comida y el abono pasas de setecientos.",
+   "texto": "Pero una habitación ya son 450 euros. Y con la comida y el abono pasas de 700.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "lo fijo, línea a línea",
+     "evento": "700.",
+     "datos": {
+      "titulo": "LO FIJO",
+      "lineas": [
+       "Habitación · 450 €",
+       "Comida · 200 €",
+       "Abono · 40 €",
+       "Móvil · 20 €"
+      ],
+      "sello": "710 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO FIJO",
+    "a": [
+     "La regla da",
+     "650 €"
+    ],
+    "b": [
+     "Lo real",
+     "710 €"
+    ],
+    "en": "habitación",
+    "b_en": "700."
+   }
+  },
+  {
+   "voz": "Así que lo que falta sale del ahorro y a final de mes no queda nada.",
+   "texto": "Así que lo que falta sale del ahorro y a final de mes no queda nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "el ahorro se va",
+     "evento": "nada.",
+     "datos": {
+      "de": 260,
+      "a": 0,
+      "base": 260,
+      "txt": "0 €"
+     }
+    },
+    {
+     "accion": "encogerse",
+     "por": "otra vez a cero",
+     "evento": "nada.",
+     "en": "final",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A FINAL DE MES",
+    "cifra": "0 €",
+    "sub": "el ahorro se ha ido a lo fijo",
+    "en": "falta",
+    "sub_en": "nada."
+   }
+  },
+  {
+   "voz": "El arreglo es empezar con un diez por ciento. Son cientotreinta euros y se aparta el día que cobras.",
+   "texto": "El arreglo es empezar con un 10 por ciento. Son 130 euros y se aparta el día que cobras.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "ciento treinta, el día de cobro",
+     "evento": "130",
+     "datos": {
+      "n": 4,
+      "euros": "130 €",
+      "txt": "130"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EMPIEZA POR EL 10 %",
+    "cifra": "130 €",
+    "sub": "el día que cobras",
+    "en": "130",
+    "sub_en": "cobras."
+   }
+  },
+  {
+   "voz": "Lo fijo se queda en setecientoscincuenta euros. Y para vivir te quedan cuatrocientosveinte.",
+   "texto": "Lo fijo se queda en 750 euros. Y para vivir te quedan 420.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "lo fijo y lo de vivir",
+     "evento": "420.",
+     "datos": {
+      "a": [
+       "Fijo",
+       "750 €"
+      ],
+      "b": [
+       "Para vivir",
+       "420 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "CON 1.300 €",
+    "lineas": [
+     [
+      "Lo fijo",
+      "750 €",
+      "750"
+     ],
+     [
+      "Para vivir",
+      "420 €",
+      "420."
+     ],
+     [
+      "Ahorro · 10 %",
+      "130 €"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y cada vez que te suben el sueldo el ahorro sube un punto. Y en un año llevas mil quinientossesenta.",
+   "texto": "Y cada vez que te suben el sueldo el ahorro sube un punto. Y en un año llevas 1.560.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "aplaudir",
+     "por": "una subida, un punto más",
+     "evento": "punto.",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "torres",
+     "por": "lo que llevas en un año",
+     "evento": "1.560.",
+     "en": "año",
+     "datos": {
+      "titulo": "EN UN AÑO",
+      "a": [
+       "Al mes",
+       "130 €",
+       130
+      ],
+      "b": [
+       "En 12 meses",
+       "1.560 €",
+       1560
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN UN AÑO",
+    "cifra": "1.560 €",
+    "sub": "130 € × 12",
+    "en": "1.560.",
+    "sub_en": "1.560."
+   }
+  },
+  {
+   "voz": "¿Cuánto se te va a ti en lo fijo?",
+   "texto": "¿Cuánto se te va a ti en lo fijo?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "¿y lo tuyo?",
+     "evento": "fijo?",
+     "datos": {
+      "f": [
+       [
+        "Lo fijo",
+        "¿? €"
+       ],
+       [
+        "Para vivir",
+        "¿? €"
+       ],
+       [
+        "Ahorro",
+        "10 %"
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿Y A TI?",
+    "cifra": "¿Cuánto?",
+    "sub": "se te va en lo fijo",
+    "en": "Cuánto",
+    "sub_en": "fijo?"
+   }
+  }
+ ]
+}
