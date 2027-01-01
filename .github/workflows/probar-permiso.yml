@@ -1,0 +1,23 @@
+# Prueba el permiso nuevo (secreto IG_PAGE_TOKEN) sin tocar el que está en uso. No publica ni envía nada. Solo a mano.
+name: Probar el permiso nuevo de Instagram
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /trials/
+            /respuestas/
+            /posts/trial-cinco-11/
+      - env:
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN }}
+        run: python3 tools/probar_permiso.py

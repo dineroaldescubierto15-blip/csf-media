@@ -123,6 +123,10 @@ def es_limite(e):
 def pagina(tok, ig):
     """(id de la página, token de la página) de la cuenta de Instagram, o None. Nunca se imprime."""
     if tok.startswith("IG"): return None
+    try:                                                  # token de página (desde el 1-1-2027): «me» ya es la página
+        d = call("GET", "me", {"fields": "id,instagram_business_account{id}"}, tok)
+        if str((d.get("instagram_business_account") or {}).get("id")) == str(ig): return d["id"], tok
+    except RuntimeError: pass                             # token de usuario: no tiene ese campo; se buscan sus páginas
     for ruta in ("me/accounts", "me/assigned_pages"):
         try: d = call("GET", ruta, {"fields": "id,access_token,instagram_business_account{id}", "limit": 50}, tok).get("data", []); print(f"{ruta}: {len(d)} páginas")
         except RuntimeError as e: print("vía de la página:", str(e)[:120]); continue
