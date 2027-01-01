@@ -349,6 +349,22 @@
    "estado": "en prova",
    "evidencia": "csf-94 (calendari) i les seves germanes csf-165 (cinc) i csf-167 (última xifra) són entre els més vistos del perfil. Però csf-176 i 187, també amb calendari o tauler, han quedat molt per sota: la família ajuda, no garanteix.",
    "nota": "Petició de Pol (31-12). Lectura preliminar amb 5 publicats; veredicte amb 10."
+  },
+  {
+   "id": "E24",
+   "nom": "Canviar el punt de fuga",
+   "hipotesi": "Si es treu o s'escurça el tros on la gent marxa (segons 3-8 sense tauler, final després del total, primera frase llarga), el mateix Reel reté més.",
+   "canvi": "6 Reels de prova amb una sola diferència respecte de l'original: trial-cinco-11, trial-cinco-12, trial-ultima-16, trial-calendario-23, trial-laborables-01 i trial-lista-06.",
+   "campo": "experimentos",
+   "valores": [
+    "E24"
+   ],
+   "metrica": "reels_skip_rate",
+   "metrica_nom": "Passen de llarg",
+   "inicio": "2027-01-02",
+   "estado": "en prova",
+   "evidencia": "Corba de csf-165: 23 punts perduts entre els segons 3 i 8 i 28 més des del total fins al final. En 33 reptes, les primeres frases de 8 síl·labes o menys fan passar de llarg menys gent.",
+   "nota": "Petició de Pol (1-1-2027). Es mira a mà, versió contra original (docs/trial-reels.md §10)."
   }
  ]
 }

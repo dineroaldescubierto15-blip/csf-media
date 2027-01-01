@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with: {sparse-checkout: tools, sparse-checkout-cone-mode: true, filter: 'blob:none'}
       - env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python3 tools/caducidad_permisos.py
