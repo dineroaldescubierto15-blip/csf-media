@@ -32,11 +32,14 @@ Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Nada sale h
 ## 5. Cómo se publica
 1. Pol crea el canal y lo verifica con el teléfono (miniaturas propias y vídeos de más de 15 minutos).
 2. **A mano al principio** (gratis): vídeo, título, descripción y miniatura listos en `posts/<slug>/youtube.json`.
-3. **Automático (Zernio)**: `youtube-publicar.yml`. El plan gratuito tiene 2 cuentas y ya están ocupadas (comprobado el 29-12-2026); una más costaba 6 $ al mes según su web. **API propia de Google (gratis): desde el 2-11-2026 los vídeos de proyectos sin verificar ya no quedan en privado** (historial de cambios de la YouTube Data API, leído a través del buscador el 1-1-2027; falta probarlo con un vídeo). La app, en «In production»: en «Testing» el permiso caduca a los 7 días. Propuesta a Pol; pendiente de su respuesta.
+3. **Automático: API oficial de Google (elegida por Pol el 1-1-2027, gratis)**. `tools/youtube_publicar.py` + `youtube-publicar.yml` (modos `probar`, `permiso`, `oculto`, `publicar`). Desde el 2-11-2026 los vídeos de proyectos sin verificar ya no quedan en privado (historial de la YouTube Data API, leído a través del buscador; se confirma con la prueba en oculto). Unas 100 subidas al día.
+   - Secretos de GitHub: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Los pone Pol; nunca en el chat ni en el repo.
+   - Google Cloud: proyecto propio → YouTube Data API v3 → app externa **«In production»** (en «Testing» el permiso caduca a los 7 días) → cliente «Web application» con la URI `https://developers.google.com/oauthplayground` → OAuth Playground con credenciales propias y solo `https://www.googleapis.com/auth/youtube.upload`, eligiendo el canal Capital Sin Filtros.
+   - Orden para activarlo: `permiso` → `oculto` → Pol mira el vídeo en YouTube Studio → Pol da el visto bueno → `"activo": true`, `cron` en el workflow y cola.
+   - Los vídeos largos, a mano (miniatura). Zernio queda como alternativa (6 $ al mes por una cuenta más).
 4. Orden: `youtube/cola.json`, solo con vídeos aprobados por Pol.
 
 ## 6. Estado (31-12-2026)
 - **Canal creado el 1-1-2027**: youtube.com/channel/UCRbsBEmr2f03Or5bigagQ5w. Primeros vídeos, a mano: yt-llarg-01 y curt-08. Materiales: pasos, textos, banner y orden de salida en `youtube/canal/LLEGEIX-ME.md`.
-- **Zernio**: las dos plazas gratuitas están ocupadas por dos cuentas de TikTok. Si una no se usa y Pol la desconecta, YouTube entra gratis en su sitio.
 - Segundo largo: `yt-llarg-02`, ¿alquilar o comprar? (`generator/llargs2.py`, con la simulación dentro). Es el tema que más se dispara en canales pequeños de vídeo largo (docs/nicho.md, segunda vuelta).
 - Siguientes temas largos por demanda: cambios de 2027 que afectan a tu casa (BOE), reset de enero paso a paso. «Finanzas en pareja» y «qué hago con mi nómina» casi no se buscan en vídeo largo.
