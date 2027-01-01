@@ -32,7 +32,7 @@ Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Nada sale h
 ## 5. Cómo se publica
 1. Pol crea el canal y lo verifica con el teléfono (miniaturas propias y vídeos de más de 15 minutos).
 2. **A mano al principio** (gratis): vídeo, título, descripción y miniatura listos en `posts/<slug>/youtube.json`.
-3. **Automático (Zernio)**: `youtube-publicar.yml`. El plan gratuito tiene 2 cuentas y ya están ocupadas (comprobado el 29-12-2026); una más costaba 6 $ al mes según su web. La API propia de Google deja los vídeos en privado hasta pasar una auditoría.
+3. **Automático (Zernio)**: `youtube-publicar.yml`. El plan gratuito tiene 2 cuentas y ya están ocupadas (comprobado el 29-12-2026); una más costaba 6 $ al mes según su web. **API propia de Google (gratis): desde el 2-11-2026 los vídeos de proyectos sin verificar ya no quedan en privado** (historial de cambios de la YouTube Data API, leído a través del buscador el 1-1-2027; falta probarlo con un vídeo). La app, en «In production»: en «Testing» el permiso caduca a los 7 días. Propuesta a Pol; pendiente de su respuesta.
 4. Orden: `youtube/cola.json`, solo con vídeos aprobados por Pol.
 
 ## 6. Estado (31-12-2026)
