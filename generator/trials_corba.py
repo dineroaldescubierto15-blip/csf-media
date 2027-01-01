@@ -24,7 +24,8 @@ def ultima():
     d = L("trial-ultima-01"); o = L("csf-167_reel-reto-ultima-cifra-1000"); d["scenes"][0] = o["scenes"][0]; d["portada"] = o["portada"]; d["personaje"]["look"] = {}; d["personaje"]["bucle"] = True
     quita(d["scenes"], 1); d["scenes"][1]["tarjeta"]["sub"] = "al final, la plantilla gratis"; return d
 def calendario():
-    d = L("trial-calendario-07"); d["scenes"][0].update(voz="Son casi seis mil euros. Solo mirando el calendario.", texto="Son casi 6.000 euros. Solo mirando el calendario."); return d
+    d = L("trial-calendario-07"); d["scenes"][0].update(voz="Son casi seis mil euros. Solo mirando el calendario.", texto="Son casi 6.000 euros. Solo mirando el calendario.")
+    h = d["scenes"][1]["html"]; n = h.replace(' data-in="0" data-a="pop" data-sfx="pop"', "", 1).replace(' data-in="0.3" data-a="up"', "", 1); assert n != h; d["scenes"][1]["html"] = n; return d   # el título, ya puesto en el corte: antes quedaba la pantalla vacía en el s 3,7
 def laborables():
     d = L(C118); sc = d["scenes"]; sc[0].update(voz="Son cuatro mil setentaisiete euros. Solo de lunes a viernes.", texto="Son 4.077 euros. Solo de lunes a viernes.")
     quita(sc, 1); assert "EN EUROS, A LA HUCHA" in sc[1]["html"]; sc[1]["html"] = sc[1]["html"].replace("EN EUROS, A LA HUCHA", AVISO)
