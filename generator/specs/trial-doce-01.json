@@ -1,0 +1,494 @@
+{
+ "slug": "trial-doce-01",
+ "voice": "csf",
+ "music_seed": 907,
+ "portada": {
+  "kicker": "RETOS DE AHORRO 2027 · N.º 64",
+  "tema": "oro",
+  "titulo": "12 retos, uno por mes",
+  "cifra": "999 €",
+  "icono": "calendar-range",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Doce retos cortos, uno por mes: si uno sale mal, el siguiente empieza de cero.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "Cerca de un minuto: un problema y su arreglo por bloque, con barra de progreso."
+  }
+ },
+ "plan": {
+  "gancho": "Son 999 euros. Con 1 reto cada mes.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "los problemas se anuncian al principio y se resuelven uno a uno",
+  "experimentos": [],
+  "palabra_reto": "CALENDARIO",
+  "marc": "ganancia",
+  "trial": "Reel de prueba: mismo Reel, otro punto de fuga",
+  "cambia": "els 13 primers segons: inici més curt i fora la presentació; els mesos comencen al segon 4",
+  "ganchos": [
+   "Son 999 euros. Con 1 reto cada mes."
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son novecientosnoventainueve euros. Con un reto cada mes.",
+   "texto": "Son 999 euros. Con 1 reto cada mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "los doce meses, destapándose",
+     "evento": 2.6,
+     "datos": {
+      "titol": "12 RETOS · 2027",
+      "v": [
+       "58 €",
+       "56 €",
+       "80 €",
+       "90 €",
+       "100 €",
+       "100 €",
+       "50 €",
+       "NADA",
+       "110 €",
+       "155 €",
+       "100 €",
+       "100 €"
+      ],
+      "fins": 12
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "12 RETOS CORTOS",
+    "cifra": "999 €",
+    "sub": "uno por mes · calendario gratis al final",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "En enero solo los lunes guardas el número del día. En febrero dos euros cada día.",
+   "texto": "En enero solo los lunes guardas el número del día. En febrero 2 euros cada día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los cuatro lunes de enero",
+     "evento": "número",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       4,
+       11,
+       18,
+       25
+      ],
+      "euros": "58 €"
+     }
+    },
+    {
+     "accion": "taula12",
+     "por": "febrero, 56",
+     "evento": "2",
+     "en": "febrero",
+     "datos": {
+      "titol": "12 RETOS · 2027",
+      "v": [
+       "58 €",
+       "56 €",
+       "80 €",
+       "90 €",
+       "100 €",
+       "100 €",
+       "50 €",
+       "NADA",
+       "110 €",
+       "155 €",
+       "100 €",
+       "100 €"
+      ],
+      "ya": 1,
+      "fins": 2
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "ENERO Y FEBRERO",
+    "a": [
+     "Lunes, su número",
+     "58 €"
+    ],
+    "b": [
+     "2 € al día",
+     "56 €"
+    ],
+    "en": "número",
+    "b_en": "2"
+   }
+  },
+  {
+   "voz": "En marzo veinte euros cada viernes. En abril tres euros al día.",
+   "texto": "En marzo 20 euros cada viernes. En abril 3 euros al día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los viernes de marzo",
+     "evento": "viernes.",
+     "datos": {
+      "mes": 3,
+      "tacha": [
+       5,
+       12,
+       19,
+       26
+      ],
+      "euros": "80 €"
+     }
+    },
+    {
+     "accion": "taula12",
+     "por": "abril, noventa",
+     "evento": "3",
+     "en": "abril",
+     "datos": {
+      "titol": "12 RETOS · 2027",
+      "v": [
+       "58 €",
+       "56 €",
+       "80 €",
+       "90 €",
+       "100 €",
+       "100 €",
+       "50 €",
+       "NADA",
+       "110 €",
+       "155 €",
+       "100 €",
+       "100 €"
+      ],
+      "ya": 3,
+      "fins": 4
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "MARZO Y ABRIL",
+    "a": [
+     "20 € cada viernes",
+     "80 €"
+    ],
+    "b": [
+     "3 € al día",
+     "90 €"
+    ],
+    "en": "20",
+    "b_en": "3"
+   }
+  },
+  {
+   "voz": "Mayo tiene cinco lunes y en cada uno van veinte. En junio apartas cien de la paga extra.",
+   "texto": "Mayo tiene 5 lunes y en cada uno van 20. En junio apartas 100 de la paga extra.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los cinco lunes de mayo",
+     "evento": "20.",
+     "datos": {
+      "mes": 5,
+      "tacha": [
+       3,
+       10,
+       17,
+       24,
+       31
+      ],
+      "euros": "100 €"
+     }
+    },
+    {
+     "accion": "taula12",
+     "por": "junio, cien",
+     "evento": "100",
+     "en": "junio",
+     "datos": {
+      "titol": "12 RETOS · 2027",
+      "v": [
+       "58 €",
+       "56 €",
+       "80 €",
+       "90 €",
+       "100 €",
+       "100 €",
+       "50 €",
+       "NADA",
+       "110 €",
+       "155 €",
+       "100 €",
+       "100 €"
+      ],
+      "ya": 5,
+      "fins": 6
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "MAYO Y JUNIO",
+    "a": [
+     "5 lunes de 20 €",
+     "100 €"
+    ],
+    "b": [
+     "De la paga extra",
+     "100 €"
+    ],
+    "en": "20.",
+    "b_en": "100"
+   }
+  },
+  {
+   "voz": "En julio cincuenta antes de irte de vacaciones. Y en agosto nada.",
+   "texto": "En julio 50 antes de irte de vacaciones. Y en agosto nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "bote_playa",
+     "por": "vacaciones",
+     "evento": "nada.",
+     "datos": {
+      "cartel": "0 €",
+      "bote": "AGOSTO"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "JULIO Y AGOSTO",
+    "a": [
+     "Antes de irte",
+     "50 €"
+    ],
+    "b": [
+     "Agosto",
+     "Nada"
+    ],
+    "en": "50",
+    "b_en": "nada."
+   }
+  },
+  {
+   "voz": "Septiembre son cinco euros de lunes a viernes. En octubre cinco euros todos los días.",
+   "texto": "Septiembre son 5 euros de lunes a viernes. En octubre 5 euros todos los días.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "de lunes a viernes",
+     "evento": "viernes.",
+     "datos": {
+      "mes": 9,
+      "tacha": [
+       1,
+       2,
+       3,
+       6,
+       7,
+       8,
+       9,
+       10,
+       13,
+       14,
+       15,
+       16,
+       17,
+       20,
+       21,
+       22,
+       23,
+       24,
+       27,
+       28,
+       29,
+       30
+      ],
+      "euros": "110 €"
+     }
+    },
+    {
+     "accion": "taula12",
+     "por": "octubre, el más alto",
+     "evento": "días.",
+     "en": "octubre",
+     "datos": {
+      "titol": "12 RETOS · 2027",
+      "v": [
+       "58 €",
+       "56 €",
+       "80 €",
+       "90 €",
+       "100 €",
+       "100 €",
+       "50 €",
+       "NADA",
+       "110 €",
+       "155 €",
+       "100 €",
+       "100 €"
+      ],
+      "ya": 9,
+      "fins": 10,
+      "foco": [
+       10
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SEPTIEMBRE Y OCTUBRE",
+    "a": [
+     "5 €, de L a V",
+     "110 €"
+    ],
+    "b": [
+     "5 € cada día",
+     "155 €"
+    ],
+    "en": "5",
+    "b_en": "5#2"
+   }
+  },
+  {
+   "voz": "En noviembre cien que no gastas en el Black Friday. Y en diciembre otros cien de la paga.",
+   "texto": "En noviembre 100 que no gastas en el Black Friday. Y en diciembre otros 100 de la paga.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "etiquetas",
+     "por": "lo que no compras",
+     "evento": "gastas",
+     "datos": {
+      "gran": 1,
+      "antes": "200 €",
+      "ahora": "100 €",
+      "euros": "100 €"
+     }
+    },
+    {
+     "accion": "taula12",
+     "por": "diciembre, y completo",
+     "evento": "100#2",
+     "en": "diciembre",
+     "datos": {
+      "titol": "12 RETOS · 2027",
+      "v": [
+       "58 €",
+       "56 €",
+       "80 €",
+       "90 €",
+       "100 €",
+       "100 €",
+       "50 €",
+       "NADA",
+       "110 €",
+       "155 €",
+       "100 €",
+       "100 €"
+      ],
+      "ya": 11,
+      "fins": 12,
+      "euros": "999 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "NOVIEMBRE Y DICIEMBRE",
+    "a": [
+     "Black Friday",
+     "100 €"
+    ],
+    "b": [
+     "De la paga extra",
+     "100 €"
+    ],
+    "en": "100",
+    "b_en": "100#2"
+   }
+  },
+  {
+   "voz": "Y si un mes te sale mal no arrastras nada. El día uno empiezas otro.",
+   "texto": "Y si un mes te sale mal no arrastras nada. El día 1 empiezas otro.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "celebrar",
+     "por": "borrón y cuenta nueva",
+     "evento": "nada.",
+     "entorno": "gimnasio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI UN MES FALLA",
+    "cifra": "Día 1",
+    "sub": "empiezas otro",
+    "en": "1",
+    "sub_en": "otro."
+   }
+  },
+  {
+   "voz": "Comenta calendario y te llega gratis. ¿Qué mes te costaría más?",
+   "texto": "Comenta «CALENDARIO» y te llega gratis. ¿Qué mes te costaría más?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "los doce, para la captura",
+     "evento": "mes",
+     "datos": {
+      "titol": "12 RETOS · 2027",
+      "v": [
+       "58 €",
+       "56 €",
+       "80 €",
+       "90 €",
+       "100 €",
+       "100 €",
+       "50 €",
+       "NADA",
+       "110 €",
+       "155 €",
+       "100 €",
+       "100 €"
+      ],
+      "ya": 12
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALENDARIO GRATIS",
+    "palabra": "CALENDARIO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ],
+ "trial": "csf-208"
+}
