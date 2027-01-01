@@ -15,7 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN || secrets.IG_TOKEN }}
+          CSF_FIRMA: ${{ secrets.IG_TOKEN }}  # solo firma los enlaces personales: no cambiar ni borrar ese secreto
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           MIN: ${{ inputs.minutos }}
         run: python3 -u tools/dm_boton.py ${{ inputs.modo }} --minutos "$MIN"

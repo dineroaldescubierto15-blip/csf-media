@@ -43,7 +43,8 @@ jobs:
             /posts/*/post.json
             /posts/*/caption.txt
       - env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN || secrets.IG_TOKEN }}
+          CSF_FIRMA: ${{ secrets.IG_TOKEN }}  # solo firma los enlaces personales: no cambiar ni borrar ese secreto
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           CSF_TG_TOKEN: ${{ secrets.CSF_TG_TOKEN }}
           CSF_TG_CHAT: ${{ secrets.CSF_TG_CHAT }}

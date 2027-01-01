@@ -29,7 +29,7 @@ jobs:
       - name: Comprobar el secreto
         id: chk
         env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN || secrets.IG_TOKEN }}
         run: |
           if [ -z "$IG_TOKEN" ]; then echo "Falta el secreto IG_TOKEN: no se hace nada (ver docs/estadisticas.md)."; echo "ok=no" >> "$GITHUB_OUTPUT"; else echo "ok=si" >> "$GITHUB_OUTPUT"; fi
       - name: Instalar ffmpeg
@@ -38,7 +38,7 @@ jobs:
       - name: Leer estadísticas
         if: steps.chk.outputs.ok == 'si'
         env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN || secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           STATS_DIR: ${{ runner.temp }}/stats
         run: |

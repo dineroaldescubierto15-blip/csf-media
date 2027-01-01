@@ -30,7 +30,7 @@ jobs:
           pip install -q demucs==4.0.1 soundfile praat-parselmouth faster-whisper "av<14" "numpy<2"
       - name: Medir
         env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN || secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           REF_DIR: ${{ runner.temp }}/voces
           CSF_CRYPTO_NOMBRE: voces

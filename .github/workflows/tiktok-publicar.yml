@@ -40,7 +40,7 @@ jobs:
         if: steps.s.outputs.ok == 'si'
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN || secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           pip install -q requests

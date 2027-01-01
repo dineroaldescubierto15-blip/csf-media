@@ -24,7 +24,8 @@ jobs:
             /posts/*/caption.txt
             /docs/plantillas/
       - env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN || secrets.IG_TOKEN }}
+          CSF_FIRMA: ${{ secrets.IG_TOKEN }}  # solo firma los enlaces personales: no cambiar ni borrar ese secreto
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           SLUG: ${{ inputs.slug }}
           TEXTO: ${{ inputs.texto }}

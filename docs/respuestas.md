@@ -111,3 +111,10 @@ Con más de 15 regalos esperando, si el Reel tiene `"retraso": "<texto>"` en `re
 más de 30 min esperando: una vez por comentario, 8 por pasada, empezando por los que más tardarán. **No cuenta como regalo enviado**: el privado les llega igual cuando les toca.
 Antes comprueba que el enlace del perfil es la página de plantillas. Un rechazo de Instagram lo para hasta la ejecución siguiente. El texto lo aprueba Pol, Reel a Reel; para pararlo, borra `"retraso"`
 solo cuando ya no quede nadie esperando (si no, esos avisos contarían como respuesta y no les llegaría el privado).
+
+## Permiso de página (1-1-2027)
+El secreto **`IG_PAGE_TOKEN`** (token de la página de Facebook «Capital Sin Filtros», app CSF) sustituye a `IG_TOKEN` en todos los workflows. No caduca, pero Meta pide **renovar el acceso a los datos antes del 1-4-2027** (aviso puesto para el 22-3).
+- Los privados salen por la página (`pagina()`), con `pages_messaging`: los dos primeros no gastaron `x-app-usage`. Falta medir cuántos por hora admite.
+- **No cambies ni borres `IG_TOKEN`**: aunque caduque, es la clave (`CSF_FIRMA`) que firma los enlaces personales de los tableros.
+- Antes de cambiar de permiso: `probar-permiso.yml` (8 comprobaciones, no publica ni envía). Make usa el mismo token en la conexión HTTP de la portada.
+- Renovar: Graph API Explorer → app CSF, los mismos permisos sin `business_management` → solo la página Capital Sin Filtros y la cuenta capital.sin.filtros → Access Token Debugger «Extend» → `<id de la página>?fields=name,access_token`.

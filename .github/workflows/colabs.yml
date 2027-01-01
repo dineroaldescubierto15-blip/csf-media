@@ -24,7 +24,7 @@ jobs:
           pip install -q yt-dlp "opencv-python-headless<5" faster-whisper "av<14"
       - name: Buscar y medir
         env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN || secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
           COLABS_DIR: ${{ runner.temp }}/colabs

@@ -31,7 +31,7 @@ jobs:
             /posts/trial-*/post.json
       - name: Publicar si toca
         env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN || secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           read -r SLUG FRANJA <<< "$(python3 tools/plan_trials.py toca)"
