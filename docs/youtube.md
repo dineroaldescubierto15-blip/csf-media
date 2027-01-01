@@ -1,6 +1,6 @@
 # YouTube de Capital Sin Filtros (29-12-2026, petición de Pol) · ACTIVO desde el 2-1-2027
 
-Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Nada sale hasta que Pol cree el canal y lo apruebe (`youtube/config.json` → `"activo": false`).
+Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Solo sale lo que Pol aprueba (`youtube/cola.json`); se apaga en `youtube/config.json`.
 
 ## 1. Requisitos para ganar dinero (páginas oficiales de YouTube, consultadas el 29-12-2026)
 | | Hasta el 31-1-2027 | Desde el 1-2-2027 (canales nuevos) |
