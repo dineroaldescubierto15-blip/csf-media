@@ -1,0 +1,18 @@
+# Avisa antes de que caduque el permiso de Instagram (1-1-2027): sin él se paran las estadísticas, los regalos y los Reels de prueba.
+# Lunes a las 7:20 UTC y a mano. Si quedan menos de 10 días, el run falla y GitHub avisa por correo.
+name: Caducidad de los permisos
+on:
+  schedule:
+    - cron: "20 7 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mira:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/caducidad_permisos.py
