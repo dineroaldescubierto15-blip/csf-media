@@ -34,6 +34,7 @@ Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Nada sale h
 2. **A mano al principio** (gratis): vídeo, título, descripción y miniatura listos en `posts/<slug>/youtube.json`.
 3. **Automático: API oficial de Google (elegida por Pol el 1-1-2027, gratis)**. `tools/youtube_publicar.py` + `youtube-publicar.yml` (modos `probar`, `permiso`, `oculto`, `publicar`). Desde el 2-11-2026 los vídeos de proyectos sin verificar ya no quedan en privado (historial de la YouTube Data API, leído a través del buscador; se confirma con la prueba en oculto). Unas 100 subidas al día.
    - Secretos de GitHub: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Los pone Pol; nunca en el chat ni en el repo.
+   - Para pasar a «In production», Google pide página principal (la web de plantillas) y política de privacidad (`docs/privacidad.html`, apartado YouTube). El proyecto está en la cuenta nueva del canal, no en la personal de Pol.
    - Google Cloud: proyecto propio → YouTube Data API v3 → app externa **«In production»** (en «Testing» el permiso caduca a los 7 días) → cliente «Web application» con la URI `https://developers.google.com/oauthplayground` → OAuth Playground con credenciales propias y solo `https://www.googleapis.com/auth/youtube.upload`, eligiendo el canal Capital Sin Filtros.
    - Orden para activarlo: `permiso` → `oculto` → Pol mira el vídeo en YouTube Studio → Pol da el visto bueno → `"activo": true`, `cron` en el workflow y cola.
    - Los vídeos largos, a mano (miniatura). Zernio queda como alternativa (6 $ al mes por una cuenta más).
