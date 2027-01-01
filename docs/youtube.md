@@ -1,4 +1,4 @@
-# YouTube de Capital Sin Filtros (29-12-2026, petición de Pol) · preparado, APAGADO
+# YouTube de Capital Sin Filtros (29-12-2026, petición de Pol) · ACTIVO desde el 2-1-2027
 
 Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Nada sale hasta que Pol cree el canal y lo apruebe (`youtube/config.json` → `"activo": false`).
 
@@ -36,8 +36,8 @@ Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Nada sale h
    - Secretos de GitHub: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Los pone Pol; nunca en el chat ni en el repo.
    - Para pasar a «In production», Google pide página principal (la web de plantillas) y política de privacidad (`docs/privacidad.html`, apartado YouTube). El proyecto está en la cuenta nueva del canal, no en la personal de Pol.
    - Google Cloud: proyecto propio → YouTube Data API v3 → app externa **«In production»** (en «Testing» el permiso caduca a los 7 días) → cliente «Web application» con la URI `https://developers.google.com/oauthplayground` → OAuth Playground con credenciales propias y solo `https://www.googleapis.com/auth/youtube.upload`, eligiendo el canal Capital Sin Filtros.
-   - **Probado el 2-1-2027**: claves aceptadas y clip subido en oculto al canal correcto, sin quedar en privado. Falta que Pol lo vea y dé el visto bueno.
-   - Orden para activarlo: `permiso` → `oculto` → Pol mira el vídeo en YouTube Studio → Pol da el visto bueno → `"activo": true`, `cron` en el workflow y cola.
+   - **Probado el 2-1-2027**: claves aceptadas y clip subido en oculto al canal correcto, sin quedar en privado. **Activado el mismo día** con el visto bueno de Pol: 13 Shorts en `youtube/cola.json`, uno al día hacia las 18:00 (`cron` 16:47 UTC y repesca a las 19:47). Para añadir vídeos a la cola hace falta su aprobación.
+   - Orden para reactivarlo si cambian las claves: `permiso` → `oculto` → Pol mira el vídeo en YouTube Studio → Pol da el visto bueno → `"activo": true`, `cron` en el workflow y cola.
    - Los vídeos largos, a mano (miniatura). Zernio queda como alternativa (6 $ al mes por una cuenta más).
 4. Orden: `youtube/cola.json`, solo con vídeos aprobados por Pol.
 

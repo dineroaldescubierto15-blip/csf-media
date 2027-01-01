@@ -1,7 +1,10 @@
-# Publica un Short en YouTube (API de Google) de youtube/cola.json. APAGADO hasta que la prueba vaya bien (youtube/config.json, docs/youtube.md). Sin horario mientras esté apagado.
+# Publica un Short al día en YouTube (API de Google): el siguiente de youtube/cola.json, solo aprobados por Pol (docs/youtube.md). Se apaga con "activo": false en youtube/config.json.
 name: Publicar en YouTube
 
 on:
+  schedule:
+    - cron: "47 16 * * *"   # 17:47 en España en invierno (GitHub suele tardar unos minutos)
+    - cron: "47 19 * * *"   # repesca si la primera no ha salido: no publica dos el mismo día
   workflow_dispatch:
     inputs:
       modo: {description: "probar, permiso, oculto o publicar", default: "probar"}
@@ -33,7 +36,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          MODO: ${{ inputs.modo }}
+          MODO: ${{ inputs.modo || 'publicar' }}
         run: |
           pip install -q requests; command -v ffmpeg >/dev/null || { sudo apt-get update -q; sudo apt-get install -yq ffmpeg; } >/dev/null
           case "$MODO" in probar) python3 tools/youtube_publicar.py --probar;; permiso) python3 tools/youtube_publicar.py --permiso;; oculto) python3 tools/youtube_publicar.py --oculto;; publicar) python3 tools/youtube_publicar.py;; *) exit 1;; esac

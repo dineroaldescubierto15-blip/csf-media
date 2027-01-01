@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publica Shorts en YouTube con la API oficial de Google (1-1-2027, elegido por Pol; docs/youtube.md §5). APAGADO: youtube/config.json → "activo": false.
+"""Publica Shorts en YouTube con la API oficial de Google (1-1-2027, elegido por Pol; docs/youtube.md §5). Activo desde el 2-1-2027; se apaga en youtube/config.json → "activo": false.
 
   python3 tools/youtube_publicar.py --probar        enseña el siguiente vídeo con su título y descripción, sin publicar
   python3 tools/youtube_publicar.py --permiso       comprueba que Google acepta las claves, sin subir nada
