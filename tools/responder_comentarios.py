@@ -92,8 +92,12 @@ def mira_uso(h):
 # solo se guarda una huella firmada con el token (no se puede deshacer) y la fecha; se borran a los 8 días.
 MARCAS = ROOT / "respuestas" / "enviados.json"
 
+def firma(tok):
+    """Clave para firmar huellas y enlaces personales. Desde el 1-1-2027 es el permiso antiguo (secreto IG_TOKEN, aunque caduque): si cambiara, quien comenta otra vez recibiría un tablero vacío."""
+    return (os.environ.get("CSF_FIRMA", "").strip() or tok).encode()
+
 def huella(cid, tok):
-    return base64.urlsafe_b64encode(hmac.new(tok.encode(), b"c|" + cid.encode(), hashlib.sha256).digest()[:9]).decode()
+    return base64.urlsafe_b64encode(hmac.new(firma(tok), b"c|" + cid.encode(), hashlib.sha256).digest()[:9]).decode()
 
 def lee_marcas():
     try: d = json.loads(MARCAS.read_text(encoding="utf-8"))
@@ -277,7 +281,7 @@ def con_tablero(cfg, quien, tok):
     try: vale = m and re.search(r'var API="https://', (P / "sync.js").read_text(encoding="utf-8")) and 'src="sync.js"' in (P / m[1]).read_text(encoding="utf-8")
     except OSError: vale = False
     if not vale or not quien: return cfg
-    t = base64.urlsafe_b64encode(hmac.new(tok.encode(), f"{quien}|{m[1]}{m[2] or ''}".encode(), hashlib.sha256).digest()[:18]).decode()
+    t = base64.urlsafe_b64encode(hmac.new(firma(tok), f"{quien}|{m[1]}{m[2] or ''}".encode(), hashlib.sha256).digest()[:18]).decode()
     return dict(cfg, web=f"{cfg['web']}{'&' if m[2] else '?'}t={t}", web_desc=cfg.get("web_desc") or "Tu tablero personal: se guarda solo y ves lo mismo desde cualquier móvil u ordenador. Guarda este mensaje, es tu enlace")
 
 def con_opcion(cfg, texto, claves):
