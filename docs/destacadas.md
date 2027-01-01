@@ -13,3 +13,4 @@
 - Instagram enseña primero la destacada en la que se añadió algo más tarde: **súbelas en orden inverso (de la 7 a la 1)**.
 - Arriba 250 px y abajo 340 px quedan libres para la interfaz de Instagram; las pegatinas van en el hueco de debajo del texto.
 - Cuando cambie un dato (precio medio, año), edita el spec, vuelve a generar y sustituye la historia. Revisión: cada enero y cuando salga un episodio nuevo de una serie.
+- **1-1-2027**: revisadas 1, 2 y 3 (entran La última cifra y Domingos libres; fuera 52 semanas y El céntimo; las palabras, solo las que funcionan). Pol las sube una al día: Plantillas, Retos y Empieza aquí.

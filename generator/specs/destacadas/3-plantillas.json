@@ -36,6 +36,11 @@
    "titulo": "Retos: qué palabra",
    "filas": [
     [
+     "hash",
+     "La última cifra",
+     "CIFRA"
+    ],
+    [
      "calendar-days",
      "Calendario",
      "CALENDARIO"
@@ -46,19 +51,14 @@
      "LUNES"
     ],
     [
-     "mail",
-     "100 sobres",
-     "SOBRES"
-    ],
-    [
-     "calendar-range",
-     "52 semanas",
-     "SEMANAS"
-    ],
-    [
      "sun",
-     "Horas de sol",
-     "SOL"
+     "Domingos libres",
+     "DOMINGO"
+    ],
+    [
+     "calendar-check",
+     "Solo el finde",
+     "FINDE"
     ]
    ],
    "tema": "claro",
@@ -74,7 +74,7 @@
     ],
     [
      "save",
-     "Guardan tu progreso|En tu móvil, sin registrarte"
+     "Guardan tu progreso|Sin registrarte"
     ],
     [
      "printer",
