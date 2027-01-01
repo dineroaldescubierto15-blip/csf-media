@@ -32,7 +32,13 @@ jobs:
       - env:
           ESTADO: ${{ inputs.estado }}
         run: |
-          python3 tools/plan_trials.py estado "$ESTADO"
+          # Si Pol guarda dos veces seguidas, otra ejecución cambia plan.json a la vez: se parte siempre de la última versión y se vuelve a aplicar su estado (1-1-2027)
           git config user.name "csf-render-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add trials/plan.json; git diff --cached --quiet && exit 0; git commit -m "Planning de Reels de prueba"
-          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/plan_trials.py estado "$ESTADO" || exit 1
+            git add trials/plan.json; git diff --cached --quiet && exit 0
+            git commit -qm "Planning de Reels de prueba"
+            git push -q origin HEAD:main && exit 0
+            sleep 4
+          done; exit 1
