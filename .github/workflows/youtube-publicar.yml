@@ -18,7 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4   # solo lo necesario: el repo entero tarda varios minutos
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /youtube/
+            /generator/specs/
+            /posts/curt-*/
+            /posts/yt-*/
       - name: Ejecutar
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
