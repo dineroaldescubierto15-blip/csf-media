@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_PAGE_TOKEN || secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           CSF_TOPE: ${{ inputs.tope }}
         run: python3 tools/responder_comentarios.py
