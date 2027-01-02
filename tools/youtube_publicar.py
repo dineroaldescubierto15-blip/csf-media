@@ -81,7 +81,7 @@ def main():
     if not cfg["activo"]: print("YouTube está apagado (youtube/config.json)"); return
     ahora = D.datetime.now(D.timezone.utc); dia = ahora.astimezone(ZoneInfo("Europe/Madrid")).date()
     F = [D.datetime.fromisoformat(v["fecha"]) for v in P.values()]; hoy = sum(f.astimezone(ZoneInfo("Europe/Madrid")).date() == dia for f in F)
-    tope = cfg.get("dias_extra", {}).get(dia.isoformat(), cfg["al_dia"])   # dias_extra: {"2027-01-02": 2} si Pol pide más un día concreto
+    local = ahora.astimezone(ZoneInfo("Europe/Madrid")); tope = cfg["al_dia"] if local.hour >= 16 else 1   # por la mañana, como mucho uno: el segundo es el de la tarde
     if hoy >= tope: print(f"Hoy ya han salido {hoy} (tope: {tope})"); return
     if any(ahora - f < D.timedelta(minutes=45) for f in F): print("Ha salido uno hace menos de 45 minutos"); return
     v = subir(permiso(), ROOT / "posts" / slug / "reel.mp4", m, cfg["visibilidad"], cfg["voz_sintetica"])

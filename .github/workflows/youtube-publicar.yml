@@ -1,10 +1,12 @@
-# Publica un Short al día en YouTube (API de Google): el siguiente de youtube/cola.json, solo aprobados por Pol (docs/youtube.md). Se apaga con "activo": false en youtube/config.json.
+# Publica dos Shorts al día en YouTube (API de Google): el siguiente de youtube/cola.json, solo aprobados por Pol (docs/youtube.md). Se apaga con "activo": false en youtube/config.json.
 name: Publicar en YouTube
 
 on:
   schedule:
-    - cron: "47 16 * * *"   # 17:47 en España en invierno (GitHub suele tardar unos minutos)
-    - cron: "47 19 * * *"   # repesca si la primera no ha salido: no publica dos el mismo día
+    - cron: "47 11 * * *"   # 12:47 en España en invierno (GitHub suele tardar unos minutos)
+    - cron: "47 13 * * *"   # repesca del de la mañana: antes de las 16:00 no sale más de uno
+    - cron: "47 16 * * *"   # 17:47: el segundo del día
+    - cron: "47 19 * * *"   # repesca de la tarde: nunca más de al_dia en un día
   workflow_dispatch:
     inputs:
       modo: {description: "probar, permiso, oculto o publicar", default: "probar"}

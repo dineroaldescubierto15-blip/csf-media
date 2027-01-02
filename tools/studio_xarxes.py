@@ -33,11 +33,11 @@ def main(out, tt=None, cl=None):
         return o
     vol = {s: 1 for s in cua + yc + yp}; vol.update({s: 0 for s in fets[:24] if s not in vol and (P / s / "reel.mp4").exists()}); vol.update({s: 0 for s in ytp if s not in vol and (P / s / "reel.mp4").exists()})
     with concurrent.futures.ThreadPoolExecutor(3) as ex: F = {o["slug"]: o for o in ex.map(lambda k: fitxa(k[0], k[1]), vol.items())}
-    a = D.datetime.now(D.timezone.utc); d0 = a.date() if a.hour < 17 else a.date() + D.timedelta(1)
+    a = D.datetime.now(D.timezone.utc); d0 = a.date(); aldia = J(R / "youtube/config.json", {}).get("al_dia", 1); nhoy = sum((v.get("fecha") or "")[:10] == d0.isoformat() for v in ytp.values())
     def pubtt(s):
         v = st.get(plano(capt(s))) or {}; return {**F[s], "titol": capt(s).split("\n")[0], "data": ttp[s]["fecha"], "stats": {k: v.get(k) for k in ("vistas", "likes", "comentarios", "compartidos", "guardados")} if v else None, "enllac": f"https://www.tiktok.com/@capitalsinfiltros/video/{v['id']}" if v.get("id") else None}
     X = {"actualizado": a.isoformat(), "tiktok": {"cua": [{**F[s], "titol": capt(s).split("\n")[0], "text": capt(s)} for s in cua], "fent": fent, "fets": [pubtt(s) for s in fets[:24] if s in F], "usuari": "capitalsinfiltros"},
-         "youtube": {"cua": [{**F[s], "dia": (d0 + D.timedelta(i)).isoformat()} for i, s in enumerate(yc)], "pendents": [F[s] for s in yp], "fets": [{**F[s], "data": v.get("fecha"), "enllac": f"https://youtu.be/{v['id']}" if v.get("id") else None} for s, v in ytp.items() if s in F], "canal": J(R / "youtube/config.json", {}).get("canal")},
+         "youtube": {"cua": [{**F[s], "dia": (d0 + D.timedelta((i + nhoy) // aldia)).isoformat()} for i, s in enumerate(yc)], "pendents": [F[s] for s in yp], "fets": [{**F[s], "data": v.get("fecha"), "enllac": f"https://youtu.be/{v['id']}" if v.get("id") else None} for s, v in ytp.items() if s in F], "canal": J(R / "youtube/config.json", {}).get("canal")},
          "clics": (J(cl, {}) or {}).get("clics", []), "recerca": J(R / "panel/recerca_xarxes.json", None)}
     (out / "xarxes.json").write_text(json.dumps(X, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); print("xarxes:", len(cua), "TikTok a la cua ·", len(yc), "YouTube a la cua ·", len(yp), "per aprovar ·", len(X["clics"]), "files de clics")
 
