@@ -139,6 +139,45 @@ def shorts():
     print("canales", len(C), "con subs", sum(bool(c["seguidores"]) for c in C.values()))
     (OUT / "nicho.json").write_text(json.dumps({"shorts": V, "canales": C}, ensure_ascii=False), encoding="utf-8")
 
+FIN_L = ["finanzas personales animación", "historia del dinero explicada", "por qué nadie puede comprar una vivienda", "economía explicada con dibujos", "cómo funciona el dinero animado", "la empresa que quebró historia", "por qué todo está tan caro", "invertir 100 euros al mes", "interés compuesto explicado animación", "errores con el dinero", "cuánto dinero tener ahorrado según tu edad", "alquilar o comprar", "psicología del dinero", "cómo ser rico lento", "trampa de la clase media", "stick figure finance", "finance animation explained", "money explained animation 2026", "middle class trap animated", "why you are still poor animated", "economics explained story", "index funds animated", "how the rich animated", "cuentas remuneradas 2027", "fondos indexados desde cero 2027"]
+FIN_S = ["finanzas", "ahorro", "dinero", "inversion", "educacionfinanciera", "finanzaspersonales", "economia", "interescompuesto", "ahorrar", "fondosindexados", "habitosfinancieros", "personalfinance", "moneytips", "financialeducation", "investing"]
+
+def finanzas():
+    """Canales PEQUEÑOS de finanzas con largos o Shorts muy por encima de lo normal (2-1-2027, Pol): títulos, suscriptores y si el canal tiene también los largos de donde saldrían los recortes."""
+    from concurrent.futures import ThreadPoolExecutor as TP
+    OUT = pathlib.Path(os.environ["NICHO_DIR"]); OUT.mkdir(parents=True, exist_ok=True); L, S = {}, {}
+    def larga(z):
+        q, d, o = z; f = bytes([8, 5, 16, 1, 24, d]); b = (bytes([8, o]) if o else b"") + bytes([18, len(f)]) + f
+        return q, ytd(f"https://www.youtube.com/results?search_query={urllib.parse.quote_plus(q)}&sp={urllib.parse.quote(base64.b64encode(b).decode())}", 50, None)
+    with TP(6) as ex:
+        for q, d in ex.map(larga, [(q, d, o) for q in FIN_L for d in (3, 2) for o in (0, 3)]):
+            for e in d.get("entries") or []:
+                if e and e.get("id") and e.get("view_count") and (e.get("duration") or 0) >= 240: L.setdefault(e["id"], fila(e, q, "largo"))
+    print("largos", len(L), flush=True)
+    us = [(t, f"https://www.youtube.com/hashtag/{t}/shorts?hl=en&gl=ES") for t in FIN_S] + [(q, f"https://www.youtube.com/results?search_query={urllib.parse.quote_plus(q)}&sp=EgIQCQ%3D%3D&hl=en&gl=ES") for q in FIN_L + CORTOS]
+    with TP(6) as ex:
+        for (q, u), d in zip(us, ex.map(lambda z: pagina(z[1]), us)):
+            for v in lockups(d): S.setdefault(v["id"], {**v, "fuente": q})
+    print("shorts", len(S), flush=True)
+    import urllib.request
+    def autor(v):
+        try: a = json.load(urllib.request.urlopen(f"https://www.youtube.com/oembed?url=https://www.youtube.com/shorts/{v['id']}&format=json", timeout=20)); return {**v, "cuenta": a.get("author_name"), "canal": a.get("author_url")}
+        except Exception: return v
+    with TP(8) as ex: SS = list(ex.map(autor, [v for v in sorted(S.values(), key=lambda v: -v["vistas"]) if v["vistas"] >= 10000][:700]))
+    cs = dict.fromkeys(v["canal"] for v in SS if v.get("canal"))
+    for v in sorted(L.values(), key=lambda v: -v["vistas"]):
+        if str(v["canal_id"]).startswith("UC") and v["vistas"] >= 5000: cs.setdefault("https://www.youtube.com/channel/" + v["canal_id"])
+    def canal(u):
+        d = pagina(u + "/shorts?hl=en"); sh = lockups(d); t = json.dumps(d.get("header") or {}); m = re.search(r"([\d.,]+\s?(?:K|M|B|thousand|million)?) subscribers", t); nv = re.search(r"([\d.,]+[KM]?) videos", t)
+        la = [e for e in ytd(u + "/videos", 40, None).get("entries") or [] if e]; vs = [x["vistas"] for x in sh]; vl = [e["view_count"] for e in la if e.get("view_count") is not None]
+        return u, {"id": ((d.get("metadata") or {}).get("channelMetadataRenderer") or {}).get("externalId"), "cuenta": ((d.get("metadata") or {}).get("channelMetadataRenderer") or {}).get("title"), "seguidores": num(m[1]) if m else None, "n_videos": nv[1] if nv else None,
+                   "shorts": {"n": len(vs), "mediana": st.median(vs) if vs else None, "lista": sorted(sh, key=lambda x: -x["vistas"])[:15]},
+                   "largos": {"n": len(vl), "mediana": st.median(vl) if vl else None, "lista": [{"id": e["id"], "titulo": e.get("title"), "vistas": e.get("view_count"), "duracion": e.get("duration")} for e in sorted(la, key=lambda e: -(e.get("view_count") or 0))[:15]]}}
+    with TP(8) as ex: C = dict(ex.map(canal, list(cs)[:700]))
+    print("canales", len(C), "con subs", sum(bool(c["seguidores"]) for c in C.values()), flush=True)
+    (OUT / "nicho.json").write_text(json.dumps({"largos": list(L.values()), "shorts": SS, "canales": C}, ensure_ascii=False), encoding="utf-8")
+
+
 def analizar(urls):
     import formato, fraseo, referencia as R
     R.OUT = OUT = pathlib.Path(os.environ["REF_DIR"]); (OUT / "hojas").mkdir(parents=True, exist_ok=True); res, voz = [], []
@@ -161,5 +200,6 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["buscar"]: buscar(int(a[1]) if len(a) > 1 else 0)
     elif a[:1] == ["shorts"]: shorts()
+    elif a[:1] == ["finanzas"]: finanzas()
     elif a[:1] == ["analizar"]: analizar(a[1:])
     else: sys.exit(__doc__)
