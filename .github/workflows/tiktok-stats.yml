@@ -22,6 +22,7 @@ jobs:
         run: |
           pip install -q "yt-dlp[default,curl-cffi]"
           for i in 1 2 3; do python3 tools/tiktok_stats.py && break; sleep 20; done
+          python3 tools/tiktok_diag.py || true
           test -s "$NICHO_DIR/nicho.json" && python3 tools/stats_crypto.py cifrar "$NICHO_DIR"
       - run: |
           git config user.name "github-actions[bot]"
