@@ -18,14 +18,13 @@ jobs:
         with: {filter: "blob:none", sparse-checkout: "tools\nstats"}
       - name: Leer
         env:
-          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
           REF_DIR: ${{ runner.temp }}/ref
           CSF_CRYPTO_NOMBRE: referencias-yt
           IDS: ${{ inputs.ids }}
         run: |
-          pip install -q yt-dlp cryptography
+          ls tools >/dev/null
           python3 tools/referencia_yt.py $IDS
-          cd "$REF_DIR" && tar cf img.tar img && rm -rf img && cd -
+          cd "$REF_DIR" && tar cf hojas.tar img && rm -rf img && cd -
           python3 tools/stats_crypto.py cifrar "$REF_DIR"
           rm -rf "$REF_DIR"
       - name: Guardar
