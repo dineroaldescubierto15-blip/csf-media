@@ -95,24 +95,14 @@
      }
     },
     {
-     "accion": "agenda",
-     "por": "todos los días del año",
+     "accion": "calendario_pared",
+     "por": "todos los días, una moneda",
      "evento": "365",
      "en": "Al",
      "datos": {
-      "titulo": "CADA DÍA, 1 €",
-      "dias": [
-       2,
-       5,
-       8,
-       11,
-       14,
-       17,
-       20,
-       23,
-       26,
-       29
-      ],
+      "mes": 1,
+      "hasta": 31,
+      "gris": 1,
       "euros": "365 €"
      }
     }
@@ -396,7 +386,6 @@
      "en": "Cuántos",
      "datos": {
       "n": 1,
-      "euros": "1 € AL DÍA",
       "txt": "1"
      }
     }
