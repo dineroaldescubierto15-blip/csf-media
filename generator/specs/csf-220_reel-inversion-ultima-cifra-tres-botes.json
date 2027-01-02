@@ -1,0 +1,385 @@
+{
+ "slug": "csf-220_reel-inversion-ultima-cifra-tres-botes",
+ "voice": "csf",
+ "music_seed": 960,
+ "portada": {
+  "kicker": "RETOS DE INVERSIÓN · N.º 1",
+  "tema": "oro",
+  "titulo": "Tres botes",
+  "cifra": "+4.757 €",
+  "icono": "trending-up",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "biblioteca",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "El reto de la última cifra durante diez años en tres botes: cajón, cuenta que paga e invertido.",
+   "entornos": "Los botes, las líneas y los objetos a pantalla completa; el personaje, en la pregunta y en la reacción.",
+   "nuevo": "tres_pots (el mismo dinero en tres botes) y corba (lo invertido, con su caída)."
+  }
+ },
+ "plan": {
+  "formato": "Retos de inversión (serie nueva, 2-1-2027)",
+  "idea": "El reto de la última cifra durante diez años en tres botes: cajón, cuenta que paga e invertido.",
+  "gancho": "El mismo dinero en 3 botes. A los 10 años se llevan casi 5.000 euros.",
+  "ganchos": [
+   "El mismo dinero en 3 botes. A los 10 años se llevan casi 5.000 euros."
+  ],
+  "ganxo_tipus": "comparación con cifra",
+  "marc": "ganancia con riesgo",
+  "bucle": "la diferencia de la portada se explica bote a bote",
+  "visual": "tres botes",
+  "palabra_reto": "FECHA",
+  "experimentos": [
+   "E25"
+  ],
+  "fuentes": [
+   "Cálculo propio comprobado en generator/inversion.py",
+   "INE, IPC adelantado de diciembre de 2026: 3,5 % (30-12-2026)",
+   "Trade Republic: 2,75 % TIN, tipo del BCE (consultado el 2-1-2027)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "El mismo dinero en tres botes. A los diez años se llevan casi cinco mil euros.",
+   "texto": "El mismo dinero en 3 botes. A los 10 años se llevan casi 5.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "los tres botes, ya llenos",
+     "evento": "5.000",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "16.180 €",
+        24
+       ],
+       [
+        "CUENTA",
+        "18.600 €",
+        28
+       ],
+       [
+        "INVERTIDO",
+        "20.900 €",
+        33
+       ]
+      ],
+      "any": "10 AÑOS",
+      "ple": 1,
+      "foco": 2
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "MISMO RETO, TRES BOTES",
+    "cifra": "+4.757 €",
+    "sub": "en 10 años",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de la última cifra. El trece guardas tres euros y el veintisiete guardas siete.",
+   "texto": "Es el reto de la última cifra. El 13 guardas 3 euros y el 27 guardas 7.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "se apaga la primera cifra",
+     "evento": "13",
+     "datos": {
+      "mes": 1,
+      "xifra": "ultima",
+      "gris": 1,
+      "tacha": [
+       13,
+       27
+      ]
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "día 27, siete monedas",
+     "evento": "7.",
+     "en": "27",
+     "datos": {
+      "n": 7,
+      "euros": "7 €",
+      "txt": "27"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "GUARDAS LA ÚLTIMA CIFRA",
+    "a": [
+     "Día 13",
+     "3 €"
+    ],
+    "b": [
+     "Día 27",
+     "7 €"
+    ],
+    "en": "13",
+    "b_en": "7."
+   }
+  },
+  {
+   "voz": "En un año son mil seiscientosdieciocho euros. Y el primer bote es un cajón de casa.",
+   "texto": "En un año son 1.618 euros. Y el primer bote es un cajón de casa.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "el primero: lo que pones",
+     "evento": "cajón",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "16.180 €",
+        24
+       ],
+       [
+        "CUENTA",
+        "18.600 €",
+        28
+       ],
+       [
+        "INVERTIDO",
+        "20.900 €",
+        33
+       ]
+      ],
+      "any": "10 AÑOS",
+      "tapats": [
+       1,
+       2
+      ],
+      "foco": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN EL CAJÓN, 10 AÑOS",
+    "cifra": "16.180 €",
+    "sub": "justo lo que has puesto",
+    "en": "cajón",
+    "sub_en": "casa."
+   }
+  },
+  {
+   "voz": "Ahí no crece nada. Y los precios sí. El último año han subido un tres y medio por ciento.",
+   "texto": "Ahí no crece nada. Y los precios sí. El último año han subido un 3,5 por ciento.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "ahí no crece nada",
+     "evento": "nada.",
+     "entorno": "lavanderia"
+    },
+    {
+     "accion": "compra",
+     "por": "la misma compra, más cara",
+     "evento": "3,5",
+     "en": "precios",
+     "datos": {
+      "cosa": "cafe",
+      "precio": "+3,5 %",
+      "mas": ""
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LOS PRECIOS, EN 2026",
+    "cifra": "+3,5 %",
+    "sub": "INE, avance de diciembre",
+    "en": "3,5",
+    "sub_en": "ciento."
+   }
+  },
+  {
+   "voz": "El segundo es una cuenta que te paga intereses. Al dos setentaicinco serían unos dieciocho mil seiscientos euros.",
+   "texto": "El segundo es una cuenta que te paga intereses. Al 2,75 serían unos 18.600 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "el segundo: la cuenta que paga",
+     "evento": "18.600",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "16.180 €",
+        24
+       ],
+       [
+        "CUENTA",
+        "18.600 €",
+        28
+       ],
+       [
+        "INVERTIDO",
+        "20.900 €",
+        33
+       ]
+      ],
+      "any": "10 AÑOS",
+      "tapats": [
+       2
+      ],
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN UNA CUENTA AL 2,75 %",
+    "cifra": "18.600 €",
+    "sub": "si el tipo no cambia",
+    "en": "18.600",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Y el tercero está invertido. Con un cinco por ciento al año serían unos veinte mil novecientos.",
+   "texto": "Y el tercero está invertido. Con un 5 por ciento al año serían unos 20.900.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "el tercero: invertido",
+     "evento": "20.900.",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "16.180 €",
+        24
+       ],
+       [
+        "CUENTA",
+        "18.600 €",
+        28
+       ],
+       [
+        "INVERTIDO",
+        "20.900 €",
+        33
+       ]
+      ],
+      "any": "10 AÑOS",
+      "foco": 2
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "INVERTIDO, EJEMPLO AL 5 %",
+    "cifra": "20.900 €",
+    "sub": "nadie lo garantiza",
+    "en": "20.900.",
+    "sub_en": "20.900."
+   }
+  },
+  {
+   "voz": "Pero hay años que cae un treinta por ciento. Por eso es solo para dinero que no vas a tocar en mucho tiempo.",
+   "texto": "Pero hay años que cae un 30 por ciento. Por eso es solo para dinero que no vas a tocar en mucho tiempo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "corba",
+     "por": "sube, cae y sigue",
+     "evento": "30",
+     "datos": {
+      "pts": [
+       100,
+       108,
+       104,
+       121,
+       130,
+       91,
+       99,
+       117,
+       133,
+       146
+      ],
+      "cau": [
+       4,
+       5
+      ],
+      "txt": "−30 %"
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "y hay que aguantarlo",
+     "evento": "tocar",
+     "en": "Por",
+     "entorno": "biblioteca"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA PARTE MALA",
+    "cifra": "−30 %",
+    "sub": "puede pasar en un solo año",
+    "en": "30",
+    "sub_en": "tocar"
+   }
+  },
+  {
+   "voz": "Comenta fecha y haces la cuenta con tu reto. ¿Tú en qué bote lo pondrías?",
+   "texto": "Comenta «FECHA» y haces la cuenta con tu reto. ¿Tú en qué bote lo pondrías?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "¿cuál eliges?",
+     "evento": "bote",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "16.180 €",
+        24
+       ],
+       [
+        "CUENTA",
+        "18.600 €",
+        28
+       ],
+       [
+        "INVERTIDO",
+        "20.900 €",
+        33
+       ]
+      ],
+      "any": "¿CUÁL?",
+      "ple": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

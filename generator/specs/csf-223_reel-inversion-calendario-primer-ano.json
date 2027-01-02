@@ -1,0 +1,310 @@
+{
+ "slug": "csf-223_reel-inversion-calendario-primer-ano",
+ "voice": "csf",
+ "music_seed": 963,
+ "portada": {
+  "kicker": "RETOS DE INVERSIÓN · N.º 4",
+  "tema": "negro",
+  "titulo": "El primer año",
+  "cifra": "5.738 €",
+  "icono": "calendar-check",
+  "pose": "duda"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "oficina",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "El reto del calendario el primer año: el sitio casi da igual (73 o 133 € de diferencia); lo que cuenta es guardar.",
+   "entornos": "Los botes, las líneas y los objetos a pantalla completa; el personaje, en la pregunta y en la reacción.",
+   "nuevo": "tres_pots (el mismo dinero en tres botes) y corba (lo invertido, con su caída)."
+  }
+ },
+ "plan": {
+  "formato": "Retos de inversión (serie nueva, 2-1-2027)",
+  "idea": "El reto del calendario el primer año: el sitio casi da igual (73 o 133 € de diferencia); lo que cuenta es guardar.",
+  "gancho": "Son 5.738 euros. ¿Y cuánto más si los inviertes?",
+  "ganchos": [
+   "Son 5.738 euros. ¿Y cuánto más si los inviertes?"
+  ],
+  "ganxo_tipus": "comparación con cifra",
+  "marc": "ganancia con riesgo",
+  "bucle": "la diferencia de la portada se explica bote a bote",
+  "visual": "tres botes",
+  "palabra_reto": "CALENDARIO",
+  "experimentos": [
+   "E25"
+  ],
+  "fuentes": [
+   "Cálculo propio comprobado en generator/inversion.py",
+   "INE, IPC adelantado de diciembre de 2026: 3,5 % (30-12-2026)",
+   "Trade Republic: 2,75 % TIN, tipo del BCE (consultado el 2-1-2027)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son cinco mil setecientostreintaiocho euros. ¿Y cuánto más si los inviertes?",
+   "texto": "Son 5.738 euros. ¿Y cuánto más si los inviertes?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el calendario, tachándose",
+     "evento": "inviertes?",
+     "datos": {
+      "mes": 1,
+      "hasta": 31,
+      "gris": 1,
+      "euros": "5.738 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL RETO DEL CALENDARIO",
+    "cifra": "5.738 €",
+    "sub": "¿y si los inviertes?",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Cada día guardas el número del día. El uno es un euro y el treintaiuno son treintaiuno.",
+   "texto": "Cada día guardas el número del día. El 1 es 1 euro y el 31 son 31.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "el día treinta y uno, la hucha llena",
+     "evento": "31",
+     "datos": {
+      "n": 9,
+      "euros": "31 €",
+      "txt": "31"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Día 1",
+     "1 €"
+    ],
+    "b": [
+     "Día 31",
+     "31 €"
+    ],
+    "en": "1",
+    "b_en": "31"
+   }
+  },
+  {
+   "voz": "En una cuenta al dos setentaicinco son setentaitrés euros más en todo el año.",
+   "texto": "En una cuenta al 2,75 son 73 euros más en todo el año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "la cuenta",
+     "evento": "73",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "5.738 €",
+        28
+       ],
+       [
+        "CUENTA",
+        "+73 €",
+        29
+       ],
+       [
+        "INVERTIDO",
+        "+133 €",
+        30
+       ]
+      ],
+      "any": "1 AÑO",
+      "tapats": [
+       2
+      ],
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN UNA CUENTA AL 2,75 %",
+    "cifra": "+73 €",
+    "sub": "antes de impuestos",
+    "en": "73",
+    "sub_en": "año."
+   }
+  },
+  {
+   "voz": "Invertidos al cinco por ciento serían cientotreintaitrés. Y en un año malo puedes perder más de ochocientos.",
+   "texto": "Invertidos al 5 por ciento serían 133. Y en un año malo puedes perder más de 800.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "un año bueno y uno malo",
+     "evento": "800.",
+     "entorno": "oficina",
+     "a": [
+      "Al 5 %",
+      "+133 €"
+     ],
+     "b": [
+      "Año malo",
+      "−800 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "INVERTIDOS, EL 1.er AÑO",
+    "a": [
+     "Ejemplo al 5 %",
+     "+133 €"
+    ],
+    "b": [
+     "Si cae un 30 %",
+     "−860 €"
+    ],
+    "en": "133.",
+    "b_en": "800."
+   }
+  },
+  {
+   "voz": "O sea que el primer año casi da igual dónde lo pongas. Lo que cuenta es guardarlo.",
+   "texto": "O sea que el primer año casi da igual dónde lo pongas. Lo que cuenta es guardarlo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "aplaudir",
+     "por": "lo que cuenta es guardarlo",
+     "evento": "guardarlo.",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL PRIMER AÑO",
+    "a": [
+     "Guardar",
+     "5.738 €"
+    ],
+    "b": [
+     "El sitio",
+     "+73 €"
+    ],
+    "en": "cuenta",
+    "b_en": "guardarlo."
+   }
+  },
+  {
+   "voz": "La diferencia llega cuando repites. Al quinto año serían casi cuatro mil euros.",
+   "texto": "La diferencia llega cuando repites. Al quinto año serían casi 4.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "año a año se separan",
+     "evento": "4.000",
+     "datos": {
+      "a": [
+       5871,
+       12043,
+       18531,
+       25350,
+       32518
+      ],
+      "b": [
+       5738,
+       11476,
+       17214,
+       22952,
+       28690
+      ],
+      "noms": [
+       "Invertido",
+       "Cajón"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A LOS 5 AÑOS",
+    "a": [
+     "Cajón",
+     "28.690 €"
+    ],
+    "b": [
+     "Ejemplo al 5 %",
+     "32.518 €"
+    ],
+    "en": "repites.",
+    "b_en": "4.000"
+   }
+  },
+  {
+   "voz": "Así que primero coge el hábito y luego ya elegirás el sitio.",
+   "texto": "Así que primero coge el hábito y luego ya elegirás el sitio.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "primero el hábito",
+     "evento": "hábito",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "EL ORDEN",
+    "lineas": [
+     [
+      "1 · El hábito",
+      "este año",
+      "hábito"
+     ],
+     [
+      "2 · El sitio",
+      "después",
+      "sitio."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Comenta calendario y te llegan las dos cosas. ¿Tú ya has empezado?",
+   "texto": "Comenta «CALENDARIO» y te llegan las dos cosas. ¿Tú ya has empezado?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "un mes por empezar",
+     "evento": "empezado?",
+     "datos": {
+      "mes": 1,
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PLANTILLA Y CALCULADORA",
+    "palabra": "CALENDARIO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

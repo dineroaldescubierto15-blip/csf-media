@@ -1,0 +1,339 @@
+{
+ "slug": "csf-221_reel-inversion-cena-al-mes-445",
+ "voice": "csf",
+ "music_seed": 961,
+ "portada": {
+  "kicker": "RETOS DE INVERSIÓN · N.º 2",
+  "tema": "negro",
+  "titulo": "Una cena al mes",
+  "cifra": "37 €",
+  "icono": "utensils",
+  "pose": "alegria"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "cafeteria",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "20.000 € parados frente a 20.000 € en una cuenta al 2,75 %: 445 € netos al año, 37 al mes.",
+   "entornos": "Los botes, las líneas y los objetos a pantalla completa; el personaje, en la pregunta y en la reacción.",
+   "nuevo": "tres_pots (el mismo dinero en tres botes) y corba (lo invertido, con su caída)."
+  }
+ },
+ "plan": {
+  "formato": "Retos de inversión (serie nueva, 2-1-2027)",
+  "idea": "20.000 € parados frente a 20.000 € en una cuenta al 2,75 %: 445 € netos al año, 37 al mes.",
+  "gancho": "Son 37 euros al mes. Solo por cambiar el dinero de cuenta.",
+  "ganchos": [
+   "Son 37 euros al mes. Solo por cambiar el dinero de cuenta."
+  ],
+  "ganxo_tipus": "comparación con cifra",
+  "marc": "ganancia con riesgo",
+  "bucle": "la diferencia de la portada se explica bote a bote",
+  "visual": "tres botes",
+  "palabra_reto": "COLCHÓN",
+  "experimentos": [
+   "E25"
+  ],
+  "fuentes": [
+   "Cálculo propio comprobado en generator/inversion.py",
+   "INE, IPC adelantado de diciembre de 2026: 3,5 % (30-12-2026)",
+   "Trade Republic: 2,75 % TIN, tipo del BCE (consultado el 2-1-2027)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son treintaisiete euros al mes. Solo por cambiar el dinero de cuenta.",
+   "texto": "Son 37 euros al mes. Solo por cambiar el dinero de cuenta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "taula12",
+     "por": "los doce meses, llenos desde el principio",
+     "evento": 1.6,
+     "datos": {
+      "v": [
+       "37 €",
+       "37 €",
+       "37 €",
+       "37 €",
+       "37 €",
+       "37 €",
+       "37 €",
+       "37 €",
+       "37 €",
+       "37 €",
+       "37 €",
+       "37 €"
+      ],
+      "titol": "CADA MES",
+      "ya": 12,
+      "fins": 12
+     }
+    },
+    {
+     "accion": "celebrar",
+     "por": "una cena cada mes",
+     "en": "Solo",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CADA MES, SIN HACER NADA",
+    "cifra": "37 €",
+    "sub": "con 20.000 € ahorrados",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Imagina que tienes veinte mil euros guardados. En una cuenta que no paga son cero euros al año.",
+   "texto": "Imagina que tienes 20.000 euros guardados. En una cuenta que no paga son 0 euros al año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "el saldo del banco",
+     "evento": "guardados.",
+     "entorno": "salon",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "TU SALDO",
+      "cifra": "20.000 €"
+     }
+    },
+    {
+     "accion": "saldo",
+     "por": "el dinero, quieto",
+     "evento": "0",
+     "en": "En",
+     "datos": {
+      "de": 20000,
+      "a": 20000,
+      "base": 24000,
+      "txt": "+0 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "20.000 € PARADOS",
+    "cifra": "0 €",
+    "sub": "al año",
+    "en": "0",
+    "sub_en": "año."
+   }
+  },
+  {
+   "voz": "Y hay cuentas que ahora pagan un dos setentaicinco por ciento. Son quinientoscincuenta euros.",
+   "texto": "Y hay cuentas que ahora pagan un 2,75 por ciento. Son 550 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "cero contra quinientos cincuenta",
+     "evento": "550",
+     "datos": {
+      "titulo": "EN UN AÑO",
+      "a": [
+       "No paga",
+       "0 €",
+       0
+      ],
+      "b": [
+       "Al 2,75 %",
+       "550 €",
+       550
+      ],
+      "dif": "+550 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "20.000 € AL 2,75 %",
+    "cifra": "550 €",
+    "sub": "en un año, antes de impuestos",
+    "en": "550",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Hacienda se lleva el diecinueve por ciento. Te quedan cuatrocientoscuarentaicinco euros.",
+   "texto": "Hacienda se lleva el 19 por ciento. Te quedan 445 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "la retención",
+     "evento": "445",
+     "datos": {
+      "titulo": "INTERESES",
+      "lineas": [
+       "Ganas · 550 €",
+       "Hacienda · −104,50 €"
+      ],
+      "sello": "445,50 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "EN UN AÑO",
+    "lineas": [
+     [
+      "Intereses",
+      "550 €",
+      "Hacienda"
+     ],
+     [
+      "Hacienda · 19 %",
+      "−104 €",
+      "19"
+     ],
+     [
+      "Te quedan",
+      "445 €",
+      "445"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Es una cena fuera cada mes. O medio depósito de gasolina.",
+   "texto": "Es una cena fuera cada mes. O medio depósito de gasolina.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pagar",
+     "por": "la cena del mes",
+     "evento": "fuera",
+     "entorno": "cafeteria",
+     "cifra": "37 €"
+    },
+    {
+     "accion": "datafono",
+     "por": "o medio depósito",
+     "evento": "gasolina.",
+     "en": "O",
+     "datos": {
+      "cifra": "37 €",
+      "txt": "DEPÓSITO"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "37 € AL MES SON",
+    "a": [
+     "Una",
+     "cena fuera"
+    ],
+    "b": [
+     "O medio",
+     "depósito"
+    ],
+    "en": "cena",
+    "b_en": "gasolina."
+   }
+  },
+  {
+   "voz": "¿Dónde está la trampa? El tipo cambia y puede bajar. Y los precios suben un tres y medio.",
+   "texto": "¿Dónde está la trampa? El tipo cambia y puede bajar. Y los precios suben un 3,5.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿dónde está la trampa?",
+     "evento": "trampa?",
+     "entorno": "banco"
+    },
+    {
+     "accion": "balanza",
+     "por": "ganas menos de lo que sube todo",
+     "evento": "3,5.",
+     "en": "Y",
+     "entorno": "cafeteria",
+     "a": [
+      "Te pagan",
+      "2,75 %"
+     ],
+     "b": [
+      "Suben",
+      "3,5 %"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA TRAMPA",
+    "a": [
+     "La cuenta",
+     "2,75 %"
+    ],
+    "b": [
+     "Los precios",
+     "3,5 %"
+    ],
+    "en": "tipo",
+    "b_en": "3,5."
+   }
+  },
+  {
+   "voz": "O sea que no te haces rico. Pierdes menos que dejándolo quieto.",
+   "texto": "O sea que no te haces rico. Pierdes menos que dejándolo quieto.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "ni rico ni pobre",
+     "evento": "rico.",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "FRENTE A LOS PRECIOS",
+    "a": [
+     "Parado",
+     "Pierdes más"
+    ],
+    "b": [
+     "En la cuenta",
+     "Pierdes menos"
+    ],
+    "en": "rico.",
+    "b_en": "menos"
+   }
+  },
+  {
+   "voz": "Comenta colchón y te llega la calculadora. ¿A ti cuánto te paga tu banco?",
+   "texto": "Comenta «COLCHÓN» y te llega la calculadora. ¿A ti cuánto te paga tu banco?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "míralo en la app",
+     "evento": "banco?",
+     "entorno": "salon",
+     "objeto": {
+      "tipo": "movil",
+      "titulo": "INTERESES|2026",
+      "cifra": "¿? €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "COLCHÓN",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

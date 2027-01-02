@@ -1,0 +1,412 @@
+{
+ "slug": "csf-222_reel-inversion-un-euro-al-dia-30-anos",
+ "voice": "csf",
+ "music_seed": 962,
+ "portada": {
+  "kicker": "RETOS DE INVERSIÓN · N.º 3",
+  "tema": "oro",
+  "titulo": "Un euro al día",
+  "cifra": "25.300 €",
+  "icono": "coins",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "gimnasio",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Un euro al día durante treinta años: 10.950 € puestos y unos 25.300 € con un 5 % de ejemplo.",
+   "entornos": "Los botes, las líneas y los objetos a pantalla completa; el personaje, en la pregunta y en la reacción.",
+   "nuevo": "tres_pots (el mismo dinero en tres botes) y corba (lo invertido, con su caída)."
+  }
+ },
+ "plan": {
+  "formato": "Retos de inversión (serie nueva, 2-1-2027)",
+  "idea": "Un euro al día durante treinta años: 10.950 € puestos y unos 25.300 € con un 5 % de ejemplo.",
+  "gancho": "Un euro al día puede acabar en 25.000. Y tú solo pones 11.000.",
+  "ganchos": [
+   "Un euro al día puede acabar en 25.000. Y tú solo pones 11.000."
+  ],
+  "ganxo_tipus": "comparación con cifra",
+  "marc": "ganancia con riesgo",
+  "bucle": "la diferencia de la portada se explica bote a bote",
+  "visual": "tres botes",
+  "palabra_reto": "FECHA",
+  "experimentos": [
+   "E25"
+  ],
+  "fuentes": [
+   "Cálculo propio comprobado en generator/inversion.py",
+   "INE, IPC adelantado de diciembre de 2026: 3,5 % (30-12-2026)",
+   "Trade Republic: 2,75 % TIN, tipo del BCE (consultado el 2-1-2027)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Un euro al día puede acabar en veinticinco mil. Y tú solo pones once mil.",
+   "texto": "Un euro al día puede acabar en 25.000. Y tú solo pones 11.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "lo que pones y lo que puede ser",
+     "evento": "25.000.",
+     "datos": {
+      "titulo": "30 AÑOS",
+      "a": [
+       "Pones",
+       "10.950 €",
+       10950
+      ],
+      "b": [
+       "Puede ser",
+       "25.300 €",
+       25315
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "1 € AL DÍA, 30 AÑOS",
+    "cifra": "25.300 €",
+    "sub": "poniendo 10.950 €",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es una moneda cada día. Al año son trescientossesentaicinco euros.",
+   "texto": "Es una moneda cada día. Al año son 365 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "una moneda al día",
+     "evento": "moneda",
+     "datos": {
+      "n": 1,
+      "euros": "1 €",
+      "txt": "1"
+     }
+    },
+    {
+     "accion": "agenda",
+     "por": "todos los días del año",
+     "evento": "365",
+     "en": "Al",
+     "datos": {
+      "titulo": "CADA DÍA, 1 €",
+      "dias": [
+       2,
+       5,
+       8,
+       11,
+       14,
+       17,
+       20,
+       23,
+       26,
+       29
+      ],
+      "euros": "365 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UN AÑO",
+    "cifra": "365 €",
+    "sub": "1 € × 365 días",
+    "en": "365",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Si la inviertes el primer año ni lo notas. Son unos ocho euros más.",
+   "texto": "Si la inviertes el primer año ni lo notas. Son unos 8 euros más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "ocho euros, ¿y qué?",
+     "evento": "8",
+     "entorno": "gimnasio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL PRIMER AÑO",
+    "cifra": "+8 €",
+    "sub": "con un 5 % de ejemplo",
+    "en": "8",
+    "sub_en": "más."
+   }
+  },
+  {
+   "voz": "Pero lo que ganas también gana. A los diez años llevas cuatro mil setecientos.",
+   "texto": "Pero lo que ganas también gana. A los 10 años llevas 4.700.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "lo que ganas, también gana",
+     "evento": "gana#1",
+     "entorno": "lavanderia"
+    },
+    {
+     "accion": "saldo",
+     "por": "diez años",
+     "evento": "4.700.",
+     "en": "10",
+     "datos": {
+      "de": 365,
+      "a": 4700,
+      "base": 6000,
+      "txt": "10 años"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A LOS 10 AÑOS",
+    "a": [
+     "Has puesto",
+     "3.650 €"
+    ],
+    "b": [
+     "Podrías tener",
+     "4.700 €"
+    ],
+    "en": "10",
+    "b_en": "4.700."
+   }
+  },
+  {
+   "voz": "Y en los veinte siguientes pasa casi todo. Más de veinticinco mil euros a los treinta.",
+   "texto": "Y en los 20 siguientes pasa casi todo. Más de 25.000 euros a los 30.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "las dos líneas se separan",
+     "evento": "25.000",
+     "datos": {
+      "a": [
+       373,
+       766,
+       1179,
+       1613,
+       2069,
+       2548,
+       3052,
+       3581,
+       4138,
+       4723,
+       5338,
+       5985,
+       6665,
+       7379,
+       8130,
+       8919,
+       9749,
+       10622,
+       11538,
+       12502,
+       13515,
+       14580,
+       15700,
+       16877,
+       18113,
+       19414,
+       20780,
+       22217,
+       23727,
+       25315
+      ],
+      "b": [
+       365,
+       730,
+       1095,
+       1460,
+       1825,
+       2190,
+       2555,
+       2920,
+       3285,
+       3650,
+       4015,
+       4380,
+       4745,
+       5110,
+       5475,
+       5840,
+       6205,
+       6570,
+       6935,
+       7300,
+       7665,
+       8030,
+       8395,
+       8760,
+       9125,
+       9490,
+       9855,
+       10220,
+       10585,
+       10950
+      ],
+      "noms": [
+       "Invertido",
+       "Cajón"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A LOS 30 AÑOS",
+    "a": [
+     "Cajón",
+     "10.950 €"
+    ],
+    "b": [
+     "Invertido",
+     "25.300 €"
+    ],
+    "en": "20",
+    "b_en": "25.000"
+   }
+  },
+  {
+   "voz": "¿Es seguro? No. Es un ejemplo al cinco por ciento y hay años que cae un treinta.",
+   "texto": "¿Es seguro? No. Es un ejemplo al 5 por ciento y hay años que cae un 30.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "seguro no es",
+     "evento": "No.",
+     "entorno": "supermercado"
+    },
+    {
+     "accion": "corba",
+     "por": "los años malos",
+     "evento": "30.",
+     "en": "ejemplo",
+     "datos": {
+      "pts": [
+       100,
+       108,
+       104,
+       121,
+       130,
+       91,
+       99,
+       117,
+       133,
+       146
+      ],
+      "cau": [
+       4,
+       5
+      ],
+      "txt": "−30 %"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NADIE LO GARANTIZA",
+    "cifra": "−30 %",
+    "sub": "también puede pasar",
+    "en": "30.",
+    "sub_en": "30."
+   }
+  },
+  {
+   "voz": "Por eso primero va el colchón de emergencia. Y luego el dinero que no necesites pronto.",
+   "texto": "Por eso primero va el colchón de emergencia. Y luego el dinero que no necesites pronto.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "el orden",
+     "evento": "luego",
+     "datos": {
+      "f": [
+       [
+        "1 · Colchón",
+        "3 meses"
+       ],
+       [
+        "2 · Deudas caras",
+        "0 €"
+       ],
+       [
+        "3 · Largo plazo",
+        "1 € al día"
+       ]
+      ],
+      "vistos": 0,
+      "abre": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "EL ORDEN",
+    "lineas": [
+     [
+      "1 · Colchón",
+      "3 meses",
+      "colchón"
+     ],
+     [
+      "2 · Deudas caras",
+      "fuera",
+      "emergencia."
+     ],
+     [
+      "3 · Largo plazo",
+      "1 €/día",
+      "luego"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Comenta fecha y pruebas con tus años. ¿Cuántos aguantarías tú?",
+   "texto": "Comenta «FECHA» y pruebas con tus años. ¿Cuántos aguantarías tú?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saludar",
+     "por": "pruébalo",
+     "entorno": "gimnasio"
+    },
+    {
+     "accion": "hucha",
+     "por": "una moneda al día: el bucle",
+     "evento": "aguantarías",
+     "en": "Cuántos",
+     "datos": {
+      "n": 1,
+      "euros": "1 € AL DÍA",
+      "txt": "1"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

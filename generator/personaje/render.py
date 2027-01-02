@@ -316,6 +316,8 @@ def sonido(pl, voz, spec, out):
         elif n == "contrato_paga": pon("click", ev, .3)
         elif n == "moneda_doble": pon("coin", a + .42, .36); pon("coin", ev + .38, .4, 1.2)
         elif n == "carrera": pon("ding", ev, .16)
+        elif n == "tres_pots": [pon("coin", a + .1 + .16 * i, .16, .95 + .15 * i, .3) for i in range(3)]; pon("coin", ev, .26, 1.3)
+        elif n == "corba": pon("swipe", ev - .5, .2, .8); pon("click", ev, .3, .7)
         elif n == "torres": [pon("coin", a + max(.6, ev - a) * i / 8, .14, r.uniform(.9, 1.3), .3) for i in range(8)]
         elif n == "reloj_deuda": [pon("tick", a + max(.6, ev - a) * i / 10, .22, 1, .1) for i in range(10)]
         elif n == "carta": pon("paper", a, .2); pon("click", ev + .4, .4, .7)

@@ -1,0 +1,411 @@
+{
+ "slug": "csf-224_reel-inversion-20-o-30-anos",
+ "voice": "csf",
+ "music_seed": 964,
+ "portada": {
+  "kicker": "RETOS DE INVERSIÓN · N.º 5",
+  "tema": "oro",
+  "titulo": "Empezar a los 20",
+  "cifra": "34.688 €",
+  "icono": "hourglass",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Ana empieza a los 20 y Luis a los 30, los dos con 50 € al mes hasta los 60: 76.300 € y 41.600 € con un 5 % de ejemplo.",
+   "entornos": "Los botes, las líneas y los objetos a pantalla completa; el personaje, en la pregunta y en la reacción.",
+   "nuevo": "tres_pots (el mismo dinero en tres botes) y corba (lo invertido, con su caída)."
+  }
+ },
+ "plan": {
+  "formato": "Retos de inversión (serie nueva, 2-1-2027)",
+  "idea": "Ana empieza a los 20 y Luis a los 30, los dos con 50 € al mes hasta los 60: 76.300 € y 41.600 € con un 5 % de ejemplo.",
+  "gancho": "Ana empezó 10 años antes que Luis. Y acaba con 34.000 euros más.",
+  "ganchos": [
+   "Ana empezó 10 años antes que Luis. Y acaba con 34.000 euros más."
+  ],
+  "ganxo_tipus": "comparación con cifra",
+  "marc": "ganancia con riesgo",
+  "bucle": "la diferencia de la portada se explica bote a bote",
+  "visual": "tres botes",
+  "palabra_reto": "EDAD",
+  "experimentos": [
+   "E25"
+  ],
+  "fuentes": [
+   "Cálculo propio comprobado en generator/inversion.py",
+   "INE, IPC adelantado de diciembre de 2026: 3,5 % (30-12-2026)",
+   "Trade Republic: 2,75 % TIN, tipo del BCE (consultado el 2-1-2027)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Ana empezó diez años antes que Luis. Y acaba con treintaicuatro mil euros más.",
+   "texto": "Ana empezó 10 años antes que Luis. Y acaba con 34.000 euros más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "los dos, a los sesenta",
+     "evento": "34.000",
+     "datos": {
+      "titulo": "A LOS 60",
+      "a": [
+       "Luis",
+       "41.600 €",
+       41613
+      ],
+      "b": [
+       "Ana",
+       "76.300 €",
+       76301
+      ],
+      "dif": "+34.688 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A LOS 60 AÑOS",
+    "a": [
+     "Ana",
+     "76.300 €"
+    ],
+    "b": [
+     "Luis",
+     "41.600 €"
+    ],
+    "en": -0.5,
+    "b_en": -0.4
+   }
+  },
+  {
+   "voz": "Los dos ponen lo mismo. Cincuenta euros cada mes hasta los sesenta años.",
+   "texto": "Los dos ponen lo mismo. 50 euros cada mes hasta los 60 años.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "aplaudir",
+     "por": "los dos ponen lo mismo",
+     "evento": "mismo.",
+     "entorno": "cafeteria"
+    },
+    {
+     "accion": "datafono",
+     "por": "cincuenta al mes, los dos",
+     "evento": "50",
+     "en": "50",
+     "datos": {
+      "cifra": "50 €",
+      "txt": "AL MES"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LOS DOS, CADA MES",
+    "cifra": "50 €",
+    "sub": "hasta los 60 años",
+    "en": "50",
+    "sub_en": "años."
+   }
+  },
+  {
+   "voz": "Ella empieza a los veinte. Él dice que ya lo hará y empieza a los treinta.",
+   "texto": "Ella empieza a los 20. Él dice que ya lo hará y empieza a los 30.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "xat",
+     "por": "ya lo haré",
+     "evento": "hará",
+     "datos": {
+      "nom": "Luis",
+      "m": [
+       [
+        "jo",
+        "¿Empezamos ya?"
+       ],
+       [
+        "ell",
+        "El año que viene 😅"
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EMPIEZAN",
+    "a": [
+     "Ana",
+     "20 años"
+    ],
+    "b": [
+     "Luis",
+     "30 años"
+    ],
+    "en": "20.",
+    "b_en": "30."
+   }
+  },
+  {
+   "voz": "Ella pone veinticuatro mil euros en total y él dieciocho mil. Solo son seis mil de diferencia.",
+   "texto": "Ella pone 24.000 euros en total y él 18.000. Solo son 6.000 de diferencia.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "lo que ha puesto cada uno",
+     "evento": "18.000.",
+     "datos": {
+      "a": [
+       "Luis pone",
+       "18.000 €"
+      ],
+      "b": [
+       "Ana pone",
+       "24.000 €"
+      ]
+     }
+    },
+    {
+     "accion": "encogerse",
+     "por": "tampoco es tanto",
+     "evento": "6.000",
+     "en": "Solo",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO QUE PONEN",
+    "a": [
+     "Ana",
+     "24.000 €"
+    ],
+    "b": [
+     "Luis",
+     "18.000 €"
+    ],
+    "en": "24.000",
+    "b_en": "18.000."
+   }
+  },
+  {
+   "voz": "Pero el dinero de Ana tiene diez años más para crecer. Y lo que crece también crece.",
+   "texto": "Pero el dinero de Ana tiene 10 años más para crecer. Y lo que crece también crece.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "las dos líneas, de los 21 a los 60",
+     "evento": "crece.",
+     "datos": {
+      "a": [
+       615,
+       1260,
+       1939,
+       2652,
+       3401,
+       4189,
+       5017,
+       5888,
+       6803,
+       7765,
+       8776,
+       9839,
+       10956,
+       12131,
+       13365,
+       14663,
+       16027,
+       17461,
+       18968,
+       20553,
+       22218,
+       23969,
+       25809,
+       27743,
+       29776,
+       31914,
+       34160,
+       36522,
+       39004,
+       41614,
+       44357,
+       47240,
+       50271,
+       53457,
+       56806,
+       60326,
+       64026,
+       67916,
+       72004,
+       76302
+      ],
+      "b": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       615,
+       1260,
+       1939,
+       2652,
+       3401,
+       4189,
+       5017,
+       5888,
+       6803,
+       7765,
+       8776,
+       9839,
+       10956,
+       12131,
+       13365,
+       14663,
+       16027,
+       17461,
+       18968,
+       20553,
+       22218,
+       23969,
+       25809,
+       27743,
+       29776,
+       31914,
+       34160,
+       36522,
+       39004,
+       41614
+      ],
+      "noms": [
+       "Ana",
+       "Luis"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA DIFERENCIA",
+    "cifra": "10 años",
+    "sub": "de ventaja, no de dinero",
+    "en": "10",
+    "sub_en": "crecer."
+   }
+  },
+  {
+   "voz": "Es un ejemplo al cinco por ciento al año. Nadie te lo garantiza y habrá años de pérdidas.",
+   "texto": "Es un ejemplo al 5 por ciento al año. Nadie te lo garantiza y habrá años de pérdidas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "corba",
+     "por": "con sus caídas",
+     "evento": "pérdidas.",
+     "datos": {
+      "pts": [
+       100,
+       108,
+       104,
+       121,
+       130,
+       91,
+       99,
+       117,
+       133,
+       146
+      ],
+      "cau": [
+       4,
+       5
+      ],
+      "txt": "−30 %"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ES UN EJEMPLO",
+    "cifra": "5 % al año",
+    "sub": "puede ser menos, o pérdidas",
+    "en": "5",
+    "sub_en": "pérdidas."
+   }
+  },
+  {
+   "voz": "¿Y si ya tienes treinta? Empezar hoy sigue ganando a empezar a los cuarenta.",
+   "texto": "¿Y si ya tienes 30? Empezar hoy sigue ganando a empezar a los 40.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿y si ya tengo 30?",
+     "evento": "30?",
+     "entorno": "biblioteca"
+    },
+    {
+     "accion": "celebrar",
+     "por": "hoy también vale",
+     "evento": "hoy",
+     "en": "Empezar",
+     "entorno": "lavanderia"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿Y SI YA TIENES 30?",
+    "cifra": "Hoy",
+    "sub": "mejor que a los 40",
+    "en": "hoy",
+    "sub_en": "40."
+   }
+  },
+  {
+   "voz": "Comenta edad y haces tu cuenta. ¿Tú eres Ana o Luis?",
+   "texto": "Comenta «EDAD» y haces tu cuenta. ¿Tú eres Ana o Luis?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "¿cuál eres tú?",
+     "evento": "Luis?",
+     "datos": {
+      "titulo": "¿TÚ?",
+      "a": [
+       "Luis",
+       "a los 30",
+       30
+      ],
+      "b": [
+       "Ana",
+       "a los 20",
+       55
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "EDAD",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

@@ -5,7 +5,7 @@
   NICHO_DIR=<temporal> python3 tools/virales.py shorts                Shorts en español con más visualizaciones, con los suscriptores y la mediana de su canal
   REF_DIR=<temporal> python3 tools/virales.py analizar <url> [...]     baja cada vídeo a una carpeta temporal, mide forma, voz y transcripción y lo borra -> referencias.json, voces.json, hojas/
 Lo ejecuta .github/workflows/virales.yml. Los datos de terceros se guardan CIFRADOS (stats/virales*.enc). Conclusiones (agregadas): docs/virales.md"""
-import base64, json, os, pathlib, re, statistics as st, subprocess, sys, tempfile, urllib.parse
+import base64, json, os, pathlib, re, statistics as st, subprocess, sys, tempfile, urllib.parse, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 
 CORTOS = ["retos de ahorro", "reto 52 semanas ahorro", "cómo ahorrar dinero", "sobres de ahorro", "ahorrar en pareja", "método kakebo", "regla 50 30 20", "interés compuesto explicado", "finanzas personales España",
@@ -159,7 +159,6 @@ def finanzas():
         for (q, u), d in zip(us, ex.map(lambda z: pagina(z[1]), us)):
             for v in lockups(d): S.setdefault(v["id"], {**v, "fuente": q})
     print("shorts", len(S), flush=True)
-    import urllib.request
     def autor(v):
         try: a = json.load(urllib.request.urlopen(f"https://www.youtube.com/oembed?url=https://www.youtube.com/shorts/{v['id']}&format=json", timeout=20)); return {**v, "cuenta": a.get("author_name"), "canal": a.get("author_url")}
         except Exception: return v
