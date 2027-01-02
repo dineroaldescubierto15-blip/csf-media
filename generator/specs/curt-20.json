@@ -1,0 +1,322 @@
+{
+ "slug": "curt-20",
+ "voice": "csf",
+ "music_seed": 803,
+ "portada": {
+  "kicker": "RETO ENTRE AMIGOS",
+  "tema": "oro",
+  "titulo": "El que falle, paga",
+  "cifra": "1.040 €",
+  "icono": "swords",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "AHORRO",
+  "entorno": "cafeteria",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Reto semanal con un amigo: 20 € cada domingo en la cuenta de cada uno y el que falle paga la cena.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "nada: todas las acciones, objetos y sitios ya existen."
+  }
+ },
+ "plan": {
+  "gancho": "Tú contra tu mejor amigo. 20 euros cada domingo y el que falle paga la cena.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "el resultado se enseña al principio y se explica bloque a bloque"
+ },
+ "scenes": [
+  {
+   "voz": "Tú contra tu mejor amigo. Veinte euros cada domingo y el que falle paga la cena.",
+   "texto": "Tú contra tu mejor amigo. 20 euros cada domingo y el que falle paga la cena.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "xat",
+     "por": "el reto, por mensaje",
+     "evento": 1.6,
+     "datos": {
+      "nom": "Mi mejor amigo",
+      "m": [
+       [
+        "jo",
+        "20 € cada domingo"
+       ],
+       [
+        "jo",
+        "El que falle paga la cena"
+       ],
+       [
+        "ell",
+        "Hecho 😏"
+       ]
+      ]
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "y el que falle, paga",
+     "en": "falle",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TÚ CONTRA TU MEJOR AMIGO",
+    "cifra": "20 €",
+    "sub": "cada domingo",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "En un año son mil cuarenta euros cada uno. Y cada uno los guarda en su cuenta.",
+   "texto": "En un año son 1.040 euros cada uno. Y cada uno los guarda en su cuenta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "los dos igual",
+     "evento": "1.040",
+     "datos": {
+      "titulo": "EN UN AÑO",
+      "a": [
+       "Tu amigo",
+       "1.040 €",
+       1040
+      ],
+      "b": [
+       "Tú",
+       "1.040 €",
+       1040
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN UN AÑO",
+    "a": [
+     "Tú",
+     "1.040 €"
+    ],
+    "b": [
+     "Tu amigo",
+     "1.040 €"
+    ],
+    "en": "1.040",
+    "b_en": "cuenta."
+   }
+  },
+  {
+   "voz": "Hay tres reglas. La primera es mandar la captura antes de las diez de la noche.",
+   "texto": "Hay 3 reglas. La primera es mandar la captura antes de las 10 de la noche.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "tres reglas",
+     "entorno": "cafeteria"
+    },
+    {
+     "accion": "mirar_movil",
+     "por": "la captura, antes de las diez",
+     "evento": "captura",
+     "en": "La",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "REGLA 1",
+    "cifra": "La captura",
+    "sub": "antes de las 22:00",
+    "en": "captura",
+    "sub_en": "noche."
+   }
+  },
+  {
+   "voz": "La segunda es que hay tres comodines al año. Para un mes malo o para las vacaciones.",
+   "texto": "La segunda es que hay 3 comodines al año. Para un mes malo o para las vacaciones.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "tres comodines",
+     "evento": "comodines",
+     "datos": {
+      "f": [
+       [
+        "Comodín 1",
+        "mes malo"
+       ],
+       [
+        "Comodín 2",
+        "vacaciones"
+       ],
+       [
+        "Comodín 3",
+        "el que quieras"
+       ]
+      ],
+      "vistos": 0,
+      "abre": 3
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "REGLA 2",
+    "cifra": "3 comodines",
+    "sub": "para todo el año",
+    "en": "comodines",
+    "sub_en": "año."
+   }
+  },
+  {
+   "voz": "Y la tercera. El que falla paga la cena. Pero lo suyo no lo pierde.",
+   "texto": "Y la tercera. El que falla paga la cena. Pero lo suyo no lo pierde.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pagar",
+     "por": "le toca pagar",
+     "evento": "cena.",
+     "entorno": "cafeteria",
+     "cifra": "CENA"
+    },
+    {
+     "accion": "encogerse",
+     "por": "pero lo suyo, intacto",
+     "en": "Pero",
+     "entorno": "cafeteria"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "REGLA 3",
+    "cifra": "Paga la cena",
+    "sub": "y lo ahorrado sigue siendo suyo",
+    "en": "cena.",
+    "sub_en": "pierde."
+   }
+  },
+  {
+   "voz": "¿Y por qué funciona? Porque quedar mal con un amigo cuesta más que guardar veinte euros.",
+   "texto": "¿Y por qué funciona? Porque quedar mal con un amigo cuesta más que guardar 20 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "lo que pesa más",
+     "evento": "más",
+     "entorno": "salon",
+     "a": [
+      "Guardar",
+      "20 €"
+     ],
+     "b": [
+      "Quedar mal",
+      "mucho más"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿QUÉ CUESTA MÁS?",
+    "a": [
+     "Guardar",
+     "20 €"
+    ],
+    "b": [
+     "Quedar mal",
+     "mucho más"
+    ],
+    "en": "guardar",
+    "b_en": "más"
+   }
+  },
+  {
+   "voz": "¿Vais justos? Con diez euros son quinientosveinte al año cada uno.",
+   "texto": "¿Vais justos? Con 10 euros son 520 al año cada uno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "veinte o diez",
+     "evento": "520",
+     "datos": {
+      "a": [
+       "Con 20 €",
+       "1.040 €"
+      ],
+      "b": [
+       "Con 10 €",
+       "520 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CADA UNO, EN UN AÑO",
+    "a": [
+     "20 € al domingo",
+     "1.040 €"
+    ],
+    "b": [
+     "10 € al domingo",
+     "520 €"
+    ],
+    "en": "Vais",
+    "b_en": "520"
+   }
+  },
+  {
+   "voz": "Envíaselo al que fallaría primero. Y si no contesta ya sabes quién es.",
+   "texto": "Envíaselo al que fallaría primero. Y si no contesta ya sabes quién es.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "xat",
+     "por": "se lo envías",
+     "evento": "contesta",
+     "datos": {
+      "nom": "Mi mejor amigo",
+      "m": [
+       [
+        "jo",
+        "Mira este vídeo 👀"
+       ],
+       [
+        "jo",
+        "¿Empezamos el domingo?"
+       ]
+      ]
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "ya sabes quién es",
+     "en": "ya",
+     "entorno": "cafeteria",
+     "expresion": "complice"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "ENVÍASELO AL QUE",
+    "cifra": "Fallaría antes",
+    "sub": "sí, a ese",
+    "en": "fallaría",
+    "sub_en": "sabes"
+   }
+  }
+ ]
+}
