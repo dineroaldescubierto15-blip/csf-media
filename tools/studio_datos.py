@@ -232,6 +232,7 @@ def main(raw, nicho_dir, out):
     (out / "studio.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"OK: {len(reels)} reels, {len(cola)} a la cua ({len(ap)} aprovats), {len(top)} destacats del nínxol, {len(comp)} comptes, "
           f"{len(data['ideas'])} idees, {len(series)} sèries, {len(regalos)} regals, {len(list((out / 'thumbs').glob('*.jpg')))} miniatures")
+    import studio_xarxes; studio_xarxes.main(out, raw / "tiktok.json", raw / "clics.json")   # pestanyes TikTok, YouTube i Clics (2-1-2027)
     if FALTEN:  # el tauler no pot sortir amb miniatures en negre (Pol, 22-12-2026)
         print("ERROR: falten miniatures de:", ", ".join(sorted(set(FALTEN))), "(cal reel.mp4 o cover.jpg)")
         sys.exit(2)
