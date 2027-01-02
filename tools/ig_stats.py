@@ -49,6 +49,8 @@ def norm(s):
 def slugs_by_caption():
     m = {}
     for pj in ROOT.glob("posts/*/post.json"):
+        if pj.parent.name.startswith("trial-"):  # los de prueba se reconocen por su id (trials/publicados.json); comparten caption con su original
+            continue
         try:
             d = json.loads(pj.read_text(encoding="utf-8"))
         except Exception:
@@ -207,7 +209,7 @@ def main():
         "limit": 50, "access_token": tok}
     vistos, tf = set(), ROOT / "trials" / "publicados.json"  # Reels de prueba: puede que no salgan en la lista de la cuenta; se leen por su id
     PT = json.loads(tf.read_text(encoding="utf-8"))["publicados"] if tf.exists() else {}; por_id = {x["media_id"]: s for s, x in PT.items()}
-    primera = {norm(json.loads(q.read_text(encoding="utf-8")).get("caption", "").split("\n")[0]): q.parent.name for q in ROOT.glob("posts/*/post.json")}   # si el texto se corrigió después de publicar, vale la primera línea
+    primera = {norm(json.loads(q.read_text(encoding="utf-8")).get("caption", "").split("\n")[0]): q.parent.name for q in ROOT.glob("posts/*/post.json") if not q.parent.name.startswith("trial-")}   # si el texto se corrigió después de publicar, vale la primera línea
     trials = [x["media_id"] for x in (json.loads(tf.read_text(encoding="utf-8"))["publicados"] if tf.exists() else {}).values()]
     while url:
         if url == "trials":
