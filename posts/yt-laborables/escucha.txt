@@ -1,0 +1,96 @@
+# Escucha de posts/yt-laborables/reel.mp4 (earshot)
+reel.mp4: 0:00.00-0:31.81 (31.8 s). Loudness -14.3 LUFS integrated, true peak -1.3 dBTP, LRA 2.0 LU; loudest 0:05.00-0:08.00 (-12.7 LUFS short-term). Quiet tail 0.3 s (drop). No steady beat grid (pulse clarity 0.02 < 0.15). 3 section(s): 0:00.00-0:05.00 funk music?, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration; 0:05.00-0:10.40 funk music, vocal chop, confident and cool | voice: voice-over narration; 0:10.40-0:31.81 funk music?, vocal chop | also: speech synthesizer, synthesizer (AST) | voice: voice-over narration. 233 events (7.3/s); 20 tagged (17 ui, 3 voice; tags are hints). Strongest accents over a running bed: 0:08.36 +18 dB, 0:10.66 +16 dB (chat message pop), 0:02.77 +16 dB. Sync to 59 cuts: 54% have an onset within 1 frame (chance 47%), 95% within 100 ms, median |offset| 32 ms; 14% land on a strong accent (>= 11 dB over the bed) within 1 frame (chance 9%); 1 only by a level peak (soft whoosh / swell?); 2 without a hit: 0:09.10, 0:28.40.
+
+SECTIONS
+  0:00.00-0:05.00  funk music?, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  -15 LUFS  [AST music 0.61, speech 0.74]
+  0:05.00-0:10.40  funk music, vocal chop, confident and cool | voice: voice-over narration  -13 LUFS  [AST music 0.35, speech 0.66]
+  0:10.40-0:31.81  funk music?, vocal chop | also: speech synthesizer, synthesizer (AST) | voice: voice-over narration  -14 LUFS  [AST music 0.32, speech 0.63]
+
+TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
+== 0:00.00-0:05.00  funk music?, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration  (+34 untagged onsets, 6.8/s)
+ 0:00.00  UI     chat message pop / spoken word                  -10.1 dBFS   silent  2000 ms    90 Hz
+ 0:02.77  -      low onset                                        -1.6 dBFS +15.9 dB  1444 ms   648 Hz  | strong accent (summary)
+ 0:04.09  UI?    chat message pop / spoken word                   -1.5 dBFS +11.4 dB  2000 ms   343 Hz  | cut +24 ms OK
+ 0:04.35  -      high onset                                       -1.5 dBFS +11.3 dB  2000 ms  1.2 kHz  | cut +82 ms near
+ 0:04.51  -      high onset                                       -4.9 dBFS  +3.5 dB    72 ms   844 Hz  | cut +15 ms OK
+== 0:05.00-0:10.40  funk music, vocal chop, confident and cool | voice: voice-over narration  (+27 untagged onsets, 5.0/s)
+ 0:05.01  UI     chat message pop / spoken word                   -2.4 dBFS +15.4 dB  2000 ms  1.3 kHz  | cut -21 ms OK
+ 0:05.13  UI     chat message pop / spoken word                   -2.4 dBFS +13.3 dB   170 ms   416 Hz  | cut -100 ms near
+ 0:05.69  -      low onset                                        -2.4 dBFS  +4.9 dB   102 ms  1.3 kHz  | cut +22 ms OK
+ 0:05.91  -      low onset                                        -2.6 dBFS  +0.0 dB  1603 ms   170 Hz  | cut +39 ms near
+ 0:06.38  UI?    chat message pop / sub bass drop                 -2.4 dBFS  +6.3 dB   129 ms   590 Hz  | cut -20 ms OK
+ 0:06.57  -      high onset                                       -4.7 dBFS  +1.4 dB    37 ms   779 Hz  | cut -34 ms near
+ 0:07.33  -      full onset                                       -4.5 dBFS  +4.1 dB   181 ms   460 Hz  | cut +67 ms near
+ 0:07.50  -      high onset                                       -5.3 dBFS  +1.8 dB   106 ms   979 Hz  | cut +29 ms OK
+ 0:08.18  -      high onset                                       -1.5 dBFS  +0.6 dB  2000 ms    64 Hz  | cut +49 ms near
+ 0:08.36  -      high onset                                       -1.5 dBFS +17.9 dB  2000 ms  1.1 kHz  | strong accent (summary)
+ 0:08.54  -      high onset                                       -4.2 dBFS  +6.1 dB     1 ms   195 Hz  | cut -29 ms OK
+ 0:09.10  CUT     no onset within 100 ms (strong sound at +120 ms)  <- NO HIT
+ 0:09.79  -      high onset                                       -1.7 dBFS  +7.7 dB   128 ms   717 Hz  | cut +21 ms OK
+ 0:10.00  -      high onset                                       -6.1 dBFS  +5.4 dB    29 ms   684 Hz  | cut +2 ms OK
+== 0:10.40-0:31.81  funk music?, vocal chop | also: speech synthesizer, synthesizer (AST) | voice: voice-over narration  (+110 untagged onsets, 5.1/s)
+ 0:10.40  CUT     no onset; level peak -120 ms, rising 38 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
+ 0:10.66  UI     chat message pop / whip pan whoosh transition    -1.6 dBFS +16.0 dB   204 ms   730 Hz  | cut -69 ms near; strong accent (summary)
+ 0:11.12  -      high onset                                       -2.7 dBFS +12.5 dB   108 ms   580 Hz  | cut -48 ms near
+ 0:11.38  -      full onset                                       -1.8 dBFS  +3.8 dB   407 ms   482 Hz  | cut +14 ms OK
+ 0:12.23  -      high onset                                      -10.4 dBFS  +8.7 dB   223 ms   119 Hz  | cut -39 ms near
+ 0:12.55  UI?    chat message pop / spoken word                   -1.6 dBFS +11.4 dB   945 ms   416 Hz  | cut +85 ms near
+ 0:13.22  -      low onset                                        -3.8 dBFS  +4.1 dB   281 ms   726 Hz  | cut -15 ms OK
+ 0:13.93  -      high onset                                       -4.5 dBFS  +4.4 dB   225 ms  1.1 kHz  | cut -33 ms OK
+ 0:15.00  UI?    chat message pop / spoken word                   -4.3 dBFS  +7.9 dB  1174 ms    56 Hz  | cut +31 ms OK
+ 0:17.15  VOICE? short vocal sound / sub bass drop                -3.2 dBFS  +6.5 dB   305 ms   767 Hz  | cut +15 ms OK
+ 0:17.28  -      high onset                                       -3.2 dBFS  +0.0 dB   175 ms  3.2 kHz  | cut -22 ms OK
+ 0:18.32  -      high onset                                      -12.8 dBFS  +2.9 dB   139 ms   220 Hz  | cut +24 ms OK
+ 0:19.14  -      high onset                                       -3.7 dBFS  +3.2 dB   273 ms   772 Hz  | cut -24 ms OK
+ 0:19.57  -      high onset                                       -4.3 dBFS  +3.0 dB    72 ms   666 Hz  | cut +7 ms OK
+ 0:20.20  UI     chat message pop / spoken word                   -1.6 dBFS +14.4 dB  1466 ms   797 Hz  | cut -3 ms OK
+ 0:20.45  -      high onset                                       -1.5 dBFS  +1.5 dB   405 ms   196 Hz  | cut +21 ms OK
+ 0:21.09  -      high onset                                       -3.6 dBFS  +5.7 dB    13 ms   688 Hz  | cut -15 ms OK
+ 0:21.34  -      high onset                                       -1.6 dBFS  +1.7 dB   272 ms  4.1 kHz  | cut +39 ms near
+ 0:22.24  UI     chat message pop / spoken word                   -1.9 dBFS   silent    50 ms   558 Hz
+ 0:22.27  -      high onset                                       -1.9 dBFS  +7.7 dB    22 ms   678 Hz  | cut -32 ms OK
+ 0:22.54  -      high onset                                       -4.4 dBFS +10.6 dB    82 ms   608 Hz  | cut +70 ms near
+ 0:22.86  -      low onset                                        -1.5 dBFS  +9.3 dB   834 ms   560 Hz  | cut +65 ms near
+ 0:23.02  -      high onset                                       -1.5 dBFS  +8.2 dB   213 ms  1.6 kHz  | cut +23 ms OK
+ 0:23.30  -      high onset                                       -9.2 dBFS  +3.1 dB    25 ms  4.4 kHz  | cut +95 ms near
+ 0:24.15  -      high onset                                      -16.2 dBFS  +2.4 dB     1 ms    87 Hz  | cut +19 ms OK
+ 0:24.39  UI     chat message pop / spoken word                   -3.2 dBFS +14.4 dB    52 ms  1.1 kHz  | cut +53 ms near
+ 0:24.50  -      high onset                                       -1.8 dBFS +13.3 dB   129 ms   670 Hz  | cut -32 ms OK
+ 0:24.91  -      high onset                                       -4.3 dBFS  +6.0 dB   116 ms   475 Hz  | cut -27 ms OK
+ 0:24.99  -      high onset                                       -4.3 dBFS  +5.5 dB    51 ms   587 Hz  | cut -79 ms near
+ 0:25.70  -      high onset                                       -2.8 dBFS  +2.8 dB    39 ms  1.0 kHz  | cut +62 ms near
+ 0:25.95  UI?    chat message pop / punchy impact hit             -1.3 dBFS +10.2 dB    90 ms  1.2 kHz  | cut -47 ms near
+ 0:27.00  UI?    chat message pop / short vocal sound             -2.9 dBFS +10.0 dB    79 ms   620 Hz
+ 0:27.08  -      high onset                                      -14.3 dBFS  +3.6 dB    39 ms  2.3 kHz  | cut +15 ms OK
+ 0:27.42  -      high onset                                       -1.5 dBFS  +6.7 dB   209 ms   928 Hz  | cut -10 ms OK
+ 0:27.54  -      high onset                                       -1.8 dBFS  +4.0 dB    92 ms   505 Hz  | cut -60 ms near
+ 0:28.40  CUT     no onset within 100 ms (strong sound at +147 ms)  <- NO HIT
+ 0:28.65  -      high onset                                       -6.1 dBFS +12.4 dB   119 ms   297 Hz  | cut +52 ms near
+ 0:28.82  UI     chat message pop / short vocal sound             -1.3 dBFS +13.9 dB   410 ms  1.1 kHz  | cut +24 ms OK
+ 0:29.33  -      high onset                                       -9.0 dBFS  +6.3 dB    49 ms   750 Hz  | cut -37 ms near
+ 0:29.54  UI     chat message pop / spoken word                   -2.1 dBFS +12.9 dB   422 ms   688 Hz  | cut +10 ms OK
+ 0:29.83  -      high onset                                      -15.6 dBFS  +0.0 dB    71 ms  6.2 kHz  | cut -40 ms near
+ 0:30.04  VOICE? spoken word / chat message pop                   -2.7 dBFS +11.3 dB   361 ms   695 Hz  | cut +11 ms OK
+ 0:30.33  -      high onset                                      -13.7 dBFS  +0.0 dB    78 ms  4.1 kHz  | cut -36 ms near
+ 0:30.85  UI?    chat message pop / short vocal sound             -1.4 dBFS +11.2 dB   280 ms   687 Hz  | cut -13 ms OK
+ 0:30.97  UI?    chat message pop / laptop key click              -1.5 dBFS +11.0 dB   181 ms   591 Hz
+ 0:31.08  VOICE  speech (AST 0.73) / chat message pop             -4.6 dBFS   silent    60 ms   433 Hz  [AST Speech 0.73]  | cut +47 ms near
+ 0:31.50  GAP    drop 0.31 s (-47 LUFS) = tail
+
+NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.
+
+31.81 s busy, 5.2 onsets/s, loudness range 2 LU. Music (AudioSet Music 0.55). Unvalidated hints - genre: hip hop beat with heavy bass (z +3.0), glitch hop music (z +2.8); mood (wrong for ~1 in 5 tracks in a test): . No sound-effect description stands out (closest: a sub bass drop z +1.9, a busy cafe z +1.6; tentative). AudioSet: Speech 0.72, Music 0.55, Speech synthesizer 0.35. peak -1.3 dBFS, -14.3 LUFS, brightness 1.5 kHz, bandwidth 20.5 kHz, side/mid -28 dB. Windows that read differently: 0:00.00-0:10.00 a sub bass drop (z +2.0; AudioSet Speech 0.72); 0:10.00-0:20.00 footsteps on wood (z +2.1; AudioSet Speech 0.47); 0:21.81-0:31.81 a digital glitch (z +2.6; AudioSet Speech 0.54).
+
+top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
+   +1.9  a sub bass drop  [impacts]  cos 0.071
+   +1.6  a busy cafe  [ambience]  cos -0.067
+   +1.6  a chat message pop  [ui]  cos 0.134
+   +1.6  a digital glitch  [ui]  cos 0.089
+   +1.5  people talking in the background  [ambience]  cos -0.085
+   +1.5  a phone vibration buzz  [ui]  cos 0.020
+   +1.5  a punchy impact hit  [impacts]  cos -0.024
+   +1.4  footsteps on wood  [foley]  cos -0.019
+unvalidated hints (music genre / mood, instruments, voice): a man speaking (+3.5), a voice-over narration (+3.1), hip hop beat with heavy bass (+3.0), glitch hop music (+2.8), funk music (+2.4)
+best per category: transitions: a record scratch (+0.4); impacts: a sub bass drop (+1.9); ui: a chat message pop (+1.6); keyboard: an enter key press (+0.9); foley: footsteps on wood (+1.4); water: bubbles underwater (+1.0); nature: walking through dry leaves (+1.4); chimes: a doorbell (-0.3); ambience: a busy cafe (+1.6); everyday: keys jingling (+1.0); music_genre: hip hop beat with heavy bass (+3.0); music_mood: confident and cool music (+2.0); instruments: a vocal chop (+2.3); voice: a man speaking (+3.5); quality: a boomy sound (+1.4); production: a low bitrate mp3 with artifacts (+2.3)
+audioset: Speech 0.72, Music 0.55, Speech synthesizer 0.35, Synthesizer 0.14, Single-lens reflex camera 0.09
+measurements: duration 31.808, peak_dbfs -1.3, true_peak_dbtp -1.3, rms_dbfs -17.1, lufs -14.3, lra_lu 2.0, attack_ms 65.0, decay_ms 558.0, brightness_hz 1527, bandwidth_hz 20480, noise_floor_dbfs -24.4, flatness 0.0003, harmonic_ratio 0.424, onset_count 167, onsets_per_s 5.25, width side/mid -28 dB, digital_silence_frac 0.0002
