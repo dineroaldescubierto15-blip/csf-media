@@ -219,6 +219,7 @@ def abre(pl, p):
     pg.on("pageerror", lambda e: err.append(str(e))); pg.add_init_script("window.PLAN=" + json.dumps(pl)); pg.goto(f"http://127.0.0.1:{srv.server_port}/escena.html")
     try: pg.wait_for_function("window.ok", timeout=30000)
     except Exception: sys.exit("La escena no carga: " + "; ".join(err))
+    pg.wait_for_function("window.PHlista", timeout=8000) if any(q.get("accion") == "pissarra" for q in pl.get("planos", [])) else None
     if (pl.get("llarg") or {}).get("historia"): pg.add_script_tag(url="historia.js"); pg.add_script_tag(url=f"historias/{pl['llarg']['historia']}.js"); pg.wait_for_function("window.drawLL", timeout=8000)   # historia animada propia (docs/youtube.md §7)
     elif pl.get("llarg"): pg.add_script_tag(url="llarg.js"); pg.wait_for_function("window.drawLL", timeout=8000)   # formato horizontal para YouTube
     if err: sys.exit("Error en la escena: " + "; ".join(err))
@@ -316,6 +317,8 @@ def sonido(pl, voz, spec, out):
         elif n == "contrato_paga": pon("click", ev, .3)
         elif n == "moneda_doble": pon("coin", a + .42, .36); pon("coin", ev + .38, .4, 1.2)
         elif n == "carrera": pon("ding", ev, .16)
+        elif n == "pissarra":
+            D_ = p.get("datos") or {}; m = max(0, (D_.get("fins") if D_.get("fins") is not None else len(D_.get("f") or [])) - (D_.get("ya") or 0)); [pon("scratch", a + max(.5, ev - a) * i / max(1, m), .1, r.uniform(1.1, 1.4), .12) for i in range(m)]
         elif n == "tres_pots": [pon("coin", a + .1 + .16 * i, .16, .95 + .15 * i, .3) for i in range(3)]; pon("coin", ev, .26, 1.3)
         elif n == "corba": pon("swipe", ev - .5, .2, .8); pon("click", ev, .3, .7)
         elif n == "torres": [pon("coin", a + max(.6, ev - a) * i / 8, .14, r.uniform(.9, 1.3), .3) for i in range(8)]

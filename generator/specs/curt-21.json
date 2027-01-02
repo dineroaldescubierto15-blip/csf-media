@@ -1,0 +1,379 @@
+{
+ "slug": "curt-21",
+ "voice": "csf",
+ "music_seed": 807,
+ "portada": {
+  "kicker": "RETO EN PAREJA",
+  "tema": "claro",
+  "titulo": "Mes a mes",
+  "cifra": "3.000 €",
+  "icono": "heart",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "AHORRO",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Una pizarra que se rellena mes a mes: 3.000 € entre los dos, empezando por 140 € en enero y 20 € más cada mes.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "nada: todas las acciones, objetos y sitios ya existen."
+  }
+ },
+ "plan": {
+  "gancho": "3.000 euros entre los dos en un año. Y en enero solo son 70 cada uno.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "el resultado se enseña al principio y se explica bloque a bloque"
+ },
+ "scenes": [
+  {
+   "voz": "Tres mil euros entre los dos en un año. Y en enero solo son setenta cada uno.",
+   "texto": "3.000 euros entre los dos en un año. Y en enero solo son 70 cada uno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pissarra",
+     "por": "la pizarra, y enero escrito",
+     "evento": "70",
+     "datos": {
+      "titol": "3.000 € EN PAREJA",
+      "f": [
+       [
+        "Enero",
+        "140 €"
+       ],
+       [
+        "Febrero",
+        "160 €"
+       ],
+       [
+        "Marzo",
+        "180 €"
+       ],
+       [
+        "Abril",
+        "200 €"
+       ],
+       [
+        "Mayo",
+        "220 €"
+       ],
+       [
+        "Junio",
+        "240 €"
+       ],
+       [
+        "Julio",
+        "260 €"
+       ],
+       [
+        "Agosto",
+        "280 €"
+       ],
+       [
+        "Septiembre",
+        "300 €"
+       ],
+       [
+        "Octubre",
+        "320 €"
+       ],
+       [
+        "Noviembre",
+        "340 €"
+       ],
+       [
+        "Diciembre",
+        "360 €"
+       ]
+      ],
+      "ya": 0,
+      "fins": 1,
+      "foco": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN PAREJA, EN UN AÑO",
+    "cifra": "3.000 €",
+    "sub": "en enero, 70 € cada uno",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Cada mes ponéis veinte euros más que el anterior. En junio ya lleváis mil cientocuarenta.",
+   "texto": "Cada mes ponéis 20 euros más que el anterior. En junio ya lleváis 1.140.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pissarra",
+     "por": "de febrero a junio, una a una",
+     "evento": "1.140.",
+     "datos": {
+      "titol": "3.000 € EN PAREJA",
+      "f": [
+       [
+        "Enero",
+        "140 €"
+       ],
+       [
+        "Febrero",
+        "160 €"
+       ],
+       [
+        "Marzo",
+        "180 €"
+       ],
+       [
+        "Abril",
+        "200 €"
+       ],
+       [
+        "Mayo",
+        "220 €"
+       ],
+       [
+        "Junio",
+        "240 €"
+       ],
+       [
+        "Julio",
+        "260 €"
+       ],
+       [
+        "Agosto",
+        "280 €"
+       ],
+       [
+        "Septiembre",
+        "300 €"
+       ],
+       [
+        "Octubre",
+        "320 €"
+       ],
+       [
+        "Noviembre",
+        "340 €"
+       ],
+       [
+        "Diciembre",
+        "360 €"
+       ]
+      ],
+      "ya": 1,
+      "fins": 6,
+      "foco": 5
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DE ENERO A JUNIO",
+    "cifra": "1.140 €",
+    "sub": "20 € más cada mes",
+    "en": "1.140.",
+    "sub_en": "1.140."
+   }
+  },
+  {
+   "voz": "Julio y agosto cuestan un poco más. Y en diciembre son trescientossesenta entre los dos.",
+   "texto": "Julio y agosto cuestan un poco más. Y en diciembre son 360 entre los dos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pissarra",
+     "por": "de julio a diciembre",
+     "evento": "360",
+     "datos": {
+      "titol": "3.000 € EN PAREJA",
+      "f": [
+       [
+        "Enero",
+        "140 €"
+       ],
+       [
+        "Febrero",
+        "160 €"
+       ],
+       [
+        "Marzo",
+        "180 €"
+       ],
+       [
+        "Abril",
+        "200 €"
+       ],
+       [
+        "Mayo",
+        "220 €"
+       ],
+       [
+        "Junio",
+        "240 €"
+       ],
+       [
+        "Julio",
+        "260 €"
+       ],
+       [
+        "Agosto",
+        "280 €"
+       ],
+       [
+        "Septiembre",
+        "300 €"
+       ],
+       [
+        "Octubre",
+        "320 €"
+       ],
+       [
+        "Noviembre",
+        "340 €"
+       ],
+       [
+        "Diciembre",
+        "360 €"
+       ]
+      ],
+      "ya": 6,
+      "fins": 12,
+      "foco": 11
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN DICIEMBRE",
+    "cifra": "360 €",
+    "sub": "180 € cada uno",
+    "en": "360",
+    "sub_en": "dos."
+   }
+  },
+  {
+   "voz": "¿Mucho para Navidad? Pues hacedlo al revés y empezad por diciembre.",
+   "texto": "¿Mucho para Navidad? Pues hacedlo al revés y empezad por diciembre.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "enero y diciembre, cambiados",
+     "evento": "revés",
+     "datos": {
+      "titulo": "AL REVÉS",
+      "a": [
+       "Diciembre",
+       "140 €",
+       140
+      ],
+      "b": [
+       "Enero",
+       "360 €",
+       360
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "AL REVÉS",
+    "a": [
+     "Enero",
+     "360 €"
+    ],
+    "b": [
+     "Diciembre",
+     "140 €"
+    ],
+    "en": "revés",
+    "b_en": "diciembre."
+   }
+  },
+  {
+   "voz": "Haz la captura y envíasela a quien pone la otra mitad.",
+   "texto": "Haz la captura y envíasela a quien pone la otra mitad.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pissarra",
+     "por": "la tabla entera, para la captura",
+     "evento": "captura",
+     "datos": {
+      "titol": "3.000 € EN PAREJA",
+      "f": [
+       [
+        "Enero",
+        "140 €"
+       ],
+       [
+        "Febrero",
+        "160 €"
+       ],
+       [
+        "Marzo",
+        "180 €"
+       ],
+       [
+        "Abril",
+        "200 €"
+       ],
+       [
+        "Mayo",
+        "220 €"
+       ],
+       [
+        "Junio",
+        "240 €"
+       ],
+       [
+        "Julio",
+        "260 €"
+       ],
+       [
+        "Agosto",
+        "280 €"
+       ],
+       [
+        "Septiembre",
+        "300 €"
+       ],
+       [
+        "Octubre",
+        "320 €"
+       ],
+       [
+        "Noviembre",
+        "340 €"
+       ],
+       [
+        "Diciembre",
+        "360 €"
+       ]
+      ],
+      "ya": 12,
+      "fins": 12,
+      "total": "3.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA TABLA ENTERA",
+    "cifra": "3.000 €",
+    "sub": "captura y a quien pone la otra mitad",
+    "en": "captura",
+    "sub_en": "mitad."
+   }
+  }
+ ]
+}
