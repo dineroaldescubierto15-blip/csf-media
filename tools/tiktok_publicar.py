@@ -105,7 +105,8 @@ def publicar(carpeta, texto, cuenta):
     body = {"content": texto, "mediaItems": [{"type": "video", "url": pre["publicUrl"]}],
             "platforms": [{"platform": "tiktok", "accountId": cuenta}],
             "tiktokSettings": {"privacy_level": "PUBLIC_TO_EVERYONE", "allow_comment": True, "allow_duet": False,
-                               "allow_stitch": False, "content_preview_confirmed": True, "express_consent_given": True},
+                               "allow_stitch": False, "content_preview_confirmed": True, "express_consent_given": True,
+                               "video_made_with_ai": True},  # voz sintética: TikTok pide etiquetarla (Pol, 2-1-2027; docs/tiktok.md)
             "publishNow": True}
     return (zernio("POST", "/posts", json=body).get("post") or {}).get("_id", "ok")
 

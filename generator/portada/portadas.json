@@ -1,36 +1,807 @@
 {
-"csf-23_reel-fondos-indexados-parte-1":{"kicker": "Fondos indexados · 1/2", "titulo": "Tu fondo pierde contra el índice", "cifra": "97 de 100", "icono": "trending-down", "pose": "sorpresa"},
-"csf-24_reel-fondos-indexados-parte-2-myinvestor":{"kicker": "Publicidad · Fondos 2/2", "titulo": "Tu fondo te cobra 36 veces más", "cifra": "180 € vs 5 €", "icono": "scissors", "pose": "serio"},
-"csf-70_reel-invertir-20-o-30-85000":{"kicker": "Ejemplo al 5 % anual", "titulo": "Empezar 10 años antes", "cifra": "85.494 €", "icono": "trending-up", "pose": "sorpresa"},
-"csf-76_reel-reto-centimo-667":{"kicker": "Retos de ahorro 2027", "titulo": "El reto del céntimo", "cifra": "667 €", "icono": "coins", "pose": "moneda"},
-"csf-84_reel-reto-redondeo-plantilla":{"kicker": "Reto de ahorro n.º 4", "titulo": "Redondea cada café", "cifra": "361 €", "icono": "coffee", "pose": "complice"},
-"csf-91_reel-reto-escalera-1-por-ciento-936":{"kicker": "Reto de ahorro n.º 8", "titulo": "Con un 1 % basta", "cifra": "936 €", "icono": "trending-up", "pose": "senala"},
-"csf-93_reel-nunca-cuota-mas-baja-prestamo-3571":{"kicker": "Errores con el dinero", "titulo": "La cuota baja sale más cara", "cifra": "×2,8", "icono": "percent", "pose": "serio"},
-"csf-108_reel-bitcoin-satoshi-un-millon":{"kicker": "Bitcoin · Historia real", "titulo": "Nadie los toca desde 2010", "cifra": "1.000.000 BTC", "icono": "bitcoin", "pose": "duda"},
-"csf-109_reel-mito-pension-la-mitad":{"kicker": "Tu pensión", "titulo": "Puede ser la mitad", "cifra": "50 %", "icono": "hourglass", "pose": "sorpresa"},
-"csf-114_reel-error-cuota-minima-tarjeta":{"kicker": "Errores con el dinero n.º 2", "titulo": "Compras de 2.000 €. Pagas…", "cifra": "3.724 €", "icono": "credit-card", "pose": "sorpresa"},
-"csf-116_reel-top5-navidad-818":{"kicker": "Top 5 · Navidad", "titulo": "Lo que te cuesta la Navidad", "cifra": "818 €", "icono": "gift", "pose": "sorpresa"},
-"csf-119_reel-euro-25-menu-del-dia-1470":{"kicker": "25 años del euro n.º 1", "titulo": "El menú del día, más del doble", "cifra": "2002 → hoy", "icono": "utensils", "pose": "duda"},
-"csf-128_reel-bitcoin-dos-intentos-300m":{"kicker": "Bitcoin · Historia real", "titulo": "Le quedan 2 intentos", "cifra": "300 M€", "icono": "lock", "pose": "sorpresa"},
-"csf-131_reel-hacienda-donar-250-cuesta-50":{"kicker": "Hacienda te devuelve n.º 1", "titulo": "Donas 250 €. Te cuesta…", "cifra": "50 €", "icono": "hand-heart", "pose": "senala"},
-"csf-132_reel-reto-sueno-2555":{"kicker": "Reto de ahorro n.º 19", "titulo": "Ahorra durmiendo", "cifra": "2.555 €", "icono": "moon", "pose": "complice"},
-"csf-133_reel-fianza-un-mes-intereses":{"kicker": "Te deben dinero n.º 1", "titulo": "¿No te devuelven la fianza?", "cifra": "+ intereses", "icono": "key-round", "pose": "serio"},
-"csf-134_reel-historia-rockefeller-paga-1-50":{"kicker": "Historias de dinero n.º 2", "titulo": "La paga de un Rockefeller", "cifra": "1,50 $", "icono": "landmark", "pose": "sorpresa"},
-"csf-135_reel-reto-letras-2399":{"kicker": "Reto de ahorro n.º 20", "titulo": "Cuenta letras y ahorra", "cifra": "2.399 €", "icono": "case-upper", "pose": "complice"},
-"csf-136_reel-error-sin-intereses-tae-20":{"kicker": "Errores con el dinero n.º 4", "titulo": "Tu móvil «sin intereses»", "cifra": "TAE 20 %", "icono": "smartphone", "pose": "serio"},
-"csf-138_reel-meta-navidad-pagada-818":{"kicker": "Tu meta en 12 meses · Ep. 1", "titulo": "La Navidad, pagada", "cifra": "818 €", "icono": "gift", "pose": "alegria"},
-"csf-139_reel-meta-vacaciones-1502":{"kicker": "Tu meta en 12 meses · Ep. 2", "titulo": "La playa, pagada", "cifra": "1.502 €", "icono": "tree-palm", "pose": "alegria"},
-"csf-140_reel-meta-colchon-1000":{"kicker": "Tu meta en 12 meses · Ep. 3", "titulo": "Tu primer colchón", "cifra": "1.000 €", "icono": "umbrella", "pose": "sonrie"},
-"csf-141_reel-meta-carnet-1200":{"kicker": "Tu meta en 12 meses · Ep. 4", "titulo": "El carnet, pagado", "cifra": "1.200 €", "icono": "car", "pose": "senala"},
-"csf-142_reel-meta-llaves-1824":{"kicker": "Tu meta en 12 meses · Ep. 5", "titulo": "Entrar a vivir de alquiler", "cifra": "1.824 €", "icono": "key-round", "pose": "alegria"},
-"csf-143_reel-pareja-53-euros-2756":{"kicker": "Reto en pareja · Ep. 1", "titulo": "Siempre suma 53", "cifra": "2.756 €", "icono": "heart", "pose": "complice"},
-"csf-144_reel-pareja-pares-impares-5738":{"kicker": "Reto en pareja · Ep. 2", "titulo": "Tú los pares, yo los impares", "cifra": "5.738 €", "icono": "calendar-days", "pose": "senala"},
-"csf-145_reel-pareja-piedra-papel-tijera-1095":{"kicker": "Reto en pareja · Ep. 3", "titulo": "Piedra, papel o tijera", "cifra": "1.095 €", "icono": "scissors", "pose": "alegria"},
-"csf-146_reel-amigos-viaje-seis-1560":{"kicker": "Reto con amigos · Ep. 4", "titulo": "6 amigos, un viaje", "cifra": "1.560 €", "icono": "plane", "pose": "saluda"},
-"csf-147_reel-pareja-duelo-caprichos-enero":{"kicker": "Reto en pareja · Ep. 5", "titulo": "El duelo de enero", "cifra": "100 € vs 100 €", "icono": "swords", "pose": "complice"},
-"csf-148_reel-reto-calendario-personaje-5738":{"kicker": "Reto de ahorro n.º 9", "titulo": "El reto del calendario", "cifra": "5.738 €", "icono": "calendar-days", "pose": "moneda"},
-"csf-149_reel-reto-medio-calendario-2869":{"kicker": "Reto de ahorro n.º 22", "titulo": "El calendario, a la mitad", "cifra": "2.869 €", "icono": "calendar-minus-2", "pose": "sonrie"},
-"csf-150_reel-reto-calendario-al-reves-5738":{"kicker": "Reto de ahorro n.º 23", "titulo": "El calendario, al revés", "cifra": "5.738 €", "icono": "calendar-sync", "pose": "sorpresa"},
-"csf-151_reel-reto-sumar-la-fecha-3584":{"kicker": "Reto de ahorro n.º 24", "titulo": "Suma la fecha", "cifra": "3.584 €", "icono": "calendar-plus-2", "pose": "senala"},
-"csf-152_reel-reto-domingos-libres-4897":{"kicker": "Reto de ahorro n.º 25", "titulo": "Domingos libres", "cifra": "4.897 €", "icono": "calendar-off", "pose": "complice"}
+ "csf-23_reel-fondos-indexados-parte-1": {
+  "kicker": "Fondos indexados · 1/2",
+  "titulo": "Tu fondo pierde contra el índice",
+  "cifra": "97 de 100",
+  "icono": "trending-down",
+  "pose": "sorpresa"
+ },
+ "csf-24_reel-fondos-indexados-parte-2-myinvestor": {
+  "kicker": "Publicidad · Fondos 2/2",
+  "titulo": "Tu fondo te cobra 36 veces más",
+  "cifra": "180 € vs 5 €",
+  "icono": "scissors",
+  "pose": "serio"
+ },
+ "csf-70_reel-invertir-20-o-30-85000": {
+  "kicker": "Ejemplo al 5 % anual",
+  "titulo": "Empezar 10 años antes",
+  "cifra": "85.494 €",
+  "icono": "trending-up",
+  "pose": "sorpresa"
+ },
+ "csf-76_reel-reto-centimo-667": {
+  "kicker": "Retos de ahorro 2027",
+  "titulo": "El reto del céntimo",
+  "cifra": "667 €",
+  "icono": "coins",
+  "pose": "moneda"
+ },
+ "csf-84_reel-reto-redondeo-plantilla": {
+  "kicker": "Reto de ahorro n.º 4",
+  "titulo": "Redondea cada café",
+  "cifra": "361 €",
+  "icono": "coffee",
+  "pose": "complice"
+ },
+ "csf-91_reel-reto-escalera-1-por-ciento-936": {
+  "kicker": "Reto de ahorro n.º 8",
+  "titulo": "Con un 1 % basta",
+  "cifra": "936 €",
+  "icono": "trending-up",
+  "pose": "senala"
+ },
+ "csf-93_reel-nunca-cuota-mas-baja-prestamo-3571": {
+  "kicker": "Errores con el dinero",
+  "titulo": "La cuota baja sale más cara",
+  "cifra": "×2,8",
+  "icono": "percent",
+  "pose": "serio"
+ },
+ "csf-108_reel-bitcoin-satoshi-un-millon": {
+  "kicker": "Bitcoin · Historia real",
+  "titulo": "Nadie los toca desde 2010",
+  "cifra": "1.000.000 BTC",
+  "icono": "bitcoin",
+  "pose": "duda"
+ },
+ "csf-109_reel-mito-pension-la-mitad": {
+  "kicker": "Tu pensión",
+  "titulo": "Puede ser la mitad",
+  "cifra": "50 %",
+  "icono": "hourglass",
+  "pose": "sorpresa"
+ },
+ "csf-114_reel-error-cuota-minima-tarjeta": {
+  "kicker": "Errores con el dinero n.º 2",
+  "titulo": "Compras de 2.000 €. Pagas…",
+  "cifra": "3.724 €",
+  "icono": "credit-card",
+  "pose": "sorpresa"
+ },
+ "csf-116_reel-top5-navidad-818": {
+  "kicker": "Top 5 · Navidad",
+  "titulo": "Lo que te cuesta la Navidad",
+  "cifra": "818 €",
+  "icono": "gift",
+  "pose": "sorpresa"
+ },
+ "csf-119_reel-euro-25-menu-del-dia-1470": {
+  "kicker": "25 años del euro n.º 1",
+  "titulo": "El menú del día, más del doble",
+  "cifra": "2002 → hoy",
+  "icono": "utensils",
+  "pose": "duda"
+ },
+ "csf-128_reel-bitcoin-dos-intentos-300m": {
+  "kicker": "Bitcoin · Historia real",
+  "titulo": "Le quedan 2 intentos",
+  "cifra": "300 M€",
+  "icono": "lock",
+  "pose": "sorpresa"
+ },
+ "csf-131_reel-hacienda-donar-250-cuesta-50": {
+  "kicker": "Hacienda te devuelve n.º 1",
+  "titulo": "Donas 250 €. Te cuesta…",
+  "cifra": "50 €",
+  "icono": "hand-heart",
+  "pose": "senala"
+ },
+ "csf-132_reel-reto-sueno-2555": {
+  "kicker": "Reto de ahorro n.º 19",
+  "titulo": "Ahorra durmiendo",
+  "cifra": "2.555 €",
+  "icono": "moon",
+  "pose": "complice"
+ },
+ "csf-133_reel-fianza-un-mes-intereses": {
+  "kicker": "Te deben dinero n.º 1",
+  "titulo": "¿No te devuelven la fianza?",
+  "cifra": "+ intereses",
+  "icono": "key-round",
+  "pose": "serio"
+ },
+ "csf-134_reel-historia-rockefeller-paga-1-50": {
+  "kicker": "Historias de dinero n.º 2",
+  "titulo": "La paga de un Rockefeller",
+  "cifra": "1,50 $",
+  "icono": "landmark",
+  "pose": "sorpresa"
+ },
+ "csf-135_reel-reto-letras-2399": {
+  "kicker": "Reto de ahorro n.º 20",
+  "titulo": "Cuenta letras y ahorra",
+  "cifra": "2.399 €",
+  "icono": "case-upper",
+  "pose": "complice"
+ },
+ "csf-136_reel-error-sin-intereses-tae-20": {
+  "kicker": "Errores con el dinero n.º 4",
+  "titulo": "Tu móvil «sin intereses»",
+  "cifra": "TAE 20 %",
+  "icono": "smartphone",
+  "pose": "serio"
+ },
+ "csf-138_reel-meta-navidad-pagada-818": {
+  "kicker": "Tu meta en 12 meses · Ep. 1",
+  "titulo": "La Navidad, pagada",
+  "cifra": "818 €",
+  "icono": "gift",
+  "pose": "alegria"
+ },
+ "csf-139_reel-meta-vacaciones-1502": {
+  "kicker": "Tu meta en 12 meses · Ep. 2",
+  "titulo": "La playa, pagada",
+  "cifra": "1.502 €",
+  "icono": "tree-palm",
+  "pose": "alegria"
+ },
+ "csf-140_reel-meta-colchon-1000": {
+  "kicker": "Tu meta en 12 meses · Ep. 3",
+  "titulo": "Tu primer colchón",
+  "cifra": "1.000 €",
+  "icono": "umbrella",
+  "pose": "sonrie"
+ },
+ "csf-141_reel-meta-carnet-1200": {
+  "kicker": "Tu meta en 12 meses · Ep. 4",
+  "titulo": "El carnet, pagado",
+  "cifra": "1.200 €",
+  "icono": "car",
+  "pose": "senala"
+ },
+ "csf-142_reel-meta-llaves-1824": {
+  "kicker": "Tu meta en 12 meses · Ep. 5",
+  "titulo": "Entrar a vivir de alquiler",
+  "cifra": "1.824 €",
+  "icono": "key-round",
+  "pose": "alegria"
+ },
+ "csf-143_reel-pareja-53-euros-2756": {
+  "kicker": "Reto en pareja · Ep. 1",
+  "titulo": "Siempre suma 53",
+  "cifra": "2.756 €",
+  "icono": "heart",
+  "pose": "complice"
+ },
+ "csf-144_reel-pareja-pares-impares-5738": {
+  "kicker": "Reto en pareja · Ep. 2",
+  "titulo": "Tú los pares, yo los impares",
+  "cifra": "5.738 €",
+  "icono": "calendar-days",
+  "pose": "senala"
+ },
+ "csf-145_reel-pareja-piedra-papel-tijera-1095": {
+  "kicker": "Reto en pareja · Ep. 3",
+  "titulo": "Piedra, papel o tijera",
+  "cifra": "1.095 €",
+  "icono": "scissors",
+  "pose": "alegria"
+ },
+ "csf-146_reel-amigos-viaje-seis-1560": {
+  "kicker": "Reto con amigos · Ep. 4",
+  "titulo": "6 amigos, un viaje",
+  "cifra": "1.560 €",
+  "icono": "plane",
+  "pose": "saluda"
+ },
+ "csf-147_reel-pareja-duelo-caprichos-enero": {
+  "kicker": "Reto en pareja · Ep. 5",
+  "titulo": "El duelo de enero",
+  "cifra": "100 € vs 100 €",
+  "icono": "swords",
+  "pose": "complice"
+ },
+ "csf-148_reel-reto-calendario-personaje-5738": {
+  "kicker": "Reto de ahorro n.º 9",
+  "titulo": "El reto del calendario",
+  "cifra": "5.738 €",
+  "icono": "calendar-days",
+  "pose": "moneda"
+ },
+ "csf-149_reel-reto-medio-calendario-2869": {
+  "kicker": "Reto de ahorro n.º 22",
+  "titulo": "El calendario, a la mitad",
+  "cifra": "2.869 €",
+  "icono": "calendar-minus-2",
+  "pose": "sonrie"
+ },
+ "csf-150_reel-reto-calendario-al-reves-5738": {
+  "kicker": "Reto de ahorro n.º 23",
+  "titulo": "El calendario, al revés",
+  "cifra": "5.738 €",
+  "icono": "calendar-sync",
+  "pose": "sorpresa"
+ },
+ "csf-151_reel-reto-sumar-la-fecha-3584": {
+  "kicker": "Reto de ahorro n.º 24",
+  "titulo": "Suma la fecha",
+  "cifra": "3.584 €",
+  "icono": "calendar-plus-2",
+  "pose": "senala"
+ },
+ "csf-152_reel-reto-domingos-libres-4897": {
+  "kicker": "Reto de ahorro n.º 25",
+  "titulo": "Domingos libres",
+  "cifra": "4.897 €",
+  "icono": "calendar-off",
+  "pose": "complice"
+ },
+ "csf-106_reel-entrevista-primera-cifra-10618": {
+  "kicker": "Tu sueldo al desnudo",
+  "titulo": "La primera cifra que dices",
+  "cifra": "10.618 €",
+  "icono": "messages-square",
+  "pose": "complice"
+ },
+ "csf-127_reel-reto-zapato-2080": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Tu número de pie",
+  "cifra": "2.080 €",
+  "icono": "footprints",
+  "pose": "alegria"
+ },
+ "csf-122_reel-historia-sodeto-gordo-120m": {
+  "kicker": "Historias",
+  "titulo": "El vecino que no ganó",
+  "cifra": "120 millones",
+  "icono": "map-pin-house",
+  "pose": "sorpresa"
+ },
+ "csf-121_reel-loteria-1-entre-100000": {
+  "kicker": "Lotería de Navidad",
+  "titulo": "¿Y si toca el Gordo?",
+  "cifra": "1 entre 100.000",
+  "icono": "ticket",
+  "pose": "duda"
+ },
+ "csf-130_reel-por-que-no-comprar-loteria": {
+  "kicker": "Lotería de Navidad",
+  "titulo": "Pierden dinero",
+  "cifra": "98 de 100",
+  "icono": "ticket",
+  "pose": "serio"
+ },
+ "csf-120_reel-error-decimo-compartido-82000": {
+  "kicker": "Lotería de Navidad",
+  "titulo": "Décimo compartido",
+  "cifra": "Ojo al cobrar",
+  "icono": "ticket",
+  "pose": "duda"
+ },
+ "csf-113_reel-error-comision-fondo-32000": {
+  "kicker": "Errores con el dinero",
+  "titulo": "La comisión de tu fondo",
+  "cifra": "32.000 €",
+  "icono": "percent",
+  "pose": "sorpresa"
+ },
+ "csf-118_reel-reto-laborables-4077": {
+  "kicker": "Reto de ahorro",
+  "titulo": "De lunes a viernes",
+  "cifra": "4.077 €",
+  "icono": "calendar-days",
+  "pose": "senala"
+ },
+ "csf-125_reel-loteria-quien-gana-mas-estado": {
+  "kicker": "Lotería de Navidad",
+  "titulo": "¿Quién gana siempre?",
+  "cifra": "4.100 millones",
+  "icono": "landmark",
+  "pose": "duda"
+ },
+ "csf-110_reel-reto-dado-1278": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Solo tirando un dado",
+  "cifra": "1.278 €",
+  "icono": "dices",
+  "pose": "alegria"
+ },
+ "csf-112_reel-bce-sube-hipoteca-lucia-700": {
+  "kicker": "Actualidad explicada",
+  "titulo": "El BCE sube tipos",
+  "cifra": "+700 € al año",
+  "icono": "house",
+  "pose": "serio"
+ },
+ "csf-115_reel-reto-edad-1300": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Solo con tu edad",
+  "cifra": "1.300 €",
+  "icono": "cake",
+  "pose": "alegria"
+ },
+ "csf-111_reel-reto-pasos-3650": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Solo caminando",
+  "cifra": "3.650 €",
+  "icono": "footprints",
+  "pose": "sonrie"
+ },
+ "csf-102_reel-mito-paga-extra-21000": {
+  "kicker": "Mitos del sueldo",
+  "titulo": "Tu paga extra no es extra",
+  "cifra": "1.500 o 1.750 €",
+  "icono": "wallet",
+  "pose": "senala"
+ },
+ "csf-77_reel-bitcoin-perdidos-para-siempre": {
+  "kicker": "Bitcoin",
+  "titulo": "Perdidos para siempre",
+  "cifra": "159.000 M€",
+  "icono": "bitcoin",
+  "pose": "sorpresa"
+ },
+ "csf-99_reel-buffett-2008-compro-y-cae-26": {
+  "kicker": "Historias",
+  "titulo": "Buffett compra y cae más",
+  "cifra": "−26 %",
+  "icono": "trending-down",
+  "pose": "duda"
+ },
+ "csf-107_reel-reto-fecha-8120": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Solo mirando la fecha",
+  "cifra": "8.120 €",
+  "icono": "calendar-days",
+  "pose": "senala"
+ },
+ "csf-89_reel-mito-alquilar-tirar-dinero-5300": {
+  "kicker": "¿Alquilar o comprar?",
+  "titulo": "Solo en intereses",
+  "cifra": "5.300 €",
+  "icono": "house",
+  "pose": "duda"
+ },
+ "csf-87_reel-regla-50-30-20-3360": {
+  "kicker": "Regla 50/30/20",
+  "titulo": "Caprichos sin culpa",
+  "cifra": "420 € al mes",
+  "icono": "chart-pie",
+  "pose": "moneda"
+ },
+ "csf-95_reel-vuelo-retraso-te-deben-400": {
+  "kicker": "Te deben dinero",
+  "titulo": "Tu vuelo llegó tarde",
+  "cifra": "Hasta 600 €",
+  "icono": "plane",
+  "pose": "senala"
+ },
+ "csf-104_reel-reto-finde-1661": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Solo los findes",
+  "cifra": "1.661 €",
+  "icono": "calendar-days",
+  "pose": "alegria"
+ },
+ "csf-103_reel-nvidia-cae-34-tu-indexado": {
+  "kicker": "Mercados",
+  "titulo": "Nvidia está en tu fondo",
+  "cifra": "−34 %",
+  "icono": "chart-candlestick",
+  "pose": "sorpresa"
+ },
+ "csf-100_reel-reto-mensual-7200": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Una transferencia al mes",
+  "cifra": "7.200 €",
+  "icono": "repeat",
+  "pose": "sonrie"
+ },
+ "csf-96_reel-nunca-3-por-ciento-al-mes-42": {
+  "kicker": "Errores con el dinero",
+  "titulo": "«3 % al mes garantizado»",
+  "cifra": "42 % al año",
+  "icono": "shield-alert",
+  "pose": "serio"
+ },
+ "csf-86_reel-bitcoin-halving-mitad-2028": {
+  "kicker": "Bitcoin",
+  "titulo": "Qué es el halving",
+  "cifra": "50 → 3,125",
+  "icono": "bitcoin",
+  "pose": "duda"
+ },
+ "csf-97_reel-reto-meses-2382": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Solo mirando el mes",
+  "cifra": "2.382 €",
+  "icono": "calendar",
+  "pose": "senala"
+ },
+ "csf-92_reel-pareja-alquiler-proporcional-714": {
+  "kicker": "En pareja",
+  "titulo": "¿Alquiler a medias?",
+  "cifra": "714 € vs 286 €",
+  "icono": "heart",
+  "pose": "duda"
+ },
+ "csf-94_reel-reto-calendario-5738": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Solo el calendario",
+  "cifra": "5.738 €",
+  "icono": "calendar-days",
+  "pose": "senala"
+ },
+ "csf-90_reel-movil-1000-euros-115-horas": {
+  "kicker": "Cuánto vale tu hora",
+  "titulo": "Un móvil de 1.000 €",
+  "cifra": "115 horas",
+  "icono": "smartphone",
+  "pose": "sorpresa"
+ },
+ "csf-79_reel-regla-del-72-precios-17-anos": {
+  "kicker": "Regla del 72",
+  "titulo": "Los precios se duplican",
+  "cifra": "17 años",
+  "icono": "trending-up",
+  "pose": "sorpresa"
+ },
+ "csf-52_reel-coste-real-coche-3500": {
+  "kicker": "Lo que cuesta de verdad",
+  "titulo": "Tener coche",
+  "cifra": "3.500 € al año",
+  "icono": "car",
+  "pose": "serio"
+ },
+ "csf-71_reel-cena-navidad-sube-8-6": {
+  "kicker": "Navidad",
+  "titulo": "Cena de Nochebuena",
+  "cifra": "+8,6 %",
+  "icono": "utensils",
+  "pose": "duda"
+ },
+ "csf-74_reel-perro-cuesta-16870-euros": {
+  "kicker": "Lo que cuesta de verdad",
+  "titulo": "Tener un perro",
+  "cifra": "16.870 €",
+  "icono": "dog",
+  "pose": "sorpresa"
+ },
+ "csf-88_reel-reto-billetes-5-euros-780": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Los billetes de 5 €",
+  "cifra": "780 €",
+  "icono": "banknote",
+  "pose": "moneda"
+ },
+ "csf-72_reel-bitcoin-cae-67-no-es-la-peor": {
+  "kicker": "Bitcoin",
+  "titulo": "No es su peor caída",
+  "cifra": "−67 %",
+  "icono": "bitcoin",
+  "pose": "serio"
+ },
+ "csf-82_reel-reto-pagate-primero-1440": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Págate a ti primero",
+  "cifra": "1.440 €",
+  "icono": "wallet",
+  "pose": "moneda"
+ },
+ "csf-85_reel-reto-siete-dias-1461": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Nunca más de 7 € al día",
+  "cifra": "1.461 €",
+  "icono": "calendar-days",
+  "pose": "sonrie"
+ },
+ "csf-81_reel-mito-tarjeta-credito-historial": {
+  "kicker": "Mitos",
+  "titulo": "¿Tarjeta para tener historial?",
+  "cifra": "No hace falta",
+  "icono": "credit-card",
+  "pose": "senala"
+ },
+ "csf-80_reel-bitcoin-el-salvador-moneda-oficial": {
+  "kicker": "Bitcoin",
+  "titulo": "Casi nadie paga con él",
+  "cifra": "El Salvador",
+  "icono": "bitcoin",
+  "pose": "duda"
+ },
+ "csf-75_reel-reto-100-sobres-5050": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Los 100 sobres",
+  "cifra": "5.050 €",
+  "icono": "mail",
+  "pose": "alegria"
+ },
+ "csf-69_reel-bitcoin-monedas-2009-despiertan": {
+  "kicker": "Bitcoin",
+  "titulo": "17 años sin moverse",
+  "cifra": "9.000 BTC",
+  "icono": "bitcoin",
+  "pose": "sorpresa"
+ },
+ "csf-68_reel-loteria-navidad-20-vuelven-14": {
+  "kicker": "Lotería de Navidad",
+  "titulo": "De cada 20 € vuelven",
+  "cifra": "14 €",
+  "icono": "ticket",
+  "pose": "duda"
+ },
+ "csf-67_reel-entrar-piso-alquiler-4256": {
+  "kicker": "Alquiler",
+  "titulo": "Entrar en un piso",
+  "cifra": "4.256 €",
+  "icono": "key-round",
+  "pose": "sorpresa"
+ },
+ "csf-64_reel-comisiones-fondo-19000": {
+  "kicker": "Fondos",
+  "titulo": "Mismo dinero, 30 años",
+  "cifra": "19.037 € menos",
+  "icono": "percent",
+  "pose": "serio"
+ },
+ "csf-65_reel-reto-52-semanas-1378": {
+  "kicker": "Reto de ahorro",
+  "titulo": "Las 52 semanas",
+  "cifra": "1.378 €",
+  "icono": "piggy-bank",
+  "pose": "alegria"
+ },
+ "csf-63_reel-bitcoin-alerta-cuantica": {
+  "kicker": "Bitcoin",
+  "titulo": "Alerta cuántica",
+  "cifra": "−10 % en un día",
+  "icono": "atom",
+  "pose": "sorpresa"
+ },
+ "csf-62_reel-mil-euros-parados-960": {
+  "kicker": "Inflación",
+  "titulo": "1.000 € parados un año",
+  "cifra": "Compran 960 €",
+  "icono": "shopping-cart",
+  "pose": "duda"
+ },
+ "csf-61_reel-primer-sueldo-22000-brutos": {
+  "kicker": "Tu primer sueldo",
+  "titulo": "22.000 € brutos",
+  "cifra": "17.937 € netos",
+  "icono": "wallet",
+  "pose": "sorpresa"
+ },
+ "csf-59_reel-mito-hacienda-ve-tus-bizums": {
+  "kicker": "Mitos",
+  "titulo": "¿Hacienda ve tus Bizums?",
+  "cifra": "Mito",
+  "icono": "smartphone",
+  "pose": "complice"
+ },
+ "csf-58_reel-emancipacion-30-anos-finlandia-21": {
+  "kicker": "Vivienda",
+  "titulo": "¿A qué edad te vas?",
+  "cifra": "30 vs 21 años",
+  "icono": "house",
+  "pose": "duda"
+ },
+ "csf-60_reel-bitcoin-miedo-extremo-13": {
+  "kicker": "Bitcoin",
+  "titulo": "Miedo extremo",
+  "cifra": "13 de 100",
+  "icono": "gauge",
+  "pose": "sorpresa"
+ },
+ "csf-56_reel-navidad-regalos-483-euros": {
+  "kicker": "Navidad",
+  "titulo": "Regalos por hogar",
+  "cifra": "483 €",
+  "icono": "gift",
+  "pose": "moneda"
+ },
+ "csf-55_reel-piso-78000-mas-tres-anos": {
+  "kicker": "Vivienda",
+  "titulo": "El piso, en 3 años",
+  "cifra": "+77.908 €",
+  "icono": "house",
+  "pose": "sorpresa"
+ },
+ "csf-57_reel-bitcoin-perdidas-renta": {
+  "kicker": "Bitcoin",
+  "titulo": "Las pérdidas en la renta",
+  "cifra": "−52 %",
+  "icono": "bitcoin",
+  "pose": "senala"
+ },
+ "csf-54_reel-bitcoin-hackeo-binance-exchange": {
+  "kicker": "Bitcoin",
+  "titulo": "El mayor hackeo",
+  "cifra": "6.300 M$",
+  "icono": "lock-open",
+  "pose": "sorpresa"
+ },
+ "csf-50_reel-ipc-noviembre-4-1": {
+  "kicker": "Inflación",
+  "titulo": "Baja, y todo sube",
+  "cifra": "4,1 %",
+  "icono": "shopping-cart",
+  "pose": "duda"
+ },
+ "csf-53_reel-invertir-peor-dia-2007": {
+  "kicker": "Invertir",
+  "titulo": "El peor día de 2007",
+  "cifra": "1.000 → 432 €",
+  "icono": "trending-down",
+  "pose": "serio"
+ },
+ "csf-48_reel-bitcoin-21-millones": {
+  "kicker": "Bitcoin",
+  "titulo": "Nunca habrá más de",
+  "cifra": "21 millones",
+  "icono": "bitcoin",
+  "pose": "senala"
+ },
+ "csf-42_reel-habitacion-494-euros": {
+  "kicker": "Alquiler",
+  "titulo": "Una habitación",
+  "cifra": "494 € al mes",
+  "icono": "bed-double",
+  "pose": "sorpresa"
+ },
+ "csf-40_reel-suscripciones-coste-al-ano": {
+  "kicker": "Gastos que no ves",
+  "titulo": "Tus suscripciones",
+  "cifra": "384 € al año",
+  "icono": "tv",
+  "pose": "duda"
+ },
+ "csf-29_reel-ahorro-para-comprar-piso": {
+  "kicker": "Vivienda",
+  "titulo": "Para un piso de 200.000 €",
+  "cifra": "55.000 €",
+  "icono": "house",
+  "pose": "serio"
+ },
+ "csf-46_reel-euribor-noviembre-maximo": {
+  "kicker": "Hipotecas",
+  "titulo": "El Euríbor, en máximos",
+  "cifra": "3,313 %",
+  "icono": "percent",
+  "pose": "serio"
+ },
+ "csf-45_reel-bitcoin-pizzas-10000": {
+  "kicker": "Bitcoin",
+  "titulo": "Dos pizzas",
+  "cifra": "10.000 BTC",
+  "icono": "pizza",
+  "pose": "sorpresa"
+ },
+ "csf-28_reel-mito-pasar-de-tramo-irpf": {
+  "kicker": "Mitos",
+  "titulo": "¿Subir de tramo es cobrar menos?",
+  "cifra": "Mito",
+  "icono": "receipt",
+  "pose": "senala"
+ },
+ "csf-08_reel-mito-del-cafe": {
+  "kicker": "Mitos",
+  "titulo": "Dejar el café",
+  "cifra": "730 € al año",
+  "icono": "coffee",
+  "pose": "duda"
+ },
+ "csf-41_reel-bitcoin-cae-52-necesita-109": {
+  "kicker": "Bitcoin",
+  "titulo": "Caer 52 y volver",
+  "cifra": "+109 %",
+  "icono": "bitcoin",
+  "pose": "serio"
+ },
+ "csf-09_reel-tin-vs-tae": {
+  "kicker": "Préstamos",
+  "titulo": "TIN no es TAE",
+  "cifra": "6 % o 7 %",
+  "icono": "percent",
+  "pose": "duda"
+ },
+ "csf-36_reel-mito-renta-a-devolver": {
+  "kicker": "Mitos",
+  "titulo": "La renta a devolver",
+  "cifra": "No es un regalo",
+  "icono": "receipt",
+  "pose": "senala"
+ },
+ "csf-37_reel-menu-del-dia-coste-al-ano": {
+  "kicker": "Gastos que no ves",
+  "titulo": "Comer de menú",
+  "cifra": "3.234 € al año",
+  "icono": "utensils",
+  "pose": "sorpresa"
+ },
+ "csf-35_reel-black-friday-suben-mas-que-bajan": {
+  "kicker": "Black Friday",
+  "titulo": "Suben más que bajan",
+  "cifra": "37 % vs 35 %",
+  "icono": "tag",
+  "pose": "sorpresa"
+ },
+ "csf-34_reel-sueldo-para-alquilar-piso": {
+  "kicker": "Alquiler",
+  "titulo": "Sueldo para un piso",
+  "cifra": "3.500 € netos",
+  "icono": "key-round",
+  "pose": "serio"
+ },
+ "csf-27_reel-fondo-de-emergencia": {
+  "kicker": "Ahorro",
+  "titulo": "¿Y si pasa mañana?",
+  "cifra": "1.000 €",
+  "icono": "umbrella",
+  "pose": "duda"
+ },
+ "csf-33_reel-nvidia-historia-parte-3": {
+  "kicker": "Nvidia · 3/3",
+  "titulo": "Tu fondo también subió y bajó",
+  "cifra": "S&P 500",
+  "icono": "chart-candlestick",
+  "pose": "senala"
+ },
+ "csf-32_reel-nvidia-historia-parte-2": {
+  "kicker": "Nvidia · 2/3",
+  "titulo": "Su mejor día desde 2003",
+  "cifra": "+31,5 %",
+  "icono": "trending-up",
+  "pose": "sorpresa"
+ },
+ "csf-31_reel-nvidia-historia-parte-1": {
+  "kicker": "Nvidia · 1/3",
+  "titulo": "Nueve días de caída",
+  "cifra": "−1,2 billones $",
+  "icono": "trending-down",
+  "pose": "serio"
+ },
+ "csf-20_reel-euribor-revision-hipoteca": {
+  "kicker": "Hipotecas",
+  "titulo": "¿Te toca revisión?",
+  "cifra": "Euríbor",
+  "icono": "house",
+  "pose": "duda"
+ },
+ "csf-22_reel-revolving-black-friday": {
+  "kicker": "Black Friday",
+  "titulo": "Cuidado con la revolving",
+  "cifra": "50 € al mes",
+  "icono": "credit-card",
+  "pose": "serio"
+ },
+ "csf-07_reel-empezar-a-invertir": {
+  "kicker": "Invertir",
+  "titulo": "¿A los 25 o a los 35?",
+  "cifra": "Casi el doble",
+  "icono": "trending-up",
+  "pose": "duda"
+ },
+ "csf-15_reel-bitcoin-serie-3-riesgos": {
+  "kicker": "Bitcoin · 3/3",
+  "titulo": "Los riesgos",
+  "cifra": "Sin humo",
+  "icono": "bitcoin",
+  "pose": "serio"
+ },
+ "csf-14_reel-bitcoin-serie-2-volatilidad": {
+  "kicker": "Bitcoin · 2/3",
+  "titulo": "¿Por qué se desploma?",
+  "cifra": "Sin humo",
+  "icono": "bitcoin",
+  "pose": "duda"
+ },
+ "csf-13_reel-bitcoin-serie-1-que-es": {
+  "kicker": "Bitcoin · 1/3",
+  "titulo": "¿Qué es bitcoin?",
+  "cifra": "Sin humo",
+  "icono": "bitcoin",
+  "pose": "senala"
+ }
 }
