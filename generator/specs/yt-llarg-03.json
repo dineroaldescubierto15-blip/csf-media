@@ -1,0 +1,3598 @@
+{
+ "slug": "yt-llarg-03",
+ "voice": "csf",
+ "music_seed": 903,
+ "portada": {
+  "kicker": "VIVIENDA",
+  "tema": "negro",
+  "titulo": "¿Alquilar o comprar?",
+  "cifra": "Año 5",
+  "icono": "key-round",
+  "pose": "duda"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "PISO",
+  "entorno": "salon",
+  "llarg": {
+   "capitols": [
+    [
+     "La respuesta corta",
+     0
+    ],
+    [
+     "El ejemplo",
+     5
+    ],
+    [
+     "Lo que cuesta entrar",
+     9
+    ],
+    [
+     "Lo que pagas cada mes",
+     17
+    ],
+    [
+     "El alquiler escondido",
+     24
+    ],
+    [
+     "La carrera, año a año",
+     32
+    ],
+    [
+     "Si cambian los números",
+     45
+    ],
+    [
+     "Dos ciudades y una división",
+     57
+    ],
+    [
+     "La frase de siempre",
+     64
+    ],
+    [
+     "Las tres preguntas",
+     69
+    ]
+   ]
+  },
+  "analisis": {
+   "idea": "Comprar o alquilar se decide por los años que te quedas: dos líneas que se cruzan en el quinto y se mueven al cambiar cada número.",
+   "entornos": "El objeto de cada frase a pantalla completa; el chico, en el piso vacío, el banco, la oficina, la biblioteca y los bares donde se dice la frase de siempre.",
+   "nuevo": "Diez planos: carril de años, moneda partida, cuota año a año, casa de recibos, mapa, frase que falta, división, llaves, caída del precio y ofertas."
+  }
+ },
+ "plan": {
+  "gancho": "Con un piso de 200.000 euros los 3 primeros años sale mejor alquilar. En el quinto se da la vuelta.",
+  "ganxo_tipus": "resultado primero",
+  "visual": "horizontal con índice",
+  "bucle": "el alquiler escondido y las tres preguntas se anuncian al principio; uno se paga en el minuto tres y las otras al final"
+ },
+ "scenes": [
+  {
+   "voz": "Con un piso de doscientos mil euros los tres primeros años sale mejor alquilar. En el quinto se da la vuelta.",
+   "texto": "Con un piso de 200.000 euros los 3 primeros años sale mejor alquilar. En el quinto se da la vuelta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "dos líneas que corren",
+     "evento": "alquilar.",
+     "datos": {
+      "a": [
+       39488,
+       47331,
+       55539,
+       64125,
+       73100,
+       82478,
+       92271,
+       102492,
+       113155,
+       124275,
+       135865,
+       147940
+      ],
+      "b": [
+       61200,
+       62424,
+       63672,
+       64946,
+       66245,
+       67570,
+       68921,
+       70300,
+       71706,
+       73140,
+       74602,
+       76095
+      ],
+      "fins": 3
+     }
+    },
+    {
+     "accion": "cursa",
+     "por": "y se cruzan en el año cinco",
+     "evento": "quinto",
+     "en": "En",
+     "datos": {
+      "a": [
+       39488,
+       47331,
+       55539,
+       64125,
+       73100,
+       82478,
+       92271,
+       102492,
+       113155,
+       124275,
+       135865,
+       147940
+      ],
+      "b": [
+       61200,
+       62424,
+       63672,
+       64946,
+       66245,
+       67570,
+       68921,
+       70300,
+       71706,
+       73140,
+       74602,
+       76095
+      ],
+      "de": 3,
+      "fins": 5,
+      "creu": 5
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "PISO DE 200.000 €",
+    "a": [
+     "Los 3 primeros años",
+     "Alquilar"
+    ],
+    "b": [
+     "Desde el quinto",
+     "Comprar"
+    ],
+    "en": -0.5,
+    "b_en": "quinto"
+   }
+  },
+  {
+   "voz": "Y si el precio del piso no sube nada ese cruce se va hasta el año nueve.",
+   "texto": "Y si el precio del piso no sube nada ese cruce se va hasta el año 9.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "creuaments",
+     "por": "el mismo piso, sin subida",
+     "evento": "9.",
+     "datos": {
+      "files": [
+       [
+        "Si el piso sube un 2 %",
+        5
+       ],
+       [
+        "Si no sube nada",
+        9
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL CRUCE LLEGA EN EL",
+    "a": [
+     "Si sube un 2 %",
+     "Año 5"
+    ],
+    "b": [
+     "Si no sube",
+     "Año 9"
+    ],
+    "en": "precio",
+    "b_en": "9."
+   }
+  },
+  {
+   "voz": "Así que la pregunta no es si alquilar es tirar el dinero. Es cuántos años te vas a quedar.",
+   "texto": "Así que la pregunta no es si alquilar es tirar el dinero. Es cuántos años te vas a quedar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "puerta",
+     "por": "la puerta del piso",
+     "evento": "dinero.",
+     "datos": {
+      "cartel": "¿ALQUILAR?"
+     }
+    },
+    {
+     "accion": "pensar",
+     "por": "¿cuántos años?",
+     "evento": "años",
+     "en": "Es#3",
+     "entorno": "piso_vacio",
+     "letrero": "SE VENDE"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA PREGUNTA DE VERDAD",
+    "cifra": "¿Cuántos años?",
+    "sub": "te vas a quedar",
+    "en": "cuántos",
+    "sub_en": "quedar."
+   }
+  },
+  {
+   "voz": "Vas a ver la cuenta entera con los mismos números de principio a fin.",
+   "texto": "Vas a ver la cuenta entera con los mismos números de principio a fin.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "la cuenta del piso",
+     "evento": "cuenta",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UN SOLO EJEMPLO",
+    "cifra": "La cuenta entera",
+    "sub": "paso a paso",
+    "en": "cuenta",
+    "sub_en": "números"
+   }
+  },
+  {
+   "voz": "Por el camino sale un alquiler escondido. Lo paga casi todo el que compra con hipoteca. Y al final están las tres preguntas que deciden.",
+   "texto": "Por el camino sale un alquiler escondido. Lo paga casi todo el que compra con hipoteca. Y al final están las 3 preguntas que deciden.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "susurrar",
+     "por": "el alquiler escondido",
+     "evento": "escondido.",
+     "entorno": "biblioteca"
+    },
+    {
+     "accion": "claus",
+     "por": "lo paga quien compra",
+     "evento": "compra",
+     "en": "Lo",
+     "datos": {
+      "a": [
+       "COMPRAR",
+       "200.000 €"
+      ],
+      "b": [
+       "ALQUILAR",
+       "900 €/mes"
+      ],
+      "foco": 0
+     }
+    },
+    {
+     "accion": "fichas",
+     "por": "tres preguntas tapadas",
+     "evento": "3",
+     "en": "Y",
+     "datos": {
+      "f": [
+       [
+        "¿Cuántos años te quedas?",
+        ""
+       ],
+       [
+        "¿Cuánto cuesta alquilar algo igual?",
+        ""
+       ],
+       [
+        "¿Te queda un colchón?",
+        ""
+       ]
+      ],
+      "vistos": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE VIENE",
+    "lineas": [
+     [
+      "Un alquiler escondido",
+      "¿?",
+      "escondido."
+     ],
+     [
+      "Las 3 preguntas",
+      "¿?",
+      "3"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Pongamos que tienes sesenta mil euros ahorrados y dos llaves delante.",
+   "texto": "Pongamos que tienes 60.000 euros ahorrados y 2 llaves delante.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "los ahorros",
+     "evento": "60.000",
+     "datos": {
+      "n": 9,
+      "euros": "60.000 €",
+      "txt": "TUYO"
+     }
+    },
+    {
+     "accion": "claus",
+     "por": "dos llaves",
+     "evento": "llaves",
+     "en": "2",
+     "datos": {
+      "a": [
+       "COMPRAR",
+       "200.000 €"
+      ],
+      "b": [
+       "ALQUILAR",
+       "900 €/mes"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "TUS AHORROS",
+    "cifra": "60.000 €",
+    "sub": "y dos opciones",
+    "en": "60.000",
+    "sub_en": "2"
+   }
+  },
+  {
+   "voz": "Con la primera compras un piso de doscientos mil euros. Con la segunda alquilas uno parecido por novecientos euros al mes.",
+   "texto": "Con la primera compras un piso de 200.000 euros. Con la segunda alquilas uno parecido por 900 euros al mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "claus",
+     "por": "la llave de comprar",
+     "evento": "compras",
+     "datos": {
+      "a": [
+       "COMPRAR",
+       "200.000 €"
+      ],
+      "b": [
+       "ALQUILAR",
+       "900 €/mes"
+      ],
+      "foco": 0
+     }
+    },
+    {
+     "accion": "claus",
+     "por": "la llave de alquilar",
+     "evento": "alquilas",
+     "en": "Con#2",
+     "datos": {
+      "a": [
+       "COMPRAR",
+       "200.000 €"
+      ],
+      "b": [
+       "ALQUILAR",
+       "900 €/mes"
+      ],
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DOS PISOS IGUALES",
+    "a": [
+     "Comprar",
+     "200.000 €"
+    ],
+    "b": [
+     "Alquilar",
+     "900 €/mes"
+    ],
+    "en": "200.000",
+    "b_en": "900"
+   }
+  },
+  {
+   "voz": "Es un ejemplo con números redondos. En tu ciudad pueden ser otros y también verás qué pasa entonces.",
+   "texto": "Es un ejemplo con números redondos. En tu ciudad pueden ser otros y también verás qué pasa entonces.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "otra ciudad, otros números",
+     "calle": "ciudad",
+     "destino": "edificio",
+     "rotulo": "TU CIUDAD"
+    },
+    {
+     "accion": "mapa_dues",
+     "por": "en tu ciudad serán otros",
+     "evento": "otros",
+     "en": "En",
+     "datos": {
+      "a": [
+       "120.000 €",
+       "600 €/mes",
+       "¿Año?"
+      ],
+      "b": [
+       "350.000 €",
+       "1.200 €/mes",
+       "¿Año?"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL EJEMPLO",
+    "a": [
+     "El piso",
+     "200.000 €"
+    ],
+    "b": [
+     "Alquilar uno igual",
+     "900 €/mes"
+    ],
+    "en": "ejemplo",
+    "b_en": "ciudad"
+   }
+  },
+  {
+   "voz": "Y una regla para que sea justo. Quien pague menos cada mes guarda la diferencia.",
+   "texto": "Y una regla para que sea justo. Quien pague menos cada mes guarda la diferencia.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "la comparación, justa",
+     "evento": "justo.",
+     "entorno": "salon",
+     "a": [
+      "Comprar",
+      "?"
+     ],
+     "b": [
+      "Alquilar",
+      "?"
+     ]
+    },
+    {
+     "accion": "hucha",
+     "por": "la diferencia, guardada",
+     "evento": "diferencia.",
+     "en": "Quien",
+     "datos": {
+      "n": 4,
+      "euros": "LA DIFERENCIA",
+      "txt": "+"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA REGLA DEL JUEGO",
+    "cifra": "Misma partida",
+    "sub": "quien paga menos, guarda el resto",
+    "en": "justo.",
+    "sub_en": "Quien"
+   }
+  },
+  {
+   "voz": "Empieza por la entrada. El banco suele prestar el ochenta por ciento. Los otros cuarenta mil euros los pones tú.",
+   "texto": "Empieza por la entrada. El banco suele prestar el 80 por ciento. Los otros 40.000 euros los pones tú.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "el banco pone una parte",
+     "evento": "80",
+     "datos": {
+      "de": 200000,
+      "a": 160000,
+      "base": 200000,
+      "txt": "80 %"
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "cuarenta mil, los tuyos",
+     "evento": "40.000",
+     "en": "Los",
+     "datos": {
+      "n": 7,
+      "euros": "40.000 €",
+      "txt": "20 %"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA ENTRADA · 20 %",
+    "cifra": "40.000 €",
+    "sub": "el banco suele poner el 80 %",
+    "en": "40.000",
+    "sub_en": "tú."
+   }
+  },
+  {
+   "voz": "Y falta lo que mucha gente descubre tarde. Los impuestos y los gastos de la compra. Aquí son otros veinte mil.",
+   "texto": "Y falta lo que mucha gente descubre tarde. Los impuestos y los gastos de la compra. Aquí son otros 20.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "ah, que falta algo",
+     "entorno": "banco",
+     "expresion": "preocupado"
+    },
+    {
+     "accion": "carta",
+     "por": "impuestos, notaría, registro",
+     "evento": "20.000.",
+     "en": "Los",
+     "datos": {
+      "titulo": "IMPUESTOS Y GASTOS",
+      "lineas": [
+       "Impuesto de compra",
+       "Notaría y registro",
+       "Gestoría y tasación"
+      ],
+      "sello": "≈ 20.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "IMPUESTOS Y GASTOS",
+    "cifra": "20.000 €",
+    "sub": "en torno al 10 %, según comunidad",
+    "en": "20.000.",
+    "sub_en": "20.000."
+   }
+  },
+  {
+   "voz": "Los impuestos dependen de tu comunidad. Y de si el piso es nuevo o de segunda mano. Míralo antes de ir al banco.",
+   "texto": "Los impuestos dependen de tu comunidad. Y de si el piso es nuevo o de segunda mano. Míralo antes de ir al banco.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mapa_dues",
+     "por": "cada comunidad, lo suyo",
+     "evento": "comunidad.",
+     "datos": {
+      "a": [
+       "TU COMUNIDAD",
+       "¿cuánto pide?"
+      ],
+      "b": [
+       "OTRA",
+       "¿cuánto pide?"
+      ]
+     }
+    },
+    {
+     "accion": "plano_piso",
+     "por": "¿nuevo o usado?",
+     "evento": 1.2,
+     "en": "nuevo",
+     "datos": {
+      "de": 0,
+      "a": 365,
+      "nombres": 1
+     }
+    },
+    {
+     "accion": "mirar_movil",
+     "por": "míralo antes",
+     "en": "Míralo",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL IMPUESTO CAMBIA SEGÚN",
+    "a": [
+     "Tu comunidad",
+     "¿dónde?"
+    ],
+    "b": [
+     "El piso",
+     "¿nuevo o usado?"
+    ],
+    "en": "comunidad.",
+    "b_en": "nuevo"
+   }
+  },
+  {
+   "voz": "Suma las dos partes y ya no queda nada. Los sesenta mil euros se han ido el día de la firma.",
+   "texto": "Suma las 2 partes y ya no queda nada. Los 60.000 euros se han ido el día de la firma.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "de sesenta mil a cero",
+     "evento": "nada.",
+     "datos": {
+      "de": 60000,
+      "a": 0,
+      "base": 60000,
+      "txt": "0 €"
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "los ahorros se han ido",
+     "en": "firma.",
+     "entorno": "banco",
+     "expresion": "preocupado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TUS 60.000 €",
+    "a": [
+     "La entrada",
+     "40.000 €"
+    ],
+    "b": [
+     "Impuestos y gastos",
+     "20.000 €"
+    ],
+    "en": "Suma",
+    "b_en": "partes"
+   }
+  },
+  {
+   "voz": "¿No los tienes todavía? Guardando quinientos euros al mes son diez años. En pareja son cinco.",
+   "texto": "¿No los tienes todavía? Guardando 500 euros al mes son 10 años. En pareja son 5.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "quinientos al mes",
+     "evento": "500",
+     "datos": {
+      "n": 5,
+      "euros": "500 €/mes",
+      "txt": "€",
+      "color": "#bfd3c1",
+      "sombra": "#9db8a1"
+     }
+    },
+    {
+     "accion": "dos_botes",
+     "por": "entre dos, la mitad de tiempo",
+     "evento": "5.",
+     "en": "10",
+     "datos": {
+      "a": [
+       "Una persona",
+       "10 años"
+      ],
+      "b": [
+       "En pareja",
+       "5 años"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "GUARDANDO 500 € AL MES",
+    "a": [
+     "Una persona",
+     "10 años"
+    ],
+    "b": [
+     "Dos personas",
+     "5 años"
+    ],
+    "en": "10",
+    "b_en": "5."
+   }
+  },
+  {
+   "voz": "Los cuarenta mil de la entrada siguen siendo tuyos porque están dentro del piso. Los veinte mil no vuelven.",
+   "texto": "Los 40.000 de la entrada siguen siendo tuyos porque están dentro del piso. Los 20.000 no vuelven.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "puerta",
+     "por": "la entrada sigue dentro del piso",
+     "evento": "piso.",
+     "datos": {
+      "cartel": "40.000 €"
+     }
+    },
+    {
+     "accion": "dos_botes",
+     "por": "uno sigue siendo tuyo; el otro, no",
+     "evento": "vuelven.",
+     "en": "Los#2",
+     "datos": {
+      "a": [
+       "Sigue siendo tuyo",
+       "40.000 €"
+      ],
+      "b": [
+       "No vuelve",
+       "20.000 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DE TUS 60.000 €",
+    "a": [
+     "Dentro del piso",
+     "40.000 €"
+    ],
+    "b": [
+     "No vuelven",
+     "20.000 €"
+    ],
+    "en": "40.000",
+    "b_en": "20.000"
+   }
+  },
+  {
+   "voz": "Imagina que vendes a los dos años. En este ejemplo acabas con unos quince mil euros menos. Menos que si hubieras alquilado.",
+   "texto": "Imagina que vendes a los 2 años. En este ejemplo acabas con unos 15.000 euros menos. Menos que si hubieras alquilado.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "puerta",
+     "por": "te vas a los dos años",
+     "evento": "años.",
+     "datos": {
+      "cartel": "SE VENDE"
+     }
+    },
+    {
+     "accion": "cursa",
+     "por": "año dos: gana alquilar",
+     "evento": "15.000",
+     "en": "En",
+     "datos": {
+      "a": [
+       39488,
+       47331,
+       55539,
+       64125,
+       73100,
+       82478,
+       92271,
+       102492,
+       113155,
+       124275,
+       135865,
+       147940
+      ],
+      "b": [
+       61200,
+       62424,
+       63672,
+       64946,
+       66245,
+       67570,
+       68921,
+       70300,
+       71706,
+       73140,
+       74602,
+       76095
+      ],
+      "de": 1,
+      "fins": 2,
+      "dif": "−15.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI VENDES EN EL AÑO 2",
+    "cifra": "−15.000 €",
+    "sub": "comparado con alquilar",
+    "en": "15.000",
+    "sub_en": "alquilado."
+   }
+  },
+  {
+   "voz": "Por eso comprar para poco tiempo casi nunca sale a cuenta. Primero tienes que recuperar lo que costó entrar.",
+   "texto": "Por eso comprar para poco tiempo casi nunca sale a cuenta. Primero tienes que recuperar lo que costó entrar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "para poco tiempo, no",
+     "evento": "nunca",
+     "entorno": "piso_vacio",
+     "letrero": "SE VENDE"
+    },
+    {
+     "accion": "cajas",
+     "por": "una mudanza que sale cara",
+     "evento": "entrar.",
+     "en": "Primero",
+     "datos": {
+      "n": 42,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PARA POCO TIEMPO",
+    "cifra": "Casi nunca",
+    "sub": "sale a cuenta comprar",
+    "en": "nunca",
+    "sub_en": "cuenta."
+   }
+  },
+  {
+   "voz": "Ahora el mes a mes. La hipoteca son cientosesenta mil euros a treinta años. Al tres por ciento sale una cuota de seiscientossetentaicinco euros.",
+   "texto": "Ahora el mes a mes. La hipoteca son 160.000 euros a 30 años. Al 3 por ciento sale una cuota de 675 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cartera",
+     "por": "ahora, el mes a mes",
+     "evento": "mes",
+     "entorno": "banco"
+    },
+    {
+     "accion": "carta",
+     "por": "la hipoteca del ejemplo",
+     "evento": "675",
+     "en": "La",
+     "datos": {
+      "titulo": "HIPOTECA",
+      "lineas": [
+       "160.000 €",
+       "30 años",
+       "3 % fijo"
+      ],
+      "sello": "675 €/MES"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA CUOTA",
+    "cifra": "675 €",
+    "sub": "160.000 € · 30 años · 3 % fijo",
+    "en": "675",
+    "sub_en": "675"
+   }
+  },
+  {
+   "voz": "Ese tres no está puesto al azar. Es más o menos el tipo medio de las hipotecas nuevas según el INE.",
+   "texto": "Ese 3 no está puesto al azar. Es más o menos el tipo medio de las hipotecas nuevas según el INE.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "no es al azar",
+     "evento": "azar.",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "folleto",
+     "por": "el dato del INE",
+     "evento": "medio",
+     "en": "Es",
+     "datos": {
+      "titulo": "HIPOTECAS NUEVAS",
+      "linea": "Interés medio: 3,03 %",
+      "col": "#2f8f5b"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "INE · OCTUBRE DE 2026",
+    "cifra": "3,03 %",
+    "sub": "tipo medio de las hipotecas nuevas de vivienda",
+    "en": "medio",
+    "sub_en": "INE."
+   }
+  },
+  {
+   "voz": "La cuota son seiscientossetentaicinco euros y el alquiler son novecientos. Parece que comprar gana de calle.",
+   "texto": "La cuota son 675 euros y el alquiler son 900. Parece que comprar gana de calle.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "cuota contra alquiler",
+     "evento": "900.",
+     "datos": {
+      "titulo": "CADA MES",
+      "a": [
+       "Cuota",
+       "675 €",
+       675
+      ],
+      "b": [
+       "Alquiler",
+       "900 €",
+       900
+      ]
+     }
+    },
+    {
+     "accion": "celebrar",
+     "por": "parece que gana comprar",
+     "en": "Parece",
+     "entorno": "piso_vacio",
+     "letrero": "SE VENDE"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CADA MES",
+    "a": [
+     "Cuota",
+     "675 €"
+    ],
+    "b": [
+     "Alquiler",
+     "900 €"
+    ],
+    "en": "675",
+    "b_en": "900."
+   }
+  },
+  {
+   "voz": "Pero a quien compra le llegan más recibos. El IBI y la comunidad y el seguro y las averías.",
+   "texto": "Pero a quien compra le llegan más recibos. El IBI y la comunidad y el seguro y las averías.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "llegan más recibos",
+     "evento": "recibos.",
+     "entorno": "salon"
+    },
+    {
+     "accion": "recibos_casa",
+     "por": "cada recibo, un piso más",
+     "evento": "averías.",
+     "en": "El",
+     "datos": {
+      "p": [
+       [
+        "Hipoteca",
+        "675 €",
+        3
+       ],
+       [
+        "IBI",
+        ""
+       ],
+       [
+        "Comunidad",
+        ""
+       ],
+       [
+        "Seguro",
+        ""
+       ],
+       [
+        "Averías",
+        ""
+       ]
+      ],
+      "vistos": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "ADEMÁS DE LA CUOTA",
+    "lineas": [
+     [
+      "IBI",
+      "",
+      "IBI"
+     ],
+     [
+      "Comunidad",
+      "",
+      "comunidad"
+     ],
+     [
+      "Seguro y averías",
+      "",
+      "seguro"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "En el ejemplo son doscientos euros más al mes. Total ochocientossetentaicinco euros.",
+   "texto": "En el ejemplo son 200 euros más al mes. Total 875 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "recibos_casa",
+     "por": "el total, arriba del todo",
+     "evento": "875",
+     "datos": {
+      "p": [
+       [
+        "Hipoteca",
+        "675 €",
+        3
+       ],
+       [
+        "IBI",
+        ""
+       ],
+       [
+        "Comunidad",
+        ""
+       ],
+       [
+        "Seguro",
+        ""
+       ],
+       [
+        "Averías",
+        ""
+       ]
+      ],
+      "vistos": 5,
+      "total": "875 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "COMPRANDO",
+    "cifra": "875 €",
+    "sub": "675 € de cuota y 200 € de recibos",
+    "en": "875",
+    "sub_en": "875"
+   }
+  },
+  {
+   "voz": "Contra los novecientos del alquiler es casi lo mismo. La diferencia son veinticinco euros.",
+   "texto": "Contra los 900 del alquiler es casi lo mismo. La diferencia son 25 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "casi iguales",
+     "evento": "mismo.",
+     "datos": {
+      "titulo": "CADA MES, TODO INCLUIDO",
+      "a": [
+       "Comprar",
+       "875 €",
+       875
+      ],
+      "b": [
+       "Alquilar",
+       "900 €",
+       900
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TODO INCLUIDO",
+    "a": [
+     "Comprar",
+     "875 €"
+    ],
+    "b": [
+     "Alquilar",
+     "900 €"
+    ],
+    "en": "Contra",
+    "b_en": "900"
+   }
+  },
+  {
+   "voz": "Si cada mes pagas casi igual ¿de dónde sale la ventaja de comprar?",
+   "texto": "Si cada mes pagas casi igual ¿de dónde sale la ventaja de comprar?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿de dónde sale?",
+     "evento": "ventaja",
+     "entorno": "piso_vacio",
+     "letrero": "SE VENDE"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI PAGAS CASI IGUAL",
+    "cifra": "¿Dónde está",
+    "sub": "la ventaja de comprar?",
+    "en": "dónde",
+    "sub_en": "ventaja"
+   }
+  },
+  {
+   "voz": "Y aquí viene lo que casi nunca se explica. Comprar también tiene un alquiler escondido.",
+   "texto": "Y aquí viene lo que casi nunca se explica. Comprar también tiene un alquiler escondido.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "lo que no se cuenta",
+     "evento": "explica.",
+     "entorno": "biblioteca"
+    },
+    {
+     "accion": "claus",
+     "por": "la llave de comprar también paga alquiler",
+     "evento": "escondido.",
+     "en": "Comprar",
+     "datos": {
+      "a": [
+       "COMPRAR",
+       "200.000 €"
+      ],
+      "b": [
+       "ALQUILAR",
+       "900 €/mes"
+      ],
+      "foco": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "COMPRAR TIENE",
+    "cifra": "Un alquiler",
+    "sub": "escondido",
+    "en": "alquiler",
+    "sub_en": "escondido."
+   }
+  },
+  {
+   "voz": "El primer año pagas unos ocho mil euros de hipoteca. Más de cuatro mil setecientos son intereses y se los queda el banco.",
+   "texto": "El primer año pagas unos 8.000 euros de hipoteca. Más de 4.700 son intereses y se los queda el banco.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "lo que pagas en un año",
+     "evento": "8.000",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "moneda_partida",
+     "por": "la hipoteca del año, en dos trozos",
+     "evento": "4.700",
+     "en": "Más",
+     "datos": {
+      "a": [
+       "Intereses",
+       "4.750 €",
+       4750
+      ],
+      "b": [
+       "Ya es tuyo",
+       "3.340 €",
+       3340
+      ]
+     }
+    },
+    {
+     "accion": "cara",
+     "por": "vaya con los intereses",
+     "en": "queda",
+     "entorno": "banco",
+     "expresion": "serio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "TU HIPOTECA, AÑO 1",
+    "a": [
+     "Intereses",
+     "4.750 €"
+    ],
+    "b": [
+     "Ya es tuyo",
+     "3.340 €"
+    ],
+    "en": "4.700",
+    "b_en": "banco."
+   }
+  },
+  {
+   "voz": "El resto es deuda que ya no debes. Unos tres mil trescientos euros que se quedan contigo.",
+   "texto": "El resto es deuda que ya no debes. Unos 3.300 euros que se quedan contigo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "la deuda baja un poco",
+     "evento": "debes.",
+     "datos": {
+      "de": 160000,
+      "a": 156660,
+      "base": 160000,
+      "txt": "tu deuda"
+     }
+    },
+    {
+     "accion": "celebrar",
+     "por": "esto sí es tuyo",
+     "evento": "3.300",
+     "en": "Unos",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "YA ES TUYO",
+    "cifra": "3.340 €",
+    "sub": "deuda pagada el primer año",
+    "en": "3.300",
+    "sub_en": "contigo."
+   }
+  },
+  {
+   "voz": "Y esa mezcla cambia muy despacio. Hasta el año siete más de la mitad de cada cuota son intereses.",
+   "texto": "Y esa mezcla cambia muy despacio. Hasta el año 7 más de la mitad de cada cuota son intereses.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "cambia muy despacio",
+     "evento": "despacio.",
+     "entorno": "biblioteca"
+    },
+    {
+     "accion": "amortitza",
+     "por": "treinta años de cuotas",
+     "evento": "7",
+     "en": "Hasta",
+     "datos": {
+      "i": 0.03,
+      "n": 30,
+      "foco": 7
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "HASTA EL AÑO 7",
+    "cifra": "Más de la mitad",
+    "sub": "de la cuota son intereses",
+    "en": "mitad",
+    "sub_en": "intereses."
+   }
+  },
+  {
+   "voz": "Ahora junta todo lo que no vuelve. Comprando son unos siete mil cientocincuenta euros el primer año. Alquilando son diez mil ochocientos.",
+   "texto": "Ahora junta todo lo que no vuelve. Comprando son unos 7.150 euros el primer año. Alquilando son 10.800.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_tarjeta",
+     "por": "lo que no vuelve",
+     "evento": "vuelve.",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "torres",
+     "por": "lo que se va en un año",
+     "evento": "10.800.",
+     "en": "Comprando",
+     "datos": {
+      "titulo": "LO QUE NO VUELVE, AÑO 1",
+      "a": [
+       "Comprar",
+       "7.150 €",
+       7154
+      ],
+      "b": [
+       "Alquilar",
+       "10.800 €",
+       10800
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LO QUE NO VUELVE, AÑO 1",
+    "a": [
+     "Comprar",
+     "7.150 €"
+    ],
+    "b": [
+     "Alquilar",
+     "10.800 €"
+    ],
+    "en": "7.150",
+    "b_en": "10.800."
+   }
+  },
+  {
+   "voz": "Ahí está la ventaja. Ese año comprando se te van unos tres mil seiscientos euros menos.",
+   "texto": "Ahí está la ventaja. Ese año comprando se te van unos 3.600 euros menos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "aplaudir",
+     "por": "aquí está",
+     "evento": "ventaja.",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "hucha",
+     "por": "lo que no se va",
+     "evento": "3.600",
+     "en": "Ese",
+     "datos": {
+      "n": 6,
+      "euros": "+3.600 €",
+      "txt": "AÑO 1"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "A FAVOR DE COMPRAR",
+    "cifra": "3.600 €",
+    "sub": "menos que se van el primer año",
+    "en": "3.600",
+    "sub_en": "menos."
+   }
+  },
+  {
+   "voz": "Pero saliste veinte mil euros por detrás. Por eso hacen falta años para darle la vuelta.",
+   "texto": "Pero saliste 20.000 euros por detrás. Por eso hacen falta años para darle la vuelta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "carta",
+     "por": "lo que costó entrar",
+     "evento": "20.000",
+     "datos": {
+      "titulo": "AL ENTRAR",
+      "lineas": [
+       "Impuesto de compra",
+       "Notaría y registro",
+       "Gestoría y tasación"
+      ],
+      "sello": "−20.000 €"
+     }
+    },
+    {
+     "accion": "caminar",
+     "por": "toca recuperar",
+     "en": "hacen",
+     "calle": "parque"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PERO AL ENTRAR",
+    "cifra": "−20.000 €",
+    "sub": "que hay que recuperar",
+    "en": "20.000",
+    "sub_en": "vuelta."
+   }
+  },
+  {
+   "voz": "Si alquilas se va todo el recibo pero conservas tus sesenta mil euros. Eso se olvida muchísimo.",
+   "texto": "Si alquilas se va todo el recibo pero conservas tus 60.000 euros. Eso se olvida muchísimo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "los sesenta mil siguen ahí",
+     "evento": "60.000",
+     "datos": {
+      "n": 9,
+      "euros": "60.000 €",
+      "txt": "TUYO",
+      "color": "#bfd3c1",
+      "sombra": "#9db8a1"
+     }
+    },
+    {
+     "accion": "negar",
+     "por": "esto no se cuenta casi nunca",
+     "en": "Eso",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI ALQUILAS",
+    "cifra": "60.000 €",
+    "sub": "siguen siendo tuyos",
+    "en": "60.000",
+    "sub_en": "olvida"
+   }
+  },
+  {
+   "voz": "Vamos con la carrera. El piso y el alquiler suben un dos por ciento al año. Tus ahorros también dan un dos.",
+   "texto": "Vamos con la carrera. El piso y el alquiler suben un 2 por ciento al año. Tus ahorros también dan un 2.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "la línea de salida",
+     "evento": 1.5,
+     "datos": {
+      "a": [
+       39488,
+       47331,
+       55539,
+       64125,
+       73100,
+       82478,
+       92271,
+       102492,
+       113155,
+       124275,
+       135865,
+       147940
+      ],
+      "b": [
+       61200,
+       62424,
+       63672,
+       64946,
+       66245,
+       67570,
+       68921,
+       70300,
+       71706,
+       73140,
+       74602,
+       76095
+      ],
+      "fins": 1
+     }
+    },
+    {
+     "accion": "contar_dedos",
+     "por": "los tres supuestos",
+     "en": "El",
+     "entorno": "oficina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "EN EL EJEMPLO",
+    "lineas": [
+     [
+      "El piso sube",
+      "2 %",
+      "piso"
+     ],
+     [
+      "El alquiler sube",
+      "2 %",
+      "alquiler"
+     ],
+     [
+      "Tus ahorros dan",
+      "2 %",
+      "ahorros"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Año uno. Quien alquila va casi veintidós mil euros por delante.",
+   "texto": "Año 1. Quien alquila va casi 22.000 euros por delante.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "año uno: gana alquilar",
+     "evento": "22.000",
+     "datos": {
+      "a": [
+       39488,
+       47331,
+       55539,
+       64125,
+       73100,
+       82478,
+       92271,
+       102492,
+       113155,
+       124275,
+       135865,
+       147940
+      ],
+      "b": [
+       61200,
+       62424,
+       63672,
+       64946,
+       66245,
+       67570,
+       68921,
+       70300,
+       71706,
+       73140,
+       74602,
+       76095
+      ],
+      "de": 1,
+      "fins": 1,
+      "dif": "Alquilar +21.700 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "AÑO 1",
+    "cifra": "+21.700 €",
+    "sub": "gana quien alquila",
+    "en": "22.000",
+    "sub_en": "delante."
+   }
+  },
+  {
+   "voz": "En el año tres la ventaja ya ha bajado a ocho mil euros.",
+   "texto": "En el año 3 la ventaja ya ha bajado a 8.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "año tres: más cerca",
+     "evento": "8.000",
+     "datos": {
+      "a": [
+       39488,
+       47331,
+       55539,
+       64125,
+       73100,
+       82478,
+       92271,
+       102492,
+       113155,
+       124275,
+       135865,
+       147940
+      ],
+      "b": [
+       61200,
+       62424,
+       63672,
+       64946,
+       66245,
+       67570,
+       68921,
+       70300,
+       71706,
+       73140,
+       74602,
+       76095
+      ],
+      "de": 1,
+      "fins": 3,
+      "dif": "Alquilar +8.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "AÑO 3",
+    "cifra": "+8.000 €",
+    "sub": "gana quien alquila",
+    "en": "8.000",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Y en el cuatro casi se tocan. Quedan unos ochocientos euros.",
+   "texto": "Y en el 4 casi se tocan. Quedan unos 800 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "casi se tocan",
+     "evento": "800",
+     "datos": {
+      "a": [
+       39488,
+       47331,
+       55539,
+       64125,
+       73100,
+       82478,
+       92271,
+       102492,
+       113155,
+       124275,
+       135865,
+       147940
+      ],
+      "b": [
+       61200,
+       62424,
+       63672,
+       64946,
+       66245,
+       67570,
+       68921,
+       70300,
+       71706,
+       73140,
+       74602,
+       76095
+      ],
+      "de": 3,
+      "fins": 4,
+      "dif": "Alquilar +800 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "AÑO 4",
+    "cifra": "+800 €",
+    "sub": "todavía gana quien alquila",
+    "en": "800",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Año cinco. Comprar ya va siete mil por delante.",
+   "texto": "Año 5. Comprar ya va 7.000 por delante.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "el cruce",
+     "evento": "7.000",
+     "datos": {
+      "a": [
+       39488,
+       47331,
+       55539,
+       64125,
+       73100,
+       82478,
+       92271,
+       102492,
+       113155,
+       124275,
+       135865,
+       147940
+      ],
+      "b": [
+       61200,
+       62424,
+       63672,
+       64946,
+       66245,
+       67570,
+       68921,
+       70300,
+       71706,
+       73140,
+       74602,
+       76095
+      ],
+      "de": 4,
+      "fins": 5,
+      "creu": 5,
+      "dif": "Comprar +7.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "AÑO 5",
+    "cifra": "+7.000 €",
+    "sub": "gana quien compra",
+    "en": "7.000",
+    "sub_en": "delante."
+   }
+  },
+  {
+   "voz": "Y en el año diez la distancia son más de cincuenta mil euros.",
+   "texto": "Y en el año 10 la distancia son más de 50.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "la distancia crece",
+     "evento": "50.000",
+     "datos": {
+      "a": [
+       39488,
+       47331,
+       55539,
+       64125,
+       73100,
+       82478,
+       92271,
+       102492,
+       113155,
+       124275,
+       135865,
+       147940
+      ],
+      "b": [
+       61200,
+       62424,
+       63672,
+       64946,
+       66245,
+       67570,
+       68921,
+       70300,
+       71706,
+       73140,
+       74602,
+       76095
+      ],
+      "de": 5,
+      "fins": 10,
+      "creu": 5,
+      "dif": "Comprar +51.000 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "AÑO 10",
+    "cifra": "+51.000 €",
+    "sub": "gana quien compra",
+    "en": "50.000",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "¿De dónde salen esos cincuenta mil euros? Vamos a vender el piso en el año diez.",
+   "texto": "¿De dónde salen esos 50.000 euros? Vamos a vender el piso en el año 10.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "¿y de dónde salen?",
+     "evento": "50.000",
+     "entorno": "piso_vacio",
+     "letrero": "SE VENDE",
+     "expresion": "duda"
+    },
+    {
+     "accion": "puerta",
+     "por": "se vende",
+     "evento": "vender",
+     "en": "Vamos",
+     "datos": {
+      "cartel": "SE VENDE"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "AÑO 10",
+    "cifra": "¿De dónde salen?",
+    "sub": "los 51.000 € de ventaja",
+    "en": "dónde",
+    "sub_en": "50.000"
+   }
+  },
+  {
+   "voz": "Vale unos doscientoscuarentaicuatro mil euros. Y todavía debes cientoveintidós mil euros.",
+   "texto": "Vale unos 244.000 euros. Y todavía debes 122.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "lo que vale y lo que debes",
+     "evento": "122.000",
+     "datos": {
+      "titulo": "AÑO 10",
+      "a": [
+       "Vale",
+       "244.000 €",
+       244
+      ],
+      "b": [
+       "Debes",
+       "122.000 €",
+       122
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL PISO EN EL AÑO 10",
+    "a": [
+     "Vale",
+     "244.000 €"
+    ],
+    "b": [
+     "Debes",
+     "122.000 €"
+    ],
+    "en": "244.000",
+    "b_en": "122.000"
+   }
+  },
+  {
+   "voz": "Quita los gastos de vender y te quedan unos cientodoce mil euros. Suma lo que has ido guardando y pasas de cientoveinte mil euros.",
+   "texto": "Quita los gastos de vender y te quedan unos 112.000 euros. Suma lo que has ido guardando y pasas de 120.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saldo",
+     "por": "lo que queda tras pagar",
+     "evento": "112.000",
+     "datos": {
+      "de": 244000,
+      "a": 112000,
+      "base": 250000,
+      "txt": "limpio"
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "más lo guardado",
+     "evento": "120.000",
+     "en": "Suma",
+     "datos": {
+      "n": 8,
+      "euros": "+11.900 €",
+      "txt": "€"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "QUIEN COMPRA, AÑO 10",
+    "lineas": [
+     [
+      "Al vender",
+      "112.400 €",
+      "112.000"
+     ],
+     [
+      "Guardado",
+      "11.900 €",
+      "guardando"
+     ],
+     [
+      "Total",
+      "124.300 €",
+      "120.000"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Quien alquiló tiene setentaitrés mil euros. Ahí está la distancia.",
+   "texto": "Quien alquiló tiene 73.000 euros. Ahí está la distancia.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "los dos patrimonios",
+     "evento": "73.000",
+     "datos": {
+      "a": [
+       "Compró",
+       "124.300 €"
+      ],
+      "b": [
+       "Alquiló",
+       "73.100 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "AÑO 10",
+    "a": [
+     "Compró",
+     "124.300 €"
+    ],
+    "b": [
+     "Alquiló",
+     "73.100 €"
+    ],
+    "en": "73.000",
+    "b_en": "73.000"
+   }
+  },
+  {
+   "voz": "¿Y por qué se abre tanto? Porque el alquiler sube cada año y tu cuota fija no se mueve.",
+   "texto": "¿Y por qué se abre tanto? Porque el alquiler sube cada año y tu cuota fija no se mueve.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "pensar",
+     "por": "¿por qué se abre?",
+     "evento": "tanto?",
+     "entorno": "cafeteria"
+    },
+    {
+     "accion": "torres",
+     "por": "el alquiler sube; la cuota, no",
+     "evento": "mueve.",
+     "en": "Porque",
+     "datos": {
+      "titulo": "AL MES, AÑO 10",
+      "a": [
+       "Cuota",
+       "675 €",
+       675
+      ],
+      "b": [
+       "Alquiler",
+       "1.076 €",
+       1076
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "AL MES EN EL AÑO 10",
+    "a": [
+     "Cuota fija",
+     "675 €"
+    ],
+    "b": [
+     "Alquiler",
+     "1.076 €"
+    ],
+    "en": "cuota",
+    "b_en": "alquiler"
+   }
+  },
+  {
+   "voz": "Hasta aquí el ejemplo tal cual. Ahora viene lo importante porque estos números no son los tuyos.",
+   "texto": "Hasta aquí el ejemplo tal cual. Ahora viene lo importante porque estos números no son los tuyos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "hasta aquí, el ejemplo",
+     "evento": "ejemplo",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "mapa_dues",
+     "por": "tus números serán otros",
+     "evento": "tuyos.",
+     "en": "Ahora",
+     "datos": {
+      "a": [
+       "120.000 €",
+       "600 €/mes",
+       "¿Año?"
+      ],
+      "b": [
+       "350.000 €",
+       "1.200 €/mes",
+       "¿Año?"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "HASTA AQUÍ, EL EJEMPLO",
+    "cifra": "¿Y el tuyo?",
+    "sub": "vamos a mover cada número",
+    "en": "importante",
+    "sub_en": "tuyos."
+   }
+  },
+  {
+   "voz": "¿Entonces comprar gana siempre? No. Porque hay un número que se ha dado por hecho.",
+   "texto": "¿Entonces comprar gana siempre? No. Porque hay un número que se ha dado por hecho.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "siempre, no",
+     "evento": "No.",
+     "entorno": "salon"
+    },
+    {
+     "accion": "pensar",
+     "por": "¿qué número?",
+     "evento": "número",
+     "en": "Porque",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿COMPRAR SIEMPRE?",
+    "cifra": "No",
+    "sub": "falta mirar un número",
+    "en": "No.",
+    "sub_en": "hecho."
+   }
+  },
+  {
+   "voz": "El precio del piso. Si no sube nada el cruce ya no llega en el año cinco. Llega en el nueve.",
+   "texto": "El precio del piso. Si no sube nada el cruce ya no llega en el año 5. Llega en el 9.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "plano_piso",
+     "por": "el precio del piso",
+     "evento": 1.0,
+     "datos": {
+      "de": 0,
+      "a": 365
+     }
+    },
+    {
+     "accion": "creuaments",
+     "por": "sin subida, el cruce se aleja",
+     "evento": "9.",
+     "en": "Si",
+     "datos": {
+      "files": [
+       [
+        "Sube un 2 %",
+        5
+       ],
+       [
+        "No sube",
+        9
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SI EL PRECIO DEL PISO",
+    "a": [
+     "Sube un 2 %",
+     "Año 5"
+    ],
+    "b": [
+     "No sube",
+     "Año 9"
+    ],
+    "en": "sube",
+    "b_en": "9."
+   }
+  },
+  {
+   "voz": "¿Y puede bajar? Ya ha pasado. El último gran máximo fue en dos mil siete. Desde ahí la vivienda cayó de media un treintaisiete por ciento.",
+   "texto": "¿Y puede bajar? Ya ha pasado. El último gran máximo fue en 2007. Desde ahí la vivienda cayó de media un 37 por ciento.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cara",
+     "por": "pues sí, puede bajar",
+     "evento": "bajar?",
+     "entorno": "salon",
+     "expresion": "preocupado"
+    },
+    {
+     "accion": "preu_cau",
+     "por": "de máximo a mínimo",
+     "evento": "37",
+     "en": "Desde",
+     "datos": {
+      "a": [
+       "2007"
+      ],
+      "b": [
+       "El mínimo"
+      ],
+      "caiguda": 37,
+      "font": "Banco de España"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DEL MÁXIMO AL MÍNIMO",
+    "cifra": "−37 %",
+    "sub": "precio medio de la vivienda · Banco de España",
+    "en": "37",
+    "sub_en": "ciento."
+   }
+  },
+  {
+   "voz": "Si aquí bajara un uno por ciento al año el cruce se iría al año trece.",
+   "texto": "Si aquí bajara un 1 por ciento al año el cruce se iría al año 13.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "creuaments",
+     "por": "si baja, todavía más lejos",
+     "evento": "13.",
+     "datos": {
+      "files": [
+       [
+        "Sube un 2 %",
+        5
+       ],
+       [
+        "No sube",
+        9
+       ],
+       [
+        "Baja un 1 %",
+        13
+       ]
+      ],
+      "n": 14
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI BAJA UN 1 % AL AÑO",
+    "cifra": "Año 13",
+    "sub": "ahí llega el cruce",
+    "en": "13.",
+    "sub_en": "13."
+   }
+  },
+  {
+   "voz": "¿Alguien te dice que comprar siempre sale bien? Pregúntale qué subida está usando.",
+   "texto": "¿Alguien te dice que comprar siempre sale bien? Pregúntale qué subida está usando.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "xat",
+     "por": "pregúntaselo",
+     "evento": "subida",
+     "datos": {
+      "nom": "Tu cuñado",
+      "m": [
+       [
+        "ell",
+        "Comprar siempre sale bien"
+       ],
+       [
+        "jo",
+        "¿Con qué subida?"
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PREGUNTA SIEMPRE",
+    "cifra": "¿Qué subida?",
+    "sub": "está usando",
+    "en": "subida",
+    "sub_en": "usando."
+   }
+  },
+  {
+   "voz": "También cambia con el alquiler. Si algo igual cuesta setecientoscincuenta el cruce pasa al año seis. Si cuesta mil cincuenta baja al cuatro.",
+   "texto": "También cambia con el alquiler. Si algo igual cuesta 750 el cruce pasa al año 6. Si cuesta 1.050 baja al 4.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "puerta",
+     "por": "se alquila",
+     "evento": "alquiler.",
+     "datos": {
+      "cartel": "SE ALQUILA"
+     }
+    },
+    {
+     "accion": "creuaments",
+     "por": "barato, normal y caro",
+     "evento": "4.",
+     "en": "Si",
+     "datos": {
+      "files": [
+       [
+        "Alquiler de 750 €",
+        6
+       ],
+       [
+        "Alquiler de 900 €",
+        5
+       ],
+       [
+        "Alquiler de 1.050 €",
+        4
+       ]
+      ],
+      "n": 10
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "SI EL ALQUILER ES DE",
+    "lineas": [
+     [
+      "750 € al mes",
+      "Año 6",
+      "750"
+     ],
+     [
+      "900 € al mes",
+      "Año 5"
+     ],
+     [
+      "1.050 € al mes",
+      "Año 4",
+      "1.050"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "¿Y si quien alquila le saca más a sus ahorros? Con un cuatro por ciento al año el cruce casi no se mueve. Pero en el año diez la ventaja de comprar baja a treintaiséis mil euros.",
+   "texto": "¿Y si quien alquila le saca más a sus ahorros? Con un 4 por ciento al año el cruce casi no se mueve. Pero en el año 10 la ventaja de comprar baja a 36.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "los ahorros crecen más",
+     "evento": "ahorros?",
+     "datos": {
+      "n": 9,
+      "euros": "+4 % al año",
+      "txt": "%",
+      "color": "#bfd3c1",
+      "sombra": "#9db8a1"
+     }
+    },
+    {
+     "accion": "creuaments",
+     "por": "el cruce, casi igual",
+     "evento": "mueve.",
+     "en": "Con",
+     "datos": {
+      "files": [
+       [
+        "Ahorros al 2 %",
+        5
+       ],
+       [
+        "Ahorros al 4 %",
+        5
+       ]
+      ],
+      "n": 10
+     }
+    },
+    {
+     "accion": "dos_botes",
+     "por": "la ventaja, más pequeña",
+     "evento": "36.000",
+     "en": "Pero",
+     "datos": {
+      "a": [
+       "Ahorros al 2 %",
+       "51.000 €"
+      ],
+      "b": [
+       "Ahorros al 4 %",
+       "36.000 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "VENTAJA DE COMPRAR, AÑO 10",
+    "a": [
+     "Ahorros al 2 %",
+     "51.000 €"
+    ],
+    "b": [
+     "Ahorros al 4 %",
+     "36.000 €"
+    ],
+    "en": "10",
+    "b_en": "36.000"
+   }
+  },
+  {
+   "voz": "Pero ese cuatro no está garantizado y por el camino puede bajar. Igual que el precio del piso.",
+   "texto": "Pero ese 4 no está garantizado y por el camino puede bajar. Igual que el precio del piso.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "no está garantizado",
+     "evento": "garantizado",
+     "entorno": "cafeteria"
+    },
+    {
+     "accion": "puerta",
+     "por": "tampoco el precio del piso",
+     "evento": "precio",
+     "en": "Igual",
+     "datos": {
+      "cartel": "¿SUBE O BAJA?"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NINGUNO ESTÁ GARANTIZADO",
+    "cifra": "Puede bajar",
+    "sub": "ni los ahorros invertidos ni el piso",
+    "en": "bajar.",
+    "sub_en": "piso."
+   }
+  },
+  {
+   "voz": "La regla es fácil de recordar. Cuanto más barato sea alquilar más años necesitas quedarte.",
+   "texto": "La regla es fácil de recordar. Cuanto más barato sea alquilar más años necesitas quedarte.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "la regla",
+     "evento": "regla",
+     "entorno": "biblioteca"
+    },
+    {
+     "accion": "claus",
+     "por": "el alquiler barato pesa más",
+     "evento": "quedarte.",
+     "en": "Cuanto",
+     "datos": {
+      "a": [
+       "COMPRAR",
+       "200.000 €"
+      ],
+      "b": [
+       "ALQUILAR",
+       "900 €/mes"
+      ],
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SI ALQUILAR ES BARATO",
+    "cifra": "Más años",
+    "sub": "para que comprar compense",
+    "en": "años",
+    "sub_en": "quedarte."
+   }
+  },
+  {
+   "voz": "¿Y si el banco te pide un cuatro en vez de un tres? La cuota sube a setecientossesentaicuatro. Más de mil euros al año por un solo punto.",
+   "texto": "¿Y si el banco te pide un 4 en vez de un 3? La cuota sube a 764. Más de 1.000 euros al año por 1 solo punto.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "un punto más",
+     "evento": "764",
+     "datos": {
+      "titulo": "LA CUOTA",
+      "a": [
+       "Al 3 %",
+       "675 €",
+       675
+      ],
+      "b": [
+       "Al 4 %",
+       "764 €",
+       764
+      ],
+      "dif": "+89 € al mes"
+     }
+    },
+    {
+     "accion": "sorpresa_pot",
+     "por": "mil euros al año",
+     "en": "Más",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA CUOTA",
+    "a": [
+     "Al 3 %",
+     "675 €"
+    ],
+    "b": [
+     "Al 4 %",
+     "764 €"
+    ],
+    "en": "3",
+    "b_en": "764."
+   }
+  },
+  {
+   "voz": "Por eso conviene pedir oferta en tres o cuatro bancos. Y comparar la cuenta entera.",
+   "texto": "Por eso conviene pedir oferta en 3 o 4 bancos. Y comparar la cuenta entera.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "ofertes",
+     "por": "tres ofertas sobre la mesa",
+     "evento": "bancos.",
+     "datos": {
+      "o": [
+       [
+        "Banco A",
+        "3,4 %",
+        "710 €"
+       ],
+       [
+        "Banco B",
+        "3,0 %",
+        "675 €"
+       ],
+       [
+        "Banco C",
+        "4,0 %",
+        "764 €"
+       ]
+      ],
+      "millor": 1
+     }
+    },
+    {
+     "accion": "mirar_movil",
+     "por": "compara la cuenta entera",
+     "en": "Y",
+     "entorno": "banco"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PIDE OFERTA",
+    "cifra": "En 3 o 4 bancos",
+    "sub": "y mira también lo que te piden contratar",
+    "en": "3",
+    "sub_en": "comparar"
+   }
+  },
+  {
+   "voz": "También eliges los años. A veinticinco en vez de treinta la cuota sube a setecientoscincuentainueve euros. Y te ahorras unos quince mil euros de intereses.",
+   "texto": "También eliges los años. A 25 en vez de 30 la cuota sube a 759 euros. Y te ahorras unos 15.000 euros de intereses.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "¿en cuántos años?",
+     "evento": "años.",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "torres",
+     "por": "más cuota al mes",
+     "evento": "759",
+     "en": "A",
+     "datos": {
+      "titulo": "LA CUOTA",
+      "a": [
+       "A 30 años",
+       "675 €",
+       675
+      ],
+      "b": [
+       "A 25 años",
+       "759 €",
+       759
+      ],
+      "dif": "+84 € al mes"
+     }
+    },
+    {
+     "accion": "amortitza",
+     "por": "cinco años menos de cuotas",
+     "evento": "15.000",
+     "en": "ahorras",
+     "datos": {
+      "i": 0.03,
+      "n": 25
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A 25 AÑOS EN VEZ DE 30",
+    "a": [
+     "Cada mes",
+     "+84 €"
+    ],
+    "b": [
+     "Intereses",
+     "−15.200 €"
+    ],
+    "en": "759",
+    "b_en": "15.000"
+   }
+  },
+  {
+   "voz": "Solo tiene sentido si con esa cuota sigues guardando algo cada mes.",
+   "texto": "Solo tiene sentido si con esa cuota sigues guardando algo cada mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cartera",
+     "por": "que quede algo",
+     "evento": "guardando",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOLO SI",
+    "cifra": "Sigues guardando",
+    "sub": "algo cada mes",
+    "en": "guardando",
+    "sub_en": "mes."
+   }
+  },
+  {
+   "voz": "Ahora mueve el piso de sitio. Mismas reglas y otro mapa.",
+   "texto": "Ahora mueve el piso de sitio. Mismas reglas y otro mapa.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mapa_dues",
+     "por": "dos ciudades",
+     "evento": "mapa.",
+     "datos": {
+      "a": [
+       "120.000 €",
+       "600 €/mes",
+       "¿Año?"
+      ],
+      "b": [
+       "350.000 €",
+       "1.200 €/mes",
+       "¿Año?"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "MISMAS REGLAS",
+    "cifra": "Otro mapa",
+    "sub": "¿cambia la respuesta?",
+    "en": "mapa.",
+    "sub_en": "mapa."
+   }
+  },
+  {
+   "voz": "En la primera ciudad el piso cuesta cientoveinte mil euros. Y alquilar son seiscientos. El cruce llega en el año cuatro.",
+   "texto": "En la primera ciudad el piso cuesta 120.000 euros. Y alquilar son 600. El cruce llega en el año 4.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "puerta",
+     "por": "un piso más barato",
+     "evento": "120.000",
+     "datos": {
+      "cartel": "120.000 €"
+     }
+    },
+    {
+     "accion": "mapa_dues",
+     "por": "la primera ciudad",
+     "evento": "4.",
+     "en": "Y",
+     "datos": {
+      "a": [
+       "120.000 €",
+       "600 €/mes",
+       "Año 4"
+      ],
+      "b": [
+       "350.000 €",
+       "1.200 €/mes",
+       "¿Año?"
+      ],
+      "foco": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "PRIMERA CIUDAD",
+    "a": [
+     "El piso",
+     "120.000 €"
+    ],
+    "b": [
+     "Alquilar",
+     "600 €/mes"
+    ],
+    "en": "120.000",
+    "b_en": "600."
+   }
+  },
+  {
+   "voz": "En la segunda cuesta trescientoscincuenta mil euros y alquilar son mil doscientos. Ahí toca esperar al año siete.",
+   "texto": "En la segunda cuesta 350.000 euros y alquilar son 1.200. Ahí toca esperar al año 7.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "puerta",
+     "por": "un piso más caro",
+     "evento": "350.000",
+     "datos": {
+      "cartel": "350.000 €"
+     }
+    },
+    {
+     "accion": "mapa_dues",
+     "por": "la segunda ciudad",
+     "evento": "7.",
+     "en": "alquilar",
+     "datos": {
+      "a": [
+       "120.000 €",
+       "600 €/mes",
+       "¿Año?"
+      ],
+      "b": [
+       "350.000 €",
+       "1.200 €/mes",
+       "Año 7"
+      ],
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SEGUNDA CIUDAD",
+    "a": [
+     "El piso",
+     "350.000 €"
+    ],
+    "b": [
+     "Alquilar",
+     "1.200 €/mes"
+    ],
+    "en": "350.000",
+    "b_en": "1.200."
+   }
+  },
+  {
+   "voz": "La primera no gana por ser barata. Gana porque alquilar allí es caro comparado con el precio.",
+   "texto": "La primera no gana por ser barata. Gana porque alquilar allí es caro comparado con el precio.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "no es por barata",
+     "evento": "barata.",
+     "entorno": "cafeteria"
+    },
+    {
+     "accion": "balanza",
+     "por": "alquiler contra precio",
+     "evento": "caro",
+     "en": "Gana",
+     "entorno": "cafeteria",
+     "a": [
+      "Alquiler",
+      "caro"
+     ],
+     "b": [
+      "Precio",
+      "bajo"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LO QUE CUENTA",
+    "cifra": "Alquiler y precio",
+    "sub": "uno comparado con el otro",
+    "en": "alquilar",
+    "sub_en": "comparado"
+   }
+  },
+  {
+   "voz": "Hay una división que lo resume. El precio del piso entre lo que cuesta alquilar un año entero. En el ejemplo sale dieciocho y medio.",
+   "texto": "Hay una división que lo resume. El precio del piso entre lo que cuesta alquilar un año entero. En el ejemplo sale 18 y medio.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "portatil",
+     "por": "una sola división",
+     "evento": "división",
+     "entorno": "oficina"
+    },
+    {
+     "accion": "divisio",
+     "por": "precio entre alquiler",
+     "evento": "18",
+     "en": "El",
+     "datos": {
+      "a": "200.000 €",
+      "b": "10.800 €",
+      "r": "18,5"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "PRECIO ÷ ALQUILER DE UN AÑO",
+    "cifra": "18,5",
+    "sub": "200.000 € ÷ 10.800 €",
+    "en": "18",
+    "sub_en": "medio."
+   }
+  },
+  {
+   "voz": "En la ciudad barata sale diecisiete y en la cara sale veinticuatro. Cuanto más alto es el número más años hay que esperar.",
+   "texto": "En la ciudad barata sale 17 y en la cara sale 24. Cuanto más alto es el número más años hay que esperar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "diecisiete contra veinticuatro",
+     "evento": "24.",
+     "datos": {
+      "titulo": "LA DIVISIÓN",
+      "a": [
+       "Ciudad barata",
+       "17",
+       17
+      ],
+      "b": [
+       "Ciudad cara",
+       "24",
+       24
+      ]
+     }
+    },
+    {
+     "accion": "creuaments",
+     "por": "el número manda",
+     "evento": "esperar.",
+     "en": "Cuanto",
+     "datos": {
+      "files": [
+       [
+        "Sale 17",
+        4
+       ],
+       [
+        "Sale 18,5",
+        5
+       ],
+       [
+        "Sale 24",
+        7
+       ]
+      ],
+      "n": 10
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "CUANTO MÁS ALTO, MÁS AÑOS",
+    "lineas": [
+     [
+      "Sale 17",
+      "Año 4",
+      "17"
+     ],
+     [
+      "Sale 18,5",
+      "Año 5"
+     ],
+     [
+      "Sale 24",
+      "Año 7",
+      "24."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Haz la tuya en un minuto. Busca un anuncio de venta y otro de alquiler que se parezcan y divide.",
+   "texto": "Haz la tuya en un minuto. Busca un anuncio de venta y otro de alquiler que se parezcan y divide.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "busca los anuncios",
+     "evento": "anuncio",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "divisio",
+     "por": "ahora con los tuyos",
+     "evento": "divide.",
+     "en": "venta",
+     "datos": {
+      "a": "¿? €",
+      "na": "anuncio de venta",
+      "b": "¿? €",
+      "nb": "alquiler × 12 meses",
+      "r": "¿?"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "DOS ANUNCIOS",
+    "a": [
+     "Se vende",
+     "¿? €"
+    ],
+    "b": [
+     "Se alquila",
+     "¿? €/mes"
+    ],
+    "en": "venta",
+    "b_en": "alquiler"
+   }
+  },
+  {
+   "voz": "Y queda la frase de siempre. Por setecientos de alquiler pago setecientos de hipoteca y es mío.",
+   "texto": "Y queda la frase de siempre. Por 700 de alquiler pago 700 de hipoteca y es mío.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "saludar",
+     "por": "la frase del bar",
+     "evento": "siempre.",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "frase_falta",
+     "por": "la frase",
+     "en": "Por",
+     "datos": {
+      "frase": [
+       "Por 700 de alquiler",
+       "pago 700 de hipoteca",
+       "y es mío."
+      ],
+      "f": [
+       "Recibos y averías",
+       "Impuestos y gastos de entrar",
+       "Intereses"
+      ],
+      "vistos": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA FRASE DE SIEMPRE",
+    "cifra": "«Y es mío»",
+    "sub": "¿qué le falta?",
+    "en": "mío.",
+    "sub_en": "mío."
+   }
+  },
+  {
+   "voz": "Suena muy bien y le faltan tres trozos. El primero son los recibos de la casa y las averías.",
+   "texto": "Suena muy bien y le faltan 3 trozos. El primero son los recibos de la casa y las averías.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "suena bien",
+     "evento": "bien",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "frase_falta",
+     "por": "el primer trozo",
+     "evento": "recibos",
+     "en": "El",
+     "datos": {
+      "frase": [
+       "Por 700 de alquiler",
+       "pago 700 de hipoteca",
+       "y es mío."
+      ],
+      "f": [
+       "Recibos y averías",
+       "Impuestos y gastos de entrar",
+       "Intereses"
+      ],
+      "vistos": 0,
+      "abre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE FALTA",
+    "lineas": [
+     [
+      "Recibos y averías",
+      "1",
+      "recibos"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "El segundo son los impuestos y los gastos de entrar que no vuelven.",
+   "texto": "El segundo son los impuestos y los gastos de entrar que no vuelven.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "frase_falta",
+     "por": "el segundo trozo",
+     "evento": "impuestos",
+     "datos": {
+      "frase": [
+       "Por 700 de alquiler",
+       "pago 700 de hipoteca",
+       "y es mío."
+      ],
+      "f": [
+       "Recibos y averías",
+       "Impuestos y gastos de entrar",
+       "Intereses"
+      ],
+      "vistos": 1,
+      "abre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE FALTA",
+    "lineas": [
+     [
+      "Recibos y averías",
+      "1"
+     ],
+     [
+      "Impuestos y gastos",
+      "2",
+      "impuestos"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y el tercero son los intereses. Al principio se llevan más de la mitad de la cuota.",
+   "texto": "Y el tercero son los intereses. Al principio se llevan más de la mitad de la cuota.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "frase_falta",
+     "por": "el tercer trozo",
+     "evento": "intereses.",
+     "datos": {
+      "frase": [
+       "Por 700 de alquiler",
+       "pago 700 de hipoteca",
+       "y es mío."
+      ],
+      "f": [
+       "Recibos y averías",
+       "Impuestos y gastos de entrar",
+       "Intereses"
+      ],
+      "vistos": 2,
+      "abre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "LO QUE FALTA",
+    "lineas": [
+     [
+      "Recibos y averías",
+      "1"
+     ],
+     [
+      "Impuestos y gastos",
+      "2"
+     ],
+     [
+      "Intereses",
+      "3",
+      "intereses."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "La frase no es mentira. Le falta el tiempo. En este ejemplo a los quince años se cumple y a los tres no.",
+   "texto": "La frase no es mentira. Le falta el tiempo. En este ejemplo a los 15 años se cumple y a los 3 no.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "abrir_brazos",
+     "por": "le falta el tiempo",
+     "evento": "tiempo.",
+     "entorno": "restaurante"
+    },
+    {
+     "accion": "creuaments",
+     "por": "a los quince sí, a los tres no",
+     "evento": "15",
+     "en": "En",
+     "datos": {
+      "files": [
+       [
+        "Comprar contra alquilar",
+        5
+       ]
+      ],
+      "n": 15
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN ESTE EJEMPLO",
+    "a": [
+     "A los 3 años",
+     "No"
+    ],
+    "b": [
+     "A los 15 años",
+     "Sí"
+    ],
+    "en": "tiempo.",
+    "b_en": "15"
+   }
+  },
+  {
+   "voz": "También hay cosas que no caben en una tabla. Si compras y te cambian de trabajo vender tarda. Si alquilas te puedes ir antes pero no decides si te renuevan.",
+   "texto": "También hay cosas que no caben en una tabla. Si compras y te cambian de trabajo vender tarda. Si alquilas te puedes ir antes pero no decides si te renuevan.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cajas",
+     "por": "una mudanza",
+     "evento": "trabajo",
+     "datos": {
+      "n": 20,
+      "todas": 1,
+      "cols": 5
+     }
+    },
+    {
+     "accion": "caminar",
+     "por": "te puedes ir antes",
+     "en": "alquilas",
+     "calle": "ciudad",
+     "destino": "casa"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "NO SALE EN LA CUENTA",
+    "a": [
+     "Comprar",
+     "te ata"
+    ],
+    "b": [
+     "Alquilar",
+     "no decides"
+    ],
+    "en": "vender",
+    "b_en": "renuevan."
+   }
+  },
+  {
+   "voz": "Quédate con tres preguntas. La primera es cuántos años te vas a quedar de verdad.",
+   "texto": "Quédate con 3 preguntas. La primera es cuántos años te vas a quedar de verdad.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la primera",
+     "evento": "primera",
+     "datos": {
+      "f": [
+       [
+        "¿Cuántos años te quedas?",
+        ""
+       ],
+       [
+        "¿Cuánto cuesta alquilar algo igual?",
+        ""
+       ],
+       [
+        "¿Te queda un colchón?",
+        ""
+       ]
+      ],
+      "vistos": 0,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "pensar",
+     "por": "¿cuántos años, de verdad?",
+     "en": "años",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "ANTES DE DECIDIR",
+    "lineas": [
+     [
+      "¿Cuántos años?",
+      "1",
+      "años"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "En este ejemplo por debajo de cinco años gana alquilar.",
+   "texto": "En este ejemplo por debajo de 5 años gana alquilar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "creuaments",
+     "por": "menos de cinco, alquilar",
+     "evento": "5",
+     "datos": {
+      "files": [
+       [
+        "El ejemplo",
+        5
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "MENOS DE 5 AÑOS",
+    "cifra": "Gana alquilar",
+    "sub": "con estos números",
+    "en": "gana",
+    "sub_en": "alquilar."
+   }
+  },
+  {
+   "voz": "Y no vale contestar con lo que te gustaría. Piensa en tu trabajo y en tu pareja y en si cabrías dentro de cinco años.",
+   "texto": "Y no vale contestar con lo que te gustaría. Piensa en tu trabajo y en tu pareja y en si cabrías dentro de 5 años.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "contar_dedos",
+     "por": "trabajo, pareja, espacio",
+     "evento": "trabajo",
+     "entorno": "piso_vacio",
+     "letrero": "SE VENDE"
+    },
+    {
+     "accion": "plano_piso",
+     "por": "¿cabrías?",
+     "evento": 1.2,
+     "en": "cabrías",
+     "datos": {
+      "de": 0,
+      "a": 365,
+      "nombres": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "PIENSA EN",
+    "lineas": [
+     [
+      "Tu trabajo",
+      "",
+      "trabajo"
+     ],
+     [
+      "Tu pareja",
+      "",
+      "pareja"
+     ],
+     [
+      "El espacio",
+      "",
+      "cabrías"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "La segunda es cuánto cuesta alquilar algo igual. No algo peor. Igual.",
+   "texto": "La segunda es cuánto cuesta alquilar algo igual. No algo peor. Igual.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la segunda",
+     "evento": "alquilar",
+     "datos": {
+      "f": [
+       [
+        "¿Cuántos años te quedas?",
+        ""
+       ],
+       [
+        "¿Cuánto cuesta alquilar algo igual?",
+        ""
+       ],
+       [
+        "¿Te queda un colchón?",
+        ""
+       ]
+      ],
+      "vistos": 1,
+      "abre": 1
+     }
+    },
+    {
+     "accion": "senalar_abajo",
+     "por": "igual, no peor",
+     "en": "Igual.",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "ANTES DE DECIDIR",
+    "lineas": [
+     [
+      "¿Cuántos años?",
+      "1"
+     ],
+     [
+      "¿Alquilar algo igual?",
+      "2",
+      "igual."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Y la tercera es si te queda un colchón después de firmar.",
+   "texto": "Y la tercera es si te queda un colchón después de firmar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la tercera",
+     "evento": "colchón",
+     "datos": {
+      "f": [
+       [
+        "¿Cuántos años te quedas?",
+        ""
+       ],
+       [
+        "¿Cuánto cuesta alquilar algo igual?",
+        ""
+       ],
+       [
+        "¿Te queda un colchón?",
+        ""
+       ]
+      ],
+      "vistos": 2,
+      "abre": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "ANTES DE DECIDIR",
+    "lineas": [
+     [
+      "¿Cuántos años?",
+      "1"
+     ],
+     [
+      "¿Alquilar algo igual?",
+      "2"
+     ],
+     [
+      "¿Te queda colchón?",
+      "3",
+      "colchón"
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Más de uno de cada tres hogares en España no podía pagar un gasto imprevisto. Si la entrada te deja a cero la primera avería la pagas con deuda.",
+   "texto": "Más de 1 de cada 3 hogares en España no podía pagar un gasto imprevisto. Si la entrada te deja a 0 la primera avería la pagas con deuda.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "ventanas",
+     "por": "uno de cada tres hogares",
+     "evento": "3",
+     "datos": {
+      "n": 30,
+      "tacha": [
+       1,
+       4,
+       7,
+       10,
+       13,
+       16,
+       19,
+       22,
+       25,
+       28,
+       30
+      ]
+     }
+    },
+    {
+     "accion": "lavadora",
+     "por": "la avería del primer mes",
+     "evento": 9,
+     "en": "Si"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "INE · 2025",
+    "cifra": "1 de cada 3",
+    "sub": "hogares, sin margen para un imprevisto",
+    "en": "1",
+    "sub_en": "imprevisto."
+   }
+  },
+  {
+   "voz": "Dos casos rápidos. Te quedas tres años y alquilar algo igual es barato. Con esos números gana alquilar.",
+   "texto": "Dos casos rápidos. Te quedas 3 años y alquilar algo igual es barato. Con esos números gana alquilar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "caminar",
+     "por": "primer caso: de paso",
+     "evento": "casos",
+     "calle": "ciudad",
+     "destino": "edificio",
+     "rotulo": "3 AÑOS"
+    },
+    {
+     "accion": "claus",
+     "por": "la llave de alquilar",
+     "evento": "gana",
+     "en": "alquilar",
+     "datos": {
+      "a": [
+       "COMPRAR",
+       "200.000 €"
+      ],
+      "b": [
+       "ALQUILAR",
+       "900 €/mes"
+      ],
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "PRIMER CASO",
+    "a": [
+     "3 años",
+     "alquilar es barato"
+    ],
+    "b": [
+     "Gana",
+     "Alquilar"
+    ],
+    "en": "3",
+    "b_en": "gana"
+   }
+  },
+  {
+   "voz": "Ahora te quedas diez años y alquilar algo igual es caro. Si además te queda colchón gana comprar.",
+   "texto": "Ahora te quedas 10 años y alquilar algo igual es caro. Si además te queda colchón gana comprar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "aplaudir",
+     "por": "segundo caso: te quedas",
+     "evento": "10",
+     "entorno": "piso_vacio",
+     "letrero": "VENDIDO"
+    },
+    {
+     "accion": "claus",
+     "por": "la llave de comprar",
+     "evento": "gana",
+     "en": "Si",
+     "datos": {
+      "a": [
+       "COMPRAR",
+       "200.000 €"
+      ],
+      "b": [
+       "ALQUILAR",
+       "900 €/mes"
+      ],
+      "foco": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "SEGUNDO CASO",
+    "a": [
+     "10 años",
+     "alquilar es caro"
+    ],
+    "b": [
+     "Gana",
+     "Comprar"
+    ],
+    "en": "10",
+    "b_en": "gana"
+   }
+  },
+  {
+   "voz": "Si las tres respuestas salen bien comprar juega a tu favor. Y si alguna falla alquilar no es tirar el dinero. Es pagar por poder esperar.",
+   "texto": "Si las 3 respuestas salen bien comprar juega a tu favor. Y si alguna falla alquilar no es tirar el dinero. Es pagar por poder esperar.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "las tres contestadas",
+     "evento": "favor.",
+     "datos": {
+      "f": [
+       [
+        "¿Cuántos años te quedas?",
+        ""
+       ],
+       [
+        "¿Cuánto cuesta alquilar algo igual?",
+        ""
+       ],
+       [
+        "¿Te queda un colchón?",
+        ""
+       ]
+      ],
+      "todas": 1
+     }
+    },
+    {
+     "accion": "claus",
+     "por": "la llave de alquilar",
+     "evento": "dinero.",
+     "en": "alguna",
+     "datos": {
+      "a": [
+       "COMPRAR",
+       "200.000 €"
+      ],
+      "b": [
+       "ALQUILAR",
+       "900 €/mes"
+      ],
+      "foco": 1
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "la respuesta completa",
+     "en": "Es#2",
+     "entorno": "piso_vacio",
+     "letrero": "SE ALQUILA"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA RESPUESTA",
+    "a": [
+     "Salen bien las 3",
+     "Comprar"
+    ],
+    "b": [
+     "Falla alguna",
+     "Alquilar"
+    ],
+    "en": "comprar",
+    "b_en": "alquilar"
+   }
+  },
+  {
+   "voz": "La calculadora de la entrada está gratis en la descripción. ¿A cuánto están los pisos y los alquileres donde vives?",
+   "texto": "La calculadora de la entrada está gratis en la descripción. ¿A cuánto están los pisos y los alquileres donde vives?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "las tres, para la captura",
+     "evento": "gratis",
+     "datos": {
+      "f": [
+       [
+        "¿Cuántos años te quedas?",
+        ""
+       ],
+       [
+        "¿Cuánto cuesta alquilar algo igual?",
+        ""
+       ],
+       [
+        "¿Te queda un colchón?",
+        ""
+       ]
+      ],
+      "todas": 1
+     }
+    },
+    {
+     "accion": "saludar",
+     "por": "nos vemos en el siguiente",
+     "en": "cuánto",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CALCULADORA GRATIS",
+    "cifra": "En la descripción",
+    "sub": "¿a cuánto están en tu ciudad?",
+    "en": "gratis",
+    "sub_en": "vives?"
+   }
+  }
+ ]
+}

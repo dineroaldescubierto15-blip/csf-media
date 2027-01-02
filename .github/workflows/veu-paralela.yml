@@ -1,4 +1,4 @@
-# Voz de un vídeo largo repartida en 6 máquinas (tools/veu_paralela.py; docs/youtube.md). Misma voz y mismos parámetros: solo tarda menos. Después, lanza render-reel.yml con el mismo slug: encuentra la voz en la caché.
+# Voz de un vídeo largo repartida en 8 máquinas (tools/veu_paralela.py; docs/youtube.md). Misma voz y mismos parámetros: solo tarda menos. Después, lanza render-reel.yml con el mismo slug: encuentra la voz en la caché.
 name: Voz en paralelo
 
 on:
@@ -12,9 +12,10 @@ permissions:
 jobs:
   trozo:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 300
     strategy:
-      matrix: {k: [0, 1, 2, 3, 4, 5]}
+      fail-fast: false
+      matrix: {k: [0, 1, 2, 3, 4, 5, 6, 7]}
     env: {HF_HUB_DISABLE_XET: "1", SLUG: "${{ inputs.slug }}"}
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +31,7 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: hf-qwen3-tts-1.7b-base-v1
-      - run: python tools/veu_paralela.py "$SLUG" ${{ matrix.k }} 6
+      - run: python tools/veu_paralela.py "$SLUG" ${{ matrix.k }} 8
       - uses: actions/upload-artifact@v4
         with:
           name: voz-${{ matrix.k }}

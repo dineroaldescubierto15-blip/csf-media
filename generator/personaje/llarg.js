@@ -13,7 +13,7 @@ window.drawLL=function(t){
  K.save();K.globalAlpha=q;K.translate((1-q)*-40,0);const L=parte(Q[i][0],58,720);L.slice(0,2).forEach((l,j)=>kt(l,60,150+j*68,58,'#F5F5F2'));K.restore();
  c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle='#0A0A0A';c.fillRect(0,150,1080,520);VERT.cards(t);c.restore();K.drawImage(CV,80,212,920,380,40,300,760,314);K.fillStyle='#0A0A0A';K.fillRect(60,322,72,24);
  // índice: todas las partes a la vista desde el principio
- const n=Q.length,y0=690,h=Math.min(62,330/n);Q.forEach(([s],j)=>{const y=y0+j*h,on=j===i,ya=j<i;if(on)kr(40,y-h/2+3,760,h-6,16,'#232321');K.beginPath();K.arc(82,y,15,0,7);K.fillStyle=on?'#F4C542':ya?'#6d5a22':'#2b2b29';K.fill();kt(ya?'✓':String(j+1),82,y+1,18,on||ya?'#0A0A0A':'#8d8d88','center');kt(s,118,y+1,28,on?'#F5F5F2':ya?'#8d8d88':'#6a6a66','left',650)});
+ const n=Q.length,y0=n>9?672:690,h=Math.min(62,(n>9?350:330)/n);Q.forEach(([s],j)=>{const y=y0+j*h,on=j===i,ya=j<i;if(on)kr(40,y-h/2+3,760,h-6,16,'#232321');K.beginPath();K.arc(82,y,n>9?13:15,0,7);K.fillStyle=on?'#F4C542':ya?'#6d5a22':'#2b2b29';K.fill();kt(ya?'✓':String(j+1),82,y+1,18,on||ya?'#0A0A0A':'#8d8d88','center');kt(s,118,y+1,n>9?24:28,on?'#F5F5F2':ya?'#8d8d88':'#6a6a66','left',650)});
  // barra de progreso del vídeo por capítulos
  Q.forEach(([,s],j)=>{const z=j+1<n?Q[j+1][1]:PLAN.dur,x=1920*s/PLAN.dur,w=1920*(z-s)/PLAN.dur-4;K.fillStyle='rgba(10,10,10,.55)';K.fillRect(x,1070,w,10);K.fillStyle='#F4C542';K.fillRect(x,1070,w*Math.min(1,Math.max(0,(t-s)/(z-s))),10)});
  // subtítulo de una línea sobre la escena
