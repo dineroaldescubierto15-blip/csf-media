@@ -270,6 +270,7 @@ Lo esencial está resumido abajo; si dudas, léelo.
   `CSF_TG_TOKEN` y `CSF_TG_CHAT` (ambos en el data store, registro `config-telegram`: `texto` = token, `slug` = chat id).
 - Make (zona eu1, team 3680760). Plan gratuito: **ahorra operaciones**; todo lo que puedas hacer tú, hazlo tú.
   - Data store **"CSF cola"** id `265346`. Registros:
+    - **Claves (2-1-2027)**: la herramienta nueva de Make (`data_store_record_create`) pone una clave aleatoria. El slug va siempre en el campo `slug`; para actualizar, usa la `key` real del registro. El Studio y `panel_csf.py` ya lo entienden y Make publica igual; **los botones de Telegram no** (buscan key = slug): esos Reels se aprueban en el Studio y no se envían con `send_review.py`.
     - posts: key = slug; `tipo`="post", `media` = carousel | reel, `estado` = pendiente | aprobado | rechazado | publicado,
       `caption`, `prioridad` (2 = serie en partes, 1 = actualidad, 0 = normal), `fecha`; carrusel: `files` (lista de `{media_type:"IMAGE", image_url}`);
       reel: `video_url` (el de post.json, con el commit; Make coge `portada.jpg` del mismo commit).
