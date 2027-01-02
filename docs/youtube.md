@@ -45,3 +45,25 @@ Objetivo: probar YouTube como segundo sitio y como vía de ingresos. Solo sale l
 - **Canal creado el 1-1-2027**: youtube.com/channel/UCRbsBEmr2f03Or5bigagQ5w. Primeros vídeos, a mano: yt-llarg-01 y curt-08. Materiales: pasos, textos, banner y orden de salida en `youtube/canal/LLEGEIX-ME.md`.
 - Segundo largo: `yt-llarg-02`, ¿alquilar o comprar? (`generator/llargs2.py`, con la simulación dentro). Es el tema que más se dispara en canales pequeños de vídeo largo (docs/nicho.md, segunda vuelta).
 - Siguientes temas largos por demanda: cambios de 2027 que afectan a tu casa (BOE), reset de enero paso a paso. «Finanzas en pareja» y «qué hago con mi nómina» casi no se buscan en vídeo largo.
+
+## 7. Hacia dónde ir con los vídeos largos: tres referencias de Pol y tres pruebas (2-1-2027)
+Pol envió 15 vídeos de tres canales («agafen una temàtica interessant i d'actualitat, en fan recerca i ho transformen en una història que enganxa»). Vistos enteros con Gemini y con sus fotogramas públicos. Las visitas no se han podido leer (sin crédito en ScrapeCreators).
+
+| | Paper Billions (inglés) | Casual Finance (inglés) | Los Ecomonos (castellano) |
+|---|---|---|---|
+| Duración | 14-40 min | 15-30 min | 8-12 min |
+| Apertura | Presenta un protagonista y su problema enorme en 10 s | Un dato o gráfico del momento que no encaja | Una escena cotidiana de la pareja protagonista que se tuerce |
+| Cuerpo | Vida del protagonista, con giros; cada concepto es un objeto o un personaje | La pregunta se desmonta con documentos y fuentes en pantalla | Capítulos con título; el mismo reparto en cada vídeo; una metáfora fija |
+| Dibujo | Escenas completas a color, decorado en cada frase | Monigotes sobre blanco, recortes y gráficos | Animales a color con decorado |
+| Ritmo | ~3 s por imagen, ~150 palabras/min | ~4-5 s, ~150-160 | ~3-4 s, ~140-150 |
+| Cierre | Devuelve la pregunta del principio | Quién paga la factura | Moraleja y siguiente vídeo |
+
+**Qué se aplica** (ideas, nunca sus personajes, guiones ni dibujos): 1) un protagonista con un problema antes de explicar nada; 2) tema actual contado como historia, no como lección; 3) una escena dibujada por frase, 3-5 s; 4) el concepto difícil convertido en objeto; 5) fuente a la vista cuando se dice el dato; 6) reparto fijo que la gente reconozca; 7) la pregunta del principio vuelve al final; 8) un chiste cada 15-20 s en los vídeos de humor.
+**Qué no se copia**: patrocinios de trading con apalancamiento ×1000, titulares de pánico («colapso total», «no compres»), cifras inventadas dentro de la broma, ni logos.
+
+**Pruebas** (`generator/proves_historia.py`, un minuto cada una; motor `generator/personaje/historia.js` + `historias/<nombre>.js`, reparto y decorados propios):
+- **A · `yt-prova-a`, historia con personajes**: Terra, la empresa que valía más que el BBVA y perdía dinero. Salida a bolsa a 11,81 € (17-11-1999), 37 € el primer día, máximo de 157,65 € (14-2-2000, dentro de la sesión) y OPA de Telefónica a 5,25 € (28-5-2003). Fuentes: Público, Wikipedia, Rankia y Ara.
+- **B · `yt-prova-b`, libreta con la cuenta y la fuente**: la entrada de un piso de 200.000 € se aleja 7.140 € en un año. INE, IPV del 3.er trimestre de 2026: +11,9 %.
+- **C · `yt-prova-c`, humor con Hucho**, un cerdito hucha: el aeropuerto de Ciudad Real. Única oferta de 10.000 € (julio de 2015), subasta anulada y venta por 56,2 M€ (escrituras en 2018). Coste: entre 450 y 1.100 M€ según la fuente. Fuentes: Público, Bloomberg, Al Jazeera, Lanza Digital y Aerotendencias.
+
+Falta que Pol elija estilo y temas. Hasta entonces no se hacen más largos nuevos.
