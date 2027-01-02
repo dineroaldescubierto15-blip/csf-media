@@ -1,0 +1,354 @@
+{
+ "slug": "csf-227_reel-inversion-reto-seis-dias-1230",
+ "voice": "csf",
+ "music_seed": 967,
+ "portada": {
+  "kicker": "RETOS DE INVERSIÓN · N.º 5",
+  "tema": "oro",
+  "titulo": "Seis días al mes",
+  "cifra": "1.230 €",
+  "icono": "calendar-check-2",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "supermercado",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Solo los días que acaban en 5 o en 0: 1.230 € al año. Invertirlos no se nota el primer año y se nota mucho a los veinte.",
+   "entornos": "Los botes, las líneas y los objetos a pantalla completa; el personaje, en la pregunta y en la reacción.",
+   "nuevo": "tres_pots (el mismo dinero en tres botes) y corba (lo invertido, con su caída)."
+  }
+ },
+ "plan": {
+  "formato": "Retos de inversión (serie nueva, 2-1-2027)",
+  "idea": "Solo los días que acaban en 5 o en 0: 1.230 € al año. Invertirlos no se nota el primer año y se nota mucho a los veinte.",
+  "gancho": "Son 1.230 euros al año. Solo con 6 días al mes.",
+  "ganchos": [
+   "Son 1.230 euros al año. Solo con 6 días al mes."
+  ],
+  "ganxo_tipus": "comparación con cifra",
+  "marc": "ganancia con riesgo",
+  "bucle": "la diferencia de la portada se explica bote a bote",
+  "visual": "tres botes",
+  "palabra_reto": "CALENDARIO",
+  "experimentos": [
+   "E25"
+  ],
+  "fuentes": [
+   "Cálculo propio comprobado en generator/inversion.py",
+   "INE, IPC adelantado de diciembre de 2026: 3,5 % (30-12-2026)",
+   "Trade Republic: 2,75 % TIN, tipo del BCE (consultado el 2-1-2027)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil doscientostreinta euros al año. Solo con seis días al mes.",
+   "texto": "Son 1.230 euros al año. Solo con 6 días al mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los seis días",
+     "evento": "mes.",
+     "datos": {
+      "mes": 1,
+      "marca": [
+       5,
+       10,
+       15,
+       20,
+       25,
+       30
+      ],
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOLO 6 DÍAS AL MES",
+    "cifra": "1.230 €",
+    "sub": "al año",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de los días que acaban en cinco o en cero. El cinco son cinco euros y el treinta son treinta. Los demás días nada.",
+   "texto": "Es el reto de los días que acaban en 5 o en 0. El 5 son 5 euros y el 30 son 30. Los demás días nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "día 5, cinco monedas",
+     "evento": "5#3",
+     "datos": {
+      "n": 5,
+      "euros": "5 €",
+      "txt": "5"
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "día 30, hucha llena",
+     "evento": "30.",
+     "en": "30",
+     "datos": {
+      "n": 9,
+      "euros": "30 €",
+      "txt": "30",
+      "color": "#f0c9a0",
+      "sombra": "#dba876"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Día 5",
+     "5 €"
+    ],
+    "b": [
+     "Día 30",
+     "30 €"
+    ],
+    "en": "5#3",
+    "b_en": "30."
+   }
+  },
+  {
+   "voz": "¿Y vale la pena invertirlos? El primer año son veintinueve euros más. Ni se nota.",
+   "texto": "¿Y vale la pena invertirlos? El primer año son 29 euros más. Ni se nota.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "veintinueve euros, ¿y qué?",
+     "evento": "29",
+     "entorno": "supermercado"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EL PRIMER AÑO",
+    "cifra": "+29 €",
+    "sub": "con un 5 % de ejemplo",
+    "en": "29",
+    "sub_en": "nota."
+   }
+  },
+  {
+   "voz": "A los cinco años ya son ochocientos más. Y a los veinte pasas de veinticuatro mil a cuarentaidós mil.",
+   "texto": "A los 5 años ya son 800 más. Y a los 20 pasas de 24.000 a 42.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "cursa",
+     "por": "las dos líneas, veinte años",
+     "evento": "42.000.",
+     "datos": {
+      "a": [
+       1259,
+       2582,
+       3972,
+       5434,
+       6971,
+       8586,
+       10284,
+       12068,
+       13944,
+       15916,
+       17989,
+       20168,
+       22459,
+       24866,
+       27397,
+       30057,
+       32854,
+       35793,
+       38883,
+       42131
+      ],
+      "b": [
+       1230,
+       2460,
+       3690,
+       4920,
+       6150,
+       7380,
+       8610,
+       9840,
+       11070,
+       12300,
+       13530,
+       14760,
+       15990,
+       17220,
+       18450,
+       19680,
+       20910,
+       22140,
+       23370,
+       24600
+      ],
+      "noms": [
+       "Invertido",
+       "Cajón"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "A LOS 20 AÑOS",
+    "a": [
+     "Cajón",
+     "24.600 €"
+    ],
+    "b": [
+     "Ejemplo al 5 %",
+     "42.100 €"
+    ],
+    "en": "24.000",
+    "b_en": "42.000."
+   }
+  },
+  {
+   "voz": "O sea que lo que manda no es cuánto guardas. Es cuánto tiempo lo dejas.",
+   "texto": "O sea que lo que manda no es cuánto guardas. Es cuánto tiempo lo dejas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dedo_arriba",
+     "por": "el tiempo",
+     "evento": "tiempo",
+     "entorno": "lavanderia"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿QUÉ PESA MÁS?",
+    "a": [
+     "Cuánto",
+     "1.230 € al año"
+    ],
+    "b": [
+     "Cuánto tiempo",
+     "20 años"
+    ],
+    "en": "cuánto",
+    "b_en": "tiempo"
+   }
+  },
+  {
+   "voz": "Pero ojo porque no es una línea recta. Hay años que cae un treinta por ciento y nadie te garantiza nada.",
+   "texto": "Pero ojo porque no es una línea recta. Hay años que cae un 30 por ciento y nadie te garantiza nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "corba",
+     "por": "con sus caídas",
+     "evento": "30",
+     "datos": {
+      "pts": [
+       100,
+       108,
+       104,
+       121,
+       130,
+       91,
+       99,
+       117,
+       133,
+       146
+      ],
+      "cau": [
+       4,
+       5
+      ],
+      "txt": "−30 %"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NO ES UNA LÍNEA RECTA",
+    "cifra": "−30 %",
+    "sub": "también pasa",
+    "en": "30",
+    "sub_en": "nada."
+   }
+  },
+  {
+   "voz": "¿Lo necesitas en menos de cinco años? Entonces a una cuenta y no a la bolsa.",
+   "texto": "¿Lo necesitas en menos de 5 años? Entonces a una cuenta y no a la bolsa.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "según cuándo lo necesites",
+     "evento": "bolsa.",
+     "entorno": "banco",
+     "a": [
+      "Pronto",
+      "Cuenta"
+     ],
+     "b": [
+      "Muy tarde",
+      "Inversión"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿CUÁNDO LO NECESITAS?",
+    "a": [
+     "Menos de 5 años",
+     "Cuenta"
+    ],
+    "b": [
+     "Más de 10",
+     "Inversión"
+    ],
+    "en": "cuenta",
+    "b_en": "bolsa."
+   }
+  },
+  {
+   "voz": "Comenta calendario y te llegan la plantilla y la calculadora. ¿Cuál es tu próximo día?",
+   "texto": "Comenta «CALENDARIO» y te llegan la plantilla y la calculadora. ¿Cuál es tu próximo día?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "¿cuál te toca?",
+     "evento": "día?",
+     "datos": {
+      "mes": 1,
+      "gris": 1,
+      "marca": [
+       5,
+       10,
+       15,
+       20,
+       25,
+       30
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "PLANTILLA Y CALCULADORA",
+    "palabra": "CALENDARIO",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

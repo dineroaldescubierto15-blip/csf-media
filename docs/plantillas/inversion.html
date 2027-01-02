@@ -101,11 +101,11 @@ details{margin-top:14px;border-top:1px solid #333;padding-top:12px}summary{curso
 <p class="src">Condiciones consultadas el 02/01/2027: cambian, compruébalas siempre. Si te das de alta con estos enlaces podemos recibir una recompensa; a ti no te cuesta más y la calculadora funciona igual sin ellos.<br><br>Cálculo propio: aportación a final de cada mes e interés compuesto mensual, sin comisiones. Impuestos simplificados: 19 % de lo ganado al final (hasta 6.000 €; por encima, el tipo sube). Invertir conlleva riesgo: puedes perder parte del dinero y nadie garantiza un 5 %. No guardamos lo que escribes.<br>Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
 </main>
 <script>
-var R={ultima:["Última cifra",1618/12,0,10],calendario:["Calendario",5738/12,0,5],medio:["Medio calendario",2869/12,0,10],viernes:["Viernes",829/12,0,10],dia:["1 € al día",365/12,0,30],edad:["50 € al mes",50,0,40],cuenta:["Ya ahorrado",0,20000,1]},$=function(i){return document.getElementById(i)};
+var R={ultima:["Última cifra",1618/12,0,10],calendario:["Calendario",5738/12,0,5],medio:["Medio calendario",2869/12,0,10],viernes:["Viernes",829/12,0,10],cinco:["6 días al mes",1230/12,0,20],lunes:["Tu edad, los lunes",25*52/12,0,10],dia:["1 € al día",365/12,0,30],edad:["50 € al mes",50,0,40],cuenta:["Ya ahorrado",0,20000,1]},$=function(i){return document.getElementById(i)};
 var act=new URLSearchParams(location.search).get("r");if(!R[act])act="ultima";
 var eu=function(n){var s=Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");return(n<-.5?"−":"")+s+" €"},num=function(i,a,b){var v=parseFloat(String($(i).value).replace(",","."));return isFinite(v)?Math.min(b,Math.max(a,v)):0};
 $("retos").innerHTML=Object.keys(R).map(function(k){return'<button type="button" data-k="'+k+'">'+R[k][0]+"</button>"}).join("");
-var PL={ultima:"calendario-versiones.html?v=ultima",calendario:"calendario.html",medio:"calendario-versiones.html?v=mitad",viernes:"calendario-versiones.html?v=viernes"};
+var PL={ultima:"calendario-versiones.html?v=ultima",calendario:"calendario.html",medio:"calendario-versiones.html?v=mitad",viernes:"calendario-versiones.html?v=viernes",cinco:"calendario-versiones.html?v=cinco",lunes:"edad.html"};
 function enlla(){$("plan").innerHTML=PL[act]?'<a href="'+PL[act]+'" style="color:#F4C542;font-weight:800">Plantilla gratis de este reto, para tachar los días →</a>':""}
 function posa(k){act=k;var r=R[k];$("mes").value=Math.round(r[1]*100)/100;$("ini").value=r[2];$("anys").value=r[3];marca();pinta()}
 function marca(){enlla();[].forEach.call($("retos").children,function(b){b.setAttribute("aria-pressed",b.dataset.k===act)})}

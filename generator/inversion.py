@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Serie «Retos de inversión» (2-1-2027, petición de Pol): los retos de ahorro de siempre, y qué pasa según dónde se guarda ese dinero. Guía: docs/inversion.md
   python3 generator/inversion.py [slug…]  → specs, captions, respuestas/claves.json y panel/recomanacions.json. Todas las cifras se comprueban aquí.
-Reglas: nunca una rentabilidad como promesa («podría», «en un ejemplo del 5 %», «no lo garantiza nadie»); siempre la caída y el plazo; sin nombres de entidades en el vídeo; el caption avisa de la publicidad que lleva la calculadora. No van a TikTok."""
+Reglas: nunca una rentabilidad como promesa («podría», «en un ejemplo del 5 %», «no lo garantiza nadie»); siempre la caída y el plazo; sin nombres de entidades en el vídeo; el caption avisa de la publicidad que lleva la calculadora. No van a TikTok.
+Reserva: csf-221, 222 y 224 no son retos y el test de viralidad les da menos de 40; no se registran en la cola (norma de Pol del 27-12). Los sustituyen csf-225, 226 y 227."""
 import json, pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R / "generator"))
 from trials_nous import P, E, C, V, G, GO, WEB
@@ -13,6 +14,13 @@ assert 20000 * CTA == 550 and round(550 * .81, 2) == 445.5 and round(445.5 / 12,
 assert 365 * 30 == 10950 and r0(365, INV, 30) == 25315 and r0(365, INV, 10) == 4723 and r0(365, INV, 1) - 365 == 8
 assert r0(5738, CTA, 1) - 5738 == 73 and r0(5738, INV, 1) - 5738 == 133 and 5738 * 5 == 28690 and r0(5738, INV, 5) == 32518 and round(5738 * .5 * .3) == 861
 assert 600 * 40 == 24000 and 600 * 30 == 18000 and r0(600, INV, 40) == 76301 and r0(600, INV, 30) == 41613 and 76301 - 41613 == 34688
+def acum(mens, r):
+    v = 0
+    for m in mens: v = v * (1 + r / 12) + m
+    return v
+EDA = [(25 + y) * 52 / 12 for y in range(10) for _ in range(12)]; assert round(sum(EDA)) == 15340 and round(acum(EDA, CTA)) == 17498 and round(acum(EDA, INV)) == 19574 and 25 * 52 == 1300
+assert (829 * 10, r0(829, CTA, 10), r0(829, INV, 10)) == (8290, 9529, 10727) and sum((1, 8, 15, 22, 29)) == 75
+assert (r0(1230, INV, 1) - 1230, 1230 * 5, r0(1230, INV, 5), 1230 * 20, r0(1230, INV, 20)) == (29, 6150, 6971, 24600, 42131) and 5 + 10 + 15 + 20 + 25 + 30 == 105
 LIN = lambda ini: [r0(600, INV, max(0, e - ini)) + 1 for e in range(21, 61)]
 L = lambda t, *f: dict(tipo="lista", titulo=t, lineas=[list(x) for x in f])
 CAL = lambda por, ev=None, en=None, **k: P("calendario_pared", por, ev, en, datos=dict(mes=1, **k))
@@ -20,6 +28,8 @@ TP = lambda v, **k: dict(v=v, **k); CORBA = dict(pts=[100, 108, 104, 121, 130, 9
 V1 = [["CAJÓN", "16.180 €", 24], ["CUENTA", "18.600 €", 28], ["INVERTIDO", "20.900 €", 33]]
 V3 = [["CAJÓN", "10.950 €", 14], ["CUENTA", "16.900 €", 21], ["INVERTIDO", "25.300 €", 33]]
 V4 = [["CAJÓN", "5.738 €", 28], ["CUENTA", "+73 €", 29], ["INVERTIDO", "+133 €", 30]]
+V5 = [["CAJÓN", "8.290 €", 25], ["CUENTA", "9.500 €", 29], ["INVERTIDO", "10.700 €", 33]]
+V6 = [["CAJÓN", "15.340 €", 26], ["CUENTA", "17.500 €", 30], ["INVERTIDO", "19.600 €", 33]]
 REG = "la calculadora «¿Dónde guardas tu reto?»"
 PUB = "Publicidad: la calculadora incluye enlaces de invitación de Trade Republic y MyInvestor, las dos que usamos; si te das de alta con ellos podemos recibir una recompensa. Sirve igual sin usarlos."
 RIE = "El 5 % anual es un ejemplo, no una previsión: invertir puede dar pérdidas, también a largo plazo. Importes antes de impuestos y comisiones."
@@ -151,6 +161,86 @@ Solo ha puesto 6.000 € más. Lo demás son diez años de ventaja. ¿Ya tienes 
 #interescompuesto #invertir #finanzaspersonales #ahorro
 
 Personajes inventados."""),
+"csf-225_reel-inversion-reto-viernes-829": dict(n=2, t="Solo los viernes", c="829 €", ic="calendar-days", pose="alegria", pal="FECHA", ent="cafeteria", tema="oro", web="inversion.html?r=viernes",
+ idea="Reto de los viernes: cada viernes, el número del día. 829 € al año y tres sitios donde dejarlos diez años.", per="Repte de calendari amb regla d'una frase; la part d'inversió arriba quan la regla ja s'ha entès.", e=[
+  E("Son ochocientosveintinueve euros al año. Solo guardando los viernes.", "Son 829 euros al año. Solo guardando los viernes.", [CAL("los viernes, uno a uno", "viernes.", marca=[1, 8, 15, 22, 29], gris=1)], C("SOLO LOS VIERNES", "829 €", "al año", **GO)),
+  E("Cada viernes miras qué día es y guardas ese número. El ocho son ocho euros y el veintinueve son bastantes más.", "Cada viernes miras qué día es y guardas ese número. El 8 son 8 euros y el 29 son bastantes más.", [P("hucha", "viernes 8, ocho monedas", "8", datos=dict(n=8, euros="8 €", txt="8")), P("hucha", "viernes 29, hucha llena", "29", en="29", datos=dict(n=9, euros="29 €", txt="29", color="#bfd3c1", sombra="#9db8a1"))], V("LA REGLA", ["Viernes 8", "8 €"], ["Viernes 29", "29 €"], en="8", b_en="29")),
+  E("En enero son setentaicinco euros. Y ahora viene lo bueno. ¿Dónde los dejas?", "En enero son 75 euros. Y ahora viene lo bueno. ¿Dónde los dejas?", [P("agenda", "los cinco viernes de enero", "75", datos=dict(titulo="ENERO", dias=[1, 8, 15, 22, 29], euros="75 €")), P("pensar", "¿y ahora dónde?", "dejas?", en="ahora", entorno="gimnasio")], C("EN ENERO", "75 €", "¿y dónde los dejas?", en="75", sub_en="Dónde")),
+  E("Si lo haces diez años en un cajón tienes ocho mil doscientosnoventa.", "Si lo haces 10 años en un cajón tienes 8.290.", [P("tres_pots", "el cajón", "8.290.", datos=TP(V5, any="10 AÑOS", tapats=[1, 2], foco=0))], C("EN UN CAJÓN", "8.290 €", "lo que has puesto", en="8.290.", sub_en="8.290.")),
+  E("En una cuenta al dos setentaicinco serían unos nueve mil quinientos.", "En una cuenta al 2,75 serían unos 9.500.", [P("tres_pots", "la cuenta", "9.500.", datos=TP(V5, any="10 AÑOS", tapats=[2], foco=1))], C("EN UNA CUENTA AL 2,75 %", "9.500 €", "si el tipo no cambia", en="9.500.", sub_en="9.500.")),
+  E("E invertidos al cinco por ciento unos diez mil setecientos. Eso es un ejemplo y no lo garantiza nadie.", "E invertidos al 5 por ciento unos 10.700. Eso es un ejemplo y no lo garantiza nadie.", [P("tres_pots", "invertido", "10.700.", datos=TP(V5, any="10 AÑOS", foco=2)), P("negar", "garantizado, no", "nadie.", en="Eso", entorno="lavanderia")], C("INVERTIDO, EJEMPLO AL 5 %", "10.700 €", "nadie lo garantiza", en="10.700.", sub_en="nadie.")),
+  E("Hay años que cae un treinta por ciento. Por eso es solo para dinero que no te haga falta pronto.", "Hay años que cae un 30 por ciento. Por eso es solo para dinero que no te haga falta pronto.", [P("corba", "sube, cae y sigue", "30", datos=CORBA)], C("LA PARTE MALA", "−30 %", "puede pasar en un año", en="30", sub_en="falta")),
+  E("Comenta fecha y te llega la calculadora con este reto. ¿En qué bote va tu viernes?", "Comenta «FECHA» y te llega la calculadora con este reto. ¿En qué bote va tu viernes?", [P("senalar_abajo", "dilo abajo", "FECHA", entorno="gimnasio"), P("tres_pots", "¿cuál eliges?", "bote", en="qué", datos=TP(V5, any="¿CUÁL?", ple=1))], GC("FECHA"))],
+ cap="""Reto de ahorro de los viernes: 829 € al año, y qué pasa si los dejas 10 años en 3 sitios 📅
+
+Retos de inversión · N.º 2. Cada viernes guardas el número del día: el 8, 8 €; el 29, 29 €. En enero son 75 €.
+
+Diez años después:
+En el cajón: 8.290 €
+En una cuenta al 2,75 %: unos 9.500 €
+Invertido, con un 5 % anual de ejemplo: unos 10.700 €
+
+Lo invertido puede caer un 30 % en un año. Solo para dinero que no necesites pronto, y después del colchón.
+
+📩 Comenta FECHA y te llega gratis la calculadora con este reto.
+
+¿En qué bote va tu viernes? 👇
+
+#retodeahorro #invertir #ahorro2027 #finanzaspersonales"""),
+
+"csf-226_reel-inversion-reto-edad-lunes-1300": dict(n=3, t="Cada lunes, tu edad", c="1.300 €", ic="cake", pose="sorpresa", pal="EDAD", ent="habitacion", tema="negro", web="inversion.html?r=lunes",
+ idea="Cada lunes guardas tu edad en euros: con 25 años, 1.300 € al año. Diez años después, 15.340 € en el cajón.", per="L'edat és el número més personal que hi ha; regla d'una frase i paraula EDAD, ja comprovada.", e=[
+  E("Son mil trescientos euros al año. Solo guardando tu edad cada lunes.", "Son 1.300 euros al año. Solo guardando tu edad cada lunes.", [CAL("los lunes", "lunes.", marca=[4, 11, 18, 25], gris=1, euros="25 €")], C("CADA LUNES, TU EDAD", "1.300 €", "con 25 años", **GO)),
+  E("Es el reto de la edad. Con veinticinco años guardas veinticinco euros. Con cuarenta pues cuarenta. Y cada cumpleaños un euro más.", "Es el reto de la edad. Con 25 años guardas 25 euros. Con 40 pues 40. Y cada cumpleaños un euro más.", [P("tarta", "tu edad en velas", "25#2", datos=dict(num=25, mes="TU EDAD", euros="25 €")), P("aplaudir", "un euro más", "más.", en="cumpleaños", entorno="habitacion")], V("CADA LUNES", ["25 años", "25 €"], ["40 años", "40 €"], en="25", b_en="40.")),
+  E("Ahora piensa en diez años. Empiezas con veinticinco y acabas con treintaicuatro.", "Ahora piensa en 10 años. Empiezas con 25 y acabas con 34.", [P("torres", "de veinticinco a treinta y cuatro", "34.", datos=dict(titulo="CADA LUNES", a=["Hoy", "25 €", 25], b=["En 10 años", "34 €", 34]))], C("LO QUE PONES", "25 → 34 €", "cada lunes", en="25", sub_en="34.")),
+  E("En el cajón son quince mil trescientoscuarenta euros. Pero no todos los cajones son iguales.", "En el cajón son 15.340 euros. Pero no todos los cajones son iguales.", [P("tres_pots", "el cajón", "15.340", datos=TP(V6, any="10 AÑOS", tapats=[1, 2], foco=0))], C("EN EL CAJÓN, 10 AÑOS", "15.340 €", "lo que has puesto", en="15.340", sub_en="iguales.")),
+  E("En una cuenta al dos setentaicinco serían unos diecisiete mil quinientos.", "En una cuenta al 2,75 serían unos 17.500.", [P("tres_pots", "la cuenta", "17.500.", datos=TP(V6, any="10 AÑOS", tapats=[2], foco=1))], C("EN UNA CUENTA AL 2,75 %", "17.500 €", "si el tipo no cambia", en="17.500.", sub_en="17.500.")),
+  E("E invertidos unos diecinueve mil seiscientos. Con un cinco por ciento de ejemplo que nadie garantiza.", "E invertidos unos 19.600. Con un 5 por ciento de ejemplo que nadie garantiza.", [P("tres_pots", "invertido", "19.600.", datos=TP(V6, any="10 AÑOS", foco=2)), P("susurrar", "es un ejemplo", "garantiza.", en="Con", entorno="biblioteca")], C("INVERTIDO, EJEMPLO AL 5 %", "19.600 €", "nadie lo garantiza", en="19.600.", sub_en="garantiza.")),
+  E("¿Y si un año cae un treinta por ciento? Pasa. Por eso antes va tu colchón de tres meses.", "¿Y si un año cae un 30 por ciento? Pasa. Por eso antes va tu colchón de 3 meses.", [P("corba", "el año malo", "30", datos=CORBA), P("fichas", "primero el colchón", "colchón", en="Por", datos=dict(f=[["1 · Colchón", "3 meses"], ["2 · El reto", "cada lunes"]], todas=1))], L("EL ORDEN", ["1 · Colchón", "3 meses", "colchón"], ["2 · El reto", "cada lunes", "meses."])),
+  E("Comenta edad y te llega la calculadora. ¿Cuánto te toca el lunes?", "Comenta «EDAD» y te llega la calculadora. ¿Cuánto te toca el lunes?", [CAL("el próximo lunes", "lunes?", gris=1, marca=[4, 11, 18, 25])], GC("EDAD"))],
+ cap="""Reto de ahorro con tu edad: 1.300 € al año guardando cada lunes los años que tienes 🎂
+
+Retos de inversión · N.º 3. Con 25 años, 25 € cada lunes; con 40, 40 €. Y cada cumpleaños, un euro más.
+
+Empezando con 25, diez años después:
+En el cajón: 15.340 €
+En una cuenta al 2,75 %: unos 17.500 €
+Invertido, con un 5 % anual de ejemplo: unos 19.600 €
+
+Lo invertido puede caer un 30 % en un año. Antes, tu colchón de 3 meses.
+
+📩 Comenta EDAD y te llega gratis la calculadora.
+
+¿Cuánto te toca este lunes? 👇
+
+#retodeahorro #invertir #ahorro2027 #finanzaspersonales"""),
+
+"csf-227_reel-inversion-reto-seis-dias-1230": dict(n=5, t="Seis días al mes", c="1.230 €", ic="calendar-check-2", pose="complice", pal="CALENDARIO", ent="supermercado", tema="oro", web="inversion.html?r=cinco",
+ idea="Solo los días que acaban en 5 o en 0: 1.230 € al año. Invertirlos no se nota el primer año y se nota mucho a los veinte.", per="La regla del segon repte més vist (el del cinc) amb la pregunta de si val la pena invertir-ho.", e=[
+  E("Son mil doscientostreinta euros al año. Solo con seis días al mes.", "Son 1.230 euros al año. Solo con 6 días al mes.", [CAL("los seis días", "mes.", marca=[5, 10, 15, 20, 25, 30], gris=1)], C("SOLO 6 DÍAS AL MES", "1.230 €", "al año", **GO)),
+  E("Es el reto de los días que acaban en cinco o en cero. El cinco son cinco euros y el treinta son treinta. Los demás días nada.", "Es el reto de los días que acaban en 5 o en 0. El 5 son 5 euros y el 30 son 30. Los demás días nada.", [P("hucha", "día 5, cinco monedas", "5#3", datos=dict(n=5, euros="5 €", txt="5")), P("hucha", "día 30, hucha llena", "30.", en="30", datos=dict(n=9, euros="30 €", txt="30", color="#f0c9a0", sombra="#dba876"))], V("LA REGLA", ["Día 5", "5 €"], ["Día 30", "30 €"], en="5#3", b_en="30.")),
+  E("¿Y vale la pena invertirlos? El primer año son veintinueve euros más. Ni se nota.", "¿Y vale la pena invertirlos? El primer año son 29 euros más. Ni se nota.", [P("encogerse", "veintinueve euros, ¿y qué?", "29", entorno="supermercado")], C("EL PRIMER AÑO", "+29 €", "con un 5 % de ejemplo", en="29", sub_en="nota.")),
+  E("A los cinco años ya son ochocientos más. Y a los veinte pasas de veinticuatro mil a cuarentaidós mil.", "A los 5 años ya son 800 más. Y a los 20 pasas de 24.000 a 42.000.", [P("cursa", "las dos líneas, veinte años", "42.000.", datos=dict(a=[r0(1230, INV, n) for n in range(1, 21)], b=[1230 * n for n in range(1, 21)], noms=["Invertido", "Cajón"]))], V("A LOS 20 AÑOS", ["Cajón", "24.600 €"], ["Ejemplo al 5 %", "42.100 €"], en="24.000", b_en="42.000.")),
+  E("O sea que lo que manda no es cuánto guardas. Es cuánto tiempo lo dejas.", None, [P("dedo_arriba", "el tiempo", "tiempo", entorno="lavanderia")], V("¿QUÉ PESA MÁS?", ["Cuánto", "1.230 € al año"], ["Cuánto tiempo", "20 años"], en="cuánto", b_en="tiempo")),
+  E("Pero ojo porque no es una línea recta. Hay años que cae un treinta por ciento y nadie te garantiza nada.", "Pero ojo porque no es una línea recta. Hay años que cae un 30 por ciento y nadie te garantiza nada.", [P("corba", "con sus caídas", "30", datos=CORBA)], C("NO ES UNA LÍNEA RECTA", "−30 %", "también pasa", en="30", sub_en="nada.")),
+  E("¿Lo necesitas en menos de cinco años? Entonces a una cuenta y no a la bolsa.", "¿Lo necesitas en menos de 5 años? Entonces a una cuenta y no a la bolsa.", [P("balanza", "según cuándo lo necesites", "bolsa.", entorno="banco", a=["Pronto", "Cuenta"], b=["Muy tarde", "Inversión"])], V("¿CUÁNDO LO NECESITAS?", ["Menos de 5 años", "Cuenta"], ["Más de 10", "Inversión"], en="cuenta", b_en="bolsa.")),
+  E("Comenta calendario y te llegan la plantilla y la calculadora. ¿Cuál es tu próximo día?", "Comenta «CALENDARIO» y te llegan la plantilla y la calculadora. ¿Cuál es tu próximo día?", [CAL("¿cuál te toca?", "día?", gris=1, marca=[5, 10, 15, 20, 25, 30])], G("PLANTILLA Y CALCULADORA", "CALENDARIO", "Comenta"))],
+ cap="""Reto de ahorro de 6 días al mes: 1.230 € al año, y cuándo vale la pena invertirlos 🗓️
+
+Retos de inversión · N.º 5. Solo los días que acaban en 5 o en 0: el 5, 5 €; el 30, 30 €.
+
+Con un 5 % anual de ejemplo:
+El primer año: 29 € más
+A los 5 años: unos 800 € más
+A los 20 años: de 24.600 € a unos 42.100 €
+
+Lo que manda es el tiempo. ¿Lo necesitas antes de 5 años? Cuenta, no bolsa: puede caer un 30 % en un año.
+
+📩 Comenta CALENDARIO y te llegan gratis la plantilla y la calculadora.
+
+¿Cuál es tu próximo día? 👇
+
+#retodeahorro #invertir #interescompuesto #finanzaspersonales"""),
 }
 
 def main(solo=()):

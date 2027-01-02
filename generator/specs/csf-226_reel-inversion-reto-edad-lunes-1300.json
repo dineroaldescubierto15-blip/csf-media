@@ -1,0 +1,383 @@
+{
+ "slug": "csf-226_reel-inversion-reto-edad-lunes-1300",
+ "voice": "csf",
+ "music_seed": 966,
+ "portada": {
+  "kicker": "RETOS DE INVERSIÓN · N.º 3",
+  "tema": "negro",
+  "titulo": "Cada lunes, tu edad",
+  "cifra": "1.300 €",
+  "icono": "cake",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "habitacion",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Cada lunes guardas tu edad en euros: con 25 años, 1.300 € al año. Diez años después, 15.340 € en el cajón.",
+   "entornos": "Los botes, las líneas y los objetos a pantalla completa; el personaje, en la pregunta y en la reacción.",
+   "nuevo": "tres_pots (el mismo dinero en tres botes) y corba (lo invertido, con su caída)."
+  }
+ },
+ "plan": {
+  "formato": "Retos de inversión (serie nueva, 2-1-2027)",
+  "idea": "Cada lunes guardas tu edad en euros: con 25 años, 1.300 € al año. Diez años después, 15.340 € en el cajón.",
+  "gancho": "Son 1.300 euros al año. Solo guardando tu edad cada lunes.",
+  "ganchos": [
+   "Son 1.300 euros al año. Solo guardando tu edad cada lunes."
+  ],
+  "ganxo_tipus": "comparación con cifra",
+  "marc": "ganancia con riesgo",
+  "bucle": "la diferencia de la portada se explica bote a bote",
+  "visual": "tres botes",
+  "palabra_reto": "EDAD",
+  "experimentos": [
+   "E25"
+  ],
+  "fuentes": [
+   "Cálculo propio comprobado en generator/inversion.py",
+   "INE, IPC adelantado de diciembre de 2026: 3,5 % (30-12-2026)",
+   "Trade Republic: 2,75 % TIN, tipo del BCE (consultado el 2-1-2027)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son mil trescientos euros al año. Solo guardando tu edad cada lunes.",
+   "texto": "Son 1.300 euros al año. Solo guardando tu edad cada lunes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los lunes",
+     "evento": "lunes.",
+     "datos": {
+      "mes": 1,
+      "marca": [
+       4,
+       11,
+       18,
+       25
+      ],
+      "gris": 1,
+      "euros": "25 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CADA LUNES, TU EDAD",
+    "cifra": "1.300 €",
+    "sub": "con 25 años",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto de la edad. Con veinticinco años guardas veinticinco euros. Con cuarenta pues cuarenta. Y cada cumpleaños un euro más.",
+   "texto": "Es el reto de la edad. Con 25 años guardas 25 euros. Con 40 pues 40. Y cada cumpleaños un euro más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tarta",
+     "por": "tu edad en velas",
+     "evento": "25#2",
+     "datos": {
+      "num": 25,
+      "mes": "TU EDAD",
+      "euros": "25 €"
+     }
+    },
+    {
+     "accion": "aplaudir",
+     "por": "un euro más",
+     "evento": "más.",
+     "en": "cumpleaños",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "CADA LUNES",
+    "a": [
+     "25 años",
+     "25 €"
+    ],
+    "b": [
+     "40 años",
+     "40 €"
+    ],
+    "en": "25",
+    "b_en": "40."
+   }
+  },
+  {
+   "voz": "Ahora piensa en diez años. Empiezas con veinticinco y acabas con treintaicuatro.",
+   "texto": "Ahora piensa en 10 años. Empiezas con 25 y acabas con 34.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "de veinticinco a treinta y cuatro",
+     "evento": "34.",
+     "datos": {
+      "titulo": "CADA LUNES",
+      "a": [
+       "Hoy",
+       "25 €",
+       25
+      ],
+      "b": [
+       "En 10 años",
+       "34 €",
+       34
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LO QUE PONES",
+    "cifra": "25 → 34 €",
+    "sub": "cada lunes",
+    "en": "25",
+    "sub_en": "34."
+   }
+  },
+  {
+   "voz": "En el cajón son quince mil trescientoscuarenta euros. Pero no todos los cajones son iguales.",
+   "texto": "En el cajón son 15.340 euros. Pero no todos los cajones son iguales.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "el cajón",
+     "evento": "15.340",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "15.340 €",
+        26
+       ],
+       [
+        "CUENTA",
+        "17.500 €",
+        30
+       ],
+       [
+        "INVERTIDO",
+        "19.600 €",
+        33
+       ]
+      ],
+      "any": "10 AÑOS",
+      "tapats": [
+       1,
+       2
+      ],
+      "foco": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN EL CAJÓN, 10 AÑOS",
+    "cifra": "15.340 €",
+    "sub": "lo que has puesto",
+    "en": "15.340",
+    "sub_en": "iguales."
+   }
+  },
+  {
+   "voz": "En una cuenta al dos setentaicinco serían unos diecisiete mil quinientos.",
+   "texto": "En una cuenta al 2,75 serían unos 17.500.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "la cuenta",
+     "evento": "17.500.",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "15.340 €",
+        26
+       ],
+       [
+        "CUENTA",
+        "17.500 €",
+        30
+       ],
+       [
+        "INVERTIDO",
+        "19.600 €",
+        33
+       ]
+      ],
+      "any": "10 AÑOS",
+      "tapats": [
+       2
+      ],
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN UNA CUENTA AL 2,75 %",
+    "cifra": "17.500 €",
+    "sub": "si el tipo no cambia",
+    "en": "17.500.",
+    "sub_en": "17.500."
+   }
+  },
+  {
+   "voz": "E invertidos unos diecinueve mil seiscientos. Con un cinco por ciento de ejemplo que nadie garantiza.",
+   "texto": "E invertidos unos 19.600. Con un 5 por ciento de ejemplo que nadie garantiza.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "invertido",
+     "evento": "19.600.",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "15.340 €",
+        26
+       ],
+       [
+        "CUENTA",
+        "17.500 €",
+        30
+       ],
+       [
+        "INVERTIDO",
+        "19.600 €",
+        33
+       ]
+      ],
+      "any": "10 AÑOS",
+      "foco": 2
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "es un ejemplo",
+     "evento": "garantiza.",
+     "en": "Con",
+     "entorno": "biblioteca"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "INVERTIDO, EJEMPLO AL 5 %",
+    "cifra": "19.600 €",
+    "sub": "nadie lo garantiza",
+    "en": "19.600.",
+    "sub_en": "garantiza."
+   }
+  },
+  {
+   "voz": "¿Y si un año cae un treinta por ciento? Pasa. Por eso antes va tu colchón de tres meses.",
+   "texto": "¿Y si un año cae un 30 por ciento? Pasa. Por eso antes va tu colchón de 3 meses.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "corba",
+     "por": "el año malo",
+     "evento": "30",
+     "datos": {
+      "pts": [
+       100,
+       108,
+       104,
+       121,
+       130,
+       91,
+       99,
+       117,
+       133,
+       146
+      ],
+      "cau": [
+       4,
+       5
+      ],
+      "txt": "−30 %"
+     }
+    },
+    {
+     "accion": "fichas",
+     "por": "primero el colchón",
+     "evento": "colchón",
+     "en": "Por",
+     "datos": {
+      "f": [
+       [
+        "1 · Colchón",
+        "3 meses"
+       ],
+       [
+        "2 · El reto",
+        "cada lunes"
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "EL ORDEN",
+    "lineas": [
+     [
+      "1 · Colchón",
+      "3 meses",
+      "colchón"
+     ],
+     [
+      "2 · El reto",
+      "cada lunes",
+      "meses."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Comenta edad y te llega la calculadora. ¿Cuánto te toca el lunes?",
+   "texto": "Comenta «EDAD» y te llega la calculadora. ¿Cuánto te toca el lunes?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el próximo lunes",
+     "evento": "lunes?",
+     "datos": {
+      "mes": 1,
+      "gris": 1,
+      "marca": [
+       4,
+       11,
+       18,
+       25
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "EDAD",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}

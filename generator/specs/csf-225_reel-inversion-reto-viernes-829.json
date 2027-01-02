@@ -1,0 +1,385 @@
+{
+ "slug": "csf-225_reel-inversion-reto-viernes-829",
+ "voice": "csf",
+ "music_seed": 965,
+ "portada": {
+  "kicker": "RETOS DE INVERSIÓN · N.º 2",
+  "tema": "oro",
+  "titulo": "Solo los viernes",
+  "cifra": "829 €",
+  "icono": "calendar-days",
+  "pose": "alegria"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "bote": "2027",
+  "entorno": "cafeteria",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Reto de los viernes: cada viernes, el número del día. 829 € al año y tres sitios donde dejarlos diez años.",
+   "entornos": "Los botes, las líneas y los objetos a pantalla completa; el personaje, en la pregunta y en la reacción.",
+   "nuevo": "tres_pots (el mismo dinero en tres botes) y corba (lo invertido, con su caída)."
+  }
+ },
+ "plan": {
+  "formato": "Retos de inversión (serie nueva, 2-1-2027)",
+  "idea": "Reto de los viernes: cada viernes, el número del día. 829 € al año y tres sitios donde dejarlos diez años.",
+  "gancho": "Son 829 euros al año. Solo guardando los viernes.",
+  "ganchos": [
+   "Son 829 euros al año. Solo guardando los viernes."
+  ],
+  "ganxo_tipus": "comparación con cifra",
+  "marc": "ganancia con riesgo",
+  "bucle": "la diferencia de la portada se explica bote a bote",
+  "visual": "tres botes",
+  "palabra_reto": "FECHA",
+  "experimentos": [
+   "E25"
+  ],
+  "fuentes": [
+   "Cálculo propio comprobado en generator/inversion.py",
+   "INE, IPC adelantado de diciembre de 2026: 3,5 % (30-12-2026)",
+   "Trade Republic: 2,75 % TIN, tipo del BCE (consultado el 2-1-2027)"
+  ]
+ },
+ "scenes": [
+  {
+   "voz": "Son ochocientosveintinueve euros al año. Solo guardando los viernes.",
+   "texto": "Son 829 euros al año. Solo guardando los viernes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los viernes, uno a uno",
+     "evento": "viernes.",
+     "datos": {
+      "mes": 1,
+      "marca": [
+       1,
+       8,
+       15,
+       22,
+       29
+      ],
+      "gris": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOLO LOS VIERNES",
+    "cifra": "829 €",
+    "sub": "al año",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Cada viernes miras qué día es y guardas ese número. El ocho son ocho euros y el veintinueve son bastantes más.",
+   "texto": "Cada viernes miras qué día es y guardas ese número. El 8 son 8 euros y el 29 son bastantes más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "viernes 8, ocho monedas",
+     "evento": "8",
+     "datos": {
+      "n": 8,
+      "euros": "8 €",
+      "txt": "8"
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "viernes 29, hucha llena",
+     "evento": "29",
+     "en": "29",
+     "datos": {
+      "n": 9,
+      "euros": "29 €",
+      "txt": "29",
+      "color": "#bfd3c1",
+      "sombra": "#9db8a1"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA REGLA",
+    "a": [
+     "Viernes 8",
+     "8 €"
+    ],
+    "b": [
+     "Viernes 29",
+     "29 €"
+    ],
+    "en": "8",
+    "b_en": "29"
+   }
+  },
+  {
+   "voz": "En enero son setentaicinco euros. Y ahora viene lo bueno. ¿Dónde los dejas?",
+   "texto": "En enero son 75 euros. Y ahora viene lo bueno. ¿Dónde los dejas?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "agenda",
+     "por": "los cinco viernes de enero",
+     "evento": "75",
+     "datos": {
+      "titulo": "ENERO",
+      "dias": [
+       1,
+       8,
+       15,
+       22,
+       29
+      ],
+      "euros": "75 €"
+     }
+    },
+    {
+     "accion": "pensar",
+     "por": "¿y ahora dónde?",
+     "evento": "dejas?",
+     "en": "ahora",
+     "entorno": "gimnasio"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN ENERO",
+    "cifra": "75 €",
+    "sub": "¿y dónde los dejas?",
+    "en": "75",
+    "sub_en": "Dónde"
+   }
+  },
+  {
+   "voz": "Si lo haces diez años en un cajón tienes ocho mil doscientosnoventa.",
+   "texto": "Si lo haces 10 años en un cajón tienes 8.290.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "el cajón",
+     "evento": "8.290.",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "8.290 €",
+        25
+       ],
+       [
+        "CUENTA",
+        "9.500 €",
+        29
+       ],
+       [
+        "INVERTIDO",
+        "10.700 €",
+        33
+       ]
+      ],
+      "any": "10 AÑOS",
+      "tapats": [
+       1,
+       2
+      ],
+      "foco": 0
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN UN CAJÓN",
+    "cifra": "8.290 €",
+    "sub": "lo que has puesto",
+    "en": "8.290.",
+    "sub_en": "8.290."
+   }
+  },
+  {
+   "voz": "En una cuenta al dos setentaicinco serían unos nueve mil quinientos.",
+   "texto": "En una cuenta al 2,75 serían unos 9.500.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "la cuenta",
+     "evento": "9.500.",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "8.290 €",
+        25
+       ],
+       [
+        "CUENTA",
+        "9.500 €",
+        29
+       ],
+       [
+        "INVERTIDO",
+        "10.700 €",
+        33
+       ]
+      ],
+      "any": "10 AÑOS",
+      "tapats": [
+       2
+      ],
+      "foco": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN UNA CUENTA AL 2,75 %",
+    "cifra": "9.500 €",
+    "sub": "si el tipo no cambia",
+    "en": "9.500.",
+    "sub_en": "9.500."
+   }
+  },
+  {
+   "voz": "E invertidos al cinco por ciento unos diez mil setecientos. Eso es un ejemplo y no lo garantiza nadie.",
+   "texto": "E invertidos al 5 por ciento unos 10.700. Eso es un ejemplo y no lo garantiza nadie.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tres_pots",
+     "por": "invertido",
+     "evento": "10.700.",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "8.290 €",
+        25
+       ],
+       [
+        "CUENTA",
+        "9.500 €",
+        29
+       ],
+       [
+        "INVERTIDO",
+        "10.700 €",
+        33
+       ]
+      ],
+      "any": "10 AÑOS",
+      "foco": 2
+     }
+    },
+    {
+     "accion": "negar",
+     "por": "garantizado, no",
+     "evento": "nadie.",
+     "en": "Eso",
+     "entorno": "lavanderia"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "INVERTIDO, EJEMPLO AL 5 %",
+    "cifra": "10.700 €",
+    "sub": "nadie lo garantiza",
+    "en": "10.700.",
+    "sub_en": "nadie."
+   }
+  },
+  {
+   "voz": "Hay años que cae un treinta por ciento. Por eso es solo para dinero que no te haga falta pronto.",
+   "texto": "Hay años que cae un 30 por ciento. Por eso es solo para dinero que no te haga falta pronto.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "corba",
+     "por": "sube, cae y sigue",
+     "evento": "30",
+     "datos": {
+      "pts": [
+       100,
+       108,
+       104,
+       121,
+       130,
+       91,
+       99,
+       117,
+       133,
+       146
+      ],
+      "cau": [
+       4,
+       5
+      ],
+      "txt": "−30 %"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA PARTE MALA",
+    "cifra": "−30 %",
+    "sub": "puede pasar en un año",
+    "en": "30",
+    "sub_en": "falta"
+   }
+  },
+  {
+   "voz": "Comenta fecha y te llega la calculadora con este reto. ¿En qué bote va tu viernes?",
+   "texto": "Comenta «FECHA» y te llega la calculadora con este reto. ¿En qué bote va tu viernes?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "senalar_abajo",
+     "por": "dilo abajo",
+     "evento": "FECHA",
+     "entorno": "gimnasio"
+    },
+    {
+     "accion": "tres_pots",
+     "por": "¿cuál eliges?",
+     "evento": "bote",
+     "en": "qué",
+     "datos": {
+      "v": [
+       [
+        "CAJÓN",
+        "8.290 €",
+        25
+       ],
+       [
+        "CUENTA",
+        "9.500 €",
+        29
+       ],
+       [
+        "INVERTIDO",
+        "10.700 €",
+        33
+       ]
+      ],
+      "any": "¿CUÁL?",
+      "ple": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "regalo",
+    "titulo": "CALCULADORA GRATIS",
+    "palabra": "FECHA",
+    "palabra_en": "Comenta"
+   }
+  }
+ ]
+}
