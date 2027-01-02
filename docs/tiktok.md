@@ -66,3 +66,12 @@ Un vídeo que está en `tiktok/publicados.json` y no sale en el perfil puede est
 - **Cada día**: `tools/tiktok_aprende.py <tiktok descifrado>/nicho.json --ordena`. La cifra que manda es «× lo normal» (visualizaciones ÷ mediana de los 10 anteriores), con ≥ 40 h de vida.
 - **Decisiones**: un tema con ≥ 3 vídeos y ≥ 1,5× pasa a uno de cada tres; con ≥ 3 y ≤ 0,7×, se deja. Un vídeo con ≥ 5× → segunda parte en 24 h con otro problema del mismo tema. Si a los 14 días (12-1) los propios no superan en un 30 % a las copias, se cambia el formato, no solo el tema.
 - **Cuidado**: con menos de 5 por grupo es una pista. Si tres seguidos se quedan por debajo de 100, puede ser la cuenta (restricción) y no el vídeo: avisa a Pol para que lo mire en la app.
+
+## Lo que ha cambiado el 2-1-2027: no es un bloqueo, es el tema
+- **24 de los 41 primeros vídeos se quedaron entre 236 y 292 visualizaciones**, con temas y calidades muy distintas: es la primera muestra que TikTok enseña a cada vídeo. Si esa gente no lo termina, comparte o guarda, ahí se para. TikTok no publica ningún tope oficial.
+- **La cuenta no está bloqueada**: `curt-05`, «El reto de las 52 semanas en pareja», pasó de 518 a más de 8.000 en un día, unas 30 veces lo normal, con 57 compartidos.
+- **Es el mismo tema que dispara a otras cuentas pequeñas**: entre el 14 y el 30-12, las 52 semanas en pareja dieron 4,1 millones a una cuenta de 53.000 seguidores, 268.000 a dos de 3.000-4.600, 144.000 a una de 503 y 95.000 a una de 234. También «tú contra tu amigo y el que falle paga» (687.000 y 58.000 compartidos).
+- **Error nuestro**: al poner los vídeos propios delante, los éxitos de Instagram (csf-167, csf-208) pasaron de 72 h y nunca salieron en TikTok. Arreglado: entran en su versión sin «Comenta» (`yt-ultima-cifra`, `yt-doce-retos`, `yt-domingos`).
+- **Qué se hace**: mitad de los nuevos, retos en pareja o con amigos (curt-17 a 20); la otra mitad, éxitos de Instagram; los temas que se quedan en 250 (reglas, suscripciones, precios), fuera salvo idea muy buena.
+- **Vigilar**: `curt-10` («100 sobres») llevaba 880 visualizaciones en 11 h y ya no está en el perfil. Zernio dice que se publicó. Puede haberlo retirado TikTok: Pol lo mira en la app (TikTok Studio → estado de la cuenta). Mientras tanto, nada de «sobres» con número al azar.
+- **Pendiente de Pol**: marcar la voz sintética como contenido hecho con IA. La ayuda de TikTok pide etiquetar audio realista generado con IA; en YouTube ya se marca. Zernio lo permite (`video_made_with_ai`).

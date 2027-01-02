@@ -149,8 +149,9 @@
    "metrica": "reach",
    "metrica_nom": "Abast",
    "inicio": "2026-12-23",
-   "estado": "en prova",
-   "evidencia": "Decisió de Pol (21-12-2026)."
+   "estado": "descartat",
+   "evidencia": "Decisió de Pol (21-12-2026).",
+   "nota": " Substituït per l’E26 (2-1-2027)."
   },
   {
    "id": "E11",
@@ -365,6 +366,38 @@
    "estado": "en prova",
    "evidencia": "Corba de csf-165: 23 punts perduts entre els segons 3 i 8 i 28 més des del total fins al final. En 33 reptes, les primeres frases de 8 síl·labes o menys fan passar de llarg menys gent.",
    "nota": "Petició de Pol (1-1-2027). Es mira a mà, versió contra original (docs/trial-reels.md §10)."
+  },
+  {
+   "id": "E25",
+   "nom": "Retos de inversión",
+   "hipotesi": "El mateix repte d'estalvi, explicat segons on es guarden els diners, reté com els reptes i fa que la gent entri als enllaços.",
+   "canvi": "Sèrie nova: csf-220 a csf-224, amb calculadora i enllaços marcats com a publicitat.",
+   "campo": "experimentos",
+   "valores": [
+    "E25"
+   ],
+   "metrica": "reach",
+   "metrica_nom": "Abast",
+   "inicio": "2027-01-03",
+   "estado": "en prova",
+   "evidencia": "Idea de Pol. Al nínxol, la psicologia dels diners i «X contra Y amb números reals» disparen canals petits.",
+   "nota": "Mirar també visites a inversion.html i clics (docs/clics.md)."
+  },
+  {
+   "id": "E26",
+   "nom": "Carrusel a les 15:30",
+   "hipotesi": "Un carrusel al dia entre els Reels de la tarda suma desats i enviaments sense restar abast als Reels.",
+   "canvi": "Franja extra a les 15:30 per als carrusels aprovats.",
+   "campo": "experimentos",
+   "valores": [
+    "E26"
+   ],
+   "metrica": "saved",
+   "metrica_nom": "Desats",
+   "inicio": "2027-01-02",
+   "estado": "en prova",
+   "evidencia": "Petició de Pol (2-1-2027). Substitueix l'E10 (un per setmana).",
+   "nota": "Amb 6 carrusels, lectura (docs/carruseles.md)."
   }
  ]
 }

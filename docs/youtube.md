@@ -67,3 +67,23 @@ Pol envió 15 vídeos de tres canales («agafen una temàtica interessant i d'ac
 - **C · `yt-prova-c`, humor con Hucho**, un cerdito hucha: el aeropuerto de Ciudad Real. Única oferta de 10.000 € (julio de 2015), subasta anulada y venta por 56,2 M€ (escrituras en 2018). Coste: entre 450 y 1.100 M€ según la fuente. Fuentes: Público, Bloomberg, Al Jazeera, Lanza Digital y Aerotendencias.
 
 Falta que Pol elija estilo y temas. Hasta entonces no se hacen más largos nuevos.
+
+## 8. Canales pequeños de finanzas que se disparan (2-1-2027, petición de Pol)
+Herramienta: `virales.yml`, modo `finanzas` (`tools/virales.py`): 3.362 vídeos largos, 700 canales con sus suscriptores. Miramos los 80 de finanzas con menos de 60.000 suscriptores; 25 vídeos, vistos enteros con Gemini. Cuidado: solo vemos a los que han funcionado.
+
+**¿Largos o Shorts?** De 35 canales pequeños con un largo disparado (≥ 50.000 visualizaciones y ≥ 3 veces su mediana), **20 no tienen ni un Short** y 26 tienen menos de 10. De los 18 que hacen las dos cosas con regularidad, en 13 el largo normal se ve más que el Short normal. Los Shorts no son lo que hace crecer a estos canales.
+**¿Los Shorts son trozos de un vídeo largo?** Los dos tipos existen. Los **recortes** (pódcast y cara a cámara en horizontal metido en vertical, a menudo empezando a media frase) se quedan en miles o decenas de miles. Los que llegan a cientos de miles o más de un millón están **hechos a propósito**: ahorrar 10.000 € en un año con una hucha y sin voz (1,4 M con 2.620 suscriptores), ahorrar en pareja en 12 meses (1,2 M con 2.970), abrir una botella llena de monedas (414.000 con 8.530).
+**Duración** de los largos disparados: mediana 22 minutos; los españoles que más se parecen a lo que podemos hacer, de 18 a 22.
+
+| Canal | Suscriptores | Vídeo | Visualizaciones | Qué hace bien |
+|---|---|---|---|---|
+| Don Dinero (España, dibujo) | 4.130 | Renting o comprar coche en España | 317.000 | Dos personajes con nombre compran lo mismo el mismo día; 10 años de cuentas; sorpresa al final |
+| Don Dinero | 4.130 | ¿Eres más rico que la mayoría de españoles? | 170.000 | Tres puertas, «¿tú cuál eres?», datos del Banco de España |
+| Vivir Distinto (España, dibujo) | 598 | Compras un velero de 6.500 € para dejar de pagar alquiler | 144.000 | En segunda persona, una cuenta atrás de costes que se complica |
+| Dinero Dibujado (Paraguay) | 2.440 | Un caso bancario del momento, con dibujos | 190.000 | Actualidad local explicada en 8 minutos |
+| Dinero Desarmado (dibujo) | 6.100 | Cómo funciona de verdad el lavado de dinero | 3,2 M | Empieza con un problema absurdo: un millón en efectivo que no puedes justificar |
+| POV: Tu dinero | 1.790 | El arte japonés de ahorrar con un sueldo normal | 73.000 | Un día en la vida de un personaje |
+
+**Temas que se repiten en varios canales a la vez** (mejor señal que un solo éxito): blanqueo de dinero (3 canales), casa o bolsa (2), coche: renting, nuevo o usado (2), psicología del dinero (3), historias en segunda persona (4).
+**Qué aplicamos**: largos de 15-20 minutos; título «X o Y en España: las cuentas reales»; dos personajes con nombre; una imagen nueva cada 3-5 segundos; una duda que se resuelve al final; Shorts hechos a propósito, no recortes.
+**Lista propuesta** (falta que Pol elija estilo): 1) ¿Renting, a plazos o al contado? El mismo coche, 10 años; 2) ¿Eres clase media? Lo que tiene de verdad un hogar español; 3) Vivir en una furgoneta para no pagar alquiler: un año de cuentas; 4) Cómo se blanquea dinero en España y cómo los pillan; 5) Terra, la historia entera (prueba A).
