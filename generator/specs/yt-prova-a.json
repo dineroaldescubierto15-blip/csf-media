@@ -1,0 +1,394 @@
+{
+ "slug": "yt-prova-a",
+ "voice": "csf",
+ "music_seed": 951,
+ "portada": {
+  "kicker": "LA HISTORIA",
+  "tema": "oro",
+  "titulo": "Terra",
+  "cifra": "157,65 €",
+  "icono": "clapperboard",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "guino": false,
+  "entorno": "salon",
+  "llarg": {
+   "capitols": [
+    [
+     "",
+     0
+    ]
+   ],
+   "historia": "terra"
+  },
+  "analisis": {
+   "idea": "Terra valía más que un banco y perdía dinero: la historia de una burbuja contada como la vida de un personaje.",
+   "entornos": "Cada frase tiene su escena dibujada entera, con su decorado.",
+   "nuevo": "Formato «historia»: reparto, decorados y objetos propios a pantalla completa."
+  }
+ },
+ "plan": {
+  "gancho": "Esto es Terra. Y en el año 2000 vale más que el BBVA.",
+  "ganxo_tipus": "historia",
+  "visual": "prueba de estilo para YouTube"
+ },
+ "scenes": [
+  {
+   "voz": "Esto es Terra. Y en el año dos mil vale más que el be-be-uve-a.",
+   "texto": "Esto es Terra. Y en el año 2000 vale más que el BBVA.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "BBVA.",
+     "datos": {
+      "id": "t1",
+      "sfx": [
+       [
+        "swoosh",
+        -0.25,
+        0.3
+       ],
+       [
+        "cash",
+        0,
+        0.25
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA HISTORIA",
+    "cifra": "157,65 €"
+   }
+  },
+  {
+   "voz": "Pero Terra tiene un problema enorme. Pierde dinero.",
+   "texto": "Pero Terra tiene un problema enorme. Pierde dinero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "Pierde",
+     "datos": {
+      "id": "t2",
+      "sfx": [
+       [
+        "swoosh",
+        0,
+        0.3
+       ],
+       [
+        "paper",
+        0.2,
+        0.4
+       ],
+       [
+        "paper",
+        0.6,
+        0.3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Tres meses antes sus acciones salen a la bolsa. Cada una cuesta once euros con ochentaiún céntimos.",
+   "texto": "3 meses antes sus acciones salen a la bolsa. Cada una cuesta 11 euros con 81 céntimos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "11",
+     "datos": {
+      "id": "t3",
+      "sfx": [
+       [
+        "ding",
+        "antes",
+        0.5
+       ],
+       [
+        "pop",
+        0,
+        0.4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "El primer día ya se pagan a treintaisiete.",
+   "texto": "El primer día ya se pagan a 37.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "37.",
+     "datos": {
+      "id": "t4",
+      "sfx": [
+       [
+        "riser",
+        -1,
+        0.2
+       ],
+       [
+        "cash",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Compra tu vecina y compra tu cuñado. Y hasta el del bar quiere comprar. Aunque primero pregunta qué es internet.",
+   "texto": "Compra tu vecina y compra tu cuñado. Y hasta el del bar quiere comprar. Aunque primero pregunta qué es internet.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "pregunta",
+     "datos": {
+      "id": "t5",
+      "en": [
+       "vecina",
+       "cuñado.",
+       "bar"
+      ],
+      "sfx": [
+       [
+        "pop",
+        "vecina",
+        0.3
+       ],
+       [
+        "pop",
+        "cuñado.",
+        0.3
+       ],
+       [
+        "pop",
+        "bar",
+        0.3
+       ],
+       [
+        "ding",
+        0,
+        0.25
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "En febrero cada acción llega a tocar los cientocincuentaisiete euros.",
+   "texto": "En febrero cada acción llega a tocar los 157 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "157",
+     "datos": {
+      "id": "t6",
+      "sfx": [
+       [
+        "swoosh",
+        -1,
+        0.3
+       ],
+       [
+        "cash",
+        0,
+        0.4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Mil euros del primer precio se han convertido en más de trece mil.",
+   "texto": "1.000 euros del primer precio se han convertido en más de 13.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "13.000.",
+     "datos": {
+      "id": "t7",
+      "sfx": [
+       [
+        "coin",
+        -0.9,
+        0.3
+       ],
+       [
+        "coin",
+        -0.6,
+        0.3
+       ],
+       [
+        "coin",
+        -0.3,
+        0.3
+       ],
+       [
+        "cash",
+        0,
+        0.4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Y entonces alguien levanta la mano y hace la pregunta más incómoda de la fiesta. ¿Y esto cuándo gana dinero?",
+   "texto": "Y entonces alguien levanta la mano y hace la pregunta más incómoda de la fiesta. ¿Y esto cuándo gana dinero?",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "¿Y",
+     "datos": {
+      "id": "t8",
+      "sfx": [
+       [
+        "scratch",
+        -0.25,
+        0.5
+       ],
+       [
+        "pop",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "La acción empieza a caer y no para. Tres años después Telefónica las compra a cinco euros con veinticinco.",
+   "texto": "La acción empieza a caer y no para. 3 años después Telefónica las compra a 5 euros con 25.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "5",
+     "datos": {
+      "id": "t9",
+      "sfx": [
+       [
+        "swoosh",
+        "caer",
+        0.4
+       ],
+       [
+        "aire",
+        "para.",
+        0.4
+       ],
+       [
+        "impact",
+        0,
+        0.4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Quien puso mil euros en lo más alto recupera treintaitrés.",
+   "texto": "Quien puso 1.000 euros en lo más alto recupera 33.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "33.",
+     "datos": {
+      "id": "t10",
+      "sfx": [
+       [
+        "coin",
+        0,
+        0.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Internet sí cambió el mundo. Terra no.",
+   "texto": "Internet sí cambió el mundo. Terra no.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "Terra",
+     "datos": {
+      "id": "t11",
+      "sfx": [
+       [
+        "click",
+        -0.2,
+        0.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Hoy la palabra que sube las acciones es otra. Pero la pregunta sigue siendo la misma.",
+   "texto": "Hoy la palabra que sube las acciones es otra. Pero la pregunta sigue siendo la misma.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "pregunta",
+     "datos": {
+      "id": "t12",
+      "sfx": [
+       [
+        "swoosh",
+        0,
+        0.2
+       ],
+       [
+        "pop",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

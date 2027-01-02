@@ -1,0 +1,357 @@
+{
+ "slug": "yt-prova-b",
+ "voice": "csf",
+ "music_seed": 952,
+ "portada": {
+  "kicker": "LA CUENTA",
+  "tema": "oro",
+  "titulo": "La entrada se aleja",
+  "cifra": "+7.140 €",
+  "icono": "clapperboard",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "guino": false,
+  "entorno": "salon",
+  "llarg": {
+   "capitols": [
+    [
+     "",
+     0
+    ]
+   ],
+   "historia": "entrada"
+  },
+  "analisis": {
+   "idea": "Ahorras todo el año y la entrada del piso se aleja más de lo que has puesto: la cuenta, a boli y con la fuente.",
+   "entornos": "Cada frase tiene su escena dibujada entera, con su decorado.",
+   "nuevo": "Formato «historia»: reparto, decorados y objetos propios a pantalla completa."
+  }
+ },
+ "plan": {
+  "gancho": "Este año has ahorrado 500 euros cada mes. Y estás más lejos de tu piso que en enero.",
+  "ganxo_tipus": "historia",
+  "visual": "prueba de estilo para YouTube"
+ },
+ "scenes": [
+  {
+   "voz": "Este año has ahorrado quinientos euros cada mes. Y estás más lejos de tu piso que en enero.",
+   "texto": "Este año has ahorrado 500 euros cada mes. Y estás más lejos de tu piso que en enero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "lejos",
+     "datos": {
+      "id": "l1",
+      "sfx": [
+       [
+        "coin",
+        "500",
+        0.3
+       ],
+       [
+        "scratch",
+        0,
+        0.3
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "LA CUENTA",
+    "cifra": "+7.140 €"
+   }
+  },
+  {
+   "voz": "Parece imposible. Vamos a hacer la cuenta.",
+   "texto": "Parece imposible. Vamos a hacer la cuenta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "cuenta.",
+     "datos": {
+      "id": "l2",
+      "sfx": [
+       [
+        "paper",
+        -1.6,
+        0.4
+       ],
+       [
+        "scratch",
+        -0.3,
+        0.25
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Coge un piso de doscientos mil euros. Para entrar necesitas el veinte por ciento y otro diez para impuestos y gastos. Son sesenta mil.",
+   "texto": "Coge un piso de 200.000 euros. Para entrar necesitas el 20 por ciento y otro 10 para impuestos y gastos. Son 60.000.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "60.000.",
+     "datos": {
+      "id": "l3",
+      "en": [
+       "20",
+       "10"
+      ],
+      "sfx": [
+       [
+        "pop",
+        "20",
+        0.25
+       ],
+       [
+        "pop",
+        "10",
+        0.25
+       ],
+       [
+        "scratch",
+        0,
+        0.4
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Ahora el dato del INE. En un año la vivienda ha subido casi un doce por ciento.",
+   "texto": "Ahora el dato del INE. En 1 año la vivienda ha subido casi un 12 por ciento.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "12",
+     "datos": {
+      "id": "l4",
+      "sfx": [
+       [
+        "paper",
+        -2.6,
+        0.4
+       ],
+       [
+        "scratch",
+        0,
+        0.4
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Ese mismo piso ya cuesta casi veinticuatro mil euros más.",
+   "texto": "Ese mismo piso ya cuesta casi 24.000 euros más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "24.000",
+     "datos": {
+      "id": "l5",
+      "sfx": [
+       [
+        "swoosh",
+        -0.5,
+        0.25
+       ],
+       [
+        "pop",
+        0,
+        0.35
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Y lo que necesitas para entrar también sube. Son siete mil cientocuarenta euros más.",
+   "texto": "Y lo que necesitas para entrar también sube. Son 7.140 euros más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "7.140",
+     "datos": {
+      "id": "l6",
+      "sfx": [
+       [
+        "swipe",
+        -0.5,
+        0.3
+       ],
+       [
+        "pop",
+        0.1,
+        0.35
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Tú has puesto seis mil y la meta se ha movido siete mil. Ahí está el truco.",
+   "texto": "Tú has puesto 6.000 y la meta se ha movido 7.000. Ahí está el truco.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "7.000.",
+     "datos": {
+      "id": "l7",
+      "sfx": [
+       [
+        "swipe",
+        "6.000",
+        0.3
+       ],
+       [
+        "swipe",
+        -0.1,
+        0.3
+       ],
+       [
+        "scratch",
+        0.5,
+        0.3
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Has corrido el año entero y la meta ha corrido más que tú.",
+   "texto": "Has corrido el año entero y la meta ha corrido más que tú.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "corrido#2",
+     "datos": {
+      "id": "l8",
+      "sfx": [
+       [
+        "swoosh",
+        0,
+        0.25
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Solo para no perder terreno tenías que guardar quinientosnoventaicinco euros al mes.",
+   "texto": "Solo para no perder terreno tenías que guardar 595 euros al mes.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "595",
+     "datos": {
+      "id": "l9",
+      "sfx": [
+       [
+        "scratch",
+        -0.8,
+        0.25
+       ],
+       [
+        "pop",
+        0,
+        0.4
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ]
+  },
+  {
+   "voz": "¿Entonces ahorrar no sirve de nada? Sí sirve. Sin esos seis mil estarías todavía más lejos.",
+   "texto": "¿Entonces ahorrar no sirve de nada? Sí sirve. Sin esos 6.000 estarías todavía más lejos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "Sí",
+     "datos": {
+      "id": "l10",
+      "sfx": [
+       [
+        "ding",
+        0,
+        0.3
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Y hay tres maneras de acortar la distancia. Ninguna es comprar con prisas.",
+   "texto": "Y hay 3 maneras de acortar la distancia. Ninguna es comprar con prisas.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "Ninguna",
+     "datos": {
+      "id": "l11",
+      "sfx": [
+       [
+        "pop",
+        "3",
+        0.3
+       ],
+       [
+        "scratch",
+        0,
+        0.3
+       ]
+      ],
+      "claro": 1
+     }
+    }
+   ]
+  }
+ ]
+}

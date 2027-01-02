@@ -1,0 +1,441 @@
+{
+ "slug": "yt-prova-c",
+ "voice": "csf",
+ "music_seed": 953,
+ "portada": {
+  "kicker": "CON HUCHO",
+  "tema": "oro",
+  "titulo": "Se vende aeropuerto",
+  "cifra": "10.000 €",
+  "icono": "clapperboard",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "guino": false,
+  "entorno": "salon",
+  "llarg": {
+   "capitols": [
+    [
+     "",
+     0
+    ]
+   ],
+   "historia": "aeropuerto"
+  },
+  "analisis": {
+   "idea": "Un cerdito busca coche y encuentra un aeropuerto al mismo precio: el aeropuerto de Ciudad Real, en broma y con datos ciertos.",
+   "entornos": "Cada frase tiene su escena dibujada entera, con su decorado.",
+   "nuevo": "Formato «historia»: reparto, decorados y objetos propios a pantalla completa."
+  }
+ },
+ "plan": {
+  "gancho": "Hucho busca coche. Tiene 10.000 euros y mucha ilusión.",
+  "ganxo_tipus": "historia",
+  "visual": "prueba de estilo para YouTube"
+ },
+ "scenes": [
+  {
+   "voz": "Hucho busca coche. Tiene diez mil euros y mucha ilusión.",
+   "texto": "Hucho busca coche. Tiene 10.000 euros y mucha ilusión.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "10.000",
+     "datos": {
+      "id": "h1",
+      "sfx": [
+       [
+        "pop",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "CON HUCHO",
+    "cifra": "10.000 €"
+   }
+  },
+  {
+   "voz": "Le enseñan uno por doce mil. Casi nuevo.",
+   "texto": "Le enseñan uno por 12.000. Casi nuevo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "12.000.",
+     "datos": {
+      "id": "h2",
+      "sfx": [
+       [
+        "pop",
+        0,
+        0.3
+       ],
+       [
+        "impact",
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Así que abre el periódico y ve otro anuncio. Se vende aeropuerto. Poco uso. Diez mil euros.",
+   "texto": "Así que abre el periódico y ve otro anuncio. Se vende aeropuerto. Poco uso. 10.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "10.000",
+     "datos": {
+      "id": "h3",
+      "sfx": [
+       [
+        "paper",
+        -4,
+        0.4
+       ],
+       [
+        "ding",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "En dos mil quince alguien ofreció eso por el aeropuerto de Ciudad Real. Entero.",
+   "texto": "En 2015 alguien ofreció eso por el aeropuerto de Ciudad Real. Entero.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "Entero.",
+     "datos": {
+      "id": "h4",
+      "sfx": [
+       [
+        "aire",
+        -2.5,
+        0.3
+       ],
+       [
+        "impact",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "No es un chiste. Bueno, un poco sí.",
+   "texto": "No es un chiste. Bueno, un poco sí.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "Bueno,",
+     "datos": {
+      "id": "h5",
+      "sfx": [
+       [
+        "pop",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Tenía pista y torre de control y aparcamiento. Solo le faltaban los aviones. Y los pasajeros.",
+   "texto": "Tenía pista y torre de control y aparcamiento. Solo le faltaban los aviones. Y los pasajeros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "aviones.",
+     "datos": {
+      "id": "h6",
+      "en": [
+       "torre",
+       "aparcamiento.",
+       "aviones.",
+       "pasajeros."
+      ],
+      "sfx": [
+       [
+        "click",
+        "pista",
+        0.4
+       ],
+       [
+        "click",
+        "torre",
+        0.4
+       ],
+       [
+        "click",
+        "aparcamiento.",
+        0.4
+       ],
+       [
+        "scratch",
+        "aviones.",
+        0.4
+       ],
+       [
+        "scratch",
+        "pasajeros.",
+        0.4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "¿Cuánto costó? Unos dicen cuatrocientos cincuenta millones y otros dicen mil cien millones. Nada, un pequeño baile.",
+   "texto": "¿Cuánto costó? Unos dicen 450 millones y otros dicen 1.100 millones. Nada, un pequeño baile.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "1.100",
+     "datos": {
+      "id": "h7",
+      "sfx": [
+       [
+        "pop",
+        "450",
+        0.3
+       ],
+       [
+        "pop",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Abrió en diciembre de dos mil ocho. Justo a tiempo para la crisis.",
+   "texto": "Abrió en diciembre de 2008. Justo a tiempo para la crisis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "crisis.",
+     "datos": {
+      "id": "h8",
+      "sfx": [
+       [
+        "swoosh",
+        -0.3,
+        0.3
+       ],
+       [
+        "boom",
+        0,
+        0.6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Años después lo subastan y llega una sola oferta. Diez mil euros.",
+   "texto": "Años después lo subastan y llega 1 sola oferta. 10.000 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "10.000",
+     "datos": {
+      "id": "h9",
+      "sfx": [
+       [
+        "impact",
+        -1.2,
+        0.3
+       ],
+       [
+        "pop",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Hucho también iba. Pero perdió el autobús.",
+   "texto": "Hucho también iba. Pero perdió el autobús.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "perdió",
+     "datos": {
+      "id": "h10",
+      "sfx": [
+       [
+        "swoosh",
+        -0.6,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Al final el juzgado anuló aquella subasta.",
+   "texto": "Al final el juzgado anuló aquella subasta.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "anuló",
+     "datos": {
+      "id": "h11",
+      "sfx": [
+       [
+        "impact",
+        0,
+        0.6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Normal. Hay plazas de garaje que cuestan más.",
+   "texto": "Normal. Hay plazas de garaje que cuestan más.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "más.",
+     "datos": {
+      "id": "h12",
+      "sfx": [
+       [
+        "pop",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Tres años más tarde se vendió de verdad. Por cincuentaiséis millones.",
+   "texto": "3 años más tarde se vendió de verdad. Por 56 millones.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "56",
+     "datos": {
+      "id": "h13",
+      "sfx": [
+       [
+        "cash",
+        0,
+        0.4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "¿La moraleja? Que algo cueste mucho no significa que valga mucho.",
+   "texto": "¿La moraleja? Que algo cueste mucho no significa que valga mucho.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "valga",
+     "datos": {
+      "id": "h14",
+      "sfx": [
+       [
+        "swoosh",
+        -0.3,
+        0.2
+       ],
+       [
+        "coin",
+        0,
+        0.3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "Hucho se quedó con el coche. Ese por lo menos tiene pasajeros.",
+   "texto": "Hucho se quedó con el coche. Ese por lo menos tiene pasajeros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "escena",
+     "por": "escena propia de la historia",
+     "evento": "pasajeros.",
+     "datos": {
+      "id": "h15",
+      "sfx": [
+       [
+        "aire",
+        -2.5,
+        0.2
+       ],
+       [
+        "pop",
+        0,
+        0.35
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

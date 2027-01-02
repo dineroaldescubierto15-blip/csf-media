@@ -162,6 +162,7 @@ def plan(spec, audio, modelo):
             for a, b in (("etiqueta", "etiqueta"), ("z", "z"), ("x", "x"), ("rotulo", "rotulo"), ("pila", "pila"), ("expresion", "expr"), ("objeto", "objeto"), ("letrero", "letrero"), ("a", "va"), ("b", "vb"), ("cifra", "cifra"), ("jugada", "jugada"), ("datos", "datos")):
                 if p.get(a) is not None: q[b] = p[a]
             if (p.get("datos") or {}).get("en"): q["datos"] = {**p["datos"], "te": [round(cuando(i, w) - q["t"], 3) for w in p["datos"]["en"]]}   # varias palabras clave en un plano
+            if (p.get("datos") or {}).get("sfx"): q["sfx"] = [[n, q.get("evento", q["t"]) + d, v] if isinstance(d, (int, float)) else [n, cuando(i, d), v] for n, d, v in p["datos"]["sfx"]]   # [sonido, segundos desde «evento» o palabra, volumen]
             if p.get("expresion_en") is not None: q["exprEn"] = cuando(i, p["expresion_en"]) - q["t"]
             for a in CATALOGO:
                 x = p.get(a, s.get(a, P.get(a)))
@@ -203,7 +204,7 @@ def plan(spec, audio, modelo):
         c = [p["t"] + .3 for p in planos if abs(p["t"] + .3 - t) < .5]; parp.append(round(c[0] if c else t, 2)); t = parp[-1] + r.uniform(2, 3.6)
     return {"dur": dur, "finvoz": round(fin, 3), "palabras": pal, "subs": frases(txt), "env": env, "planos": planos, "tarjetas": sorted(tarj, key=lambda c: c["t"]), "parpadeos": parp,
             "barra": [round(x, 3) for x in [*ini, fin]] if P.get("barra") else None, "pot": P.get("pot", 6), "bucle": bucle, "rotulo": P.get("rotulo", "OFICINA"), "entorno": P.get("entorno", "habitacion"), "bote": P.get("bote"), "look": P.get("look") or {}, "inicis": [round(x, 3) for x in ini], "guino": round(fin + .3, 2) if P.get("guino", True) else None, "aviso": P.get("aviso", True),
-            "llarg": {"capitols": [[c, ini[i]] for c, i in P["llarg"]["capitols"]]} if P.get("llarg") else None}
+            "llarg": {"capitols": [[c, ini[i]] for c, i in P["llarg"]["capitols"]], "historia": P["llarg"].get("historia")} if P.get("llarg") else None}
 
 
 # ------------------------------------------------------------------ dibujo
@@ -217,7 +218,8 @@ def abre(pl, p):
     pg.on("pageerror", lambda e: err.append(str(e))); pg.add_init_script("window.PLAN=" + json.dumps(pl)); pg.goto(f"http://127.0.0.1:{srv.server_port}/escena.html")
     try: pg.wait_for_function("window.ok", timeout=30000)
     except Exception: sys.exit("La escena no carga: " + "; ".join(err))
-    if pl.get("llarg"): pg.add_script_tag(url="llarg.js"); pg.wait_for_function("window.drawLL", timeout=8000)   # formato horizontal para YouTube
+    if (pl.get("llarg") or {}).get("historia"): pg.add_script_tag(url="historia.js"); pg.add_script_tag(url=f"historias/{pl['llarg']['historia']}.js"); pg.wait_for_function("window.drawLL", timeout=8000)   # historia animada propia (docs/youtube.md §7)
+    elif pl.get("llarg"): pg.add_script_tag(url="llarg.js"); pg.wait_for_function("window.drawLL", timeout=8000)   # formato horizontal para YouTube
     if err: sys.exit("Error en la escena: " + "; ".join(err))
     return b, pg
 
@@ -363,6 +365,7 @@ def sonido(pl, voz, spec, out):
         elif n == "matricula": pon("swoosh", a, .2, .8); pon("pop", ev, .26); pon("coin", ev + .14, .3) if (p.get("datos") or {}).get("euros") else None
         elif n == "placas": [pon("swipe", a + max(.8, ev - a) * .85 * i / 5, .16, 1 + .05 * i) for i in range(5)]; pon("coin", ev, .34)
         elif n == "plano_piso": [pon("pop", a + max(.6, ev - a) * i / 9, .12, .9 + .06 * i, .2) for i in range(10)]; pon("coin", ev + .08, .28) if (p.get("datos") or {}).get("euros") else None
+        elif n == "escena": [pon(s_, t_, v_) for s_, t_, v_ in p.get("sfx", []) if (ROOT / f"generator/sfx/{s_}.wav").exists()]
         elif n == "abrazar_pot": pon("coin", a, .14, .8, .4)
     if pl["guino"]: pon("ding", pl["guino"] + .05, .14)
     for e in spec["personaje"].get("sfx", []): pon(e["s"], e["t"], e.get("v", .3))
