@@ -450,7 +450,7 @@ async function aprova(id,T){T=T||primeraLliure();const {ch,mogut}=colloca(id,T),
  return `Aprovat: ${dlong(T.toISOString())}.`+txtMogut(mogut)}
 async function patchRecords(changes){const recs=await allRecords();const byK={};recs.forEach(r=>byK[r.key]=r);
  for(const k of Object.keys(changes)){const r=byK[k];if(!r)throw{code:'tool_error',message:'No trobo '+k+' a la cua.'};if(r.data.publicado_en)throw{code:'publicat'};
-  const data={...r.data,...changes[k]};Object.keys(data).forEach(f=>{if(data[f]===null||data[f]===undefined)delete data[f]});await mk('data_store_record_update',{dataStoreId:DS,key:k,data})}}
+  const data={...r.data,...changes[k]};Object.keys(data).forEach(f=>{if(data[f]===null||data[f]===undefined)delete data[f]});await mk('data_store_record_update',{dataStoreId:DS,key:r.rk,data})}}
 /* ---------- APROVAR I REBUTJAR (Make, via el connector) ---------- */
 const DS=265346,MK=['Make CSF','Make'];let MCP,MKS=null,LIVE={st:'',at:null};
 const RAW='https://raw.githubusercontent.com/dineroaldescubierto15-blip/csf-media/main/posts/';
@@ -458,7 +458,9 @@ async function mcpGet(){if(MCP===undefined){try{MCP=await window.claude?.use?.('
 async function mk(tool,input){const m=await mcpGet();if(!m)throw{code:'no_mcp'};let last;
  for(const s of (MKS?[MKS]:MK)){try{const r=await m.callTool(s,tool,input,{cache:false});MKS=s;return r.payload}catch(e){last=e;if(!['server_not_connected','server_not_found','not_in_manifest','blocked_by_policy'].includes(e&&e.code))throw e}}throw last}
 async function allRecords(){const first=await mk('data_store_record_list',{dataStoreId:DS,offset:0});let recs=first.records||[];const tot=first.total||recs.length;
- for(let o=50;o<tot;o+=50){const p=await mk('data_store_record_list',{dataStoreId:DS,offset:o});recs=recs.concat(p.records||[])}return recs}
+ for(let o=50;o<tot;o+=50){const p=await mk('data_store_record_list',{dataStoreId:DS,offset:o});recs=recs.concat(p.records||[])}return recs.map(NK)}
+// Els registres que crea l'eina nova de Make tenen una clau aleatòria: a la pàgina l'identificador és sempre el slug i «rk» és la clau de debò
+const NK=r=>({...r,rk:r.key,key:(r.data&&r.data.tipo==='post'&&r.data.slug)||r.key});
 const errTxt=e=>({no_mcp:'Aquí no es pot connectar amb Make.',needs_reauth:'Torna a connectar Make a claude.ai (Configuració → Connectors).',server_not_connected:'Make no està connectat: mira claude.ai (Configuració → Connectors).',not_in_manifest:'No has donat permís a Make per a aquesta pàgina.',approval_required:'Cal que ho permetis quan claude.ai t’ho pregunti.',tool_error:'Make ha retornat un error: '+((e&&e.message)||'').slice(0,140),server_unavailable:'Make no respon. Mira Telegram o torna-ho a provar d’aquí a una estona.'}[e&&e.code]||'No s’ha pogut fer ('+((e&&e.code)||'error')+').');
 // Vídeos del 24 i 25-12 amb portada_ms: la versió neta (sense portada dins del vídeo) és en aquest commit; Make fa el mateix
 const net=d=>d.portada_ms>0?String(d.video_url||'').replace(/@[^/]+/,'@a8fc7b6e7e281f08115d9cfbc6f88da171c55e61'):d.video_url||'';
@@ -482,12 +484,12 @@ function wireDec(){document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=
   if(DB&&['no_mcp','server_not_connected','needs_reauth','not_in_manifest','blocked_by_policy'].includes(e&&e.code)){try{await DB.doc('decisions/'+id.replace(/[^A-Za-z0-9_.-]/g,'_')).set({slug:id,estado:acc,via:'pendent',at:new Date().toISOString()});if(msg)msg.textContent=errTxt(e)+' L’he apuntat: la tasca del matí ho aplicarà.';row.querySelectorAll('button').forEach(x=>x.disabled=false);return}catch(e2){}}
   if(msg)msg.textContent=errTxt(e)+(e&&['server_unavailable','upstream_error'].includes(e.code)?' Potser s’ha aplicat igualment: toca «Actualitza des de Make» abans de tornar-ho a provar.':'');row.querySelectorAll('button').forEach(x=>x.disabled=false)}})}
 async function decide(key,estado,extra){let rec=null;const first=await mk('data_store_record_list',{dataStoreId:DS,offset:0});const tot=first.total||0;
- const look=p=>(p.records||[]).find(r=>r.key===key);rec=look(first);
+ const look=p=>(p.records||[]).map(NK).find(r=>r.key===key);rec=look(first);
  for(let o=Math.max(0,tot-50);!rec&&o>0;o=Math.max(0,o-50)){rec=look(await mk('data_store_record_list',{dataStoreId:DS,offset:o}));if(o===0)break}
  if(!rec)throw{code:'tool_error',message:'No trobo '+key+' a la cua.'};
  if(rec.data.publicado_en||rec.data.estado==='publicado')throw{code:'publicat'};
  const data={...rec.data,estado,...(extra||{})};if(estado==='pendiente'&&data.media==='reel'){data.prioridad=0;data.fecha=new Date().toISOString();const c=D.cola.find(x=>SID(x)===key);if(c){c.prioridad=0;c.fecha=data.fecha}}Object.keys(data).forEach(k=>{if(data[k]===null||data[k]===undefined)delete data[k]});
- await mk('data_store_record_update',{dataStoreId:DS,key,data})}
+ await mk('data_store_record_update',{dataStoreId:DS,key:rec.rk,data})}
 function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.className='show';clearTimeout(toast._t);toast._t=setTimeout(()=>el.className='',3500)}
 
 /* ---------- CALENDARI ---------- */

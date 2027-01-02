@@ -157,7 +157,7 @@ def main(reels_f, hist_f, cola_f, out):
     for x in cola:
         if x.get("estado") not in ("pendiente", "aprobado") or x.get("publicado_en"):
             continue
-        slug = x["key"]
+        slug = x.get("slug") or x["key"]
         pj = ROOT / "posts" / slug / "post.json"
         if not pj.exists():
             continue
