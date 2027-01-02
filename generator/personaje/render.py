@@ -163,6 +163,7 @@ def plan(spec, audio, modelo):
                 if p.get(a) is not None: q[b] = p[a]
             if (p.get("datos") or {}).get("en"): q["datos"] = {**p["datos"], "te": [round(cuando(i, w) - q["t"], 3) for w in p["datos"]["en"]]}   # varias palabras clave en un plano
             if (p.get("datos") or {}).get("sfx"): q["sfx"] = [[n, q.get("evento", q["t"]) + d, v] if isinstance(d, (int, float)) else [n, cuando(i, d), v] for n, d, v in p["datos"]["sfx"]]   # [sonido, segundos desde «evento» o palabra, volumen]
+            if (p.get("datos") or {}).get("cam"): q["datos"] = {**q["datos"], "cam": [[0 if d == 0 else round(cuando(i, d) - q["t"], 3), *r] for d, *r in p["datos"]["cam"]]}   # encuadres: [palabra, zoom, x, y]
             if p.get("expresion_en") is not None: q["exprEn"] = cuando(i, p["expresion_en"]) - q["t"]
             for a in CATALOGO:
                 x = p.get(a, s.get(a, P.get(a)))
