@@ -11,6 +11,7 @@ Solo sale lo que esté en youtube/cola.json, en ese orden (lista de slugs que Po
 El vídeo es posts/<slug>/reel.mp4. No sale nada de azar, ni con «Comenta PALABRA» en la voz: en YouTube no existe la respuesta por privado, así que se usan las versiones yt-* con otro cierre."""
 import datetime as D, json, os, pathlib, re, subprocess, sys, tempfile
 import requests
+from zoneinfo import ZoneInfo
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import tiktok_publicar as TK   # AZAR
 ROOT = pathlib.Path(__file__).resolve().parent.parent; Y = ROOT / "youtube"
 leer = lambda n: json.loads((Y / n).read_text(encoding="utf-8"))
@@ -78,8 +79,11 @@ def main():
     m = json.loads((ROOT / "posts" / slug / "youtube.json").read_text(encoding="utf-8")); print(f"→ {slug}\n{m['titulo']}\n\n{m['descripcion']}\n")
     if probar: return
     if not cfg["activo"]: print("YouTube está apagado (youtube/config.json)"); return
-    ahora = D.datetime.now(D.timezone.utc); hoy = [v for v in P.values() if ahora - D.datetime.fromisoformat(v["fecha"]) < D.timedelta(hours=20 / cfg["al_dia"])]
-    if hoy: print("Ya ha salido uno hace poco"); return
+    ahora = D.datetime.now(D.timezone.utc); dia = ahora.astimezone(ZoneInfo("Europe/Madrid")).date()
+    F = [D.datetime.fromisoformat(v["fecha"]) for v in P.values()]; hoy = sum(f.astimezone(ZoneInfo("Europe/Madrid")).date() == dia for f in F)
+    tope = cfg.get("dias_extra", {}).get(dia.isoformat(), cfg["al_dia"])   # dias_extra: {"2027-01-02": 2} si Pol pide más un día concreto
+    if hoy >= tope: print(f"Hoy ya han salido {hoy} (tope: {tope})"); return
+    if any(ahora - f < D.timedelta(minutes=45) for f in F): print("Ha salido uno hace menos de 45 minutos"); return
     v = subir(permiso(), ROOT / "posts" / slug / "reel.mp4", m, cfg["visibilidad"], cfg["voz_sintetica"])
     P[slug] = {"fecha": ahora.isoformat(), "id": v["id"]}; (Y / "publicados.json").write_text(json.dumps(hechos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print("Publicado en YouTube:", slug, "https://youtu.be/" + v["id"])
     for x in revisar(v, cfg["visibilidad"], cfg["canal"]): print("::warning::" + x)
