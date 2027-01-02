@@ -41,6 +41,7 @@ def laborables(d):
     s = d["scenes"]; assert "AL FINAL, LA PLANTILLA GRATIS" in s[1]["html"]; s[1]["html"] = s[1]["html"].replace("AL FINAL, LA PLANTILLA GRATIS", "EN EUROS, A LA HUCHA")
     di(s[2], "Enero suma trescientostreintaiún euros.", "Enero suma 331 euros."); di(s[3], "Y todo el año son cuatro mil setentaisiete euros.", "Y todo el año son 4.077 euros.")
     di(s[4], "¿Y si le sumas el reto del finde? El calendario entero son cinco mil setecientostreintaiocho euros.", "¿Y si le sumas el reto del finde? El calendario entero son 5.738 euros.")
+    for i in (4, 5): s[i]["html"] = re.sub(r'<div class="src".*?</div>', "", s[i]["html"].replace(" (N.º 12)", ""), flags=re.S)   # el subtítulo de dos líneas pisaba la cuenta (va en la descripción)
     di(s[5], "¿Te parece mucho? Hazlo a la mitad y son casi dos mil cuarenta euros.", "¿Te parece mucho? Hazlo a la mitad y son casi 2.040 euros.")
     cierre_html(s[6], "¿Tú cuál harías, de lunes a viernes o solo el finde?", "¿Tú cuál harías, de lunes a viernes o solo el finde?", "¿Tú cuál<br>harías?", ("Lunes a viernes", "4.077 €"), ("Solo el finde", "1.661 €"))
 def domingos(d):
