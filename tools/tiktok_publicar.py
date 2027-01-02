@@ -108,7 +108,9 @@ def publicar(carpeta, texto, cuenta):
                                "allow_stitch": False, "content_preview_confirmed": True, "express_consent_given": True,
                                "video_made_with_ai": True},  # voz sintética: TikTok pide etiquetarla (Pol, 2-1-2027; docs/tiktok.md)
             "publishNow": True}
-    return (zernio("POST", "/posts", json=body).get("post") or {}).get("_id", "ok")
+    post = zernio("POST", "/posts", json=body).get("post") or {}
+    print("   etiqueta de IA según Zernio:", "sí" if '"video_made_with_ai": true' in json.dumps(post) else "no consta en la respuesta")
+    return post.get("_id", "ok")
 
 
 def main():
