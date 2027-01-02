@@ -1,0 +1,38 @@
+# Ficha pública de vídeos de YouTube de referencia (tools/referencia_yt.py), CIFRADA en stats/referencias-yt.*.enc. Solo lectura.
+name: Referencias de YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {description: "Identificadores separados por espacios", required: true}
+
+permissions:
+  contents: write
+
+jobs:
+  ref:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {filter: "blob:none", sparse-checkout: "tools\nstats"}
+      - name: Leer
+        env:
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+          REF_DIR: ${{ runner.temp }}/ref
+          CSF_CRYPTO_NOMBRE: referencias-yt
+          IDS: ${{ inputs.ids }}
+        run: |
+          pip install -q yt-dlp cryptography
+          python3 tools/referencia_yt.py $IDS
+          cd "$REF_DIR" && tar cf img.tar img && rm -rf img && cd -
+          python3 tools/stats_crypto.py cifrar "$REF_DIR"
+          rm -rf "$REF_DIR"
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/referencias-yt.tar.enc stats/referencias-yt.clau.enc
+          git diff --cached --quiet && exit 0
+          git commit -m "Referencias de YouTube ($(date -u +%F))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
