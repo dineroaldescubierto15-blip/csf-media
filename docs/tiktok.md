@@ -68,7 +68,7 @@ Un vídeo que está en `tiktok/publicados.json` y no sale en el perfil puede est
 - **Cuidado**: con menos de 5 por grupo es una pista. Si tres seguidos se quedan por debajo de 100, puede ser la cuenta (restricción) y no el vídeo: avisa a Pol para que lo mire en la app.
 
 ## Lo que ha cambiado el 2-1-2027: no es un bloqueo, es el tema
-- **24 de los 41 primeros vídeos se quedaron entre 236 y 292 visualizaciones**, con temas y calidades muy distintas: es la primera muestra que TikTok enseña a cada vídeo. Si esa gente no lo termina, comparte o guarda, ahí se para. TikTok no publica ningún tope oficial.
+- **23 de los 44 vídeos se quedaron entre 236 y 292 visualizaciones**, con temas y calidades muy distintas: es la primera muestra que TikTok enseña a cada vídeo. Si esa gente no lo termina, comparte o guarda, ahí se para. TikTok no publica ningún tope oficial.
 - **La cuenta no está bloqueada**: `curt-05`, «El reto de las 52 semanas en pareja», pasó de 518 a más de 8.000 en un día, unas 30 veces lo normal, con 57 compartidos.
 - **Es el mismo tema que dispara a otras cuentas pequeñas**: entre el 14 y el 30-12, las 52 semanas en pareja dieron 4,1 millones a una cuenta de 53.000 seguidores, 268.000 a dos de 3.000-4.600, 144.000 a una de 503 y 95.000 a una de 234. También «tú contra tu amigo y el que falle paga» (687.000 y 58.000 compartidos).
 - **Error nuestro**: al poner los vídeos propios delante, los éxitos de Instagram (csf-167, csf-208) pasaron de 72 h y nunca salieron en TikTok. Arreglado: entran en su versión sin «Comenta» (`yt-ultima-cifra`, `yt-doce-retos`, `yt-domingos`).

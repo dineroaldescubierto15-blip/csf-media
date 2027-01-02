@@ -355,6 +355,7 @@ Para modificar cualquier pieza (marca, generadores, voz, horarios, Make, tarea d
    error, i puja SEMPRE tots els `thumbs/*.jpg` (també quan un Reel es refà o arriba nou a la cua). Al Panell CSF, el mateix:
    `miniaturas.txt` ha de quedar buit abans de publicar.
    **TikTok, YouTube i Clics (2-1-2027, Pol)**: desa `tiktok.json` i `clics.json` (els `nicho.json` desxifrats) a la carpeta bruta; `studio_datos.py` fa `xarxes.json`, `xar/*.jpg` i els `prv/*.mp4`: publica'ls sempre amb la pàgina.
+   **Vídeos de referència (2-1-2027, Pol)**: col·lecció `referencies` del Studio (`url`, `plat`, `compte`, `seg`, `views`, `tema`, `per`, `idea`, `ull`, `fet`). Cada dia, els que no tinguin `per` (Pol enganxa enllaços): YouTube, amb Gemini per l'enllaç; Instagram i TikTok, amb `mira.yml` (`tools/mira.py`); escriu-hi l'anàlisi en català. Quan en surti un vídeo nostre, `fet` = el seu nom.
    **Pestanyes noves (24-12-2026, Pol)**: «Test de viralitat» (`viralidad/puntuaciones.json`), «Millores del perfil» (`panel/millores.json`: actualitza `estat` quan una acció avança; el que Pol marca és a `perfil/fets`), «Carrusels» (desa
    també els carrusels pendents i aprovats a `carruseles.json`, al costat de `cola.json`: id, slug, estado, prioridad, fecha) i «Destacades». Publica també `car/*.webp` i `des/*`. Si l'eina no afegeix sola la capçalera HTML, l'`index.html` ha de començar per `<!doctype html>` i `<meta charset=utf-8>`.
    **Llegeix-ne la base de dades** amb `ArtifactData` (`list`): `idees` (idees que Pol apunta: fes-les i posa `estado`="fet"
