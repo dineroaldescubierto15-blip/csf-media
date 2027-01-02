@@ -297,3 +297,24 @@ En la descripción tienes el tablero para marcar cada mes y la calculadora de la
 [Aviso legal.]
 
 **Cuentas (para la descripción):** deuda de 1.200 € al 21 % nominal anual, con cuota fija y sin compras nuevas: 40 €/mes, 43 meses y 516 € de intereses; 100 €, 14 meses y 159 €; 200 €, 7 meses y 79 €. Bote: 200 (bici) + 3 × 200 + 100 + 200 (paga extra) = 1.100 €. Sin deuda: 11 × 200 = 2.200 €. Con 50 €: 11 × 50 = 550 €. Año siguiente: 1.100 + 12 × 200 = 3.500 €.
+
+# Guion preparado (2-1-2027): «El mismo coche, tres formas de pagarlo: renting, a plazos o al contado»
+Por qué este: «renting o comprar coche en España» dio 317.000 visualizaciones a un canal de 4.130 suscriptores (docs/youtube.md §8). Duración 15-18 min. Falta que Pol elija estilo; el guion sirve para los tres. Un solo coche real: Dacia Sandero, el más fácil de comparar porque las tres opciones tienen precio público.
+
+**Datos (consultados el 2-1-2027; volver a mirar antes de grabar)**
+- Oferta oficial de Dacia, pedidos del 1 al 31-1-2027: 14.590 € financiando con la marca; 36 cuotas de 110 € y una última de 8.914,49 €; apertura 199,55 €; TAE 10,18 % (ofertas.dacia.es). De ahí sale una entrada de unos 4.500 € y **17.377 € en total: 2.787 € más que el precio**.
+- Renting con seguro, mantenimiento e ITV: desde 294 €/mes (idoneo.es) y 339 €/mes un Stepway a 48 meses y 10.000 km (coches.net).
+- Tener coche en propiedad: seguro 478 €, mantenimiento 332 €, ITV 26 € (Roams, 2026) y unos 120 € de impuesto de circulación, según la ciudad: ~955 € al año sin gasolina.
+- Lo que vale después, según las tablas de Hacienda: 56 % a los 4 años, 28 % a los 8, 19 % a los 10.
+- Préstamo medio al consumo: 7,54 % TAE (Banco de España, septiembre de 2026): 291 €/mes a 5 años, 17.455 € en total.
+
+| Coste real (sin gasolina) | 4 años | 8 años |
+|---|---|---|
+| Al contado (precio + gastos − lo que vale al final) | ~10.240 € | ~18.150 € |
+| Renting desde 294 € | 14.112 € | 28.224 € |
+
+**Apertura (personajes: Marta, Iván y Leo)**: «Tres amigos salen del mismo concesionario con el mismo coche. Marta ha pagado 14.590 euros. Iván dice que el suyo cuesta 110 al mes. Y Leo dice que no ha comprado nada. Dentro de ocho años uno de los tres se habrá gastado diez mil euros más que otro. Y los tres están convencidos de que han sido los listos.»
+
+**Capítulos**: 1) El cartel de los 110 € (y los 8.914 € de la letra pequeña) · 2) Marta: lo que pierde el coche mientras duerme · 3) Iván en el mes 36: tres puertas, devolverlo, pagarlo o volver a empezar · 4) Leo y la cuota que nunca acaba · 5) Cuatro años después: las tres cuentas · 6) Ocho años después: la diferencia de 10.000 € · 7) Cuándo gana Leo de verdad (pocos años, sin ahorros, autónomos, quien cambia siempre de coche) · 8) El cuarto amigo: uno de tres años de segunda mano · 9) La cuenta con tu coche, en cinco líneas · 10) Quién tenía razón.
+**Giro**: al final Marta tampoco gana del todo: si se queda sin colchón por pagar al contado, la primera avería la paga con la tarjeta.
+**Cautelas**: el Sandero del renting puede ser otra versión; las cuotas cambian cada mes; no decir «el renting es un timo».
