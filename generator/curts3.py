@@ -52,7 +52,7 @@ T = {
 def main(solo=()):
     for i, (s, g) in enumerate(T.items()):
         if solo and s not in solo: continue
-        d = {"slug": s, "voice": "csf", "music_seed": 740 + i, "portada": dict(kicker=g["k"], tema=g["tema"], titulo=g["t"], cifra=g["c"], icono=g["ic"], pose=g["pose"]),
+        d = {"slug": s, "voice": "csf", "music_seed": 740 + i + int(s[-2:]) * 3, "portada": dict(kicker=g["k"], tema=g["tema"], titulo=g["t"], cifra=g["c"], icono=g["ic"], pose=g["pose"]),
              "personaje": {"bucle": False, "lleva": "nada", "barra": 1, "bote": "AHORRO", "entorno": g["entorno"], "look": {"viu": 1}, "analisis": {"idea": g["idea"], "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.", "nuevo": "nada: todas las acciones, objetos y sitios ya existen."}},
              "plan": {"gancho": g["e"][0]["texto"], "visual": "un minuto por bloques", "ganxo_tipus": "resultado y problema", "bucle": "el resultado se enseña al principio y se explica bloque a bloque"}, "scenes": g["e"]}
         (R / "generator/specs" / f"{s}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8"); f = R / "posts" / s; f.mkdir(parents=True, exist_ok=True)

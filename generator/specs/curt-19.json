@@ -1,0 +1,334 @@
+{
+ "slug": "curt-19",
+ "voice": "csf",
+ "music_seed": 799,
+ "portada": {
+  "kicker": "RETO EN PAREJA",
+  "tema": "claro",
+  "titulo": "La última cifra",
+  "cifra": "3.236 €",
+  "icono": "heart-handshake",
+  "pose": "alegria"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "AHORRO",
+  "entorno": "habitacion",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "El reto de la última cifra en pareja, nunca más de 9 € cada uno, con los tres problemas que lo rompen.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "nada: todas las acciones, objetos y sitios ya existen."
+  }
+ },
+ "plan": {
+  "gancho": "¿Podéis guardar 9 euros como mucho? En un año son más de 3.000 entre los dos. Pero hay 3 cosas que lo rompen.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "el resultado se enseña al principio y se explica bloque a bloque"
+ },
+ "scenes": [
+  {
+   "voz": "¿Podéis guardar nueve euros como mucho? En un año son más de tres mil entre los dos. Pero hay tres cosas que lo rompen.",
+   "texto": "¿Podéis guardar 9 euros como mucho? En un año son más de 3.000 entre los dos. Pero hay 3 cosas que lo rompen.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "la última cifra de cada día",
+     "evento": "3.000",
+     "datos": {
+      "mes": 1,
+      "xifra": "ultima",
+      "gris": 1,
+      "tacha": [
+       3,
+       13,
+       27
+      ]
+     }
+    },
+    {
+     "accion": "contar_dedos",
+     "por": "tres cosas",
+     "en": "Pero",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "NUNCA MÁS DE 9 € AL DÍA",
+    "cifra": "3.236 €",
+    "sub": "entre los dos, en un año",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Miráis qué día es y cada uno guarda la última cifra. El trece son tres euros y el veintisiete son siete.",
+   "texto": "Miráis qué día es y cada uno guarda la última cifra. El 13 son 3 euros y el 27 son 7.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "hucha",
+     "por": "el trece, tres monedas",
+     "evento": "3",
+     "datos": {
+      "n": 3,
+      "euros": "3 €",
+      "txt": "13"
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "el veintisiete, siete monedas",
+     "evento": "7.",
+     "en": "27",
+     "datos": {
+      "n": 7,
+      "euros": "7 €",
+      "txt": "27",
+      "color": "#bfd3c1",
+      "sombra": "#9db8a1"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA ÚLTIMA CIFRA",
+    "a": [
+     "Día 13",
+     "3 € cada uno"
+    ],
+    "b": [
+     "Día 27",
+     "7 € cada uno"
+    ],
+    "en": "13",
+    "b_en": "7."
+   }
+  },
+  {
+   "voz": "Y los días diez veinte y treinta descansáis. Ese día son cero euros.",
+   "texto": "Y los días 10, 20 y 30 descansáis. Ese día son 0 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los días libres",
+     "evento": "descansáis.",
+     "datos": {
+      "mes": 1,
+      "marca": [
+       10,
+       20,
+       30
+      ],
+      "gris": 1,
+      "euros": "0 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "DÍAS 10, 20 Y 30",
+    "cifra": "0 €",
+    "sub": "descanso",
+    "en": "descansáis.",
+    "sub_en": "0"
+   }
+  },
+  {
+   "voz": "El primer problema es hacer dos transferencias cada noche. Nadie aguanta eso un año.",
+   "texto": "El primer problema es hacer 2 transferencias cada noche. Nadie aguanta eso un año.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "otra transferencia",
+     "evento": "noche.",
+     "entorno": "habitacion"
+    },
+    {
+     "accion": "negar",
+     "por": "nadie aguanta eso",
+     "en": "Nadie",
+     "entorno": "habitacion"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "1 · CADA NOCHE",
+    "cifra": "2 veces",
+    "sub": "demasiado lío",
+    "en": "2",
+    "sub_en": "año."
+   }
+  },
+  {
+   "voz": "Así que sumad la semana y haced una sola los domingos. Del once al diecisiete son veintiocho euros cada uno.",
+   "texto": "Así que sumad la semana y haced una sola los domingos. Del 11 al 17 son 28 euros cada uno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "una semana junta",
+     "evento": "28",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "xifra": "ultima",
+      "gris": 1,
+      "euros": "28 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "UNA VEZ A LA SEMANA",
+    "cifra": "28 €",
+    "sub": "cada uno",
+    "en": "domingos.",
+    "sub_en": "28"
+   }
+  },
+  {
+   "voz": "El segundo es el verano. En julio ya lleváis mil seiscientos euros y dan ganas de gastarlos.",
+   "texto": "El segundo es el verano. En julio ya lleváis 1.600 euros y dan ganas de gastarlos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "bote_playa",
+     "por": "el verano llama",
+     "evento": "1.600",
+     "datos": {
+      "cartel": "1.608 €",
+      "bote": "VERANO"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "2 · EN JULIO YA LLEVÁIS",
+    "cifra": "1.608 €",
+    "sub": "y apetece la playa",
+    "en": "1.600",
+    "sub_en": "gastarlos."
+   }
+  },
+  {
+   "voz": "Ponedle nombre a esa cuenta. Cuesta más gastar lo que pone piso que lo que no pone nada.",
+   "texto": "Ponedle nombre a esa cuenta. Cuesta más gastar lo que pone piso que lo que no pone nada.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "fichas",
+     "por": "la cuenta con nombre",
+     "evento": "piso",
+     "datos": {
+      "f": [
+       [
+        "Cuenta 2",
+        "¿para qué?"
+       ],
+       [
+        "PISO",
+        "1.608 €"
+       ]
+      ],
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA CUENTA",
+    "a": [
+     "Sin nombre",
+     "Se gasta"
+    ],
+    "b": [
+     "«Piso»",
+     "Se queda"
+    ],
+    "en": "nombre",
+    "b_en": "piso"
+   }
+  },
+  {
+   "voz": "Y el tercero es que uno se olvide. Quien se olvide hace la cena del domingo.",
+   "texto": "Y el tercero es que uno se olvide. Quien se olvide hace la cena del domingo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "se me ha olvidado",
+     "evento": "olvide.",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "aplaudir",
+     "por": "pues haces la cena",
+     "en": "cena",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "3 · QUIEN SE OLVIDE",
+    "cifra": "La cena",
+    "sub": "del domingo",
+    "en": "Quien",
+    "sub_en": "cena"
+   }
+  },
+  {
+   "voz": "¿Y si vives solo? Son mil seiscientosdieciocho. Guárdatelo y envíaselo a quien lo haría contigo.",
+   "texto": "¿Y si vives solo? Son 1.618. Guárdatelo y envíaselo a quien lo haría contigo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "solo o en pareja",
+     "evento": "1.618.",
+     "datos": {
+      "a": [
+       "En solitario",
+       "1.618 €"
+      ],
+      "b": [
+       "Entre dos",
+       "3.236 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN UN AÑO",
+    "a": [
+     "Tú solo",
+     "1.618 €"
+    ],
+    "b": [
+     "Entre dos",
+     "3.236 €"
+    ],
+    "en": "solo?",
+    "b_en": "envíaselo"
+   }
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "slug": "curt-17",
+ "voice": "csf",
+ "music_seed": 791,
+ "portada": {
+  "kicker": "52 SEMANAS EN PAREJA",
+  "tema": "claro",
+  "titulo": "¿Llegáis tarde?",
+  "cifra": "6 €",
+  "icono": "heart",
+  "pose": "sorpresa"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "AHORRO",
+  "entorno": "salon",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "Empezar tarde el reto de las 52 semanas en pareja casi no cuesta nada: las dos primeras semanas son 6 € entre los dos.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "nada: todas las acciones, objetos y sitios ya existen."
+  }
+ },
+ "plan": {
+  "gancho": "¿Llegáis tarde al reto de las 52 semanas? Solo os habéis perdido 6 euros.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "el resultado se enseña al principio y se explica bloque a bloque"
+ },
+ "scenes": [
+  {
+   "voz": "¿Llegáis tarde al reto de las cincuentaidós semanas? Solo os habéis perdido seis euros.",
+   "texto": "¿Llegáis tarde al reto de las 52 semanas? Solo os habéis perdido 6 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero con dos casillas sin hacer",
+     "evento": "6",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "todas": 1
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "OS HABÉIS PERDIDO",
+    "cifra": "6 €",
+    "sub": "entre los dos",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "La primera semana ponéis un euro cada uno y la segunda dos euros. Y así hasta cincuentaidós.",
+   "texto": "La primera semana ponéis un euro cada uno y la segunda 2 euros. Y así hasta 52.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las dos primeras casillas",
+     "evento": "2",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "tacha": [
+       1,
+       2
+      ],
+      "gran": 2
+     }
+    },
+    {
+     "accion": "tablero",
+     "por": "la última",
+     "evento": "52.",
+     "en": "Y",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "yaFins": 51,
+      "tacha": [
+       52
+      ],
+      "gran": 52
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EL RETO",
+    "a": [
+     "Semana 1",
+     "1 € cada uno"
+    ],
+    "b": [
+     "Semana 52",
+     "52 € cada uno"
+    ],
+    "en": "primera",
+    "b_en": "52."
+   }
+  },
+  {
+   "voz": "Al acabar el año son dos mil setecientoscincuentaiséis euros. Y si empezáis hoy aún llegáis.",
+   "texto": "Al acabar el año son 2.756 euros. Y si empezáis hoy aún llegáis.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "lo que os falta y lo que queda",
+     "evento": "2.756",
+     "datos": {
+      "titulo": "ENTRE LOS DOS",
+      "a": [
+       "Atrasado",
+       "6 €",
+       6
+      ],
+      "b": [
+       "Todo el reto",
+       "2.756 €",
+       2756
+      ]
+     }
+    },
+    {
+     "accion": "aplaudir",
+     "por": "aún llegáis",
+     "en": "hoy",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN UN AÑO",
+    "cifra": "2.756 €",
+    "sub": "entre los dos",
+    "en": "2.756",
+    "sub_en": "llegáis."
+   }
+  },
+  {
+   "voz": "¿Y si lo veis en marzo? Ponéis noventa euros de golpe y ya estáis al día.",
+   "texto": "¿Y si lo veis en marzo? Ponéis 90 euros de golpe y ya estáis al día.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "la hoja de marzo",
+     "evento": "marzo?",
+     "datos": {
+      "mes": 3,
+      "gris": 1,
+      "marca": [
+       1
+      ]
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "noventa de golpe",
+     "evento": "90",
+     "en": "Ponéis",
+     "datos": {
+      "n": 7,
+      "euros": "90 €",
+      "txt": "MAR"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "PONERSE AL DÍA",
+    "a": [
+     "Ahora",
+     "6 €"
+    ],
+    "b": [
+     "En marzo",
+     "90 €"
+    ],
+    "en": "marzo?",
+    "b_en": "90"
+   }
+  },
+  {
+   "voz": "Lo difícil no es empezar tarde. Es diciembre. Las cuatro últimas semanas son cuatrocientoscuatro euros.",
+   "texto": "Lo difícil no es empezar tarde. Es diciembre. Las 4 últimas semanas son 404 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "negar",
+     "por": "tarde no es el problema",
+     "evento": "tarde.",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "arbol",
+     "por": "en plena Navidad",
+     "evento": "404",
+     "en": "Es#2",
+     "datos": {
+      "cartel": "404 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "SOLO EN DICIEMBRE",
+    "cifra": "404 €",
+    "sub": "entre los dos",
+    "en": "404",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Así que empezad por las caras. Ahora cincuentaidós y en Navidad un euro cada uno.",
+   "texto": "Así que empezad por las caras. Ahora 52 y en Navidad un euro cada uno.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "las caras, primero",
+     "evento": "52",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "tacha": [
+       52,
+       51,
+       50,
+       49
+      ]
+     }
+    },
+    {
+     "accion": "susurrar",
+     "por": "y en Navidad, un euro",
+     "evento": "Navidad",
+     "en": "Navidad",
+     "entorno": "salon"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "AL REVÉS",
+    "a": [
+     "Ahora",
+     "52 €"
+    ],
+    "b": [
+     "En Navidad",
+     "1 €"
+    ],
+    "en": "52",
+    "b_en": "Navidad"
+   }
+  },
+  {
+   "voz": "¿Y si no tienes pareja? Con tu hermana o con tu mejor amigo suma lo mismo.",
+   "texto": "¿Y si no tienes pareja? Con tu hermana o con tu mejor amigo suma lo mismo.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "xat",
+     "por": "con quien quieras",
+     "evento": "amigo",
+     "datos": {
+      "nom": "Mi hermana",
+      "m": [
+       [
+        "jo",
+        "¿Hacemos las 52 semanas?"
+       ],
+       [
+        "ell",
+        "Venga, empiezo yo 😄"
+       ]
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "¿SIN PAREJA?",
+    "cifra": "Con quien quieras",
+    "sub": "suma lo mismo",
+    "en": "hermana",
+    "sub_en": "mismo."
+   }
+  },
+  {
+   "voz": "Guárdatelo y envíaselo a quien te diría que ya es tarde.",
+   "texto": "Guárdatelo y envíaselo a quien te diría que ya es tarde.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "tablero",
+     "por": "el tablero, para la captura",
+     "evento": "Guárdatelo",
+     "datos": {
+      "titol": "52 SEMANAS",
+      "n": 52,
+      "cols": 8,
+      "doble": 1,
+      "todas": 1,
+      "euros": "2.756 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "52 SEMANAS, ENTRE DOS",
+    "cifra": "2.756 €",
+    "sub": "envíaselo",
+    "en": "Guárdatelo",
+    "sub_en": "envíaselo"
+   }
+  }
+ ]
+}

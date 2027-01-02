@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E7E3">
+<title>¿Dónde guardas tu reto? Cajón, cuenta o inversión · Capital Sin Filtros</title>
+<meta name="description" content="Pon tu reto de ahorro y los años: compara dejarlo en un cajón, en una cuenta que paga intereses o invertirlo, también con un año malo. Gratis.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--neg:#111110;--gold:#F4C542;--gris:#4A4A47;--cm:#B9B9B4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E7E7E3;color:#0A0A0A;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 16px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:540px}
+.tag{display:inline-block;background:var(--neg);color:var(--gold);font:700 12px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+h1{font-weight:900;font-size:clamp(30px,8vw,40px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 8px}
+h2{font-size:19px;font-weight:900;letter-spacing:-.01em;margin-bottom:10px}
+p.sub{color:var(--gris);font-size:15px;line-height:1.5}
+.card{background:var(--neg);color:#F5F5F2;border-radius:16px;padding:18px;margin-top:18px;box-shadow:0 12px 28px rgba(10,10,10,.18)}
+.clar{background:#fbfaf6;color:#0A0A0A;border:2px solid #0A0A0A;box-shadow:none}
+label{display:block;font-size:13.5px;color:var(--cm);margin:14px 0 6px}label:first-child{margin-top:0}
+.clar label{color:var(--gris)}
+.inp{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;background:#1b1b19}
+.inp input{all:unset;flex:1;min-width:0;font-size:22px;font-weight:800;color:#F5F5F2;font-variant-numeric:tabular-nums}.inp span{color:var(--cm);font-weight:600;font-size:14px;white-space:nowrap}
+.inp:focus-within,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.dos>div{min-width:0}
+.pre{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.pre button{min-height:46px;border:1px solid #3a3a3a;background:#1b1b19;color:#F5F5F2;font:800 14px Inter,sans-serif;padding:8px 6px;border-radius:10px;cursor:pointer}
+.pre button[aria-pressed=true]{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+input[type=range]{width:100%;height:40px;accent-color:var(--gold);cursor:pointer}
+.any{font-weight:900;font-size:24px;color:#F5F5F2}
+.bots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;align-items:start}
+.bot{text-align:center}.tub{height:150px;border:3px solid #0A0A0A;border-radius:10px 10px 18px 18px;background:#fff;position:relative;overflow:hidden}
+.tub i{position:absolute;left:0;right:0;bottom:0;background:var(--gold);transition:height .35s}.tub u{position:absolute;left:0;right:0;bottom:0;background:#8d8d86;transition:height .35s}
+.bot b{display:block;font-weight:900;font-size:clamp(17px,5vw,23px);letter-spacing:-.02em;margin-top:8px;font-variant-numeric:tabular-nums}.bot span{font-size:12.5px;color:var(--gris);line-height:1.35;display:block}
+.txt{font-size:15.5px;line-height:1.5;margin-top:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:#0A0A0A;margin:12px 0 0!important;cursor:pointer}.chk input{width:22px;height:22px;flex:none;accent-color:#0A0A0A}
+.llest{font-weight:800;margin-top:14px;padding:12px;border-radius:10px;background:#0A0A0A;color:#F5F5F2;font-size:15px;line-height:1.45}
+details{margin-top:14px;border-top:1px solid #333;padding-top:12px}summary{cursor:pointer;font-weight:800;font-size:15px;min-height:28px}
+.pub{display:block;background:var(--neg);color:#F5F5F2;text-decoration:none;border-radius:14px;padding:15px 16px;margin-top:10px}.pub .t{display:flex;font-weight:800;font-size:17px}.pub .t span{margin-left:auto;color:var(--gold)}.pub p{color:var(--cm);font-size:14px;line-height:1.5;margin-top:5px}.pub b{color:var(--gold)}
+.eti{display:inline-block;background:var(--gold);color:#111;font:700 11px ui-monospace,monospace;padding:3px 7px;border-radius:5px;margin-top:8px}
+.src{font-size:12px;color:var(--gris);line-height:1.55;margin-top:22px}
+</style>
+</head>
+<body><main>
+<span class="tag" id="tag">RETOS DE INVERSIÓN 2027</span>
+<h1>¿Dónde guardas tu reto?</h1>
+<p class="sub">El mismo dinero en tres botes: un cajón, una cuenta que paga intereses o invertido. Cambia los números y mira también qué pasa si sale un año malo.</p>
+
+<div class="card">
+ <label>Tu reto</label>
+ <div class="pre" id="retos"></div>
+ <div class="dos">
+  <div><label for="mes">Pones cada mes</label><div class="inp"><input id="mes" type="number" inputmode="decimal" min="0" max="20000" step="1"><span>€</span></div></div>
+  <div><label for="ini">Ya tienes</label><div class="inp"><input id="ini" type="number" inputmode="decimal" min="0" max="1000000" step="100"><span>€</span></div></div>
+ </div>
+ <p id="plan" style="font-size:14px;margin-top:12px"></p>
+ <label for="anys">¿Cuántos años?</label>
+ <div class="any" id="anysv"></div>
+ <input type="range" id="anys" min="1" max="45" step="1">
+ <details><summary>Cambiar los porcentajes</summary>
+  <div class="dos">
+   <div><label for="rc">La cuenta paga (TIN)</label><div class="inp"><input id="rc" type="number" inputmode="decimal" min="0" max="10" step="0.05"><span>%</span></div></div>
+   <div><label for="ri">Inversión, ejemplo</label><div class="inp"><input id="ri" type="number" inputmode="decimal" min="-5" max="10" step="0.5"><span>%</span></div></div>
+  </div>
+  <p style="font-size:13.5px;color:#B9B9B4;line-height:1.5;margin-top:10px">2,75 % es lo que pagan hoy algunas cuentas; cambia y puede bajar. El 5 % es un ejemplo redondo, no una previsión: pon 0 % o un número negativo para ver qué pasa si va mal.</p>
+ </details>
+</div>
+
+<div class="card clar" aria-live="polite">
+ <h2 id="tit"></h2>
+ <div class="bots">
+  <div class="bot"><div class="tub"><u id="h0"></u></div><b id="v0"></b><span>En el cajón</span></div>
+  <div class="bot"><div class="tub"><i id="h1"></i><u id="p1"></u></div><b id="v1"></b><span>En la cuenta</span></div>
+  <div class="bot"><div class="tub"><i id="h2"></i><u id="p2"></u></div><b id="v2"></b><span>Invertido (ejemplo)</span></div>
+ </div>
+ <p class="txt" id="res"></p>
+ <label class="chk"><input type="checkbox" id="mal"> El último año cae un 30 % lo invertido</label>
+ <label class="chk"><input type="checkbox" id="imp"> Quitar impuestos (19 % de lo ganado)</label>
+ <label class="chk"><input type="checkbox" id="inf"> En dinero de hoy (precios +2 % al año)</label>
+</div>
+
+<div class="card clar" id="antes">
+ <h2>Antes de invertir, marca las cuatro</h2>
+ <label class="chk"><input type="checkbox" class="q"> Tengo un colchón de al menos 3 meses de gastos, aparte.</label>
+ <label class="chk"><input type="checkbox" class="q"> No tengo deudas caras (tarjeta, préstamos rápidos).</label>
+ <label class="chk"><input type="checkbox" class="q"> Este dinero no lo necesito en los próximos 5 años, mejor 10.</label>
+ <label class="chk"><input type="checkbox" class="q"> Si mañana baja un 30 %, lo dejo donde está.</label>
+ <p class="llest" id="llest" role="status"></p>
+</div>
+
+<section id="cuentas" style="margin-top:26px">
+ <h2>Las dos que usamos</h2>
+ <p class="sub">No son «las mejores»: depende de lo que necesites. Compara antes y mira las condiciones en su web.</p>
+ <a class="pub" href="https://refnocode.trade.re/8sjswjz6" rel="noopener sponsored"><div class="t">Trade Republic <span>→</span></div>
+  <p><b>Cuenta: 2,79 % TAE</b> (2,75 % TIN), variable. Clientes nuevos, 4,07 % TAE hasta 20.000 € y solo hasta el 01/03/2027. Planes de inversión en ETF desde 1 € al mes. Banco alemán: depósitos cubiertos hasta 100.000 €; la parte que vaya a fondos monetarios no tiene esa garantía.</p><span class="eti">Publicidad · enlace de invitación</span></a>
+ <a class="pub" href="https://newapp.myinvestor.es/do/SIGNUP?promotionalCode=CQEV0" rel="noopener sponsored"><div class="t">MyInvestor <span>→</span></div>
+  <p><b>Cuenta: 2,75 % TAE</b> los 6 primeros meses, hasta 70.000 € (cuentas nuevas). Después 0,30 % TAE, o más si inviertes cada mes. Fondos indexados con traspasos sin pagar impuestos hasta que vendes. Banco español: depósitos cubiertos hasta 100.000 €.</p><span class="eti">Publicidad · enlace de invitación</span></a>
+</section>
+
+<p class="src">Condiciones consultadas el 02/01/2027: cambian, compruébalas siempre. Si te das de alta con estos enlaces podemos recibir una recompensa; a ti no te cuesta más y la calculadora funciona igual sin ellos.<br><br>Cálculo propio: aportación a final de cada mes e interés compuesto mensual, sin comisiones. Impuestos simplificados: 19 % de lo ganado al final (hasta 6.000 €; por encima, el tipo sube). Invertir conlleva riesgo: puedes perder parte del dinero y nadie garantiza un 5 %. No guardamos lo que escribes.<br>Capital Sin Filtros · @capital.sin.filtros · Contenido informativo, no es asesoramiento financiero.</p>
+</main>
+<script>
+var R={ultima:["Última cifra",1618/12,0,10],calendario:["Calendario",5738/12,0,5],medio:["Medio calendario",2869/12,0,10],viernes:["Viernes",829/12,0,10],dia:["1 € al día",365/12,0,30],edad:["50 € al mes",50,0,40],cuenta:["Ya ahorrado",0,20000,1]},$=function(i){return document.getElementById(i)};
+var act=new URLSearchParams(location.search).get("r");if(!R[act])act="ultima";
+var eu=function(n){var s=Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");return(n<-.5?"−":"")+s+" €"},num=function(i,a,b){var v=parseFloat(String($(i).value).replace(",","."));return isFinite(v)?Math.min(b,Math.max(a,v)):0};
+$("retos").innerHTML=Object.keys(R).map(function(k){return'<button type="button" data-k="'+k+'">'+R[k][0]+"</button>"}).join("");
+var PL={ultima:"calendario-versiones.html?v=ultima",calendario:"calendario.html",medio:"calendario-versiones.html?v=mitad",viernes:"calendario-versiones.html?v=viernes"};
+function enlla(){$("plan").innerHTML=PL[act]?'<a href="'+PL[act]+'" style="color:#F4C542;font-weight:800">Plantilla gratis de este reto, para tachar los días →</a>':""}
+function posa(k){act=k;var r=R[k];$("mes").value=Math.round(r[1]*100)/100;$("ini").value=r[2];$("anys").value=r[3];marca();pinta()}
+function marca(){enlla();[].forEach.call($("retos").children,function(b){b.setAttribute("aria-pressed",b.dataset.k===act)})}
+function fv(ini,m,r,n){var i=r/1200,v=ini,k;for(k=0;k<12*n;k++)v=v*(1+i)+m;return v}
+function pinta(){
+ var m=num("mes",0,20000),ini=num("ini",0,1e6),n=+$("anys").value,c=ini+m*12*n,a=fv(ini,m,num("rc",0,10),n),b=fv(ini,m,num("ri",-5,10),n);
+ if($("mal").checked)b*=.7;
+ if($("imp").checked){a-=Math.max(0,a-c)*.19;b-=Math.max(0,b-c)*.19}
+ var d=$("inf").checked?Math.pow(1.02,n):1,V=[c/d,a/d,b/d],mx=Math.max(V[0],V[1],V[2],1),pos=Math.min(c/d,mx);
+ $("anysv").textContent=n+(n===1?" año":" años");$("tit").textContent="Dentro de "+n+(n===1?" año":" años");
+ V.forEach(function(v,i){$("v"+i).textContent=eu(v)});$("h0").style.height=92*V[0]/mx+"%";
+ [1,2].forEach(function(i){$("h"+i).style.height=92*V[i]/mx+"%";$("p"+i).style.height=92*Math.min(pos,V[i])/mx+"%"});
+ var x=V[1]-V[0],y=V[2]-V[0];
+ $("res").innerHTML="Habrás puesto <b>"+eu(c)+"</b>. Frente al cajón, la cuenta te da "+(x>=0?"<b>"+eu(x)+"</b> más":"<b>"+eu(-x)+"</b> menos")+" y la inversión del ejemplo, "+(y>=0?"<b>"+eu(y)+"</b> más":"<b>"+eu(-y)+"</b> menos")+"."+(n<5?" <b>Con menos de 5 años, invertir es arriesgado:</b> un año malo puede no darte tiempo a recuperarte.":"")+($("inf").checked?" En dinero de hoy, el cajón pierde valor cada año aunque el número no baje.":"");
+}
+function llest(){var q=[].filter.call(document.querySelectorAll(".q"),function(x){return x.checked}).length;$("llest").textContent=q===4?"Las cuatro. Entonces ya puedes informarte con calma sobre fondos indexados y empezar con poco.":"Llevas "+q+" de 4. Mientras falte alguna, el sitio de este dinero es una cuenta, no la bolsa."}
+$("retos").onclick=function(e){var b=e.target.closest("button");if(b)posa(b.dataset.k)};
+["mes","ini","anys","rc","ri","mal","imp","inf"].forEach(function(i){$(i).addEventListener("input",function(){if(i==="mes"||i==="ini"){act="";marca()}pinta()})});
+document.addEventListener("change",function(e){if(e.target.className==="q")llest()});
+$("rc").value=2.75;$("ri").value=5;posa(act);llest();
+</script><script src="seguir.js" defer></script>
+<script src="../cuenta.js" defer></script>
+</body>
+</html>

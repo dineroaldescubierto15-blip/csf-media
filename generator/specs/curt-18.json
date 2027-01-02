@@ -1,0 +1,412 @@
+{
+ "slug": "curt-18",
+ "voice": "csf",
+ "music_seed": 795,
+ "portada": {
+  "kicker": "CALENDARIO EN PAREJA",
+  "tema": "claro",
+  "titulo": "Pares o impares",
+  "cifra": "5.738 €",
+  "icono": "calendar-heart",
+  "pose": "complice"
+ },
+ "personaje": {
+  "bucle": false,
+  "lleva": "nada",
+  "barra": 1,
+  "bote": "AHORRO",
+  "entorno": "cocina",
+  "look": {
+   "viu": 1
+  },
+  "analisis": {
+   "idea": "El reto del calendario repartido: uno los días pares y el otro los impares, y las tres cosas que lo rompen.",
+   "entornos": "El objeto de cada frase a pantalla completa y con color; el personaje, en los sitios donde pasa cada problema.",
+   "nuevo": "nada: todas las acciones, objetos y sitios ya existen."
+  }
+ },
+ "plan": {
+  "gancho": "¿Empezáis esta semana? Llegáis a Navidad con más de 5.000 euros. Pero hay 3 cosas que lo rompen.",
+  "visual": "un minuto por bloques",
+  "ganxo_tipus": "resultado y problema",
+  "bucle": "el resultado se enseña al principio y se explica bloque a bloque"
+ },
+ "scenes": [
+  {
+   "voz": "¿Empezáis esta semana? Llegáis a Navidad con más de cinco mil euros. Pero hay tres cosas que lo rompen.",
+   "texto": "¿Empezáis esta semana? Llegáis a Navidad con más de 5.000 euros. Pero hay 3 cosas que lo rompen.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "el mes, entre dos",
+     "evento": "5.000",
+     "datos": {
+      "mes": 1,
+      "marca": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30
+      ],
+      "gris": 1,
+      "tacha": [
+       1,
+       3,
+       5,
+       7,
+       9,
+       11,
+       13,
+       15,
+       17,
+       19,
+       21,
+       23,
+       25,
+       27,
+       29,
+       31
+      ]
+     }
+    },
+    {
+     "accion": "contar_dedos",
+     "por": "tres cosas",
+     "en": "Pero",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "EN PAREJA, HASTA NAVIDAD",
+    "cifra": "+5.000 €",
+    "sub": "y 3 cosas que lo rompen",
+    "en": -0.5,
+    "sub_en": -0.4
+   }
+  },
+  {
+   "voz": "Es el reto del calendario. Uno guarda los días pares y el otro los impares. El catorce son catorce euros.",
+   "texto": "Es el reto del calendario. Uno guarda los días pares y el otro los impares. El 14 son 14 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "los pares",
+     "evento": "pares",
+     "datos": {
+      "mes": 1,
+      "marca": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24,
+       26,
+       28,
+       30
+      ],
+      "gris": 1
+     }
+    },
+    {
+     "accion": "hucha",
+     "por": "día 14, catorce euros",
+     "evento": "14#2",
+     "en": "14",
+     "datos": {
+      "n": 7,
+      "euros": "14 €",
+      "txt": "14"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "OS LO REPARTÍS",
+    "a": [
+     "Uno",
+     "Pares"
+    ],
+    "b": [
+     "El otro",
+     "Impares"
+    ],
+    "en": "pares",
+    "b_en": "impares."
+   }
+  },
+  {
+   "voz": "El primer problema es el final de mes. Del veinticinco al treintaiuno son cientonoventaiséis euros.",
+   "texto": "El primer problema es el final de mes. Del 25 al 31 son 196 euros.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "la última semana",
+     "evento": "196",
+     "datos": {
+      "mes": 1,
+      "tacha": [
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ],
+      "gris": 1,
+      "euros": "196 €"
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "1 · FINAL DE MES",
+    "cifra": "196 €",
+    "sub": "en una semana",
+    "en": "196",
+    "sub_en": "euros."
+   }
+  },
+  {
+   "voz": "Así que hacedlo al revés. Empezáis por treintaiuno el día que cobráis y la última semana son veintiocho.",
+   "texto": "Así que hacedlo al revés. Empezáis por 31 el día que cobráis y la última semana son 28.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "torres",
+     "por": "la última semana, normal y al revés",
+     "evento": "28.",
+     "datos": {
+      "titulo": "ÚLTIMA SEMANA",
+      "a": [
+       "Al revés",
+       "28 €",
+       28
+      ],
+      "b": [
+       "Normal",
+       "196 €",
+       196
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "LA ÚLTIMA SEMANA",
+    "a": [
+     "Normal",
+     "196 €"
+    ],
+    "b": [
+     "Al revés",
+     "28 €"
+    ],
+    "en": "revés.",
+    "b_en": "28."
+   }
+  },
+  {
+   "voz": "El segundo es que uno pone más. En enero los impares suman dieciséis euros más que los pares.",
+   "texto": "El segundo es que uno pone más. En enero los impares suman 16 euros más que los pares.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "balanza",
+     "por": "los impares pesan más",
+     "evento": "16",
+     "entorno": "salon",
+     "a": [
+      "Pares",
+      "240 €"
+     ],
+     "b": [
+      "Impares",
+      "256 €"
+     ]
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "2 · UNO PONE MÁS",
+    "a": [
+     "Pares",
+     "240 €"
+    ],
+    "b": [
+     "Impares",
+     "256 €"
+    ],
+    "en": "segundo",
+    "b_en": "16"
+   }
+  },
+  {
+   "voz": "Cada mes cambiáis de bando y arreglado. Y el tercero es olvidarse.",
+   "texto": "Cada mes cambiáis de bando y arreglado. Y el tercero es olvidarse.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "encogerse",
+     "por": "cambio de bando",
+     "evento": "arreglado.",
+     "entorno": "salon"
+    },
+    {
+     "accion": "despertador",
+     "por": "se os olvida",
+     "en": "tercero"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "lista",
+    "titulo": "EL ARREGLO",
+    "lineas": [
+     [
+      "Uno pone más",
+      "cambio de bando",
+      "bando"
+     ],
+     [
+      "Se olvida",
+      "una alarma",
+      "olvidarse."
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Una alarma a las diez de la noche y quien falle friega los platos.",
+   "texto": "Una alarma a las 10 de la noche y quien falle friega los platos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "mirar_movil",
+     "por": "suena la alarma",
+     "evento": "10",
+     "entorno": "cocina"
+    },
+    {
+     "accion": "susurrar",
+     "por": "y le tocan los platos",
+     "en": "quien",
+     "entorno": "cocina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "cifra",
+    "titulo": "3 · QUIEN FALLE",
+    "cifra": "Los platos",
+    "sub": "esa noche",
+    "en": "falle",
+    "sub_en": "platos."
+   }
+  },
+  {
+   "voz": "¿Es mucho? A la mitad son dos mil ochocientossesentainueve euros entre los dos.",
+   "texto": "¿Es mucho? A la mitad son 2.869 euros entre los dos.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "dos_botes",
+     "por": "entero o a la mitad",
+     "evento": "2.869",
+     "datos": {
+      "a": [
+       "Entero",
+       "5.738 €"
+      ],
+      "b": [
+       "A la mitad",
+       "2.869 €"
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "EN UN AÑO",
+    "a": [
+     "Entero",
+     "5.738 €"
+    ],
+    "b": [
+     "A la mitad",
+     "2.869 €"
+    ],
+    "en": "Es",
+    "b_en": "2.869"
+   }
+  },
+  {
+   "voz": "Guárdatelo y envíaselo a quien te dejaría los impares.",
+   "texto": "Guárdatelo y envíaselo a quien te dejaría los impares.",
+   "html": "<div></div>",
+   "planos": [
+    {
+     "accion": "calendario_pared",
+     "por": "¿pares o impares?",
+     "evento": "impares.",
+     "datos": {
+      "mes": 1,
+      "gris": 1,
+      "marca": [
+       1,
+       3,
+       5,
+       7,
+       9,
+       11,
+       13,
+       15,
+       17,
+       19,
+       21,
+       23,
+       25,
+       27,
+       29,
+       31
+      ]
+     }
+    }
+   ],
+   "tarjeta": {
+    "tipo": "compara",
+    "titulo": "¿QUÉ TE PIDES?",
+    "a": [
+     "Pares",
+     "240 €"
+    ],
+    "b": [
+     "Impares",
+     "256 €"
+    ],
+    "en": "Guárdatelo",
+    "b_en": "impares."
+   }
+  }
+ ]
+}

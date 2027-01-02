@@ -11,7 +11,7 @@ tema = lambda t: next((k for k, r in TEMAS.items() if re.search(r, t, re.I)), "o
 plano = lambda t: re.sub(r"\W+", "", (t or "").lower())[:45]
 
 def filas(f):
-    prop = {plano(p.read_text(encoding="utf-8")): p.parent.name for p in R.glob("posts/curt-*/tiktok.txt")}; ahora = D.datetime.now(D.timezone.utc); L = []
+    prop = {plano(p.read_text(encoding="utf-8")): p.parent.name for g in ("curt-*", "yt-*") for p in R.glob(f"posts/{g}/tiktok.txt")}; ahora = D.datetime.now(D.timezone.utc); L = []
     for v in json.loads(pathlib.Path(f).read_text(encoding="utf-8"))["videos"]:
         x = v["fecha"]; x = D.datetime.fromtimestamp(x, D.timezone.utc) if isinstance(x, (int, float)) else D.datetime.fromisoformat(str(x).replace("Z", "+00:00")); x = x if x.tzinfo else x.replace(tzinfo=D.timezone.utc)
         c = v.get("caption") or ""; L.append({**v, "t": x, "h": (ahora - x).total_seconds() / 3600, "slug": prop.get(plano(c)), "tema": tema(c.split("\n")[0]), "vistas": v.get("vistas") or 0})
@@ -32,7 +32,7 @@ def grupos(L, clave):
 
 def main():
     L = filas(sys.argv[1]); print(f"{len(L)} vídeos · {sum(v['h'] >= 40 for v in L)} con ≥ 40 h · propios: {sum(bool(v['slug']) for v in L)}")
-    for n, k in (("Origen", lambda v: "propio" if v["slug"] else "copia de Instagram"), ("Tema", lambda v: v["tema"]), ("Duración", lambda v: "≥ 45 s" if (v.get("dur") or 0) >= 45 else "30-45 s" if (v.get("dur") or 0) >= 30 else "< 30 s"), ("Semana", lambda v: v["t"].strftime("%G-S%V"))):
+    for n, k in (("Origen", lambda v: "éxito de Instagram" if (v["slug"] or "").startswith("yt-") else "propio" if v["slug"] else "copia de Instagram"), ("Tema", lambda v: v["tema"]), ("Duración", lambda v: "≥ 45 s" if (v.get("dur") or 0) >= 45 else "30-45 s" if (v.get("dur") or 0) >= 30 else "< 30 s"), ("Semana", lambda v: v["t"].strftime("%G-S%V"))):
         print(f"\n## {n}\ngrupo | n | mediana | × lo normal | comp/1000 | guard/1000 | coment/1000 | likes/1000"); [print(" | ".join(str(c) for c in r) + ("" if r[1] >= 5 else "  (pocos)")) for r in grupos(L, k)]
     if "--ordena" in sys.argv:
         J = json.loads(Q.read_text(encoding="utf-8")); hechos = json.loads((R / "tiktok/publicados.json").read_text(encoding="utf-8"))["publicados"]; pend = [s for s in J["cola"] if s not in hechos]

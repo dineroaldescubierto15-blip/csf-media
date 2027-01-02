@@ -23,6 +23,8 @@ LEGAL = "Contenido informativo, no es asesoramiento financiero."
 # Pausa hasta pasada la restricción y, para siempre, nada de lotería/apuestas en TikTok (Pol): se marcan como omitidos.
 PAUSA_HASTA = datetime.datetime(2026, 12, 22, 14, 0, tzinfo=datetime.timezone.utc)  # restricción levantada tras la formación de Pol (22-12, 14:56)
 AZAR = re.compile(r"loter|d[ée]cimos\b|d[ée]cimo[ -](de|compartid|premiad)|el gordo|sorteo|apuesta|casino|bingo|quiniela|euromill|primitiva|tragaperr|apostar|juegos? de azar|rasca|cup[óo]n|ruleta|p[óo]ker|\bbote\b", re.I)
+# 2-1-2027: la serie «Retos de inversión» y las cuentas remuneradas llevan publicidad en el regalo: solo Instagram.
+SOLO_IG = re.compile(r"_reel-inversion-|cuenta-remunerada")
 
 
 def zernio(method, path, **kw):
@@ -159,6 +161,8 @@ def main():
         # (14-12-2026 salió csf-74, del día 12, en lugar de csf-92)
         if not carpeta or carpeta.name in hechos or (ahora - t).total_seconds() > 72 * 3600 or t < INICIO:
             continue
+        if SOLO_IG.search(carpeta.name):
+            print("Solo en Instagram (lleva publicidad):", carpeta.name); continue
         if AZAR.search(carpeta.name) or AZAR.search(m.get("caption") or ""):
             print("Omitido en TikTok (lotería/azar):", carpeta.name)
             if not probar:
