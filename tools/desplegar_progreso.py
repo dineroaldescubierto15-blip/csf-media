@@ -42,6 +42,9 @@ def main():
             time.sleep(10)
     try: web("GET", p, origen="https://example.com"); sys.exit("Responde a otras páginas: revisa ORIGENES")
     except urllib.error.HTTPError as e: assert e.code == 403
+    q = urllib.request.Request(url + "/c", method="POST", data=b"v.prueba-despliegue", headers={"Origin": OR, "Content-Type": "text/plain", "User-Agent": "csf"})
+    with urllib.request.urlopen(q, timeout=20) as r: assert json.load(r) == {"ok": 1}
+    api("POST", f"/d1/database/{db['uuid']}/query", {"sql": "DELETE FROM clics WHERE id='v.prueba-despliegue'"}); print("Contador de clics comprobado")
     f = R / "docs/plantillas/sync.js"; f.write_text(re.sub(r'var API="[^"]*"', f'var API="{url}"', f.read_text(encoding="utf-8"), count=1), encoding="utf-8"); print("Servicio en marcha y comprobado:", url)
 
 if __name__ == "__main__": main()

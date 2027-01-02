@@ -3,16 +3,26 @@
 //   GET    /p/<t>/<k>[?v=<versión que ya tienes>]   → {v,d} · {v} si no ha cambiado · {v:0,d:{}} si aún no existe
 //   PATCH  /p/<t>/<k>  cuerpo = cambios (JSON Merge Patch: null borra)  → {v,d}. Es atómico: dos personas marcando a la vez no se pisan.
 //   DELETE /p/<t>/<k>                               → lo borra
+//   POST   /c  cuerpo = id (v.<página> visita · u.<página> la ha usado · c.<página>.<destino> clic)  → suma 1 al total del día. Sin código, sin IP y sin cookies: solo sumas.
+const CLIC = /^[vuc]\.[a-z0-9-]{2,40}(\.[a-z0-9-]{1,40}){0,2}$/;
 const RUTA = /^\/p\/([A-Za-z0-9_-]{16,40})\/([a-z0-9-]{3,48})$/, MAX = 4096, MAX_DOC = 16384;
 const plano = o => o !== null && typeof o === "object" && !Array.isArray(o);
 
 export default {
   async fetch(req, env) {
     const o = req.headers.get("Origin") || "", ok = (env.ORIGENES || "").split(",").includes(o);
-    const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Vary": "Origin", "X-Content-Type-Options": "nosniff", ...(ok ? { "Access-Control-Allow-Origin": o, "Access-Control-Allow-Methods": "GET, PATCH, DELETE", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" } : {}) };
+    const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Vary": "Origin", "X-Content-Type-Options": "nosniff", ...(ok ? { "Access-Control-Allow-Origin": o, "Access-Control-Allow-Methods": "GET, PATCH, DELETE, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" } : {}) };
     const di = (x, s = 200) => new Response(JSON.stringify(x), { status: s, headers: H });
     if (req.method === "OPTIONS") return new Response(null, { status: ok ? 204 : 403, headers: H });
     const u = new URL(req.url); if (u.pathname === "/") return di({ ok: 1 });
+    if (u.pathname === "/c") {
+      if (!ok || req.method !== "POST") return di({ error: "origen" }, 403);
+      const id = (await req.text()).slice(0, 130); if (!CLIC.test(id)) return di({ error: "id" }, 400);
+      const dia = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(new Date());
+      // como mucho 400 nombres distintos al día: nadie puede llenar la base con ids inventados
+      try { await env.DB.prepare("INSERT INTO clics (dia,id,n) SELECT ?1,?2,1 WHERE EXISTS(SELECT 1 FROM clics WHERE dia=?1 AND id=?2) OR (SELECT count(*) FROM clics WHERE dia=?1)<400 ON CONFLICT(dia,id) DO UPDATE SET n=n+1").bind(dia, id).run() } catch (e) { return di({ error: "servicio" }, 503) }
+      return di({ ok: 1 });
+    }
     const m = u.pathname.match(RUTA); if (!m) return di({ error: "ruta" }, 404);
     if (!ok) return di({ error: "origen" }, 403);
     const [, t, k] = m, db = env.DB;

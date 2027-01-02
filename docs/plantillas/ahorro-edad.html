@@ -126,4 +126,5 @@ $("edad").oninput=e=>{st.e=num(e.target.value);pinta()};for(const[i,k]of[["sueld
 $("copiar").onclick=async()=>{const u=location.origin+location.pathname+`?e=${st.e}&s=${st.s}`;try{await navigator.clipboard.writeText(u)}catch(e){prompt("Copia el enlace:",u)}$("copiado").hidden=false};
 pinta();
 </script>
+<script src="../cuenta.js" defer></script>
 </body></html>
